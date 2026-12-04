@@ -23,41 +23,6 @@
             position: relative;
         }
 
-        /* Переключатель языков в правом верхнем углу */
-        .top-right-lang {
-            position: absolute;
-            top: 16px;
-            right: 28px;
-            display: inline-flex;
-            background: #f4f7fb;
-            padding: 3px;
-            border-radius: 9px;
-            border: 1px solid #dce5f2;
-            z-index: 100;
-        }
-
-        .lang-btn {
-            border: none;
-            background: transparent;
-            padding: 5px 10px;
-            border-radius: 6px;
-            font-size: 12px;
-            font-weight: 700;
-            color: #526480;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .lang-btn.active {
-            background: #00338D;
-            color: #ffffff;
-            box-shadow: 0 2px 5px rgba(0, 51, 141, 0.2);
-        }
-
-        .lang-btn:hover:not(.active) {
-            color: #00338D;
-        }
-
         /* Шапка с логотипом GSB по центру */
         .header-container {
             width: 100%;
@@ -136,11 +101,13 @@
             transition: all 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
 
+        /* Микрозум 1.018 (~1.5–2 px) убирает тонкий белый зазор между синей рамкой и контуром PNG */
         .course-card img {
             display: block;
             width: 100%;
             height: 100%;
             object-fit: fill;
+            transform: scale(1.018);
             transition: transform 0.28s ease, filter 0.28s ease;
         }
 
@@ -152,7 +119,7 @@
         }
 
         .course-card:hover img {
-            transform: scale(1.02);
+            transform: scale(1.038);
             filter: brightness(1.04) contrast(1.02);
         }
 
@@ -168,7 +135,7 @@
             letter-spacing: 0.2px;
         }
 
-        /* Полноэкранный просмотрщик (пригодится, когда добавите ссылки) */
+        /* Полноэкранный просмотрщик */
         .course-viewer {
             position: fixed;
             inset: 0;
@@ -205,20 +172,7 @@
             background: #ffffff;
         }
 
-        /* АДАПТАЦИЯ ПОД ЭКРАНЫ РАЗНОЙ ШИРИНЫ */
-        @media (max-width: 960px) {
-            .top-bar-mobile {
-                display: flex;
-                justify-content: flex-end;
-                align-items: center;
-                width: 100%;
-                margin-bottom: 10px;
-            }
-            .top-right-lang {
-                position: static;
-            }
-        }
-
+        /* АДАПТАЦИЯ ПОД МОБИЛЬНЫЕ ЭКРАНЫ */
         @media (max-width: 740px) {
             body {
                 padding: 14px 12px;
@@ -270,18 +224,10 @@
 </head>
 <body>
 
-    <div class="top-bar-mobile">
-        <div class="top-right-lang" role="group" aria-label="Language switcher">
-            <button type="button" class="lang-btn" data-lang="kz">ҚАЗ</button>
-            <button type="button" class="lang-btn active" data-lang="ru">РУС</button>
-            <button type="button" class="lang-btn" data-lang="en">ENG</button>
-        </div>
-    </div>
-
     <header class="header-container">
         <img src="gsb.png" alt="Graduate School of Business AlmaU" class="gsb-header-logo">
-        <h1 data-i18n="pageTitle">ЭКОНОМИКА ЗДРАВООХРАНЕНИЯ</h1>
-        <p class="subtitle" data-i18n="subtitle">
+        <h1>ЭКОНОМИКА ЗДРАВООХРАНЕНИЯ</h1>
+        <p class="subtitle">
             Интерактивный образовательный портал: силлабус, учебные модули и материалы курса
         </p>
     </header>
@@ -289,58 +235,58 @@
     <!-- 12 карточек: 2 ряда по 6 -->
     <main class="courses-grid">
         <!-- Ряд 1 -->
-        <a href="#" class="course-card" title="Syllabus" onclick="openCourse(event, this)">
-            <img src="pic-sill.png" alt="Syllabus">
+        <a href="#" class="course-card" title="Силлабус" onclick="openCourse(event, this)">
+            <img src="pic-sill.png" alt="Силлабус">
         </a>
 
-        <a href="#" class="course-card" title="Тема 1" onclick="openCourse(event, this)">
-            <img src="pic-topic1.png" alt="Тема 1">
+        <a href="#" class="course-card" title="Современные подходы" onclick="openCourse(event, this)">
+            <img src="pic-topic1.png" alt="Современные подходы">
         </a>
 
-        <a href="#" class="course-card" title="Тема 2" onclick="openCourse(event, this)">
-            <img src="pic-topic2.png" alt="Тема 2">
+        <a href="#" class="course-card" title="Экономические механизмы" onclick="openCourse(event, this)">
+            <img src="pic-topic2.png" alt="Экономические механизмы">
         </a>
 
-        <a href="#" class="course-card" title="Тема 3" onclick="openCourse(event, this)">
-            <img src="pic-topic3.png" alt="Тема 3">
+        <a href="#" class="course-card" title="Финансовая устойчивость" onclick="openCourse(event, this)">
+            <img src="pic-topic3.png" alt="Финансовая устойчивость">
         </a>
 
-        <a href="#" class="course-card" title="Тема 4" onclick="openCourse(event, this)">
-            <img src="pic-topic4.png" alt="Тема 4">
+        <a href="#" class="course-card" title="Экономическая оценка в медицине" onclick="openCourse(event, this)">
+            <img src="pic-topic4.png" alt="Экономическая оценка в медицине">
         </a>
 
-        <a href="#" class="course-card" title="Тема 5" onclick="openCourse(event, this)">
-            <img src="pic-topic5.png" alt="Тема 5">
+        <a href="#" class="course-card" title="Вакцинация и контроль инфекций" onclick="openCourse(event, this)">
+            <img src="pic-topic5.png" alt="Вакцинация и контроль инфекций">
         </a>
 
         <!-- Ряд 2 -->
-        <a href="#" class="course-card" title="Тема 6" onclick="openCourse(event, this)">
-            <img src="pic-topic6.png" alt="Тема 6">
+        <a href="#" class="course-card" title="Управление затратами в медицине" onclick="openCourse(event, this)">
+            <img src="pic-topic6.png" alt="Управление затратами в медицине">
         </a>
 
-        <a href="#" class="course-card" title="Тема 7" onclick="openCourse(event, this)">
-            <img src="pic-topic7.png" alt="Тема 7">
+        <a href="#" class="course-card" title="Аналитика в здравоохранении" onclick="openCourse(event, this)">
+            <img src="pic-topic7.png" alt="Аналитика в здравоохранении">
         </a>
 
-        <a href="#" class="course-card" title="Тема 8" onclick="openCourse(event, this)">
-            <img src="pic-topic8.png" alt="Тема 8">
+        <a href="#" class="course-card" title="Экономика трансформации" onclick="openCourse(event, this)">
+            <img src="pic-topic8.png" alt="Экономика трансформации">
         </a>
 
-        <a href="#" class="course-card" title="Reading / Литература" onclick="openCourse(event, this)">
-            <img src="pic-reading.png" alt="Reading">
+        <a href="#" class="course-card" title="Материалы для чтения" onclick="openCourse(event, this)">
+            <img src="pic-reading.png" alt="Материалы для чтения">
         </a>
 
-        <a href="#" class="course-card" title="Exam / Экзамен" onclick="openCourse(event, this)">
-            <img src="pic-exam.png" alt="Exam">
+        <a href="#" class="course-card" title="Экзамен" onclick="openCourse(event, this)">
+            <img src="pic-exam.png" alt="Экзамен">
         </a>
 
-        <a href="#" class="course-card" title="Grading / Оценивание" onclick="openCourse(event, this)">
-            <img src="pic-grade.png" alt="Grading">
+        <a href="#" class="course-card" title="Оценка" onclick="openCourse(event, this)">
+            <img src="pic-grade.png" alt="Оценка">
         </a>
     </main>
 
     <footer>
-        <p data-i18n="footerText">Graduate School of Business | AlmaU 2026</p>
+        <p>Graduate School of Business | AlmaU 2026</p>
     </footer>
 
     <!-- Полноэкранный просмотрщик -->
@@ -350,52 +296,9 @@
     </div>
 
     <script>
-        const translations = {
-            ru: {
-                pageTitle: "ЭКОНОМИКА ЗДРАВООХРАНЕНИЯ",
-                subtitle: "Интерактивный образовательный портал: силлабус, учебные модули и материалы курса",
-                footerText: "Graduate School of Business | AlmaU 2026",
-                toCoursesTitle: "← На главную"
-            },
-            kz: {
-                pageTitle: "ДЕНСАУЛЫҚ САҚТАУ ЭКОНОМИКАСЫ",
-                subtitle: "Интерактивті білім беру порталы: силлабус, оқу модульдері және курс материалдары",
-                footerText: "Graduate School of Business | AlmaU 2026",
-                toCoursesTitle: "← Басты бетке"
-            },
-            en: {
-                pageTitle: "HEALTHCARE ECONOMICS",
-                subtitle: "Interactive educational portal: syllabus, learning modules, and course materials",
-                footerText: "Graduate School of Business | AlmaU 2026",
-                toCoursesTitle: "← Back to portal"
-            }
-        };
-
-        function setLanguage(lang) {
-            document.documentElement.lang = lang === 'kz' ? 'kk' : lang;
-            document.querySelectorAll('.lang-btn').forEach(btn => {
-                btn.classList.toggle('active', btn.dataset.lang === lang);
-            });
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                if (translations[lang] && translations[lang][key]) {
-                    el.innerHTML = translations[lang][key];
-                }
-            });
-            const logoBtn = document.getElementById('logoBackBtn');
-            if (logoBtn && translations[lang]) {
-                logoBtn.title = translations[lang].toCoursesTitle;
-            }
-        }
-
-        document.querySelectorAll('.lang-btn').forEach(btn => {
-            btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
-        });
-
         function openCourse(e, link) {
             e.preventDefault();
             const url = link.getAttribute('href');
-            // Если ссылка пока заглушка (#), ничего не открываем
             if (!url || url === '#') return;
 
             document.getElementById('viewerFrame').src = url;
