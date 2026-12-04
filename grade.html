@@ -26,22 +26,27 @@
         #finalScoreCircle { transition: stroke-dashoffset 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
     </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between selection:bg-indigo-500 selection:text-white">
+<body id="top" class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between selection:bg-indigo-500 selection:text-white">
 
     <!-- Header with ALMAU branding -->
     <header class="bg-slate-900 text-white border-b border-slate-800 shadow-xl sticky top-0 z-40 backdrop-blur-md bg-opacity-95">
         <div class="max-w-[1600px] mx-auto px-4 py-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
             <div class="flex items-center space-x-4">
-                <div class="px-2.5 py-1.5 bg-white/95 rounded-xl border border-slate-700 shadow-lg flex items-center justify-center shrink-0">
+                <a href="#top" onclick="goHomePage()" title="На главную" class="px-2.5 py-1.5 bg-white/95 rounded-xl border border-slate-700 shadow-lg flex items-center justify-center shrink-0 hover:scale-[1.02] transition-transform">
                     <img src="logo_r.png" onerror="this.onerror=null; this.src='gsb.png';" alt="Логотип ВШБ ALMAU" class="h-10 w-auto object-contain block">
-                </div>
+                </a>
                 <div>
                     <span class="text-xs font-bold tracking-widest text-indigo-400 uppercase">Экономика в здравоохранении — Группа MBA-О26-ЗДР</span>
                     <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight bg-gradient-to-r from-white via-slate-100 to-indigo-200 bg-clip-text text-transparent">Высшая школа бизнеса ALMAU</h1>
                 </div>
             </div>
             
-            <div class="flex items-center space-x-3">
+            <div class="flex flex-wrap items-center justify-center gap-2.5">
+                <button type="button" onclick="goHomePage()" class="px-3.5 py-2 bg-slate-800/90 hover:bg-slate-700 text-slate-200 rounded-xl text-xs sm:text-sm font-semibold transition-all border border-slate-700 hover:border-slate-600 flex items-center space-x-2">
+                    <i class="fa-solid fa-house text-indigo-400"></i>
+                    <span>На главную</span>
+                </button>
+
                 <div id="mode-badge" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 flex items-center space-x-1.5">
                     <span class="h-2 w-2 bg-indigo-400 rounded-full animate-pulse"></span>
                     <span>Режим Слушателя</span>
@@ -223,7 +228,7 @@
                     <button onclick="toggleStudentAttDetails()" class="w-full flex items-center justify-between text-xs font-bold text-slate-400 uppercase tracking-wider hover:text-slate-200 transition-colors">
                         <span class="flex items-center gap-2">
                             <i class="fa-solid fa-list-check text-emerald-400"></i>
-                            Детализация посещений по дням занятий (7 занятий / 20 ак. часов)
+                            Детализация посещений по дням и часам (7 дней / 20 ак. часов)
                         </span>
                         <span id="student-att-toggle-icon" class="text-[10px] bg-slate-800 px-2.5 py-1 rounded border border-slate-700 transition-all">Развернуть ▾</span>
                     </button>
@@ -366,8 +371,9 @@
                             <table class="w-full text-left border-collapse">
                                 <thead>
                                     <tr class="border-b border-slate-800 bg-slate-900/40 text-slate-400 text-[10px] font-bold uppercase tracking-wider">
-                                        <th class="py-3.5 px-4 min-w-[270px]">Слушатель (Ф.И.О. полностью)</th>
-                                        <th class="py-3.5 px-3 text-center w-24">Посещ. (25%)</th>
+                                        <th class="py-3.5 px-3 text-center w-12">#</th>
+                                        <th class="py-3.5 px-4 min-w-[260px]">Слушатель (Ф.И.О. полностью)</th>
+                                        <th class="py-3.5 px-3 text-center w-28">Посещ. (25%)</th>
                                         <th class="py-3.5 px-3 text-center w-24">Активн. (15%)</th>
                                         <th class="py-3.5 px-3 text-center w-24">Кейс (20%)</th>
                                         <th class="py-3.5 px-3 text-center w-24">Экзамен (40%)</th>
@@ -412,7 +418,7 @@
                             <span>Автосохранение включено</span>
                         </h3>
                         <p class="text-[11px] text-slate-400 leading-relaxed">
-                            Все выставленные баллы, посещения и добавленные слушатели автоматически сохраняются в памяти вашего браузера (<code class="text-slate-300">localStorage</code>) для группы <strong>MBA-О26-ЗДР</strong>. При закрытии или обновлении вкладки данные не пропадут.
+                            Все выставленные баллы, посещения по часам и добавленные слушатели автоматически сохраняются в памяти вашего браузера (<code class="text-slate-300">localStorage</code>) для группы <strong>MBA-О26-ЗДР</strong>.
                         </p>
                         <div class="pt-2 border-t border-slate-800 flex flex-col gap-2">
                             <button onclick="downloadBackupJSON()" class="w-full py-2 bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 border border-indigo-500/30 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition-colors">
@@ -444,24 +450,24 @@
         </div>
     </div>
 
-    <!-- Attendance Checklist Modal -->
+    <!-- Attendance Checklist Modal (Почасовая отметка — ровно 20 ак. часов) -->
     <div id="attendance-modal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center hidden opacity-0 transition-opacity duration-200">
-        <div class="bg-slate-900 p-6 rounded-2xl max-w-md w-full mx-4 shadow-2xl border border-slate-800 flex flex-col max-h-[85vh]">
+        <div class="bg-slate-900 p-6 rounded-2xl max-w-lg w-full mx-4 shadow-2xl border border-slate-800 flex flex-col max-h-[88vh]">
             <div class="flex justify-between items-center pb-3 border-b border-slate-800">
                 <div>
-                    <h3 class="text-sm font-extrabold text-white" id="att-modal-student-name">Посещаемость</h3>
-                    <p class="text-[10px] text-slate-400 mt-0.5">Расписание: 8 дек 2026 – 13 янв 2027 (20 ак. часов)</p>
+                    <h3 class="text-sm font-extrabold text-white" id="att-modal-student-name">Посещаемость по часам</h3>
+                    <p class="text-[10px] text-slate-400 mt-0.5" id="att-modal-summary">Отмечено: 0 / 20 ак. часов (0%)</p>
                 </div>
                 <button onclick="closeAttendanceModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="flex items-center justify-between mt-3 pb-2 border-b border-slate-800/60">
-                <span class="text-[11px] text-slate-400">Быстрая отметка:</span>
+                <span class="text-[11px] text-slate-400">8–21 дек: 3×1 ч. • 11 и 13 янв: 2×1,25 ч. (2,5 ч.)</span>
                 <div class="space-x-2">
                     <button onclick="setAllTempHours(true)" class="px-2.5 py-1 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded text-[10px] font-bold">Все (100%)</button>
                     <button onclick="setAllTempHours(false)" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-slate-400 border border-slate-700 rounded text-[10px] font-bold">Очистить (0%)</button>
                 </div>
             </div>
-            <div class="flex-grow overflow-y-auto custom-scrollbar my-3 space-y-2" id="attendance-dates-grid"></div>
+            <div class="flex-grow overflow-y-auto custom-scrollbar my-3 space-y-2.5" id="attendance-dates-grid"></div>
             <div class="pt-3 border-t border-slate-800 flex justify-end space-x-2">
                 <button onclick="closeAttendanceModal()" class="px-4 py-2 bg-slate-800 text-slate-300 font-semibold rounded-xl text-xs">Отмена</button>
                 <button onclick="saveAttendanceDetails()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-xl text-xs">Сохранить</button>
@@ -472,50 +478,135 @@
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col space-y-2"></div>
 
     <footer class="bg-slate-950 border-t border-slate-900 py-6 text-center text-xs text-slate-500">
-        <p>© 2026–2027 Высшая школа бизнеса ALMAU. Группа MBA-О26-ЗДР.</p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <p>© 2026–2027 Высшая школа бизнеса ALMAU. Группа MBA-О26-ЗДР.</p>
+            <button type="button" onclick="goHomePage()" class="px-3 py-1 bg-slate-900 hover:bg-slate-800 text-indigo-400 border border-slate-800 rounded-lg text-[11px] font-semibold transition-colors">
+                <i class="fa-solid fa-arrow-up mr-1"></i>В оглавление / на главную
+            </button>
+        </div>
     </footer>
 
     <script>
-        // Уникальный ключ хранения в localStorage конкретно для группы MBA-О26-ЗДР
-        const STORAGE_KEY = 'almau_mba_o26zdr_grades_v1';
+        const STORAGE_KEY = 'almau_mba_o26zdr_grades_v3';
         const LOCK_KEY = 'almau_o26zdr_locked_student_id';
 
-        // График занятий дистанционного модуля MBA-О26-ЗДР: 7 занятий (19 ак. часов: 5 занятий по 3 ч. + 2 занятия по 2 ч.)
+        // Всего 20 ак. часов:
+        // 8, 10, 15, 17, 21 дек — по 3 ак. часа (1 + 1 + 1 = 3)
+        // 11 и 13 янв — по 2,5 ак. часа (1.25 + 1.25 = 2.5)
+        // Сумма: 5*3 + 2*2.5 = 15 + 5 = 20 ак. часов
         const SCHEDULE_SESSIONS = [
-            { date: '8 декабря 2026 (Вт)', time: '19:00–21:30', type: 'Дистанционный модуль (Teams)', hours: 3 },
-            { date: '10 декабря 2026 (Чт)', time: '19:00–21:30', type: 'Дистанционный модуль (Teams)', hours: 3 },
-            { date: '15 декабря 2026 (Вт)', time: '19:00–21:30', type: 'Дистанционный модуль (Teams)', hours: 3 },
-            { date: '17 декабря 2026 (Чт)', time: '19:00–21:30', type: 'Дистанционный модуль (Teams)', hours: 3 },
-            { date: '21 декабря 2026 (Пн)', time: '19:00–21:30', type: 'Дистанционный модуль (Teams)', hours: 3 },
-            { date: '11 января 2027 (Пн)', time: '19:00–21:10', type: 'Дистанционный модуль (Teams)', hours: 2.5 },
-            { date: '13 января 2027 (Ср)', time: '19:00–21:10', type: 'Итоговое занятие (Teams)', hours: 2.5 }
+            {
+                date: '8 декабря 2026 (Вт)',
+                time: '19:00–21:30',
+                type: 'Дистанционный модуль (Teams)',
+                dayHours: 3,
+                slots: [
+                    { label: '1-й час (19:00)', hours: 1 },
+                    { label: '2-й час (20:00)', hours: 1 },
+                    { label: '3-й час (20:50)', hours: 1 }
+                ]
+            },
+            {
+                date: '10 декабря 2026 (Чт)',
+                time: '19:00–21:30',
+                type: 'Дистанционный модуль (Teams)',
+                dayHours: 3,
+                slots: [
+                    { label: '1-й час (19:00)', hours: 1 },
+                    { label: '2-й час (20:00)', hours: 1 },
+                    { label: '3-й час (20:50)', hours: 1 }
+                ]
+            },
+            {
+                date: '15 декабря 2026 (Вт)',
+                time: '19:00–21:30',
+                type: 'Дистанционный модуль (Teams)',
+                dayHours: 3,
+                slots: [
+                    { label: '1-й час (19:00)', hours: 1 },
+                    { label: '2-й час (20:00)', hours: 1 },
+                    { label: '3-й час (20:50)', hours: 1 }
+                ]
+            },
+            {
+                date: '17 декабря 2026 (Чт)',
+                time: '19:00–21:30',
+                type: 'Дистанционный модуль (Teams)',
+                dayHours: 3,
+                slots: [
+                    { label: '1-й час (19:00)', hours: 1 },
+                    { label: '2-й час (20:00)', hours: 1 },
+                    { label: '3-й час (20:50)', hours: 1 }
+                ]
+            },
+            {
+                date: '21 декабря 2026 (Пн)',
+                time: '19:00–21:30',
+                type: 'Дистанционный модуль (Teams)',
+                dayHours: 3,
+                slots: [
+                    { label: '1-й час (19:00)', hours: 1 },
+                    { label: '2-й час (20:00)', hours: 1 },
+                    { label: '3-й час (20:50)', hours: 1 }
+                ]
+            },
+            {
+                date: '11 января 2027 (Пн)',
+                time: '19:00–21:10',
+                type: 'Дистанционный модуль (Teams)',
+                dayHours: 2.5,
+                slots: [
+                    { label: 'Часть 1 (1,25 ак.ч.)', hours: 1.25 },
+                    { label: 'Часть 2 (1,25 ак.ч.)', hours: 1.25 }
+                ]
+            },
+            {
+                date: '13 января 2027 (Ср)',
+                time: '19:00–21:10',
+                type: 'Итоговое занятие (Teams)',
+                dayHours: 2.5,
+                slots: [
+                    { label: 'Часть 1 (1,25 ак.ч.)', hours: 1.25 },
+                    { label: 'Часть 2 (1,25 ак.ч.)', hours: 1.25 }
+                ]
+            }
         ];
-        const TOTAL_ACADEMIC_HOURS = SCHEDULE_SESSIONS.reduce((sum, s) => sum + s.hours, 0); // 20 часов
 
-        // Список слушателей группы MBA-О26-ЗДР (только Ф.И.О.)
+        const TOTAL_ACADEMIC_HOURS = SCHEDULE_SESSIONS.reduce((sum, s) => sum + s.dayHours, 0); // 20
+
+        function createEmptySessionHours() {
+            return SCHEDULE_SESSIONS.map(s => new Array(s.slots.length).fill(false));
+        }
+
+        function formatHours(val) {
+            const rounded = Math.round(val * 100) / 100;
+            return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(2).replace('.', ',');
+        }
+
+        // Список слушателей группы MBA-О26-ЗДР
         const initialGroupStudents = [
-            { id: 'o26zdr-1', name: 'Абибулаев Джемиль Веисович', isTransfer: false, attendance: 0, activity: 0, assignment: 0, exam: 0, attendanceHours: [false, false, false, false, false, false, false] },
-            { id: 'o26zdr-2', name: 'Балтабаева Шолпан Аипбергеновна', isTransfer: false, attendance: 0, activity: 0, assignment: 0, exam: 0, attendanceHours: [false, false, false, false, false, false, false] },
-            { id: 'o26zdr-3', name: 'Бопиева Жамиля Кадыровна', isTransfer: false, attendance: 0, activity: 0, assignment: 0, exam: 0, attendanceHours: [false, false, false, false, false, false, false] },
-            { id: 'o26zdr-4', name: 'Глухов Леонид Викторович', isTransfer: false, attendance: 0, activity: 0, assignment: 0, exam: 0, attendanceHours: [false, false, false, false, false, false, false] },
-            { id: 'o26zdr-5', name: 'Жиенбаева Айгуль Елюбаевна', isTransfer: false, attendance: 0, activity: 0, assignment: 0, exam: 0, attendanceHours: [false, false, false, false, false, false, false] },
-            { id: 'o26zdr-6', name: 'Курманбаева Жанара Жанзаковна', isTransfer: false, attendance: 0, activity: 0, assignment: 0, exam: 0, attendanceHours: [false, false, false, false, false, false, false] },
-            { id: 'o26zdr-7', name: 'Маемгенова Зарина Муслимовна', isTransfer: false, attendance: 0, activity: 0, assignment: 0, exam: 0, attendanceHours: [false, false, false, false, false, false, false] },
-            { id: 'o26zdr-8', name: 'Пазылова Жұлдыз Маратқызы', isTransfer: false, attendance: 0, activity: 0, assignment: 0, exam: 0, attendanceHours: [false, false, false, false, false, false, false] },
-            { id: 'o26zdr-9', name: 'Паскалиди Елена Викторовна', isTransfer: false, attendance: 0, activity: 0, assignment: 0, exam: 0, attendanceHours: [false, false, false, false, false, false, false] },
-            { id: 'o26zdr-10', name: 'Рамазанова Алия Хамидуллаевна', isTransfer: false, attendance: 0, activity: 0, assignment: 0, exam: 0, attendanceHours: [false, false, false, false, false, false, false] },
-            { id: 'o26zdr-11', name: 'Рахимберлинова Анеля Булаткызы', isTransfer: false, attendance: 0, activity: 0, assignment: 0, exam: 0, attendanceHours: [false, false, false, false, false, false, false] },
-            { id: 'o26zdr-12', name: 'Рахметов Медет Муратович', isTransfer: false, attendance: 0, activity: 0, assignment: 0, exam: 0, attendanceHours: [false, false, false, false, false, false, false] },
-            { id: 'o26zdr-13', name: 'Сорокин Максим Николаевич', isTransfer: false, attendance: 0, activity: 0, assignment: 0, exam: 0, attendanceHours: [false, false, false, false, false, false, false] },
-            { id: 'o26zdr-14', name: 'Тәліпов Абай Маратұлы', isTransfer: false, attendance: 0, activity: 0, assignment: 0, exam: 0, attendanceHours: [false, false, false, false, false, false, false] },
-            { id: 'o26zdr-15', name: 'Уражанова Айганым Канатовна', isTransfer: false, attendance: 0, activity: 0, assignment: 0, exam: 0, attendanceHours: [false, false, false, false, false, false, false] }
+            { id: 'o26zdr-1', name: 'Абибулаев Джемиль Веисович', isTransfer: false, attendance: 0, activity: 0, assignment: 0, exam: 0, sessionHours: createEmptySessionHours() },
+            { id: 'o26zdr-2', name: 'Балтабаева Шолпан Аипбергеновна', isTransfer: false, attendance: 0, activity: 0, assignment: 0, exam: 0, sessionHours: createEmptySessionHours() },
+            { id: 'o26zdr-3', name: 'Бопиева Жамиля Кадыровна', isTransfer: false, attendance: 0, activity: 0, assignment: 0, exam: 0, sessionHours: createEmptySessionHours() },
+            { id: 'o26zdr-4', name: 'Глухов Леонид Викторович', isTransfer: false, attendance: 0, activity: 0, assignment: 0, exam: 0, sessionHours: createEmptySessionHours() },
+            { id: 'o26zdr-5', name: 'Жиенбаева Айгуль Елюбаевна', isTransfer: false, attendance: 0, activity: 0, assignment: 0, exam: 0, sessionHours: createEmptySessionHours() },
+            { id: 'o26zdr-6', name: 'Курманбаева Жанара Жанзаковна', isTransfer: false, attendance: 0, activity: 0, assignment: 0, exam: 0, sessionHours: createEmptySessionHours() },
+            { id: 'o26zdr-7', name: 'Маемгенова Зарина Муслимовна', isTransfer: false, attendance: 0, activity: 0, assignment: 0, exam: 0, sessionHours: createEmptySessionHours() },
+            { id: 'o26zdr-8', name: 'Пазылова Жұлдыз Маратқызы', isTransfer: false, attendance: 0, activity: 0, assignment: 0, exam: 0, sessionHours: createEmptySessionHours() },
+            { id: 'o26zdr-9', name: 'Паскалиди Елена Викторовна', isTransfer: false, attendance: 0, activity: 0, assignment: 0, exam: 0, sessionHours: createEmptySessionHours() },
+            { id: 'o26zdr-10', name: 'Рамазанова Алия Хамидуллаевна', isTransfer: false, attendance: 0, activity: 0, assignment: 0, exam: 0, sessionHours: createEmptySessionHours() },
+            { id: 'o26zdr-11', name: 'Рахимберлинова Анеля Булаткызы', isTransfer: false, attendance: 0, activity: 0, assignment: 0, exam: 0, sessionHours: createEmptySessionHours() },
+            { id: 'o26zdr-12', name: 'Рахметов Медет Муратович', isTransfer: false, attendance: 0, activity: 0, assignment: 0, exam: 0, sessionHours: createEmptySessionHours() },
+            { id: 'o26zdr-13', name: 'Сорокин Максим Николаевич', isTransfer: false, attendance: 0, activity: 0, assignment: 0, exam: 0, sessionHours: createEmptySessionHours() },
+            { id: 'o26zdr-14', name: 'Тәліпов Абай Маратұлы', isTransfer: false, attendance: 0, activity: 0, assignment: 0, exam: 0, sessionHours: createEmptySessionHours() },
+            { id: 'o26zdr-15', name: 'Уражанова Айганым Канатовна', isTransfer: false, attendance: 0, activity: 0, assignment: 0, exam: 0, sessionHours: createEmptySessionHours() }
         ];
 
         let students = [];
         let personalAttChart = null, personalActChart = null, personalAsgChart = null, personalExamChart = null, groupChart = null, bellCurveChart = null;
         let isTeacherMode = false;
         const correctPassword = 'MEO26ZDR';
-        let activeEditingStudentId = null, tempAttendanceHours = [];
+        let activeEditingStudentId = null, tempSessionHours = [];
 
         window.onload = function() {
             loadDatabase();
@@ -528,7 +619,20 @@
             });
         };
 
-        // Форматирование "Фамилия И.О." для графика
+        function goHomePage() {
+            closeAuthModal();
+            closeAttendanceModal();
+            if (isTeacherMode) {
+                isTeacherMode = false;
+                updateViewMode();
+            }
+            const searchInput = document.getElementById('teacher-search-input');
+            if (searchInput) {
+                searchInput.value = '';
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
         function formatSurnameInitials(fullName) {
             const parts = fullName.trim().split(/\s+/);
             if (parts.length === 1) return parts[0];
@@ -536,7 +640,6 @@
             return `${parts[0]} ${parts[1][0]}.${parts[2][0]}.`;
         }
 
-        // Надёжное сохранение и чтение блокировки профиля (localStorage + sessionStorage + cookie)
         function setLockedStudentId(studentId) {
             try { localStorage.setItem(LOCK_KEY, studentId); } catch (e) {}
             try { sessionStorage.setItem(LOCK_KEY, studentId); } catch (e) {}
@@ -562,14 +665,22 @@
             document.cookie = `${LOCK_KEY}=; max-age=0; path=/`;
         }
 
-        // Расчёт процента посещаемости пропорционально академическим часам (из 20 часов)
-        function calculateAttendancePercent(hoursArray) {
-            if (!Array.isArray(hoursArray)) return 0;
-            let attendedHours = 0;
-            SCHEDULE_SESSIONS.forEach((session, idx) => {
-                if (hoursArray[idx]) attendedHours += session.hours;
+        function countAttendedHours(sessionHours) {
+            if (!Array.isArray(sessionHours)) return 0;
+            let total = 0;
+            SCHEDULE_SESSIONS.forEach((session, dIdx) => {
+                const dayArr = sessionHours[dIdx];
+                if (!Array.isArray(dayArr)) return;
+                session.slots.forEach((slot, sIdx) => {
+                    if (dayArr[sIdx]) total += slot.hours;
+                });
             });
-            return Math.round((attendedHours / TOTAL_ACADEMIC_HOURS) * 100);
+            return Math.round(total * 100) / 100;
+        }
+
+        function calculateAttendancePercent(sessionHours) {
+            const attended = countAttendedHours(sessionHours);
+            return Math.round((attended / TOTAL_ACADEMIC_HOURS) * 100);
         }
 
         function ensureStudentFields(student) {
@@ -580,15 +691,19 @@
                 const base = initialGroupStudents.find(b => b.id === student.id || b.name.toLowerCase() === student.name.toLowerCase());
                 student.isTransfer = base ? Boolean(base.isTransfer) : false;
             }
-            if (!student.hasOwnProperty('attendanceHours') || !Array.isArray(student.attendanceHours) || student.attendanceHours.length !== SCHEDULE_SESSIONS.length) {
-                student.attendanceHours = new Array(SCHEDULE_SESSIONS.length).fill(false);
-                if (student.attendance >= 100) {
-                    student.attendanceHours.fill(true);
-                }
+            if (!Array.isArray(student.sessionHours) || student.sessionHours.length !== SCHEDULE_SESSIONS.length) {
+                student.sessionHours = createEmptySessionHours();
+            } else {
+                student.sessionHours = SCHEDULE_SESSIONS.map((s, idx) => {
+                    const dayArr = student.sessionHours[idx];
+                    if (Array.isArray(dayArr) && dayArr.length === s.slots.length) {
+                        return dayArr.map(Boolean);
+                    }
+                    return new Array(s.slots.length).fill(false);
+                });
             }
         }
 
-        // Сохранение состояния в localStorage браузера
         function saveDatabase() {
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(students));
@@ -598,7 +713,6 @@
             }
         }
 
-        // Загрузка из localStorage + автоматическое добавление новых слушателей из initialGroupStudents
         function loadDatabase() {
             try {
                 const savedData = localStorage.getItem(STORAGE_KEY);
@@ -630,6 +744,7 @@
         function resetDatabaseToDefault() {
             if (confirm('Вы уверены, что хотите сбросить все введённые оценки и посещаемость к исходному нулевому журналу?')) {
                 students = JSON.parse(JSON.stringify(initialGroupStudents));
+                students.forEach(student => ensureStudentFields(student));
                 students.sort((a, b) => a.name.localeCompare(b.name, 'ru'));
                 saveDatabase();
                 updateDashboardData();
@@ -693,7 +808,10 @@
             const searchBtn = document.getElementById('search-btn');
             const lockTag = document.getElementById('lock-status-tag');
 
-            searchInput.value = student.name;
+            const index = students.findIndex(s => s.id === student.id);
+            const numPrefix = index >= 0 ? `${index + 1}. ` : '';
+
+            searchInput.value = `${numPrefix}${student.name}`;
             searchInput.disabled = true;
             searchInput.readOnly = true;
             searchInput.classList.add('bg-slate-900', 'text-slate-300', 'cursor-not-allowed', 'select-none');
@@ -710,7 +828,6 @@
             location.reload();
         }
 
-        // Формула расчёта: Посещение (25%) + Активность (15%) + Кейс (20%) + Экзамен (40%) = 100%
         function calculateWeightedScore(attendance, activity, assignment, exam) {
             const attWeight = (attendance || 0) * 0.25;
             const actWeight = (activity || 0) * 0.15;
@@ -761,10 +878,8 @@
 
             if (matchedStudent) {
                 notFoundCard.classList.add('hidden');
-                
                 setLockedStudentId(matchedStudent.id);
                 lockSearchInputForStudent(matchedStudent);
-
                 displayStudentCard(matchedStudent);
                 showToast(`Профиль ${matchedStudent.name} зафиксирован на этом устройстве.`, 'success');
             } else {
@@ -779,8 +894,10 @@
             const resultCard = document.getElementById('student-result-card');
             const finalScore = calculateWeightedScore(student.attendance, student.activity, student.assignment, student.exam);
             const gradeInfo = getLetterGrade(finalScore);
+            const index = students.findIndex(s => s.id === student.id);
+            const numLabel = index >= 0 ? `№ ${index + 1} • ` : '';
 
-            document.getElementById('sr-name').textContent = student.name;
+            document.getElementById('sr-name').textContent = `${numLabel}${student.name}`;
             const letterBadge = document.getElementById('sr-letter');
             letterBadge.textContent = gradeInfo.letter;
             letterBadge.className = `text-2xl font-black px-3.5 py-1 rounded-xl text-white shadow-md bg-indigo-600`;
@@ -815,7 +932,6 @@
             if (personalAsgChart) personalAsgChart.destroy();
             if (personalExamChart) personalExamChart.destroy();
 
-            // 1. Attendance Bar Chart
             const attCtx = document.getElementById('attendanceBarChart').getContext('2d');
             document.getElementById('val-att-text').textContent = `${attendance}%`;
             personalAttChart = new Chart(attCtx, {
@@ -831,7 +947,6 @@
                 options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false }, ticks: { color: '#64748b', font: { size: 9 } } }, y: { min: 0, max: 100, grid: { color: '#1e293b' }, ticks: { display: false } } } }
             });
 
-            // 2. Activity Line Chart
             const actCtx = document.getElementById('activityLineChart').getContext('2d');
             document.getElementById('val-act-text').textContent = `${activity}/100`;
             const trendPoints = [
@@ -853,7 +968,6 @@
                 options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false }, ticks: { color: '#64748b', font: { size: 8 } } }, y: { min: 0, max: 100, grid: { color: '#1e293b' }, ticks: { display: false } } } }
             });
 
-            // 3. Case Bar Chart
             const asgCtx = document.getElementById('assignmentBarChart').getContext('2d');
             document.getElementById('val-asg-text').textContent = `${assignment}/100`;
             personalAsgChart = new Chart(asgCtx, {
@@ -869,7 +983,6 @@
                 options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false }, ticks: { color: '#64748b', font: { size: 9 } } }, y: { min: 0, max: 100, grid: { color: '#1e293b' }, ticks: { display: false } } } }
             });
 
-            // 4. Exam Gauge Chart
             const exCtx = document.getElementById('examGaugeChart').getContext('2d');
             document.getElementById('val-ex-text').textContent = `${exam}/100`;
             personalExamChart = new Chart(exCtx, {
@@ -881,14 +994,12 @@
                 options: { circumference: 180, rotation: 270, cutout: '80%', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { enabled: false } } }
             });
 
-            // 5. Final Progress Circle
             const circle = document.getElementById('finalScoreCircle');
             document.getElementById('finalCircleLetter').textContent = letter;
             document.getElementById('finalCircleScore').textContent = total.toFixed(1);
             circle.style.strokeDashoffset = 251.2 - (251.2 * total) / 100;
         }
 
-        /* ДВОЙНАЯ АНАЛИТИКА: ФАКТИЧЕСКИЙ ПРОФИЛЬ +  ЭТАЛОН ГАУССА ДЛЯ MBA */
         function renderBellCurveChart() {
             if (bellCurveChart) bellCurveChart.destroy();
 
@@ -1057,16 +1168,16 @@
             const tbody = document.getElementById('students-table-body');
             tbody.innerHTML = '';
             const query = filterQuery.toLowerCase().trim();
-            const filtered = students.filter(s => 
-                s.name.toLowerCase().includes(query) || 
-                (query === 'подсадка' && s.isTransfer)
-            );
 
-            filtered.forEach(student => {
+            students.forEach((student, idx) => {
                 ensureStudentFields(student);
+                const matches = student.name.toLowerCase().includes(query) || (query === 'подсадка' && student.isTransfer);
+                if (!matches) return;
+
                 const finalScore = calculateWeightedScore(student.attendance, student.activity, student.assignment, student.exam);
                 const gradeInfo = getLetterGrade(finalScore);
-                
+                const attendedHrs = countAttendedHours(student.sessionHours);
+
                 const transferBadge = student.isTransfer 
                     ? `<span class="ml-2 inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30 uppercase tracking-wider align-middle">Подсадка</span>` 
                     : '';
@@ -1074,6 +1185,7 @@
                 const row = document.createElement('tr');
                 row.className = "hover:bg-slate-900/60 transition-colors border-b border-slate-800/40";
                 row.innerHTML = `
+                    <td class="py-3.5 px-3 text-center font-mono text-xs font-bold text-slate-500">${idx + 1}</td>
                     <td class="py-3.5 px-4 font-medium text-slate-100">
                         <div class="flex flex-wrap items-center">
                             <span class="font-bold text-slate-200 leading-snug">${student.name}</span>
@@ -1081,8 +1193,9 @@
                         </div>
                     </td>
                     <td class="py-3 px-3">
-                        <button onclick="openAttendanceModal('${student.id}')" class="px-2 py-1.5 bg-slate-950 hover:bg-slate-900 border border-slate-800 hover:border-emerald-500/40 text-emerald-400 text-xs font-bold w-full rounded-lg transition-colors">
-                            <span>${student.attendance}%</span>
+                        <button onclick="openAttendanceModal('${student.id}')" class="px-2 py-1.5 bg-slate-950 hover:bg-slate-900 border border-slate-800 hover:border-emerald-500/40 text-emerald-400 text-xs font-bold w-full rounded-lg transition-colors leading-tight">
+                            <span class="block">${student.attendance}%</span>
+                            <span class="block text-[10px] text-slate-400 font-semibold">${formatHours(attendedHrs)}/${formatHours(TOTAL_ACADEMIC_HOURS)} ч.</span>
                         </button>
                     </td>
                     <td class="py-3 px-3"><input type="number" min="0" max="100" value="${student.activity}" onchange="updateStudentGrade('${student.id}', 'activity', this.value)" class="w-full text-center py-1 bg-slate-950 border border-slate-800 rounded-lg text-slate-100 text-sm font-semibold focus:border-blue-500 focus:outline-none"></td>
@@ -1162,13 +1275,12 @@
 
         function updateGroupChart() {
             if (!groupChart) return;
-            const sorted = [...students].sort((a, b) => a.name.localeCompare(b.name, 'ru'));
-            groupChart.data.labels = sorted.map(s => formatSurnameInitials(s.name));
-            groupChart.data.datasets[0].data = sorted.map(s => s.attendance);
-            groupChart.data.datasets[1].data = sorted.map(s => s.activity);
-            groupChart.data.datasets[2].data = sorted.map(s => s.assignment || 0);
-            groupChart.data.datasets[3].data = sorted.map(s => s.exam);
-            groupChart.data.datasets[4].data = sorted.map(s => calculateWeightedScore(s.attendance, s.activity, s.assignment, s.exam));
+            groupChart.data.labels = students.map((s, idx) => `${idx + 1}. ${formatSurnameInitials(s.name)}`);
+            groupChart.data.datasets[0].data = students.map(s => s.attendance);
+            groupChart.data.datasets[1].data = students.map(s => s.activity);
+            groupChart.data.datasets[2].data = students.map(s => s.assignment || 0);
+            groupChart.data.datasets[3].data = students.map(s => s.exam);
+            groupChart.data.datasets[4].data = students.map(s => calculateWeightedScore(s.attendance, s.activity, s.assignment, s.exam));
             groupChart.update();
         }
 
@@ -1188,63 +1300,124 @@
             ensureStudentFields(student);
             const grid = document.getElementById('student-att-list-grid');
             grid.innerHTML = '';
-            SCHEDULE_SESSIONS.forEach((session, idx) => {
-                const isAttended = student.attendanceHours[idx];
+            SCHEDULE_SESSIONS.forEach((session, dIdx) => {
+                const dayArr = student.sessionHours[dIdx] || [];
+                let dayAttended = 0;
+                session.slots.forEach((slot, sIdx) => {
+                    if (dayArr[sIdx]) dayAttended += slot.hours;
+                });
+                dayAttended = Math.round(dayAttended * 100) / 100;
+
                 const dateRow = document.createElement('div');
-                dateRow.className = "bg-slate-900/60 border border-slate-800/80 rounded-xl p-3 flex items-center justify-between text-xs";
+                dateRow.className = "bg-slate-900/60 border border-slate-800/80 rounded-xl p-3 space-y-2 text-xs";
+
+                const slotBadges = session.slots.map((slot, sIdx) => {
+                    const ok = Boolean(dayArr[sIdx]);
+                    return `<span class="px-2 py-0.5 rounded text-[10px] font-semibold ${ok ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' : 'bg-slate-950 text-slate-600 border border-slate-800'}">${slot.label}: ${ok ? '✓' : '—'}</span>`;
+                }).join('');
+
+                const isFull = Math.abs(dayAttended - session.dayHours) < 0.001;
                 dateRow.innerHTML = `
-                    <div>
-                        <span class="font-bold text-slate-300 block"><i class="fa-solid fa-calendar-day text-slate-500 mr-1.5"></i>${session.date}</span>
-                        <span class="text-[10px] text-slate-500">${session.type} • ${session.time} (${session.hours} ак.ч.)</span>
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <span class="font-bold text-slate-300 block"><i class="fa-solid fa-calendar-day text-slate-500 mr-1.5"></i>${session.date}</span>
+                            <span class="text-[10px] text-slate-500">${session.type} • ${session.time}</span>
+                        </div>
+                        <span class="px-2.5 py-1 rounded font-bold text-[10px] ${isFull ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' : (dayAttended > 0 ? 'bg-amber-500/10 text-amber-400 border border-amber-500/20' : 'bg-slate-950 text-slate-500 border border-slate-800')}">
+                            ${formatHours(dayAttended)} / ${formatHours(session.dayHours)} ч.
+                        </span>
                     </div>
-                    <span class="px-2.5 py-1 rounded font-semibold text-[10px] ${isAttended ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' : 'bg-slate-950 text-slate-600 border border-slate-800'}">
-                        ${isAttended ? 'Зачтено' : 'Пропуск'}
-                    </span>`;
+                    <div class="flex flex-wrap gap-1.5">${slotBadges}</div>`;
                 grid.appendChild(dateRow);
             });
         }
 
+        function updateModalSummary() {
+            const attended = countAttendedHours(tempSessionHours);
+            const pct = Math.round((attended / TOTAL_ACADEMIC_HOURS) * 100);
+            document.getElementById('att-modal-summary').textContent = `Отмечено: ${formatHours(attended)} / ${formatHours(TOTAL_ACADEMIC_HOURS)} ак. часов (${pct}%)`;
+        }
+
         function openAttendanceModal(studentId) {
             const student = students.find(s => s.id === studentId); if (!student) return;
-            activeEditingStudentId = studentId; ensureStudentFields(student);
-            tempAttendanceHours = [...student.attendanceHours];
+            activeEditingStudentId = studentId;
+            ensureStudentFields(student);
+            tempSessionHours = student.sessionHours.map(dayArr => [...dayArr]);
             document.getElementById('att-modal-student-name').textContent = student.name;
-            const grid = document.getElementById('attendance-dates-grid'); grid.innerHTML = '';
-            SCHEDULE_SESSIONS.forEach((session, idx) => {
+            updateModalSummary();
+
+            const grid = document.getElementById('attendance-dates-grid');
+            grid.innerHTML = '';
+
+            SCHEDULE_SESSIONS.forEach((session, dIdx) => {
                 const row = document.createElement('div');
-                row.className = "bg-slate-950/60 border border-slate-800 p-3 rounded-xl flex items-center justify-between";
+                row.className = "bg-slate-950/70 border border-slate-800 p-3 rounded-xl space-y-2";
+
+                const buttonsHtml = session.slots.map((slot, sIdx) => `
+                    <button type="button" onclick="toggleTempHour(${dIdx}, ${sIdx})" id="temp-chk-${dIdx}-${sIdx}" class="px-2.5 py-1.5 rounded-lg text-[10px] font-bold border transition-colors"></button>
+                `).join('');
+
                 row.innerHTML = `
-                    <div>
-                        <span class="text-xs font-bold text-slate-200 block">${session.date}</span>
-                        <span class="text-[10px] text-slate-500">${session.type} • ${session.time} (${session.hours} ак.ч.)</span>
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <span class="text-xs font-bold text-slate-200 block">${session.date}</span>
+                            <span class="text-[10px] text-slate-500">${session.type} • ${session.time} (${formatHours(session.dayHours)} ак.ч.)</span>
+                        </div>
+                        <button type="button" onclick="setDayTempHours(${dIdx}, true)" class="px-2 py-1 bg-slate-900 hover:bg-emerald-500/15 text-slate-400 hover:text-emerald-400 border border-slate-800 rounded text-[10px] font-bold">Весь день</button>
                     </div>
-                    <button onclick="toggleTempHour(${idx})" id="temp-chk-${idx}" class="px-3 py-1.5 rounded-lg text-[10px] font-bold border transition-colors"></button>`;
-                grid.appendChild(row); updateTempHourButtonUI(idx);
+                    <div class="flex flex-wrap gap-2" id="day-hours-${dIdx}">${buttonsHtml}</div>`;
+                grid.appendChild(row);
+
+                for (let sIdx = 0; sIdx < session.slots.length; sIdx++) {
+                    updateTempHourButtonUI(dIdx, sIdx);
+                }
             });
-            const modal = document.getElementById('attendance-modal'); modal.classList.remove('hidden');
+
+            const modal = document.getElementById('attendance-modal');
+            modal.classList.remove('hidden');
             setTimeout(() => { modal.classList.remove('opacity-0'); }, 10);
         }
 
         function closeAttendanceModal() {
-            const modal = document.getElementById('attendance-modal'); modal.classList.add('opacity-0');
+            const modal = document.getElementById('attendance-modal');
+            modal.classList.add('opacity-0');
             setTimeout(() => { modal.classList.add('hidden'); }, 200);
         }
 
         function setAllTempHours(status) {
-            tempAttendanceHours = tempAttendanceHours.map(() => status);
-            SCHEDULE_SESSIONS.forEach((_, idx) => updateTempHourButtonUI(idx));
+            tempSessionHours = tempSessionHours.map(dayArr => dayArr.map(() => status));
+            SCHEDULE_SESSIONS.forEach((s, dIdx) => {
+                for (let sIdx = 0; sIdx < s.slots.length; sIdx++) updateTempHourButtonUI(dIdx, sIdx);
+            });
+            updateModalSummary();
         }
 
-        function toggleTempHour(idx) { tempAttendanceHours[idx] = !tempAttendanceHours[idx]; updateTempHourButtonUI(idx); }
+        function setDayTempHours(dIdx, status) {
+            if (!tempSessionHours[dIdx]) return;
+            tempSessionHours[dIdx] = tempSessionHours[dIdx].map(() => status);
+            for (let sIdx = 0; sIdx < SCHEDULE_SESSIONS[dIdx].slots.length; sIdx++) {
+                updateTempHourButtonUI(dIdx, sIdx);
+            }
+            updateModalSummary();
+        }
 
-        function updateTempHourButtonUI(idx) {
-            const btn = document.getElementById(`temp-chk-${idx}`); if (!btn) return;
-            if (tempAttendanceHours[idx]) {
-                btn.className = "px-3 py-1.5 rounded-lg text-[10px] font-bold bg-emerald-500/10 border-emerald-500/30 text-emerald-400 border";
-                btn.innerHTML = `<i class="fa-solid fa-check mr-1"></i>Присутствует`;
+        function toggleTempHour(dIdx, sIdx) {
+            tempSessionHours[dIdx][sIdx] = !tempSessionHours[dIdx][sIdx];
+            updateTempHourButtonUI(dIdx, sIdx);
+            updateModalSummary();
+        }
+
+        function updateTempHourButtonUI(dIdx, sIdx) {
+            const btn = document.getElementById(`temp-chk-${dIdx}-${sIdx}`);
+            if (!btn) return;
+            const active = Boolean(tempSessionHours[dIdx]?.[sIdx]);
+            const label = SCHEDULE_SESSIONS[dIdx].slots[sIdx].label;
+            if (active) {
+                btn.className = "px-2.5 py-1.5 rounded-lg text-[10px] font-bold bg-emerald-500/15 border-emerald-500/40 text-emerald-400 border";
+                btn.innerHTML = `<i class="fa-solid fa-check mr-1"></i>${label}`;
             } else {
-                btn.className = "px-3 py-1.5 rounded-lg text-[10px] font-bold bg-slate-900 border-slate-800 text-slate-500 border";
-                btn.innerHTML = `Отсутствует`;
+                btn.className = "px-2.5 py-1.5 rounded-lg text-[10px] font-bold bg-slate-900 border-slate-800 text-slate-500 border";
+                btn.innerHTML = `${label}`;
             }
         }
 
@@ -1252,11 +1425,13 @@
             if (!activeEditingStudentId) return;
             const student = students.find(s => s.id === activeEditingStudentId);
             if (student) {
-                student.attendanceHours = [...tempAttendanceHours];
-                student.attendance = calculateAttendancePercent(student.attendanceHours);
+                student.sessionHours = tempSessionHours.map(dayArr => [...dayArr]);
+                student.attendance = calculateAttendancePercent(student.sessionHours);
+                const attended = countAttendedHours(student.sessionHours);
                 saveDatabase();
-                updateDashboardData(); closeAttendanceModal();
-                showToast(`Посещаемость сохранена (${student.attendance}%).`, 'success');
+                updateDashboardData();
+                closeAttendanceModal();
+                showToast(`Сохранено: ${formatHours(attended)}/${formatHours(TOTAL_ACADEMIC_HOURS)} ч. (${student.attendance}%).`, 'success');
             }
         }
 
@@ -1270,9 +1445,11 @@
                 attendance: attVal,
                 activity: Math.max(0, Math.min(100, parseInt(document.getElementById('add-student-activity').value) || 0)),
                 assignment: Math.max(0, Math.min(100, parseInt(document.getElementById('add-student-assignment').value) || 0)),
-                exam: Math.max(0, Math.min(100, parseInt(document.getElementById('add-student-exam').value) || 0))
+                exam: Math.max(0, Math.min(100, parseInt(document.getElementById('add-student-exam').value) || 0)),
+                sessionHours: createEmptySessionHours()
             };
-            ensureStudentFields(newStudent); students.push(newStudent);
+            ensureStudentFields(newStudent);
+            students.push(newStudent);
             students.sort((a, b) => a.name.localeCompare(b.name, 'ru'));
             saveDatabase();
             updateDashboardData(); 
@@ -1300,11 +1477,13 @@
         }
 
         function exportToCSV() {
-            let csvContent = "\uFEFFФ.И.О. Слушателя;Статус;Посещение (25%);Активность (15%);Кейс (20%);Экзамен (40%);Итог;Грейд\n";
-            students.forEach(s => {
+            let csvContent = "\uFEFF№;Ф.И.О. Слушателя;Статус;Часов посещено;Посещение (25%);Активность (15%);Кейс (20%);Экзамен (40%);Итог;Грейд\n";
+            students.forEach((s, idx) => {
+                ensureStudentFields(s);
                 const final = calculateWeightedScore(s.attendance, s.activity, s.assignment, s.exam);
                 const status = s.isTransfer ? 'Подсадка' : 'Основной состав';
-                csvContent += `"${s.name}";"${status}";${s.attendance};${s.activity};${s.assignment || 0};${s.exam};${final};${getLetterGrade(final).letter}\n`;
+                const hrs = countAttendedHours(s.sessionHours);
+                csvContent += `${idx + 1};"${s.name}";"${status}";"${formatHours(hrs)}/${formatHours(TOTAL_ACADEMIC_HOURS)}";${s.attendance};${s.activity};${s.assignment || 0};${s.exam};${final};${getLetterGrade(final).letter}\n`;
             });
             const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
             const link = document.createElement("a");
