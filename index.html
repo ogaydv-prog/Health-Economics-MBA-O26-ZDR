@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Экономика здравоохранения | Graduate School of Business AlmaU 2026</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #333333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 14px 20px 10px;
+            position: relative;
+        }
+
+        /* Переключатель языков в правом верхнем углу */
+        .top-right-lang {
+            position: absolute;
+            top: 16px;
+            right: 28px;
+            display: inline-flex;
+            background: #f4f7fb;
+            padding: 3px;
+            border-radius: 9px;
+            border: 1px solid #dce5f2;
+            z-index: 100;
+        }
+
+        .lang-btn {
+            border: none;
+            background: transparent;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #526480;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .lang-btn.active {
+            background: #00338D;
+            color: #ffffff;
+            box-shadow: 0 2px 5px rgba(0, 51, 141, 0.2);
+        }
+
+        .lang-btn:hover:not(.active) {
+            color: #00338D;
+        }
+
+        /* Шапка с логотипом GSB по центру */
+        .header-container {
+            width: 100%;
+            max-width: 1300px;
+            text-align: center;
+            margin-top: 2px;
+            margin-bottom: 18px;
+            padding-bottom: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Тонкая серо-голубая линия-разделитель под шапкой */
+        .header-container::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(520px, 90%);
+            height: 1.5px;
+            background: #c3d1e6;
+        }
+
+        .gsb-header-logo {
+            height: 56px;
+            width: auto;
+            max-width: 260px;
+            object-fit: contain;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        h1 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #C8102E;
+            margin-bottom: 5px;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            font-size: 13.5px;
+            color: #555555;
+            max-width: 760px;
+            line-height: 1.4;
+            margin: 0 auto;
+        }
+
+        /* 12 карточек: строго 2 ряда по 6 карточек */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 199px));
+            gap: clamp(12px, 1.2vw, 16px);
+            max-width: 1300px;
+            width: 100%;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .course-card {
+            display: block;
+            width: 100%;
+            aspect-ratio: 221 / 293;
+            text-decoration: none;
+            background: #ffffff;
+            border: 2px solid #00338D;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 14px rgba(0, 51, 141, 0.10);
+            cursor: pointer;
+            transition: all 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .course-card img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: fill;
+            transition: transform 0.28s ease, filter 0.28s ease;
+        }
+
+        .course-card:hover {
+            transform: translateY(-8px) scale(1.045);
+            border-width: 4px;
+            border-color: #00338D;
+            box-shadow: 0 18px 36px rgba(0, 51, 141, 0.28), 0 0 0 4px rgba(0, 51, 141, 0.14);
+        }
+
+        .course-card:hover img {
+            transform: scale(1.02);
+            filter: brightness(1.04) contrast(1.02);
+        }
+
+        footer {
+            margin-top: auto;
+            font-size: 12px;
+            color: #9ca5b5;
+            padding-top: 8px;
+            padding-bottom: 4px;
+            text-align: center;
+            line-height: 1.35;
+            width: 100%;
+            letter-spacing: 0.2px;
+        }
+
+        /* Полноэкранный просмотрщик (пригодится, когда добавите ссылки) */
+        .course-viewer {
+            position: fixed;
+            inset: 0;
+            background: #ffffff;
+            z-index: 9999;
+            display: none;
+        }
+
+        .course-viewer.open {
+            display: block;
+        }
+
+        .logo-back-hotspot {
+            position: fixed;
+            top: 12px;
+            left: 14px;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: transparent;
+            border: none;
+            outline: none;
+            box-shadow: none;
+            cursor: pointer;
+            z-index: 10000;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .viewer-frame {
+            width: 100%;
+            height: 100vh;
+            border: none;
+            display: block;
+            background: #ffffff;
+        }
+
+        /* АДАПТАЦИЯ ПОД ЭКРАНЫ РАЗНОЙ ШИРИНЫ */
+        @media (max-width: 960px) {
+            .top-bar-mobile {
+                display: flex;
+                justify-content: flex-end;
+                align-items: center;
+                width: 100%;
+                margin-bottom: 10px;
+            }
+            .top-right-lang {
+                position: static;
+            }
+        }
+
+        @media (max-width: 740px) {
+            body {
+                padding: 14px 12px;
+            }
+
+            .gsb-header-logo {
+                height: 48px;
+                margin-bottom: 10px;
+            }
+
+            h1 {
+                font-size: clamp(18px, 5.2vw, 22px);
+                margin-bottom: 6px;
+            }
+
+            .subtitle {
+                font-size: 13px;
+                padding: 0 6px;
+            }
+
+            .courses-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 14px;
+                max-width: 414px;
+                margin-bottom: 20px;
+            }
+
+            .course-card {
+                width: 100%;
+                height: auto;
+                aspect-ratio: 221 / 293;
+                border-radius: 14px;
+            }
+
+            .logo-back-hotspot {
+                top: 10px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 64px;
+                height: 64px;
+            }
+
+            footer {
+                font-size: 11.5px;
+                padding-top: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar-mobile">
+        <div class="top-right-lang" role="group" aria-label="Language switcher">
+            <button type="button" class="lang-btn" data-lang="kz">ҚАЗ</button>
+            <button type="button" class="lang-btn active" data-lang="ru">РУС</button>
+            <button type="button" class="lang-btn" data-lang="en">ENG</button>
+        </div>
+    </div>
+
+    <header class="header-container">
+        <img src="gsb.png" alt="Graduate School of Business AlmaU" class="gsb-header-logo">
+        <h1 data-i18n="pageTitle">ЭКОНОМИКА ЗДРАВООХРАНЕНИЯ</h1>
+        <p class="subtitle" data-i18n="subtitle">
+            Интерактивный образовательный портал: силлабус, учебные модули и материалы курса
+        </p>
+    </header>
+
+    <!-- 12 карточек: 2 ряда по 6 -->
+    <main class="courses-grid">
+        <!-- Ряд 1 -->
+        <a href="#" class="course-card" title="Syllabus" onclick="openCourse(event, this)">
+            <img src="pic-sill.png" alt="Syllabus">
+        </a>
+
+        <a href="#" class="course-card" title="Тема 1" onclick="openCourse(event, this)">
+            <img src="pic-topic1.png" alt="Тема 1">
+        </a>
+
+        <a href="#" class="course-card" title="Тема 2" onclick="openCourse(event, this)">
+            <img src="pic-topic2.png" alt="Тема 2">
+        </a>
+
+        <a href="#" class="course-card" title="Тема 3" onclick="openCourse(event, this)">
+            <img src="pic-topic3.png" alt="Тема 3">
+        </a>
+
+        <a href="#" class="course-card" title="Тема 4" onclick="openCourse(event, this)">
+            <img src="pic-topic4.png" alt="Тема 4">
+        </a>
+
+        <a href="#" class="course-card" title="Тема 5" onclick="openCourse(event, this)">
+            <img src="pic-topic5.png" alt="Тема 5">
+        </a>
+
+        <!-- Ряд 2 -->
+        <a href="#" class="course-card" title="Тема 6" onclick="openCourse(event, this)">
+            <img src="pic-topic6.png" alt="Тема 6">
+        </a>
+
+        <a href="#" class="course-card" title="Тема 7" onclick="openCourse(event, this)">
+            <img src="pic-topic7.png" alt="Тема 7">
+        </a>
+
+        <a href="#" class="course-card" title="Тема 8" onclick="openCourse(event, this)">
+            <img src="pic-topic8.png" alt="Тема 8">
+        </a>
+
+        <a href="#" class="course-card" title="Reading / Литература" onclick="openCourse(event, this)">
+            <img src="pic-reading.png" alt="Reading">
+        </a>
+
+        <a href="#" class="course-card" title="Exam / Экзамен" onclick="openCourse(event, this)">
+            <img src="pic-exam.png" alt="Exam">
+        </a>
+
+        <a href="#" class="course-card" title="Grading / Оценивание" onclick="openCourse(event, this)">
+            <img src="pic-grade.png" alt="Grading">
+        </a>
+    </main>
+
+    <footer>
+        <p data-i18n="footerText">Graduate School of Business | AlmaU 2026</p>
+    </footer>
+
+    <!-- Полноэкранный просмотрщик -->
+    <div id="courseViewer" class="course-viewer" aria-hidden="true">
+        <button type="button" id="logoBackBtn" class="logo-back-hotspot" onclick="closeCourse()" title="← На главную" aria-label="На главную"></button>
+        <iframe id="viewerFrame" class="viewer-frame" src="about:blank" title="Course Module"></iframe>
+    </div>
+
+    <script>
+        const translations = {
+            ru: {
+                pageTitle: "ЭКОНОМИКА ЗДРАВООХРАНЕНИЯ",
+                subtitle: "Интерактивный образовательный портал: силлабус, учебные модули и материалы курса",
+                footerText: "Graduate School of Business | AlmaU 2026",
+                toCoursesTitle: "← На главную"
+            },
+            kz: {
+                pageTitle: "ДЕНСАУЛЫҚ САҚТАУ ЭКОНОМИКАСЫ",
+                subtitle: "Интерактивті білім беру порталы: силлабус, оқу модульдері және курс материалдары",
+                footerText: "Graduate School of Business | AlmaU 2026",
+                toCoursesTitle: "← Басты бетке"
+            },
+            en: {
+                pageTitle: "HEALTHCARE ECONOMICS",
+                subtitle: "Interactive educational portal: syllabus, learning modules, and course materials",
+                footerText: "Graduate School of Business | AlmaU 2026",
+                toCoursesTitle: "← Back to portal"
+            }
+        };
+
+        function setLanguage(lang) {
+            document.documentElement.lang = lang === 'kz' ? 'kk' : lang;
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.lang === lang);
+            });
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    el.innerHTML = translations[lang][key];
+                }
+            });
+            const logoBtn = document.getElementById('logoBackBtn');
+            if (logoBtn && translations[lang]) {
+                logoBtn.title = translations[lang].toCoursesTitle;
+            }
+        }
+
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
+        });
+
+        function openCourse(e, link) {
+            e.preventDefault();
+            const url = link.getAttribute('href');
+            // Если ссылка пока заглушка (#), ничего не открываем
+            if (!url || url === '#') return;
+
+            document.getElementById('viewerFrame').src = url;
+            document.getElementById('courseViewer').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCourse() {
+            document.getElementById('courseViewer').classList.remove('open');
+            document.getElementById('viewerFrame').src = 'about:blank';
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeCourse();
+        });
+    </script>
+
+</body>
+</html>
