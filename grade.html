@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Высшая школа бизнеса ALMAU — Экономика в здравоохранении (MBA-О26-ЗДР)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js for analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #0f172a; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #475569; }
+        .fade-enter { opacity: 0; transform: translateY(12px); }
+        .fade-enter-active { opacity: 1; transform: translateY(0); transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+        #finalScoreCircle { transition: stroke-dashoffset 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between selection:bg-indigo-500 selection:text-white">
+
+    <!-- Header with ALMAU branding -->
+    <header class="bg-slate-900 text-white border-b border-slate-800 shadow-xl sticky top-0 z-40 backdrop-blur-md bg-opacity-95">
+        <div class="max-w-[1600px] mx-auto px-4 py-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center space-x-4">
+                <div class="p-1.5 bg-slate-900 rounded-xl border border-slate-800 shadow-lg shadow-indigo-500/10 flex items-center justify-center">
+                    <img src="gsb.png" alt="Логотип ВШБ ALMAU" class="h-10 w-auto object-contain block" onerror="this.style.display='none'">
+                </div>
+                <div>
+                    <span class="text-xs font-bold tracking-widest text-indigo-400 uppercase">Экономика в здравоохранении — Группа MBA-О26-ЗДР</span>
+                    <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight bg-gradient-to-r from-white via-slate-100 to-indigo-200 bg-clip-text text-transparent">Высшая школа бизнеса ALMAU</h1>
+                </div>
+            </div>
+            
+            <div class="flex items-center space-x-3">
+                <div id="mode-badge" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 flex items-center space-x-1.5">
+                    <span class="h-2 w-2 bg-indigo-400 rounded-full animate-pulse"></span>
+                    <span>Режим Слушателя</span>
+                </div>
+                
+                <button id="auth-action-btn" onclick="openAuthModal()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-xs sm:text-sm font-semibold transition-all border border-slate-700 hover:border-slate-600 flex items-center space-x-2">
+                    <i class="fa-solid fa-user-tie text-indigo-400"></i>
+                    <span id="auth-btn-text">Панель преподавателя</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Dynamic Area -->
+    <main class="flex-grow max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- ================= STUDENT VIEW ================= -->
+        <div id="student-view" class="space-y-8 block">
+            <div class="max-w-2xl mx-auto text-center space-y-4 py-6">
+                <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight bg-gradient-to-r from-white via-indigo-200 to-slate-400 bg-clip-text text-transparent">
+                    Личный кабинет успеваемости слушателя (MBA-О26-ЗДР)
+                </h2>
+                <p class="text-sm sm:text-base text-slate-400">
+                    Введите вашу Фамилию для просмотра успеваемости. При первом входе ваш профиль навсегда фиксируется на данном устройстве — просмотр других слушателей невозможен.
+                </p>
+            </div>
+
+            <!-- Student Search Card -->
+            <div class="max-w-xl mx-auto bg-slate-900 p-6 rounded-2xl border border-slate-800 shadow-2xl relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-1.5 h-full bg-indigo-500"></div>
+                <div class="space-y-4">
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400">Ф.И.О. Слушателя</label>
+                            <span id="lock-status-tag" class="text-[10px] text-amber-400 font-semibold flex items-center gap-1 hidden">
+                                <i class="fa-solid fa-lock text-amber-400"></i> Профиль зафиксирован за этим устройством
+                            </span>
+                        </div>
+                        <div class="relative">
+                            <i class="fa-solid fa-user absolute left-4 top-3.5 text-slate-500"></i>
+                            <input type="text" id="student-search-input" value="" autocomplete="off" onkeydown="handleSearchKeyDown(event)" placeholder="Введите вашу фамилию..." 
+                                class="w-full pl-11 pr-36 py-3 bg-slate-950 border border-slate-800 rounded-xl text-slate-100 placeholder-slate-600 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all">
+                            <button id="search-btn" onclick="searchStudentGrade()" class="absolute right-2 top-2 px-4 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-lg transition-colors shadow-sm">
+                                Найти
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Student Result Presentation Card -->
+            <div id="student-result-card" class="max-w-4xl mx-auto bg-slate-900 rounded-2xl border border-slate-800 shadow-2xl overflow-hidden hidden">
+                <div class="bg-gradient-to-r from-indigo-950/40 to-slate-900 px-6 py-5 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-[10px] font-bold bg-indigo-900/50 text-indigo-300 px-2.5 py-1 rounded-full border border-indigo-800/30 uppercase tracking-wider">Слушатель курса MBA-О26-ЗДР</span>
+                        <h3 id="sr-name" class="text-xl font-extrabold text-white mt-1.5">ФИО слушателя</h3>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-xs text-slate-400 block font-medium">Итоговая оценка</span>
+                        <div class="flex items-center justify-end space-x-2.5 mt-1">
+                            <span id="sr-letter" class="text-2xl font-black bg-indigo-600 px-3 py-1 rounded-xl text-white shadow-md">-</span>
+                            <span id="sr-total-score" class="text-3xl font-extrabold text-slate-100">0.0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dashboard Graphs Grid (5 widgets: 4 criteria + final circle) -->
+                <div class="p-6 border-b border-slate-800 bg-slate-950/30">
+                    <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-6 flex items-center gap-2">
+                        <i class="fa-solid fa-chart-line text-indigo-400"></i>
+                        Интерактивная карта успеваемости по критериям
+                    </h4>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                        <!-- Widget 1: Attendance (25%) -->
+                        <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 flex flex-col items-center">
+                            <span class="text-[10px] font-bold text-emerald-400 uppercase tracking-wider mb-2 flex items-center gap-1">
+                                <i class="fa-solid fa-calendar-check"></i> Посещение (25%)
+                            </span>
+                            <div class="relative w-full h-24 flex items-center justify-center">
+                                <canvas id="attendanceBarChart"></canvas>
+                            </div>
+                            <div class="text-sm font-bold text-emerald-400 mt-2" id="val-att-text">0%</div>
+                        </div>
+
+                        <!-- Widget 2: Activity (15%) -->
+                        <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 flex flex-col items-center">
+                            <span class="text-[10px] font-bold text-blue-400 uppercase tracking-wider mb-2 flex items-center gap-1">
+                                <i class="fa-solid fa-bolt"></i> Активность (15%)
+                            </span>
+                            <div class="relative w-full h-24 flex items-center justify-center">
+                                <canvas id="activityLineChart"></canvas>
+                            </div>
+                            <div class="text-sm font-bold text-blue-400 mt-2" id="val-act-text">0/100</div>
+                        </div>
+
+                        <!-- Widget 3: Case (20%) -->
+                        <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 flex flex-col items-center">
+                            <span class="text-[10px] font-bold text-amber-400 uppercase tracking-wider mb-2 flex items-center gap-1">
+                                <i class="fa-solid fa-briefcase"></i> Кейс (20%)
+                            </span>
+                            <div class="relative w-full h-24 flex items-center justify-center">
+                                <canvas id="assignmentBarChart"></canvas>
+                            </div>
+                            <div class="text-sm font-bold text-amber-400 mt-2" id="val-asg-text">0/100</div>
+                        </div>
+
+                        <!-- Widget 4: Exam (40%) -->
+                        <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 flex flex-col items-center">
+                            <span class="text-[10px] font-bold text-rose-400 uppercase tracking-wider mb-2 flex items-center gap-1">
+                                <i class="fa-solid fa-gauge-high"></i> Экзамен (40%)
+                            </span>
+                            <div class="relative w-full h-24 flex items-center justify-center">
+                                <canvas id="examGaugeChart"></canvas>
+                            </div>
+                            <div class="text-sm font-bold text-rose-400 mt-2" id="val-ex-text">0/100</div>
+                        </div>
+
+                        <!-- Widget 5: Final Progress -->
+                        <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 flex flex-col items-center justify-center relative overflow-hidden sm:col-span-2 lg:col-span-1">
+                            <span class="text-[10px] font-bold text-violet-400 uppercase tracking-wider mb-2 flex items-center gap-1">
+                                <i class="fa-solid fa-circle-nodes"></i> Итог (100%)
+                            </span>
+                            <div class="relative w-24 h-24 flex items-center justify-center">
+                                <svg class="w-full h-full transform -rotate-90">
+                                    <circle cx="48" cy="48" r="40" stroke="currentColor" stroke-width="6" class="text-slate-800" fill="transparent" />
+                                    <circle cx="48" cy="48" r="40" stroke="currentColor" stroke-width="8" class="text-violet-500 drop-shadow-[0_0_6px_rgba(139,92,246,0.6)]" fill="transparent" stroke-dasharray="251.2" stroke-dashoffset="251.2" id="finalScoreCircle" stroke-linecap="round" />
+                                </svg>
+                                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                    <span class="text-xl font-black text-white" id="finalCircleLetter">-</span>
+                                    <span class="text-[10px] text-slate-400 font-semibold" id="finalCircleScore">0.0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Four grade breakdown columns -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-800 border-b border-slate-800 bg-slate-900/20">
+                    <div class="p-5 text-center space-y-1.5">
+                        <div class="inline-flex h-9 w-9 bg-emerald-500/10 text-emerald-400 rounded-xl items-center justify-center text-base">
+                            <i class="fa-solid fa-calendar-check"></i>
+                        </div>
+                        <h4 class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Посещение</h4>
+                        <div class="text-xl font-bold text-emerald-400" id="sr-val-attendance">0 / 100</div>
+                        <p class="text-[10px] text-slate-500">Вес в оценке: <strong class="text-emerald-400">25%</strong></p>
+                    </div>
+
+                    <div class="p-5 text-center space-y-1.5">
+                        <div class="inline-flex h-9 w-9 bg-blue-500/10 text-blue-400 rounded-xl items-center justify-center text-base">
+                            <i class="fa-solid fa-comments"></i>
+                        </div>
+                        <h4 class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Активность</h4>
+                        <div class="text-xl font-bold text-blue-400" id="sr-val-activity">0 / 100</div>
+                        <p class="text-[10px] text-slate-500">Вес в оценке: <strong class="text-blue-400">15%</strong></p>
+                    </div>
+
+                    <div class="p-5 text-center space-y-1.5">
+                        <div class="inline-flex h-9 w-9 bg-amber-500/10 text-amber-400 rounded-xl items-center justify-center text-base">
+                            <i class="fa-solid fa-briefcase"></i>
+                        </div>
+                        <h4 class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Кейс</h4>
+                        <div class="text-xl font-bold text-amber-400" id="sr-val-assignment">0 / 100</div>
+                        <p class="text-[10px] text-slate-500">Вес в оценке: <strong class="text-amber-400">20%</strong></p>
+                    </div>
+
+                    <div class="p-5 text-center space-y-1.5">
+                        <div class="inline-flex h-9 w-9 bg-rose-500/10 text-rose-400 rounded-xl items-center justify-center text-base">
+                            <i class="fa-solid fa-file-pen"></i>
+                        </div>
+                        <h4 class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Экзамен</h4>
+                        <div class="text-xl font-bold text-rose-400" id="sr-val-exam">0 / 100</div>
+                        <p class="text-[10px] text-slate-500">Вес в оценке: <strong class="text-rose-400">40%</strong></p>
+                    </div>
+                </div>
+
+                <!-- Attendance Breakdown Details for Student -->
+                <div class="p-6 border-b border-slate-800 bg-slate-950/20">
+                    <button onclick="toggleStudentAttDetails()" class="w-full flex items-center justify-between text-xs font-bold text-slate-400 uppercase tracking-wider hover:text-slate-200 transition-colors">
+                        <span class="flex items-center gap-2">
+                            <i class="fa-solid fa-list-check text-emerald-400"></i>
+                            Детализация посещений по дням занятий (7 занятий / 20 ак. часов)
+                        </span>
+                        <span id="student-att-toggle-icon" class="text-[10px] bg-slate-800 px-2.5 py-1 rounded border border-slate-700 transition-all">Развернуть ▾</span>
+                    </button>
+                    <div id="student-att-details" class="hidden mt-4 pt-4 border-t border-slate-800/60">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="student-att-list-grid"></div>
+                    </div>
+                </div>
+
+                <!-- Bottom informational box -->
+                <div class="bg-indigo-950/20 px-6 py-4 flex items-start space-x-3">
+                    <i class="fa-solid fa-shield-halved text-indigo-400 text-lg mt-0.5"></i>
+                    <div>
+                        <h5 class="text-xs font-bold text-slate-300">Защита конфиденциальности</h5>
+                        <p class="text-[11px] text-slate-400 mt-0.5 leading-relaxed">
+                            Ваш профиль жёстко привязан к этому устройству после первого входа. Повторный ввод другой фамилии и просмотр оценок других слушателей заблокированы.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Student Not Found Helper State -->
+            <div id="student-not-found" class="max-w-xl mx-auto bg-rose-950/10 border border-rose-900/30 p-5 rounded-2xl text-center hidden">
+                <i class="fa-solid fa-user-slash text-rose-500 text-2xl mb-2.5"></i>
+                <h4 class="text-sm font-bold text-rose-400">Слушатель не найден</h4>
+                <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                    Проверьте написание фамилии. Попробуйте написать только фамилию (например, <strong class="text-slate-300">Абибулаев</strong> или <strong class="text-slate-300">Сорокин</strong>).
+                </p>
+            </div>
+        </div>
+
+        <!-- ================= TEACHER WORKSPACE VIEW (ADMIN PANEL) ================= -->
+        <div id="teacher-view" class="space-y-8 hidden">
+            <!-- Statistics Overview Widgets -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="bg-slate-900 p-5 rounded-2xl border border-slate-800 flex items-center justify-between shadow-lg">
+                    <div>
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Всего слушателей</p>
+                        <h3 class="text-3xl font-extrabold text-white mt-1" id="stat-total-students">0</h3>
+                    </div>
+                    <div class="h-12 w-12 bg-indigo-500/10 text-indigo-400 rounded-xl flex items-center justify-center text-xl border border-indigo-500/20">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                </div>
+                <div class="bg-slate-900 p-5 rounded-2xl border border-slate-800 flex items-center justify-between shadow-lg">
+                    <div>
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Средний балл группы</p>
+                        <div class="flex items-baseline space-x-1.5 mt-1">
+                            <h3 class="text-3xl font-extrabold text-white" id="stat-average-grade">0.0</h3>
+                            <span class="text-xs font-bold text-indigo-400" id="stat-average-letter">-</span>
+                        </div>
+                    </div>
+                    <div class="h-12 w-12 bg-emerald-500/10 text-emerald-400 rounded-xl flex items-center justify-center text-xl border border-emerald-500/20">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                </div>
+                <div class="bg-slate-900 p-5 rounded-2xl border border-slate-800 flex items-center justify-between shadow-lg">
+                    <div>
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Успеваемость (>=50)</p>
+                        <h3 class="text-3xl font-extrabold text-white mt-1" id="stat-pass-rate">0%</h3>
+                    </div>
+                    <div class="h-12 w-12 bg-blue-500/10 text-blue-400 rounded-xl flex items-center justify-center text-xl border border-blue-500/20">
+                        <i class="fa-solid fa-user-check"></i>
+                    </div>
+                </div>
+                <div class="bg-slate-900 p-5 rounded-2xl border border-slate-800 flex items-center justify-between shadow-lg">
+                    <div>
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Лучший результат</p>
+                        <h3 class="text-sm font-bold text-violet-400 mt-2" id="stat-best-student">—</h3>
+                    </div>
+                    <div class="h-12 w-12 bg-violet-500/10 text-violet-400 rounded-xl flex items-center justify-center text-xl border border-violet-500/20 shrink-0">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BELL CURVE (NORMAL DISTRIBUTION) CHART WIDGET -->
+            <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800 shadow-2xl space-y-4">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-slate-800 pb-4">
+                    <div>
+                        <h3 class="text-base font-extrabold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-chart-area text-indigo-400"></i>
+                            Кривая нормального распределения итоговых баллов (Bell Curve / Кривая Гаусса)
+                        </h3>
+                        <p class="text-xs text-slate-400 mt-0.5">
+                            Сравнение фактического распределения итоговых оценок группы с теоретической кривой Гаусса
+                        </p>
+                    </div>
+                    <div class="flex items-center space-x-3 text-xs bg-slate-950 px-3.5 py-1.5 rounded-xl border border-slate-800 font-mono">
+                        <span class="text-indigo-400 font-bold">μ (Среднее): <span id="bell-mean-val" class="text-white">0.0</span></span>
+                        <span class="text-violet-400 font-bold">σ (Отклонение): <span id="bell-std-val" class="text-white">0.0</span></span>
+                    </div>
+                </div>
+                <div class="relative w-full h-64">
+                    <canvas id="bellCurveCanvas"></canvas>
+                </div>
+            </div>
+
+            <!-- Group Performance Analysis Row -->
+            <div class="bg-slate-900 rounded-2xl border border-slate-800 p-6 shadow-2xl">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h3 class="text-base font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-chart-column text-indigo-400"></i>
+                            Визуальный анализ группы MBA-О26-ЗДР по компонентам
+                        </h3>
+                    </div>
+                </div>
+                <div class="relative w-full h-80">
+                    <canvas id="groupPerformanceChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Main Interactive Table Grid & Inputs -->
+            <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+                <div class="xl:col-span-9 flex flex-col space-y-6">
+                    <div class="bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden flex flex-col shadow-2xl">
+                        <div class="p-5 border-b border-slate-800 bg-slate-900/50 flex flex-col sm:flex-row justify-between items-center gap-4">
+                            <div class="relative w-full sm:w-72">
+                                <i class="fa-solid fa-magnifying-glass absolute left-3 top-3.5 text-slate-500"></i>
+                                <input type="text" id="teacher-search-input" placeholder="Поиск слушателя..." 
+                                    class="w-full pl-9 pr-4 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button onclick="exportToCSV()" class="px-3.5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-semibold shadow-md flex items-center space-x-1.5">
+                                    <i class="fa-solid fa-file-excel"></i>
+                                    <span>Экспорт CSV</span>
+                                </button>
+                                <button onclick="resetDatabaseToDefault()" class="px-3.5 py-2.5 bg-rose-950/60 hover:bg-rose-900/80 text-rose-300 rounded-xl text-xs font-semibold border border-rose-800/50 flex items-center space-x-1.5" title="Сбросить все оценки к исходному состоянию">
+                                    <i class="fa-solid fa-rotate-left"></i>
+                                    <span>Сброс оценок</span>
+                                </button>
+                                <button onclick="clearDeviceLock()" class="px-3.5 py-2.5 bg-amber-600/30 hover:bg-amber-600/50 text-amber-300 rounded-xl text-xs font-semibold border border-amber-500/30 flex items-center space-x-1.5" title="Сбросить привязку профиля студента на этом ПК">
+                                    <i class="fa-solid fa-key"></i>
+                                    <span>Замок ПК</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="overflow-x-auto custom-scrollbar">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="border-b border-slate-800 bg-slate-900/40 text-slate-400 text-[10px] font-bold uppercase tracking-wider">
+                                        <th class="py-3.5 px-4 min-w-[270px]">Слушатель (Ф.И.О. полностью)</th>
+                                        <th class="py-3.5 px-3 text-center w-24">Посещ. (25%)</th>
+                                        <th class="py-3.5 px-3 text-center w-24">Активн. (15%)</th>
+                                        <th class="py-3.5 px-3 text-center w-24">Кейс (20%)</th>
+                                        <th class="py-3.5 px-3 text-center w-24">Экзамен (40%)</th>
+                                        <th class="py-3.5 px-4 text-right w-20 bg-indigo-950/20">Итог</th>
+                                        <th class="py-3.5 px-4 text-center w-16">Грейд</th>
+                                        <th class="py-3.5 px-3 text-center w-12"></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="students-table-body" class="divide-y divide-slate-800/40"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="xl:col-span-3 space-y-6">
+                    <!-- Add Student Card -->
+                    <div class="bg-slate-900 rounded-2xl border border-slate-800 p-5 shadow-2xl">
+                        <h3 class="text-sm font-bold text-white mb-3 flex items-center space-x-2">
+                            <i class="fa-solid fa-user-plus text-blue-400"></i>
+                            <span>Добавить слушателя</span>
+                        </h3>
+                        <div class="space-y-3">
+                            <input type="text" id="add-student-name" placeholder="ФИО слушателя" class="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-xs text-slate-200">
+                            <div class="grid grid-cols-2 gap-2">
+                                <input type="number" id="add-student-attendance" min="0" max="100" placeholder="Посещ (25%)" class="px-2 py-2 bg-slate-950 border border-slate-800 rounded-xl text-xs text-center">
+                                <input type="number" id="add-student-activity" min="0" max="100" placeholder="Актив (15%)" class="px-2 py-2 bg-slate-950 border border-slate-800 rounded-xl text-xs text-center">
+                                <input type="number" id="add-student-assignment" min="0" max="100" placeholder="Кейс (20%)" class="px-2 py-2 bg-slate-950 border border-slate-800 rounded-xl text-xs text-center">
+                                <input type="number" id="add-student-exam" min="0" max="100" placeholder="Экз (40%)" class="px-2 py-2 bg-slate-950 border border-slate-800 rounded-xl text-xs text-center">
+                            </div>
+                            <label class="flex items-center space-x-2 text-xs text-slate-400 cursor-pointer select-none pt-1">
+                                <input type="checkbox" id="add-student-transfer" class="rounded bg-slate-950 border-slate-700 text-amber-500 focus:ring-amber-500">
+                                <span>Пометить как «Подсадка» (видно только вам)</span>
+                            </label>
+                            <button onclick="addSingleStudent()" class="w-full py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-xs border border-slate-700 font-semibold transition-colors">Записать в журнал</button>
+                        </div>
+                    </div>
+
+                    <!-- Auto-Save Info & Backup Card -->
+                    <div class="bg-slate-900 rounded-2xl border border-slate-800 p-5 shadow-2xl space-y-3">
+                        <h3 class="text-sm font-bold text-emerald-400 flex items-center space-x-2">
+                            <i class="fa-solid fa-floppy-disk"></i>
+                            <span>Автосохранение включено</span>
+                        </h3>
+                        <p class="text-[11px] text-slate-400 leading-relaxed">
+                            Все выставленные баллы, посещения и добавленные слушатели автоматически сохраняются в памяти вашего браузера (<code class="text-slate-300">localStorage</code>) для группы <strong>MBA-О26-ЗДР</strong>. При закрытии или обновлении вкладки данные не пропадут.
+                        </p>
+                        <div class="pt-2 border-t border-slate-800 flex flex-col gap-2">
+                            <button onclick="downloadBackupJSON()" class="w-full py-2 bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 border border-indigo-500/30 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition-colors">
+                                <i class="fa-solid fa-download"></i> Скачать резервную копию (.json)
+                            </button>
+                            <label class="w-full py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors">
+                                <i class="fa-solid fa-upload"></i> Загрузить из копии (.json)
+                                <input type="file" id="restore-json-input" accept=".json" onchange="restoreBackupJSON(event)" class="hidden">
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Teacher Password Authentication Modal -->
+    <div id="auth-modal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center hidden opacity-0 transition-opacity duration-200">
+        <div class="bg-slate-900 p-6 rounded-2xl max-w-sm w-full mx-4 shadow-2xl border border-slate-800 transform scale-95 transition-transform duration-200">
+            <h3 class="text-lg font-extrabold text-white">Доступ преподавателя</h3>
+            <p class="text-slate-400 text-xs mt-1">Введите пароль для открытия журналов.</p>
+            <div class="mt-4">
+                <input type="password" id="auth-password" onkeydown="handleAuthKeyDown(event)" placeholder="Пароль..." class="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-sm text-slate-100">
+            </div>
+            <div class="mt-6 flex justify-end space-x-3">
+                <button onclick="closeAuthModal()" class="px-4 py-2 bg-slate-800 text-slate-300 rounded-xl text-xs">Отмена</button>
+                <button onclick="verifyTeacherPassword()" class="px-4 py-2 bg-indigo-600 text-white rounded-xl text-xs">Войти</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Attendance Checklist Modal -->
+    <div id="attendance-modal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center hidden opacity-0 transition-opacity duration-200">
+        <div class="bg-slate-900 p-6 rounded-2xl max-w-md w-full mx-4 shadow-2xl border border-slate-800 flex flex-col max-h-[85vh]">
+            <div class="flex justify-between items-center pb-3 border-b border-slate-800">
+                <div>
+                    <h3 class="text-sm font-extrabold text-white" id="att-modal-student-name">Посещаемость</h3>
+                    <p class="text-[10px] text-slate-400 mt-0.5">Расписание: 8 дек 2026 – 13 янв 2027 (20 ак. часов)</p>
+                </div>
+                <button onclick="closeAttendanceModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="flex items-center justify-between mt-3 pb-2 border-b border-slate-800/60">
+                <span class="text-[11px] text-slate-400">Быстрая отметка:</span>
+                <div class="space-x-2">
+                    <button onclick="setAllTempHours(true)" class="px-2.5 py-1 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded text-[10px] font-bold">Все (100%)</button>
+                    <button onclick="setAllTempHours(false)" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-slate-400 border border-slate-700 rounded text-[10px] font-bold">Очистить (0%)</button>
+                </div>
+            </div>
+            <div class="flex-grow overflow-y-auto custom-scrollbar my-3 space-y-2" id="attendance-dates-grid"></div>
+            <div class="pt-3 border-t border-slate-800 flex justify-end space-x-2">
+                <button onclick="closeAttendanceModal()" class="px-4 py-2 bg-slate-800 text-slate-300 font-semibold rounded-xl text-xs">Отмена</button>
+                <button onclick="saveAttendanceDetails()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-xl text-xs">Сохранить</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col space-y-2"></div>
+
+    <footer class="bg-slate-950 border-t border-slate-900 py-6 text-center text-xs text-slate-500">
+        <p>© 2026–2027 Высшая школа бизнеса ALMAU. Группа MBA-О26-ЗДР.</p>
+    </footer>
+
+    <script>
+        // Уникальный ключ хранения в localStorage конкретно для группы MBA-О26-ЗДР
+        const STORAGE_KEY = 'almau_mba_o26zdr_grades_v1';
+        const LOCK_KEY = 'almau_o26zdr_locked_student_id';
+
+        // График занятий дистанционного модуля MBA-О26-ЗДР: 7 занятий (19 ак. часов: 5 занятий по 3 ч. + 2 занятия по 2 ч.)
+        const SCHEDULE_SESSIONS = [
+            { date: '8 декабря 2026 (Вт)', time: '19:00–21:30', type: 'Дистанционный модуль (Teams)', hours: 3 },
+            { date: '10 декабря 2026 (Чт)', time: '19:00–21:30', type: 'Дистанционный модуль (Teams)', hours: 3 },
+            { date: '15 декабря 2026 (Вт)', time: '19:00–21:30', type: 'Дистанционный модуль (Teams)', hours: 3 },
+            { date: '17 декабря 2026 (Чт)', time: '19:00–21:30', type: 'Дистанционный модуль (Teams)', hours: 3 },
+            { date: '21 декабря 2026 (Пн)', time: '19:00–21:30', type: 'Дистанционный модуль (Teams)', hours: 3 },
+            { date: '11 января 2027 (Пн)', time: '19:00–21:10', type: 'Дистанционный модуль (Teams)', hours: 2.5 },
+            { date: '13 января 2027 (Ср)', time: '19:00–21:10', type: 'Итоговое занятие (Teams)', hours: 2.5 }
+        ];
+        const TOTAL_ACADEMIC_HOURS = SCHEDULE_SESSIONS.reduce((sum, s) => sum + s.hours, 0); // 20 часов
+
+        // Список слушателей группы MBA-О26-ЗДР (только Ф.И.О.)
+        const initialGroupStudents = [
+            { id: 'o26zdr-1', name: 'Абибулаев Джемиль Веисович', isTransfer: false, attendance: 0, activity: 0, assignment: 0, exam: 0, attendanceHours: [false, false, false, false, false, false, false] },
+            { id: 'o26zdr-2', name: 'Балтабаева Шолпан Аипбергеновна', isTransfer: false, attendance: 0, activity: 0, assignment: 0, exam: 0, attendanceHours: [false, false, false, false, false, false, false] },
+            { id: 'o26zdr-3', name: 'Бопиева Жамиля Кадыровна', isTransfer: false, attendance: 0, activity: 0, assignment: 0, exam: 0, attendanceHours: [false, false, false, false, false, false, false] },
+            { id: 'o26zdr-4', name: 'Глухов Леонид Викторович', isTransfer: false, attendance: 0, activity: 0, assignment: 0, exam: 0, attendanceHours: [false, false, false, false, false, false, false] },
+            { id: 'o26zdr-5', name: 'Жиенбаева Айгуль Елюбаевна', isTransfer: false, attendance: 0, activity: 0, assignment: 0, exam: 0, attendanceHours: [false, false, false, false, false, false, false] },
+            { id: 'o26zdr-6', name: 'Курманбаева Жанара Жанзаковна', isTransfer: false, attendance: 0, activity: 0, assignment: 0, exam: 0, attendanceHours: [false, false, false, false, false, false, false] },
+            { id: 'o26zdr-7', name: 'Маемгенова Зарина Муслимовна', isTransfer: false, attendance: 0, activity: 0, assignment: 0, exam: 0, attendanceHours: [false, false, false, false, false, false, false] },
+            { id: 'o26zdr-8', name: 'Пазылова Жұлдыз Маратқызы', isTransfer: false, attendance: 0, activity: 0, assignment: 0, exam: 0, attendanceHours: [false, false, false, false, false, false, false] },
+            { id: 'o26zdr-9', name: 'Паскалиди Елена Викторовна', isTransfer: false, attendance: 0, activity: 0, assignment: 0, exam: 0, attendanceHours: [false, false, false, false, false, false, false] },
+            { id: 'o26zdr-10', name: 'Рамазанова Алия Хамидуллаевна', isTransfer: false, attendance: 0, activity: 0, assignment: 0, exam: 0, attendanceHours: [false, false, false, false, false, false, false] },
+            { id: 'o26zdr-11', name: 'Рахимберлинова Анеля Булаткызы', isTransfer: false, attendance: 0, activity: 0, assignment: 0, exam: 0, attendanceHours: [false, false, false, false, false, false, false] },
+            { id: 'o26zdr-12', name: 'Рахметов Медет Муратович', isTransfer: false, attendance: 0, activity: 0, assignment: 0, exam: 0, attendanceHours: [false, false, false, false, false, false, false] },
+            { id: 'o26zdr-13', name: 'Сорокин Максим Николаевич', isTransfer: false, attendance: 0, activity: 0, assignment: 0, exam: 0, attendanceHours: [false, false, false, false, false, false, false] },
+            { id: 'o26zdr-14', name: 'Тәліпов Абай Маратұлы', isTransfer: false, attendance: 0, activity: 0, assignment: 0, exam: 0, attendanceHours: [false, false, false, false, false, false, false] },
+            { id: 'o26zdr-15', name: 'Уражанова Айганым Канатовна', isTransfer: false, attendance: 0, activity: 0, assignment: 0, exam: 0, attendanceHours: [false, false, false, false, false, false, false] }
+        ];
+
+        let students = [];
+        let personalAttChart = null, personalActChart = null, personalAsgChart = null, personalExamChart = null, groupChart = null, bellCurveChart = null;
+        let isTeacherMode = false;
+        const correctPassword = 'MEO26ZDR';
+        let activeEditingStudentId = null, tempAttendanceHours = [];
+
+        window.onload = function() {
+            loadDatabase();
+            initGroupChart();
+            updateDashboardData();
+            checkAndApplyDeviceLock();
+            
+            document.getElementById('teacher-search-input').addEventListener('input', function(e) {
+                renderTeacherTable(e.target.value);
+            });
+        };
+
+        // Форматирование "Фамилия И.О." для графика
+        function formatSurnameInitials(fullName) {
+            const parts = fullName.trim().split(/\s+/);
+            if (parts.length === 1) return parts[0];
+            if (parts.length === 2) return `${parts[0]} ${parts[1][0]}.`;
+            return `${parts[0]} ${parts[1][0]}.${parts[2][0]}.`;
+        }
+
+        // Надёжное сохранение и чтение блокировки профиля (localStorage + sessionStorage + cookie)
+        function setLockedStudentId(studentId) {
+            try { localStorage.setItem(LOCK_KEY, studentId); } catch (e) {}
+            try { sessionStorage.setItem(LOCK_KEY, studentId); } catch (e) {}
+            document.cookie = `${LOCK_KEY}=${encodeURIComponent(studentId)}; max-age=31536000; path=/; SameSite=Lax`;
+        }
+
+        function getLockedStudentId() {
+            try {
+                const ls = localStorage.getItem(LOCK_KEY);
+                if (ls) return ls;
+            } catch (e) {}
+            try {
+                const ss = sessionStorage.getItem(LOCK_KEY);
+                if (ss) return ss;
+            } catch (e) {}
+            const match = document.cookie.match(new RegExp('(?:^|; )' + LOCK_KEY.replace(/([.$?*|{}()[\]\\/+^])/g, '\\$1') + '=([^;]*)'));
+            return match ? decodeURIComponent(match[1]) : null;
+        }
+
+        function removeLockedStudentId() {
+            try { localStorage.removeItem(LOCK_KEY); } catch (e) {}
+            try { sessionStorage.removeItem(LOCK_KEY); } catch (e) {}
+            document.cookie = `${LOCK_KEY}=; max-age=0; path=/`;
+        }
+
+        // Расчёт процента посещаемости пропорционально академическим часам (из 20 часов)
+        function calculateAttendancePercent(hoursArray) {
+            if (!Array.isArray(hoursArray)) return 0;
+            let attendedHours = 0;
+            SCHEDULE_SESSIONS.forEach((session, idx) => {
+                if (hoursArray[idx]) attendedHours += session.hours;
+            });
+            return Math.round((attendedHours / TOTAL_ACADEMIC_HOURS) * 100);
+        }
+
+        function ensureStudentFields(student) {
+            if (typeof student.assignment !== 'number') {
+                student.assignment = 0;
+            }
+            if (typeof student.isTransfer !== 'boolean') {
+                const base = initialGroupStudents.find(b => b.id === student.id || b.name.toLowerCase() === student.name.toLowerCase());
+                student.isTransfer = base ? Boolean(base.isTransfer) : false;
+            }
+            if (!student.hasOwnProperty('attendanceHours') || !Array.isArray(student.attendanceHours) || student.attendanceHours.length !== SCHEDULE_SESSIONS.length) {
+                student.attendanceHours = new Array(SCHEDULE_SESSIONS.length).fill(false);
+                if (student.attendance >= 100) {
+                    student.attendanceHours.fill(true);
+                }
+            }
+        }
+
+        // Сохранение состояния в localStorage браузера
+        function saveDatabase() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(students));
+            } catch (e) {
+                console.error('Ошибка сохранения в localStorage:', e);
+                showToast('Не удалось сохранить данные в память браузера', 'error');
+            }
+        }
+
+        // Загрузка из localStorage + автоматическое добавление новых слушателей из initialGroupStudents
+        function loadDatabase() {
+            try {
+                const savedData = localStorage.getItem(STORAGE_KEY);
+                if (savedData) {
+                    const parsed = JSON.parse(savedData);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        students = parsed;
+                        initialGroupStudents.forEach(baseSt => {
+                            const exists = students.some(s => s.id === baseSt.id || s.name.toLowerCase() === baseSt.name.toLowerCase());
+                            if (!exists) {
+                                students.push(JSON.parse(JSON.stringify(baseSt)));
+                            }
+                        });
+                        students.forEach(student => ensureStudentFields(student));
+                        students.sort((a, b) => a.name.localeCompare(b.name, 'ru'));
+                        saveDatabase();
+                        return;
+                    }
+                }
+            } catch (e) {
+                console.error('Ошибка чтения из localStorage:', e);
+            }
+            students = JSON.parse(JSON.stringify(initialGroupStudents));
+            students.forEach(student => ensureStudentFields(student));
+            students.sort((a, b) => a.name.localeCompare(b.name, 'ru'));
+            saveDatabase();
+        }
+
+        function resetDatabaseToDefault() {
+            if (confirm('Вы уверены, что хотите сбросить все введённые оценки и посещаемость к исходному нулевому журналу?')) {
+                students = JSON.parse(JSON.stringify(initialGroupStudents));
+                students.sort((a, b) => a.name.localeCompare(b.name, 'ru'));
+                saveDatabase();
+                updateDashboardData();
+                showToast('Журнал сброшен к исходному списку', 'info');
+            }
+        }
+
+        function downloadBackupJSON() {
+            const dataStr = JSON.stringify(students, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `MBA_O26ZDR_Backup_${new Date().toISOString().slice(0,10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Резервная копия JSON скачана', 'success');
+        }
+
+        function restoreBackupJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if (Array.isArray(imported)) {
+                        students = imported;
+                        students.forEach(s => ensureStudentFields(s));
+                        saveDatabase();
+                        updateDashboardData();
+                        showToast('Данные успешно восстановлены из файла!', 'success');
+                    } else {
+                        showToast('Неверный формат файла резервной копии', 'error');
+                    }
+                } catch (err) {
+                    showToast('Ошибка чтения JSON файла', 'error');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        function checkAndApplyDeviceLock() {
+            const searchInput = document.getElementById('student-search-input');
+            const lockedStudentId = getLockedStudentId();
+            if (lockedStudentId) {
+                const student = students.find(s => s.id === lockedStudentId);
+                if (student) {
+                    setLockedStudentId(student.id);
+                    lockSearchInputForStudent(student);
+                    displayStudentCard(student);
+                    return;
+                }
+            }
+            if (searchInput) searchInput.value = '';
+        }
+
+        function lockSearchInputForStudent(student) {
+            const searchInput = document.getElementById('student-search-input');
+            const searchBtn = document.getElementById('search-btn');
+            const lockTag = document.getElementById('lock-status-tag');
+
+            searchInput.value = student.name;
+            searchInput.disabled = true;
+            searchInput.readOnly = true;
+            searchInput.classList.add('bg-slate-900', 'text-slate-300', 'cursor-not-allowed', 'select-none');
+
+            searchBtn.disabled = true;
+            searchBtn.innerHTML = '<i class="fa-solid fa-lock"></i> Зафиксировано';
+            searchBtn.className = "absolute right-2 top-2 px-3.5 py-1.5 bg-slate-800 text-amber-400 text-xs font-bold rounded-lg cursor-not-allowed flex items-center gap-1.5 border border-amber-500/30";
+
+            if (lockTag) lockTag.classList.remove('hidden');
+        }
+
+        function clearDeviceLock() {
+            removeLockedStudentId();
+            location.reload();
+        }
+
+        // Формула расчёта: Посещение (25%) + Активность (15%) + Кейс (20%) + Экзамен (40%) = 100%
+        function calculateWeightedScore(attendance, activity, assignment, exam) {
+            const attWeight = (attendance || 0) * 0.25;
+            const actWeight = (activity || 0) * 0.15;
+            const asgWeight = (assignment || 0) * 0.20;
+            const exmWeight = (exam || 0) * 0.40;
+            return parseFloat((attWeight + actWeight + asgWeight + exmWeight).toFixed(1));
+        }
+
+        function getLetterGrade(score) {
+            if (score >= 95) return { letter: 'A', class: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30' };
+            if (score >= 90) return { letter: 'A-', class: 'bg-emerald-500/10 text-emerald-300 border-emerald-500/20' };
+            if (score >= 84) return { letter: 'B+', class: 'bg-blue-500/10 text-blue-400 border-blue-500/30' };
+            if (score >= 79) return { letter: 'B', class: 'bg-blue-500/10 text-blue-300 border-blue-500/20' };
+            if (score >= 74) return { letter: 'B-', class: 'bg-indigo-500/10 text-indigo-400 border-indigo-500/30' };
+            if (score >= 69) return { letter: 'C+', class: 'bg-indigo-500/10 text-indigo-300 border-indigo-500/20' };
+            if (score >= 64) return { letter: 'C', class: 'bg-amber-500/10 text-amber-400 border-amber-500/30' };
+            if (score >= 60) return { letter: 'C-', class: 'bg-amber-500/10 text-amber-300 border-amber-500/20' };
+            if (score >= 55) return { letter: 'D+', class: 'bg-orange-500/10 text-orange-400 border-orange-500/30' };
+            if (score >= 50) return { letter: 'D', class: 'bg-orange-500/10 text-orange-300 border-orange-500/20' };
+            return { letter: 'F', class: 'bg-rose-500/10 text-rose-400 border-rose-500/30' };
+        }
+
+        function searchStudentGrade() {
+            const lockedStudentId = getLockedStudentId();
+            if (lockedStudentId) {
+                const lockedStudent = students.find(s => s.id === lockedStudentId);
+                if (lockedStudent) {
+                    lockSearchInputForStudent(lockedStudent);
+                    displayStudentCard(lockedStudent);
+                    showToast(`Доступ разрешён только к вашему профилю: ${lockedStudent.name}`, 'error');
+                    return;
+                }
+            }
+
+            const searchInput = document.getElementById('student-search-input').value.trim().toLowerCase();
+            const notFoundCard = document.getElementById('student-not-found');
+
+            if (!searchInput) {
+                showToast('Пожалуйста, введите вашу Фамилию!', 'error');
+                return;
+            }
+
+            const queryWords = searchInput.split(/\s+/);
+            const matchedStudent = students.find(s => {
+                const normalizedName = s.name.toLowerCase();
+                return queryWords.every(word => normalizedName.includes(word));
+            });
+
+            if (matchedStudent) {
+                notFoundCard.classList.add('hidden');
+                
+                setLockedStudentId(matchedStudent.id);
+                lockSearchInputForStudent(matchedStudent);
+
+                displayStudentCard(matchedStudent);
+                showToast(`Профиль ${matchedStudent.name} зафиксирован на этом устройстве.`, 'success');
+            } else {
+                document.getElementById('student-result-card').classList.add('hidden');
+                notFoundCard.classList.remove('hidden');
+                showToast('Слушатель не найден в базе', 'error');
+            }
+        }
+
+        function displayStudentCard(student) {
+            ensureStudentFields(student);
+            const resultCard = document.getElementById('student-result-card');
+            const finalScore = calculateWeightedScore(student.attendance, student.activity, student.assignment, student.exam);
+            const gradeInfo = getLetterGrade(finalScore);
+
+            document.getElementById('sr-name').textContent = student.name;
+            const letterBadge = document.getElementById('sr-letter');
+            letterBadge.textContent = gradeInfo.letter;
+            letterBadge.className = `text-2xl font-black px-3.5 py-1 rounded-xl text-white shadow-md bg-indigo-600`;
+
+            document.getElementById('sr-total-score').textContent = finalScore;
+            document.getElementById('sr-val-attendance').textContent = `${student.attendance || 0} / 100`;
+            document.getElementById('sr-val-activity').textContent = `${student.activity || 0} / 100`;
+            document.getElementById('sr-val-assignment').textContent = `${student.assignment || 0} / 100`;
+            document.getElementById('sr-val-exam').textContent = `${student.exam || 0} / 100`;
+
+            renderStudentAttendanceDetails(student);
+            renderPersonalCharts(student.attendance, student.activity, student.assignment, student.exam, finalScore, gradeInfo.letter);
+
+            resultCard.classList.remove('hidden');
+            resultCard.classList.add('fade-enter');
+            setTimeout(() => {
+                resultCard.classList.add('fade-enter-active');
+            }, 10);
+        }
+
+        function handleSearchKeyDown(event) {
+            if (getLockedStudentId()) {
+                event.preventDefault();
+                return;
+            }
+            if (event.key === 'Enter') searchStudentGrade();
+        }
+
+        function renderPersonalCharts(attendance, activity, assignment, exam, total, letter) {
+            if (personalAttChart) personalAttChart.destroy();
+            if (personalActChart) personalActChart.destroy();
+            if (personalAsgChart) personalAsgChart.destroy();
+            if (personalExamChart) personalExamChart.destroy();
+
+            // 1. Attendance Bar Chart
+            const attCtx = document.getElementById('attendanceBarChart').getContext('2d');
+            document.getElementById('val-att-text').textContent = `${attendance}%`;
+            personalAttChart = new Chart(attCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Результат', 'Цель'],
+                    datasets: [{
+                        data: [attendance, 100],
+                        backgroundColor: ['rgba(16, 185, 129, 0.85)', 'rgba(16, 185, 129, 0.15)'],
+                        borderRadius: 6, maxBarThickness: 16
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false }, ticks: { color: '#64748b', font: { size: 9 } } }, y: { min: 0, max: 100, grid: { color: '#1e293b' }, ticks: { display: false } } } }
+            });
+
+            // 2. Activity Line Chart
+            const actCtx = document.getElementById('activityLineChart').getContext('2d');
+            document.getElementById('val-act-text').textContent = `${activity}/100`;
+            const trendPoints = [
+                Math.max(0, Math.round(activity * 0.60)),
+                Math.min(100, Math.max(0, Math.round(activity * 0.85))),
+                Math.max(0, Math.round(activity * 0.70)),
+                Math.min(100, Math.max(0, Math.round(activity * 0.95))),
+                activity
+            ];
+
+            personalActChart = new Chart(actCtx, {
+                type: 'line',
+                data: {
+                    labels: ['М1', 'М2', 'М3', 'М4', 'Итог'],
+                    datasets: [{
+                        data: trendPoints, borderColor: '#3b82f6', backgroundColor: 'rgba(59, 130, 246, 0.12)', fill: true, tension: 0.45, borderWidth: 2, pointBackgroundColor: '#3b82f6', pointRadius: 2.5
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false }, ticks: { color: '#64748b', font: { size: 8 } } }, y: { min: 0, max: 100, grid: { color: '#1e293b' }, ticks: { display: false } } } }
+            });
+
+            // 3. Case Bar Chart
+            const asgCtx = document.getElementById('assignmentBarChart').getContext('2d');
+            document.getElementById('val-asg-text').textContent = `${assignment}/100`;
+            personalAsgChart = new Chart(asgCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Результат', 'Цель'],
+                    datasets: [{
+                        data: [assignment, 100],
+                        backgroundColor: ['rgba(245, 158, 11, 0.85)', 'rgba(245, 158, 11, 0.15)'],
+                        borderRadius: 6, maxBarThickness: 16
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false }, ticks: { color: '#64748b', font: { size: 9 } } }, y: { min: 0, max: 100, grid: { color: '#1e293b' }, ticks: { display: false } } } }
+            });
+
+            // 4. Exam Gauge Chart
+            const exCtx = document.getElementById('examGaugeChart').getContext('2d');
+            document.getElementById('val-ex-text').textContent = `${exam}/100`;
+            personalExamChart = new Chart(exCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Набрано', 'Осталось'],
+                    datasets: [{ data: [exam, 100 - exam], backgroundColor: ['rgba(244, 63, 94, 0.9)', 'rgba(30, 41, 59, 0.6)'], borderWidth: 0 }]
+                },
+                options: { circumference: 180, rotation: 270, cutout: '80%', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { enabled: false } } }
+            });
+
+            // 5. Final Progress Circle
+            const circle = document.getElementById('finalScoreCircle');
+            document.getElementById('finalCircleLetter').textContent = letter;
+            document.getElementById('finalCircleScore').textContent = total.toFixed(1);
+            circle.style.strokeDashoffset = 251.2 - (251.2 * total) / 100;
+        }
+
+        /* ДВОЙНАЯ АНАЛИТИКА: ФАКТИЧЕСКИЙ ПРОФИЛЬ +  ЭТАЛОН ГАУССА ДЛЯ MBA */
+        function renderBellCurveChart() {
+            if (bellCurveChart) bellCurveChart.destroy();
+
+            const scores = students.map(s => calculateWeightedScore(s.attendance, s.activity, s.assignment, s.exam));
+            if (scores.length === 0) return;
+
+            const n = scores.length;
+            const mean = scores.reduce((a, b) => a + b, 0) / n;
+            const variance = scores.reduce((a, b) => a + Math.pow(b - mean, 2), 0) / n;
+            const stdDev = Math.sqrt(variance) || 1;
+
+            document.getElementById('bell-mean-val').textContent = mean.toFixed(1);
+            document.getElementById('bell-std-val').textContent = stdDev.toFixed(1);
+
+            const bins = ['0-49', '50-59', '60-69', '70-79', '80-89', '90-100'];
+            const counts = [0, 0, 0, 0, 0, 0];
+
+            scores.forEach(s => {
+                if (s < 50) counts[0]++;
+                else if (s < 60) counts[1]++;
+                else if (s < 70) counts[2]++;
+                else if (s < 80) counts[3]++;
+                else if (s < 90) counts[4]++;
+                else counts[5]++;
+            });
+
+            const actualProfilePoints = counts.map(val => val);
+
+            function gaussianPDF(x, mu, sigma) {
+                return (1 / (sigma * Math.sqrt(2 * Math.PI))) * Math.exp(-0.5 * Math.pow((x - mu) / sigma, 2));
+            }
+
+            const binCenters = [25, 54.5, 64.5, 74.5, 84.5, 95];
+            const binWidths = [50, 10, 10, 10, 10, 10];
+
+            const rawTheoretical = binCenters.map((center, idx) => {
+                return gaussianPDF(center, mean, stdDev) * binWidths[idx] * n;
+            });
+
+            const maxActual = Math.max(...counts, 1);
+            const maxTheoretical = Math.max(...rawTheoretical, 0.001);
+            const scaleFactor = maxActual / maxTheoretical;
+
+            const idealGaussianPoints = rawTheoretical.map(val => parseFloat((val * scaleFactor).toFixed(2)));
+
+            const ctx = document.getElementById('bellCurveCanvas').getContext('2d');
+            bellCurveChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: bins,
+                    datasets: [
+                        {
+                            type: 'bar',
+                            label: 'Фактически слушателей',
+                            data: counts,
+                            backgroundColor: 'rgba(99, 102, 241, 0.45)',
+                            borderColor: '#6366f1',
+                            borderWidth: 1,
+                            borderRadius: 8,
+                            barPercentage: 0.65
+                        },
+                        {
+                            type: 'line',
+                            label: 'Фактический профиль',
+                            data: actualProfilePoints,
+                            borderColor: '#c084fc',
+                            borderWidth: 3,
+                            pointBackgroundColor: '#c084fc',
+                            pointBorderColor: '#ffffff',
+                            pointRadius: 4,
+                            fill: false,
+                            tension: 0.4
+                        },
+                        {
+                            type: 'line',
+                            label: 'Идеальный Гаусс (Эталон)',
+                            data: idealGaussianPoints,
+                            borderColor: '#f59e0b',
+                            borderWidth: 2,
+                            borderDash: [6, 6],
+                            pointBackgroundColor: '#f59e0b',
+                            pointRadius: 3,
+                            fill: false,
+                            tension: 0.45
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: true,
+                            labels: { color: '#94a3b8', font: { size: 11, weight: 'bold' } }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: { color: '#1e293b' },
+                            ticks: { color: '#94a3b8', font: { size: 10, weight: '600' } }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: '#1e293b' },
+                            ticks: { color: '#94a3b8', precision: 0 },
+                            title: { display: true, text: 'Количество слушателей', color: '#64748b', font: { size: 10 } }
+                        }
+                    }
+                }
+            });
+        }
+
+        function verifyTeacherPassword() {
+            const pwdInput = document.getElementById('auth-password');
+            if (pwdInput.value === correctPassword) {
+                isTeacherMode = true;
+                pwdInput.value = '';
+                closeAuthModal();
+                updateViewMode();
+                showToast('Панель преподавателя ALMAU разблокирована.', 'success');
+            } else {
+                showToast('Неверный пароль доступа!', 'error');
+                pwdInput.select();
+            }
+        }
+
+        function handleAuthKeyDown(event) { if (event.key === 'Enter') verifyTeacherPassword(); }
+
+        function updateViewMode() {
+            const studentView = document.getElementById('student-view');
+            const teacherView = document.getElementById('teacher-view');
+            const badge = document.getElementById('mode-badge');
+            const authBtnText = document.getElementById('auth-btn-text');
+
+            if (isTeacherMode) {
+                studentView.classList.add('hidden');
+                teacherView.classList.remove('hidden');
+                badge.innerHTML = `<span class="h-2 w-2 bg-emerald-400 rounded-full animate-pulse"></span><span>Режим Преподавателя</span>`;
+                badge.className = "px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center space-x-1.5";
+                authBtnText.textContent = "Выйти из управления";
+                updateDashboardData();
+            } else {
+                studentView.classList.remove('hidden');
+                teacherView.classList.add('hidden');
+                badge.innerHTML = `<span class="h-2 w-2 bg-indigo-400 rounded-full animate-pulse"></span><span>Режим Слушателя</span>`;
+                badge.className = "px-3.5 py-1.5 rounded-full text-xs font-bold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 flex items-center space-x-1.5";
+                authBtnText.textContent = "Панель преподавателя";
+            }
+        }
+
+        function openAuthModal() {
+            if (isTeacherMode) { isTeacherMode = false; updateViewMode(); return; }
+            const modal = document.getElementById('auth-modal');
+            modal.classList.remove('hidden');
+            setTimeout(() => { modal.classList.remove('opacity-0'); modal.querySelector('div').classList.remove('scale-95'); document.getElementById('auth-password').focus(); }, 10);
+        }
+
+        function closeAuthModal() {
+            const modal = document.getElementById('auth-modal');
+            modal.classList.add('opacity-0');
+            modal.querySelector('div').classList.add('scale-95');
+            setTimeout(() => { modal.classList.add('hidden'); }, 200);
+        }
+
+        function renderTeacherTable(filterQuery = '') {
+            const tbody = document.getElementById('students-table-body');
+            tbody.innerHTML = '';
+            const query = filterQuery.toLowerCase().trim();
+            const filtered = students.filter(s => 
+                s.name.toLowerCase().includes(query) || 
+                (query === 'подсадка' && s.isTransfer)
+            );
+
+            filtered.forEach(student => {
+                ensureStudentFields(student);
+                const finalScore = calculateWeightedScore(student.attendance, student.activity, student.assignment, student.exam);
+                const gradeInfo = getLetterGrade(finalScore);
+                
+                const transferBadge = student.isTransfer 
+                    ? `<span class="ml-2 inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30 uppercase tracking-wider align-middle">Подсадка</span>` 
+                    : '';
+
+                const row = document.createElement('tr');
+                row.className = "hover:bg-slate-900/60 transition-colors border-b border-slate-800/40";
+                row.innerHTML = `
+                    <td class="py-3.5 px-4 font-medium text-slate-100">
+                        <div class="flex flex-wrap items-center">
+                            <span class="font-bold text-slate-200 leading-snug">${student.name}</span>
+                            ${transferBadge}
+                        </div>
+                    </td>
+                    <td class="py-3 px-3">
+                        <button onclick="openAttendanceModal('${student.id}')" class="px-2 py-1.5 bg-slate-950 hover:bg-slate-900 border border-slate-800 hover:border-emerald-500/40 text-emerald-400 text-xs font-bold w-full rounded-lg transition-colors">
+                            <span>${student.attendance}%</span>
+                        </button>
+                    </td>
+                    <td class="py-3 px-3"><input type="number" min="0" max="100" value="${student.activity}" onchange="updateStudentGrade('${student.id}', 'activity', this.value)" class="w-full text-center py-1 bg-slate-950 border border-slate-800 rounded-lg text-slate-100 text-sm font-semibold focus:border-blue-500 focus:outline-none"></td>
+                    <td class="py-3 px-3"><input type="number" min="0" max="100" value="${student.assignment}" onchange="updateStudentGrade('${student.id}', 'assignment', this.value)" class="w-full text-center py-1 bg-slate-950 border border-slate-800 rounded-lg text-slate-100 text-sm font-semibold focus:border-amber-500 focus:outline-none"></td>
+                    <td class="py-3 px-3"><input type="number" min="0" max="100" value="${student.exam}" onchange="updateStudentGrade('${student.id}', 'exam', this.value)" class="w-full text-center py-1 bg-slate-950 border border-slate-800 rounded-lg text-slate-100 text-sm font-semibold focus:border-rose-500 focus:outline-none"></td>
+                    <td class="py-3 px-4 text-right font-extrabold text-violet-400 bg-indigo-950/10">${finalScore}</td>
+                    <td class="py-3 px-4 text-center"><span class="inline-flex items-center justify-center px-2 py-1 text-xs font-bold rounded-lg border ${gradeInfo.class} w-11">${gradeInfo.letter}</span></td>
+                    <td class="py-3 px-3 text-center"><button onclick="deleteStudent('${student.id}')" class="p-1.5 text-slate-500 hover:text-rose-400 transition-colors" title="Удалить слушателя"><i class="fa-regular fa-trash-can text-sm"></i></button></td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function updateStudentGrade(id, field, value) {
+            let numVal = Math.max(0, Math.min(100, parseInt(value) || 0));
+            const student = students.find(s => s.id === id);
+            if (student) {
+                student[field] = numVal;
+                saveDatabase();
+                updateStats(); updateGroupChart(); renderBellCurveChart(); renderTeacherTable(document.getElementById('teacher-search-input').value);
+                showToast('Оценка сохранена', 'success');
+            }
+        }
+
+        function updateStats() {
+            const total = students.length;
+            document.getElementById('stat-total-students').textContent = total;
+            const bestEl = document.getElementById('stat-best-student');
+            if (total === 0) {
+                bestEl.textContent = '—';
+                return;
+            }
+            let sum = 0, passes = 0, topStudent = null, topScore = 0;
+            students.forEach(s => {
+                const final = calculateWeightedScore(s.attendance, s.activity, s.assignment, s.exam);
+                sum += final;
+                if (final >= 50) passes++;
+                if (final > topScore) {
+                    topScore = final;
+                    topStudent = s;
+                }
+            });
+            const avg = sum / total;
+            document.getElementById('stat-average-grade').textContent = avg.toFixed(1);
+            document.getElementById('stat-average-letter').textContent = getLetterGrade(avg).letter;
+            document.getElementById('stat-pass-rate').textContent = `${Math.round((passes / total) * 100)}%`;
+            
+            if (topStudent && topScore > 0) {
+                bestEl.textContent = `${formatSurnameInitials(topStudent.name)} (${topScore})`;
+            } else {
+                bestEl.textContent = '—';
+            }
+        }
+
+        function initGroupChart() {
+            const ctx = document.getElementById('groupPerformanceChart').getContext('2d');
+            groupChart = new Chart(ctx, {
+                type: 'bar',
+                data: { labels: [], datasets: [
+                    { label: 'Посещение (25%)', data: [], backgroundColor: 'rgba(16, 185, 129, 0.85)', borderRadius: 4 },
+                    { label: 'Активность (15%)', data: [], backgroundColor: 'rgba(59, 130, 246, 0.85)', borderRadius: 4 },
+                    { label: 'Кейс (20%)', data: [], backgroundColor: 'rgba(245, 158, 11, 0.85)', borderRadius: 4 },
+                    { label: 'Экзамен (40%)', data: [], backgroundColor: 'rgba(244, 63, 94, 0.85)', borderRadius: 4 },
+                    { label: 'Итог', data: [], backgroundColor: 'rgba(139, 92, 246, 0.85)', borderRadius: 4 }
+                ]},
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: true, labels: { color: '#94a3b8', font: { size: 10 } } } },
+                    scales: {
+                        x: { ticks: { color: '#94a3b8', font: { size: 10, weight: '600' }, maxRotation: 45, minRotation: 30 } },
+                        y: { min: 0, max: 100, ticks: { color: '#94a3b8' } }
+                    }
+                }
+            });
+        }
+
+        function updateGroupChart() {
+            if (!groupChart) return;
+            const sorted = [...students].sort((a, b) => a.name.localeCompare(b.name, 'ru'));
+            groupChart.data.labels = sorted.map(s => formatSurnameInitials(s.name));
+            groupChart.data.datasets[0].data = sorted.map(s => s.attendance);
+            groupChart.data.datasets[1].data = sorted.map(s => s.activity);
+            groupChart.data.datasets[2].data = sorted.map(s => s.assignment || 0);
+            groupChart.data.datasets[3].data = sorted.map(s => s.exam);
+            groupChart.data.datasets[4].data = sorted.map(s => calculateWeightedScore(s.attendance, s.activity, s.assignment, s.exam));
+            groupChart.update();
+        }
+
+        function updateDashboardData() { 
+            renderTeacherTable(document.getElementById('teacher-search-input')?.value || ''); 
+            updateStats(); 
+            updateGroupChart(); 
+            renderBellCurveChart(); 
+        }
+
+        function toggleStudentAttDetails() {
+            const container = document.getElementById('student-att-details');
+            container.classList.toggle('hidden');
+        }
+
+        function renderStudentAttendanceDetails(student) {
+            ensureStudentFields(student);
+            const grid = document.getElementById('student-att-list-grid');
+            grid.innerHTML = '';
+            SCHEDULE_SESSIONS.forEach((session, idx) => {
+                const isAttended = student.attendanceHours[idx];
+                const dateRow = document.createElement('div');
+                dateRow.className = "bg-slate-900/60 border border-slate-800/80 rounded-xl p-3 flex items-center justify-between text-xs";
+                dateRow.innerHTML = `
+                    <div>
+                        <span class="font-bold text-slate-300 block"><i class="fa-solid fa-calendar-day text-slate-500 mr-1.5"></i>${session.date}</span>
+                        <span class="text-[10px] text-slate-500">${session.type} • ${session.time} (${session.hours} ак.ч.)</span>
+                    </div>
+                    <span class="px-2.5 py-1 rounded font-semibold text-[10px] ${isAttended ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' : 'bg-slate-950 text-slate-600 border border-slate-800'}">
+                        ${isAttended ? 'Зачтено' : 'Пропуск'}
+                    </span>`;
+                grid.appendChild(dateRow);
+            });
+        }
+
+        function openAttendanceModal(studentId) {
+            const student = students.find(s => s.id === studentId); if (!student) return;
+            activeEditingStudentId = studentId; ensureStudentFields(student);
+            tempAttendanceHours = [...student.attendanceHours];
+            document.getElementById('att-modal-student-name').textContent = student.name;
+            const grid = document.getElementById('attendance-dates-grid'); grid.innerHTML = '';
+            SCHEDULE_SESSIONS.forEach((session, idx) => {
+                const row = document.createElement('div');
+                row.className = "bg-slate-950/60 border border-slate-800 p-3 rounded-xl flex items-center justify-between";
+                row.innerHTML = `
+                    <div>
+                        <span class="text-xs font-bold text-slate-200 block">${session.date}</span>
+                        <span class="text-[10px] text-slate-500">${session.type} • ${session.time} (${session.hours} ак.ч.)</span>
+                    </div>
+                    <button onclick="toggleTempHour(${idx})" id="temp-chk-${idx}" class="px-3 py-1.5 rounded-lg text-[10px] font-bold border transition-colors"></button>`;
+                grid.appendChild(row); updateTempHourButtonUI(idx);
+            });
+            const modal = document.getElementById('attendance-modal'); modal.classList.remove('hidden');
+            setTimeout(() => { modal.classList.remove('opacity-0'); }, 10);
+        }
+
+        function closeAttendanceModal() {
+            const modal = document.getElementById('attendance-modal'); modal.classList.add('opacity-0');
+            setTimeout(() => { modal.classList.add('hidden'); }, 200);
+        }
+
+        function setAllTempHours(status) {
+            tempAttendanceHours = tempAttendanceHours.map(() => status);
+            SCHEDULE_SESSIONS.forEach((_, idx) => updateTempHourButtonUI(idx));
+        }
+
+        function toggleTempHour(idx) { tempAttendanceHours[idx] = !tempAttendanceHours[idx]; updateTempHourButtonUI(idx); }
+
+        function updateTempHourButtonUI(idx) {
+            const btn = document.getElementById(`temp-chk-${idx}`); if (!btn) return;
+            if (tempAttendanceHours[idx]) {
+                btn.className = "px-3 py-1.5 rounded-lg text-[10px] font-bold bg-emerald-500/10 border-emerald-500/30 text-emerald-400 border";
+                btn.innerHTML = `<i class="fa-solid fa-check mr-1"></i>Присутствует`;
+            } else {
+                btn.className = "px-3 py-1.5 rounded-lg text-[10px] font-bold bg-slate-900 border-slate-800 text-slate-500 border";
+                btn.innerHTML = `Отсутствует`;
+            }
+        }
+
+        function saveAttendanceDetails() {
+            if (!activeEditingStudentId) return;
+            const student = students.find(s => s.id === activeEditingStudentId);
+            if (student) {
+                student.attendanceHours = [...tempAttendanceHours];
+                student.attendance = calculateAttendancePercent(student.attendanceHours);
+                saveDatabase();
+                updateDashboardData(); closeAttendanceModal();
+                showToast(`Посещаемость сохранена (${student.attendance}%).`, 'success');
+            }
+        }
+
+        function addSingleStudent() {
+            const nameInput = document.getElementById('add-student-name');
+            const name = nameInput.value.trim(); if (!name) return;
+            const attVal = Math.max(0, Math.min(100, parseInt(document.getElementById('add-student-attendance').value) || 0));
+            const isTransferVal = document.getElementById('add-student-transfer').checked;
+            const newStudent = {
+                id: 'o26zdr-' + Date.now(), name, isTransfer: isTransferVal,
+                attendance: attVal,
+                activity: Math.max(0, Math.min(100, parseInt(document.getElementById('add-student-activity').value) || 0)),
+                assignment: Math.max(0, Math.min(100, parseInt(document.getElementById('add-student-assignment').value) || 0)),
+                exam: Math.max(0, Math.min(100, parseInt(document.getElementById('add-student-exam').value) || 0))
+            };
+            ensureStudentFields(newStudent); students.push(newStudent);
+            students.sort((a, b) => a.name.localeCompare(b.name, 'ru'));
+            saveDatabase();
+            updateDashboardData(); 
+            nameInput.value = '';
+            document.getElementById('add-student-attendance').value = '';
+            document.getElementById('add-student-activity').value = '';
+            document.getElementById('add-student-assignment').value = '';
+            document.getElementById('add-student-exam').value = '';
+            document.getElementById('add-student-transfer').checked = false;
+            showToast(`Слушатель ${name} внесен и сохранён!`, 'success');
+        }
+
+        function deleteStudent(id) {
+            const student = students.find(s => s.id === id);
+            if (!student) return;
+            if (confirm(`Удалить слушателя ${student.name} из журнала?`)) {
+                const index = students.findIndex(s => s.id === id);
+                if (index !== -1) { 
+                    students.splice(index, 1); 
+                    saveDatabase();
+                    updateDashboardData(); 
+                    showToast('Слушатель удалён из журнала', 'info');
+                }
+            }
+        }
+
+        function exportToCSV() {
+            let csvContent = "\uFEFFФ.И.О. Слушателя;Статус;Посещение (25%);Активность (15%);Кейс (20%);Экзамен (40%);Итог;Грейд\n";
+            students.forEach(s => {
+                const final = calculateWeightedScore(s.attendance, s.activity, s.assignment, s.exam);
+                const status = s.isTransfer ? 'Подсадка' : 'Основной состав';
+                csvContent += `"${s.name}";"${status}";${s.attendance};${s.activity};${s.assignment || 0};${s.exam};${final};${getLetterGrade(final).letter}\n`;
+            });
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob); link.download = "MBA_O26ZDR_Healthcare_Economics_Grades.csv";
+            link.click();
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            let bgClass = type === 'success' ? 'bg-emerald-950/90 text-emerald-300 border-emerald-900/60' : (type === 'error' ? 'bg-rose-950/90 text-rose-300 border-rose-900/60' : 'bg-indigo-950/90 text-indigo-300 border-indigo-900/60');
+            toast.className = `${bgClass} border px-4 py-3 rounded-xl shadow-2xl flex items-center space-x-2.5 text-xs font-semibold transform translate-y-2 opacity-0 transition-all duration-300 max-w-sm`;
+            toast.innerHTML = `<span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => toast.classList.remove('translate-y-2', 'opacity-0'), 10);
+            setTimeout(() => { toast.classList.add('translate-y-2', 'opacity-0'); setTimeout(() => toast.remove(), 300); }, 3000);
+        }
+    </script>
+</body>
+</html>
