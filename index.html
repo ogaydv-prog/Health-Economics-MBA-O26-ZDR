@@ -37,7 +37,6 @@
             position: relative;
         }
 
-        /* Тонкая серо-голубая линия-разделитель под шапкой */
         .header-container::after {
             content: "";
             position: absolute;
@@ -101,7 +100,6 @@
             transition: all 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
 
-        /* Микрозум 1.018 (~1.5–2 px) убирает тонкий белый зазор между синей рамкой и контуром PNG */
         .course-card img {
             display: block;
             width: 100%;
@@ -121,6 +119,233 @@
         .course-card:hover img {
             transform: scale(1.038);
             filter: brightness(1.04) contrast(1.02);
+        }
+
+        /* ==================== ПЕРЕВОРАЧИВАЮЩАЯСЯ КАРТОЧКА С 4 ОБЛОЖКАМИ ==================== */
+        .flip-card {
+            display: block;
+            width: 100%;
+            aspect-ratio: 221 / 293;
+            perspective: 1100px;
+            background: transparent;
+            cursor: pointer;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .flip-card:not(.flipped):hover .flip-card-inner {
+            transform: translateY(-8px) scale(1.045);
+        }
+
+        .flip-card:not(.flipped):hover .flip-card-front {
+            border-width: 4px;
+            border-color: #00338D;
+            box-shadow: 0 18px 36px rgba(0, 51, 141, 0.28), 0 0 0 4px rgba(0, 51, 141, 0.14);
+        }
+
+        .flip-card:not(.flipped):hover .flip-card-front img {
+            transform: scale(1.038);
+            filter: brightness(1.04) contrast(1.02);
+        }
+
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front,
+        .flip-card-back {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid #00338D;
+            box-shadow: 0 5px 14px rgba(0, 51, 141, 0.10);
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            transition: border-width 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .flip-card-front {
+            background: #ffffff;
+        }
+
+        .flip-card-front img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: fill;
+            transform: scale(1.018);
+            transition: transform 0.28s ease, filter 0.28s ease;
+        }
+
+        /* Обратная сторона: сетка 2×2 из 4 мини-обложек без скроллинга */
+        .flip-card-back {
+            transform: rotateY(180deg);
+            background: linear-gradient(180deg, #f0f5ff 0%, #ffffff 100%);
+            border-width: 2.5px;
+            box-shadow: 0 12px 26px rgba(0, 51, 141, 0.22);
+            display: flex;
+            flex-direction: column;
+            padding: 6px;
+        }
+
+        .reading-back-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+            min-height: 20px;
+            padding-bottom: 4px;
+            margin-bottom: 5px;
+            border-bottom: 1.5px solid #c3d1e6;
+            flex-shrink: 0;
+        }
+
+        .reading-back-title {
+            font-size: clamp(7.8px, 0.62vw, 8.8px);
+            font-weight: 800;
+            color: #C8102E;
+            line-height: 1.15;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .reading-back-title.is-preview {
+            color: #00338D;
+            font-weight: 700;
+        }
+
+        .reading-flip-back-btn {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 1px solid #00338D;
+            background: #ffffff;
+            color: #00338D;
+            font-size: 10px;
+            font-weight: 700;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: background 0.18s ease, color 0.18s ease;
+        }
+
+        .reading-flip-back-btn:hover {
+            background: #00338D;
+            color: #ffffff;
+        }
+
+        /* Сетка 2×2 мини-обложек */
+        .covers-grid {
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            gap: 6px;
+            min-height: 0;
+        }
+
+        .mini-cover-card {
+            position: relative;
+            display: block;
+            width: 100%;
+            height: 100%;
+            border-radius: 7px;
+            overflow: hidden;
+            border: 1.5px solid #00338D;
+            background: #0c2b64;
+            text-decoration: none;
+            box-shadow: 0 3px 8px rgba(0, 51, 141, 0.16);
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .mini-cover-card:hover {
+            transform: scale(1.06);
+            z-index: 4;
+            border-color: #C8102E;
+            box-shadow: 0 8px 16px rgba(0, 51, 141, 0.32);
+        }
+
+        .mini-cover-card img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+        }
+
+        /* Резервная книжная обложка, если Google Drive не отдал превью */
+        .mini-cover-fallback {
+            display: none;
+            width: 100%;
+            height: 100%;
+            padding: 6px 5px 20px;
+            background: linear-gradient(155deg, #00338D 0%, #0a1f4d 100%);
+            color: #ffffff;
+            flex-direction: column;
+            justify-content: space-between;
+            text-align: left;
+        }
+
+        .mini-cover-card.no-thumb .mini-cover-fallback {
+            display: flex;
+        }
+
+        .fallback-org {
+            font-size: 6.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: #93c5fd;
+        }
+
+        .fallback-book-title {
+            font-size: 7.5px;
+            font-weight: 700;
+            line-height: 1.18;
+            color: #ffffff;
+            display: -webkit-box;
+            -webkit-line-clamp: 4;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Нижняя плашка с годом и издательством поверх обложки */
+        .mini-cover-badge {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 2.5px 4px;
+            background: rgba(0, 34, 96, 0.90);
+            color: #ffffff;
+            font-size: clamp(6.5px, 0.52vw, 7.5px);
+            font-weight: 700;
+            text-align: center;
+            letter-spacing: 0.2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            border-top: 1px solid rgba(255, 255, 255, 0.22);
+        }
+
+        .mini-cover-card:hover .mini-cover-badge {
+            background: #C8102E;
         }
 
         footer {
@@ -200,11 +425,25 @@
                 margin-bottom: 20px;
             }
 
-            .course-card {
+            .course-card,
+            .flip-card {
                 width: 100%;
                 height: auto;
                 aspect-ratio: 221 / 293;
+            }
+
+            .course-card,
+            .flip-card-front,
+            .flip-card-back {
                 border-radius: 14px;
+            }
+
+            .reading-back-title {
+                font-size: 8px;
+            }
+
+            .mini-cover-badge {
+                font-size: 6.8px;
             }
 
             .logo-back-hotspot {
@@ -235,7 +474,7 @@
     <!-- 12 карточек: 2 ряда по 6 -->
     <main class="courses-grid">
         <!-- Ряд 1 -->
-       <a href="syllabus.html" class="course-card" title="Силлабус" onclick="openCourse(event, this)">
+        <a href="syllabus.html" class="course-card" title="Силлабус" onclick="openCourse(event, this)">
             <img src="pic-sill.png" alt="Силлабус">
         </a>
 
@@ -272,15 +511,107 @@
             <img src="pic-topic8.png" alt="Экономика трансформации">
         </a>
 
-        <a href="#" class="course-card" title="Материалы для чтения" onclick="openCourse(event, this)">
-            <img src="pic-reading.png" alt="Материалы для чтения">
-        </a>
+        <!-- Карточка 10: Материалы для чтения (4 мини-обложки 2×2 на обороте) -->
+        <div id="readingFlipCard" class="flip-card" role="button" tabindex="0" aria-expanded="false" title="Материалы для чтения — нажмите, чтобы открыть обложки PDF" onclick="toggleReadingCard(event)">
+            <div class="flip-card-inner">
+                <!-- Лицевая сторона -->
+                <div class="flip-card-front">
+                    <img src="pic-reading.png" alt="Материалы для чтения">
+                </div>
+
+                <!-- Обратная сторона: 4 мини-обложки -->
+                <div class="flip-card-back">
+                    <div class="reading-back-header">
+                        <span id="readingHeaderTitle" class="reading-back-title">МАТЕРИАЛЫ (4 PDF)</span>
+                        <button type="button" class="reading-flip-back-btn" title="Вернуть обложку" aria-label="Вернуть обложку" onclick="toggleReadingCard(event)">↩</button>
+                    </div>
+
+                    <div class="covers-grid">
+                        <!-- Обложка 1 -->
+                        <a href="https://drive.google.com/file/d/1l-UvTF8-_2k1qpMKJRF9ArllCe94L4mO/view?usp=sharing"
+                           target="_blank" rel="noopener noreferrer"
+                           class="mini-cover-card"
+                           data-full-title="Health Economics in Development (P. Musgrove, 2004)"
+                           title="Health Economics in Development (P. Musgrove, World Bank, 2004)"
+                           onmouseenter="previewBookTitle(this)"
+                           onmouseleave="resetBookTitle()"
+                           onclick="event.stopPropagation()">
+                            <img src="https://drive.google.com/thumbnail?id=1l-UvTF8-_2k1qpMKJRF9ArllCe94L4mO&sz=w400"
+                                 alt="Health Economics in Development"
+                                 onerror="this.style.display='none'; this.parentElement.classList.add('no-thumb');">
+                            <div class="mini-cover-fallback">
+                                <span class="fallback-org">World Bank</span>
+                                <span class="fallback-book-title">Health Economics in Development</span>
+                            </div>
+                            <span class="mini-cover-badge">World Bank · 2004</span>
+                        </a>
+
+                        <!-- Обложка 2 -->
+                        <a href="https://drive.google.com/file/d/1uFgbFE_hJ4AG4xMWGqSKC42aAO1tpQ5a/view?usp=sharing"
+                           target="_blank" rel="noopener noreferrer"
+                           class="mini-cover-card"
+                           data-full-title="Health Economics (A. Street, N. Gutacker, 2023)"
+                           title="Health Economics (A. Street, N. Gutacker, Cambridge, 2023)"
+                           onmouseenter="previewBookTitle(this)"
+                           onmouseleave="resetBookTitle()"
+                           onclick="event.stopPropagation()">
+                            <img src="https://drive.google.com/thumbnail?id=1uFgbFE_hJ4AG4xMWGqSKC42aAO1tpQ5a&sz=w400"
+                                 alt="Health Economics"
+                                 onerror="this.style.display='none'; this.parentElement.classList.add('no-thumb');">
+                            <div class="mini-cover-fallback">
+                                <span class="fallback-org">Cambridge</span>
+                                <span class="fallback-book-title">Health Economics (Street &amp; Gutacker)</span>
+                            </div>
+                            <span class="mini-cover-badge">Cambridge · 2023</span>
+                        </a>
+
+                        <!-- Обложка 3 -->
+                        <a href="https://drive.google.com/file/d/1rDYqHPNiJzp6vduDWuJ_SFcK55OfKfuR/view?usp=sharing"
+                           target="_blank" rel="noopener noreferrer"
+                           class="mini-cover-card"
+                           data-full-title="Tracking Universal Health Coverage: Report (2025)"
+                           title="Tracking Universal Health Coverage: 2025 Global Monitoring Report (WHO & World Bank)"
+                           onmouseenter="previewBookTitle(this)"
+                           onmouseleave="resetBookTitle()"
+                           onclick="event.stopPropagation()">
+                            <img src="https://drive.google.com/thumbnail?id=1rDYqHPNiJzp6vduDWuJ_SFcK55OfKfuR&sz=w400"
+                                 alt="Tracking Universal Health Coverage"
+                                 onerror="this.style.display='none'; this.parentElement.classList.add('no-thumb');">
+                            <div class="mini-cover-fallback">
+                                <span class="fallback-org">WHO &amp; WB</span>
+                                <span class="fallback-book-title">Tracking Universal Health Coverage</span>
+                            </div>
+                            <span class="mini-cover-badge">WHO / WB · 2025</span>
+                        </a>
+
+                        <!-- Обложка 4 -->
+                        <a href="https://drive.google.com/file/d/175ksFElLI2MsLUFCYsAvK9e0yooyVqVl/view?usp=sharing"
+                           target="_blank" rel="noopener noreferrer"
+                           class="mini-cover-card"
+                           data-full-title="Country-Led Priority Setting for Health (DCP4, 2025)"
+                           title="Country-Led Priority Setting for Health (DCP4, World Bank, 2025)"
+                           onmouseenter="previewBookTitle(this)"
+                           onmouseleave="resetBookTitle()"
+                           onclick="event.stopPropagation()">
+                            <img src="https://drive.google.com/thumbnail?id=175ksFElLI2MsLUFCYsAvK9e0yooyVqVl&sz=w400"
+                                 alt="Country-Led Priority Setting for Health"
+                                 onerror="this.style.display='none'; this.parentElement.classList.add('no-thumb');">
+                            <div class="mini-cover-fallback">
+                                <span class="fallback-org">WB · DCP4</span>
+                                <span class="fallback-book-title">Country-Led Priority Setting for Health</span>
+                            </div>
+                            <span class="mini-cover-badge">WB DCP4 · 2025</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
 
         <a href="#" class="course-card" title="Экзамен" onclick="openCourse(event, this)">
             <img src="pic-exam.png" alt="Экзамен">
         </a>
 
-       <a href="grade.html" class="course-card" title="Оценка" onclick="openCourse(event, this)">
+        <a href="grade.html" class="course-card" title="Оценка" onclick="openCourse(event, this)">
             <img src="pic-grade.png" alt="Оценка">
         </a>
     </main>
@@ -312,8 +643,45 @@
             document.body.style.overflow = '';
         }
 
+        function toggleReadingCard(e) {
+            e.stopPropagation();
+            const card = document.getElementById('readingFlipCard');
+            const isFlipped = card.classList.toggle('flipped');
+            card.setAttribute('aria-expanded', String(isFlipped));
+            if (!isFlipped) resetBookTitle();
+        }
+
+        function previewBookTitle(el) {
+            const headerTitle = document.getElementById('readingHeaderTitle');
+            if (!headerTitle) return;
+            headerTitle.textContent = el.getAttribute('data-full-title');
+            headerTitle.classList.add('is-preview');
+        }
+
+        function resetBookTitle() {
+            const headerTitle = document.getElementById('readingHeaderTitle');
+            if (!headerTitle) return;
+            headerTitle.textContent = 'МАТЕРИАЛЫ (4 PDF)';
+            headerTitle.classList.remove('is-preview');
+        }
+
+        document.getElementById('readingFlipCard').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                toggleReadingCard(e);
+            }
+        });
+
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeCourse();
+            if (e.key === 'Escape') {
+                closeCourse();
+                const card = document.getElementById('readingFlipCard');
+                if (card && card.classList.contains('flipped')) {
+                    card.classList.remove('flipped');
+                    card.setAttribute('aria-expanded', 'false');
+                    resetBookTitle();
+                }
+            }
         });
     </script>
 
