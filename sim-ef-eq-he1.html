@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="ru" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Эффективность vs. Справедливость | AlmaU GSB (MBA O26 ZDR)</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    body { background-color: #090d14; color: #f1f5f9; font-family: 'Inter', sans-serif; margin: 0; padding: 0; overflow-x: hidden; }
+    .mono-font { font-family: 'JetBrains Mono', monospace; }
+
+    /* Янтарно-графитовый слайдер */
+    input[type="range"].equity-slider {
+      -webkit-appearance: none; appearance: none; background: #161f2e; height: 8px; border-radius: 999px;
+      outline: none; border: 1px solid #334155; box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.75);
+    }
+    input[type="range"].equity-slider::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 16px; height: 22px; border-radius: 4px;
+      background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
+      border: 1.5px solid #fef3c7; cursor: pointer; box-shadow: 0 3px 8px rgba(245, 158, 11, 0.45); transition: transform 0.12s;
+    }
+    input[type="range"].equity-slider::-webkit-slider-thumb:hover { transform: scale(1.1); }
+
+    /* 3D Flip Cards с корректным растяжением по высоте */
+    .flip-scene { perspective: 1200px; display: flex; flex-direction: column; }
+    .flip-card-inner { position: relative; width: 100%; height: 100%; flex: 1; display: flex; flex-direction: column; transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1); transform-style: preserve-3d; }
+    .flip-scene.is-flipped .flip-card-inner { transform: rotateY(180deg); }
+    .flip-face { width: 100%; height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+    .flip-front { position: relative; flex: 1; display: flex; flex-direction: column; }
+    .flip-back { position: absolute; inset: 0; transform: rotateY(180deg); overflow-y: auto; }
+  </style>
+</head>
+<body class="p-2.5 sm:p-4">
+<div class="w-full max-w-[1860px] mx-auto space-y-3.5">
+
+  <!-- Header с логотипом AlmaU GSB -->
+  <header class="bg-[#101826] border border-slate-800 rounded-2xl px-4 py-3 shadow-2xl flex flex-col lg:flex-row justify-between items-start lg:items-center gap-3">
+    <div class="flex items-center gap-4 min-w-0">
+      <div class="shrink-0 flex items-center">
+        <img
+          src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGYAAAA0CAYAAAB4mU2eAAANP0lEQVR42u2cd5RV1RXGf1MYpIigoYgYwURsCKIUsQAWkAiCsUTEQiIsLFHBEtGoRGGhxpKIUZNgiQVl2WJvKIqgURAEQUVUIAhRFEUsdIYvf/Bds7157/Fm3hjNmjlr3TX3lHvuuWefs/e3v7PfFEmaBbQGNgBFVH0qBjYW8PxGoA4wA+hCNUlFkgT8CXjME1D+AxpfCbAa6A0MAepWN8G0B2b9gMe5K/AysHV1EUyx/zb6gY+zURhrtRLMxu/p/Vum8ltkabcBKKuOgtlcehoYU8Xv3ga4P1U2NktbVdcdkyuVAW2BA0JZF+DykN8auD31XH1gfMg3BV4I+fU/MKDxfyeYXwIDgReBni6rBTQMbVa7zZWh7HHgkJA/CmgH7Ot8qXdCTcohmNo52gy02mkKnOaycq/4aJyvB1oAvwJOAj4HpoY2Hf38+cGupf2m8hzjVHUTzFr7L5lSB/+tB8y2SkvUUK3QrjawDDgBGAEcDBxpdQYwyJC8HXAQ0ARYAWxnoQPsncPBrW8AUG1SKbAqh2AOA84JK397q7N/AHsAlwHTgOlh1+3l3QLwcRBwZy+CN4Bj7dReBTxqtbcncGEOwXxR4Le2867fCLwCrCygr6nAXcAN35lkJH0oaaAkKnA1lbSnpMYVfA5JW0jaPeTrS2q1mWf6S5pbiXchqbukL7UpvSVppaTxlewruSTpmgKeHyrp4lxtkh1Tr4LyfMQ74A1gLnAv8HCO9r2AwUAbYGfgeas7gK995Up1gTWVWHd1jATf9o5Jq8MW7ns9sCMwERgAbOvvejK0/SnQDXjVu3e1y3v7uTXe2V3Dcwda/a8ExrlNL+A630+3K5Jop5Z2IZYVA18CzfL80GMMBjrb2P/GL7jNH3dJqv1F7v8hq5BzgFtsZ04Ejkuhu1yQvTKC6R8Wxgar7ph+DcwD7vGi6WU7+WPgieBndQfes6odB2wFfBXQ59G+P97PJXZ5uPu6CFjub+0anOnuvp9s96MnsBRoi6RJkv6cx/br5y08TdJMSbtKGiTpXKumw60Wv5B0uqRlklZLOsX1p0ka4PtZkqa6vzPyePclkiZWQmWM9DuS/DznVzl/vvPbhTZ1JLX1vCTPTpG03PcNXT48qLXjfH+y87VDf9tLutDl/V32rvtE0mGuO0rS1r6fWQosAU71Kt4iAz1T7N3wE2Ah0MnGfK7VV2vgGnvtXbwTbvQK+BswDPiL+3rHhOQpNqDvGAQMM8rL9O5VwC5e1RVNbwfEN8Nq9K9mqhM0WQ78y/mbrHJfBJqH8exgEhWjyTRFtDr13rVWY09Z3X8W/L902jn4i8fbTMwpBU4Hbs6wzRNfI5mcL4H3rTNfA34BzLdg8McOsXoqBg71xJeE/hZYJz9u9NbGz29Fbkq/3HC9ouk+4G5giu3Dayk+rihA9Dr2s0YAo6yydnLdbKCPhdHdcxX9uG5epGeEssvdrrPt6c+Cn1YrMOUJ4r3FQvkGLrcHbiXzQVnCUXUCTrZ9udN1JalJT9J44CXr2jSzUBTKij34VR7UxBwEZl3vqkcqKJiNwG5+bloonx/u14VVP8F28gAb4rWuO9U2Zq37WRMA080e29HBTQD4vW3rrLBjkvm6DRhpLTAA+IMFO89+3XFIOsJ67RBDy4N9dZfU03X7S3rTsLNd0JfPKHNq77/zbb+uc36ipN6+72B7tFRSX5f1ktQtNYaDXXdMgRC3oW1Hg1BWIqlFqt2ukloG+xDr2vjvlik70lJSk3CflDfxO9PlSd87pdyGfSU1T+Dye8AnwHNZVt08r7xPvd3zoUbWGP59YRg6ztu9fnhe7nOVt/gHATqm0wceZyFpha+0ilySKpsb7hen6t70369S5f/Mcv+Jr3R5pr6/tuP+jTqZ73ORljmgarINS/OchPm2SS/bQ+5oz351UJeJWkvIzFpZ+mpsQ7y4mrAxuyeCWeOV1KKCHRTlIB23BR70/dEmNpOVVpqBRM0VBNLKhvazAj52izyc6NbA1VU4wUPNF+abGliDvAq0TybmU0PKzQmCACHXGk1hZ7O7kct5wCI7a40soBXh3GZtUGX5pFbAhwVM0APeqcvMOGRL3T32qkojTN7mm/rY8G8JzCwOMLbj5mi1ACuTg6/fusOp9m53Aa41EhoIvA68Zfuwn9s3D6s4nyPtLgWosYE+B+rsjz4zQ5vtgo4n9Y3ptE2WM6zSwJIn6XOr83RqZgg/GTjXZfua0MWod/sEEZwl6Z0saGa+0cIkSYuMZN6R9LHr7wueK5LGBnRWHu4fcf1iSQuNahZKmmPv98Ms73/dHnxlkNgxfvcFGepulrRG0hJJHQMynGSiU5J6BDT2kduulnRT6Gesy5YYYSYobJHnJr6zkfudbMZDku43YkuYkCskNUoe2NuFRRk+YIEhbPLg5ZKOlrSDpJNc1tNtr3b+3PB8sxT90syCGB0gdb8cgtkgqWsBMPkWv2edJz9SJ30zCHGEpHoWznTXfWlmGlNP8pwlrkbXMFdLw4K+PzWWi1IU0fCQPzHWJdtyRtCzmZy0FcDZdprKzNQuMqmJHbNi6+g7rc76GyovBXq4XT/Dx71Mh1xp521ZFiDR3mhwagG6frAN+zw7mo2An1vNPJoCCNjxW2nousHftSVwhesf81i7+7vWWy0BjLaKTxzXogwseUzRdtbLdLSM6YreGT6snmnqtu5ovnV+maHsKrdL6ItrjcTGu20rT8Jq823FwEe2ax9ZeJdnYZn7uN3aAg3xe8AFgb6fYRSUCdwUBbtRFOzgfqG+xAtzYQrmH5RhUcd0dxD+TuYX33XZVumDsuS60N59WhUMl/SkpMfD34RRHR+2X4nvr3Z+gPNHBhZ2kvNyP0+Ev5dkePcrkq4qQI0dblU42+98P9R9bLVzp23osW5T4vrpkj7w/dmuu9tly1xeZvZiUZiL81y33N+VHtMRZrkXSJogaZvA3ieM87cEs6M7rpfHB98v6Q7bGknaz+U3OD8nGP1S2xWZ+r8+AIF8Tgo7FUjFDJR0ZVgg8TpJ0o2mZYpNF0X6pUMqP1LS4Az9DLLNbBvKukhqXdlxpwsWSTozjwd7edIaGpEsTg3yFUn3hHOOKW7f2CvsyDzeMcBtqY5XuuBSr/Z8Hl5kaJcgupeytLvH9Ycbtq7Ms/+XjaiqpWCKNgX7f5OaGkX9KA8KZHuTi4camSRe9YM+y+5g5w6f0XwKPGsyc/Jm+i4xIqqKXyE0tMH+vIA+Wjoq6LH/GWOWQVovSbo1T8n2924YbCM2yv6IJH1mR6xBoPqH5NnvKPsBha68s8NRsiTdXsl+Rvh7vjdVFp3Nkjw76WYP+gOf9beRtLNDko41upHRSL4DWxOYhEKu0QHQnJw610l/X9q57mTQggHMDhn6b5blvZmMfkuHfMWy3X3+k5dgEq91RAUn4QIHGSSHX58ZEo4y4sm3n9OrcHVeFuD8/uGALkF8A3zfM7RrI2mFXYc5IQ7sI9/fYbDzgp9ZHg7UTve3J7RTHZc/Y3g+30gQB7UscNmB+Qqmh19a9j0YvnWSTqiivhIKZIX/vhB2hwL07RcEc22KNsEgJym7N5zqtvD90CDs8wKN84jnMM3XdU1ROf91ZYv2f9aUxLgc5qmTPfxMMWk9MpzvNHFAQtMcff7RESvjqsiEJmG7Pwb2MY0yNDDla1NRLmWm6+cYfAwPcQfrQ5+LHdewxN59uQNLcJDK0+6zqamZK3xNMJMy2ef9LwY2YLPGP+pPpcJZI6P6sP2RNqm6Kfb+26bKH/L5/6QsejVZfW2rcPeNNMMdHdYJ4f5S349xvn5oe47LmpiUXefyh814R5L1zBATlg3g1Hf9A6Fst0Cc5rVjMGweE+KpCIdd+wBHhPAmDJdrAzPNA80Ouy+J7m/glbc0w/tecfTI7CoEnSUe38IQDZNEi04Bfuf3JnFm631m87xjvDDBunXgxLYyRxjf0dyRlk85bu0Oh2j1Mlyf5kikZJ7a26VIiNF3Mx3w5ErDzAgnYTYExjU5OLo4BACWA2c5PmuGT0Xf8pFymQPw6nrA8ddmY7zFB1WxN3Cjx1XGpl8ePBfUVzePdY0nsYPrHvLkFwF9rfbGhgU6jG//drSPg/qS+OMDHer6tp/5ik2/CmhrVf605+8OH9KNToVWbWJKUw5mtlO7T9n0Y6S7XHa1meIFPgLoEdr3s0A6WQBJesi7Zg8z0Ilg+pqOb5UhkqT6pjx1dYJauoWyHQw908itsePK0n3UzvDTjYQ4PaG6Ui/5UjK50tmOGGxdBTFe+MBquc9iLqrZIhWzMWko28KGao8Q/FaZlKjHsTVCKVwwOKqjxDi/B9mjN3OldiYmb2FT1H9NKsDGpK8htg2DKvhcQnpeXGNHKk5i5nv1zOAw5ROt0rdm4qvW+GdKzY3Vk98ezs0SUPeqndF9+c+PhGpSjlTo/2f50P7H3+1Q3Ziqv8J80jNs+lVWjVDyTIXumJj29OllPQtoiL3nIzN5tjXpu90xMc0yGzDGcVO3Gl7XCKUS6d9DOrToX1o7CwAAAABJRU5ErkJggg=="
+          alt="AlmaU Graduate School of Business"
+          class="h-11 sm:h-12 w-auto object-contain block select-none"
+        >
+      </div>
+      <div class="border-l border-slate-700/80 pl-3.5 min-w-0">
+        <div class="flex flex-wrap items-center gap-2 mb-0.5">
+          <span class="bg-[#800020] text-white text-[10px] font-black px-2 py-0.5 rounded tracking-widest uppercase" data-i18n="badge_lec">MBA Лекция · Тема 1</span>
+          <span class="bg-amber-500/15 border border-amber-500/40 text-amber-300 text-[10px] font-bold px-2 py-0.5 rounded uppercase">MBA O26 ZDR</span>
+        </div>
+        <h1 class="text-base sm:text-lg xl:text-xl font-black text-white truncate" data-i18n="title">Дилемма «Эффективность vs. Справедливость»</h1>
+        <div class="text-[11px] text-slate-400 font-medium" data-i18n="subtitle">Equity–Efficiency Trade-off · Распределение ограниченного бюджета в здравоохранении</div>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-1.5 bg-[#090d14] p-1 rounded-xl border border-slate-800 self-end lg:self-center shrink-0">
+      <button onclick="setLang('ru')" id="btn-ru" class="px-3 py-1 rounded-lg text-xs font-bold text-white bg-amber-600 transition-all">RU</button>
+      <button onclick="setLang('en')" id="btn-en" class="px-3 py-1 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition-all">EN</button>
+    </div>
+  </header>
+
+  <!-- Панель выбора страны (голубая KZ, синяя UK, ярко-жёлтая DE) и сценариев -->
+  <section class="bg-[#101826] border border-slate-800 rounded-2xl px-3.5 py-2.5 shadow-xl flex flex-col xl:flex-row items-start xl:items-center justify-between gap-2.5">
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-0.5" data-i18n="cnt_lbl">Страна-кейс:</span>
+      <button data-c="kz" onclick="selectCountry('kz')" class="c-btn px-3 py-1.5 rounded-xl text-xs font-extrabold transition-all" data-i18n="c_kz">🇰🇿 Казахстан</button>
+      <button data-c="uk" onclick="selectCountry('uk')" class="c-btn px-3 py-1.5 rounded-xl text-xs font-extrabold transition-all" data-i18n="c_uk">🇬🇧 Великобритания</button>
+      <button data-c="de" onclick="selectCountry('de')" class="c-btn px-3 py-1.5 rounded-xl text-xs font-extrabold transition-all" data-i18n="c_de">🇩🇪 Германия</button>
+    </div>
+
+    <div class="flex flex-wrap lg:flex-nowrap items-center gap-1.5 w-full xl:w-auto justify-start xl:justify-end">
+      <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1 shrink-0" data-i18n="pr_lbl">Стратегия:</span>
+      <button data-p="max_eff" onclick="applyPreset('max_eff')" class="p-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-[#161f2e] text-slate-300 border border-slate-700 hover:text-white whitespace-nowrap" data-i18n="p1">1. Максимум QALY</button>
+      <button data-p="balanced" onclick="applyPreset('balanced')" class="p-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-[#10b981] text-slate-950 border border-[#10b981] whitespace-nowrap" data-i18n="p2">2. Баланс (Аткинсон)</button>
+      <button data-p="equity" onclick="applyPreset('equity')" class="p-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-[#161f2e] text-slate-300 border border-slate-700 hover:text-white whitespace-nowrap" data-i18n="p3">3. Приоритет регионам</button>
+      <button data-p="telemed" onclick="applyPreset('telemed')" class="p-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-[#161f2e] text-slate-300 border border-slate-700 hover:text-white whitespace-nowrap" data-i18n="p4">4. Телемедицина (−логистика)</button>
+    </div>
+  </section>
+
+  <!-- Main Grid -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+
+    <!-- Left Controls -->
+    <div class="lg:col-span-3 flex flex-col justify-between gap-4">
+      <div class="bg-[#101826] border border-slate-800 rounded-2xl p-4 shadow-xl space-y-3.5">
+
+        <!-- Кликабельная формула Аткинсона без нижних подчёркиваний -->
+        <div onclick="document.getElementById('atkinson-note').classList.toggle('hidden')" class="p-2.5 bg-[#090d14] hover:bg-[#131c2b] rounded-xl border border-slate-800 hover:border-amber-500/40 text-center cursor-pointer transition-all" title="Нажмите, чтобы открыть пояснение формулы Аткинсона">
+          <div class="mono-font text-[11px] text-amber-400 font-bold" id="eq-formula">W = QALY (центр) + v · QALY (регион)</div>
+          <div class="text-[10px] text-slate-400 mt-0.5" data-i18n="eq_sub">Функция Аткинсона ⓘ (нажмите для пояснения)</div>
+          <div id="atkinson-note" class="hidden mt-2 pt-2 border-t border-slate-800 text-left text-[11px] text-slate-300 leading-snug space-y-1.5" data-i18n="atk_note">
+            <p><strong class="text-amber-400">Энтони Аткинсон</strong> — британский экономист, предложивший оценивать распределение ресурсов с учётом неравенства (QALY₁ + v · QALY₂).</p>
+            <p><strong class="text-white">Смысл коэффициента v:</strong> при <strong>v = 1.0</strong> ценность 1 QALY одинакова везде; при <strong>v = 1.50×</strong> общество ценит прирост здоровья в отстающем регионе в 1,5 раза выше, чем в крупном центре.</p>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs text-slate-300 mb-1">
+            <span data-i18n="sl_b">Доп. бюджет программы (B)</span>
+            <strong id="lbl-b" class="mono-font text-white">500 млн ₸</strong>
+          </div>
+          <input type="range" id="sl-b" min="100" max="1000" step="50" value="500" class="equity-slider w-full" oninput="updateSim()">
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs text-slate-300 mb-1">
+            <span data-i18n="sl_sr">Доля отстающему региону (s)</span>
+            <strong id="lbl-sr" class="mono-font text-amber-400">42%</strong>
+          </div>
+          <input type="range" id="sl-sr" min="0" max="100" step="2" value="42" class="equity-slider w-full" oninput="updateSim()">
+          <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden flex mt-1.5">
+            <div id="bar-u" class="bg-[#10b981] h-full transition-all" style="width: 58%"></div>
+            <div id="bar-r" class="bg-amber-500 h-full transition-all" style="width: 42%"></div>
+          </div>
+          <div class="flex justify-between text-[10.5px] text-slate-300 mt-1 gap-2">
+            <span id="lbl-split-u">Алматы: 290 млн ₸</span>
+            <span id="lbl-split-r">Ұлытау: 210 млн ₸</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs text-slate-300 mb-1">
+            <span data-i18n="sl_cost">Удорожание доставки помощи</span>
+            <strong id="lbl-cost" class="mono-font text-rose-400">1.45×</strong>
+          </div>
+          <input type="range" id="sl-cost" min="1.05" max="2.00" step="0.05" value="1.45" class="equity-slider w-full" oninput="updateSim()">
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs text-slate-300 mb-1">
+            <span data-i18n="sl_v">Вес справедливости (v)</span>
+            <strong id="lbl-v" class="mono-font text-amber-400">1.50×</strong>
+          </div>
+          <input type="range" id="sl-v" min="1.00" max="2.50" step="0.10" value="1.50" class="equity-slider w-full" oninput="updateSim()">
+        </div>
+
+        <div class="p-3 bg-[#161f2e] rounded-xl border border-slate-700/80 text-xs text-slate-300 leading-relaxed" id="interp-box"></div>
+      </div>
+
+      <!-- Стартовые ориентиры выбранной страны -->
+      <div class="bg-[#101826] border border-slate-800 rounded-2xl p-4 shadow-xl text-xs space-y-2 flex-1 flex flex-col justify-center">
+        <div class="font-bold text-amber-400 uppercase text-[11px]" id="bench-title">Ориентиры: Казахстан (БНС РК)</div>
+        <div class="flex justify-between text-slate-300 gap-2"><span id="b-u-lbl">г. Алматы (ОПЖ):</span><strong id="b-u-val" class="mono-font text-[#10b981] shrink-0">78.83 года</strong></div>
+        <div class="flex justify-between text-slate-300 gap-2"><span id="b-r-lbl">Обл. Ұлытау / село:</span><strong id="b-r-val" class="mono-font text-amber-400 shrink-0">73.56 года</strong></div>
+        <div class="flex justify-between text-slate-300 gap-2"><span data-i18n="b_gap_lbl">Стартовый разрыв ОПЖ:</span><strong id="b-gap-val" class="mono-font text-white shrink-0">5.27 года</strong></div>
+      </div>
+    </div>
+
+    <!-- Right KPIs & Charts -->
+    <div class="lg:col-span-9 flex flex-col gap-4">
+
+      <!-- 4 Flip KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
+
+        <!-- KPI 1 -->
+        <div class="flip-scene min-h-[120px] cursor-pointer" onclick="this.classList.toggle('is-flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-face flip-front bg-[#101826] hover:border-emerald-500/50 border border-slate-800 rounded-2xl px-4 py-3.5 shadow-xl justify-between">
+              <div class="flex justify-between items-center"><span class="text-[11px] font-bold text-slate-400 uppercase" data-i18n="k1_t">Суммарный прирост QALY</span><span class="text-[10px] text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded font-semibold" data-i18n="flip_q">↻ Что это?</span></div>
+              <strong id="v-qaly" class="mono-font text-2xl font-black text-white">588 QALY</strong>
+              <span id="s-qaly" class="text-[11px] text-slate-400">Алматы: 306 · Ұлытау: 282</span>
+            </div>
+            <div class="flip-face flip-back bg-[#161f2e] border border-emerald-500/50 rounded-2xl px-3.5 py-3 shadow-xl flex flex-col justify-between text-[11px] text-slate-200 leading-snug">
+              <div data-i18n="k1_b"><strong class="text-emerald-400 block mb-0.5">QALY (Quality-Adjusted Life Year):</strong>1 QALY = 1 год жизни в полном здоровье. Показывает чистую <strong>техническую эффективность</strong>: сколько здоровых лет жизни система «купила» на бюджет B.</div>
+              <span class="text-[10px] text-slate-400 text-right" data-i18n="flip_b">↻ Вернуть</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI 2 -->
+        <div class="flip-scene min-h-[120px] cursor-pointer" onclick="this.classList.toggle('is-flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-face flip-front bg-[#101826] hover:border-amber-500/50 border border-slate-800 rounded-2xl px-4 py-3.5 shadow-xl justify-between">
+              <div class="flex justify-between items-center"><span class="text-[11px] font-bold text-slate-400 uppercase" data-i18n="k2_t">Ценность по Аткинсону (W)</span><span class="text-[10px] text-amber-400 bg-amber-500/10 px-1.5 py-0.5 rounded font-semibold" data-i18n="flip_q">↻ Что это?</span></div>
+              <strong id="v-welf" class="mono-font text-2xl font-black text-amber-400">729 ед.</strong>
+              <span id="s-welf" class="text-[11px] text-amber-300">Вес региона v = 1.50×</span>
+            </div>
+            <div class="flip-face flip-back bg-[#161f2e] border border-amber-500/50 rounded-2xl px-3.5 py-3 shadow-xl flex flex-col justify-between text-[11px] text-slate-200 leading-snug">
+              <div data-i18n="k2_b"><strong class="text-amber-400 block mb-0.5">Функция благосостояния W:</strong>Общество придаёт спасению жизни в отстающем регионе повышенный вес (<strong>v &gt; 1</strong>). Пик оранжевой кривой показывает оптимальный компромисс эффективности и справедливости.</div>
+              <span class="text-[10px] text-slate-400 text-right" data-i18n="flip_b">↻ Вернуть</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI 3 -->
+        <div class="flip-scene min-h-[120px] cursor-pointer" onclick="this.classList.toggle('is-flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-face flip-front bg-[#101826] hover:border-cyan-500/50 border border-slate-800 rounded-2xl px-4 py-3.5 shadow-xl justify-between">
+              <div class="flex justify-between items-center"><span class="text-[11px] font-bold text-slate-400 uppercase" data-i18n="k3_t">Индекс неравенства (0–100)</span><span class="text-[10px] text-cyan-400 bg-cyan-500/10 px-1.5 py-0.5 rounded font-semibold" data-i18n="flip_q">↻ Что это?</span></div>
+              <strong id="v-ineq" class="mono-font text-2xl font-black text-cyan-400">39 / 100</strong>
+              <span id="s-ineq" class="text-[11px] text-slate-400">Разрыв ОПЖ: 5.00 года</span>
+            </div>
+            <div class="flip-face flip-back bg-[#161f2e] border border-cyan-500/50 rounded-2xl px-3.5 py-3 shadow-xl flex flex-col justify-between text-[11px] text-slate-200 leading-snug">
+              <div data-i18n="k3_b"><strong class="text-cyan-400 block mb-0.5">Индекс территориального разрыва:</strong>Отражает разницу в ожидаемой продолжительности жизни (ОПЖ) и доступности помощи между благополучным и отстающим регионом. <strong>Ниже = справедливее.</strong></div>
+              <span class="text-[10px] text-slate-400 text-right" data-i18n="flip_b">↻ Вернуть</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI 4 -->
+        <div class="flip-scene min-h-[120px] cursor-pointer" onclick="this.classList.toggle('is-flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-face flip-front bg-[#101826] hover:border-rose-500/50 border border-slate-800 rounded-2xl px-4 py-3.5 shadow-xl justify-between">
+              <div class="flex justify-between items-center"><span class="text-[11px] font-bold text-slate-400 uppercase" data-i18n="k4_t">Цена справедливости (ΔQALY)</span><span class="text-[10px] text-rose-400 bg-rose-500/10 px-1.5 py-0.5 rounded font-semibold" data-i18n="flip_q">↻ Что это?</span></div>
+              <strong id="v-loss" class="mono-font text-2xl font-black text-rose-400">-24 QALY</strong>
+              <span id="s-loss" class="text-[11px] text-slate-400">vs максимум чистых QALY</span>
+            </div>
+            <div class="flip-face flip-back bg-[#161f2e] border border-rose-500/50 rounded-2xl px-3.5 py-3 shadow-xl flex flex-col justify-between text-[11px] text-slate-200 leading-snug">
+              <div data-i18n="k4_b"><strong class="text-rose-400 block mb-0.5">Альтернативная стоимость Equity:</strong>Сколько суммарных QALY система недополучает из-за более высокой стоимости логистики и кадров, сознательно направляя средства в отстающий регион.</div>
+              <span class="text-[10px] text-slate-400 text-right" data-i18n="flip_b">↻ Вернуть</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 2 Flip Charts на светлом контрастном полотне, растягивающиеся на всю высоту -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 flex-1 items-stretch">
+
+        <!-- Chart 1: Tradeoff Frontier -->
+        <div id="c1-flip" class="xl:col-span-7 flip-scene min-h-[430px]">
+          <div class="flip-card-inner">
+            <div class="flip-face flip-front bg-[#101826] border border-slate-800 rounded-2xl p-4 shadow-xl">
+              <div class="flex justify-between items-center gap-2 mb-3 shrink-0">
+                <h3 class="text-xs font-bold text-white uppercase tracking-wider" data-i18n="c1_t">Кривая компромисса: Чистые QALY vs. Функция Аткинсона (W)</h3>
+                <button type="button" onclick="document.getElementById('c1-flip').classList.toggle('is-flipped')" class="text-[11px] font-bold text-amber-400 bg-amber-500/15 hover:bg-amber-500/30 border border-amber-500/30 px-2.5 py-1 rounded-lg cursor-pointer shrink-0" data-i18n="btn_exp">↻ Пояснение</button>
+              </div>
+              <div class="flex-1 min-h-[365px] w-full relative bg-[#f8fafc] rounded-xl p-3 border border-slate-300/30 shadow-inner">
+                <canvas id="tradeoffCanvas"></canvas>
+              </div>
+            </div>
+            <div class="flip-face flip-back bg-[#161f2e] border border-amber-500/50 rounded-2xl p-5 shadow-xl flex flex-col justify-between text-xs text-slate-200 leading-relaxed">
+              <div class="space-y-2.5" data-i18n="c1_back">
+                <strong class="text-amber-400 text-sm block border-b border-slate-700 pb-1.5">Как читать кривую компромисса?</strong>
+                <p><strong>Изумрудная кривая (Чистые QALY):</strong> достигает пика левее, когда большая часть бюджета идёт в крупный центр с низкой себестоимостью лечения и высокой пропускной способностью.</p>
+                <p><strong>Оранжевая кривая (Благосостояние по Аткинсону W):</strong> сдвинута вправо. Когда общество присваивает отстающему региону повышенный вес справедливости (<strong>v &gt; 1</strong>), оптимум смещается в пользу выравнивания регионов.</p>
+                <p class="text-cyan-300"><strong>Ключевой вывод:</strong> сокращение издержек доставки помощи (телемедицина, мобильные бригады, снижение коэффициента с 1.45× до 1.15×) поднимает обе кривые и снимает конфликт между эффективностью и справедливостью.</p>
+              </div>
+              <div class="flex justify-end pt-2 border-t border-slate-700">
+                <button type="button" onclick="document.getElementById('c1-flip').classList.toggle('is-flipped')" class="text-xs font-bold text-slate-950 bg-amber-400 px-3.5 py-1.5 rounded-lg cursor-pointer" data-i18n="btn_back">↻ Вернуться к графику</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chart 2: Horizontal LE Comparison (Before vs After) -->
+        <div id="c2-flip" class="xl:col-span-5 flip-scene min-h-[430px]">
+          <div class="flip-card-inner">
+            <div class="flip-face flip-front bg-[#101826] border border-slate-800 rounded-2xl p-4 shadow-xl">
+              <div class="flex justify-between items-center gap-2 mb-3 shrink-0">
+                <h3 class="text-xs font-bold text-white uppercase tracking-wider" data-i18n="c2_t">Сравнение регионов: ОПЖ до и после программы (лет)</h3>
+                <button type="button" onclick="document.getElementById('c2-flip').classList.toggle('is-flipped')" class="text-[11px] font-bold text-emerald-400 bg-emerald-500/15 hover:bg-emerald-500/30 border border-emerald-500/30 px-2.5 py-1 rounded-lg cursor-pointer shrink-0" data-i18n="btn_exp">↻ Пояснение</button>
+              </div>
+              <div class="flex-1 min-h-[365px] w-full relative bg-[#f8fafc] rounded-xl p-3 border border-slate-300/30 shadow-inner">
+                <canvas id="regionCanvas"></canvas>
+              </div>
+            </div>
+            <div class="flip-face flip-back bg-[#161f2e] border border-emerald-500/50 rounded-2xl p-5 shadow-xl flex flex-col justify-between text-xs text-slate-200 leading-relaxed">
+              <div class="space-y-2.5" data-i18n="c2_back">
+                <strong class="text-emerald-400 text-sm block border-b border-slate-700 pb-1.5">Что показывает сравнение двух регионов?</strong>
+                <p>Серые полосы показывают <strong>исходную ожидаемую продолжительность жизни (ОПЖ)</strong> по официальной статистике выбранной страны, а цветные — <strong>прогнозный уровень после реализации программы</strong>.</p>
+                <p>В отстающем регионе (нижняя пара полос) стартовая ОПЖ ниже из-за предотвратимой смертности, поэтому целевые инвестиции дают более крутой рост продолжительности жизни — при условии, что часть бюджета не «съедается» дорогой логистикой.</p>
+              </div>
+              <div class="flex justify-end pt-2 border-t border-slate-700">
+                <button type="button" onclick="document.getElementById('c2-flip').classList.toggle('is-flipped')" class="text-xs font-bold text-slate-950 bg-emerald-400 px-3.5 py-1.5 rounded-lg cursor-pointer" data-i18n="btn_back">↻ Вернуться к графику</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Нижний сравнительный блок по 3 странам -->
+  <section class="w-full bg-[#101826] border border-slate-800 rounded-2xl p-4 shadow-xl text-xs text-slate-300 space-y-3" data-i18n="bottom_comp">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 border-b border-slate-800 pb-2">
+      <strong class="text-amber-400 text-sm">Международное сопоставление дилеммы «Эффективность vs. Справедливость»</strong>
+      <span class="text-[11px] text-slate-400">Нажимайте на кнопки стран в верхней панели, чтобы смоделировать каждую систему</span>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+      <div class="bg-[#090d14] border border-sky-500/30 rounded-xl p-3">
+        <strong class="text-sky-400 block mb-1">🇰🇿 Казахстан (Алматы 78,83 г. vs. Ұлытау 73,56 г.)</strong>
+        <span>Разрыв ОПЖ — <strong>5,27 года</strong>. Главный барьер справедливости — концентрация 82,8% врачей в городах и высокая стоимость логистики в отдалённых районах (коэффициент ~1.45×).</span>
+      </div>
+      <div class="bg-[#090d14] border border-blue-500/30 rounded-xl p-3">
+        <strong class="text-blue-400 block mb-1">🇬🇧 Великобритания (IMD 10: 85,0 г. vs. IMD 1: 75,8 г.)</strong>
+        <span>Разрыв ОПЖ — <strong>9,2 года</strong> (а по здоровым годам HLE — почти <strong>20 лет</strong>). Показывает, что даже при 100% бесплатной NHS социально-экономическая депривация требует таргетированного перераспределения.</span>
+      </div>
+      <div class="bg-[#090d14] border border-yellow-400/30 rounded-xl p-3">
+        <strong class="text-yellow-300 block mb-1">🇩🇪 Германия (Баден-Вюртемберг 82,35 г. vs. Саксония-Анхальт 79,44 г.)</strong>
+        <span>Разрыв ОПЖ — всего <strong>2,91 года</strong>. Высокая плотность амбулаторной и стационарной сети и солидарное финансирование (GKV) минимизируют территориальное неравенство.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Дискретная подпись источников в самом низу без рамок -->
+  <footer class="px-2 pt-0.5 pb-2 text-[11px] text-slate-500 flex flex-col sm:flex-row justify-between gap-1" data-i18n="sources_footer">
+    <span>Источники данных: Бюро национальной статистики АСПиР РК (итоги 2025 г., публ. 2026 г.); UK Office for National Statistics (ONS, 2022–2024, rel. Apr 2026); Statistisches Bundesamt (Destatis, Sterbetafel 2023/2025, rel. Jul 2026).</span>
+    <span>AlmaU Graduate School of Business · MBA O26 ZDR</span>
+  </footer>
+
+</div>
+
+<script>
+  let lang = 'ru';
+  let currentCountry = 'kz';
+
+  const countries = {
+    kz: {
+      currency: { ru: 'млн ₸', en: 'M ₸' },
+      title: { ru: 'Ориентиры: Казахстан (БНС РК)', en: 'Benchmarks: Kazakhstan (BNS RK)' },
+      uName: { ru: 'г. Алматы (ОПЖ)', en: 'Almaty City (LE)' },
+      rName: { ru: 'Обл. Ұлытау / село', en: 'Ulytau / Rural' },
+      uShort: { ru: 'Алматы', en: 'Almaty' },
+      rShort: { ru: 'Ұлытау', en: 'Ulytau' },
+      chartLabels: {
+        ru: [['г. Алматы', '(мегаполис)'], ['Обл. Ұлытау', '(отдалённый р-н)']],
+        en: [['Almaty City', '(Metropolis)'], ['Ulytau Region', '(Remote Rural)']]
+      },
+      xMin: 70, xMax: 82,
+      leU0: 78.83, leR0: 73.56,
+      defCost: 1.45, defSr: 42, defV: 1.50
+    },
+    uk: {
+      currency: { ru: 'млн £', en: 'M £' },
+      title: { ru: 'Ориентиры: Великобритания (ONS)', en: 'Benchmarks: United Kingdom (ONS)' },
+      uName: { ru: 'Благополучные р-ны (IMD 10)', en: 'Least Deprived (IMD 10)' },
+      rName: { ru: 'Депривированные р-ны (IMD 1)', en: 'Most Deprived (IMD 1)' },
+      uShort: { ru: 'IMD 10', en: 'IMD 10' },
+      rShort: { ru: 'IMD 1', en: 'IMD 1' },
+      chartLabels: {
+        ru: [['Благополучные', 'р-ны (IMD 10)'], ['Депривированные', 'р-ны (IMD 1)']],
+        en: [['Least Deprived', 'Areas (IMD 10)'], ['Most Deprived', 'Areas (IMD 1)']]
+      },
+      xMin: 72, xMax: 88,
+      leU0: 85.00, leR0: 75.80,
+      defCost: 1.25, defSr: 46, defV: 1.65
+    },
+    de: {
+      currency: { ru: 'млн €', en: 'M €' },
+      title: { ru: 'Ориентиры: Германия (Destatis)', en: 'Benchmarks: Germany (Destatis)' },
+      uName: { ru: 'Баден-Вюртемберг', en: 'Baden-Württemberg' },
+      rName: { ru: 'Саксония-Анхальт', en: 'Saxony-Anhalt' },
+      uShort: { ru: 'Баден-Вюрт.', en: 'Baden-Württ.' },
+      rShort: { ru: 'Саксония-Анх.', en: 'Saxony-Anh.' },
+      chartLabels: {
+        ru: [['Баден-', 'Вюртемберг'], ['Саксония-', 'Анхальт']],
+        en: [['Baden-', 'Württemberg'], ['Saxony-', 'Anhalt']]
+      },
+      xMin: 76, xMax: 85,
+      leU0: 82.35, leR0: 79.44,
+      defCost: 1.15, defSr: 44, defV: 1.30
+    }
+  };
+
+  const i18n = {
+    ru: {
+      badge_lec: 'MBA Лекция · Тема 1',
+      title: 'Дилемма «Эффективность vs. Справедливость»',
+      subtitle: 'Equity–Efficiency Trade-off · Распределение ограниченного бюджета в здравоохранении',
+      cnt_lbl: 'Страна-кейс:',
+      c_kz: '🇰🇿 Казахстан', c_uk: '🇬🇧 Великобритания', c_de: '🇩🇪 Германия',
+      pr_lbl: 'Стратегия:',
+      p1: '1. Максимум QALY', p2: '2. Баланс (Аткинсон)', p3: '3. Приоритет регионам', p4: '4. Телемедицина (−логистика)',
+      eq_formula: 'W = QALY (центр) + v · QALY (регион)',
+      eq_sub: 'Функция Аткинсона ⓘ (нажмите для пояснения)',
+      atk_note: '<p><strong class="text-amber-400">Энтони Аткинсон</strong> — британский экономист, предложивший оценивать распределение ресурсов с учётом неравенства (QALY₁ + v · QALY₂).</p><p><strong class="text-white">Смысл коэффициента v:</strong> при <strong>v = 1.0</strong> ценность 1 QALY одинакова везде; при <strong>v = 1.50×</strong> общество ценит прирост здоровья в отстающем регионе в 1,5 раза выше, чем в крупном центре.</p>',
+      sl_b: 'Доп. бюджет программы (B)', sl_sr: 'Доля отстающему региону (s)',
+      sl_cost: 'Удорожание доставки помощи', sl_v: 'Вес справедливости (v)',
+      b_gap_lbl: 'Стартовый разрыв ОПЖ:',
+      flip_q: '↻ Что это?', flip_b: '↻ Вернуть', btn_exp: '↻ Пояснение', btn_back: '↻ Вернуться к графику',
+      k1_t: 'Суммарный прирост QALY', k2_t: 'Ценность по Аткинсону (W)', k3_t: 'Индекс неравенства (0–100)', k4_t: 'Цена справедливости (ΔQALY)',
+      c1_t: 'Кривая компромисса: Чистые QALY vs. Функция Аткинсона (W)',
+      c2_t: 'Сравнение регионов: ОПЖ до и после программы (лет)',
+      k1_b: '<strong class="text-emerald-400 block mb-0.5">QALY (Quality-Adjusted Life Year):</strong>1 QALY = 1 год жизни в полном здоровье. Показывает чистую <strong>техническую эффективность</strong>: сколько здоровых лет жизни система «купила» на бюджет B.',
+      k2_b: '<strong class="text-amber-400 block mb-0.5">Функция благосостояния W:</strong>Общество придаёт спасению жизни в отстающем регионе повышенный вес (<strong>v &gt; 1</strong>). Пик оранжевой кривой показывает оптимальный компромисс эффективности и справедливости.',
+      k3_b: '<strong class="text-cyan-400 block mb-0.5">Индекс территориального разрыва:</strong>Отражает разницу в ожидаемой продолжительности жизни (ОПЖ) и доступности помощи между благополучным и отстающим регионом. <strong>Ниже = справедливее.</strong>',
+      k4_b: '<strong class="text-rose-400 block mb-0.5">Альтернативная стоимость Equity:</strong>Сколько суммарных QALY система недополучает из-за более высокой стоимости логистики и кадров, сознательно направляя средства в отстающий регион.',
+      c1_back: '<strong class="text-amber-400 text-sm block border-b border-slate-700 pb-1.5">Как читать кривую компромисса?</strong><p><strong>Изумрудная кривая (Чистые QALY):</strong> достигает пика левее, когда большая часть бюджета идёт в крупный центр с низкой себестоимостью лечения и высокой пропускной способностью.</p><p><strong>Оранжевая кривая (Благосостояние по Аткинсону W):</strong> сдвинута вправо. Когда общество присваивает отстающему региону повышенный вес справедливости (<strong>v &gt; 1</strong>), оптимум смещается в пользу выравнивания регионов.</p><p class="text-cyan-300"><strong>Ключевой вывод:</strong> сокращение издержек доставки помощи (телемедицина, мобильные бригады, снижение коэффициента с 1.45× до 1.15×) поднимает обе кривые и снимает конфликт между эффективностью и справедливостью.</p>',
+      c2_back: '<strong class="text-emerald-400 text-sm block border-b border-slate-700 pb-1.5">Что показывает сравнение двух регионов?</strong><p>Серые полосы показывают <strong>исходную ожидаемую продолжительность жизни (ОПЖ)</strong> по официальной статистике выбранной страны, а цветные — <strong>прогнозный уровень после реализации программы</strong>.</p><p>В отстающем регионе (нижняя пара полос) стартовая ОПЖ ниже из-за предотвратимой смертности, поэтому целевые инвестиции дают более крутой рост продолжительности жизни — при условии, что часть бюджета не «съедается» дорогой логистикой.</p>',
+      bottom_comp: '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 border-b border-slate-800 pb-2"><strong class="text-amber-400 text-sm">Международное сопоставление дилеммы «Эффективность vs. Справедливость»</strong><span class="text-[11px] text-slate-400">Нажимайте на кнопки стран в верхней панели, чтобы смоделировать каждую систему</span></div><div class="grid grid-cols-1 md:grid-cols-3 gap-3.5"><div class="bg-[#090d14] border border-sky-500/30 rounded-xl p-3"><strong class="text-sky-400 block mb-1">🇰🇿 Казахстан (Алматы 78,83 г. vs. Ұлытау 73,56 г.)</strong><span>Разрыв ОПЖ — <strong>5,27 года</strong>. Главный барьер справедливости — концентрация 82,8% врачей в городах и высокая стоимость логистики в отдалённых районах (коэффициент ~1.45×).</span></div><div class="bg-[#090d14] border border-blue-500/30 rounded-xl p-3"><strong class="text-blue-400 block mb-1">🇬🇧 Великобритания (IMD 10: 85,0 г. vs. IMD 1: 75,8 г.)</strong><span>Разрыв ОПЖ — <strong>9,2 года</strong> (а по здоровым годам HLE — почти <strong>20 лет</strong>). Показывает, что даже при 100% бесплатной NHS социально-экономическая депривация требует таргетированного перераспределения.</span></div><div class="bg-[#090d14] border border-yellow-400/30 rounded-xl p-3"><strong class="text-yellow-300 block mb-1">🇩🇪 Германия (Баден-Вюртемберг 82,35 г. vs. Саксония-Анхальт 79,44 г.)</strong><span>Разрыв ОПЖ — всего <strong>2,91 года</strong>. Высокая плотность амбулаторной и стационарной сети и солидарное финансирование (GKV) минимизируют территориальное неравенство.</span></div></div>',
+      sources_footer: '<span>Источники данных: Бюро национальной статистики АСПиР РК (итоги 2025 г., публ. 2026 г.); UK Office for National Statistics (ONS, 2022–2024, rel. Apr 2026); Statistisches Bundesamt (Destatis, Sterbetafel 2023/2025, rel. Jul 2026).</span><span>AlmaU Graduate School of Business · MBA O26 ZDR</span>'
+    },
+    en: {
+      badge_lec: 'MBA Lecture · Topic 1',
+      title: 'Equity–Efficiency Trade-off Simulator',
+      subtitle: 'Allocating a Constrained Healthcare Budget Across Regions & Population Groups',
+      cnt_lbl: 'Country Case:',
+      c_kz: '🇰🇿 Kazakhstan', c_uk: '🇬🇧 United Kingdom', c_de: '🇩🇪 Germany',
+      pr_lbl: 'Strategy:',
+      p1: '1. Max Raw QALYs', p2: '2. Atkinson Balance', p3: '3. Regional Priority', p4: '4. Telemedicine (−Logistics)',
+      eq_formula: 'W = QALY (hub) + v · QALY (region)',
+      eq_sub: 'Atkinson Social Welfare Function ⓘ (click to explain)',
+      atk_note: '<p><strong class="text-amber-400">Anthony Atkinson</strong> — British economist who introduced inequality-weighted welfare evaluation (QALY₁ + v · QALY₂).</p><p><strong class="text-white">Meaning of weight v:</strong> when <strong>v = 1.0</strong>, 1 QALY has equal weight everywhere; when <strong>v = 1.50×</strong>, health gains in the lagging region are valued 1.5× higher than in the major hub.</p>',
+      sl_b: 'Program Budget (B)', sl_sr: 'Lagging Region Share (s)',
+      sl_cost: 'Delivery Cost Multiplier', sl_v: 'Equity Weight (v)',
+      b_gap_lbl: 'Baseline LE Gap:',
+      flip_q: '↻ What is this?', flip_b: '↻ Flip back', btn_exp: '↻ Explanation', btn_back: '↻ Back to Chart',
+      k1_t: 'Total QALYs Gained', k2_t: 'Atkinson Welfare (W)', k3_t: 'Inequality Index (0–100)', k4_t: 'Equity Cost (ΔQALY)',
+      c1_t: 'Trade-off Frontier: Raw QALYs vs. Atkinson Welfare (W)',
+      c2_t: 'Regional Impact: Life Expectancy Before vs. After (yrs)',
+      k1_b: '<strong class="text-emerald-400 block mb-0.5">QALY (Quality-Adjusted Life Year):</strong>1 QALY = 1 year in full health. Measures pure <strong>technical efficiency</strong>: total healthy life-years gained from budget B.',
+      k2_b: '<strong class="text-amber-400 block mb-0.5">Atkinson Welfare W:</strong>Society assigns higher social value (<strong>v &gt; 1</strong>) to health gains in lagging areas. The orange peak identifies the equity-adjusted optimum.',
+      k3_b: '<strong class="text-cyan-400 block mb-0.5">Regional Disparity Index:</strong>Captures the gap in life expectancy (LE) and care access between advantaged and lagging regions. <strong>Lower = higher equity.</strong>',
+      k4_b: '<strong class="text-rose-400 block mb-0.5">Opportunity Cost of Equity:</strong>Total QALYs foregone due to higher rural/regional delivery costs when shifting funds to close the regional health gap.',
+      c1_back: '<strong class="text-amber-400 text-sm block border-b border-slate-700 pb-1.5">Reading the Equity–Efficiency Frontier</strong><p><strong>Emerald Curve (Raw QALYs):</strong> peaks further left when most funds go to major centers with lower unit costs and higher throughput.</p><p><strong>Orange Curve (Atkinson Welfare W):</strong> shifts right when society assigns higher equity weight (<strong>v &gt; 1</strong>) to lagging areas.</p><p class="text-cyan-300"><strong>Key Takeaway:</strong> telemedicine and mobile clinics cut delivery cost multipliers (1.45× → 1.15×), raising both curves and easing the trade-off.</p>',
+      c2_back: '<strong class="text-emerald-400 text-sm block border-b border-slate-700 pb-1.5">Interpreting the Regional Comparison</strong><p>Grey bars show <strong>official baseline life expectancy (LE)</strong> for the selected country, while colored bars show <strong>projected LE after the budget allocation</strong>.</p><p>Lagging regions have larger preventable mortality reserves, yielding steeper LE gains if logistics costs are kept under control.</p>',
+      bottom_comp: '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 border-b border-slate-800 pb-2"><strong class="text-amber-400 text-sm">Cross-Country Comparison: Equity–Efficiency Trade-off</strong><span class="text-[11px] text-slate-400">Select any country above to simulate its regional disparity profile</span></div><div class="grid grid-cols-1 md:grid-cols-3 gap-3.5"><div class="bg-[#090d14] border border-sky-500/30 rounded-xl p-3"><strong class="text-sky-400 block mb-1">🇰🇿 Kazakhstan (Almaty 78.83y vs. Ulytau 73.56y)</strong><span>LE gap is <strong>5.27 years</strong>. Driven by 82.8% of physicians working in cities and high rural logistics costs (~1.45×).</span></div><div class="bg-[#090d14] border border-blue-500/30 rounded-xl p-3"><strong class="text-blue-400 block mb-1">🇬🇧 United Kingdom (IMD 10: 85.0y vs. IMD 1: 75.8y)</strong><span>LE gap is <strong>9.2 years</strong> (and nearly <strong>20 years</strong> in Healthy Life Expectancy). Shows that universal NHS care still requires targeted equity allocation.</span></div><div class="bg-[#090d14] border border-yellow-400/30 rounded-xl p-3"><strong class="text-yellow-300 block mb-1">🇩🇪 Germany (Baden-Württemberg 82.35y vs. Saxony-Anhalt 79.44y)</strong><span>LE gap is only <strong>2.91 years</strong>. Dense hospital/ambulatory infrastructure and Bismarck GKV pooling minimize regional gaps.</span></div></div>',
+      sources_footer: '<span>Data sources: Bureau of National Statistics of Kazakhstan (2025 full-year, rel. 2026); UK Office for National Statistics (ONS, 2022–2024, rel. Apr 2026); Statistisches Bundesamt (Destatis, Sterbetafel 2023/2025, rel. Jul 2026).</span><span>AlmaU Graduate School of Business · MBA O26 ZDR</span>'
+    }
+  };
+
+  function styleCountryButtons() {
+    document.querySelectorAll('.c-btn').forEach(btn => {
+      const code = btn.getAttribute('data-c');
+      const active = code === currentCountry;
+      if (code === 'kz') {
+        btn.className = active
+          ? 'c-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-sky-400 text-slate-950 border border-sky-200 shadow-lg shadow-sky-400/25 transition-all'
+          : 'c-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-950/60 text-sky-300 border border-sky-700/60 hover:bg-sky-900/70 transition-all';
+      } else if (code === 'uk') {
+        btn.className = active
+          ? 'c-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-[#0052ff] text-white border border-blue-300 shadow-lg shadow-blue-600/35 transition-all'
+          : 'c-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-950/60 text-blue-300 border border-blue-800/60 hover:bg-blue-900/70 transition-all';
+      } else if (code === 'de') {
+        btn.className = active
+          ? 'c-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-yellow-400 text-slate-950 border border-yellow-200 shadow-lg shadow-yellow-400/30 transition-all'
+          : 'c-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-yellow-950/50 text-yellow-300 border border-yellow-700/60 hover:bg-yellow-900/60 transition-all';
+      }
+    });
+  }
+
+  function setLang(l) {
+    lang = l;
+    document.getElementById('btn-ru').className = l === 'ru' ? 'px-3 py-1 rounded-lg text-xs font-bold text-white bg-amber-600 transition-all' : 'px-3 py-1 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition-all';
+    document.getElementById('btn-en').className = l === 'en' ? 'px-3 py-1 rounded-lg text-xs font-bold text-white bg-amber-600 transition-all' : 'px-3 py-1 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition-all';
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.getAttribute('data-i18n');
+      if (i18n[l][k]) el.innerHTML = i18n[l][k];
+    });
+    updateSim();
+  }
+
+  function selectCountry(cKey) {
+    currentCountry = cKey;
+    const c = countries[cKey];
+    document.getElementById('sl-sr').value = c.defSr;
+    document.getElementById('sl-cost').value = c.defCost;
+    document.getElementById('sl-v').value = c.defV;
+    styleCountryButtons();
+    updateSim();
+  }
+
+  function applyPreset(key) {
+    const c = countries[currentCountry];
+    if (key === 'max_eff') {
+      document.getElementById('sl-sr').value = 24;
+      document.getElementById('sl-cost').value = c.defCost;
+      document.getElementById('sl-v').value = 1.00;
+    } else if (key === 'balanced') {
+      document.getElementById('sl-sr').value = c.defSr;
+      document.getElementById('sl-cost').value = c.defCost;
+      document.getElementById('sl-v').value = c.defV;
+    } else if (key === 'equity') {
+      document.getElementById('sl-sr').value = 66;
+      document.getElementById('sl-cost').value = c.defCost;
+      document.getElementById('sl-v').value = 2.10;
+    } else if (key === 'telemed') {
+      document.getElementById('sl-sr').value = 52;
+      document.getElementById('sl-cost').value = Math.max(1.05, +(c.defCost - 0.25).toFixed(2));
+      document.getElementById('sl-v').value = c.defV;
+    }
+
+    document.querySelectorAll('.p-btn').forEach(b => {
+      b.className = b.getAttribute('data-p') === key
+        ? 'p-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-[#10b981] text-slate-950 border border-[#10b981] whitespace-nowrap'
+        : 'p-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-[#161f2e] text-slate-300 border border-slate-700 hover:text-white whitespace-nowrap';
+    });
+    updateSim();
+  }
+
+  function calcOutcome(B, srPct, costRatio, v, cObj) {
+    const sr = srPct / 100;
+    const mU = B * (1 - sr);
+    const mR = B * sr;
+    const gap0 = cObj.leU0 - cObj.leR0;
+    const qU = 420 * (1 - Math.exp(-0.0045 * mU));
+    const ruralCap = 460 + gap0 * 14;
+    const qR = ruralCap * (1 - Math.exp(-0.0052 * (mR / costRatio)));
+    const qTot = qU + qR;
+    const wTot = qU + v * qR;
+    const leU = cObj.leU0 + qU / 220;
+    const leR = cObj.leR0 + qR / 170;
+    const gap = Math.max(0.2, leU - leR);
+    const ineq = Math.min(100, Math.max(4, Math.round(gap * 7.8)));
+    return { qU, qR, qTot, wTot, leU, leR, gap, gap0, ineq };
+  }
+
+  let c1 = null, c2 = null;
+  function initCharts() {
+    c1 = new Chart(document.getElementById('tradeoffCanvas').getContext('2d'), {
+      type: 'line',
+      data: {
+        datasets: [
+          {
+            label: 'Чистые QALY (Эффективность)',
+            data: [],
+            borderColor: '#059669',
+            backgroundColor: 'rgba(16, 185, 129, 0.14)',
+            fill: true,
+            borderWidth: 3,
+            pointRadius: 0,
+            tension: 0.25
+          },
+          {
+            label: 'Благосостояние по Аткинсону (W)',
+            data: [],
+            borderColor: '#d97706',
+            borderWidth: 3,
+            pointRadius: 0,
+            tension: 0.25
+          },
+          {
+            label: 'Текущий выбор (W)',
+            data: [],
+            backgroundColor: '#e11d48',
+            borderColor: '#ffffff',
+            borderWidth: 2.5,
+            pointRadius: 7.5,
+            showLine: false
+          }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false, animation: false,
+        layout: { padding: { top: 8, right: 14, left: 4, bottom: 2 } },
+        scales: {
+          x: {
+            type: 'linear', min: 0, max: 100,
+            title: { display: true, text: 'Доля бюджета отстающему региону (%)', color: '#334155', font: { weight: '700', size: 11 } },
+            grid: { color: '#e2e8f0' },
+            ticks: { color: '#334155', font: { weight: '600' } }
+          },
+          y: {
+            grace: '12%',
+            title: { display: true, text: 'QALY / Единицы благосостояния', color: '#334155', font: { weight: '700', size: 11 } },
+            grid: { color: '#e2e8f0' },
+            ticks: { color: '#334155', font: { weight: '600' } }
+          }
+        },
+        plugins: {
+          legend: {
+            labels: { color: '#0f172a', boxWidth: 14, padding: 12, font: { weight: '700', size: 11 } }
+          }
+        }
+      }
+    });
+
+    c2 = new Chart(document.getElementById('regionCanvas').getContext('2d'), {
+      type: 'bar',
+      data: {
+        labels: [['г. Алматы', '(мегаполис)'], ['Обл. Ұлытау', '(отдалённый р-н)']],
+        datasets: [
+          { label: 'Исходная ОПЖ (лет)', data: [78.83, 73.56], backgroundColor: '#64748b', borderRadius: 6, barPercentage: 0.72 },
+          { label: 'После программы (лет)', data: [80.22, 75.22], backgroundColor: ['#059669', '#d97706'], borderRadius: 6, barPercentage: 0.72 }
+        ]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true, maintainAspectRatio: false, animation: false,
+        layout: { padding: { top: 8, right: 16, left: 6, bottom: 2 } },
+        scales: {
+          x: {
+            min: 70, max: 82,
+            title: { display: true, text: 'Ожидаемая продолжительность жизни (лет)', color: '#334155', font: { weight: '700', size: 11 } },
+            grid: { color: '#e2e8f0' },
+            ticks: { color: '#334155', font: { weight: '600' } }
+          },
+          y: {
+            grid: { display: false },
+            ticks: { color: '#0f172a', autoSkip: false, padding: 6, font: { weight: '700', size: 11 } }
+          }
+        },
+        plugins: {
+          legend: {
+            labels: { color: '#0f172a', boxWidth: 14, padding: 12, font: { weight: '700', size: 11 } }
+          }
+        }
+      }
+    });
+  }
+
+  function updateSim() {
+    const c = countries[currentCountry];
+    const currUnit = c.currency[lang];
+    const B = +document.getElementById('sl-b').value;
+    const sr = +document.getElementById('sl-sr').value;
+    const cost = +document.getElementById('sl-cost').value;
+    const v = +document.getElementById('sl-v').value;
+
+    document.getElementById('lbl-b').textContent = `${B} ${currUnit}`;
+    document.getElementById('lbl-sr').textContent = `${sr}%`;
+    document.getElementById('lbl-cost').textContent = `${cost.toFixed(2)}×`;
+    document.getElementById('lbl-v').textContent = `${v.toFixed(2)}×`;
+
+    const mR = Math.round(B * sr / 100);
+    const mU = B - mR;
+    document.getElementById('bar-u').style.width = `${100 - sr}%`;
+    document.getElementById('bar-r').style.width = `${sr}%`;
+    document.getElementById('lbl-split-u').textContent = `${c.uShort[lang]}: ${mU} ${currUnit}`;
+    document.getElementById('lbl-split-r').textContent = `${c.rShort[lang]}: ${mR} ${currUnit}`;
+
+    document.getElementById('bench-title').textContent = c.title[lang];
+    document.getElementById('b-u-lbl').textContent = `${c.uName[lang]}:`;
+    document.getElementById('b-r-lbl').textContent = `${c.rName[lang]}:`;
+    const yrWord = lang === 'ru' ? 'лет' : 'yrs';
+    document.getElementById('b-u-val').textContent = `${c.leU0.toFixed(2)} ${yrWord}`;
+    document.getElementById('b-r-val').textContent = `${c.leR0.toFixed(2)} ${yrWord}`;
+    document.getElementById('b-gap-val').textContent = `${(c.leU0 - c.leR0).toFixed(2)} ${yrWord}`;
+
+    const cur = calcOutcome(B, sr, cost, v, c);
+    let maxQ = 0;
+    const qArr = [], wArr = [];
+    for (let s = 0; s <= 100; s += 2) {
+      const o = calcOutcome(B, s, cost, v, c);
+      if (o.qTot > maxQ) maxQ = o.qTot;
+      qArr.push({ x: s, y: o.qTot });
+      wArr.push({ x: s, y: o.wTot });
+    }
+    const qLoss = Math.round(cur.qTot - maxQ);
+
+    document.getElementById('v-qaly').textContent = `${Math.round(cur.qTot)} QALY`;
+    document.getElementById('s-qaly').textContent = `${c.uShort[lang]}: ${Math.round(cur.qU)} · ${c.rShort[lang]}: ${Math.round(cur.qR)}`;
+
+    document.getElementById('v-welf').textContent = lang === 'ru' ? `${Math.round(cur.wTot)} ед.` : `${Math.round(cur.wTot)} pts`;
+    document.getElementById('s-welf').textContent = lang === 'ru' ? `Вес региона v = ${v.toFixed(2)}×` : `Lagging weight v = ${v.toFixed(2)}×`;
+
+    document.getElementById('v-ineq').textContent = `${cur.ineq} / 100`;
+    document.getElementById('s-ineq').textContent = lang === 'ru'
+      ? `Разрыв ОПЖ: ${cur.gap.toFixed(2)} ${yrWord}`
+      : `LE Gap: ${cur.gap.toFixed(2)} ${yrWord}`;
+
+    document.getElementById('v-loss').textContent = `${qLoss} QALY`;
+    document.getElementById('s-loss').textContent = lang === 'ru' ? 'vs максимум чистых QALY' : 'vs max raw QALYs';
+
+    document.getElementById('interp-box').textContent = lang === 'ru'
+      ? `При направлении ${sr}% бюджета в «${c.rShort.ru}» система генерирует ${Math.round(cur.qTot)} QALY и сокращает разрыв в продолжительности жизни с ${cur.gap0.toFixed(2)} до ${cur.gap.toFixed(2)} лет.`
+      : `Allocating ${sr}% of the budget to "${c.rShort.en}" generates ${Math.round(cur.qTot)} QALYs and narrows the life expectancy gap from ${cur.gap0.toFixed(2)} to ${cur.gap.toFixed(2)} years.`;
+
+    c1.options.scales.x.title.text = lang === 'ru' ? 'Доля бюджета отстающему региону (%)' : 'Lagging Region Budget Share (%)';
+    c1.options.scales.y.title.text = lang === 'ru' ? 'QALY / Единицы благосостояния' : 'QALYs / Social Welfare Units';
+    c1.data.datasets[0].label = lang === 'ru' ? 'Чистые QALY (Эффективность)' : 'Raw QALYs (Efficiency)';
+    c1.data.datasets[1].label = lang === 'ru' ? 'Благосостояние по Аткинсону (W)' : 'Atkinson Welfare (W)';
+    c1.data.datasets[2].label = lang === 'ru' ? 'Текущий выбор (W)' : 'Current Choice (W)';
+    c1.data.datasets[0].data = qArr;
+    c1.data.datasets[1].data = wArr;
+    c1.data.datasets[2].data = [{ x: sr, y: cur.wTot }];
+    c1.update('none');
+
+    c2.data.labels = c.chartLabels[lang];
+    c2.options.scales.x.min = c.xMin;
+    c2.options.scales.x.max = Math.max(c.xMax, Math.ceil(cur.leU + 1));
+    c2.options.scales.x.title.text = lang === 'ru' ? 'Ожидаемая продолжительность жизни (лет)' : 'Life Expectancy at Birth (years)';
+    c2.data.datasets[0].label = lang === 'ru' ? 'Исходная ОПЖ' : 'Baseline LE';
+    c2.data.datasets[1].label = lang === 'ru' ? 'После программы' : 'Post-Program LE';
+    c2.data.datasets[0].data = [+c.leU0.toFixed(2), +c.leR0.toFixed(2)];
+    c2.data.datasets[1].data = [+cur.leU.toFixed(2), +cur.leR.toFixed(2)];
+    c2.update('none');
+  }
+
+  styleCountryButtons();
+  initCharts();
+  updateSim();
+</script>
+</body>
+</html>

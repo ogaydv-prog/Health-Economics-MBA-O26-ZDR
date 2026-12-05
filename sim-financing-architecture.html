@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="ru" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Архитектура финансирования здравоохранения (Beveridge vs. Bismarck / ОСМС) | AlmaU GSB</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    body { background-color: #070d17; color: #f1f5f9; font-family: 'Inter', sans-serif; margin: 0; padding: 0; overflow-x: hidden; }
+    .mono-font { font-family: 'JetBrains Mono', monospace; }
+    input[type="range"].vintage-slider {
+      -webkit-appearance: none; appearance: none; background: #141d2e; height: 8px; border-radius: 4px;
+      outline: none; border: 1px solid #2d3748; box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.8);
+    }
+    input[type="range"].vintage-slider::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 14px; height: 24px; border-radius: 2px;
+      background: linear-gradient(to right, #2a2a2a 0%, #a2a2a2 15%, #ffffff 45%, #ff1744 46%, #ff1744 54%, #ffffff 55%, #a2a2a2 85%, #2a2a2a 100%);
+      border: 1px solid #111; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.6); transition: transform 0.1s;
+    }
+    input[type="range"].vintage-slider::-webkit-slider-thumb:hover { transform: scale(1.1); }
+    .flip-scene { perspective: 1200px; display: flex; flex-direction: column; }
+    .flip-card-inner { position: relative; width: 100%; height: 100%; flex: 1; display: flex; flex-direction: column; transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1); transform-style: preserve-3d; }
+    .flip-scene.is-flipped .flip-card-inner { transform: rotateY(180deg); }
+    .flip-face { width: 100%; height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+    .flip-front { position: relative; flex: 1; display: flex; flex-direction: column; }
+    .flip-back { position: absolute; inset: 0; transform: rotateY(180deg); overflow-y: auto; }
+  </style>
+</head>
+<body class="p-2.5 sm:p-4">
+<div class="w-full max-w-[1860px] mx-auto space-y-3.5">
+
+  <!-- Header с логотипом AlmaU GSB -->
+  <header class="bg-[#0f172a] border border-slate-800 rounded-2xl px-4 py-3 shadow-2xl flex flex-col lg:flex-row justify-between items-start lg:items-center gap-3">
+    <div class="flex items-center gap-4 min-w-0">
+      <div class="shrink-0 flex items-center">
+        <img
+          src="data:image/png;base64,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"
+          alt="AlmaU Graduate School of Business"
+          class="h-11 sm:h-12 w-auto object-contain block select-none"
+        >
+      </div>
+      <div class="border-l border-slate-700/80 pl-3.5 min-w-0">
+        <div class="flex flex-wrap items-center gap-2 mb-1">
+          <span class="bg-[#800020] text-white text-[10px] font-black px-2 py-0.5 rounded tracking-widest uppercase" data-i18n="badge_lec">MBA Лекция · Тема 1</span>
+          <span class="bg-[#0052ff]/20 border border-[#0052ff]/40 text-sky-300 text-[10px] font-bold px-2 py-0.5 rounded uppercase">MBA O26 ZDR</span>
+        </div>
+        <h1 class="text-base sm:text-lg xl:text-xl font-black text-white truncate" data-i18n="title">Архитектура финансирования: Beveridge vs. Bismarck / ОСМС vs. Out-of-Pocket</h1>
+        <div class="text-[11px] text-slate-400 font-medium" data-i18n="subtitle">Сравнительный анализ пулов финансирования, финансовой защиты населения и устойчивости систем</div>
+      </div>
+    </div>
+    <div class="flex items-center gap-1.5 bg-[#070d17] p-1 rounded-xl border border-slate-800 self-end lg:self-center shrink-0">
+      <button onclick="setLang('ru')" id="btn-ru" class="px-3 py-1 rounded-lg text-xs font-bold text-white bg-[#0052ff] transition-all">RU</button>
+      <button onclick="setLang('en')" id="btn-en" class="px-3 py-1 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition-all">EN</button>
+    </div>
+  </header>
+
+  <!-- Country / Model Presets in 1 row -->
+  <section class="bg-[#0f172a] border border-slate-800 rounded-2xl px-3.5 py-2.5 shadow-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-2">
+    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 shrink-0" data-i18n="pr_lbl">Модели стран:</span>
+    <div class="flex flex-wrap lg:flex-nowrap items-center gap-1.5 w-full lg:w-auto justify-start lg:justify-end">
+      <button data-p="kz" onclick="applyPreset('kz')" class="p-btn px-2.5 py-1.5 rounded-xl text-[11px] xl:text-xs font-bold bg-[#0052ff] text-white border border-[#0052ff] whitespace-nowrap" data-i18n="p1">1. Казахстан (ГОБМП + ОСМС + OOP)</button>
+      <button data-p="uk" onclick="applyPreset('uk')" class="p-btn px-2.5 py-1.5 rounded-xl text-[11px] xl:text-xs font-bold bg-[#141d2e] text-slate-300 border border-slate-700 whitespace-nowrap" data-i18n="p2">2. Великобритания (Beveridge / NHS)</button>
+      <button data-p="de" onclick="applyPreset('de')" class="p-btn px-2.5 py-1.5 rounded-xl text-[11px] xl:text-xs font-bold bg-[#141d2e] text-slate-300 border border-slate-700 whitespace-nowrap" data-i18n="p3">3. Германия (Bismarck / GKV 17.5%)</button>
+      <button data-p="oop" onclick="applyPreset('oop')" class="p-btn px-2.5 py-1.5 rounded-xl text-[11px] xl:text-xs font-bold bg-[#141d2e] text-slate-300 border border-slate-700 whitespace-nowrap" data-i18n="p4">4. Рыночная / «Карманная» модель (High OOP)</button>
+    </div>
+  </section>
+
+  <!-- Main Grid -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+
+    <!-- Left Sliders -->
+    <div class="lg:col-span-3 flex flex-col justify-between gap-4">
+      <div class="bg-[#0f172a] border border-slate-800 rounded-2xl p-4 shadow-xl space-y-4">
+        <div class="p-2.5 bg-[#070d17] rounded-xl border border-slate-800 text-center">
+          <div class="mono-font text-[11px] text-sky-400 font-bold">CHE = Налоги (ГОБМП) + Взносы (ОСМС) + OOP</div>
+          <div class="text-[10px] text-slate-400 mt-0.5" data-i18n="eq_sub">Баланс источников финансирования (100%)</div>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs text-slate-300 mb-1">
+            <span data-i18n="sl_gdp">Общие расходы (% ВВП)</span>
+            <strong id="lbl-gdp" class="mono-font text-white">4.2%</strong>
+          </div>
+          <input type="range" id="sl-gdp" min="3.0" max="14.0" step="0.1" value="4.2" class="vintage-slider w-full" oninput="updateSim('gdp')">
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs text-slate-300 mb-1">
+            <span data-i18n="sl_tax">Бюджет / Налоги (Beveridge / ГОБМП)</span>
+            <strong id="lbl-tax" class="mono-font text-sky-400">38%</strong>
+          </div>
+          <input type="range" id="sl-tax" min="5" max="90" step="1" value="38" class="vintage-slider w-full" oninput="updateSim('tax')">
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs text-slate-300 mb-1">
+            <span data-i18n="sl_shi">Соц. страхование (Bismarck / ОСМС)</span>
+            <strong id="lbl-shi" class="mono-font text-[#00c853]">31%</strong>
+          </div>
+          <input type="range" id="sl-shi" min="0" max="90" step="1" value="31" class="vintage-slider w-full" oninput="updateSim('shi')">
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs text-slate-300 mb-1">
+            <span data-i18n="sl_inf">Неформальная занятость / вне ОСМС</span>
+            <strong id="lbl-inf" class="mono-font text-amber-400">16%</strong>
+          </div>
+          <input type="range" id="sl-inf" min="1" max="35" step="1" value="16" class="vintage-slider w-full" oninput="updateSim('inf')">
+        </div>
+
+        <div class="p-3 bg-[#141d2e] rounded-xl border border-slate-700 text-xs text-slate-300 leading-relaxed" id="interp-box"></div>
+      </div>
+
+      <!-- WHO Thresholds Card -->
+      <div class="bg-[#0f172a] border border-slate-800 rounded-2xl p-4 shadow-xl text-xs space-y-2 flex-1 flex flex-col justify-center">
+        <div class="font-bold text-slate-300 uppercase text-[11px]" data-i18n="who_hdr">Ориентиры ВОЗ и стран (2025–2026):</div>
+        <div class="flex justify-between text-slate-300 gap-2"><span data-i18n="w_oop">Порог фин. защиты ВОЗ (OOP):</span><strong class="mono-font text-[#00c853] shrink-0">≤ 20.0%</strong></div>
+        <div class="flex justify-between text-slate-300 gap-2"><span data-i18n="w_uk">Великобритания (NHS, Налоги):</span><strong class="mono-font text-sky-400 shrink-0">81.3%</strong></div>
+        <div class="flex justify-between text-slate-300 gap-2"><span data-i18n="w_de">Германия (GKV взнос 2026 г.):</span><strong class="mono-font text-amber-400 shrink-0">17.5% ФОТ</strong></div>
+      </div>
+    </div>
+
+    <!-- Right KPIs & Charts -->
+    <div class="lg:col-span-9 flex flex-col gap-4">
+
+      <!-- 4 Flip KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
+
+        <!-- KPI 1: Out-of-Pocket -->
+        <div class="flip-scene min-h-[124px] cursor-pointer" onclick="this.classList.toggle('is-flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-face flip-front bg-[#0f172a] hover:border-rose-500/50 border border-slate-800 rounded-2xl px-4 py-3.5 shadow-xl justify-between">
+              <div class="flex justify-between items-center"><span class="text-[11px] font-bold text-slate-400 uppercase" data-i18n="k1_t">Карманные расходы (OOP)</span><span class="text-[10px] text-rose-400 bg-rose-500/10 px-1.5 py-0.5 rounded font-semibold" data-i18n="flip_q">↻ Что это?</span></div>
+              <strong id="v-oop" class="mono-font text-2xl font-black text-rose-400">31.0%</strong>
+              <span id="s-oop" class="text-[11px] text-rose-300">Выше порога ВОЗ (≤20%)</span>
+            </div>
+            <div class="flip-face flip-back bg-[#141d2e] border border-rose-500/50 rounded-2xl px-3.5 py-3 shadow-xl flex flex-col justify-between text-[11px] text-slate-200 leading-snug">
+              <div data-i18n="k1_b"><strong class="text-rose-400 block mb-0.5">OOP (Out-of-Pocket):</strong>Прямые платежи пациентов из собственного кармана (лекарства в аптеках, платные анализы, стоматология). По стандарту ВОЗ доля OOP <strong>не должна превышать 20%</strong>.</div>
+              <span class="text-[10px] text-slate-400 text-right" data-i18n="flip_b">↻ Вернуть</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI 2: Coverage -->
+        <div class="flip-scene min-h-[124px] cursor-pointer" onclick="this.classList.toggle('is-flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-face flip-front bg-[#0f172a] hover:border-sky-500/50 border border-slate-800 rounded-2xl px-4 py-3.5 shadow-xl justify-between">
+              <div class="flex justify-between items-center"><span class="text-[11px] font-bold text-slate-400 uppercase" data-i18n="k2_t">Охват полным пакетом</span><span class="text-[10px] text-sky-400 bg-sky-500/10 px-1.5 py-0.5 rounded font-semibold" data-i18n="flip_q">↻ Что это?</span></div>
+              <strong id="v-cov" class="mono-font text-2xl font-black text-white">84.0%</strong>
+              <span id="s-cov" class="text-[11px] text-slate-400">16% только базовый ГОБМП</span>
+            </div>
+            <div class="flip-face flip-back bg-[#141d2e] border border-sky-500/50 rounded-2xl px-3.5 py-3 shadow-xl flex flex-col justify-between text-[11px] text-slate-200 leading-snug">
+              <div data-i18n="k2_b"><strong class="text-sky-400 block mb-0.5">Универсальный охват (UHC):</strong>Модель Бевериджа (налоги) автоматически покрывает 100% граждан. В модели Бисмарка/ОСМС доступ к полному пакету зависит от статуса страхования и взносов.</div>
+              <span class="text-[10px] text-slate-400 text-right" data-i18n="flip_b">↻ Вернуть</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI 3: Catastrophic Spending -->
+        <div class="flip-scene min-h-[124px] cursor-pointer" onclick="this.classList.toggle('is-flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-face flip-front bg-[#0f172a] hover:border-amber-500/50 border border-slate-800 rounded-2xl px-4 py-3.5 shadow-xl justify-between">
+              <div class="flex justify-between items-center"><span class="text-[11px] font-bold text-slate-400 uppercase" data-i18n="k3_t">Катастрофические расходы</span><span class="text-[10px] text-amber-400 bg-amber-500/10 px-1.5 py-0.5 rounded font-semibold" data-i18n="flip_q">↻ Что это?</span></div>
+              <strong id="v-cat" class="mono-font text-2xl font-black text-amber-400">8.6%</strong>
+              <span id="s-cat" class="text-[11px] text-slate-400">домохозяйств (&gt;10% бюджета)</span>
+            </div>
+            <div class="flip-face flip-back bg-[#141d2e] border border-amber-500/50 rounded-2xl px-3.5 py-3 shadow-xl flex flex-col justify-between text-[11px] text-slate-200 leading-snug">
+              <div data-i18n="k3_b"><strong class="text-amber-400 block mb-0.5">Catastrophic Health Spending:</strong>Доля семей, вынужденных тратить <strong>более 10% своего бюджета</strong> на лечение (отказываясь от еды, образования или влезая в долги).</div>
+              <span class="text-[10px] text-slate-400 text-right" data-i18n="flip_b">↻ Вернуть</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI 4: Sustainability -->
+        <div class="flip-scene min-h-[124px] cursor-pointer" onclick="this.classList.toggle('is-flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-face flip-front bg-[#0f172a] hover:border-emerald-500/50 border border-slate-800 rounded-2xl px-4 py-3.5 shadow-xl justify-between">
+              <div class="flex justify-between items-center"><span class="text-[11px] font-bold text-slate-400 uppercase" data-i18n="k4_t">Устойчивость системы</span><span class="text-[10px] text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded font-semibold" data-i18n="flip_q">↻ Что это?</span></div>
+              <strong id="v-sus" class="mono-font text-2xl font-black text-[#00c853]">68 / 100</strong>
+              <span id="s-sus" class="text-[11px] text-slate-400">Диверсификация источников</span>
+            </div>
+            <div class="flip-face flip-back bg-[#141d2e] border border-emerald-500/50 rounded-2xl px-3.5 py-3 shadow-xl flex flex-col justify-between text-[11px] text-slate-200 leading-snug">
+              <div data-i18n="k4_b"><strong class="text-[#00c853] block mb-0.5">Финансовая устойчивость:</strong>Чистый бюджет (Беверидж) уязвим при падении цен на сырьё/налогов, а чистый Бисмарк (ОСМС) страдает при старении населения и теневой занятости.</div>
+              <span class="text-[10px] text-slate-400 text-right" data-i18n="flip_b">↻ Вернуть</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 2 Flip Charts на светлом контрастном фоне -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 flex-1 items-stretch">
+
+        <!-- Chart 1: Structure -->
+        <div id="f1-flip" class="xl:col-span-5 flip-scene min-h-[430px]">
+          <div class="flip-card-inner">
+            <div class="flip-face flip-front bg-[#0f172a] border border-slate-800 rounded-2xl p-4 shadow-xl">
+              <div class="flex justify-between items-center gap-2 mb-3 shrink-0">
+                <h3 class="text-xs font-bold text-white uppercase tracking-wider" data-i18n="c1_t">Структура пула финансирования (%)</h3>
+                <button type="button" onclick="document.getElementById('f1-flip').classList.toggle('is-flipped')" class="text-[11px] font-bold text-sky-400 bg-sky-500/15 hover:bg-sky-500/30 border border-sky-500/30 px-2.5 py-1 rounded-lg cursor-pointer shrink-0" data-i18n="btn_exp">↻ Пояснение</button>
+              </div>
+              <div class="flex-1 min-h-[365px] w-full relative bg-[#f8fafc] rounded-xl p-3 border border-slate-300/30 shadow-inner">
+                <canvas id="poolCanvas"></canvas>
+              </div>
+            </div>
+            <div class="flip-face flip-back bg-[#141d2e] border border-sky-500/50 rounded-2xl p-5 shadow-xl flex flex-col justify-between text-xs text-slate-200 leading-relaxed">
+              <div class="space-y-2.5" data-i18n="c1_back">
+                <strong class="text-sky-400 text-sm block border-b border-slate-700 pb-1.5">Чем отличаются 3 источника денег в клинике?</strong>
+                <p><strong>1. Налоги (Beveridge / ГОБМП):</strong> деньги идут из общего бюджета Минфина. Плюс — лечат всех граждан без проверки статуса; минус — здравоохранение конкурирует за бюджет со школами, дорогами и обороной.</p>
+                <p><strong>2. Страховые взносы (Bismarck / ОСМС):</strong> целевые отчисления с зарплат в отдельный фонд (ФСМС / больничные кассы). Деньги «окрашены» и защищены от секвестра, но при высокой теневой занятости часть населения выпадает из планового пакета.</p>
+                <p><strong>3. Out-of-Pocket (OOP):</strong> самый несправедливый источник — платит тот, кто заболел прямо сейчас (нет солидарного разделения рисков).</p>
+              </div>
+              <div class="flex justify-end pt-2 border-t border-slate-700">
+                <button type="button" onclick="document.getElementById('f1-flip').classList.toggle('is-flipped')" class="text-xs font-bold text-white bg-[#0052ff] px-3.5 py-1.5 rounded-lg cursor-pointer" data-i18n="btn_back">↻ Вернуться к графику</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chart 2: International Comparison -->
+        <div id="f2-flip" class="xl:col-span-7 flip-scene min-h-[430px]">
+          <div class="flip-card-inner">
+            <div class="flip-face flip-front bg-[#0f172a] border border-slate-800 rounded-2xl p-4 shadow-xl">
+              <div class="flex justify-between items-center gap-2 mb-3 shrink-0">
+                <h3 class="text-xs font-bold text-white uppercase tracking-wider" data-i18n="c2_t">Сравнение с эталонами: РК vs. UK (Beveridge) vs. Германия (Bismarck)</h3>
+                <button type="button" onclick="document.getElementById('f2-flip').classList.toggle('is-flipped')" class="text-[11px] font-bold text-emerald-400 bg-emerald-500/15 hover:bg-emerald-500/30 border border-emerald-500/30 px-2.5 py-1 rounded-lg cursor-pointer shrink-0" data-i18n="btn_exp">↻ Пояснение</button>
+              </div>
+              <div class="flex-1 min-h-[365px] w-full relative bg-[#f8fafc] rounded-xl p-3 border border-slate-300/30 shadow-inner">
+                <canvas id="benchCanvas"></canvas>
+              </div>
+            </div>
+            <div class="flip-face flip-back bg-[#141d2e] border border-emerald-500/50 rounded-2xl p-5 shadow-xl flex flex-col justify-between text-xs text-slate-200 leading-relaxed">
+              <div class="space-y-2.5" data-i18n="c2_back">
+                <strong class="text-[#00c853] text-sm block border-b border-slate-700 pb-1.5">Что показывает международное сравнение?</strong>
+                <p><strong>Великобритания (NHS, 81.3% налоги):</strong> максимальная финансовая защита от разорения при болезни, но жёсткое рационирование бюджета приводит к очередям на плановые операции.</p>
+                <p><strong>Германия (GKV, ~87% соцстрах + налоги, тариф 17.5% в 2026 г.):</strong> быстрый доступ к узким специалистам и минимальный OOP (~11%), но высокая нагрузка на фонд оплаты труда (работодателей и работников).</p>
+                <p class="text-amber-300"><strong>Задача реформы в РК:</strong> снизить карманные расходы населения (OOP с ~31% ниже 20%) за счёт расширения амбулаторного лекарственного обеспечения и вовлечения неформально занятых в ОСМС.</p>
+              </div>
+              <div class="flex justify-end pt-2 border-t border-slate-700">
+                <button type="button" onclick="document.getElementById('f2-flip').classList.toggle('is-flipped')" class="text-xs font-bold text-white bg-[#00c853] px-3.5 py-1.5 rounded-lg cursor-pointer" data-i18n="btn_back">↻ Вернуться к графику</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Дискретная подпись источников в самом низу без рамок -->
+  <footer class="px-2 pt-0.5 pb-2 text-[11px] text-slate-500 flex flex-col sm:flex-row justify-between gap-1" data-i18n="sources_footer">
+    <span>Источники данных: WHO Global Health Expenditure Database (GHED); Министерство здравоохранения РК; UK Department of Health & Social Care (DHSC / GOV.UK); Bundesministerium für Gesundheit (BMG, GKV 2026).</span>
+    <span>AlmaU Graduate School of Business · MBA O26 ZDR</span>
+  </footer>
+</div>
+
+<script>
+  let lang = 'ru';
+  const i18n = {
+    ru: {
+      badge_lec: 'MBA Лекция · Тема 1',
+      title: 'Архитектура финансирования: Beveridge vs. Bismarck / ОСМС vs. Out-of-Pocket',
+      subtitle: 'Сравнительный анализ пулов финансирования, финансовой защиты населения и устойчивости систем',
+      pr_lbl: 'Модели стран:',
+      p1: '1. Казахстан (ГОБМП + ОСМС + OOP)', p2: '2. Великобритания (Beveridge / NHS)',
+      p3: '3. Германия (Bismarck / GKV 17.5%)', p4: '4. Рыночная / «Карманная» модель (High OOP)',
+      eq_sub: 'Баланс источников финансирования (100%)',
+      sl_gdp: 'Общие расходы (% ВВП)', sl_tax: 'Бюджет / Налоги (Beveridge / ГОБМП)',
+      sl_shi: 'Соц. страхование (Bismarck / ОСМС)', sl_inf: 'Неформальная занятость / вне ОСМС',
+      who_hdr: 'Ориентиры ВОЗ и стран (2025–2026):', w_oop: 'Порог фин. защиты ВОЗ (OOP):',
+      w_uk: 'Великобритания (NHS, Налоги):', w_de: 'Германия (GKV взнос 2026 г.):',
+      flip_q: '↻ Что это?', flip_b: '↻ Вернуть', btn_exp: '↻ Пояснение', btn_back: '↻ Вернуться к графику',
+      k1_t: 'Карманные расходы (OOP)', k2_t: 'Охват полным пакетом', k3_t: 'Катастрофические расходы', k4_t: 'Устойчивость системы',
+      c1_t: 'Структура пула финансирования (%)', c2_t: 'Сравнение с эталонами: РК vs. UK (Beveridge) vs. Германия (Bismarck)',
+      k1_b: '<strong class="text-rose-400 block mb-0.5">OOP (Out-of-Pocket):</strong>Прямые платежи пациентов из собственного кармана (лекарства в аптеках, платные анализы, стоматология). По стандарту ВОЗ доля OOP <strong>не должна превышать 20%</strong>.',
+      k2_b: '<strong class="text-sky-400 block mb-0.5">Универсальный охват (UHC):</strong>Модель Бевериджа (налоги) автоматически покрывает 100% граждан. В модели Бисмарка/ОСМС доступ к полному пакету зависит от статуса страхования и взносов.',
+      k3_b: '<strong class="text-amber-400 block mb-0.5">Catastrophic Health Spending:</strong>Доля семей, вынужденных тратить <strong>более 10% своего бюджета</strong> на лечение (отказываясь от еды, образования или влезая в долги).',
+      k4_b: '<strong class="text-[#00c853] block mb-0.5">Финансовая устойчивость:</strong>Чистый бюджет (Беверидж) уязвим при падении цен на сырьё/налогов, а чистый Бисмарк (ОСМС) страдает при старении населения и теневой занятости.',
+      c1_back: '<strong class="text-sky-400 text-sm block border-b border-slate-700 pb-1.5">Чем отличаются 3 источника денег в клинике?</strong><p><strong>1. Налоги (Beveridge / ГОБМП):</strong> деньги идут из общего бюджета Минфина. Плюс — лечат всех граждан без проверки статуса; минус — здравоохранение конкурирует за бюджет со школами, дорогами и обороной.</p><p><strong>2. Страховые взносы (Bismarck / ОСМС):</strong> целевые отчисления с зарплат в отдельный фонд (ФСМС / больничные кассы). Деньги «окрашены» и защищены от секвестра, но при высокой теневой занятости часть населения выпадает из планового пакета.</p><p><strong>3. Out-of-Pocket (OOP):</strong> самый несправедливый источник — платит тот, кто заболел прямо сейчас (нет солидарного разделения рисков).</p>',
+      c2_back: '<strong class="text-[#00c853] text-sm block border-b border-slate-700 pb-1.5">Что показывает международное сравнение?</strong><p><strong>Великобритания (NHS, 81.3% налоги):</strong> максимальная финансовая защита от разорения при болезни, но жёсткое рационирование бюджета приводит к очередям на плановые операции.</p><p><strong>Германия (GKV, ~87% соцстрах + налоги, тариф 17.5% в 2026 г.):</strong> быстрый доступ к узким специалистам и минимальный OOP (~11%), но высокая нагрузка на фонд оплаты труда (работодателей и работников).</p><p class="text-amber-300"><strong>Задача реформы в РК:</strong> снизить карманные расходы населения (OOP с ~31% ниже 20%) за счёт расширения амбулаторного лекарственного обеспечения и вовлечения неформально занятых в ОСМС.</p>',
+      sources_footer: '<span>Источники данных: WHO Global Health Expenditure Database (GHED); Министерство здравоохранения РК; UK Department of Health & Social Care (DHSC / GOV.UK); Bundesministerium für Gesundheit (BMG, GKV 2026).</span><span>AlmaU Graduate School of Business · MBA O26 ZDR</span>'
+    },
+    en: {
+      badge_lec: 'MBA Lecture · Topic 1',
+      title: 'Health Financing Architecture: Beveridge vs. Bismarck / SHI vs. Out-of-Pocket',
+      subtitle: 'Comparative Analysis of Funding Pools, Financial Protection, and System Sustainability',
+      pr_lbl: 'Country Models:',
+      p1: '1. Kazakhstan (GOBMP + OSMS + OOP)', p2: '2. United Kingdom (Beveridge / NHS)',
+      p3: '3. Germany (Bismarck / GKV 17.5%)', p4: '4. High Out-of-Pocket Market Model',
+      eq_sub: 'Health Financing Mix (Sums to 100%)',
+      sl_gdp: 'Total Health Spending (% GDP)', sl_tax: 'Tax-Funded Budget (Beveridge / GOBMP)',
+      sl_shi: 'Social Health Insurance (Bismarck / SHI)', sl_inf: 'Informal Sector / Uninsured Share',
+      who_hdr: 'WHO & Country Benchmarks (2025–2026):', w_oop: 'WHO Financial Protection Target (OOP):',
+      w_uk: 'United Kingdom (NHS Tax Share):', w_de: 'Germany (GKV Rate 2026):',
+      flip_q: '↻ What is this?', flip_b: '↻ Flip back', btn_exp: '↻ Explanation', btn_back: '↻ Back to Chart',
+      k1_t: 'Out-of-Pocket Share (OOP)', k2_t: 'Full Benefit Coverage', k3_t: 'Catastrophic Spending', k4_t: 'Fiscal Sustainability',
+      c1_t: 'Financing Pool Composition (%)', c2_t: 'Benchmark Comparison: KZ vs. UK (Beveridge) vs. Germany (Bismarck)',
+      k1_b: '<strong class="text-rose-400 block mb-0.5">OOP (Out-of-Pocket):</strong>Direct household payments at point of service (retail drugs, private labs, dental). WHO recommends keeping OOP <strong>at or below 20%</strong>.',
+      k2_b: '<strong class="text-sky-400 block mb-0.5">Universal Health Coverage (UHC):</strong>Beveridge tax systems automatically cover 100% of residents. Bismarck/SHI systems tie full benefits to payroll contributions or state subsidies.',
+      k3_b: '<strong class="text-amber-400 block mb-0.5">Catastrophic Health Spending:</strong>Share of households spending <strong>&gt;10% of total household budget</strong> on medical care.',
+      k4_b: '<strong class="text-[#00c853] block mb-0.5">System Sustainability:</strong>Pure tax models face budget competition, while pure payroll SHI models face demographic aging and informal labor pressure.',
+      c1_back: '<strong class="text-sky-400 text-sm block border-b border-slate-700 pb-1.5">How the 3 Funding Pools Work</strong><p><strong>1. General Taxes (Beveridge):</strong> universal entitlement, strong cost control, but competes with other ministries.</p><p><strong>2. Social Health Insurance (Bismarck / OSMS):</strong> earmarked payroll funds protected from budget cuts, but sensitive to informal employment.</p><p><strong>3. Out-of-Pocket (OOP):</strong> zero risk-pooling; shifts financial shock directly onto sick patients.</p>',
+      c2_back: '<strong class="text-[#00c853] text-sm block border-b border-slate-700 pb-1.5">International Comparison Takeaways</strong><p><strong>UK (NHS, 81.3% tax):</strong> strong financial protection, higher waiting times. <strong>Germany (GKV, 17.5% rate in 2026):</strong> low OOP (~11%) and fast access, higher payroll burden.</p>',
+      sources_footer: '<span>Data sources: WHO Global Health Expenditure Database (GHED); Ministry of Health of Kazakhstan; UK Department of Health & Social Care (DHSC / GOV.UK); Bundesministerium für Gesundheit (BMG, GKV 2026).</span><span>AlmaU Graduate School of Business · MBA O26 ZDR</span>'
+    }
+  };
+
+  function setLang(l) {
+    lang = l;
+    document.getElementById('btn-ru').className = l === 'ru' ? 'px-3 py-1 rounded-lg text-xs font-bold text-white bg-[#0052ff] transition-all' : 'px-3 py-1 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition-all';
+    document.getElementById('btn-en').className = l === 'en' ? 'px-3 py-1 rounded-lg text-xs font-bold text-white bg-[#0052ff] transition-all' : 'px-3 py-1 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition-all';
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.getAttribute('data-i18n');
+      if (i18n[l][k]) el.innerHTML = i18n[l][k];
+    });
+    updateSim('lang');
+  }
+
+  const presets = {
+    kz:  { gdp: 4.2,  tax: 38, shi: 31, inf: 16 },
+    uk:  { gdp: 11.4, tax: 81, shi: 5,  inf: 1 },
+    de:  { gdp: 12.7, tax: 13, shi: 74, inf: 1 },
+    oop: { gdp: 4.8,  tax: 22, shi: 18, inf: 28 }
+  };
+
+  function applyPreset(key) {
+    const p = presets[key];
+    document.getElementById('sl-gdp').value = p.gdp;
+    document.getElementById('sl-tax').value = p.tax;
+    document.getElementById('sl-shi').value = p.shi;
+    document.getElementById('sl-inf').value = p.inf;
+    document.querySelectorAll('.p-btn').forEach(b => {
+      b.className = b.getAttribute('data-p') === key
+        ? 'p-btn px-2.5 py-1.5 rounded-xl text-[11px] xl:text-xs font-bold bg-[#0052ff] text-white border border-[#0052ff] whitespace-nowrap'
+        : 'p-btn px-2.5 py-1.5 rounded-xl text-[11px] xl:text-xs font-bold bg-[#141d2e] text-slate-300 border border-slate-700 whitespace-nowrap';
+    });
+    updateSim('preset');
+  }
+
+  let poolChart = null, benchChart = null;
+  function initCharts() {
+    poolChart = new Chart(document.getElementById('poolCanvas').getContext('2d'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Бюджет / Налоги (Beveridge)', 'Страховые взносы (Bismarck / ОСМС)', 'Карманные расходы (OOP)'],
+        datasets: [{ data: [38, 31, 31], backgroundColor: ['#0052ff', '#059669', '#e11d48'], borderColor: '#f8fafc', borderWidth: 3 }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false, animation: false, cutout: '58%',
+        layout: { padding: { top: 8, bottom: 4, left: 4, right: 4 } },
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: { color: '#0f172a', padding: 12, boxWidth: 14, font: { weight: '700', size: 11 } }
+          }
+        }
+      }
+    });
+
+    benchChart = new Chart(document.getElementById('benchCanvas').getContext('2d'), {
+      type: 'bar',
+      data: {
+        labels: ['Текущая модель', 'Казахстан (2025)', 'UK (Beveridge)', 'Германия (Bismarck)'],
+        datasets: [
+          { label: 'Налоги (Beveridge)', data: [38, 38, 81, 13], backgroundColor: '#0052ff', borderRadius: 4 },
+          { label: 'Соц. страхование (Bismarck)', data: [31, 31, 5, 74], backgroundColor: '#059669', borderRadius: 4 },
+          { label: 'Карманные расходы (OOP)', data: [31, 31, 14, 13], backgroundColor: '#e11d48', borderRadius: 4 }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false, animation: false,
+        layout: { padding: { top: 8, right: 12, left: 4, bottom: 2 } },
+        scales: {
+          x: { stacked: true, grid: { display: false }, ticks: { color: '#0f172a', font: { weight: '700', size: 11 } } },
+          y: { stacked: true, min: 0, max: 100, title: { display: true, text: 'Доля в общих расходах (%)', color: '#334155', font: { weight: '700', size: 11 } }, grid: { color: '#e2e8f0' }, ticks: { color: '#334155', font: { weight: '600' } } }
+        },
+        plugins: {
+          legend: {
+            labels: { color: '#0f172a', boxWidth: 14, padding: 12, font: { weight: '700', size: 11 } }
+          }
+        }
+      }
+    });
+  }
+
+  function updateSim(changed) {
+    const gdp = +document.getElementById('sl-gdp').value;
+    let tax = +document.getElementById('sl-tax').value;
+    let shi = +document.getElementById('sl-shi').value;
+    const inf = +document.getElementById('sl-inf').value;
+
+    if (tax + shi > 95) {
+      if (changed === 'tax') { shi = 95 - tax; document.getElementById('sl-shi').value = shi; }
+      else { tax = 95 - shi; document.getElementById('sl-tax').value = tax; }
+    }
+    const oop = 100 - tax - shi;
+
+    document.getElementById('lbl-gdp').textContent = `${gdp.toFixed(1)}%`;
+    document.getElementById('lbl-tax').textContent = `${tax}%`;
+    document.getElementById('lbl-shi').textContent = `${shi}%`;
+    document.getElementById('lbl-inf').textContent = `${inf}%`;
+
+    const shiWeight = shi / Math.max(1, tax + shi);
+    const cov = Math.min(100, Math.max(55, 100 - inf * shiWeight * 1.45 - Math.max(0, oop - 35) * 0.4));
+    const cat = Math.max(0.8, 0.011 * Math.pow(oop, 1.95) * (1 + inf / 100));
+    const balanceBonus = 18 * (1 - Math.abs(tax - shi) / 90);
+    const sus = Math.min(98, Math.max(25, Math.round(45 + balanceBonus + (gdp - 4) * 2.4 - oop * 0.35)));
+
+    const oopEl = document.getElementById('v-oop');
+    oopEl.textContent = `${oop.toFixed(1)}%`;
+    oopEl.className = oop <= 20 ? 'mono-font text-2xl font-black text-[#00c853]' : 'mono-font text-2xl font-black text-rose-400';
+    document.getElementById('s-oop').textContent = lang === 'ru'
+      ? (oop <= 20 ? 'В пределах порога ВОЗ (≤20%)' : 'Выше порога ВОЗ (≤20%)')
+      : (oop <= 20 ? 'Within WHO target (≤20%)' : 'Above WHO target (≤20%)');
+
+    document.getElementById('v-cov').textContent = `${cov.toFixed(1)}%`;
+    document.getElementById('s-cov').textContent = lang === 'ru'
+      ? `${(100 - cov).toFixed(1)}% вне полного пакета`
+      : `${(100 - cov).toFixed(1)}% outside full package`;
+
+    document.getElementById('v-cat').textContent = `${cat.toFixed(1)}%`;
+    document.getElementById('s-cat').textContent = lang === 'ru' ? 'домохозяйств (>10% бюджета)' : 'households (>10% budget)';
+
+    document.getElementById('v-sus').textContent = `${sus} / 100`;
+    document.getElementById('s-sus').textContent = lang === 'ru' ? 'Диверсификация источников' : 'Funding diversification';
+
+    document.getElementById('interp-box').textContent = lang === 'ru'
+      ? `Пулы: ${tax}% бюджет + ${shi}% страхование. Остаток ${oop}% оплачивают пациенты из кармана (OOP), что создаёт риск катастрофических трат для ${cat.toFixed(1)}% семей.`
+      : `Pools: ${tax}% tax + ${shi}% insurance. The remaining ${oop}% is paid out-of-pocket, exposing ${cat.toFixed(1)}% of families to catastrophic health spending.`;
+
+    poolChart.data.labels = lang === 'ru'
+      ? ['Бюджет / Налоги (Beveridge)', 'Страховые взносы (Bismarck / ОСМС)', 'Карманные расходы (OOP)']
+      : ['Tax Budget (Beveridge)', 'Social Insurance (Bismarck / SHI)', 'Out-of-Pocket (OOP)'];
+    poolChart.data.datasets[0].data = [tax, shi, oop];
+    poolChart.update('none');
+
+    benchChart.options.scales.y.title.text = lang === 'ru' ? 'Доля в общих расходах (%)' : 'Share of Total Health Spending (%)';
+    benchChart.data.labels = lang === 'ru'
+      ? ['Текущая модель', 'Казахстан (2025)', 'UK (Beveridge)', 'Германия (Bismarck)']
+      : ['Current Model', 'Kazakhstan (2025)', 'UK (Beveridge)', 'Germany (Bismarck)'];
+    benchChart.data.datasets[0].label = lang === 'ru' ? 'Налоги (Beveridge)' : 'Tax (Beveridge)';
+    benchChart.data.datasets[1].label = lang === 'ru' ? 'Соц. страхование (Bismarck)' : 'Social Insurance (Bismarck)';
+    benchChart.data.datasets[2].label = lang === 'ru' ? 'Карманные расходы (OOP)' : 'Out-of-Pocket (OOP)';
+    benchChart.data.datasets[0].data = [tax, 38, 81, 13];
+    benchChart.data.datasets[1].data = [shi, 31, 5, 74];
+    benchChart.data.datasets[2].data = [oop, 31, 14, 13];
+    benchChart.update('none');
+  }
+
+  initCharts();
+  updateSim('init');
+</script>
+</body>
+</html>

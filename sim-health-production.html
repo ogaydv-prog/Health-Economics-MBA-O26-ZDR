@@ -1,0 +1,1063 @@
+<!doctype html>
+<html lang="ru" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Производственная функция здоровья и новые технологии | Almaty GSB (MBA O26 ZDR)</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            darkbg: '#070d17',
+            cardbg: '#0f172a',
+            accentblue: '#0052ff',
+            emeraldgreen: '#00c853',
+            crimsonred: '#ff1744',
+            burgundy: '#800020'
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background-color: #070d17;
+      color: #f1f5f9;
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .mono-font { font-family: 'JetBrains Mono', monospace; }
+
+    /* Винтажный металлический слайдер с узкой красной полоской */
+    input[type="range"].vintage-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: #141d2e;
+      height: 8px;
+      border-radius: 4px;
+      outline: none;
+      border: 1px solid #2d3748;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.8);
+    }
+    input[type="range"].vintage-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 24px;
+      border-radius: 2px;
+      background: linear-gradient(
+        to right,
+        #2a2a2a 0%,
+        #a2a2a2 15%,
+        #ffffff 45%,
+        #ff1744 46%,
+        #ff1744 54%,
+        #ffffff 55%,
+        #a2a2a2 85%,
+        #2a2a2a 100%
+      );
+      border: 1px solid #111;
+      cursor: pointer;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.6);
+      transition: transform 0.1s;
+    }
+    input[type="range"].vintage-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+    }
+
+    /* Логотип Almaty GSB без белой подложки */
+    .gsb-logo-pad {
+      background: transparent;
+      border: none;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    .gsb-logo-pad:hover {
+      transform: translateY(-1px);
+      opacity: 0.92;
+    }
+    .gsb-logo-pad img {
+      max-height: 54px;
+      max-width: 240px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* 3D Flip Cards */
+    .flip-scene {
+      perspective: 1200px;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-scene.is-flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+    }
+    .flip-front {
+      position: relative;
+    }
+    .flip-back {
+      position: absolute;
+      inset: 0;
+      transform: rotateY(180deg);
+      overflow-y: auto;
+    }
+  </style>
+</head>
+<body class="p-2.5 sm:p-4">
+
+<div class="w-full max-w-[1860px] mx-auto space-y-3.5">
+
+  <!-- Header -->
+  <header class="bg-[#0f172a] border border-slate-800 rounded-2xl px-4 py-3.5 shadow-2xl space-y-3">
+    <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+        <div class="gsb-logo-pad shrink-0" onclick="document.getElementById('gsbLogoInput').click()" title="Нажмите, чтобы прикрепить логотип Almaty GSB">
+          <img id="gsbLogoImg" src="gsb-logo.png" alt="Almaty GSB — Graduate School of Business" onload="onLogoLoad()" onerror="onLogoError()">
+          <div id="gsbLogoPlaceholder" class="flex items-center gap-2.5 text-slate-100 select-none">
+            <svg class="w-9 h-10 shrink-0" viewBox="0 0 40 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 4H36V21C36 31.2 28.8 37.5 20 41C11.2 37.5 4 31.2 4 21V4Z" fill="#0F294A" stroke="#C59B27" stroke-width="2.2"/>
+              <path d="M10 12H30M20 12V33M12 21H28" stroke="#C59B27" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="20" cy="21" r="4" fill="#FFFFFF"/>
+            </svg>
+            <div class="leading-tight text-left">
+              <div class="text-xs font-black tracking-wide text-white">ALMATY GSB</div>
+              <div class="text-[10px] font-bold text-slate-300">Graduate School of Business</div>
+              <div id="logo-upload-hint" class="text-[10px] text-sky-400 font-semibold mt-0.5">+ Нажмите, чтобы вставить герб</div>
+            </div>
+          </div>
+          <input type="file" id="gsbLogoInput" accept="image/*" class="hidden" onchange="handleLogoUpload(event)">
+        </div>
+
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="bg-[#800020] text-white text-[10.5px] font-black px-2.5 py-0.5 rounded tracking-widest uppercase" data-i18n="badge_lecture">MBA Лекция · Тема 1</span>
+            <span class="bg-[#0052ff]/20 border border-[#0052ff]/40 text-sky-300 text-[10.5px] font-bold px-2.5 py-0.5 rounded tracking-wider uppercase" data-i18n="badge_group">Группа: MBA O26 ZDR</span>
+            <button type="button" onclick="toggleFormulaGlossary()" id="btn-formula-badge" class="bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-300 text-[10.5px] font-bold px-2.5 py-0.5 rounded tracking-wider transition-all flex items-center gap-1.5 cursor-pointer" title="Нажмите, чтобы открыть описание переменных">
+              <span class="mono-font">H = f(M, L, E, S, T)</span>
+              <span class="text-[10px] bg-sky-500/30 text-white px-1.5 rounded">ⓘ</span>
+            </button>
+          </div>
+          <h1 class="text-xl md:text-2xl font-black text-white" data-i18n="main_title">Производственная функция здоровья и новые технологии</h1>
+        </div>
+      </div>
+
+      <!-- Переключатель языка RU / EN -->
+      <div class="flex items-center gap-1.5 bg-[#070d17] p-1 rounded-xl border border-slate-800 self-end lg:self-center shrink-0">
+        <button onclick="setLang('ru')" id="btn-lang-ru" class="px-3 py-1 rounded-lg text-xs font-bold text-white bg-[#0052ff] transition-all cursor-pointer">RU</button>
+        <button onclick="setLang('en')" id="btn-lang-en" class="px-3 py-1 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition-all cursor-pointer">EN</button>
+      </div>
+    </div>
+
+    <!-- Раскрывающаяся панель переменных H = f(M, L, E, S, T) -->
+    <div id="formula-glossary-panel" class="hidden bg-[#070d17] border border-sky-500/30 rounded-xl p-3.5 text-xs text-slate-300">
+      <div class="flex items-center justify-between mb-2">
+        <span class="font-bold text-sky-400 uppercase tracking-wider text-[11px]" data-i18n="gloss_title">Переменные производственной функции H = f(M, L, E, S, T)</span>
+        <button type="button" onclick="toggleFormulaGlossary()" class="text-slate-400 hover:text-white text-xs font-bold px-2 py-0.5 rounded bg-slate-800/80 cursor-pointer" data-i18n="gloss_close">✕ Скрыть</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-2.5" data-i18n="gloss_items">
+        <div class="bg-[#0f172a] border border-slate-800 rounded-lg p-2.5">
+          <strong class="text-white block mb-0.5">H — Health (Здоровье)</strong>
+          <span>Итоговый результат: индекс здоровья населения (0–100) и ожидаемая продолжительность здоровой жизни (HALE).</span>
+        </div>
+        <div class="bg-[#0f172a] border border-slate-800 rounded-lg p-2.5">
+          <strong class="text-sky-400 block mb-0.5">M — Medical Care (Медицина)</strong>
+          <span>Объём медицинских ресурсов и финансирования (стационары, врачи, лекарства, обследования в тыс. ₸ / чел.).</span>
+        </div>
+        <div class="bg-[#0f172a] border border-slate-800 rounded-lg p-2.5">
+          <strong class="text-amber-400 block mb-0.5">L — Lifestyle (Образ жизни)</strong>
+          <span>Поведенческие факторы: курение, питание, физическая активность, приверженность пациентов терапии.</span>
+        </div>
+        <div class="bg-[#0f172a] border border-slate-800 rounded-lg p-2.5">
+          <strong class="text-amber-400 block mb-0.5">E — Environment (Среда)</strong>
+          <span>Внешняя среда: чистота воздуха и воды, санитарные условия, безопасность труда и городской инфраструктуры.</span>
+        </div>
+        <div class="bg-[#0f172a] border border-slate-800 rounded-lg p-2.5">
+          <strong class="text-amber-400 block mb-0.5">S — Social Factors (Социум)</strong>
+          <span>Социально-экономические детерминанты: уровень дохода, образование, условия жилья и грамотность в вопросах здоровья.</span>
+        </div>
+        <div class="bg-[#0f172a] border border-slate-800 rounded-lg p-2.5">
+          <strong class="text-[#00c853] block mb-0.5">T — Technology (Технологии)</strong>
+          <span>Инновации в клинике: ИИ-диагностика, телемедицина, таргетные препараты, малоинвазивная хирургия, цифровые протоколы.</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Панель сценарных пресетов: компактный двухстрочный заголовок слева + все 4 вкладки в 1 ряд -->
+  <section class="bg-[#0f172a] border border-slate-800 rounded-2xl px-3.5 py-2.5 shadow-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-2.5">
+    <div class="text-[10px] leading-tight font-bold uppercase tracking-wider text-slate-400 shrink-0" data-i18n="presets_lbl">
+      <span class="block">Управленческие</span>
+      <span class="block text-slate-300">сценарии:</span>
+    </div>
+    <div class="flex flex-wrap lg:flex-nowrap items-center gap-1.5 w-full lg:w-auto justify-start lg:justify-end">
+      <button data-preset="digital" onclick="applyProdPreset('digital')" class="prod-preset-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-[#0052ff] text-white border border-[#0052ff] transition-all whitespace-nowrap cursor-pointer" data-i18n="pr_digital">1. Цифровая клиника и ИИ-диагностика</button>
+      <button data-preset="base" onclick="applyProdPreset('base')" class="prod-preset-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-[#141d2e] text-slate-300 border border-slate-700 hover:text-white transition-all whitespace-nowrap cursor-pointer" data-i18n="pr_base">2. Базовый стационар (T = 1.00)</button>
+      <button data-preset="flat" onclick="applyProdPreset('flat')" class="prod-preset-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-[#141d2e] text-slate-300 border border-slate-700 hover:text-white transition-all whitespace-nowrap cursor-pointer" data-i18n="pr_flat">3. Избыточные расходы (Flat-of-the-Curve)</button>
+      <button data-preset="holistic" onclick="applyProdPreset('holistic')" class="prod-preset-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-[#141d2e] text-slate-300 border border-slate-700 hover:text-white transition-all whitespace-nowrap cursor-pointer" data-i18n="pr_holistic">4. Синергия: технологии + среда (M + L/E)</button>
+    </div>
+  </section>
+
+  <!-- Основная рабочая зона: левая колонка (25%) + правая колонка (75%) -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+
+    <!-- Левая колонка: Слайдеры -->
+    <div class="lg:col-span-3 flex flex-col justify-between gap-4">
+
+      <div class="bg-[#0f172a] border border-slate-800 rounded-2xl p-4 shadow-xl space-y-3.5">
+        <!-- Кликабельная формула без нижних подчёркиваний -->
+        <div onclick="toggleLeftFormulaNote()" class="p-2.5 bg-[#070d17] hover:bg-[#0b1324] rounded-xl border border-slate-800 hover:border-sky-500/40 text-center cursor-pointer transition-all" title="Нажмите, чтобы увидеть пояснение формулы">
+          <div class="mono-font text-[11px] text-sky-400 font-bold">
+            H(M, T) = H₀(L, E, S) + ΔH max · (1 − e^(−A(T)·M^β / ΔH max))
+          </div>
+          <div class="text-[10px] text-slate-400 mt-1" data-i18n="eq_hint">ⓘ Нажмите на формулу для пояснения</div>
+          <div id="left-formula-note" class="hidden mt-2 pt-2 border-t border-slate-800 text-left text-[11px] text-slate-300 leading-snug" data-i18n="eq_note">
+            <strong>H₀(L, E, S)</strong> — базовое здоровье до обращения за медпомощью. Второе слагаемое — прирост от медицины <strong>M</strong> с учётом технологий <strong>T</strong> и убывающей отдачи (кривая плавно стремится к потолку 100).
+          </div>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs text-slate-300 mb-1 gap-2">
+            <span data-i18n="sl_m">Объём мед. ресурсов (M)</span>
+            <strong id="lbl-m" class="mono-font text-white shrink-0">140 тыс. ₸</strong>
+          </div>
+          <input type="range" id="sl-m" min="20" max="400" step="10" value="140" class="vintage-slider w-full" oninput="updateProdSim()">
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs text-slate-300 mb-1 gap-2">
+            <span data-i18n="sl_t">Индекс технологий (T)</span>
+            <strong id="lbl-t" class="mono-font text-[#00c853] shrink-0">1.25×</strong>
+          </div>
+          <input type="range" id="sl-t" min="1.00" max="1.60" step="0.05" value="1.25" class="vintage-slider w-full" oninput="updateProdSim()">
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs text-slate-300 mb-1 gap-2">
+            <span data-i18n="sl_les">Среда и образ жизни (L, E, S)</span>
+            <strong id="lbl-les" class="mono-font text-amber-400 shrink-0">70%</strong>
+          </div>
+          <input type="range" id="sl-les" min="40" max="100" step="2" value="70" class="vintage-slider w-full" oninput="updateProdSim()">
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs text-slate-300 mb-1 gap-2">
+            <span data-i18n="sl_beta">Эластичность медпомощи (β)</span>
+            <strong id="lbl-beta" class="mono-font text-sky-400 shrink-0">0.42</strong>
+          </div>
+          <input type="range" id="sl-beta" min="0.25" max="0.65" step="0.01" value="0.42" class="vintage-slider w-full" oninput="updateProdSim()">
+        </div>
+
+        <div class="p-3 bg-[#141d2e] rounded-xl border border-slate-700 text-xs text-slate-300 leading-relaxed" id="prod-interp-text">
+          Мультипликатор 1.25× сдвигает кривую вверх на +4.0 балла.
+        </div>
+      </div>
+
+      <!-- Легенда точек на графике (без нижних подчёркиваний) -->
+      <div class="bg-[#0f172a] border border-slate-800 rounded-2xl p-4 shadow-xl space-y-2 text-xs flex-1 flex flex-col justify-center">
+        <h3 class="font-bold text-slate-300 uppercase tracking-wider text-[11px]" data-i18n="leg_hdr">Ключевые точки на кривой:</h3>
+        <div class="flex items-start gap-2">
+          <span class="w-2.5 h-2.5 mt-1 rounded-full bg-[#ff1744] border border-white shrink-0"></span>
+          <span class="text-slate-300 leading-snug" data-i18n="leg_p1"><strong>Текущая позиция (M, H):</strong> фактический результат при новой технологии T.</span>
+        </div>
+        <div class="flex items-start gap-2">
+          <span class="w-2.5 h-2.5 mt-1 rounded-full bg-amber-400 border border-white shrink-0"></span>
+          <span class="text-slate-300 leading-snug" data-i18n="leg_p2"><strong>Базовая технология (M, H₀):</strong> результат при тех же затратах M без инноваций (T₀ = 1.0).</span>
+        </div>
+        <div class="flex items-start gap-2">
+          <span class="w-2.5 h-2.5 mt-1 rounded-full bg-[#00c853] border border-white shrink-0"></span>
+          <span class="text-slate-300 leading-snug" data-i18n="leg_p3"><strong>Эквивалент затрат (M₀, H):</strong> расходы по старой модели для того же уровня здоровья.</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Правая колонка: 4 переворачивающиеся KPI карточки + 2 переворачивающихся графика -->
+    <div class="lg:col-span-9 flex flex-col gap-4">
+
+      <!-- 4 переворачивающиеся KPI карточки (только иконка ↻ без текста) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
+
+        <!-- KPI 1: Индекс здоровья (H) и HALE -->
+        <div class="flip-scene min-h-[124px] cursor-pointer" onclick="this.classList.toggle('is-flipped')" title="Нажмите, чтобы перевернуть карточку">
+          <div class="flip-card-inner">
+            <div class="flip-face flip-front bg-[#0f172a] hover:border-sky-500/50 border border-slate-800 rounded-2xl px-4 py-3.5 shadow-xl flex flex-col justify-between transition-colors">
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-[11px] font-bold text-slate-400 uppercase" data-i18n="kpi_h">Индекс здоровья (H)</span>
+                <span class="w-5 h-5 inline-flex items-center justify-center text-xs text-sky-400 bg-sky-500/10 border border-sky-500/25 rounded-md font-bold shrink-0">↻</span>
+              </div>
+              <strong id="val-h" class="mono-font text-xl md:text-2xl font-black text-white my-0.5">65.1 / 100</strong>
+              <span id="sub-hale" class="text-[11px] text-[#00c853] block">HALE: 70.2 лет</span>
+            </div>
+            <div class="flip-face flip-back bg-[#141d2e] border border-sky-500/50 rounded-2xl px-3.5 py-3 shadow-xl flex flex-col justify-between text-[11px] text-slate-200 leading-snug">
+              <div data-i18n="kpi_h_back">
+                <strong class="text-sky-400 block mb-0.5">H (Health) и HALE (ВОЗ):</strong>
+                <strong>H</strong> — интегральный индекс здоровья популяции (0–100). <strong>HALE</strong> — <em>ожидаемая продолжительность здоровой жизни</em> (годы жизни без тяжёлых болезней и инвалидности).
+              </div>
+              <span class="text-xs text-slate-400 text-right mt-1">↻</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI 2: Технологический сдвиг (ΔH) -->
+        <div class="flip-scene min-h-[124px] cursor-pointer" onclick="this.classList.toggle('is-flipped')" title="Нажмите, чтобы перевернуть карточку">
+          <div class="flip-card-inner">
+            <div class="flip-face flip-front bg-[#0f172a] hover:border-emerald-500/50 border border-slate-800 rounded-2xl px-4 py-3.5 shadow-xl flex flex-col justify-between transition-colors">
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-[11px] font-bold text-slate-400 uppercase" data-i18n="kpi_tech">Техн. сдвиг (ΔH)</span>
+                <span class="w-5 h-5 inline-flex items-center justify-center text-xs text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 rounded-md font-bold shrink-0">↻</span>
+              </div>
+              <strong id="val-dtech" class="mono-font text-xl md:text-2xl font-black text-[#00c853] my-0.5">+4.0 балла</strong>
+              <span id="sub-dtech" class="text-[11px] text-slate-400 block">при том же бюджете M</span>
+            </div>
+            <div class="flip-face flip-back bg-[#141d2e] border border-emerald-500/50 rounded-2xl px-3.5 py-3 shadow-xl flex flex-col justify-between text-[11px] text-slate-200 leading-snug">
+              <div data-i18n="kpi_tech_back">
+                <strong class="text-[#00c853] block mb-0.5">Рост технической эффективности:</strong>
+                Сколько дополнительных баллов здоровья система получает <strong>при том же бюджете M</strong> за счёт новых технологий (T &gt; 1.0) по сравнению с базовой практикой (T₀ = 1.0).
+              </div>
+              <span class="text-xs text-slate-400 text-right mt-1">↻</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI 3: Экономия ресурсов (ΔM) -->
+        <div class="flip-scene min-h-[124px] cursor-pointer" onclick="this.classList.toggle('is-flipped')" title="Нажмите, чтобы перевернуть карточку">
+          <div class="flip-card-inner">
+            <div class="flip-face flip-front bg-[#0f172a] hover:border-sky-500/50 border border-slate-800 rounded-2xl px-4 py-3.5 shadow-xl flex flex-col justify-between transition-colors">
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-[11px] font-bold text-slate-400 uppercase" data-i18n="kpi_saved">Экономия ресурсов (ΔM)</span>
+                <span class="w-5 h-5 inline-flex items-center justify-center text-xs text-sky-400 bg-sky-500/10 border border-sky-500/25 rounded-md font-bold shrink-0">↻</span>
+              </div>
+              <strong id="val-saved" class="mono-font text-xl md:text-2xl font-black text-sky-400 my-0.5">98 тыс. ₸</strong>
+              <span id="sub-saved" class="text-[11px] text-slate-400 block">на человека vs T₀ = 1.0</span>
+            </div>
+            <div class="flip-face flip-back bg-[#141d2e] border border-sky-500/50 rounded-2xl px-3.5 py-3 shadow-xl flex flex-col justify-between text-[11px] text-slate-200 leading-snug">
+              <div data-i18n="kpi_saved_back">
+                <strong class="text-sky-400 block mb-0.5">M (Medical/Money) vs T₀ = 1.0:</strong>
+                <strong>M</strong> — мед. бюджет на человека. <strong>T₀ = 1.0</strong> — старая модель без инноваций. <strong>ΔM</strong> — сколько денег пришлось бы переплатить по старым методам для того же здоровья.
+              </div>
+              <span class="text-xs text-slate-400 text-right mt-1">↻</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI 4: Предельная отдача (MP₁₀) -->
+        <div class="flip-scene min-h-[124px] cursor-pointer" onclick="this.classList.toggle('is-flipped')" title="Нажмите, чтобы перевернуть карточку">
+          <div class="flip-card-inner">
+            <div class="flip-face flip-front bg-[#0f172a] hover:border-amber-500/50 border border-slate-800 rounded-2xl px-4 py-3.5 shadow-xl flex flex-col justify-between transition-colors">
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-[11px] font-bold text-slate-400 uppercase" data-i18n="kpi_mp">Предельная отдача (MP₁₀)</span>
+                <span class="w-5 h-5 inline-flex items-center justify-center text-xs text-amber-400 bg-amber-500/10 border border-amber-500/25 rounded-md font-bold shrink-0">↻</span>
+              </div>
+              <strong id="val-mp" class="mono-font text-xl md:text-2xl font-black text-amber-400 my-0.5">+0.68 б.</strong>
+              <span id="sub-mp" class="text-[11px] text-slate-400 block">на каждые +10 тыс. ₸</span>
+            </div>
+            <div class="flip-face flip-back bg-[#141d2e] border border-amber-500/50 rounded-2xl px-3.5 py-3 shadow-xl flex flex-col justify-between text-[11px] text-slate-200 leading-snug">
+              <div data-i18n="kpi_mp_back">
+                <strong class="text-amber-400 block mb-0.5">MP₁₀ (Marginal Product):</strong>
+                <em>Предельный клинический эффект</em> — сколько баллов здоровья принесут <strong>следующие +10 тыс. ₸</strong> сверх текущего бюджета M. Чем правее на кривой, тем ниже отдача.
+              </div>
+              <span class="text-xs text-slate-400 text-right mt-1">↻</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Два переворачивающихся графика -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 flex-1">
+
+        <!-- График 1: Производственная функция здоровья -->
+        <div id="chart1-flip-scene" class="xl:col-span-7 flip-scene min-h-[435px]">
+          <div class="flip-card-inner">
+            <!-- Лицевая сторона: График 1 -->
+            <div class="flip-face flip-front bg-[#0f172a] border border-slate-800 rounded-2xl p-4 shadow-xl flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="text-xs font-bold text-white uppercase tracking-wider" data-i18n="ch1_title">Производственная функция здоровья H = f(M, T)</h3>
+                <button type="button" onclick="flipCard('chart1-flip-scene')" class="text-[11px] font-bold text-sky-400 hover:text-white bg-sky-500/15 hover:bg-sky-500/30 border border-sky-500/30 px-2.5 py-1 rounded-lg transition-all shrink-0 cursor-pointer" data-i18n="btn_chart_explain">↻ Пояснение</button>
+              </div>
+              <div class="h-[375px] xl:h-[410px] w-full relative">
+                <canvas id="prodFuncCanvas"></canvas>
+              </div>
+            </div>
+
+            <!-- Обратная сторона: Пояснение графика 1 -->
+            <div class="flip-face flip-back bg-[#141d2e] border border-sky-500/50 rounded-2xl p-5 shadow-xl flex flex-col justify-between text-xs text-slate-200 leading-relaxed">
+              <div class="space-y-2.5" data-i18n="ch1_back_content">
+                <div class="flex items-center justify-between border-b border-slate-700 pb-2">
+                  <strong class="text-sky-400 text-sm">Как читать график производственной функции здоровья?</strong>
+                </div>
+                <p><strong>1. Серая пунктирная кривая (T₀ = 1.00)</strong> — стандартная клиническая практика. Вначале (слева) вложения в медицину дают резкий рост здоровья, но затем кривая становится пологой: удвоение числа коек и анализов даёт всё меньший прирост.</p>
+                <p><strong>2. Синяя кривая (T &gt; 1.00)</strong> — эффект новых технологий (ранний скрининг, ИИ-диагностика, таргетная терапия). Вся кривая поднимается вверх: система получает более высокий уровень здоровья <strong>H</strong> при тех же расходах <strong>M</strong>.</p>
+                <p><strong>3. Связь с 4 принципами Темы 1 курса:</strong></p>
+                <ul class="list-disc pl-4 space-y-1 text-slate-300">
+                  <li><strong>Ограниченность ресурсов:</strong> бюджет здравоохранения всегда конечен.</li>
+                  <li><strong>Альтернативная стоимость:</strong> зелёная точка (M₀) показывает сэкономленные средства, которые можно направить на другие приоритеты.</li>
+                  <li><strong>Эффективность:</strong> сдвиг кривой вверх — это <em>техническая эффективность</em>; выбор между лечением (M) и профилактикой/средой (L, E, S) — <em>аллокативная</em>.</li>
+                  <li><strong>Справедливость (Equity):</strong> уязвимые группы (низкий L, E, S) находятся на крутом левом участке кривой, где базовая помощь даёт максимальный эффект.</li>
+                </ul>
+              </div>
+              <div class="pt-3 border-t border-slate-700/80 flex justify-end">
+                <button type="button" onclick="flipCard('chart1-flip-scene')" class="text-xs font-bold text-white bg-[#0052ff] hover:bg-blue-600 px-3.5 py-1.5 rounded-lg transition-all cursor-pointer" data-i18n="btn_chart_back">↻ Вернуться к графику</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- График 2: Убывающая предельная отдача -->
+        <div id="chart2-flip-scene" class="xl:col-span-5 flip-scene min-h-[435px]">
+          <div class="flip-card-inner">
+            <!-- Лицевая сторона: График 2 -->
+            <div class="flip-face flip-front bg-[#0f172a] border border-slate-800 rounded-2xl p-4 shadow-xl flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="text-xs font-bold text-white uppercase tracking-wider" data-i18n="ch2_title">Убывающая предельная отдача (MP₁₀)</h3>
+                <button type="button" onclick="flipCard('chart2-flip-scene')" class="text-[11px] font-bold text-emerald-400 hover:text-white bg-emerald-500/15 hover:bg-emerald-500/30 border border-emerald-500/30 px-2.5 py-1 rounded-lg transition-all shrink-0 cursor-pointer" data-i18n="btn_chart_explain">↻ Пояснение</button>
+              </div>
+              <div class="h-[375px] xl:h-[410px] w-full relative">
+                <canvas id="mpFuncCanvas"></canvas>
+              </div>
+            </div>
+
+            <!-- Обратная сторона: Пояснение графика 2 -->
+            <div class="flip-face flip-back bg-[#141d2e] border border-emerald-500/50 rounded-2xl p-5 shadow-xl flex flex-col justify-between text-xs text-slate-200 leading-relaxed">
+              <div class="space-y-2.5" data-i18n="ch2_back_content">
+                <div class="flex items-center justify-between border-b border-slate-700 pb-2">
+                  <strong class="text-[#00c853] text-sm">Что показывает график предельной отдачи (MP₁₀)?</strong>
+                </div>
+                <p><strong>MP₁₀ (Marginal Product)</strong> — это отдача от одного дополнительного шага: сколько именно баллов здоровья принесут <strong>следующие +10 тыс. ₸</strong> на человека.</p>
+                <p><strong>Почему кривая падает вниз (закон убывающей отдачи):</strong></p>
+                <ul class="list-disc pl-4 space-y-1.5 text-slate-300">
+                  <li><strong>Слева (низкие расходы M):</strong> базовые вмешательства (вакцинация, антибиотики, экстренная хирургия, ПМСП) спасают жизни и дают огромный скачок здоровья на каждый тенге.</li>
+                  <li><strong>Справа (высокие расходы M):</strong> когда базовые потребности закрыты, дополнительные средства уходят на дублирующую визуализацию, лишние койко-дни и гипердиагностику. Прирост здоровья стремится к нулю (<em>Flat-of-the-Curve Medicine</em>).</li>
+                </ul>
+                <p class="text-amber-300"><strong>Управленческий вывод:</strong> когда красная точка опускается вправо вниз, простое увеличение бюджета не улучшит исходы — требуется смена технологии (зелёная кривая).</p>
+              </div>
+              <div class="pt-3 border-t border-slate-700/80 flex justify-end">
+                <button type="button" onclick="flipCard('chart2-flip-scene')" class="text-xs font-bold text-white bg-[#00c853] hover:bg-emerald-600 px-3.5 py-1.5 rounded-lg transition-all cursor-pointer" data-i18n="btn_chart_back">↻ Вернуться к графику</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Нижний блок на всю ширину страницы (без нижних подчёркиваний) -->
+  <section class="w-full bg-[#141d2e] border border-slate-700/80 rounded-2xl p-4 md:p-5 shadow-xl text-xs md:text-[13px] text-slate-300 leading-relaxed" data-i18n="prod_comment">
+    <strong class="text-sky-400 text-sm block mb-2">Главный вывод для руководителя здравоохранения (Flat-of-the-Curve Medicine):</strong>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <p class="bg-[#0f172a]/70 border border-slate-800 rounded-xl p-3">
+        <strong class="text-white block mb-1">1. Движение вдоль одной кривой (Ограниченность и MP₁₀):</strong>
+        При неизменной технологии (T₀ = 1.0) кривая постепенно выполаживается. В зоне высоких расходов M (справа) каждый дополнительный миллион тенге на стационарные койки даёт всё меньший прирост здоровья (убывающий MP₁₀).
+      </p>
+      <p class="bg-[#0f172a]/70 border border-slate-800 rounded-xl p-3">
+        <strong class="text-white block mb-1">2. Сдвиг кривой вверх (Техническая эффективность и ΔM):</strong>
+        Внедрение клинических инноваций, скрининга и цифровых протоколов (T &gt; 1.0) поднимает всю производственную функцию вверх — система либо получает более высокий уровень здоровья за те же деньги, либо экономит бюджет (зелёная точка M₀) для других приоритетов.
+      </p>
+      <p class="bg-[#0f172a]/70 border border-slate-800 rounded-xl p-3">
+        <strong class="text-white block mb-1">3. Немедицинские факторы (Аллокация и Справедливость):</strong>
+        Улучшение образа жизни, экологии и профилактики (L, E, S) поднимает базовый уровень здоровья H₀, а инвестиции в уязвимые группы с низким стартовым показателем дают максимальную отдачу на каждый вложенный тенге.
+      </p>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  let currentLang = 'ru';
+  const LOGO_KEY = 'almau_gsb_prem_logo_v1';
+
+  const i18n = {
+    ru: {
+      badge_lecture: 'MBA Лекция · Тема 1',
+      badge_group: 'Группа: MBA O26 ZDR',
+      main_title: 'Производственная функция здоровья и новые технологии',
+      logo_hint: '+ Нажмите, чтобы вставить герб',
+      gloss_title: 'Переменные производственной функции H = f(M, L, E, S, T)',
+      gloss_close: '✕ Скрыть',
+      gloss_items: `
+        <div class="bg-[#0f172a] border border-slate-800 rounded-lg p-2.5">
+          <strong class="text-white block mb-0.5">H — Health (Здоровье)</strong>
+          <span>Итоговый результат: индекс здоровья населения (0–100) и ожидаемая продолжительность здоровой жизни (HALE).</span>
+        </div>
+        <div class="bg-[#0f172a] border border-slate-800 rounded-lg p-2.5">
+          <strong class="text-sky-400 block mb-0.5">M — Medical Care (Медицина)</strong>
+          <span>Объём медицинских ресурсов и финансирования (стационары, врачи, лекарства, обследования в тыс. ₸ / чел.).</span>
+        </div>
+        <div class="bg-[#0f172a] border border-slate-800 rounded-lg p-2.5">
+          <strong class="text-amber-400 block mb-0.5">L — Lifestyle (Образ жизни)</strong>
+          <span>Поведенческие факторы: курение, питание, физическая активность, приверженность пациентов терапии.</span>
+        </div>
+        <div class="bg-[#0f172a] border border-slate-800 rounded-lg p-2.5">
+          <strong class="text-amber-400 block mb-0.5">E — Environment (Среда)</strong>
+          <span>Внешняя среда: чистота воздуха и воды, санитарные условия, безопасность труда и городской инфраструктуры.</span>
+        </div>
+        <div class="bg-[#0f172a] border border-slate-800 rounded-lg p-2.5">
+          <strong class="text-amber-400 block mb-0.5">S — Social Factors (Социум)</strong>
+          <span>Социально-экономические детерминанты: уровень дохода, образование, условия жилья и грамотность в вопросах здоровья.</span>
+        </div>
+        <div class="bg-[#0f172a] border border-slate-800 rounded-lg p-2.5">
+          <strong class="text-[#00c853] block mb-0.5">T — Technology (Технологии)</strong>
+          <span>Инновации в клинике: ИИ-диагностика, телемедицина, таргетные препараты, малоинвазивная хирургия, цифровые протоколы.</span>
+        </div>
+      `,
+      presets_lbl: '<span class="block">Управленческие</span><span class="block text-slate-300">сценарии:</span>',
+      pr_digital: '1. Цифровая клиника и ИИ-диагностика',
+      pr_base: '2. Базовый стационар (T = 1.00)',
+      pr_flat: '3. Избыточные расходы (Flat-of-the-Curve)',
+      pr_holistic: '4. Синергия: технологии + среда (M + L/E)',
+      eq_hint: 'ⓘ Нажмите на формулу для пояснения',
+      eq_note: '<strong>H₀(L, E, S)</strong> — базовое здоровье до обращения за медпомощью. Второе слагаемое — прирост от медицины <strong>M</strong> с учётом технологий <strong>T</strong> и убывающей отдачи (кривая плавно стремится к потолку 100).',
+      sl_m: 'Объём мед. ресурсов (M)',
+      sl_t: 'Индекс технологий (T)',
+      sl_les: 'Среда и образ жизни (L, E, S)',
+      sl_beta: 'Эластичность медпомощи (β)',
+      leg_hdr: 'Ключевые точки на кривой:',
+      leg_p1: '<strong>Текущая позиция (M, H):</strong> фактический результат при новой технологии T.',
+      leg_p2: '<strong>Базовая технология (M, H₀):</strong> результат при тех же затратах M без инноваций (T₀ = 1.0).',
+      leg_p3: '<strong>Эквивалент затрат (M₀, H):</strong> расходы по старой модели для того же уровня здоровья.',
+      kpi_h: 'Индекс здоровья (H)',
+      kpi_h_back: '<strong class="text-sky-400 block mb-0.5">H (Health) и HALE (ВОЗ):</strong><strong>H</strong> — интегральный индекс здоровья популяции (0–100). <strong>HALE</strong> — <em>ожидаемая продолжительность здоровой жизни</em> (годы жизни без тяжёлых болезней и инвалидности).',
+      kpi_tech: 'Техн. сдвиг (ΔH)',
+      kpi_tech_back: '<strong class="text-[#00c853] block mb-0.5">Рост технической эффективности:</strong>Сколько дополнительных баллов здоровья система получает <strong>при том же бюджете M</strong> за счёт новых технологий (T &gt; 1.0) по сравнению с базовой практикой (T₀ = 1.0).',
+      kpi_saved: 'Экономия ресурсов (ΔM)',
+      kpi_saved_back: '<strong class="text-sky-400 block mb-0.5">M (Medical/Money) vs T₀ = 1.0:</strong><strong>M</strong> — мед. бюджет на человека. <strong>T₀ = 1.0</strong> — старая модель без инноваций. <strong>ΔM</strong> — сколько денег пришлось бы переплатить по старым методам для того же здоровья.',
+      kpi_mp: 'Предельная отдача (MP₁₀)',
+      kpi_mp_back: '<strong class="text-amber-400 block mb-0.5">MP₁₀ (Marginal Product):</strong><em>Предельный клинический эффект</em> — сколько баллов здоровья принесут <strong>следующие +10 тыс. ₸</strong> сверх текущего бюджета M. Чем правее на кривой, тем ниже отдача.',
+      ch1_title: 'Производственная функция здоровья H = f(M, T)',
+      ch2_title: 'Убывающая предельная отдача (MP₁₀)',
+      btn_chart_explain: '↻ Пояснение',
+      btn_chart_back: '↻ Вернуться к графику',
+      ch1_back_content: `
+        <div class="flex items-center justify-between border-b border-slate-700 pb-2">
+          <strong class="text-sky-400 text-sm">Как читать график производственной функции здоровья?</strong>
+        </div>
+        <p><strong>1. Серая пунктирная кривая (T₀ = 1.00)</strong> — стандартная клиническая практика. Вначале (слева) вложения в медицину дают резкий рост здоровья, но затем кривая становится пологой: удвоение числа коек и анализов даёт всё меньший прирост.</p>
+        <p><strong>2. Синяя кривая (T &gt; 1.00)</strong> — эффект новых технологий (ранний скрининг, ИИ-диагностика, таргетная терапия). Вся кривая поднимается вверх: система получает более высокий уровень здоровья <strong>H</strong> при тех же расходах <strong>M</strong>.</p>
+        <p><strong>3. Связь с 4 принципами Темы 1 курса:</strong></p>
+        <ul class="list-disc pl-4 space-y-1 text-slate-300">
+          <li><strong>Ограниченность ресурсов:</strong> бюджет здравоохранения всегда конечен.</li>
+          <li><strong>Альтернативная стоимость:</strong> зелёная точка (M₀) показывает сэкономленные средства, которые можно направить на другие приоритеты.</li>
+          <li><strong>Эффективность:</strong> сдвиг кривой вверх — это <em>техническая эффективность</em>; выбор между лечением (M) и профилактикой/средой (L, E, S) — <em>аллокативная</em>.</li>
+          <li><strong>Справедливость (Equity):</strong> уязвимые группы (низкий L, E, S) находятся на крутом левом участке кривой, где базовая помощь даёт максимальный эффект.</li>
+        </ul>
+      `,
+      ch2_back_content: `
+        <div class="flex items-center justify-between border-b border-slate-700 pb-2">
+          <strong class="text-[#00c853] text-sm">Что показывает график предельной отдачи (MP₁₀)?</strong>
+        </div>
+        <p><strong>MP₁₀ (Marginal Product)</strong> — это отдача от одного дополнительного шага: сколько именно баллов здоровья принесут <strong>следующие +10 тыс. ₸</strong> на человека.</p>
+        <p><strong>Почему кривая падает вниз (закон убывающей отдачи):</strong></p>
+        <ul class="list-disc pl-4 space-y-1.5 text-slate-300">
+          <li><strong>Слева (низкие расходы M):</strong> базовые вмешательства (вакцинация, антибиотики, экстренная хирургия, ПМСП) спасают жизни и дают огромный скачок здоровья на каждый тенге.</li>
+          <li><strong>Справа (высокие расходы M):</strong> когда базовые потребности закрыты, дополнительные средства уходят на дублирующую визуализацию, лишние койко-дни и гипердиагностику. Прирост здоровья стремится к нулю (<em>Flat-of-the-Curve Medicine</em>).</li>
+        </ul>
+        <p class="text-amber-300"><strong>Управленческий вывод:</strong> когда красная точка опускается вправо вниз, простое увеличение бюджета не улучшит исходы — требуется смена технологии (зелёная кривая).</p>
+      `,
+      prod_comment: '<strong class="text-sky-400 text-sm block mb-2">Главный вывод для руководителя здравоохранения (Flat-of-the-Curve Medicine):</strong><div class="grid grid-cols-1 md:grid-cols-3 gap-4"><p class="bg-[#0f172a]/70 border border-slate-800 rounded-xl p-3"><strong class="text-white block mb-1">1. Движение вдоль одной кривой (Ограниченность и MP₁₀):</strong>При неизменной технологии (T₀ = 1.0) кривая постепенно выполаживается. В зоне высоких расходов M (справа) каждый дополнительный миллион тенге на стационарные койки даёт всё меньший прирост здоровья (убывающий MP₁₀).</p><p class="bg-[#0f172a]/70 border border-slate-800 rounded-xl p-3"><strong class="text-white block mb-1">2. Сдвиг кривой вверх (Техническая эффективность и ΔM):</strong>Внедрение клинических инноваций, скрининга и цифровых протоколов (T &gt; 1.0) поднимает всю производственную функцию вверх — система либо получает более высокий уровень здоровья за те же деньги, либо экономит бюджет (зелёная точка M₀) для других приоритетов.</p><p class="bg-[#0f172a]/70 border border-slate-800 rounded-xl p-3"><strong class="text-white block mb-1">3. Немедицинские факторы (Аллокация и Справедливость):</strong>Улучшение образа жизни, экологии и профилактики (L, E, S) поднимает базовый уровень здоровья H₀, а инвестиции в уязвимые группы с низким стартовым показателем дают максимальную отдачу на каждый вложенный тенге.</p></div>'
+    },
+    en: {
+      badge_lecture: 'MBA Lecture · Topic 1',
+      badge_group: 'Cohort: MBA O26 ZDR',
+      main_title: 'Health Production Function & Medical Technology Innovation',
+      logo_hint: '+ Click to attach GSB crest',
+      gloss_title: 'Health Production Function Variables H = f(M, L, E, S, T)',
+      gloss_close: '✕ Hide',
+      gloss_items: `
+        <div class="bg-[#0f172a] border border-slate-800 rounded-lg p-2.5">
+          <strong class="text-white block mb-0.5">H — Population Health</strong>
+          <span>Final outcome: composite population health index (0–100) and Health-Adjusted Life Expectancy (HALE).</span>
+        </div>
+        <div class="bg-[#0f172a] border border-slate-800 rounded-lg p-2.5">
+          <strong class="text-sky-400 block mb-0.5">M — Medical Care / Money</strong>
+          <span>Volume of clinical resources and spending (hospitals, physicians, drugs, diagnostics in k ₸ / capita).</span>
+        </div>
+        <div class="bg-[#0f172a] border border-slate-800 rounded-lg p-2.5">
+          <strong class="text-amber-400 block mb-0.5">L — Lifestyle</strong>
+          <span>Behavioral determinants: smoking, diet, physical activity, and patient adherence to therapy.</span>
+        </div>
+        <div class="bg-[#0f172a] border border-slate-800 rounded-lg p-2.5">
+          <strong class="text-amber-400 block mb-0.5">E — Environment</strong>
+          <span>Physical environment: air and water quality, sanitation, occupational and urban safety.</span>
+        </div>
+        <div class="bg-[#0f172a] border border-slate-800 rounded-lg p-2.5">
+          <strong class="text-amber-400 block mb-0.5">S — Social Factors</strong>
+          <span>Socioeconomic determinants: income, education, housing quality, and health literacy.</span>
+        </div>
+        <div class="bg-[#0f172a] border border-slate-800 rounded-lg p-2.5">
+          <strong class="text-[#00c853] block mb-0.5">T — Technology</strong>
+          <span>Clinical innovation: AI diagnostics, telemedicine, targeted biologics, minimally invasive surgery, digital pathways.</span>
+        </div>
+      `,
+      presets_lbl: '<span class="block">Executive</span><span class="block text-slate-300">Scenarios:</span>',
+      pr_digital: '1. Digital Clinic & AI Diagnostics',
+      pr_base: '2. Baseline Hospital Model (T = 1.00)',
+      pr_flat: '3. Overutilization (Flat-of-the-Curve)',
+      pr_holistic: '4. Synergy: Tech + Lifestyle/Env (M + L/E)',
+      eq_hint: 'ⓘ Click equation to explain',
+      eq_note: '<strong>H₀(L, E, S)</strong> is baseline health before clinical care. The second term adds medical gains from <strong>M</strong> scaled by technology <strong>T</strong> with smooth diminishing returns toward 100.',
+      sl_m: 'Medical Care Volume (M)',
+      sl_t: 'Technology Index (T)',
+      sl_les: 'Lifestyle & Environment (L, E, S)',
+      sl_beta: 'Care Elasticity (β)',
+      leg_hdr: 'Key Points on the Frontier:',
+      leg_p1: '<strong>Current Position (M, H):</strong> actual health outcome under new technology T.',
+      leg_p2: '<strong>Baseline Technology (M, H₀):</strong> outcome at the same budget M without innovation (T₀ = 1.0).',
+      leg_p3: '<strong>Old-Tech Equivalent (M₀, H):</strong> spending required to reach H without new technology.',
+      kpi_h: 'Population Health Index (H)',
+      kpi_h_back: '<strong class="text-sky-400 block mb-0.5">H (Health) & WHO HALE:</strong><strong>H</strong> is the composite health index (0–100). <strong>HALE</strong> is <em>Health-Adjusted Life Expectancy</em> (years lived in full health without severe disability).',
+      kpi_tech: 'Tech Shift (ΔH)',
+      kpi_tech_back: '<strong class="text-[#00c853] block mb-0.5">Technical Efficiency Gain:</strong>Extra health points gained <strong>at the exact same budget M</strong> by adopting new clinical technologies (T &gt; 1.0) vs baseline care (T₀ = 1.0).',
+      kpi_saved: 'Resource Savings (ΔM)',
+      kpi_saved_back: '<strong class="text-sky-400 block mb-0.5">M (Medical/Money) vs T₀ = 1.0:</strong><strong>M</strong> is per-capita medical spending. <strong>T₀ = 1.0</strong> is baseline tech. <strong>ΔM</strong> is the extra budget old methods would require to match health H.',
+      kpi_mp: 'Marginal Product (MP₁₀)',
+      kpi_mp_back: '<strong class="text-amber-400 block mb-0.5">MP₁₀ (Marginal Product):</strong><em>Marginal clinical gain</em> — how many health points the <strong>next +10k ₸</strong> per capita will produce beyond current spending M.',
+      ch1_title: 'Health Production Function H = f(M, T)',
+      ch2_title: 'Diminishing Marginal Product (MP₁₀)',
+      btn_chart_explain: '↻ Explanation',
+      btn_chart_back: '↻ Back to Chart',
+      ch1_back_content: `
+        <div class="flex items-center justify-between border-b border-slate-700 pb-2">
+          <strong class="text-sky-400 text-sm">How to Read the Health Production Function?</strong>
+        </div>
+        <p><strong>1. Grey Dashed Curve (T₀ = 1.00)</strong> — standard clinical care. Initially (left), medical spending yields steep health gains, but the curve flattens on the right: doubling beds and routine tests yields tiny incremental gains.</p>
+        <p><strong>2. Blue Curve (T &gt; 1.00)</strong> — impact of medical innovation (early screening, AI diagnostics, targeted therapies). The entire frontier shifts upward, achieving higher health <strong>H</strong> at the same budget <strong>M</strong>.</p>
+        <p><strong>3. Connection to Topic 1 Core Concepts:</strong></p>
+        <ul class="list-disc pl-4 space-y-1 text-slate-300">
+          <li><strong>Scarcity:</strong> healthcare budgets are always finite.</li>
+          <li><strong>Opportunity Cost:</strong> the green dot (M₀) shows saved funds that can be reallocated to other clinical priorities.</li>
+          <li><strong>Efficiency:</strong> upward curve shift = <em>technical efficiency</em>; balancing clinical care (M) vs prevention/environment (L, E, S) = <em>allocative efficiency</em>.</li>
+          <li><strong>Equity:</strong> disadvantaged groups (low L, E, S) sit on the steep left portion where basic care yields maximum health gains.</li>
+        </ul>
+      `,
+      ch2_back_content: `
+        <div class="flex items-center justify-between border-b border-slate-700 pb-2">
+          <strong class="text-[#00c853] text-sm">What Does Marginal Product (MP₁₀) Show?</strong>
+        </div>
+        <p><strong>MP₁₀ (Marginal Product)</strong> measures the return on the next step: how many health points the <strong>next +10k ₸</strong> per capita will deliver.</p>
+        <p><strong>Why the curve slopes downward (Diminishing Returns):</strong></p>
+        <ul class="list-disc pl-4 space-y-1.5 text-slate-300">
+          <li><strong>Left (low spending M):</strong> essential care (vaccines, antibiotics, emergency surgery, primary care) saves lives and delivers massive health gains per tenge.</li>
+          <li><strong>Right (high spending M):</strong> once core needs are met, extra spending goes toward duplicate imaging, excess inpatient days, and overtesting, pushing marginal health gains toward zero (<em>Flat-of-the-Curve Medicine</em>).</li>
+        </ul>
+        <p class="text-amber-300"><strong>Executive Takeaway:</strong> when the red dot sits low on the right, simply expanding departmental budgets will not improve outcomes—technological innovation (green curve) is required.</p>
+      `,
+      prod_comment: '<strong class="text-sky-400 text-sm block mb-2">Core Executive Takeaway (Flat-of-the-Curve Medicine):</strong><div class="grid grid-cols-1 md:grid-cols-3 gap-4"><p class="bg-[#0f172a]/70 border border-slate-800 rounded-xl p-3"><strong class="text-white block mb-1">1. Movement Along a Fixed Curve (Scarcity & MP₁₀):</strong>Holding technology constant (T₀ = 1.0), marginal health gains diminish smoothly. In the high-spending region (right), expanding beds or routine utilization yields smaller health gains (declining MP₁₀).</p><p class="bg-[#0f172a]/70 border border-slate-800 rounded-xl p-3"><strong class="text-white block mb-1">2. Upward Technological Shift (Efficiency & ΔM):</strong>Adopting clinical innovations, early screening, and digital pathways (T &gt; 1.0) shifts the entire production function upward—delivering better health at the same cost or freeing budget (green M₀ point) for other priorities.</p><p class="bg-[#0f172a]/70 border border-slate-800 rounded-xl p-3"><strong class="text-white block mb-1">3. Non-Medical Determinants (Allocation & Equity):</strong>Healthier lifestyles and environments (L, E, S) raise the baseline intercept H₀, while targeting vulnerable populations with low starting health maximizes return per tenge spent.</p></div>'
+    }
+  };
+
+  function toggleFormulaGlossary() {
+    const panel = document.getElementById('formula-glossary-panel');
+    panel.classList.toggle('hidden');
+  }
+
+  function toggleLeftFormulaNote() {
+    const note = document.getElementById('left-formula-note');
+    note.classList.toggle('hidden');
+  }
+
+  function flipCard(id) {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle('is-flipped');
+  }
+
+  function initLogo() {
+    const saved = localStorage.getItem(LOGO_KEY);
+    if (saved) document.getElementById('gsbLogoImg').src = saved;
+  }
+  function onLogoLoad() {
+    document.getElementById('gsbLogoImg').style.display = 'block';
+    document.getElementById('gsbLogoPlaceholder').style.display = 'none';
+  }
+  function onLogoError() {
+    document.getElementById('gsbLogoImg').style.display = 'none';
+    document.getElementById('gsbLogoPlaceholder').style.display = 'flex';
+  }
+  function handleLogoUpload(e) {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      localStorage.setItem(LOGO_KEY, ev.target.result);
+      document.getElementById('gsbLogoImg').src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function setLang(lang) {
+    currentLang = lang;
+    document.documentElement.lang = lang;
+    document.getElementById('btn-lang-ru').className = lang === 'ru'
+      ? 'px-3 py-1 rounded-lg text-xs font-bold text-white bg-[#0052ff] transition-all cursor-pointer'
+      : 'px-3 py-1 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition-all cursor-pointer';
+    document.getElementById('btn-lang-en').className = lang === 'en'
+      ? 'px-3 py-1 rounded-lg text-xs font-bold text-white bg-[#0052ff] transition-all cursor-pointer'
+      : 'px-3 py-1 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition-all cursor-pointer';
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (i18n[lang][key]) el.innerHTML = i18n[lang][key];
+    });
+    const hint = document.getElementById('logo-upload-hint');
+    if (hint) hint.textContent = i18n[lang].logo_hint;
+
+    updateProdSim();
+  }
+
+  const prodPresets = {
+    digital:  { m: 140, t: 1.25, les: 70, beta: 0.42 },
+    base:     { m: 140, t: 1.00, les: 70, beta: 0.42 },
+    flat:     { m: 330, t: 1.00, les: 66, beta: 0.36 },
+    holistic: { m: 170, t: 1.35, les: 86, beta: 0.45 }
+  };
+
+  function applyProdPreset(key) {
+    const p = prodPresets[key];
+    if (!p) return;
+    document.getElementById('sl-m').value = p.m;
+    document.getElementById('sl-t').value = p.t;
+    document.getElementById('sl-les').value = p.les;
+    document.getElementById('sl-beta').value = p.beta;
+
+    document.querySelectorAll('.prod-preset-btn').forEach(btn => {
+      btn.className = btn.getAttribute('data-preset') === key
+        ? 'prod-preset-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-[#0052ff] text-white border border-[#0052ff] transition-all whitespace-nowrap cursor-pointer'
+        : 'prod-preset-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-[#141d2e] text-slate-300 border border-slate-700 hover:text-white transition-all whitespace-nowrap cursor-pointer';
+    });
+    updateProdSim();
+  }
+
+  function calcHealth(M, T, LES, beta) {
+    const hBase = 18 + 0.32 * LES;
+    const headroom = 100 - hBase;
+    const rawMed = 3.2 * T * Math.pow(M, beta);
+    return hBase + headroom * (1 - Math.exp(-rawMed / headroom));
+  }
+
+  let prodChart = null;
+  let mpChart = null;
+
+  function initCharts() {
+    const ctx1 = document.getElementById('prodFuncCanvas').getContext('2d');
+    prodChart = new Chart(ctx1, {
+      type: 'line',
+      data: {
+        datasets: [
+          {
+            label: 'Базовая технология (T₀ = 1.00)',
+            data: [],
+            borderColor: '#94a3b8',
+            borderDash: [6, 5],
+            borderWidth: 2,
+            pointRadius: 0,
+            tension: 0.25
+          },
+          {
+            label: 'Новая технология (T)',
+            data: [],
+            borderColor: '#0052ff',
+            borderWidth: 2.8,
+            fill: true,
+            backgroundColor: 'rgba(0, 82, 255, 0.12)',
+            pointRadius: 0,
+            tension: 0.25
+          },
+          {
+            label: 'Текущая точка (M, H)',
+            data: [],
+            backgroundColor: '#ff1744',
+            borderColor: '#ffffff',
+            borderWidth: 2,
+            pointRadius: 7,
+            showLine: false
+          },
+          {
+            label: 'Без инноваций (M, H₀)',
+            data: [],
+            backgroundColor: '#f59e0b',
+            borderColor: '#ffffff',
+            borderWidth: 2,
+            pointRadius: 6,
+            showLine: false
+          },
+          {
+            label: 'Эквивалент затрат (M₀, H)',
+            data: [],
+            backgroundColor: '#00c853',
+            borderColor: '#ffffff',
+            borderWidth: 2,
+            pointRadius: 6,
+            showLine: false
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: false,
+        layout: {
+          padding: { top: 8, right: 14, left: 2, bottom: 0 }
+        },
+        scales: {
+          x: {
+            type: 'linear',
+            min: 0,
+            max: 400,
+            title: { display: true, text: 'Медицинские ресурсы M (тыс. ₸ / чел.)', color: '#94a3b8' },
+            grid: { color: 'rgba(255,255,255,0.06)' },
+            ticks: { color: '#94a3b8' }
+          },
+          y: {
+            min: 25,
+            max: 105,
+            title: { display: true, text: 'Индекс здоровья населения (H)', color: '#94a3b8' },
+            grid: {
+              color: (ctx) => ctx.tick && ctx.tick.value === 100 ? 'rgba(56, 189, 248, 0.28)' : 'rgba(255,255,255,0.06)'
+            },
+            ticks: {
+              color: '#94a3b8',
+              stepSize: 10,
+              callback: (v) => v <= 100 ? v : ''
+            }
+          }
+        },
+        plugins: {
+          legend: {
+            labels: {
+              color: '#e2e8f0',
+              boxWidth: 14,
+              padding: 10,
+              font: { size: 10.5 },
+              filter: (item, data) => {
+                const ds = data.datasets[item.datasetIndex];
+                return ds && ds.data && ds.data.length > 0;
+              }
+            }
+          }
+        }
+      }
+    });
+
+    const ctx2 = document.getElementById('mpFuncCanvas').getContext('2d');
+    mpChart = new Chart(ctx2, {
+      type: 'line',
+      data: {
+        datasets: [
+          {
+            label: 'MP₁₀ (T₀ = 1.00)',
+            data: [],
+            borderColor: '#94a3b8',
+            borderDash: [5, 5],
+            borderWidth: 2,
+            pointRadius: 0,
+            tension: 0.25
+          },
+          {
+            label: 'MP₁₀ (Новая технология T)',
+            data: [],
+            borderColor: '#00c853',
+            borderWidth: 2.5,
+            pointRadius: 0,
+            tension: 0.25
+          },
+          {
+            label: 'Текущий уровень M',
+            data: [],
+            backgroundColor: '#ff1744',
+            borderColor: '#ffffff',
+            borderWidth: 2,
+            pointRadius: 7,
+            showLine: false
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: false,
+        layout: {
+          padding: { top: 8, right: 14, left: 2, bottom: 0 }
+        },
+        scales: {
+          x: {
+            type: 'linear',
+            min: 20,
+            max: 400,
+            title: { display: true, text: 'Ресурсы M (тыс. ₸)', color: '#94a3b8' },
+            grid: { color: 'rgba(255,255,255,0.06)' },
+            ticks: { color: '#94a3b8' }
+          },
+          y: {
+            min: 0,
+            grace: '12%',
+            title: { display: true, text: 'Прирост H на +10 тыс. ₸', color: '#94a3b8' },
+            grid: { color: 'rgba(255,255,255,0.06)' },
+            ticks: { color: '#94a3b8' }
+          }
+        },
+        plugins: {
+          legend: {
+            labels: {
+              color: '#e2e8f0',
+              boxWidth: 14,
+              padding: 10,
+              font: { size: 10.5 }
+            }
+          }
+        }
+      }
+    });
+  }
+
+  function updateProdSim() {
+    const M = +document.getElementById('sl-m').value;
+    const T = +document.getElementById('sl-t').value;
+    const LES = +document.getElementById('sl-les').value;
+    const beta = +document.getElementById('sl-beta').value;
+
+    document.getElementById('lbl-m').textContent = currentLang === 'ru'
+      ? `${M} тыс. ₸`
+      : `${M}k ₸`;
+
+    let techTag = '';
+    if (T <= 1.02) techTag = currentLang === 'ru' ? '(база)' : '(base)';
+    else if (T <= 1.30) techTag = currentLang === 'ru' ? '(ИИ)' : '(AI)';
+    else techTag = currentLang === 'ru' ? '(биотех)' : '(biotech)';
+
+    document.getElementById('lbl-t').textContent = `${T.toFixed(2)}× ${techTag}`;
+    document.getElementById('lbl-les').textContent = `${LES}%`;
+    document.getElementById('lbl-beta').textContent = beta.toFixed(2);
+
+    const hCurr = calcHealth(M, T, LES, beta);
+    const hOld = calcHealth(M, 1.0, LES, beta);
+    const dTech = hCurr - hOld;
+    const hale = 52.0 + 0.28 * hCurr;
+
+    const mOldEq = M * Math.pow(T, 1 / beta);
+    const mSaved = Math.max(0, mOldEq - M);
+
+    const mp10 = calcHealth(M + 10, T, LES, beta) - hCurr;
+
+    document.getElementById('val-h').textContent = `${hCurr.toFixed(1)} / 100`;
+    document.getElementById('sub-hale').textContent = currentLang === 'ru'
+      ? `HALE: ${hale.toFixed(1)} лет`
+      : `HALE: ${hale.toFixed(1)} yrs`;
+
+    document.getElementById('val-dtech').textContent = currentLang === 'ru'
+      ? `+${dTech.toFixed(1)} балла`
+      : `+${dTech.toFixed(1)} pts`;
+    document.getElementById('sub-dtech').textContent = currentLang === 'ru'
+      ? 'при том же бюджете M'
+      : 'at the same budget M';
+
+    document.getElementById('val-saved').textContent = currentLang === 'ru'
+      ? `${Math.round(mSaved)} тыс. ₸`
+      : `${Math.round(mSaved)}k ₸`;
+    document.getElementById('sub-saved').textContent = currentLang === 'ru'
+      ? 'на человека vs T₀ = 1.0'
+      : 'per person vs T₀ = 1.0';
+
+    document.getElementById('val-mp').textContent = currentLang === 'ru'
+      ? `+${mp10.toFixed(2)} б.`
+      : `+${mp10.toFixed(2)} pts`;
+    document.getElementById('sub-mp').textContent = currentLang === 'ru'
+      ? 'на каждые +10 тыс. ₸'
+      : 'per +10k ₸ spent';
+
+    const interp = document.getElementById('prod-interp-text');
+    if (T <= 1.01) {
+      interp.textContent = currentLang === 'ru'
+        ? `Система работает на базовой технологии (T = 1.00). Дальнейший рост расходов M даёт убывающую отдачу: +10 тыс. ₸ приносят +${mp10.toFixed(2)} балла здоровья.`
+        : `The system operates at baseline technology (T = 1.00). Expanding M further yields diminishing returns: +10k ₸ adds +${mp10.toFixed(2)} health points.`;
+    } else {
+      interp.textContent = currentLang === 'ru'
+        ? `Мультипликатор ${T.toFixed(2)}× сдвигает кривую вверх на +${dTech.toFixed(1)} балла. По старой модели (T₀ = 1.0) для этого же здоровья потребовалось бы ${Math.round(mOldEq)} тыс. ₸ вместо ${M} тыс. ₸.`
+        : `A ${T.toFixed(2)}× multiplier shifts the curve up by +${dTech.toFixed(1)} pts. Reaching the same health under baseline tech (T₀ = 1.0) would require ${Math.round(mOldEq)}k ₸ instead of ${M}k ₸.`;
+    }
+
+    if (prodChart && mpChart) {
+      const xMax1 = (T > 1.01 && mOldEq > 400) ? Math.min(600, Math.ceil(mOldEq / 50) * 50) : 400;
+      const curveOld = [];
+      const curveNew = [];
+      const mpOldCurve = [];
+      const mpNewCurve = [];
+
+      for (let m = 0; m <= xMax1; m += 10) {
+        curveOld.push({ x: m, y: calcHealth(m, 1.0, LES, beta) });
+        if (T > 1.01) {
+          curveNew.push({ x: m, y: calcHealth(m, T, LES, beta) });
+        }
+        if (m >= 20 && m <= xMax1) {
+          mpOldCurve.push({ x: m, y: calcHealth(m + 10, 1.0, LES, beta) - calcHealth(m, 1.0, LES, beta) });
+          mpNewCurve.push({ x: m, y: calcHealth(m + 10, T, LES, beta) - calcHealth(m, T, LES, beta) });
+        }
+      }
+
+      prodChart.options.scales.x.max = xMax1;
+      prodChart.options.scales.x.title.text = currentLang === 'ru'
+        ? 'Медицинские ресурсы M (тыс. ₸ / чел.)'
+        : 'Medical Care Input M (k ₸ / capita)';
+      prodChart.options.scales.y.title.text = currentLang === 'ru'
+        ? 'Индекс здоровья населения (H)'
+        : 'Population Health Index (H)';
+
+      prodChart.data.datasets[0].label = currentLang === 'ru' ? 'Базовая технология (T₀ = 1.00)' : 'Baseline Tech (T₀ = 1.00)';
+      prodChart.data.datasets[1].label = currentLang === 'ru' ? `Новая технология (T = ${T.toFixed(2)})` : `New Tech (T = ${T.toFixed(2)})`;
+      prodChart.data.datasets[2].label = currentLang === 'ru' ? 'Текущая точка (M, H)' : 'Current Point (M, H)';
+      prodChart.data.datasets[3].label = currentLang === 'ru' ? 'Без инноваций (M, H₀)' : 'Baseline at M (M, H₀)';
+      prodChart.data.datasets[4].label = currentLang === 'ru' ? 'Эквивалент затрат (M₀, H)' : 'Old-Tech Cost Eq. (M₀, H)';
+
+      prodChart.data.datasets[0].data = curveOld;
+      prodChart.data.datasets[1].data = T > 1.01 ? curveNew : [];
+      prodChart.data.datasets[2].data = [{ x: M, y: hCurr }];
+      prodChart.data.datasets[3].data = T > 1.01 ? [{ x: M, y: hOld }] : [];
+      prodChart.data.datasets[4].data = (T > 1.01 && mOldEq <= xMax1) ? [{ x: mOldEq, y: hCurr }] : [];
+      prodChart.update('none');
+
+      mpChart.options.scales.x.max = xMax1;
+      mpChart.options.scales.x.title.text = currentLang === 'ru' ? 'Ресурсы M (тыс. ₸)' : 'Medical Input M (k ₸)';
+      mpChart.options.scales.y.title.text = currentLang === 'ru' ? 'Прирост H на +10 тыс. ₸' : 'Health Gain per +10k ₸';
+      mpChart.data.datasets[0].label = 'MP₁₀ (T₀ = 1.00)';
+      mpChart.data.datasets[1].label = currentLang === 'ru' ? `MP₁₀ (T = ${T.toFixed(2)})` : `MP₁₀ (T = ${T.toFixed(2)})`;
+      mpChart.data.datasets[2].label = currentLang === 'ru' ? 'Текущий уровень M' : 'Current M';
+
+      mpChart.data.datasets[0].data = mpOldCurve;
+      mpChart.data.datasets[1].data = mpNewCurve;
+      mpChart.data.datasets[2].data = [{ x: M, y: mp10 }];
+      mpChart.update('none');
+    }
+  }
+
+  initLogo();
+  initCharts();
+  updateProdSim();
+</script>
+</body>
+</html>

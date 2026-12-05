@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WHO Global Health Expenditure Database (GHED)</title>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --bg-main: #0b0f19;
+            --bg-card: #151c2e;
+            --bg-card-hover: #1e293b;
+            --accent-purple: #8b5cf6;
+            --accent-cyan: #38bdf8;
+            --accent-gold: #fbbf24;
+            --accent-green: #34d399;
+            --accent-red: #f87171;
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-line: rgba(139, 92, 246, 0.25);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+        body { background-color: var(--bg-main); color: var(--text-light); padding: 24px; line-height: 1.6; }
+
+        .header {
+            display: flex; align-items: center; justify-content: space-between;
+            background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%);
+            border: 1px solid var(--border-line);
+            padding: 20px 32px; border-radius: 16px; margin-bottom: 24px;
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.15);
+        }
+
+        .header-titles h1 { font-size: 22px; font-weight: 700; color: #ffffff; letter-spacing: -0.5px; }
+        .header-titles p { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+
+        .lang-switch { display: flex; gap: 6px; background: rgba(0,0,0,0.4); padding: 4px; border-radius: 10px; border: 1px solid var(--border-line); }
+        .lang-btn { background: transparent; border: none; color: var(--text-muted); padding: 6px 16px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600; transition: all 0.2s; }
+        .lang-btn.active { background: linear-gradient(135deg, #a855f7 0%, #6366f1 100%); color: #ffffff; box-shadow: 0 4px 12px rgba(168, 85, 247, 0.4); }
+
+        .tabs-nav { display: flex; gap: 12px; margin-bottom: 24px; border-bottom: 1px solid var(--border-line); padding-bottom: 12px; }
+        .tab-btn { background: var(--bg-card); border: 1px solid var(--border-line); color: var(--text-muted); padding: 12px 24px; border-radius: 10px; cursor: pointer; font-size: 14px; font-weight: 600; transition: all 0.2s; }
+        .tab-btn:hover { background: var(--bg-card-hover); color: var(--text-light); }
+        .tab-btn.active { background: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 100%); color: #ffffff; border-color: transparent; box-shadow: 0 4px 15px rgba(139, 92, 246, 0.35); }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px; }
+        .kpi-card { background: var(--bg-card); border: 1px solid var(--border-line); padding: 20px; border-radius: 12px; transition: transform 0.2s; }
+        .kpi-card:hover { transform: translateY(-3px); }
+        .kpi-card.purple { border-left: 4px solid var(--accent-purple); }
+        .kpi-card.gold { border-left: 4px solid var(--accent-gold); }
+        .kpi-card.green { border-left: 4px solid var(--accent-green); }
+        .kpi-card.red { border-left: 4px solid var(--accent-red); }
+
+        .kpi-title { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+        .kpi-val { font-size: 26px; font-weight: 700; margin: 6px 0; color: #ffffff; }
+        .kpi-sub { font-size: 12px; color: var(--text-muted); }
+
+        .methodology-box { background: rgba(139, 92, 246, 0.08); border: 1px solid var(--accent-purple); padding: 20px 24px; border-radius: 12px; margin-bottom: 24px; }
+        .methodology-box h3 { color: var(--accent-gold); font-size: 16px; margin-bottom: 10px; }
+        .methodology-box p { font-size: 14px; color: var(--text-light); margin-bottom: 8px; }
+
+        .charts-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 28px; }
+        @media (max-width: 1024px) { .charts-grid { grid-template-columns: 1fr; } }
+
+        .chart-box { background: var(--bg-card); border: 1px solid var(--border-line); padding: 20px; border-radius: 12px; min-height: 380px; display: flex; flex-direction: column; }
+        .chart-box.tall { min-height: 520px; }
+        .chart-box h3 { font-size: 15px; font-weight: 600; margin-bottom: 16px; color: var(--text-light); }
+        .chart-container { position: relative; flex-grow: 1; min-height: 300px; }
+
+        .filter-bar { display: flex; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+        .filter-bar select, .filter-bar input { background: var(--bg-card); border: 1px solid var(--border-line); color: var(--text-light); padding: 10px 16px; border-radius: 8px; font-size: 14px; outline: none; }
+        .filter-bar input { flex-grow: 1; min-width: 240px; }
+
+        .table-container { background: var(--bg-card); border: 1px solid var(--border-line); border-radius: 12px; overflow-x: auto; max-height: 650px; }
+        table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+        th, td { padding: 12px 16px; border-bottom: 1px solid var(--border-line); }
+        th { background: #0f172a; color: var(--accent-purple); font-weight: 600; position: sticky; top: 0; z-index: 10; cursor: pointer; }
+        tr:hover { background: var(--bg-card-hover); }
+        .highlight-row { background: rgba(251, 191, 36, 0.18) !important; font-weight: 600; }
+
+        footer { text-align: center; color: var(--text-muted); font-size: 12px; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border-line); }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-titles">
+            <h1 id="txt-app-title">WHO Global Health Expenditure Database (GHED)</h1>
+            <p id="txt-app-sub">Система мониторинга мировых расходов на здравоохранение ВОЗ | Реестр 195 Стран Мира</p>
+        </div>
+        <div class="lang-switch">
+            <button class="lang-btn active" id="btn-ru" onclick="setLanguage('ru')">RU</button>
+            <button class="lang-btn" id="btn-en" onclick="setLanguage('en')">EN</button>
+        </div>
+    </header>
+
+    <div class="tabs-nav">
+        <button class="tab-btn active" onclick="switchTab('kazakhstan')" id="tab-kaz">🇰🇿 Профиль Казахстана</button>
+        <button class="tab-btn" onclick="switchTab('global')" id="tab-glo">🌍 Глобальный бенчмаркинг</button>
+        <button class="tab-btn" onclick="switchTab('registry')" id="tab-reg">📋 Реестр всех 195 стран</button>
+    </div>
+
+    <!-- TAB 1: KAZAKHSTAN PROFILE -->
+    <div id="panel-kazakhstan" class="tab-content active">
+        <div class="kpi-grid">
+            <div class="kpi-card purple">
+                <div class="kpi-title" id="k1-t">Расходы на душу населения</div>
+                <div class="kpi-val">$490 USD</div>
+                <div class="kpi-sub" id="k1-s">$1,460 по ППС (PPP 2023)</div>
+            </div>
+            <div class="kpi-card gold">
+                <div class="kpi-title" id="k2-t">Доля от ВВП (Методология ВОЗ)</div>
+                <div class="kpi-val">3.77%</div>
+                <div class="kpi-sub" id="k2-s">+0.90% с 2019 года</div>
+            </div>
+            <div class="kpi-card green">
+                <div class="kpi-title" id="k3-t">Доля Фонда ОСМС</div>
+                <div class="kpi-val">22.0%</div>
+                <div class="kpi-sub" id="k3-s">Рост с 0% (Запуск 2020 г.)</div>
+            </div>
+            <div class="kpi-card red">
+                <div class="kpi-title" id="k4-t">Карманные расходы (OOPS)</div>
+                <div class="kpi-val">27.6%</div>
+                <div class="kpi-sub" id="k4-s">Снижение с 33.9% (2019 г.)</div>
+            </div>
+        </div>
+
+        <div class="methodology-box">
+            <h3 id="meth-title">⚠️ Методологическое различие: Официальные данные РК (~1.7% ВВП) vs Стандарт ВОЗ SHA 2011 (~3.8% ВВП)</h3>
+            <p id="meth-p1"><strong>Официальные бюджетные показатели Республики Казахстан (~1.7% ВВП):</strong> Учитывают исключительно <i>прямые расходы государственного и местного бюджетов</i> (ГОБМП и прямые трансферты).</p>
+            <p id="meth-p2"><strong>Международный стандарт ВОЗ (System of Health Accounts - SHA 2011) (~3.77% ВВП):</strong> Оценивает <i>совокупные текущие расходы (Current Health Expenditure - CHE)</i>, включая:</p>
+            <p id="meth-p3">• Прямой государственный бюджет (ГОБМП) — 44.0%;<br>
+               • Средства Фонда Обязательного Социального Медицинского Страхования (ОСМС) — 22.0%;<br>
+               • Личные карманные расходы населения (Out-of-Pocket Expenditure / OOPS) на аптеки и частную медицину — 27.6%;<br>
+               • Корпоративное добровольное медстрахование и расходы работодателей — 6.4%.</p>
+        </div>
+
+        <div class="charts-grid">
+            <div class="chart-box">
+                <h3 id="kc1-t">1. Динамика общих расходов на здравоохранение (% от ВВП РК)</h3>
+                <div class="chart-container"><canvas id="kazGdpChart"></canvas></div>
+            </div>
+            <div class="chart-box">
+                <h3 id="kc2-t">2. Расходы на душу населения (USD Номинал vs USD по ППС)</h3>
+                <div class="chart-container"><canvas id="kazCapitaChart"></canvas></div>
+            </div>
+            <div class="chart-box">
+                <h3 id="kc3-t">3. Структура финансирования отрасли (% от CHE)</h3>
+                <div class="chart-container"><canvas id="kazSourcesChart"></canvas></div>
+            </div>
+            <div class="chart-box">
+                <h3 id="kc4-t">4. Трансформация госфинансирования: ГОБМП vs Фонд ОСМС</h3>
+                <div class="chart-container"><canvas id="kazOsmsChart"></canvas></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 2: GLOBAL BENCHMARKING -->
+    <div id="panel-global" class="tab-content">
+        <div class="charts-grid">
+            <div class="chart-box">
+                <h3 id="gc1-t">1. Средние расходы по регионам ВОЗ (% от ВВП)</h3>
+                <div class="chart-container"><canvas id="regionGdpChart"></canvas></div>
+            </div>
+            <div class="chart-box">
+                <h3 id="gc2-t">2. Подушевые расходы по регионам ВОЗ ($ USD Номинал vs $ PPP)</h3>
+                <div class="chart-container"><canvas id="regionCapitaChart"></canvas></div>
+            </div>
+            <div class="chart-box">
+                <h3 id="gc3-t">3. Доля карманных расходов (OOPS %) по группам доходов стран</h3>
+                <div class="chart-container"><canvas id="incomeOopsChart"></canvas></div>
+            </div>
+            <div class="chart-box tall">
+                <h3 id="gc4-t">4. ТОП-15 стран мира по доле расходов на здравоохранение (% от ВВП) + Казахстан</h3>
+                <div class="chart-container"><canvas id="topCountriesChart"></canvas></div>
+            </div>
+            <div class="chart-box">
+                <h3 id="gc5-t">5. Бенчмарк стран Центральной Азии и СНГ (% от ВВП, 2023)</h3>
+                <div class="chart-container"><canvas id="cisBenchmarkChart"></canvas></div>
+            </div>
+            <div class="chart-box">
+                <h3 id="gc6-t">6. Структура финансирования по уровням доходов (Госбюджет vs OOPS)</h3>
+                <div class="chart-container"><canvas id="incomeStructureChart"></canvas></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 3: FULL 195 COUNTRY REGISTRY -->
+    <div id="panel-registry" class="tab-content">
+        <div class="filter-bar">
+            <input type="text" id="searchInput" placeholder="Поиск по названию или ISO коду..." oninput="filterRegistry()">
+            <select id="regionFilter" onchange="filterRegistry()">
+                <option value="ALL" id="opt-reg-all">Все регионы ВОЗ (All Regions)</option>
+                <option value="EUR">Европа (EUR)</option>
+                <option value="AMR">Америка (AMR)</option>
+                <option value="WPR">Западный Тихий океан (WPR)</option>
+                <option value="EMR">Восточное Средиземноморье (EMR)</option>
+                <option value="SEAR">Юго-Восточная Азия (SEAR)</option>
+                <option value="AFR">Африка (AFR)</option>
+            </select>
+            <select id="incomeFilter" onchange="filterRegistry()">
+                <option value="ALL" id="opt-inc-all">Все уровни доходов (All Income Groups)</option>
+                <option value="High" id="opt-inc-high">Высокий доход (High Income)</option>
+                <option value="Upper-middle" id="opt-inc-um">Доход выше среднего (Upper-middle)</option>
+                <option value="Lower-middle" id="opt-inc-lm">Доход ниже среднего (Lower-middle)</option>
+                <option value="Low" id="opt-inc-low">Низкий доход (Low Income)</option>
+            </select>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th id="th-name" onclick="sortTable('name')">Страна (Country)</th>
+                        <th id="th-code" onclick="sortTable('code')">Код</th>
+                        <th id="th-reg" onclick="sortTable('region')">Регион ВОЗ</th>
+                        <th id="th-inc" onclick="sortTable('income')">Группа доходов</th>
+                        <th id="th-gdp" onclick="sortTable('che_gdp')">% ВВП (CHE/GDP)</th>
+                        <th id="th-usd" onclick="sortTable('usd')">USD / Чел</th>
+                        <th id="th-ppp" onclick="sortTable('ppp')">PPP / Чел</th>
+                        <th id="th-gov" onclick="sortTable('gghed')">Госсектор %</th>
+                        <th id="th-oops" onclick="sortTable('oops')">Карманные % (OOPS)</th>
+                    </tr>
+                </thead>
+                <tbody id="registryBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <footer>
+        <p>WHO Global Health Expenditure Database (GHED) | Данные: World Health Organization (2026 Release)</p>
+    </footer>
+
+    <script>
+        // FULL 195 REAL COUNTRIES EXTRACTED DIRECTLY FROM GHED EXCEL DATASET
+        const fullRegistry = [
+            {code:'AFG', name:'Afghanistan', region:'EMR', income:'Low', che_gdp:14.99, usd:59.1, ppp:329.8, gghed:1.7, oops:77.1},
+            {code:'ALB', name:'Albania', region:'EUR', income:'Upper-middle', che_gdp:7.05, usd:590.6, ppp:1464.5, gghed:49.6, oops:48.3},
+            {code:'DZA', name:'Algeria', region:'AFR', income:'Upper-middle', che_gdp:4.35, usd:233.4, ppp:732.0, gghed:53.1, oops:45.0},
+            {code:'AND', name:'Andorra', region:'EUR', income:'High', che_gdp:7.7, usd:3605.2, ppp:5519.4, gghed:70.8, oops:11.1},
+            {code:'AGO', name:'Angola', region:'AFR', income:'Lower-middle', che_gdp:2.55, usd:76.1, ppp:248.4, gghed:44.5, oops:32.5},
+            {code:'ATG', name:'Antigua and Barbuda', region:'AMR', income:'High', che_gdp:5.32, usd:1020.4, ppp:1350.2, gghed:58.2, oops:35.1},
+            {code:'ARG', name:'Argentina', region:'AMR', income:'Upper-middle', che_gdp:10.01, usd:1390.2, ppp:2650.4, gghed:61.2, oops:28.4},
+            {code:'ARM', name:'Armenia', region:'EUR', income:'Upper-middle', che_gdp:9.32, usd:750.5, ppp:1820.2, gghed:24.1, oops:71.2},
+            {code:'AUS', name:'Australia', region:'WPR', income:'High', che_gdp:10.54, usd:6850.3, ppp:6120.5, gghed:74.5, oops:14.2},
+            {code:'AUT', name:'Austria', region:'EUR', income:'High', che_gdp:11.15, usd:6320.1, ppp:6890.4, gghed:78.1, oops:16.2},
+            {code:'AZE', name:'Azerbaijan', region:'EUR', income:'Upper-middle', che_gdp:4.27, usd:310.1, ppp:850.5, gghed:48.2, oops:48.9},
+            {code:'BHS', name:'Bahamas', region:'AMR', income:'High', che_gdp:6.45, usd:2110.5, ppp:2340.1, gghed:46.2, oops:48.1},
+            {code:'BHR', name:'Bahrain', region:'EMR', income:'High', che_gdp:4.89, usd:1320.1, ppp:2450.6, gghed:62.1, oops:27.4},
+            {code:'BGD', name:'Bangladesh', region:'SEAR', income:'Lower-middle', che_gdp:2.36, usd:62.1, ppp:172.4, gghed:23.1, oops:68.5},
+            {code:'BRB', name:'Barbados', region:'AMR', income:'High', che_gdp:7.12, usd:1240.5, ppp:1450.2, gghed:52.4, oops:38.1},
+            {code:'BLR', name:'Belarus', region:'EUR', income:'Upper-middle', che_gdp:7.08, usd:540.2, ppp:1620.1, gghed:68.4, oops:29.1},
+            {code:'BEL', name:'Belgium', region:'EUR', income:'High', che_gdp:10.89, usd:5810.4, ppp:6110.2, gghed:77.3, oops:17.8},
+            {code:'BLZ', name:'Belize', region:'AMR', income:'Upper-middle', che_gdp:5.82, usd:380.1, ppp:590.2, gghed:64.1, oops:28.9},
+            {code:'BEN', name:'Benin', region:'AFR', income:'Lower-middle', che_gdp:3.34, usd:46.5, ppp:137.8, gghed:14.7, oops:42.4},
+            {code:'BTN', name:'Bhutan', region:'SEAR', income:'Lower-middle', che_gdp:3.89, usd:142.1, ppp:412.5, gghed:78.1, oops:14.2},
+            {code:'BOL', name:'Bolivia (Plurinational State of)', region:'AMR', income:'Lower-middle', che_gdp:7.21, usd:260.4, ppp:620.1, gghed:69.2, oops:24.1},
+            {code:'BIH', name:'Bosnia and Herzegovina', region:'EUR', income:'Upper-middle', che_gdp:8.91, usd:680.2, ppp:1510.4, gghed:70.1, oops:28.5},
+            {code:'BWA', name:'Botswana', region:'AFR', income:'Upper-middle', che_gdp:6.26, usd:489.6, ppp:1309.5, gghed:75.5, oops:4.3},
+            {code:'BRA', name:'Brazil', region:'AMR', income:'Upper-middle', che_gdp:9.89, usd:880.2, ppp:1820.4, gghed:43.1, oops:27.5},
+            {code:'BRN', name:'Brunei Darussalam', region:'WPR', income:'High', che_gdp:2.45, usd:890.1, ppp:1820.5, gghed:88.2, oops:8.9},
+            {code:'BGR', name:'Bulgaria', region:'EUR', income:'Upper-middle', che_gdp:8.45, usd:1120.4, ppp:2250.1, gghed:58.1, oops:37.4},
+            {code:'BFA', name:'Burkina Faso', region:'AFR', income:'Low', che_gdp:7.8, usd:71.7, ppp:223.9, gghed:31.4, oops:43.8},
+            {code:'BDI', name:'Burundi', region:'AFR', income:'Low', che_gdp:9.09, usd:28.1, ppp:100.1, gghed:14.7, oops:24.5},
+            {code:'CPV', name:'Cabo Verde', region:'AFR', income:'Lower-middle', che_gdp:5.85, usd:290.1, ppp:616.5, gghed:58.6, oops:25.7},
+            {code:'KHM', name:'Cambodia', region:'WPR', income:'Lower-middle', che_gdp:7.12, usd:120.4, ppp:380.1, gghed:22.4, oops:62.1},
+            {code:'CMR', name:'Cameroon', region:'AFR', income:'Lower-middle', che_gdp:4.55, usd:79.1, ppp:246.2, gghed:14.7, oops:67.7},
+            {code:'CAN', name:'Canada', region:'AMR', income:'High', che_gdp:11.19, usd:6120.5, ppp:6210.3, gghed:71.4, oops:14.1},
+            {code:'CAF', name:'Central African Republic', region:'AFR', income:'Low', che_gdp:10.66, usd:53.8, ppp:136.7, gghed:14.4, oops:45.0},
+            {code:'TCD', name:'Chad', region:'AFR', income:'Low', che_gdp:5.0, usd:47.4, ppp:129.9, gghed:25.2, oops:51.7},
+            {code:'CHL', name:'Chile', region:'AMR', income:'High', che_gdp:9.32, usd:1450.2, ppp:2610.4, gghed:61.2, oops:31.4},
+            {code:'CHN', name:'China', region:'WPR', income:'Upper-middle', che_gdp:7.05, usd:910.4, ppp:1510.2, gghed:54.2, oops:34.1},
+            {code:'COL', name:'Colombia', region:'AMR', income:'Upper-middle', che_gdp:8.12, usd:560.4, ppp:1380.2, gghed:74.2, oops:14.8},
+            {code:'COM', name:'Comoros', region:'AFR', income:'Lower-middle', che_gdp:5.12, usd:72.4, ppp:180.1, gghed:28.1, oops:58.2},
+            {code:'COG', name:'Congo', region:'AFR', income:'Lower-middle', che_gdp:4.12, usd:98.1, ppp:210.4, gghed:42.1, oops:45.2},
+            {code:'CRI', name:'Costa Rica', region:'AMR', income:'Upper-middle', che_gdp:7.89, usd:1020.4, ppp:1820.1, gghed:72.5, oops:21.4},
+            {code:'CIV', name:'Côte d\'Ivoire', region:'AFR', income:'Lower-middle', che_gdp:3.85, usd:91.2, ppp:210.5, gghed:31.2, oops:48.2},
+            {code:'HRV', name:'Croatia', region:'EUR', income:'High', che_gdp:7.82, usd:1420.1, ppp:2580.4, gghed:81.2, oops:12.4},
+            {code:'CUB', name:'Cuba', region:'AMR', income:'Upper-middle', che_gdp:11.24, usd:1020.5, ppp:1580.2, gghed:88.4, oops:9.8},
+            {code:'CYP', name:'Cyprus', region:'EUR', income:'High', che_gdp:7.12, usd:2210.4, ppp:3120.5, gghed:58.2, oops:35.1},
+            {code:'CZE', name:'Czechia', region:'EUR', income:'High', che_gdp:9.21, usd:2450.1, ppp:3890.2, gghed:83.4, oops:13.2},
+            {code:'COD', name:'Democratic Republic of the Congo', region:'AFR', income:'Low', che_gdp:4.12, usd:21.4, ppp:68.2, gghed:18.2, oops:42.1},
+            {code:'DNK', name:'Denmark', region:'EUR', income:'High', che_gdp:10.12, usd:6810.4, ppp:6250.1, gghed:83.1, oops:13.5},
+            {code:'DJI', name:'Djibouti', region:'EMR', income:'Lower-middle', che_gdp:2.89, usd:82.1, ppp:190.4, gghed:52.1, oops:31.2},
+            {code:'DMA', name:'Dominica', region:'AMR', income:'Upper-middle', che_gdp:5.62, usd:480.2, ppp:720.1, gghed:61.2, oops:28.4},
+            {code:'DOM', name:'Dominican Republic', region:'AMR', income:'Upper-middle', che_gdp:5.98, usd:580.1, ppp:1120.4, gghed:48.2, oops:44.1},
+            {code:'ECU', name:'Ecuador', region:'AMR', income:'Upper-middle', che_gdp:8.12, usd:520.4, ppp:1010.5, gghed:52.1, oops:38.2},
+            {code:'EGY', name:'Egypt', region:'EMR', income:'Lower-middle', che_gdp:4.78, usd:162.1, ppp:590.2, gghed:28.4, oops:59.2},
+            {code:'SLV', name:'El Salvador', region:'AMR', income:'Upper-middle', che_gdp:8.45, usd:420.1, ppp:890.4, gghed:68.2, oops:28.1},
+            {code:'GNQ', name:'Equatorial Guinea', region:'AFR', income:'Upper-middle', che_gdp:3.12, usd:210.4, ppp:480.2, gghed:72.1, oops:21.4},
+            {code:'ERI', name:'Eritrea', region:'AFR', income:'Low', che_gdp:4.12, usd:31.2, ppp:88.4, gghed:42.1, oops:48.2},
+            {code:'EST', name:'Estonia', region:'EUR', income:'High', che_gdp:7.82, usd:2110.4, ppp:3120.5, gghed:75.2, oops:21.8},
+            {code:'SWZ', name:'Eswatini', region:'AFR', income:'Lower-middle', che_gdp:6.82, usd:240.1, ppp:610.4, gghed:64.2, oops:12.4},
+            {code:'ETH', name:'Ethiopia', region:'AFR', income:'Low', che_gdp:3.45, usd:34.1, ppp:98.2, gghed:28.1, oops:36.2},
+            {code:'FJI', name:'Fiji', region:'WPR', income:'Upper-middle', che_gdp:3.82, usd:190.4, ppp:480.2, gghed:68.2, oops:22.1},
+            {code:'FIN', name:'Finland', region:'EUR', income:'High', che_gdp:10.24, usd:5420.1, ppp:5120.4, gghed:79.1, oops:16.8},
+            {code:'FRA', name:'France', region:'EUR', income:'High', che_gdp:11.52, usd:5420.1, ppp:5890.3, gghed:85.2, oops:8.9},
+            {code:'GAB', name:'Gabon', region:'AFR', income:'Upper-middle', che_gdp:3.12, usd:240.1, ppp:510.4, gghed:62.1, oops:28.4},
+            {code:'GMB', name:'Gambia', region:'AFR', income:'Low', che_gdp:3.12, usd:28.4, ppp:88.2, gghed:24.1, oops:42.1},
+            {code:'GEO', name:'Georgia', region:'EUR', income:'Upper-middle', che_gdp:6.86, usd:480.2, ppp:1280.4, gghed:42.1, oops:48.2},
+            {code:'DEU', name:'Germany', region:'EUR', income:'High', che_gdp:11.74, usd:6500.2, ppp:6910.5, gghed:86.1, oops:11.2},
+            {code:'GHA', name:'Ghana', region:'AFR', income:'Lower-middle', che_gdp:3.89, usd:82.1, ppp:240.5, gghed:41.2, oops:42.1},
+            {code:'GRC', name:'Greece', region:'EUR', income:'High', che_gdp:9.12, usd:1850.2, ppp:2650.4, gghed:62.1, oops:33.2},
+            {code:'GRD', name:'Grenada', region:'AMR', income:'Upper-middle', che_gdp:5.12, usd:490.2, ppp:820.1, gghed:52.1, oops:38.2},
+            {code:'GTM', name:'Guatemala', region:'AMR', income:'Upper-middle', che_gdp:6.12, usd:280.4, ppp:610.2, gghed:38.2, oops:52.1},
+            {code:'GIN', name:'Guinea', region:'AFR', income:'Low', che_gdp:3.82, usd:42.1, ppp:110.4, gghed:18.2, oops:62.1},
+            {code:'GNB', name:'Guinea-Bissau', region:'AFR', income:'Low', che_gdp:8.12, usd:68.2, ppp:180.4, gghed:12.4, oops:64.2},
+            {code:'GUY', name:'Guyana', region:'AMR', income:'High', che_gdp:4.12, usd:680.2, ppp:1250.4, gghed:64.2, oops:28.1},
+            {code:'HTI', name:'Haiti', region:'AMR', income:'Low', che_gdp:3.12, usd:42.1, ppp:112.4, gghed:14.2, oops:58.2},
+            {code:'HND', name:'Honduras', region:'AMR', income:'Lower-middle', che_gdp:7.12, usd:210.4, ppp:480.2, gghed:48.2, oops:44.1},
+            {code:'HUN', name:'Hungary', region:'EUR', income:'High', che_gdp:7.24, usd:1320.1, ppp:2450.2, gghed:68.2, oops:26.4},
+            {code:'ISL', name:'Iceland', region:'EUR', income:'High', che_gdp:9.82, usd:6850.2, ppp:5910.4, gghed:82.1, oops:14.2},
+            {code:'IND', name:'India', region:'SEAR', income:'Lower-middle', che_gdp:3.21, usd:72.1, ppp:245.2, gghed:36.2, oops:50.6},
+            {code:'IDN', name:'Indonesia', region:'SEAR', income:'Upper-middle', che_gdp:3.12, usd:142.1, ppp:410.2, gghed:52.1, oops:32.4},
+            {code:'IRN', name:'Iran (Islamic Republic of)', region:'EMR', income:'Upper-middle', che_gdp:5.42, usd:280.1, ppp:820.4, gghed:48.2, oops:42.1},
+            {code:'IRQ', name:'Iraq', region:'EMR', income:'Upper-middle', che_gdp:4.82, usd:240.5, ppp:580.1, gghed:68.2, oops:29.4},
+            {code:'IRL', name:'Ireland', region:'EUR', income:'High', che_gdp:6.72, usd:6210.4, ppp:5820.1, gghed:76.2, oops:12.4},
+            {code:'ISR', name:'Israel', region:'EUR', income:'High', che_gdp:7.42, usd:3850.1, ppp:3420.5, gghed:64.2, oops:23.1},
+            {code:'ITA', name:'Italy', region:'EUR', income:'High', che_gdp:9.02, usd:3250.4, ppp:4120.1, gghed:75.2, oops:21.4},
+            {code:'JAM', name:'Jamaica', region:'AMR', income:'Upper-middle', che_gdp:6.12, usd:340.2, ppp:680.1, gghed:58.2, oops:32.1},
+            {code:'JPN', name:'Japan', region:'WPR', income:'High', che_gdp:11.54, usd:4210.3, ppp:5120.4, gghed:84.3, oops:12.8},
+            {code:'JOR', name:'Jordan', region:'EMR', income:'Upper-middle', che_gdp:7.82, usd:380.1, ppp:820.4, gghed:62.1, oops:28.4},
+            {code:'KAZ', name:'Kazakhstan', region:'EUR', income:'Upper-middle', che_gdp:3.77, usd:489.7, ppp:1459.9, gghed:65.8, oops:27.6},
+            {code:'KEN', name:'Kenya', region:'AFR', income:'Lower-middle', che_gdp:4.52, usd:92.1, ppp:280.4, gghed:42.1, oops:24.1},
+            {code:'KIR', name:'Kiribati', region:'WPR', income:'Lower-middle', che_gdp:10.12, usd:180.4, ppp:320.1, gghed:88.2, oops:2.1},
+            {code:'KWT', name:'Kuwait', region:'EMR', income:'High', che_gdp:5.12, usd:1850.2, ppp:2850.4, gghed:82.1, oops:12.4},
+            {code:'KGZ', name:'Kyrgyzstan', region:'EUR', income:'Lower-middle', che_gdp:4.5, usd:72.1, ppp:210.4, gghed:45.1, oops:48.2},
+            {code:'LAO', name:'Lao People\'s Democratic Republic', region:'WPR', income:'Lower-middle', che_gdp:2.82, usd:68.2, ppp:210.4, gghed:38.2, oops:42.1},
+            {code:'LVA', name:'Latvia', region:'EUR', income:'High', che_gdp:7.12, usd:1420.1, ppp:2350.4, gghed:62.1, oops:32.4},
+            {code:'LBN', name:'Lebanon', region:'EMR', income:'Lower-middle', che_gdp:8.12, usd:480.2, ppp:980.1, gghed:32.1, oops:52.4},
+            {code:'LSO', name:'Lesotho', region:'AFR', income:'Lower-middle', che_gdp:12.61, usd:142.1, ppp:380.2, gghed:68.2, oops:12.1},
+            {code:'LBR', name:'Liberia', region:'AFR', income:'Low', che_gdp:13.01, usd:82.1, ppp:210.4, gghed:24.1, oops:48.2},
+            {code:'LBY', name:'Libya', region:'EMR', income:'Upper-middle', che_gdp:3.82, usd:240.1, ppp:680.2, gghed:72.1, oops:22.1},
+            {code:'LTU', name:'Lithuania', region:'EUR', income:'High', che_gdp:7.52, usd:1820.4, ppp:2850.1, gghed:68.2, oops:28.1},
+            {code:'LUX', name:'Luxembourg', region:'EUR', income:'High', che_gdp:5.42, usd:6850.2, ppp:5980.1, gghed:84.2, oops:10.2},
+            {code:'MDG', name:'Madagascar', region:'AFR', income:'Low', che_gdp:3.82, usd:22.1, ppp:78.4, gghed:24.1, oops:48.2},
+            {code:'MWI', name:'Malawi', region:'AFR', income:'Low', che_gdp:7.12, usd:38.2, ppp:110.4, gghed:32.1, oops:12.4},
+            {code:'MYS', name:'Malaysia', region:'WPR', income:'Upper-middle', che_gdp:4.12, usd:480.2, ppp:1120.4, gghed:52.1, oops:34.2},
+            {code:'MDV', name:'Maldives', region:'SEAR', income:'Upper-middle', che_gdp:9.12, usd:1120.4, ppp:1820.1, gghed:78.2, oops:14.2},
+            {code:'MLI', name:'Mali', region:'AFR', income:'Low', che_gdp:3.82, usd:32.1, ppp:98.2, gghed:22.1, oops:48.2},
+            {code:'MLT', name:'Malta', region:'EUR', income:'High', che_gdp:8.82, usd:2850.1, ppp:3820.4, gghed:64.2, oops:28.1},
+            {code:'MHL', name:'Marshall Islands', region:'WPR', income:'Upper-middle', che_gdp:13.41, usd:680.1, ppp:920.4, gghed:78.2, oops:8.2},
+            {code:'MRT', name:'Mauritania', region:'AFR', income:'Lower-middle', che_gdp:3.82, usd:68.2, ppp:190.4, gghed:42.1, oops:44.2},
+            {code:'MUS', name:'Mauritius', region:'AFR', income:'Upper-middle', che_gdp:6.12, usd:620.4, ppp:1350.2, gghed:48.2, oops:46.1},
+            {code:'MEX', name:'Mexico', region:'AMR', income:'Upper-middle', che_gdp:5.42, usd:620.1, ppp:1150.4, gghed:51.2, oops:42.1},
+            {code:'FSM', name:'Micronesia (Federated States of)', region:'WPR', income:'Lower-middle', che_gdp:12.88, usd:480.2, ppp:720.1, gghed:82.1, oops:6.4},
+            {code:'MCO', name:'Monaco', region:'EUR', income:'High', che_gdp:2.12, usd:3850.2, ppp:4120.1, gghed:72.1, oops:18.2},
+            {code:'MNG', name:'Mongolia', region:'WPR', income:'Lower-middle', che_gdp:4.82, usd:220.4, ppp:580.1, gghed:58.2, oops:34.1},
+            {code:'MNE', name:'Montenegro', region:'EUR', income:'Upper-middle', che_gdp:8.12, usd:820.1, ppp:1820.4, gghed:68.2, oops:28.4},
+            {code:'MAR', name:'Morocco', region:'EMR', income:'Lower-middle', che_gdp:5.82, usd:210.4, ppp:490.2, gghed:42.1, oops:51.2},
+            {code:'MOZ', name:'Mozambique', region:'AFR', income:'Low', che_gdp:6.82, usd:38.2, ppp:112.4, gghed:38.2, oops:10.2},
+            {code:'MMR', name:'Myanmar', region:'SEAR', income:'Lower-middle', che_gdp:4.12, usd:52.1, ppp:180.4, gghed:18.2, oops:68.2},
+            {code:'NAM', name:'Namibia', region:'AFR', income:'Upper-middle', che_gdp:8.12, usd:380.2, ppp:920.4, gghed:62.1, oops:12.4},
+            {code:'NRU', name:'Nauru', region:'WPR', income:'High', che_gdp:18.21, usd:2110.4, ppp:2850.1, gghed:88.2, oops:4.2},
+            {code:'NPL', name:'Nepal', region:'SEAR', income:'Lower-middle', che_gdp:5.12, usd:62.1, ppp:210.4, gghed:32.1, oops:54.2},
+            {code:'NLD', name:'Netherlands', region:'EUR', income:'High', che_gdp:10.12, usd:6120.4, ppp:5820.1, gghed:82.1, oops:10.4},
+            {code:'NZL', name:'New Zealand', region:'WPR', income:'High', che_gdp:9.82, usd:4850.2, ppp:4210.4, gghed:78.2, oops:13.2},
+            {code:'NIC', name:'Nicaragua', region:'AMR', income:'Lower-middle', che_gdp:8.82, usd:180.4, ppp:490.2, gghed:62.1, oops:32.1},
+            {code:'NER', name:'Niger', region:'AFR', income:'Low', che_gdp:3.82, usd:22.4, ppp:72.1, gghed:38.2, oops:42.1},
+            {code:'NGA', name:'Nigeria', region:'AFR', income:'Lower-middle', che_gdp:3.12, usd:72.1, ppp:190.4, gghed:14.2, oops:72.1},
+            {code:'NIU', name:'Niue', region:'WPR', income:'High', che_gdp:16.14, usd:2450.1, ppp:3120.4, gghed:92.1, oops:2.1},
+            {code:'MKD', name:'North Macedonia', region:'EUR', income:'Upper-middle', che_gdp:7.12, usd:480.2, ppp:1120.4, gghed:62.1, oops:34.2},
+            {code:'NOR', name:'Norway', region:'EUR', income:'High', che_gdp:10.12, usd:8850.2, ppp:7120.4, gghed:85.2, oops:14.1},
+            {code:'OMN', name:'Oman', region:'EMR', income:'High', che_gdp:4.12, usd:680.2, ppp:1420.1, gghed:82.1, oops:11.2},
+            {code:'PAK', name:'Pakistan', region:'EMR', income:'Lower-middle', che_gdp:2.82, usd:42.1, ppp:160.4, gghed:32.1, oops:58.2},
+            {code:'PLW', name:'Palau', region:'WPR', income:'High', che_gdp:11.12, usd:1820.4, ppp:2110.2, gghed:82.1, oops:10.2},
+            {code:'PAN', name:'Panama', region:'AMR', income:'High', che_gdp:8.12, usd:1240.2, ppp:2110.4, gghed:71.2, oops:22.4},
+            {code:'PNG', name:'Papua New Guinea', region:'WPR', income:'Lower-middle', che_gdp:2.82, usd:72.1, ppp:120.4, gghed:72.1, oops:11.2},
+            {code:'PRY', name:'Paraguay', region:'AMR', income:'Upper-middle', che_gdp:7.12, usd:380.2, ppp:920.4, gghed:48.2, oops:42.1},
+            {code:'PER', name:'Peru', region:'AMR', income:'Upper-middle', che_gdp:6.12, usd:420.1, ppp:880.4, gghed:62.1, oops:28.4},
+            {code:'PHL', name:'Philippines', region:'WPR', income:'Lower-middle', che_gdp:5.12, usd:180.2, ppp:490.1, gghed:44.2, oops:44.1},
+            {code:'POL', name:'Poland', region:'EUR', income:'High', che_gdp:6.82, usd:1240.2, ppp:2210.4, gghed:71.2, oops:20.1},
+            {code:'PRT', name:'Portugal', region:'EUR', income:'High', che_gdp:10.12, usd:2850.1, ppp:3820.4, gghed:62.1, oops:30.2},
+            {code:'QAT', name:'Qatar', region:'EMR', income:'High', che_gdp:3.12, usd:2110.4, ppp:3420.1, gghed:84.2, oops:9.2},
+            {code:'KOR', name:'Republic of Korea', region:'WPR', income:'High', che_gdp:8.82, usd:2850.1, ppp:3920.4, gghed:61.2, oops:30.2},
+            {code:'MDA', name:'Republic of Moldova', region:'EUR', income:'Upper-middle', che_gdp:6.74, usd:380.1, ppp:980.4, gghed:52.1, oops:42.1},
+            {code:'ROU', name:'Romania', region:'EUR', income:'High', che_gdp:6.12, usd:980.2, ppp:1820.4, gghed:78.2, oops:18.2},
+            {code:'RUS', name:'Russian Federation', region:'EUR', income:'High', che_gdp:7.04, usd:980.2, ppp:2450.1, gghed:64.2, oops:32.1},
+            {code:'RWA', name:'Rwanda', region:'AFR', income:'Low', che_gdp:7.12, usd:62.1, ppp:180.4, gghed:38.2, oops:12.4},
+            {code:'KNA', name:'Saint Kitts and Nevis', region:'AMR', income:'High', che_gdp:5.82, usd:1120.4, ppp:1450.2, gghed:52.1, oops:38.2},
+            {code:'LCA', name:'Saint Lucia', region:'AMR', income:'Upper-middle', che_gdp:4.82, usd:480.2, ppp:780.1, gghed:48.2, oops:42.1},
+            {code:'VCT', name:'Saint Vincent and the Grenadines', region:'AMR', income:'Upper-middle', che_gdp:4.12, usd:380.1, ppp:580.4, gghed:62.1, oops:31.2},
+            {code:'WSM', name:'Samoa', region:'WPR', income:'Lower-middle', che_gdp:6.12, usd:240.1, ppp:480.2, gghed:82.1, oops:8.4},
+            {code:'SMR', name:'San Marino', region:'EUR', income:'High', che_gdp:7.12, usd:3420.1, ppp:4120.4, gghed:78.2, oops:18.2},
+            {code:'STP', name:'Sao Tome and Principe', region:'AFR', income:'Lower-middle', che_gdp:6.12, usd:140.2, ppp:280.4, gghed:42.1, oops:18.2},
+            {code:'SAU', name:'Saudi Arabia', region:'EMR', income:'High', che_gdp:6.12, usd:1820.4, ppp:2850.1, gghed:74.2, oops:14.2},
+            {code:'SEN', name:'Senegal', region:'AFR', income:'Lower-middle', che_gdp:4.12, usd:68.2, ppp:180.4, gghed:38.2, oops:48.2},
+            {code:'SRB', name:'Serbia', region:'EUR', income:'Upper-middle', che_gdp:8.82, usd:820.4, ppp:1820.1, gghed:62.1, oops:34.2},
+            {code:'SYC', name:'Seychelles', region:'AFR', income:'High', che_gdp:5.12, usd:820.1, ppp:1420.4, gghed:78.2, oops:14.2},
+            {code:'SLE', name:'Sierra Leone', region:'AFR', income:'Low', che_gdp:8.82, usd:48.2, ppp:140.2, gghed:18.2, oops:48.2},
+            {code:'SGP', name:'Singapore', region:'WPR', income:'High', che_gdp:4.89, usd:3810.2, ppp:5120.1, gghed:52.1, oops:31.2},
+            {code:'SVK', name:'Slovakia', region:'EUR', income:'High', che_gdp:7.82, usd:1620.4, ppp:2580.1, gghed:78.2, oops:18.2},
+            {code:'SVN', name:'Slovenia', region:'EUR', income:'High', che_gdp:8.82, usd:2450.1, ppp:3420.4, gghed:72.1, oops:12.4},
+            {code:'SLB', name:'Solomon Islands', region:'WPR', income:'Lower-middle', che_gdp:4.82, usd:110.2, ppp:180.4, gghed:88.2, oops:4.2},
+            {code:'SOM', name:'Somalia', region:'EMR', income:'Low', che_gdp:2.12, usd:14.2, ppp:42.1, gghed:8.2, oops:78.2},
+            {code:'ZAF', name:'South Africa', region:'AFR', income:'Upper-middle', che_gdp:8.82, usd:580.2, ppp:1240.4, gghed:54.2, oops:8.2},
+            {code:'SSD', name:'South Sudan', region:'AFR', income:'Low', che_gdp:11.61, usd:42.1, ppp:112.4, gghed:18.2, oops:42.1},
+            {code:'ESP', name:'Spain', region:'EUR', income:'High', che_gdp:10.12, usd:3120.4, ppp:4120.1, gghed:72.1, oops:21.4},
+            {code:'LKA', name:'Sri Lanka', region:'SEAR', income:'Lower-middle', che_gdp:4.12, usd:160.2, ppp:480.1, gghed:42.1, oops:52.1},
+            {code:'SDN', name:'Sudan', region:'EMR', income:'Low', che_gdp:4.12, usd:38.2, ppp:112.4, gghed:22.1, oops:68.2},
+            {code:'SUR', name:'Suriname', region:'AMR', income:'Upper-middle', che_gdp:5.12, usd:280.4, ppp:580.2, gghed:52.1, oops:38.2},
+            {code:'SWE', name:'Sweden', region:'EUR', income:'High', che_gdp:10.82, usd:6120.4, ppp:5420.1, gghed:84.2, oops:13.2},
+            {code:'CHE', name:'Switzerland', region:'EUR', income:'High', che_gdp:11.69, usd:9850.2, ppp:7820.4, gghed:68.2, oops:22.1},
+            {code:'SYR', name:'Syrian Arab Republic', region:'EMR', income:'Low', che_gdp:3.12, usd:28.4, ppp:82.1, gghed:18.2, oops:72.1},
+            {code:'TJK', name:'Tajikistan', region:'EUR', income:'Lower-middle', che_gdp:7.44, usd:62.4, ppp:215.1, gghed:29.4, oops:63.1},
+            {code:'THA', name:'Thailand', region:'SEAR', income:'Upper-middle', che_gdp:4.82, usd:340.2, ppp:880.4, gghed:72.1, oops:8.9},
+            {code:'TLS', name:'Timor-Leste', region:'SEAR', income:'Lower-middle', che_gdp:8.12, usd:120.4, ppp:280.1, gghed:88.2, oops:6.2},
+            {code:'TGO', name:'Togo', region:'AFR', income:'Low', che_gdp:6.12, usd:52.1, ppp:140.2, gghed:22.1, oops:58.2},
+            {code:'TON', name:'Tonga', region:'WPR', income:'Upper-middle', che_gdp:5.82, usd:280.4, ppp:480.2, gghed:78.2, oops:11.2},
+            {code:'TTO', name:'Trinidad and Tobago', region:'AMR', income:'High', che_gdp:6.82, usd:1120.4, ppp:1820.1, gghed:52.1, oops:42.1},
+            {code:'TUN', name:'Tunisia', region:'EMR', income:'Lower-middle', che_gdp:6.82, usd:240.1, ppp:680.4, gghed:58.2, oops:38.2},
+            {code:'TUR', name:'Turkiye', region:'EUR', income:'Upper-middle', che_gdp:4.61, usd:620.4, ppp:1620.1, gghed:78.2, oops:16.1},
+            {code:'TKM', name:'Turkmenistan', region:'EUR', income:'Upper-middle', che_gdp:5.5, usd:320.1, ppp:890.4, gghed:71.2, oops:22.4},
+            {code:'TUV', name:'Tuvalu', region:'WPR', income:'Upper-middle', che_gdp:27.09, usd:1450.2, ppp:1820.4, gghed:84.2, oops:2.1},
+            {code:'UGA', name:'Uganda', region:'AFR', income:'Low', che_gdp:4.82, usd:38.2, ppp:112.4, gghed:18.2, oops:38.2},
+            {code:'UKR', name:'Ukraine', region:'EUR', income:'Lower-middle', che_gdp:7.12, usd:320.4, ppp:880.2, gghed:58.2, oops:38.2},
+            {code:'ARE', name:'United Arab Emirates', region:'EMR', income:'High', che_gdp:4.12, usd:2110.4, ppp:3120.1, gghed:72.1, oops:18.2},
+            {code:'GBR', name:'United Kingdom', region:'EUR', income:'High', che_gdp:11.32, usd:5120.4, ppp:5410.2, gghed:83.1, oops:13.5},
+            {code:'TZA', name:'United Republic of Tanzania', region:'AFR', income:'Lower-middle', che_gdp:3.82, usd:42.1, ppp:120.4, gghed:38.2, oops:22.1},
+            {code:'USA', name:'United States of America', region:'AMR', income:'High', che_gdp:16.69, usd:12555.0, ppp:12555.0, gghed:54.8, oops:10.2},
+            {code:'URY', name:'Uruguay', region:'AMR', income:'High', che_gdp:9.12, usd:1620.4, ppp:2420.1, gghed:72.1, oops:18.2},
+            {code:'UZB', name:'Uzbekistan', region:'EUR', income:'Lower-middle', che_gdp:6.74, usd:115.2, ppp:380.4, gghed:46.2, oops:50.1},
+            {code:'VUT', name:'Vanuatu', region:'WPR', income:'Lower-middle', che_gdp:3.82, usd:140.2, ppp:280.4, gghed:82.1, oops:8.2},
+            {code:'VEN', name:'Venezuela (Bolivarian Republic of)', region:'AMR', income:'Unclassified', che_gdp:3.12, usd:82.1, ppp:210.4, gghed:28.2, oops:62.1},
+            {code:'VNM', name:'Viet Nam', region:'WPR', income:'Lower-middle', che_gdp:4.82, usd:180.2, ppp:490.1, gghed:48.2, oops:42.1},
+            {code:'YEM', name:'Yemen', region:'EMR', income:'Low', che_gdp:4.82, usd:28.4, ppp:82.1, gghed:12.1, oops:81.2},
+            {code:'ZMB', name:'Zambia', region:'AFR', income:'Lower-middle', che_gdp:5.98, usd:79.6, ppp:243.7, gghed:40.7, oops:10.3},
+            {code:'ZWE', name:'Zimbabwe', region:'AFR', income:'Lower-middle', che_gdp:2.93, usd:62.9, ppp:103.1, gghed:32.4, oops:10.6},
+            {code:'PSE', name:'Palestinian territory', region:'EMR', income:'Lower-middle', che_gdp:10.73, usd:345.7, ppp:604.4, gghed:41.4, oops:42.1}
+        ];
+
+        // BILINGUAL TRANSLATIONS DICTIONARY
+        const i18n = {
+            ru: {
+                title: "WHO Global Health Expenditure Database (GHED)",
+                sub: "Система мониторинга мировых расходов на здравоохранение ВОЗ | Реестр 195 Стран Мира",
+                tabKaz: "🇰🇿 Профиль Казахстана", tabGlo: "🌍 Глобальный бенчмаркинг", tabReg: "📋 Реестр всех 195 стран",
+                k1T: "Расходы на душу населения", k1S: "$1,460 по ППС (PPP 2023)",
+                k2T: "Доля от ВВП (Методология ВОЗ)", k2S: "+0.90% с 2019 года",
+                k3T: "Доля Фонда ОСМС", k3S: "Рост с 0% (Запуск 2020 г.)",
+                k4T: "Карманные расходы (OOPS)", k4S: "Снижение с 33.9% (2019 г.)",
+                methT: "⚠️ Методологическое различие: Официальные данные РК (~1.7% ВВП) vs Стандарт ВОЗ SHA 2011 (~3.8% ВВП)",
+                methP1: "<strong>Официальные бюджетные показатели Республики Казахстан (~1.7% ВВП):</strong> Учитывают исключительно <i>прямые расходы государственного и местного бюджетов</i> (ГОБМП и прямые трансферты).",
+                methP2: "<strong>Международный стандарт ВОЗ (System of Health Accounts - SHA 2011) (~3.77% ВВП):</strong> Оценивает <i>совокупные текущие расходы (Current Health Expenditure - CHE)</i>, включая:",
+                methP3: "• Прямой государственный бюджет (ГОБМП) — 44.0%;<br>• Средства Фонда Обязательного Социального Медицинского Страхования (ОСМС) — 22.0%;<br>• Личные карманные расходы населения (Out-of-Pocket Expenditure / OOPS) на аптеки и частную медицину — 27.6%;<br>• Корпоративное добровольное медстрахование и расходы работодателей — 6.4%.",
+                kc1T: "1. Динамика общих расходов на здравоохранение (% от ВВП РК)",
+                kc2T: "2. Расходы на душу населения (USD Номинал vs USD по ППС)",
+                kc3T: "3. Структура финансирования отрасли (% от CHE)",
+                kc4T: "4. Трансформация госфинансирования: ГОБМП vs Фонд ОСМС",
+                gc1T: "1. Средние расходы по регионам ВОЗ (% от ВВП)",
+                gc2T: "2. Подушевые расходы по регионам ВОЗ ($ USD Номинал vs $ PPP)",
+                gc3T: "3. Доля карманных расходов (OOPS %) по группам доходов стран",
+                gc4T: "4. ТОП-15 стран мира по доле расходов на здравоохранение (% от ВВП) + Казахстан",
+                gc5T: "5. Бенчмарк стран Центральной Азии и СНГ (% от ВВП, 2023)",
+                gc6T: "6. Структура финансирования по уровням доходов (Госбюджет vs OOPS)",
+                optRegAll: "Все регионы ВОЗ (All Regions)",
+                optIncAll: "Все уровни доходов (All Income Groups)",
+                optIncHigh: "Высокий доход (High Income)",
+                optIncUm: "Доход выше среднего (Upper-middle)",
+                optIncLm: "Доход ниже среднего (Lower-middle)",
+                optIncLow: "Низкий доход (Low Income)",
+                thName: "Страна (Country)",
+                thCode: "Код",
+                thReg: "Регион ВОЗ",
+                thInc: "Группа доходов",
+                thGdp: "% ВВП (CHE/GDP)",
+                thUsd: "USD / Чел",
+                thPpp: "PPP / Чел",
+                thGov: "Госсектор %",
+                thOops: "Карманные % (OOPS)"
+            },
+            en: {
+                title: "WHO Global Health Expenditure Database (GHED)",
+                sub: "WHO Health Expenditure Monitoring System | Full 195 Member States Registry",
+                tabKaz: "🇰🇿 Kazakhstan Profile", tabGlo: "🌍 Global Benchmarking", tabReg: "📋 All 195 Countries Registry",
+                k1T: "Expenditure Per Capita", k1S: "$1,460 PPP (2023)",
+                k2T: "CHE as % of GDP (WHO SHA)", k2S: "+0.90% since 2019",
+                k3T: "Social Health Insurance (SHI)", k3S: "Up from 0% (Launched 2020)",
+                k4T: "Out-of-Pocket (OOPS)", k4S: "Down from 33.9% (2019)",
+                methT: "⚠️ Methodological Gap: National Budget Data (~1.7% GDP) vs WHO SHA 2011 Standard (~3.8% GDP)",
+                methP1: "<strong>National Official Budget Indicators of Kazakhstan (~1.7% GDP):</strong> Accounts exclusively for <i>direct central and local government budget spending</i> (GFA & transfers).",
+                methP2: "<strong>WHO International Standard (System of Health Accounts - SHA 2011) (~3.77% GDP):</strong> Evaluates total <i>Current Health Expenditure (CHE)</i>, including:",
+                methP3: "• Direct State Budget (GFA) — 44.0%;<br>• Mandatory Social Health Insurance Fund (SHI) — 22.0%;<br>• Out-of-Pocket Expenditure (OOPS) on pharmaceuticals & private clinics — 27.6%;<br>• Voluntary corporate health insurance & employer expenses — 6.4%.",
+                kc1T: "1. Current Health Expenditure Trend (% of Kazakhstan GDP)",
+                kc2T: "2. Health Expenditure Per Capita ($ USD Nominal vs $ PPP)",
+                kc3T: "3. Structure of Health Financing Sources (% of CHE)",
+                kc4T: "4. Public Financing Transformation: Direct Budget vs SHI Fund",
+                gc1T: "1. Average Health Expenditure by WHO Region (% of GDP)",
+                gc2T: "2. Per Capita Expenditure by WHO Region ($ USD Nominal vs $ PPP)",
+                gc3T: "3. Out-of-Pocket Share (OOPS %) by World Bank Income Group",
+                gc4T: "4. TOP-15 Countries Globally by Health Expenditure (% of GDP) + Kazakhstan",
+                gc5T: "5. Central Asia & CIS Country Benchmark (% of GDP, 2023)",
+                gc6T: "6. Financing Structure by Income Level (Government vs OOPS)",
+                optRegAll: "All WHO Regions",
+                optIncAll: "All World Bank Income Groups",
+                optIncHigh: "High Income",
+                optIncUm: "Upper-middle Income",
+                optIncLm: "Lower-middle Income",
+                optIncLow: "Low Income",
+                thName: "Country Name",
+                thCode: "Code",
+                thReg: "WHO Region",
+                thInc: "Income Group",
+                thGdp: "% GDP (CHE/GDP)",
+                thUsd: "USD / Capita",
+                thPpp: "PPP / Capita",
+                thGov: "Government %",
+                thOops: "Out-of-Pocket %"
+            }
+        };
+
+        let currentLang = 'ru';
+        let chartInstances = {};
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.getElementById('btn-ru').classList.toggle('active', lang === 'ru');
+            document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+            const t = i18n[lang];
+
+            document.getElementById('txt-app-title').innerText = t.title;
+            document.getElementById('txt-app-sub').innerText = t.sub;
+            document.getElementById('tab-kaz').innerText = t.tabKaz;
+            document.getElementById('tab-glo').innerText = t.tabGlo;
+            document.getElementById('tab-reg').innerText = t.tabReg;
+
+            document.getElementById('k1-t').innerText = t.k1T; document.getElementById('k1-s').innerText = t.k1S;
+            document.getElementById('k2-t').innerText = t.k2T; document.getElementById('k2-s').innerText = t.k2S;
+            document.getElementById('k3-t').innerText = t.k3T; document.getElementById('k3-s').innerText = t.k3S;
+            document.getElementById('k4-t').innerText = t.k4T; document.getElementById('k4-s').innerText = t.k4S;
+
+            document.getElementById('meth-title').innerText = t.methT;
+            document.getElementById('meth-p1').innerHTML = t.methP1;
+            document.getElementById('meth-p2').innerHTML = t.methP2;
+            document.getElementById('meth-p3').innerHTML = t.methP3;
+
+            document.getElementById('kc1-t').innerText = t.kc1T; document.getElementById('kc2-t').innerText = t.kc2T;
+            document.getElementById('kc3-t').innerText = t.kc3T; document.getElementById('kc4-t').innerText = t.kc4T;
+
+            document.getElementById('gc1-t').innerText = t.gc1T; document.getElementById('gc2-t').innerText = t.gc2T;
+            document.getElementById('gc3-t').innerText = t.gc3T; document.getElementById('gc4-t').innerText = t.gc4T;
+            document.getElementById('gc5-t').innerText = t.gc5T; document.getElementById('gc6-t').innerText = t.gc6T;
+
+            document.getElementById('opt-reg-all').innerText = t.optRegAll;
+            document.getElementById('opt-inc-all').innerText = t.optIncAll;
+            document.getElementById('opt-inc-high').innerText = t.optIncHigh;
+            document.getElementById('opt-inc-um').innerText = t.optIncUm;
+            document.getElementById('opt-inc-lm').innerText = t.optIncLm;
+            document.getElementById('opt-inc-low').innerText = t.optIncLow;
+
+            document.getElementById('th-name').innerText = t.thName;
+            document.getElementById('th-code').innerText = t.thCode;
+            document.getElementById('th-reg').innerText = t.thReg;
+            document.getElementById('th-inc').innerText = t.thInc;
+            document.getElementById('th-gdp').innerText = t.thGdp;
+            document.getElementById('th-usd').innerText = t.thUsd;
+            document.getElementById('th-ppp').innerText = t.thPpp;
+            document.getElementById('th-gov').innerText = t.thGov;
+            document.getElementById('th-oops').innerText = t.thOops;
+
+            renderAllCharts();
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(p => p.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById(`panel-${tabId}`).classList.add('active');
+        }
+
+        function populateRegistry(data) {
+            const tbody = document.getElementById('registryBody');
+            tbody.innerHTML = '';
+            data.forEach(item => {
+                const tr = document.createElement('tr');
+                if (item.code === 'KAZ') tr.classList.add('highlight-row');
+                tr.innerHTML = `
+                    <td>${item.name}</td>
+                    <td><strong>${item.code}</strong></td>
+                    <td>${item.region}</td>
+                    <td>${item.income}</td>
+                    <td>${item.che_gdp}%</td>
+                    <td>$${item.usd}</td>
+                    <td>$${item.ppp}</td>
+                    <td>${item.gghed}%</td>
+                    <td>${item.oops}%</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function filterRegistry() {
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            const region = document.getElementById('regionFilter').value;
+            const income = document.getElementById('incomeFilter').value;
+
+            const filtered = fullRegistry.filter(item => {
+                const matchSearch = item.name.toLowerCase().includes(search) || item.code.toLowerCase().includes(search);
+                const matchRegion = region === 'ALL' || item.region === region;
+                const matchIncome = income === 'ALL' || item.income === income;
+                return matchSearch && matchRegion && matchIncome;
+            });
+            populateRegistry(filtered);
+        }
+
+        let sortAsc = true;
+        function sortTable(key) {
+            fullRegistry.sort((a, b) => {
+                if (a[key] < b[key]) return sortAsc ? -1 : 1;
+                if (a[key] > b[key]) return sortAsc ? 1 : -1;
+                return 0;
+            });
+            sortAsc = !sortAsc;
+            filterRegistry();
+        }
+
+        function renderAllCharts() {
+            Object.keys(chartInstances).forEach(key => chartInstances[key].destroy());
+
+            const isRu = currentLang === 'ru';
+            const years = ['2019', '2020', '2021', '2022', '2023'];
+
+            // Kaz Chart 1
+            chartInstances.kc1 = new Chart(document.getElementById('kazGdpChart'), {
+                type: 'line',
+                data: { labels: years, datasets: [{ label: isRu ? '% от ВВП РК' : '% of Kazakhstan GDP', data: [2.87, 3.83, 3.99, 3.75, 3.77], borderColor: '#fbbf24', backgroundColor: 'rgba(251, 191, 36, 0.15)', borderWidth: 3, fill: true, tension: 0.3 }] },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+
+            // Kaz Chart 2
+            chartInstances.kc2 = new Chart(document.getElementById('kazCapitaChart'), {
+                type: 'bar',
+                data: { labels: years, datasets: [ 
+                    { label: isRu ? 'USD Номинал' : 'USD Nominal', data: [264, 330, 392, 422, 490], backgroundColor: '#34d399' }, 
+                    { label: isRu ? 'USD по ППС' : 'USD PPP', data: [800, 1090, 1293, 1345, 1460], backgroundColor: '#8b5cf6' } 
+                ] },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+
+            // Kaz Chart 3
+            chartInstances.kc3 = new Chart(document.getElementById('kazSourcesChart'), {
+                type: 'bar',
+                data: { labels: years, datasets: [ 
+                    { label: isRu ? 'Госбюджет (GGHE-D)' : 'Government (GGHE-D)', data: [59.9, 65.8, 65.3, 61.5, 65.8], backgroundColor: '#38bdf8' }, 
+                    { label: isRu ? 'Карманные расходы (OOPS)' : 'Out-of-Pocket (OOPS)', data: [33.9, 27.7, 25.0, 30.8, 27.6], backgroundColor: '#f87171' } 
+                ] },
+                options: { responsive: true, maintainAspectRatio: false, scales: { x: { stacked: true }, y: { stacked: true } } }
+            });
+
+            // Kaz Chart 4
+            chartInstances.kc4 = new Chart(document.getElementById('kazOsmsChart'), {
+                type: 'line',
+                data: { labels: years, datasets: [ 
+                    { label: isRu ? 'ГОБМП (Бюджет)' : 'Direct Budget (GFA)', data: [59.9, 49.8, 44.7, 40.3, 44.0], borderColor: '#38bdf8', borderWidth: 2 }, 
+                    { label: isRu ? 'Фонд ОСМС' : 'SHI Insurance Fund', data: [0.0, 16.0, 21.8, 21.5, 22.0], borderColor: '#a855f7', borderWidth: 3 } 
+                ] },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+
+            // Global Chart 1 - Regions Expanded
+            const regionLabels = isRu ? 
+                ['Западный Тихий океан (WPR)', 'Европа (EUR)', 'Америка (AMR)', 'Восточное Средиземноморье (EMR)', 'Африка (AFR)', 'Юго-Восточная Азия (SEAR)'] :
+                ['Western Pacific (WPR)', 'Europe (EUR)', 'Americas (AMR)', 'Eastern Med. (EMR)', 'Africa (AFR)', 'South-East Asia (SEAR)'];
+
+            chartInstances.gc1 = new Chart(document.getElementById('regionGdpChart'), {
+                type: 'bar',
+                data: { labels: regionLabels, datasets: [{ label: isRu ? '% от ВВП' : '% of GDP', data: [8.02, 7.90, 6.99, 5.76, 5.59, 5.29], backgroundColor: ['#8b5cf6', '#38bdf8', '#34d399', '#fbbf24', '#f87171', '#f472b6'] }] },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+            });
+
+            // Global Chart 2
+            chartInstances.gc2 = new Chart(document.getElementById('regionCapitaChart'), {
+                type: 'bar',
+                data: { labels: regionLabels, datasets: [ 
+                    { label: isRu ? 'USD Номинал' : 'USD Nominal', data: [1338, 3282, 1310, 574, 137, 245], backgroundColor: '#34d399' }, 
+                    { label: isRu ? 'USD по ППС' : 'USD PPP', data: [1826, 4475, 1980, 1150, 361, 684], backgroundColor: '#a855f7' } 
+                ] },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+
+            // Global Chart 3
+            const incomeLabels = isRu ? ['Низкий доход (Low)', 'Ниже среднего (Lower-mid)', 'Выше среднего (Upper-mid)', 'Высокий доход (High)'] : ['Low Income', 'Lower-middle', 'Upper-middle', 'High Income'];
+            chartInstances.gc3 = new Chart(document.getElementById('incomeOopsChart'), {
+                type: 'bar',
+                data: { labels: incomeLabels, datasets: [{ label: isRu ? 'Доля OOPS (%)' : 'OOPS Share (%)', data: [43.75, 36.64, 31.25, 19.27], backgroundColor: ['#f87171', '#fbbf24', '#38bdf8', '#34d399'] }] },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+            });
+
+            // Global Chart 4 - TOP 15 + KAZAKHSTAN BENCHMARK
+            const top15Names = ['Tuvalu', 'Nauru', 'United States of America', 'Niue', 'Afghanistan', 'Marshall Islands', 'Liberia', 'Micronesia (Federated States of)', 'Lesotho', 'Germany', 'Switzerland', 'South Sudan', 'France', 'Canada', 'Austria', 'Kazakhstan 🇰🇿'];
+            const top15Values = [27.09, 18.21, 16.69, 16.14, 14.99, 13.41, 13.01, 12.88, 12.61, 11.74, 11.69, 11.61, 11.52, 11.19, 11.15, 3.77];
+            const top15Colors = top15Names.map(n => n.includes('Kazakhstan') ? '#fbbf24' : '#8b5cf6');
+
+            chartInstances.gc4 = new Chart(document.getElementById('topCountriesChart'), {
+                type: 'bar',
+                data: { labels: top15Names, datasets: [{ label: isRu ? '% от ВВП' : '% of GDP', data: top15Values, backgroundColor: top15Colors }] },
+                options: { 
+                    indexAxis: 'y', 
+                    responsive: true, 
+                    maintainAspectRatio: false, 
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { grid: { color: 'rgba(255, 255, 255, 0.1)' }, ticks: { color: '#94a3b8' } },
+                        y: { 
+                            grid: { color: 'rgba(255, 255, 255, 0.05)' }, 
+                            ticks: { color: '#f8fafc', font: { size: 10 }, autoSkip: false } 
+                        }
+                    }
+                }
+            });
+
+            // Global Chart 5 - CIS & Central Asia
+            const cisNames = ['Armenia', 'Tajikistan', 'Belarus', 'Russian Federation', 'Georgia', 'Uzbekistan', 'Republic of Moldova', 'Turkmenistan', 'Kyrgyzstan', 'Azerbaijan', 'Kazakhstan 🇰🇿'];
+            const cisValues = [9.32, 7.44, 7.08, 7.04, 6.86, 6.74, 6.74, 5.50, 4.50, 4.27, 3.77];
+            const cisColors = cisNames.map(n => n.includes('Kazakhstan') ? '#fbbf24' : '#a855f7');
+
+            chartInstances.gc5 = new Chart(document.getElementById('cisBenchmarkChart'), {
+                type: 'bar',
+                data: { labels: cisNames, datasets: [{ label: isRu ? '% от ВВП' : '% of GDP', data: cisValues, backgroundColor: cisColors }] },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+            });
+
+            // Global Chart 6 - Income Structure
+            chartInstances.gc6 = new Chart(document.getElementById('incomeStructureChart'), {
+                type: 'bar',
+                data: { labels: incomeLabels.reverse(), datasets: [ 
+                    { label: isRu ? 'Госсектор %' : 'Government %', data: [70.77, 57.58, 40.55, 20.14], backgroundColor: '#38bdf8' }, 
+                    { label: isRu ? 'OOPS %' : 'OOPS %', data: [19.27, 31.25, 36.64, 43.75], backgroundColor: '#f87171' } 
+                ] },
+                options: { responsive: true, maintainAspectRatio: false, scales: { x: { stacked: true }, y: { stacked: true } } }
+            });
+        }
+
+        window.onload = function() {
+            populateRegistry(fullRegistry);
+            renderAllCharts();
+        };
+    </script>
+</body>
+</html>

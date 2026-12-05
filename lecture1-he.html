@@ -1,0 +1,3332 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Экономика в здравоохранении — Интерактивный дашборд MBA (Лекция 1)</title>
+<style>
+  :root {
+    --bg-main: #080c14;
+    --bg-panel: #0f1623;
+    --bg-card: #131c2e;
+    --bg-card-hover: #182338;
+    --bg-sub: #0b111c;
+    --border-neon: rgba(168, 184, 208, 0.28);
+    --border-neon-strong: rgba(203, 213, 225, 0.52);
+    --glow-neon: 0 0 18px rgba(148, 163, 184, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    --glow-neon-hover: 0 0 24px rgba(186, 202, 224, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --accent-blue: #5c9ce6;
+    --accent-emerald: #3ecf8e;
+    --accent-amber: #f5a623;
+    --accent-coral: #e05a68;
+    --accent-purple: #a78bfa;
+    --accent-cyan: #38bdf8;
+    --radius-lg: 14px;
+    --radius-md: 10px;
+    --radius-sm: 6px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--bg-main);
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(92, 156, 230, 0.07) 0%, transparent 40%),
+      radial-gradient(circle at 85% 85%, rgba(62, 207, 142, 0.05) 0%, transparent 40%);
+    color: var(--text-primary);
+    line-height: 1.55;
+    min-height: 100vh;
+    padding-bottom: 48px;
+  }
+
+  /* Header */
+  .top-header {
+    background: rgba(11, 17, 28, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-neon);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 14px 24px;
+  }
+
+  .header-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .brand-block {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .brand-badge {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border: 1px solid var(--border-neon-strong);
+    box-shadow: 0 0 14px rgba(92, 156, 230, 0.22);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 16px;
+    color: var(--accent-cyan);
+    letter-spacing: 0.5px;
+  }
+
+  .brand-title h1 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.2px;
+  }
+
+  .brand-title p {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+  }
+
+  .header-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .meta-pill {
+    font-size: 11.5px;
+    color: var(--text-secondary);
+    background: rgba(30, 41, 59, 0.65);
+    border: 1px solid var(--border-neon);
+    padding: 5px 11px;
+    border-radius: 20px;
+  }
+
+  /* Language Toggle */
+  .lang-switch {
+    display: inline-flex;
+    background: #0b111c;
+    border: 1px solid var(--border-neon-strong);
+    border-radius: 22px;
+    padding: 3px;
+    box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.6);
+  }
+
+  .lang-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 13px;
+    border-radius: 18px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    letter-spacing: 0.5px;
+  }
+
+  .lang-btn.active {
+    background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
+    color: #fff;
+    border: 1px solid rgba(203, 213, 225, 0.45);
+    box-shadow: 0 0 10px rgba(148, 163, 184, 0.25);
+  }
+
+  /* Navigation Tabs */
+  .nav-wrapper {
+    max-width: 1440px;
+    margin: 18px auto 0;
+    padding: 0 24px;
+  }
+
+  .tabs-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: var(--bg-panel);
+    padding: 8px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-neon);
+    box-shadow: var(--glow-neon);
+  }
+
+  .tab-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--text-secondary);
+    padding: 8px 13px;
+    border-radius: var(--radius-md);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .tab-btn:hover {
+    color: var(--text-primary);
+    background: rgba(30, 41, 59, 0.6);
+    border-color: rgba(148, 163, 184, 0.25);
+  }
+
+  .tab-btn.active {
+    background: linear-gradient(180deg, #1e293b 0%, #141d2e 100%);
+    color: #ffffff;
+    border-color: var(--border-neon-strong);
+    box-shadow: 0 0 14px rgba(92, 156, 230, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .tab-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 19px;
+    height: 19px;
+    border-radius: 5px;
+    background: rgba(92, 156, 230, 0.16);
+    color: var(--accent-cyan);
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .tab-btn.active .tab-num {
+    background: var(--accent-blue);
+    color: #080c14;
+  }
+
+  /* Main Container */
+  .main-container {
+    max-width: 1440px;
+    margin: 20px auto 0;
+    padding: 0 24px;
+  }
+
+  .tab-pane {
+    display: none;
+    animation: fadeIn 0.22s ease;
+  }
+
+  .tab-pane.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Section Banner */
+  .section-banner {
+    background: linear-gradient(135deg, rgba(19, 28, 46, 0.95) 0%, rgba(13, 19, 33, 0.95) 100%);
+    border: 1px solid var(--border-neon);
+    box-shadow: var(--glow-neon);
+    border-radius: var(--radius-lg);
+    padding: 18px 22px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .section-banner h2 {
+    font-size: 19px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+
+  .section-banner p {
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    max-width: 960px;
+  }
+
+  .source-tag {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--accent-emerald);
+    background: rgba(62, 207, 142, 0.1);
+    border: 1px solid rgba(62, 207, 142, 0.3);
+    padding: 5px 11px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+
+  /* Grids & Neon Cards */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 20px;
+  }
+
+  .grid-1-2 {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+
+  .grid-2-1 {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+
+  @media (max-width: 1080px) {
+    .grid-2, .grid-3, .grid-1-2, .grid-2-1 {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .neon-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-neon);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--glow-neon);
+    padding: 20px;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    position: relative;
+    min-width: 0;
+  }
+
+  .neon-card:hover {
+    border-color: var(--border-neon-strong);
+    box-shadow: var(--glow-neon-hover);
+  }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .card-title {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .card-subtitle {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+  }
+
+  .fig-badge {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    padding: 3px 9px;
+    border-radius: 5px;
+    background: rgba(92, 156, 230, 0.14);
+    color: var(--accent-blue);
+    border: 1px solid rgba(92, 156, 230, 0.32);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .fig-badge.emerald {
+    background: rgba(62, 207, 142, 0.14);
+    color: var(--accent-emerald);
+    border-color: rgba(62, 207, 142, 0.32);
+  }
+
+  .fig-badge.amber {
+    background: rgba(245, 166, 35, 0.14);
+    color: var(--accent-amber);
+    border-color: rgba(245, 166, 35, 0.32);
+  }
+
+  .fig-badge.coral {
+    background: rgba(224, 90, 104, 0.14);
+    color: var(--accent-coral);
+    border-color: rgba(224, 90, 104, 0.32);
+  }
+
+  /* Vintage Radio-Dial Sliders */
+  .control-box {
+    background: var(--bg-sub);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: var(--radius-md);
+    padding: 13px 15px;
+    margin-bottom: 12px;
+  }
+
+  .slider-row {
+    margin-bottom: 13px;
+  }
+
+  .slider-row:last-child {
+    margin-bottom: 0;
+  }
+
+  .slider-label-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12.5px;
+    margin-bottom: 7px;
+    gap: 8px;
+  }
+
+  .slider-label-line span:first-child {
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+
+  .slider-val {
+    font-weight: 700;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: rgba(30, 41, 59, 0.85);
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    color: #fff;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  input[type="range"].radio-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 8px;
+    background: #1a2436;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    border-radius: 4px;
+    outline: none;
+    cursor: pointer;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.7);
+    touch-action: none;
+  }
+
+  input[type="range"].radio-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 28px;
+    height: 16px;
+    border-radius: 3px;
+    background-color: #263245;
+    background-image:
+      linear-gradient(90deg,
+        transparent calc(50% - 1.5px),
+        var(--slider-accent, #5c9ce6) calc(50% - 1.5px),
+        var(--slider-accent, #5c9ce6) calc(50% + 1.5px),
+        transparent calc(50% + 1.5px)
+      ),
+      linear-gradient(180deg, rgba(255,255,255,0.14) 0%, rgba(0,0,0,0.28) 100%);
+    border: 1px solid rgba(203, 213, 225, 0.75);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.8), 0 0 8px rgba(148, 163, 184, 0.28);
+    cursor: grab;
+    transition: transform 0.1s ease, border-color 0.15s ease;
+  }
+
+  input[type="range"].radio-slider:active::-webkit-slider-thumb {
+    cursor: grabbing;
+    transform: scale(1.08);
+    border-color: #ffffff;
+  }
+
+  input[type="range"].radio-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.05);
+    border-color: #ffffff;
+  }
+
+  input[type="range"].radio-slider::-moz-range-thumb {
+    width: 28px;
+    height: 16px;
+    border-radius: 3px;
+    background-color: #263245;
+    background-image:
+      linear-gradient(90deg,
+        transparent calc(50% - 1.5px),
+        var(--slider-accent, #5c9ce6) calc(50% - 1.5px),
+        var(--slider-accent, #5c9ce6) calc(50% + 1.5px),
+        transparent calc(50% + 1.5px)
+      ),
+      linear-gradient(180deg, rgba(255,255,255,0.14) 0%, rgba(0,0,0,0.28) 100%);
+    border: 1px solid rgba(203, 213, 225, 0.75);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+    cursor: grab;
+  }
+
+  /* Pill / Toggle Buttons inside Cards */
+  .pill-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 12px;
+  }
+
+  .mini-pill {
+    background: var(--bg-sub);
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+
+  .mini-pill:hover {
+    border-color: var(--border-neon-strong);
+    color: #fff;
+  }
+
+  .mini-pill.active {
+    background: rgba(92, 156, 230, 0.2);
+    border-color: var(--accent-blue);
+    color: #fff;
+    box-shadow: 0 0 10px rgba(92, 156, 230, 0.2);
+  }
+
+  /* Tables */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    margin-top: 8px;
+  }
+
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.2px;
+    text-align: left;
+  }
+
+  table.data-table th {
+    background: #0b111c;
+    color: #cbd5e1;
+    font-weight: 700;
+    padding: 9px 10px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.28);
+    white-space: normal;
+    line-height: 1.3;
+  }
+
+  table.data-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    color: #e2e8f0;
+    vertical-align: top;
+    line-height: 1.42;
+  }
+
+  table.data-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  table.data-table tr:hover td {
+    background: rgba(30, 41, 59, 0.45);
+  }
+
+  /* KPI & Callout Boxes */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .kpi-box {
+    background: var(--bg-sub);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+
+  .kpi-label {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-bottom: 3px;
+  }
+
+  .kpi-value {
+    font-size: 16.5px;
+    font-weight: 800;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    color: #fff;
+  }
+
+  .insight-callout {
+    margin-top: 12px;
+    padding: 11px 14px;
+    border-radius: 8px;
+    background: rgba(92, 156, 230, 0.08);
+    border-left: 3px solid var(--accent-blue);
+    font-size: 12.8px;
+    color: #dbeafe;
+  }
+
+  .insight-callout.emerald {
+    background: rgba(62, 207, 142, 0.08);
+    border-left-color: var(--accent-emerald);
+    color: #d1fae5;
+  }
+
+  .insight-callout.amber {
+    background: rgba(245, 166, 35, 0.09);
+    border-left-color: var(--accent-amber);
+    color: #fef3c7;
+  }
+
+  .insight-callout.coral {
+    background: rgba(224, 90, 104, 0.09);
+    border-left-color: var(--accent-coral);
+    color: #ffe4e6;
+  }
+
+  /* SVG Chart Containers */
+  .chart-frame {
+    background: #0a0f1a;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: var(--radius-md);
+    padding: 10px;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .chart-frame svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .gauge-wrapper {
+    background: #0a0f1a;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: var(--radius-md);
+    padding: 10px 12px 12px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Interactive Flow Nodes (Tab 1) */
+  .flow-nodes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 8px;
+    margin: 12px 0;
+  }
+
+  .flow-node {
+    flex: 1 1 160px;
+    background: var(--bg-sub);
+    border: 1px solid var(--border-neon);
+    border-radius: 10px;
+    padding: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+  }
+
+  .flow-node:hover, .flow-node.active {
+    border-color: var(--accent-cyan);
+    background: #142036;
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.18);
+  }
+
+  .flow-node-step {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--accent-cyan);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .flow-node-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #fff;
+    margin: 4px 0;
+  }
+
+  .flow-node-desc {
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  /* Glossary & Quiz */
+  .search-input {
+    width: 100%;
+    background: var(--bg-sub);
+    border: 1px solid var(--border-neon-strong);
+    color: #fff;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    margin-bottom: 14px;
+    outline: none;
+  }
+
+  .search-input:focus {
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 12px rgba(92, 156, 230, 0.25);
+  }
+
+  .glossary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 12px;
+  }
+
+  .glossary-item {
+    background: var(--bg-sub);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 9px;
+    padding: 12px 14px;
+  }
+
+  .glossary-term {
+    font-weight: 700;
+    font-size: 13.5px;
+    color: var(--accent-cyan);
+    margin-bottom: 4px;
+  }
+
+  .glossary-def {
+    font-size: 12.5px;
+    color: #cbd5e1;
+  }
+
+  .quiz-card {
+    background: var(--bg-sub);
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 14px;
+  }
+
+  .quiz-q {
+    font-weight: 700;
+    font-size: 14px;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+
+  .quiz-opt {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: #131c2e;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    color: #e2e8f0;
+    padding: 9px 13px;
+    border-radius: 7px;
+    margin-bottom: 7px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .quiz-opt:hover {
+    border-color: var(--accent-blue);
+    background: #1a2740;
+  }
+
+  .quiz-opt.correct {
+    background: rgba(62, 207, 142, 0.18);
+    border-color: var(--accent-emerald);
+    color: #fff;
+  }
+
+  .quiz-opt.wrong {
+    background: rgba(224, 90, 104, 0.18);
+    border-color: var(--accent-coral);
+    color: #fff;
+  }
+
+  .quiz-exp {
+    display: none;
+    margin-top: 8px;
+    padding: 9px 12px;
+    border-radius: 6px;
+    background: rgba(30, 41, 59, 0.7);
+    font-size: 12.5px;
+    color: #cbd5e1;
+  }
+
+  .quiz-exp.show {
+    display: block;
+  }
+
+  .discussion-item {
+    background: var(--bg-sub);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 9px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+  }
+
+  .discussion-q {
+    font-weight: 700;
+    font-size: 13.5px;
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .discussion-a {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed rgba(148, 163, 184, 0.22);
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    display: none;
+  }
+
+  .discussion-a.open {
+    display: block;
+  }
+</style>
+</head>
+<body>
+
+<header class="top-header">
+  <div class="header-inner">
+    <div class="brand-block">
+      <div class="brand-badge">HE·1</div>
+      <div class="brand-title">
+        <h1 id="hdr-title">Экономика в здравоохранении и healthcare-систем — Интерактивный дашборд</h1>
+        <p id="hdr-sub">Курс MBA · Лекция 1: Современные подходы, эффективность, справедливость и UHC (ВОУЗ)</p>
+      </div>
+    </div>
+    <div class="header-controls">
+      <span class="meta-pill" id="hdr-meta">AlmaU · Школа цифровых технологий и экономики</span>
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button class="lang-btn active" id="btn-ru" onclick="setLang('ru')">RU</button>
+        <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="nav-wrapper">
+  <nav class="tabs-bar" id="tabs-bar"></nav>
+</div>
+
+<main class="main-container">
+  <section class="tab-pane active" id="tab-1"></section>
+  <section class="tab-pane" id="tab-2"></section>
+  <section class="tab-pane" id="tab-3"></section>
+  <section class="tab-pane" id="tab-4"></section>
+  <section class="tab-pane" id="tab-5"></section>
+  <section class="tab-pane" id="tab-6"></section>
+  <section class="tab-pane" id="tab-7"></section>
+  <section class="tab-pane" id="tab-8"></section>
+</main>
+
+<script>
+let currentLang = 'ru';
+let activeTab = 1;
+
+const state = {
+  // Tab 1
+  tierIdx: 0,
+  chainIdx: 4,
+  // Tab 2
+  ppfX: 48,
+  ppfShowD: true,
+  grossmanInv: 65,
+  grossmanDep: 45,
+  // Tab 3
+  vfmReeng: 50,
+  // Tab 4
+  sidAlpha: 45,
+  pedShock: 20,
+  // Tab 5
+  covFinBarrier: 22,
+  covAccessBarrier: 15,
+  covQualityGap: 18,
+  copayRate: 25,
+  hhIncome: 450,
+  // Tab 6
+  htaLambda: 6.5,
+  caseHorizon: 5,
+  caseCoverage: 75,
+  caseAdherence: 70,
+  // Tab 7
+  sciRmnch: 78,
+  sciId: 74,
+  sciNcd: 64,
+  sciCap: 70,
+  prestonSpend: 1200,
+  // Tab 8
+  glossaryFilter: ''
+};
+
+const TABS_META = {
+  ru: [
+    { id: 1, label: 'Объект, уровни и цепочка ценности' },
+    { id: 2, label: 'Дефицит, КПВ и капитал здоровья' },
+    { id: 3, label: 'Измерение работы и эффективность' },
+    { id: 4, label: 'Провалы рынка медицины' },
+    { id: 5, label: 'Страхование и финансовая защита' },
+    { id: 6, label: 'HTA (ОМТ), QALY и кейс 120 млн ₸' },
+    { id: 7, label: 'UHC (ВОУЗ) и макроданные 2025' },
+    { id: 8, label: 'Итоги, глоссарий и тест MBA' }
+  ],
+  en: [
+    { id: 1, label: 'Scope, Levels & Value Chain' },
+    { id: 2, label: 'Scarcity, PPF & Health Capital' },
+    { id: 3, label: 'Performance & Value for Money' },
+    { id: 4, label: 'Healthcare Market Failures' },
+    { id: 5, label: 'Insurance & Financial Protection' },
+    { id: 6, label: 'HTA, QALY & 120M KZT Case' },
+    { id: 7, label: 'UHC & Global Macro Data 2025' },
+    { id: 8, label: 'Takeaways, Glossary & MBA Quiz' }
+  ]
+};
+
+function setLang(lang) {
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  document.getElementById('btn-ru').classList.toggle('active', lang === 'ru');
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+
+  document.getElementById('hdr-title').textContent = lang === 'ru'
+    ? 'Экономика в здравоохранении и healthcare-систем — Интерактивный дашборд'
+    : 'Health Economics & Healthcare Systems — Interactive MBA Dashboard';
+  document.getElementById('hdr-sub').textContent = lang === 'ru'
+    ? 'Курс MBA · Лекция 1: Современные подходы, эффективность, справедливость и UHC (ВОУЗ — всеобщий охват услугами здравоохранения)'
+    : 'MBA Course · Lecture 1: Modern Approaches, Efficiency, Equity & UHC (Universal Health Coverage)';
+  document.getElementById('hdr-meta').textContent = lang === 'ru'
+    ? 'AlmaU · Школа цифровых технологий и экономики'
+    : 'AlmaU · School of Digital Technologies & Economics';
+
+  renderTabs();
+  renderAllContent();
+}
+
+function switchTab(id) {
+  activeTab = id;
+  renderTabs();
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  document.getElementById(`tab-${id}`).classList.add('active');
+}
+
+function renderTabs() {
+  const bar = document.getElementById('tabs-bar');
+  bar.innerHTML = TABS_META[currentLang].map(t => `
+    <button class="tab-btn ${t.id === activeTab ? 'active' : ''}" onclick="switchTab(${t.id})">
+      <span class="tab-num">${t.id}</span>
+      <span>${t.label}</span>
+    </button>
+  `).join('');
+}
+
+/* ============================================================
+   HELPER: Vivid Saturated Semicircular Speedometer Gauge SVG
+   ============================================================ */
+let gaugeUid = 0;
+function buildSpeedometerSVG(score, label, sublabel, forceColor) {
+  gaugeUid++;
+  const uid = gaugeUid;
+  const clamped = Math.max(0, Math.min(100, score));
+  const angleDeg = -90 + (clamped / 100) * 180;
+  const cx = 150, cy = 112, r = 90;
+
+  // Dynamic vivid color based on zone unless explicitly overridden
+  const dynamicColor = forceColor || (clamped < 40 ? '#ff1736' : (clamped < 70 ? '#ffbe0b' : '#00e65b'));
+
+  let ticks = '';
+  for (let i = 0; i <= 10; i++) {
+    const a = (-180 + i * 18) * Math.PI / 180;
+    const x1 = cx + (r - 9) * Math.cos(a);
+    const y1 = cy + (r - 9) * Math.sin(a);
+    const x2 = cx + (r + 4) * Math.cos(a);
+    const y2 = cy + (r + 4) * Math.sin(a);
+    ticks += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#94a3b8" stroke-width="${i % 5 === 0 ? 2.2 : 1.1}" />`;
+  }
+
+  return `
+    <svg viewBox="0 0 300 192" style="width:100%; max-width:320px; height:auto; margin:0 auto; display:block;">
+      <defs>
+        <linearGradient id="vividGaugeGrad-${uid}" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#ff1736"/>
+          <stop offset="28%" stop-color="#ff5500"/>
+          <stop offset="52%" stop-color="#ffbe0b"/>
+          <stop offset="76%" stop-color="#16db65"/>
+          <stop offset="100%" stop-color="#00e65b"/>
+        </linearGradient>
+      </defs>
+      <!-- Outer Track -->
+      <path d="M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}" fill="none" stroke="#1a2436" stroke-width="16" stroke-linecap="round"/>
+      <!-- Vivid Saturated Colored Arc -->
+      <path d="M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}" fill="none" stroke="url(#vividGaugeGrad-${uid})" stroke-width="12" stroke-linecap="round"/>
+      ${ticks}
+      <!-- Zone Edge Markers -->
+      <text x="${cx - r - 2}" y="${cy + 15}" text-anchor="middle" fill="#ff1736" font-size="9.5" font-weight="800">0</text>
+      <text x="${cx + r + 2}" y="${cy + 15}" text-anchor="middle" fill="#00e65b" font-size="9.5" font-weight="800">100</text>
+      <!-- Spear-shaped Needle -->
+      <g transform="translate(${cx}, ${cy}) rotate(${angleDeg})">
+        <polygon points="0,-78 4.5,-16 0,10 -4.5,-16" fill="${dynamicColor}" stroke="#080c14" stroke-width="1"/>
+        <circle cx="0" cy="0" r="8.5" fill="#1e293b" stroke="#f1f5f9" stroke-width="2"/>
+        <circle cx="0" cy="0" r="3.5" fill="${dynamicColor}"/>
+      </g>
+      <!-- Fully Visible Bottom Labels -->
+      <text x="${cx}" y="140" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="800" font-family="ui-monospace, SFMono-Regular, monospace">${clamped.toFixed(0)} / 100</text>
+      <text x="${cx}" y="159" text-anchor="middle" fill="#e2e8f0" font-size="11.5" font-weight="700">${label}</text>
+      <text x="${cx}" y="177" text-anchor="middle" fill="${dynamicColor}" font-size="10.5" font-weight="700">${sublabel}</text>
+    </svg>
+  `;
+}
+
+/* ============================================================
+   TAB 1: Scope, Levels & Value Chain
+   ============================================================ */
+function getTab1Data(ru) {
+  const tiers = ru ? [
+    {
+      step: 'Уровень 1 · Макроуровень',
+      title: 'Система здравоохранения (Health System)',
+      who: 'Министерство здравоохранения, фонд социального медстрахования, регулятор тарифов',
+      focus: 'Общий бюджет, пакеты гарантий UHC (ВОУЗ — всеобщий охват услугами здравоохранения), правила оплаты и защита от OOP (прямых платежей из кармана)',
+      risk: 'Рост расходов без улучшения популяционного здоровья; перекос в пользу дорогостоящих стационаров в ущерб профилактике'
+    },
+    {
+      step: 'Уровень 2 · Мезоуровень',
+      title: 'Медицинская организация (Клиника / Сеть)',
+      who: 'Главный врач, медицинский директор, финансовый директор, заведующие отделениями',
+      focus: 'Маршрутизация пациентов, загрузка коек и оборудования, себестоимость пролеченного случая по DRG (клинико-затратным группам), контроль качества',
+      risk: 'Выполнение плана по объёму визитов/койко-дней при высокой доле повторных госпитализаций и осложнений'
+    },
+    {
+      step: 'Уровень 3 · Микроуровень',
+      title: 'Пациент, домохозяйство и врач',
+      who: 'Лечащий врач, пациент и его семья',
+      focus: 'Клиническое решение, приверженность лечению, доступность лекарств без катастрофических OOP (прямых платежей из кармана), качество жизни в QALY (годах жизни с поправкой на качество)',
+      risk: 'Отказ пациента от терапии из-за цены лекарств или назначение избыточных процедур при информационной асимметрии'
+    }
+  ] : [
+    {
+      step: 'Tier 1 · Macro Level',
+      title: 'Healthcare System',
+      who: 'Ministry of Health, Social Health Insurance Fund, Tariff Regulator',
+      focus: 'Aggregate budget, UHC (Universal Health Coverage) benefit packages, payment rules & protection from OOP (Out-of-Pocket Payments)',
+      risk: 'Rising spending without population health gains; hospital-centric bias starving primary prevention'
+    },
+    {
+      step: 'Tier 2 · Meso Level',
+      title: 'Healthcare Organization (Hospital / Network)',
+      who: 'CEO, Chief Medical Officer, CFO, Department Heads',
+      focus: 'Patient pathways, bed & equipment utilization, unit cost per DRG (Diagnosis-Related Groups) case, clinical quality assurance',
+      risk: 'Hitting volume targets while suffering high readmission rates and avoidable complications'
+    },
+    {
+      step: 'Tier 3 · Micro Level',
+      title: 'Patient, Household & Clinician',
+      who: 'Attending physician, patient, and household',
+      focus: 'Clinical decision-making, medication adherence, affordability without catastrophic OOP (Out-of-Pocket Payments), QALY (Quality-Adjusted Life Year) gains',
+      risk: 'Forgoing care due to drug costs or supplier-induced overtreatment under information asymmetry'
+    }
+  ];
+
+  const chainNodes = ru ? [
+    {
+      step: '1. Ресурсы (Inputs)',
+      title: 'Кадры, бюджет, койки, лекарства',
+      detail: 'Финансовые и материальные вложения: врачи, медсёстры, диагностическое оборудование, медикаменты, инфраструктура.',
+      breakRisk: 'Точка сбоя 1: Дефицит кадров в регионах или завышенные закупочные цены съедают бюджет ещё до оказания помощи.'
+    },
+    {
+      step: '2. Деятельность (Activities)',
+      title: 'Диагностика, лечение, профилактика',
+      detail: 'Клинические и организационные процессы: приём врача, лабораторные тесты, хирургические вмешательства, диспансеризация.',
+      breakRisk: 'Точка сбоя 2: Дублирование анализов, длинные очереди и несоблюдение клинических протоколов.'
+    },
+    {
+      step: '3. Непосредственный результат (Outputs)',
+      title: 'Пролеченные случаи, визиты, прививки',
+      detail: 'Количественный выпуск системы: число консультаций, выписанных пациентов по DRG (клинико-затратным группам), охват скринингом.',
+      breakRisk: 'Точка сбоя 3: «Ловушка вала» — рост числа визитов и процедур без реального излечения пациента.'
+    },
+    {
+      step: '4. Результат для здоровья (Outcomes)',
+      title: 'Снижение смертности, QALY и DALY',
+      detail: 'Реальное изменение состояния пациента: выживаемость, контроль артериального давления, прирост QALY (годов жизни с поправкой на качество) и снижение DALY (годов жизни, скорректированных по нетрудоспособности).',
+      breakRisk: 'Точка сбоя 4: Низкое качество помощи (дефекты лечения) обнуляет эффект от формального охвата услугами.'
+    },
+    {
+      step: '5. Ценность (Value)',
+      title: 'Эффективность + Справедливость (Musgrove)',
+      detail: 'Итоговая общественная ценность: максимум здоровья на каждый тенге (Value for Money) при справедливом доступе и защите от обедняющих OOP (прямых платежей из кармана).',
+      breakRisk: 'Точка сбоя 5: Высокие технологии доступны только верхнему квинтилю дохода, а беднейшие слои несут катастрофические расходы.'
+    }
+  ] : [
+    {
+      step: '1. Inputs',
+      title: 'Staff, Budget, Beds, Medicines',
+      detail: 'Financial and physical resources mobilized: physicians, nurses, diagnostic equipment, pharmaceuticals, and facilities.',
+      breakRisk: 'Failure Point 1: Regional workforce shortages or inflated procurement prices erode budgets before care begins.'
+    },
+    {
+      step: '2. Activities',
+      title: 'Diagnosis, Treatment, Prevention',
+      detail: 'Clinical and operational processes: consultations, lab diagnostics, surgical procedures, chronic disease management.',
+      breakRisk: 'Failure Point 2: Duplicate diagnostics, long waiting lists, and poor adherence to clinical guidelines.'
+    },
+    {
+      step: '3. Outputs',
+      title: 'Cases Treated, Visits, Vaccinations',
+      detail: 'Direct service volume delivered: outpatient visits, hospital discharges by DRG (Diagnosis-Related Groups), screening counts.',
+      breakRisk: 'Failure Point 3: "Volume Trap" — expanding visit and procedure counts without curing underlying illness.'
+    },
+    {
+      step: '4. Health Outcomes',
+      title: 'Mortality Drop, QALY & DALY Gains',
+      detail: 'Actual patient health change: survival, blood pressure control, QALY (Quality-Adjusted Life Year) gains, and DALY (Disability-Adjusted Life Year) reduction.',
+      breakRisk: 'Failure Point 4: Substandard clinical quality nullifies the benefit of nominal service utilization.'
+    },
+    {
+      step: '5. Societal Value',
+      title: 'Efficiency + Equity (Musgrove Synthesis)',
+      detail: 'Ultimate system value: maximum health per unit spent (Value for Money) combined with equitable access and protection from impoverishing OOP (Out-of-Pocket Payments).',
+      breakRisk: 'Failure Point 5: Advanced care reaches only top income quintiles while poor households face catastrophic expenses.'
+    }
+  ];
+
+  return { tiers, chainNodes };
+}
+
+function updateTab1() {
+  const ru = currentLang === 'ru';
+  const { tiers, chainNodes } = getTab1Data(ru);
+  const selTier = tiers[state.tierIdx];
+  const selChain = chainNodes[state.chainIdx];
+
+  document.querySelectorAll('#t1-tier-pills .mini-pill').forEach((btn, idx) => {
+    btn.classList.toggle('active', idx === state.tierIdx);
+  });
+
+  document.getElementById('t1-tier-box').innerHTML = `
+    <div style="font-weight:700; color:#fff; font-size:14.5px; margin-bottom:6px;">${selTier.title}</div>
+    <div style="font-size:12.5px; color:var(--accent-cyan); margin-bottom:6px;"><strong>${ru ? 'Субъекты:' : 'Decision-makers:'}</strong> ${selTier.who}</div>
+    <div style="font-size:12.5px; color:#e2e8f0; margin-bottom:8px;"><strong>${ru ? 'Ключевой фокус:' : 'Core Focus:'}</strong> ${selTier.focus}</div>
+    <div class="insight-callout coral" style="margin-top:6px;">
+      <strong>${ru ? 'Риск управленческой ошибки:' : 'Management Error Risk:'}</strong> ${selTier.risk}
+    </div>
+  `;
+
+  document.querySelectorAll('#t1-chain-nodes .flow-node').forEach((node, idx) => {
+    node.classList.toggle('active', idx === state.chainIdx);
+  });
+
+  document.getElementById('t1-chain-detail').innerHTML = `<strong>${selChain.step} — ${selChain.title}:</strong> ${selChain.detail}`;
+  document.getElementById('t1-chain-risk').innerHTML = `<strong>${ru ? 'Диагностика сбоя:' : 'Breakdown Diagnosis:'}</strong> ${selChain.breakRisk}`;
+}
+
+function renderTab1() {
+  const ru = currentLang === 'ru';
+  const { tiers, chainNodes } = getTab1Data(ru);
+
+  document.getElementById('tab-1').innerHTML = `
+    <div class="section-banner">
+      <div>
+        <h2>${ru ? '1. Предмет экономики здравоохранения, уровни анализа и цепочка ценности' : '1. Scope of Health Economics, Analytical Tiers & Value Chain'}</h2>
+        <p>${ru
+          ? 'Разграничение здоровья как базового блага, медицинской помощи как промежуточного ресурса и системы здравоохранения как совокупности институтов, изучаемых в рамках HPSR (исследований политики и систем здравоохранения).'
+          : 'Distinguishing health as a fundamental good, medical care as an intermediate input, and the health system as an institutional architecture studied via HPSR (Health Policy and Systems Research).'}</p>
+      </div>
+      <span class="source-tag">${ru ? 'Разделы 1–2 лекции · Street & Gutacker (2023) · Musgrove (2004)' : 'Lecture Sections 1–2 · Street & Gutacker (2023) · Musgrove (2004)'}</span>
+    </div>
+
+    <div class="grid-3">
+      <div class="neon-card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">${ru ? 'Здоровье (Health)' : 'Health'}</div>
+            <div class="card-subtitle">${ru ? 'Конечное благо и человеческий капитал' : 'Final good & human capital'}</div>
+          </div>
+          <span class="fig-badge emerald">${ru ? 'Цель' : 'Goal'}</span>
+        </div>
+        <p style="font-size:13px; color:#cbd5e1;">
+          ${ru
+            ? 'Потребляется напрямую (качество жизни) и повышает производительность труда. На 70–80% определяется вне больниц: доходами, образованием, экологией и поведением.'
+            : 'Consumed directly (well-being) and raises labor productivity. Shaped 70–80% outside hospitals by income, education, environment, and lifestyle.'}
+        </p>
+      </div>
+
+      <div class="neon-card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">${ru ? 'Медицинская помощь (Health Care)' : 'Medical Care'}</div>
+            <div class="card-subtitle">${ru ? 'Промежуточное благо (производный спрос)' : 'Intermediate good (derived demand)'}</div>
+          </div>
+          <span class="fig-badge">${ru ? 'Инструмент' : 'Input'}</span>
+        </div>
+        <p style="font-size:13px; color:#cbd5e1;">
+          ${ru
+            ? 'Пациент покупает не визит к врачу ради самого визита, а восстановление здоровья. Спрос осложнён неопределённостью болезни и асимметрией информации.'
+            : 'Patients do not demand physician visits for their own sake, but for health restoration. Demand is complicated by illness uncertainty and information asymmetry.'}
+        </p>
+      </div>
+
+      <div class="neon-card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">${ru ? 'Система здравоохранения (Health System)' : 'Health System'}</div>
+            <div class="card-subtitle">${ru ? 'Институты, финансы, кадры и управление' : 'Institutions, financing, workforce & governance'}</div>
+          </div>
+          <span class="fig-badge amber">HPSR</span>
+        </div>
+        <p style="font-size:13px; color:#cbd5e1;">
+          ${ru
+            ? 'Механизмы сбора средств, закупки услуг, регулирования качества и защиты от финансовых рисков — предмет HPSR (исследований политики и систем здравоохранения).'
+            : 'Mechanisms of revenue pooling, strategic purchasing, quality regulation, and financial risk protection — the core of HPSR (Health Policy and Systems Research).'}
+        </p>
+      </div>
+    </div>
+
+    <div class="grid-1-2">
+      <div class="neon-card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">${ru ? 'Три уровня экономического анализа' : 'Three Analytical Perspectives'}</div>
+            <div class="card-subtitle">${ru ? 'Нажмите на уровень для анализа управленческого фокуса' : 'Click a tier to inspect management focus'}</div>
+          </div>
+          <span class="fig-badge">${ru ? 'Рис. 1' : 'Fig. 1'}</span>
+        </div>
+
+        <div class="pill-group" id="t1-tier-pills">
+          ${tiers.map((t, idx) => `
+            <button class="mini-pill ${state.tierIdx === idx ? 'active' : ''}" onclick="state.tierIdx=${idx}; updateTab1();">${t.step}</button>
+          `).join('')}
+        </div>
+
+        <div class="control-box" id="t1-tier-box"></div>
+      </div>
+
+      <div class="neon-card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">${ru ? 'Три перспективы одного решения (Сводная матрица)' : 'Three Perspectives on a Single Decision'}</div>
+            <div class="card-subtitle">${ru ? 'Как одно и то же изменение оценивается на разных уровнях' : 'How a single intervention is evaluated across system levels'}</div>
+          </div>
+          <span class="fig-badge emerald">${ru ? 'Таблица 1' : 'Table 1'}</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>${ru ? 'Уровень' : 'Level'}</th>
+                <th>${ru ? 'Главный управленческий вопрос' : 'Core Managerial Question'}</th>
+                <th>${ru ? 'Ключевой риск ошибки' : 'Key Error Risk'}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>${ru ? 'Макро (Система)' : 'Macro (System)'}</strong></td>
+                <td>${ru ? 'Максимизирует ли пакет UHC (ВОУЗ) популяционное здоровье в рамках бюджета и снижает ли OOP (прямые платежи из кармана)?' : 'Does the UHC (Universal Health Coverage) package maximize population health within budget and cut OOP (Out-of-Pocket Payments)?'}</td>
+                <td>${ru ? 'Финансирование дорогостоящих стационаров при недофинансировании первичной помощи и лекарств' : 'Overfunding tertiary hospitals while underfunding primary care and outpatient medicines'}</td>
+              </tr>
+              <tr>
+                <td><strong>${ru ? 'Мезо (Клиника)' : 'Meso (Organization)'}</strong></td>
+                <td>${ru ? 'Как уложиться в тариф DRG (клинико-затратных групп) без потери клинического качества и роста повторных госпитализаций?' : 'How to stay within DRG (Diagnosis-Related Groups) tariffs without hurting quality or raising readmissions?'}</td>
+                <td>${ru ? 'Селекция «лёгких» пациентов (cream-skimming) или преждевременная выписка тяжёлых больных' : 'Cream-skimming low-risk patients or premature discharge of complex cases'}</td>
+              </tr>
+              <tr>
+                <td><strong>${ru ? 'Микро (Пациент / Врач)' : 'Micro (Patient / Clinician)'}</strong></td>
+                <td>${ru ? 'Превышает ли клиническая польза в QALY (годах жизни с поправкой на качество) финансовую нагрузку на семью?' : 'Does clinical benefit in QALY (Quality-Adjusted Life Year) outweigh household financial burden?'}</td>
+                <td>${ru ? 'Отказ от лечения из-за сооплаты или назначение лишних тестов (SID — спрос, индуцированный поставщиком)' : 'Forgone care due to copays or excess tests via SID (Supplier-Induced Demand)'}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="neon-card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">${ru ? 'Причинная цепочка создания ценности: от ресурсов к общественной ценности' : 'Causal Value Creation Chain: From Inputs to Societal Value'}</div>
+          <div class="card-subtitle">${ru ? 'Нажмите на любой этап цепочки, чтобы увидеть точку потенциального разрыва эффективности' : 'Click any stage in the chain to inspect potential efficiency breakdown points'}</div>
+        </div>
+      </div>
+
+      <div class="flow-nodes" id="t1-chain-nodes">
+        ${chainNodes.map((n, i) => `
+          <div class="flow-node ${state.chainIdx === i ? 'active' : ''}" onclick="state.chainIdx=${i}; updateTab1();">
+            <div class="flow-node-step">${n.step}</div>
+            <div class="flow-node-title">${n.title}</div>
+            <div class="flow-node-desc">${n.detail.slice(0, 72)}...</div>
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="grid-2" style="margin-bottom:0; margin-top:12px;">
+        <div class="insight-callout" id="t1-chain-detail" style="margin-top:0;"></div>
+        <div class="insight-callout amber" id="t1-chain-risk" style="margin-top:0;"></div>
+      </div>
+    </div>
+  `;
+  updateTab1();
+}
+
+/* ============================================================
+   TAB 2: Scarcity, PPF (Fig. 3) & Health Capital H(t)
+   ============================================================ */
+function ppfY(x) {
+  return -0.00739645 * x * x - 0.213018 * x + 99.266;
+}
+function ppfSlope(x) {
+  return Math.abs(-2 * 0.00739645 * x - 0.213018);
+}
+
+function updateTab2() {
+  const ru = currentLang === 'ru';
+  const curX = state.ppfX;
+  const curY = ppfY(curX);
+  const mrt = ppfSlope(curX);
+
+  const sx = x => 60 + (x / 100) * 400;
+  const sy = y => 270 - (y / 105) * 240;
+
+  let pathD = '';
+  for (let x = 10; x <= 90; x += 2) {
+    const y = Math.max(0, ppfY(x));
+    pathD += (x === 10 ? `M ${sx(x).toFixed(1)} ${sy(y).toFixed(1)}` : ` L ${sx(x).toFixed(1)} ${sy(y).toFixed(1)}`);
+  }
+
+  const ptA = { x: 22, y: 91 };
+  const ptB = { x: 48, y: 72 };
+  const ptC = { x: 74, y: 43 };
+  const ptD = { x: 48, y: 43 };
+
+  document.getElementById('t2-ppf-chart').innerHTML = `
+    <svg viewBox="0 0 510 315">
+      <defs>
+        <marker id="arrowAmber" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L7,3 z" fill="#f5a623"/>
+        </marker>
+        <marker id="arrowEmerald" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L7,3 z" fill="#3ecf8e"/>
+        </marker>
+      </defs>
+      ${[20,40,60,80,100].map(v => `
+        <line x1="${sx(v)}" y1="30" x2="${sx(v)}" y2="270" stroke="#1e293b" stroke-width="1"/>
+        <text x="${sx(v)}" y="286" text-anchor="middle" fill="#64748b" font-size="10">${v}</text>
+      `).join('')}
+      ${[20,40,60,80,100].map(v => `
+        <line x1="60" y1="${sy(v)}" x2="460" y2="${sy(v)}" stroke="#1e293b" stroke-width="1"/>
+        <text x="52" y="${sy(v)+3}" text-anchor="end" fill="#64748b" font-size="10">${v}</text>
+      `).join('')}
+
+      <line x1="60" y1="270" x2="470" y2="270" stroke="#94a3b8" stroke-width="1.5"/>
+      <line x1="60" y1="270" x2="60" y2="22" stroke="#94a3b8" stroke-width="1.5"/>
+
+      <text x="265" y="305" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="600">
+        ${ru ? 'Профилактика и первичная помощь (индекс объёма X)' : 'Prevention & Primary Care (Volume Index X)'}
+      </text>
+      <text x="16" y="150" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="600" transform="rotate(-90, 16, 150)">
+        ${ru ? 'Специализированная стационарная помощь (Y)' : 'Specialized Inpatient Care (Y)'}
+      </text>
+
+      <path d="${pathD}" fill="none" stroke="#5c9ce6" stroke-width="3"/>
+      <text x="${sx(83)}" y="${sy(ppfY(83)) - 8}" fill="#5c9ce6" font-size="10.5" font-weight="700">
+        ${ru ? 'КПВ (PPF)' : 'PPF'}
+      </text>
+
+      <path d="M ${sx(ptB.x)+6} ${sy(ptB.y)+4} Q ${sx(63)} ${sy(61)} ${sx(ptC.x)-7} ${sy(ptC.y)-6}"
+            fill="none" stroke="#f5a623" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrowAmber)"/>
+      <text x="${sx(66)}" y="${sy(63)}" fill="#f5a623" font-size="10" font-weight="700">B → C</text>
+
+      ${state.ppfShowD ? `
+        <line x1="${sx(ptD.x)}" y1="${sy(ptD.y)}" x2="${sx(ptB.x)}" y2="${sy(ptB.y)+7}"
+              stroke="#3ecf8e" stroke-width="1.8" stroke-dasharray="3,3" marker-end="url(#arrowEmerald)"/>
+        <circle cx="${sx(ptD.x)}" cy="${sy(ptD.y)}" r="5.5" fill="#e05a68" stroke="#fff" stroke-width="1.5"/>
+        <text x="${sx(ptD.x)-8}" y="${sy(ptD.y)+15}" text-anchor="end" fill="#e05a68" font-size="10.5" font-weight="700">
+          D (48; 43) ${ru ? '— неэффективность' : '— inefficiency'}
+        </text>
+      ` : ''}
+
+      <circle cx="${sx(ptA.x)}" cy="${sy(ptA.y)}" r="5.5" fill="#5c9ce6" stroke="#fff" stroke-width="1.5"/>
+      <text x="${sx(ptA.x)+8}" y="${sy(ptA.y)-5}" fill="#e2e8f0" font-size="10.5" font-weight="700">A (22; 91)</text>
+
+      <circle cx="${sx(ptB.x)}" cy="${sy(ptB.y)}" r="5.5" fill="#5c9ce6" stroke="#fff" stroke-width="1.5"/>
+      <text x="${sx(ptB.x)+8}" y="${sy(ptB.y)-5}" fill="#e2e8f0" font-size="10.5" font-weight="700">B (48; 72)</text>
+
+      <circle cx="${sx(ptC.x)}" cy="${sy(ptC.y)}" r="5.5" fill="#5c9ce6" stroke="#fff" stroke-width="1.5"/>
+      <text x="${sx(ptC.x)+8}" y="${sy(ptC.y)+4}" fill="#e2e8f0" font-size="10.5" font-weight="700">C (74; 43)</text>
+
+      <line x1="${sx(curX)}" y1="270" x2="${sx(curX)}" y2="${sy(curY)}" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="2,2"/>
+      <line x1="60" y1="${sy(curY)}" x2="${sx(curX)}" y2="${sy(curY)}" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="2,2"/>
+      <circle cx="${sx(curX)}" cy="${sy(curY)}" r="7.5" fill="#38bdf8" stroke="#080c14" stroke-width="2"/>
+    </svg>
+  `;
+
+  document.getElementById('t2-ppf-val').textContent = `X = ${curX} · Y = ${curY.toFixed(1)}`;
+  const btnD = document.getElementById('t2-ppf-btn-d');
+  btnD.classList.toggle('active', state.ppfShowD);
+  btnD.textContent = ru
+    ? (state.ppfShowD ? '✓ Показана точка D (48; 43)' : 'Показать точку D (48; 43)')
+    : (state.ppfShowD ? '✓ Point D (48; 43) Shown' : 'Show Point D (48; 43)');
+  document.getElementById('t2-ppf-mrt').textContent = ru
+    ? `Альтернативная стоимость: ${mrt.toFixed(2)} ед. Y за 1 ед. X`
+    : `Opportunity Cost: ${mrt.toFixed(2)} units of Y per X`;
+
+  // Grossman Health Capital H(t)
+  const invFactor = state.grossmanInv / 100;
+  const depFactor = state.grossmanDep / 100;
+  let hPoints = [];
+  let hBase = [];
+  let hVal = 92;
+  let hValBase = 92;
+  let healthyYears = 0;
+
+  for (let age = 25; age <= 75; age += 5) {
+    hPoints.push({ age, h: Math.max(10, hVal) });
+    hBase.push({ age, h: Math.max(10, hValBase) });
+    if (hVal >= 40) healthyYears += 5;
+    const netChange = (invFactor * 7.5) - (2.8 + depFactor * 6.5) * Math.pow((age - 20) / 35, 1.25);
+    const baseChange = (0.45 * 7.5) - (2.8 + 0.50 * 6.5) * Math.pow((age - 20) / 35, 1.25);
+    hVal = Math.min(100, hVal + netChange);
+    hValBase = Math.min(100, hValBase + baseChange);
+  }
+
+  const gx = age => 55 + ((age - 25) / 50) * 405;
+  const gy = h => 255 - (h / 105) * 220;
+
+  const hPath = hPoints.map((p, i) => `${i === 0 ? 'M' : 'L'} ${gx(p.age).toFixed(1)} ${gy(p.h).toFixed(1)}`).join(' ');
+  const hBasePath = hBase.map((p, i) => `${i === 0 ? 'M' : 'L'} ${gx(p.age).toFixed(1)} ${gy(p.h).toFixed(1)}`).join(' ');
+
+  document.getElementById('t2-grossman-chart').innerHTML = `
+    <svg viewBox="0 0 490 295">
+      ${[25,35,45,55,65,75].map(a => `
+        <line x1="${gx(a)}" y1="25" x2="${gx(a)}" y2="255" stroke="#1e293b" stroke-width="1"/>
+        <text x="${gx(a)}" y="272" text-anchor="middle" fill="#64748b" font-size="10">${a}</text>
+      `).join('')}
+      ${[20,40,60,80,100].map(v => `
+        <line x1="55" y1="${gy(v)}" x2="460" y2="${gy(v)}" stroke="#1e293b" stroke-width="1"/>
+        <text x="47" y="${gy(v)+3}" text-anchor="end" fill="#64748b" font-size="10">${v}</text>
+      `).join('')}
+      <line x1="55" y1="${gy(40)}" x2="460" y2="${gy(40)}" stroke="#e05a68" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <text x="455" y="${gy(40)-5}" text-anchor="end" fill="#e05a68" font-size="10" font-weight="700">
+        ${ru ? 'Критический порог H_min (утрата трудоспособности)' : 'Critical Threshold H_min (Disability Zone)'}
+      </text>
+      <line x1="55" y1="255" x2="465" y2="255" stroke="#94a3b8" stroke-width="1.5"/>
+      <line x1="55" y1="255" x2="55" y2="20" stroke="#94a3b8" stroke-width="1.5"/>
+
+      <path d="${hBasePath}" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="4,3"/>
+      <path d="${hPath}" fill="none" stroke="#3ecf8e" stroke-width="3"/>
+
+      <text x="260" y="290" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="600">
+        ${ru ? 'Возраст человека (лет)' : 'Age (Years)'}
+      </text>
+      <text x="15" y="140" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="600" transform="rotate(-90, 15, 140)">
+        ${ru ? 'Запас капитала здоровья H(t)' : 'Health Capital Stock H(t)'}
+      </text>
+    </svg>
+  `;
+
+  document.getElementById('t2-grossman-inv-val').textContent = `${state.grossmanInv}%`;
+  document.getElementById('t2-grossman-dep-val').textContent = `${state.grossmanDep}%`;
+  document.getElementById('t2-grossman-yrs').textContent = `${healthyYears} ${ru ? 'лет' : 'yrs'}`;
+  const h75 = hPoints[hPoints.length - 1].h;
+  const h75El = document.getElementById('t2-grossman-h75');
+  h75El.textContent = h75.toFixed(1);
+  h75El.style.color = h75 >= 40 ? 'var(--accent-cyan)' : 'var(--accent-coral)';
+}
+
+function renderTab2() {
+  const ru = currentLang === 'ru';
+  document.getElementById('tab-2').innerHTML = `
+    <div class="section-banner">
+      <div>
+        <h2>${ru ? '2. Шесть форм дефицита, КПВ и модель капитала здоровья' : '2. Six Forms of Scarcity, PPF & Health Capital Model'}</h2>
+        <p>${ru
+          ? 'Ограниченность ресурсов требует явного выбора: каждая дополнительная единица стационарной помощи имеет альтернативную стоимость в виде недополученной профилактики и QALY (годов жизни с поправкой на качество).'
+          : 'Resource scarcity forces explicit trade-offs: every additional unit of inpatient care carries an opportunity cost in forgone prevention and QALY (Quality-Adjusted Life Year) gains.'}</p>
+      </div>
+      <span class="source-tag">${ru ? 'Разделы 3–4 лекции · Grossman (1972)' : 'Lecture Sections 3–4 · Grossman (1972)'}</span>
+    </div>
+
+    <div class="neon-card" style="margin-bottom:20px;">
+      <div class="card-header">
+        <div>
+          <div class="card-title">${ru ? 'Шесть форм ограниченности ресурсов в системе здравоохранения' : 'Six Forms of Resource Scarcity in Healthcare'}</div>
+          <div class="card-subtitle">${ru ? 'Почему управленческие решения не сводятся только к размеру денежного бюджета' : 'Why managerial constraints extend far beyond financial budgets alone'}</div>
+        </div>
+        <span class="fig-badge amber">${ru ? 'Таблица 2' : 'Table 2'}</span>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>${ru ? 'Форма дефицита' : 'Form of Scarcity'}</th>
+              <th>${ru ? 'Проявление в системе' : 'System Manifestation'}</th>
+              <th>${ru ? 'Типичная управленческая ошибка' : 'Typical Managerial Error'}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. ${ru ? 'Бюджетная' : 'Financial Budget'}</strong></td>
+              <td>${ru ? 'Жёсткий потолок средств фонда медстрахования и бюджета (доля CHE (текущих расходов на здравоохранение) в GDP (ВВП))' : 'Hard ceiling on insurance & public funds (share of CHE (Current Health Expenditure) in GDP (Gross Domestic Product))'}</td>
+              <td>${ru ? 'Линейное урезание статей без оценки вклада в QALY (годы жизни с поправкой на качество)' : 'Across-the-board cuts without assessing QALY (Quality-Adjusted Life Year) impact'}</td>
+            </tr>
+            <tr>
+              <td><strong>2. ${ru ? 'Кадровая' : 'Clinical Workforce'}</strong></td>
+              <td>${ru ? 'Дефицит врачей первичного звена, анестезиологов, медсестёр и неравномерность по регионам' : 'Shortage of primary care physicians, specialists, and nurses across regions'}</td>
+              <td>${ru ? 'Закупка дорогого оборудования, на котором некому работать в две смены' : 'Buying expensive equipment without trained staff to run multi-shift operations'}</td>
+            </tr>
+            <tr>
+              <td><strong>3. ${ru ? 'Мощностная' : 'Physical Capacity'}</strong></td>
+              <td>${ru ? 'Ограниченная пропускная способность операционных, аппаратов КТ/МРТ и реанимационных коек' : 'Bottlenecks in operating theaters, CT/MRI scanners, and ICU beds'}</td>
+              <td>${ru ? 'Заполнение коек «лёгкими» случаями вместо перевода их в дневной стационар' : 'Occupying inpatient beds with low-acuity cases suited for day surgery'}</td>
+            </tr>
+            <tr>
+              <td><strong>4. ${ru ? 'Временная' : 'Time (Clinician & Patient)'}</strong></td>
+              <td>${ru ? 'Лимит минут на приём у врача и время ожидания диагностики для пациента' : 'Minutes per consultation for clinicians and waiting times for patients'}</td>
+              <td>${ru ? 'Рост бюрократической отчётности, сокращающий время живого контакта с пациентом' : 'Administrative paperwork crowding out direct clinical consultation time'}</td>
+            </tr>
+            <tr>
+              <td><strong>5. ${ru ? 'Информационная' : 'Evidence & Data'}</strong></td>
+              <td>${ru ? 'Нехватка достоверных данных о реальных клинических исходах и затратах по нозологиям' : 'Lack of reliable data on real-world clinical outcomes and disease-level costs'}</td>
+              <td>${ru ? 'Принятие решений по интуиции без проведения HTA (оценки медицинских технологий)' : 'Intuition-driven decisions without formal HTA (Health Technology Assessment)'}</td>
+            </tr>
+            <tr>
+              <td><strong>6. ${ru ? 'Управленческое внимание' : 'Managerial Attention'}</strong></td>
+              <td>${ru ? 'Ограниченная способность руководства одновременно контролировать десятки реформ' : 'Limited leadership bandwidth to govern dozens of simultaneous reforms'}</td>
+              <td>${ru ? 'Распыление фокуса вместо концентрации на 2–3 приоритетных клинических маршрутах' : 'Diluting focus instead of governing 2–3 high-burden clinical pathways'}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="neon-card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">${ru ? 'Граница производственных возможностей (КПВ) и альтернативная стоимость' : 'Production Possibility Frontier (PPF) & Opportunity Cost'}</div>
+            <div class="card-subtitle">${ru ? 'Опорные точки лекции A(22;91), B(48;72), C(74;43) и неэффективная точка D(48;43)' : 'Lecture benchmarks A(22;91), B(48;72), C(74;43) & inefficient point D(48;43)'}</div>
+          </div>
+          <span class="fig-badge">${ru ? 'Рис. 3' : 'Fig. 3'}</span>
+        </div>
+
+        <div class="chart-frame" id="t2-ppf-chart"></div>
+
+        <div class="control-box" style="margin-top:12px;">
+          <div class="slider-row">
+            <div class="slider-label-line">
+              <span>${ru ? 'Выбор приоритета на границе КПВ (индекс профилактики X):' : 'Frontier Allocation Priority (Prevention Index X):'}</span>
+              <span class="slider-val" id="t2-ppf-val"></span>
+            </div>
+            <input type="range" class="radio-slider" style="--slider-accent:#5c9ce6;" min="15" max="85" value="${state.ppfX}"
+              oninput="state.ppfX=Number(this.value); updateTab2();">
+          </div>
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-top:8px;">
+            <button class="mini-pill" id="t2-ppf-btn-d" onclick="state.ppfShowD=!state.ppfShowD; updateTab2();"></button>
+            <span style="font-size:12px; color:var(--accent-amber); font-weight:700;" id="t2-ppf-mrt"></span>
+          </div>
+        </div>
+
+        <div class="insight-callout">
+          ${ru
+            ? '<strong>Два принципиально разных движения:</strong> переход <strong>D → B</strong> (устранение организационных потерь) даёт +29 ед. стационарной помощи <em>без</em> сокращения профилактики. Переход <strong>B → C</strong> уже на границе КПВ требует отказа от 29 ед. стационара ради +26 ед. профилактики.'
+            : '<strong>Two distinct shifts:</strong> moving <strong>D → B</strong> (eliminating slack) yields +29 inpatient units at <em>zero</em> prevention sacrifice. Moving <strong>B → C</strong> along the PPF trades 29 inpatient units for +26 prevention units.'}
+        </div>
+      </div>
+
+      <div class="neon-card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">${ru ? 'Модель капитала здоровья Гроссмана H(t)' : 'Grossman Health Capital Model H(t)'}</div>
+            <div class="card-subtitle">${ru ? 'Здоровье как накапливаемый и амортизируемый запас (Grossman, 1972)' : 'Health as a depreciable & investable capital stock (Grossman, 1972)'}</div>
+          </div>
+          <span class="fig-badge emerald">Grossman</span>
+        </div>
+
+        <div class="chart-frame" id="t2-grossman-chart"></div>
+
+        <div class="control-box" style="margin-top:12px;">
+          <div class="slider-row">
+            <div class="slider-label-line">
+              <span>${ru ? 'Инвестиции в здоровье I_H (профилактика, образ жизни, контроль):' : 'Health Investments I_H (Prevention, Lifestyle, Adherence):'}</span>
+              <span class="slider-val" id="t2-grossman-inv-val"></span>
+            </div>
+            <input type="range" class="radio-slider" style="--slider-accent:#3ecf8e;" min="10" max="100" value="${state.grossmanInv}"
+              oninput="state.grossmanInv=Number(this.value); updateTab2();">
+          </div>
+          <div class="slider-row">
+            <div class="slider-label-line">
+              <span>${ru ? 'Темп износа капитала здоровья δ(t) (нагрузка, стресс, факторы риска):' : 'Health Depreciation Rate δ(t) (Stress, Risk Factors):'}</span>
+              <span class="slider-val" id="t2-grossman-dep-val"></span>
+            </div>
+            <input type="range" class="radio-slider" style="--slider-accent:#e05a68;" min="15" max="95" value="${state.grossmanDep}"
+              oninput="state.grossmanDep=Number(this.value); updateTab2();">
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-label">${ru ? 'Активных лет выше H_min' : 'Active Years Above H_min'}</div>
+            <div class="kpi-value" style="color:var(--accent-emerald);" id="t2-grossman-yrs"></div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">${ru ? 'Запас H(75) в 75 лет' : 'Health Stock at Age 75'}</div>
+            <div class="kpi-value" id="t2-grossman-h75"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+  updateTab2();
+}
+
+/* ============================================================
+   TAB 3: Performance Measurement, 5 Efficiencies & Value for Money
+   ============================================================ */
+function updateTab3() {
+  const ru = currentLang === 'ru';
+  const sx = x => 58 + ((x - 30) / 75) * 410;
+  const sy = y => 265 - ((y - 30) / 75) * 230;
+
+  const t = state.vfmReeng / 100;
+  const simX = 70 - t * 14;
+  const simY = 62 + t * 19;
+  const vfmScore = Math.min(98, Math.max(25, (simY / simX) * 58));
+
+  document.getElementById('t3-fig4-chart').innerHTML = `
+    <svg viewBox="0 0 510 310">
+      <defs>
+        <marker id="arrowGreen4" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L7,3 z" fill="#3ecf8e"/>
+        </marker>
+      </defs>
+
+      <rect x="58" y="35" width="${sx(70)-58}" height="${sy(62)-35}" fill="rgba(62, 207, 142, 0.08)"/>
+      <text x="66" y="50" fill="#3ecf8e" font-size="9.5" font-weight="700">
+        ${ru ? 'ЗОНА ВЫСОКОЙ ЦЕННОСТИ (меньше ресурсов, выше результат)' : 'HIGH VALUE ZONE (Lower Cost, Better Outcome)'}
+      </text>
+
+      ${[40,55,70,85,100].map(v => `
+        <line x1="${sx(v)}" y1="35" x2="${sx(v)}" y2="265" stroke="#1e293b" stroke-width="1"/>
+        <text x="${sx(v)}" y="281" text-anchor="middle" fill="#64748b" font-size="10">${v}</text>
+        <line x1="58" y1="${sy(v)}" x2="468" y2="${sy(v)}" stroke="#1e293b" stroke-width="1"/>
+        <text x="50" y="${sy(v)+3}" text-anchor="end" fill="#64748b" font-size="10">${v}</text>
+      `).join('')}
+
+      <line x1="${sx(70)}" y1="35" x2="${sx(70)}" y2="265" stroke="#475569" stroke-width="1" stroke-dasharray="4,3"/>
+      <line x1="58" y1="${sy(62)}" x2="468" y2="${sy(62)}" stroke="#475569" stroke-width="1" stroke-dasharray="4,3"/>
+
+      <line x1="58" y1="265" x2="475" y2="265" stroke="#94a3b8" stroke-width="1.5"/>
+      <line x1="58" y1="265" x2="58" y2="28" stroke="#94a3b8" stroke-width="1.5"/>
+
+      <text x="265" y="300" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="600">
+        ${ru ? 'Использование ресурсов / удельные затраты (индекс)' : 'Resource Use / Unit Cost (Index)'}
+      </text>
+      <text x="15" y="150" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="600" transform="rotate(-90, 15, 150)">
+        ${ru ? 'Результат с поправкой на качество' : 'Quality-Adjusted Health Outcome'}
+      </text>
+
+      <line x1="${sx(70)-4}" y1="${sy(62)-4}" x2="${sx(58)+6}" y2="${sy(78)+6}"
+            stroke="#3ecf8e" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrowGreen4)"/>
+
+      <!-- 1. Current Model (70, 62) -->
+      <circle cx="${sx(70)}" cy="${sy(62)}" r="6" fill="#94a3b8" stroke="#fff" stroke-width="1.5"/>
+      <text x="${sx(70)+8}" y="${sy(62)+14}" fill="#e2e8f0" font-size="10" font-weight="700">
+        ${ru ? 'Текущая модель (70; 62)' : 'Current Model (70; 62)'}
+      </text>
+
+      <!-- 2. Process Improvement (58, 78) -->
+      <circle cx="${sx(58)}" cy="${sy(78)}" r="6" fill="#3ecf8e" stroke="#fff" stroke-width="1.5"/>
+      <text x="${sx(58)}" y="${sy(78)-10}" text-anchor="middle" fill="#3ecf8e" font-size="10" font-weight="700">
+        ${ru ? 'Улучшение процесса (58; 78)' : 'Process Improvement (58; 78)'}
+      </text>
+
+      <!-- 3. New Technology (88, 91) -->
+      <circle cx="${sx(88)}" cy="${sy(91)}" r="6" fill="#5c9ce6" stroke="#fff" stroke-width="1.5"/>
+      <text x="${sx(88)-4}" y="${sy(91)-10}" text-anchor="middle" fill="#5c9ce6" font-size="10" font-weight="700">
+        ${ru ? 'Новая технология (88; 91)' : 'New Technology (88; 91)'}
+      </text>
+
+      <!-- 4. Cost Cutting without Quality Control (46, 48) -->
+      <circle cx="${sx(46)}" cy="${sy(48)}" r="6" fill="#e05a68" stroke="#fff" stroke-width="1.5"/>
+      <text x="${sx(46)+6}" y="${sy(48)+15}" text-anchor="middle" fill="#e05a68" font-size="10" font-weight="700">
+        ${ru ? 'Урезание затрат без качества (46; 48)' : 'Quality-Blind Cuts (46; 48)'}
+      </text>
+
+      <!-- 5. Excess Activity (94, 66) — positioned cleanly above dot so it never overlaps Current Model -->
+      <circle cx="${sx(94)}" cy="${sy(66)}" r="6" fill="#f5a623" stroke="#fff" stroke-width="1.5"/>
+      <text x="${sx(94)+4}" y="${sy(66)-11}" text-anchor="end" fill="#f5a623" font-size="10" font-weight="700">
+        ${ru ? 'Избыточная активность (94; 66)' : 'Excess Activity (94; 66)'}
+      </text>
+
+      <!-- Interactive Simulated Clinic Position -->
+      <circle cx="${sx(simX)}" cy="${sy(simY)}" r="7.5" fill="#38bdf8" stroke="#080c14" stroke-width="2"/>
+    </svg>
+  `;
+
+  document.getElementById('t3-vfm-val').textContent = `${state.vfmReeng}% → (${simX.toFixed(0)}; ${simY.toFixed(0)})`;
+  document.getElementById('t3-gauge-box').innerHTML = buildSpeedometerSVG(
+    vfmScore,
+    ru ? 'Индекс Value for Money' : 'Value for Money Index',
+    ru ? `Затраты: ${simX.toFixed(0)} · Исход: ${simY.toFixed(0)}` : `Cost: ${simX.toFixed(0)} · Outcome: ${simY.toFixed(0)}`
+  );
+}
+
+function renderTab3() {
+  const ru = currentLang === 'ru';
+  document.getElementById('tab-3').innerHTML = `
+    <div class="section-banner">
+      <div>
+        <h2>${ru ? '3. Измерение результатов, 5 видов эффективности и Value for Money' : '3. Performance Measurement, 5 Types of Efficiency & Value for Money'}</h2>
+        <p>${ru
+          ? 'Экономия без контроля клинического качества разрушает ценность. Истинная эффективность означает максимум качественных исходов на единицу затраченных ресурсов.'
+          : 'Cost cutting without clinical quality control destroys value. True efficiency means maximizing quality-adjusted outcomes per unit of resources used.'}</p>
+      </div>
+      <span class="source-tag">${ru ? 'Разделы 5–7 лекции · Quality-Adjusted Value for Money' : 'Lecture Sections 5–7 · Quality-Adjusted Value for Money'}</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="neon-card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">${ru ? 'Соотношение результата и использования ресурсов' : 'Outcome vs. Resource Use (Value for Money)'}</div>
+            <div class="card-subtitle">${ru ? '5 сценариев из лекции + симулятор реинжиниринга клинического процесса' : '5 lecture benchmarks + clinical process reengineering simulator'}</div>
+          </div>
+          <span class="fig-badge emerald">${ru ? 'Рис. 4' : 'Fig. 4'}</span>
+        </div>
+
+        <div class="chart-frame" id="t3-fig4-chart"></div>
+
+        <div class="control-box" style="margin-top:12px;">
+          <div class="slider-row">
+            <div class="slider-label-line">
+              <span>${ru ? 'Степень внедрения бережливых протоколов (реинжиниринг процесса):' : 'Clinical Pathway Reengineering Intensity:'}</span>
+              <span class="slider-val" id="t3-vfm-val"></span>
+            </div>
+            <input type="range" class="radio-slider" style="--slider-accent:#3ecf8e;" min="0" max="100" value="${state.vfmReeng}"
+              oninput="state.vfmReeng=Number(this.value); updateTab3();">
+          </div>
+        </div>
+
+        <div class="insight-callout emerald">
+          ${ru
+            ? '<strong>Ключевой вывод:</strong> переход в точку <em>«Улучшение процесса (58; 78)»</em> снижает затраты на 17% и одновременно повышает качество исходов на 26%. Точка <em>«Новая технология (88; 91)»</em> требует проверки через HTA (оценку медицинских технологий).'
+            : '<strong>Key Insight:</strong> moving to <em>"Process Improvement (58; 78)"</em> cuts resource use by 17% while raising outcomes by 26%. <em>"New Technology (88; 91)"</em> requires formal HTA (Health Technology Assessment).'}
+        </div>
+      </div>
+
+      <div class="neon-card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">${ru ? 'Индекс ценности (Value for Money) и 4 исхода проектов' : 'Value-for-Money Gauge & 4 Improvement Outcomes'}</div>
+            <div class="card-subtitle">${ru ? 'Оценка сбалансированности затрат и клинического качества' : 'Balancing resource use against clinical quality'}</div>
+          </div>
+          <span class="fig-badge">${ru ? 'Таблица 5' : 'Table 5'}</span>
+        </div>
+
+        <div class="gauge-wrapper" id="t3-gauge-box"></div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:24%;">${ru ? 'Исход проекта' : 'Project Outcome'}</th>
+                <th style="width:16%;">${ru ? 'Ресурсы (ΔC)' : 'Resources (ΔC)'}</th>
+                <th style="width:22%;">${ru ? 'Качество / Исход (ΔE)' : 'Quality / Outcome (ΔE)'}</th>
+                <th style="width:38%;">${ru ? 'Управленческий вердикт' : 'Managerial Verdict'}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. ${ru ? 'Доминирующий успех' : 'Dominant Win'}</strong></td>
+                <td style="color:var(--accent-emerald);">↓ ${ru ? 'Ниже' : 'Lower'}</td>
+                <td style="color:var(--accent-emerald);">↑ ${ru ? 'Выше' : 'Higher'}</td>
+                <td>${ru ? 'Немедленное масштабирование (устранение потерь)' : 'Scale immediately (waste elimination)'}</td>
+              </tr>
+              <tr>
+                <td><strong>2. ${ru ? 'Затратно-эффективный рост' : 'Cost-Effective Gain'}</strong></td>
+                <td style="color:var(--accent-amber);">↑ ${ru ? 'Выше' : 'Higher'}</td>
+                <td style="color:var(--accent-emerald);">↑↑ ${ru ? 'Существенно выше' : 'Much Higher'}</td>
+                <td>${ru ? 'Одобрить, если ICER (затраты на 1 QALY) ниже порога λ' : 'Approve if ICER per QALY is below threshold λ'}</td>
+              </tr>
+              <tr>
+                <td><strong>3. ${ru ? 'Ложная экономия' : 'False Economy'}</strong></td>
+                <td style="color:var(--accent-emerald);">↓ ${ru ? 'Ниже' : 'Lower'}</td>
+                <td style="color:var(--accent-coral);">↓↓ ${ru ? 'Падает' : 'Drops'}</td>
+                <td>${ru ? 'Отклонить: рост осложнений и повторных госпитализаций' : 'Reject: triggers complications & readmissions'}</td>
+              </tr>
+              <tr>
+                <td><strong>4. ${ru ? 'Избыточная активность' : 'Excess Activity'}</strong></td>
+                <td style="color:var(--accent-coral);">↑↑ ${ru ? 'Растут' : 'Surges'}</td>
+                <td style="color:var(--text-secondary);">≈ ${ru ? 'Без изменений' : 'Flat'}</td>
+                <td>${ru ? 'Пересмотреть стимулы оплаты (уйти от FFS — оплаты за отдельную услугу)' : 'Reform payment incentives (move away from FFS)'}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:0;">
+      <div class="neon-card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">${ru ? 'Семь уровней показателей эффективности' : 'Seven Levels of Performance Indicators'}</div>
+            <div class="card-subtitle">${ru ? 'От учёта затрат до распределительной справедливости' : 'From input accounting to distributional equity'}</div>
+          </div>
+          <span class="fig-badge">${ru ? 'Таблица 3' : 'Table 3'}</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>${ru ? 'Уровень показателя' : 'Indicator Level'}</th>
+                <th>${ru ? 'Примеры метрик' : 'Metric Examples'}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td><strong>${ru ? 'Ресурсы (Inputs)' : 'Inputs'}</strong></td><td>${ru ? 'Врачей и коек на 10 000 населения, оснащённость' : 'Physicians & beds per 10,000 population'}</td></tr>
+              <tr><td>2</td><td><strong>${ru ? 'Затраты (Costs)' : 'Costs'}</strong></td><td>${ru ? 'Себестоимость койко-дня, доля CHE (текущих расходов на здравоохранение) в GDP (ВВП)' : 'Cost per bed-day, CHE (Current Health Expenditure) % of GDP'}</td></tr>
+              <tr><td>3</td><td><strong>${ru ? 'Процессы (Processes)' : 'Processes'}</strong></td><td>${ru ? 'Доля назначений по клиническим протоколам, время до тромболизиса' : 'Guideline adherence rate, door-to-needle time'}</td></tr>
+              <tr><td>4</td><td><strong>${ru ? 'Выпуски (Outputs)' : 'Outputs'}</strong></td><td>${ru ? 'Число выписанных пациентов по DRG (клинико-затратным группам), охват вакцинацией' : 'Discharges by DRG (Diagnosis-Related Groups), vaccination count'}</td></tr>
+              <tr><td>5</td><td><strong>${ru ? 'Клинические исходы' : 'Clinical Outcomes'}</strong></td><td>${ru ? '30-дневная летальность, доля пациентов с целевым АД <140/90' : '30-day mortality, % patients with controlled BP <140/90'}</td></tr>
+              <tr><td>6</td><td><strong>${ru ? 'Интегральное здоровье' : 'Aggregate Health'}</strong></td><td>${ru ? 'Прирост QALY (годов жизни с поправкой на качество), снижение DALY (годов жизни, скорректированных по нетрудоспособности)' : 'QALY (Quality-Adjusted Life Year) gained, DALY (Disability-Adjusted Life Year) averted'}</td></tr>
+              <tr><td>7</td><td><strong>${ru ? 'Справедливость (Equity)' : 'Equity'}</strong></td><td>${ru ? 'Разрыв в SCI (индексе охвата услугами) и OOP (прямых платежах из кармана) между квинтилями Q1 и Q5' : 'Gap in SCI (Service Coverage Index) & OOP (Out-of-Pocket Payments) across Q1–Q5'}</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="neon-card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">${ru ? 'Пять видов эффективности в экономике здравоохранения' : 'Five Types of Efficiency in Health Economics'}</div>
+            <div class="card-subtitle">${ru ? 'Комплексная рамка для оценки клиники и национальной системы' : 'Comprehensive framework for hospital and system evaluation'}</div>
+          </div>
+          <span class="fig-badge amber">${ru ? 'Таблица 4' : 'Table 4'}</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>${ru ? 'Вид эффективности' : 'Efficiency Type'}</th>
+                <th>${ru ? 'Экономический смысл' : 'Economic Meaning'}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. ${ru ? 'Техническая' : 'Technical'}</strong></td>
+                <td>${ru ? 'Максимум медицинского выпуска при заданном наборе физических ресурсов (работа на границе КПВ, без потерь времени и мощностей).' : 'Maximum health output from given physical inputs (operating on the PPF without slack).'}</td>
+              </tr>
+              <tr>
+                <td><strong>2. ${ru ? 'Производственная (затратная)' : 'Productive (Cost)'}</strong></td>
+                <td>${ru ? 'Достижение заданного клинического результата с минимальными денежными издержками (например, замена части круглосуточных коек дневным стационаром).' : 'Achieving a given clinical outcome at minimum financial cost (e.g., shifting eligible cases to day care).'}</td>
+              </tr>
+              <tr>
+                <td><strong>3. ${ru ? 'Аллокативная' : 'Allocative'}</strong></td>
+                <td>${ru ? 'Распределение бюджета между программами так, чтобы последний тенге приносил одинаковый максимальный прирост QALY (годов жизни с поправкой на качество).' : 'Allocating budgets across programs so the marginal dollar yields equal maximum QALY (Quality-Adjusted Life Year) gains.'}</td>
+              </tr>
+              <tr>
+                <td><strong>4. ${ru ? 'Динамическая' : 'Dynamic'}</strong></td>
+                <td>${ru ? 'Способность системы внедрять экономически оправданные инновации, цифровизацию и профилактику во времени.' : 'Capacity to adopt cost-effective innovations, digital tools, and prevention over time.'}</td>
+              </tr>
+              <tr>
+                <td><strong>5. ${ru ? 'Социальная (распределительная)' : 'Social (Distributional)'}</strong></td>
+                <td>${ru ? 'Сочетание эффективности с горизонтальной и вертикальной справедливостью и защитой уязвимых групп от бедности.' : 'Combining efficiency with horizontal/vertical equity and protecting vulnerable groups from impoverishment.'}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  `;
+  updateTab3();
+}
+
+/* ============================================================
+   TAB 4: Healthcare Market Failures (Arrow 1963, SID, PED, Sectors)
+   ============================================================ */
+function updateTab4() {
+  const ru = currentLang === 'ru';
+  const shift = (state.sidAlpha / 100) * 24;
+  const q0 = 70;
+  const q1 = 70 + shift;
+  const dwl = 0.5 * shift * shift;
+
+  const sx = q => 55 + (q / 105) * 405;
+  const sy = p => 260 - (p / 115) * 225;
+
+  document.getElementById('t4-sid-chart').innerHTML = `
+    <svg viewBox="0 0 495 300">
+      ${[20,40,60,80,100].map(v => `
+        <line x1="${sx(v)}" y1="25" x2="${sx(v)}" y2="260" stroke="#1e293b" stroke-width="1"/>
+        <text x="${sx(v)}" y="276" text-anchor="middle" fill="#64748b" font-size="10">${v}</text>
+        <line x1="55" y1="${sy(v)}" x2="460" y2="${sy(v)}" stroke="#1e293b" stroke-width="1"/>
+        <text x="47" y="${sy(v)+3}" text-anchor="end" fill="#64748b" font-size="10">${v}</text>
+      `).join('')}
+
+      <polygon points="${sx(q0)},${sy(30)} ${sx(q1)},${sy(30)} ${sx(q1)},${sy(100 - q1)}"
+               fill="rgba(224, 90, 104, 0.35)" stroke="#e05a68" stroke-width="1.2"/>
+
+      <line x1="55" y1="${sy(30)}" x2="460" y2="${sy(30)}" stroke="#3ecf8e" stroke-width="2.2"/>
+      <text x="455" y="${sy(30)-6}" text-anchor="end" fill="#3ecf8e" font-size="10" font-weight="700">MC = 30</text>
+
+      <line x1="${sx(0)}" y1="${sy(100)}" x2="${sx(100)}" y2="${sy(0)}" stroke="#5c9ce6" stroke-width="2.5"/>
+      <text x="${sx(14)}" y="${sy(89)}" fill="#5c9ce6" font-size="10.5" font-weight="700">
+        ${ru ? 'D₀ (истинный спрос)' : 'D₀ (Informed Demand)'}
+      </text>
+
+      <line x1="${sx(shift)}" y1="${sy(100)}" x2="${sx(Math.min(105, 100+shift))}" y2="${sy(Math.max(0, 100+shift-105))}"
+            stroke="#f5a623" stroke-width="2.5" stroke-dasharray="5,3"/>
+      <text x="${sx(18 + shift)}" y="${sy(85)}" fill="#f5a623" font-size="10.5" font-weight="700">
+        D₁ (SID)
+      </text>
+
+      <line x1="${sx(q0)}" y1="${sy(30)}" x2="${sx(q0)}" y2="260" stroke="#5c9ce6" stroke-width="1.2" stroke-dasharray="3,3"/>
+      <line x1="${sx(q1)}" y1="${sy(30)}" x2="${sx(q1)}" y2="260" stroke="#f5a623" stroke-width="1.2" stroke-dasharray="3,3"/>
+
+      <circle cx="${sx(q0)}" cy="${sy(30)}" r="5" fill="#5c9ce6"/>
+      <circle cx="${sx(q1)}" cy="${sy(30)}" r="5.5" fill="#f5a623"/>
+
+      <text x="${sx(q0)}" y="253" text-anchor="middle" fill="#5c9ce6" font-size="10" font-weight="700">Q₀=${q0}</text>
+      <text x="${sx(q1)+10}" y="253" text-anchor="start" fill="#f5a623" font-size="10" font-weight="700">Q₁=${q1.toFixed(0)}</text>
+
+      <line x1="55" y1="260" x2="468" y2="260" stroke="#94a3b8" stroke-width="1.5"/>
+      <line x1="55" y1="260" x2="55" y2="20" stroke="#94a3b8" stroke-width="1.5"/>
+      <text x="260" y="293" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="600">
+        ${ru ? 'Объём назначенных услуг и диагностических процедур (Q)' : 'Volume of Prescribed Services & Diagnostics (Q)'}
+      </text>
+      <text x="15" y="140" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="600" transform="rotate(-90, 15, 140)">
+        ${ru ? 'Цена / Предельные издержки' : 'Price / Marginal Cost'}
+      </text>
+    </svg>
+  `;
+
+  document.getElementById('t4-sid-val').textContent = `${state.sidAlpha}% → +${shift.toFixed(1)} ${ru ? 'ед.' : 'units'}`;
+  document.getElementById('t4-sid-over').textContent = `+${shift.toFixed(1)} ${ru ? 'ед.' : 'units'}`;
+  document.getElementById('t4-sid-dwl').textContent = `${dwl.toFixed(0)} ${ru ? 'усл. ед.' : 'units'}`;
+
+  const services = ru ? [
+    { name: 'Экстренная помощь', ped: 0.05, color: '#e05a68' },
+    { name: 'Первичная помощь (ПМСП)', ped: 0.20, color: '#f5a623' },
+    { name: 'Амбулаторная диагностика', ped: 0.45, color: '#5c9ce6' },
+    { name: 'Плановая / эстетическая', ped: 1.35, color: '#3ecf8e' }
+  ] : [
+    { name: 'Emergency Care', ped: 0.05, color: '#e05a68' },
+    { name: 'Primary Care', ped: 0.20, color: '#f5a623' },
+    { name: 'Outpatient Diagnostics', ped: 0.45, color: '#5c9ce6' },
+    { name: 'Elective / Cosmetic', ped: 1.35, color: '#3ecf8e' }
+  ];
+
+  document.getElementById('t4-ped-chart').innerHTML = `
+    <svg viewBox="0 0 495 265">
+      ${services.map((s, idx) => {
+        const y = 32 + idx * 54;
+        const pctDrop = Math.min(95, s.ped * state.pedShock);
+        const barW = (pctDrop / 100) * 280;
+        return `
+          <text x="14" y="${y + 13}" fill="#e2e8f0" font-size="11.5" font-weight="600">${s.name}</text>
+          <text x="14" y="${y + 28}" fill="#94a3b8" font-size="10">|PED| = ${s.ped.toFixed(2)}</text>
+          <rect x="185" y="${y + 4}" width="285" height="22" rx="4" fill="#162033" stroke="#1e293b"/>
+          <rect x="185" y="${y + 4}" width="${Math.max(4, barW).toFixed(1)}" height="22" rx="4" fill="${s.color}" opacity="0.88"/>
+          <text x="${(192 + barW).toFixed(1)}" y="${y + 19}" fill="#ffffff" font-size="10.5" font-weight="700">-${pctDrop.toFixed(1)}%</text>
+        `;
+      }).join('')}
+      <text x="250" y="254" text-anchor="middle" fill="#94a3b8" font-size="10.5">
+        ${ru ? `Падение объёма спроса (%) при росте цены / сооплаты на +${state.pedShock}%` : `Demand Volume Drop (%) under a +${state.pedShock}% Price / Copay Shock`}
+      </text>
+    </svg>
+  `;
+
+  document.getElementById('t4-ped-val').textContent = `+${state.pedShock}%`;
+}
+
+function renderTab4() {
+  const ru = currentLang === 'ru';
+  document.getElementById('tab-4').innerHTML = `
+    <div class="section-banner">
+      <div>
+        <h2>${ru ? '4. Провалы рынка медицины: асимметрия информации, SID и эластичность' : '4. Healthcare Market Failures: Information Asymmetry, SID & Elasticity'}</h2>
+        <p>${ru
+          ? 'Классическая теорема Эрроу (Arrow, 1963): рынок медицинских услуг не достигает оптимума Парето без регулирования из-за неопределённости болезни, агентской проблемы и низкой ценовой эластичности.'
+          : 'Arrow (1963) seminal insight: medical markets fail to achieve Pareto efficiency without regulation due to illness uncertainty, agency problems, and low price elasticity.'}</p>
+      </div>
+      <span class="source-tag">${ru ? 'Микроэкономический блок · Arrow (1963)' : 'Microeconomic Module · Arrow (1963)'}</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="neon-card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">${ru ? 'Спрос, индуцированный поставщиком — SID (спрос, индуцированный поставщиком)' : 'Supplier-Induced Demand — SID (Supplier-Induced Demand)'}</div>
+            <div class="card-subtitle">${ru ? 'Врач выступает двойным агентом: советчиком пациента и получателем дохода' : 'Physician acts as dual agent: patient advisor and revenue-earning provider'}</div>
+          </div>
+          <span class="fig-badge amber">SID</span>
+        </div>
+
+        <div class="chart-frame" id="t4-sid-chart"></div>
+
+        <div class="control-box" style="margin-top:12px;">
+          <div class="slider-row">
+            <div class="slider-label-line">
+              <span>${ru ? 'Сила финансовых стимулов при оплате за услугу (FFS — оплата за отдельную услугу):' : 'Financial Incentive Strength under FFS (Fee-for-Service):'}</span>
+              <span class="slider-val" id="t4-sid-val"></span>
+            </div>
+            <input type="range" class="radio-slider" style="--slider-accent:#f5a623;" min="0" max="100" value="${state.sidAlpha}"
+              oninput="state.sidAlpha=Number(this.value); updateTab4();">
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-label">${ru ? 'Избыточный объём (Q₁ − Q₀)' : 'Overconsumption (Q₁ − Q₀)'}</div>
+            <div class="kpi-value" style="color:var(--accent-amber);" id="t4-sid-over"></div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">${ru ? 'Чистые потери благосостояния' : 'Deadweight Welfare Loss'}</div>
+            <div class="kpi-value" style="color:var(--accent-coral);" id="t4-sid-dwl"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="neon-card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">${ru ? 'Ценовая эластичность спроса — PED (ценовая эластичность спроса)' : 'Price Elasticity of Demand — PED (Price Elasticity of Demand)'}</div>
+            <div class="card-subtitle">${ru ? 'Реакция пациентов на повышение прямых платежей OOP (прямых платежей из кармана)' : 'Patient utilization response to higher OOP (Out-of-Pocket Payments)'}</div>
+          </div>
+          <span class="fig-badge">PED</span>
+        </div>
+
+        <div class="chart-frame" id="t4-ped-chart"></div>
+
+        <div class="control-box" style="margin-top:12px;">
+          <div class="slider-row">
+            <div class="slider-label-line">
+              <span>${ru ? 'Рост цены / сооплаты для пациента (ΔP, %):' : 'Patient Price / Copayment Shock (ΔP, %):'}</span>
+              <span class="slider-val" id="t4-ped-val"></span>
+            </div>
+            <input type="range" class="radio-slider" style="--slider-accent:#5c9ce6;" min="5" max="60" value="${state.pedShock}"
+              oninput="state.pedShock=Number(this.value); updateTab4();">
+          </div>
+        </div>
+
+        <div class="insight-callout amber">
+          ${ru
+            ? '<strong>Парадокс эластичности:</strong> при экстренной помощи (|PED| ≈ 0,05) рост цены почти не снижает объём, но превращает лечение в катастрофический финансовый удар для семьи. При профилактике (|PED| ≈ 0,20–0,45) барьер цены заставляет откладывать визит до поздней стадии болезни.'
+            : '<strong>Elasticity Paradox:</strong> in emergency care (|PED| ≈ 0.05), price hikes barely reduce volume but inflict catastrophic financial shock. In preventive care (|PED| ≈ 0.20–0.45), price barriers delay care until advanced stages.'}
+        </div>
+      </div>
+    </div>
+
+    <div class="neon-card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">${ru ? 'Сравнительная экономика трёх секторов здравоохранения' : 'Comparative Economics of Three Healthcare Sectors'}</div>
+          <div class="card-subtitle">${ru ? 'Почему единый рыночный шаблон не работает для разных звеньев помощи' : 'Why a single market template fails across different care settings'}</div>
+        </div>
+        <span class="fig-badge emerald">${ru ? 'Секторальный анализ' : 'Sector Matrix'}</span>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>${ru ? 'Сектор здравоохранения' : 'Healthcare Sector'}</th>
+              <th>${ru ? 'Структура издержек' : 'Cost Structure'}</th>
+              <th>${ru ? 'Главная агентская проблема' : 'Primary Agency Problem'}</th>
+              <th>${ru ? 'Оптимальный механизм оплаты' : 'Optimal Payment Mechanism'}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. ${ru ? 'Первичная медико-санитарная помощь (ПМСП)' : 'Primary Health Care (PHC)'}</strong></td>
+              <td>${ru ? 'Высокая доля постоянных расходов на команду врача и медсестры; низкая предельная стоимость визита' : 'High fixed team costs; low marginal cost per visit'}</td>
+              <td>${ru ? 'Недостаточная профилактика и направление сложных пациентов в стационар вместо ведения на участке' : 'Under-provision of prevention and excessive referrals to hospitals'}</td>
+              <td>${ru ? 'Подушевое финансирование (Capitation) + бонусы P4P (оплата за результат) по контролю хронических болезней' : 'Capitation + P4P (Pay-for-Performance) bonuses for chronic care control'}</td>
+            </tr>
+            <tr>
+              <td><strong>2. ${ru ? 'Многопрофильные стационары' : 'Acute Care Hospitals'}</strong></td>
+              <td>${ru ? 'Капиталоёмкая инфраструктура, круглосуточные дежурства, высокая стоимость койко-дня и технологий' : 'Capital-intensive infrastructure, 24/7 staffing, high bed-day & tech costs'}</td>
+              <td>${ru ? 'Затягивание госпитализации при оплате за койко-день или рост числа процедур при FFS (оплате за отдельную услугу)' : 'Prolonged stays under per-diem or over-treatment under FFS (Fee-for-Service)'}</td>
+              <td>${ru ? 'Оплата по DRG (клинико-затратным группам) с глобальным бюджетом и штрафами за повторные госпитализаций' : 'DRG (Diagnosis-Related Groups) case payments with global budget & readmission penalties'}</td>
+            </tr>
+            <tr>
+              <td><strong>3. ${ru ? 'Долгосрочный и паллиативный уход' : 'Long-Term & Nursing Care'}</strong></td>
+              <td>${ru ? 'Трудоёмкий уход (до 75–80% затрат — оплата труда младшего и среднего медперсонала)' : 'Labor-intensive care (75–80% nursing & caregiver wages)'}</td>
+              <td>${ru ? 'Снижение качества ухода за когнитивно уязвимыми пациентами при жёстком фиксированном тарифе' : 'Quality skimping on cognitively vulnerable patients under rigid fixed rates'}</td>
+              <td>${ru ? 'Смешанный тариф с учётом тяжести состояния (case-mix) и внешним аудитом стандартов ухода' : 'Case-mix adjusted per-diem + mandatory external quality & staffing audits'}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+  updateTab4();
+}
+
+/* ============================================================
+   TAB 5: Insurance, Moral Hazard & Financial Protection
+   ============================================================ */
+function updateTab5() {
+  const ru = currentLang === 'ru';
+  const need = 100;
+  const demand = Math.max(20, need - state.covFinBarrier);
+  const util = Math.max(15, demand - state.covAccessBarrier);
+  const effCov = Math.max(10, util - state.covQualityGap);
+
+  const cascadeItems = ru ? [
+    { label: '1. Потребность в помощи', val: need, color: '#5c9ce6', note: '100% лиц с заболеванием' },
+    { label: '2. Обращение (Спрос)', val: demand, color: '#38bdf8', note: `−${state.covFinBarrier}% отказ из-за цены OOP (прямых платежей)` },
+    { label: '3. Фактическое использование', val: util, color: '#f5a623', note: `−${state.covAccessBarrier}% очереди / транспортные барьеры` },
+    { label: '4. Эффективный охват', val: effCov, color: '#3ecf8e', note: `−${state.covQualityGap}% потери из-за дефектов качества` }
+  ] : [
+    { label: '1. Population Health Need', val: need, color: '#5c9ce6', note: '100% of individuals with condition' },
+    { label: '2. Care-Seeking (Demand)', val: demand, color: '#38bdf8', note: `−${state.covFinBarrier}% forgone due to OOP (Out-of-Pocket) price` },
+    { label: '3. Service Utilization', val: util, color: '#f5a623', note: `−${state.covAccessBarrier}% waiting & geographic barriers` },
+    { label: '4. Effective Coverage', val: effCov, color: '#3ecf8e', note: `−${state.covQualityGap}% lost to suboptimal quality` }
+  ];
+
+  document.getElementById('t5-cascade-chart').innerHTML = `
+    <svg viewBox="0 0 495 250">
+      ${cascadeItems.map((c, idx) => {
+        const y = 24 + idx * 54;
+        const w = (c.val / 100) * 285;
+        return `
+          <text x="12" y="${y + 14}" fill="#f1f5f9" font-size="11.5" font-weight="700">${c.label}</text>
+          <text x="12" y="${y + 29}" fill="#94a3b8" font-size="10">${c.note}</text>
+          <rect x="200" y="${y + 5}" width="285" height="24" rx="5" fill="#162033" stroke="#1e293b"/>
+          <rect x="200" y="${y + 5}" width="${w.toFixed(1)}" height="24" rx="5" fill="${c.color}" opacity="0.9"/>
+          <text x="${(200 + w - 8).toFixed(1)}" y="${y + 21}" text-anchor="end" fill="#080c14" font-size="11" font-weight="800">${c.val}%</text>
+        `;
+      }).join('')}
+    </svg>
+  `;
+
+  document.getElementById('t5-fin-val').textContent = `−${state.covFinBarrier}%`;
+  document.getElementById('t5-acc-val').textContent = `−${state.covAccessBarrier}%`;
+  document.getElementById('t5-qual-val').textContent = `−${state.covQualityGap}%`;
+
+  const grossEpisodeCost = 360;
+  const oopPaid = grossEpisodeCost * (state.copayRate / 100);
+  const discIncome = state.hhIncome * 0.55;
+  const oopShareDisc = (oopPaid / discIncome) * 100;
+  const fpScore = Math.max(4, Math.min(100, 100 - oopShareDisc * 1.45));
+  const isCatastrophic = oopShareDisc >= 40;
+
+  document.getElementById('t5-copay-val').textContent = `${state.copayRate}%`;
+  document.getElementById('t5-inc-val').textContent = `${state.hhIncome} ${ru ? 'тыс. ₸' : 'K KZT'}`;
+  document.getElementById('t5-oop-summary').innerHTML = ru
+    ? `Платёж OOP: <strong>${oopPaid.toFixed(0)} тыс. ₸</strong> (${oopShareDisc.toFixed(1)}% дискреционного бюджета)`
+    : `OOP Paid: <strong>${oopPaid.toFixed(0)}K KZT</strong> (${oopShareDisc.toFixed(1)}% of discretionary budget)`;
+
+  document.getElementById('t5-gauge-box').innerHTML = buildSpeedometerSVG(
+    fpScore,
+    ru ? 'Индекс финзащиты' : 'Financial Protection',
+    isCatastrophic
+      ? (ru ? 'РИСК: Катастрофические OOP!' : 'RISK: Catastrophic OOP!')
+      : (ru ? 'В пределах безопасной зоны' : 'Within Safe Threshold')
+  );
+}
+
+function renderTab5() {
+  const ru = currentLang === 'ru';
+  const fig6Svg = `
+    <svg viewBox="0 0 520 265">
+      <defs>
+        <marker id="arr6" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L7,3 z" fill="#94a3b8"/>
+        </marker>
+      </defs>
+      <rect x="12" y="108" width="118" height="46" rx="8" fill="#1e293b" stroke="#5c9ce6" stroke-width="1.5"/>
+      <text x="71" y="128" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">${ru ? 'Потребность' : 'Health Need'}</text>
+      <text x="71" y="143" text-anchor="middle" fill="#94a3b8" font-size="9.5">${ru ? '(Болезнь / травма)' : '(Illness / Injury)'}</text>
+
+      <path d="M 130 120 L 175 62" fill="none" stroke="#e05a68" stroke-width="1.6" marker-end="url(#arr6)"/>
+      <rect x="180" y="34" width="142" height="52" rx="8" fill="#1b1421" stroke="#e05a68" stroke-width="1.4"/>
+      <text x="251" y="54" text-anchor="middle" fill="#fda4af" font-size="10.5" font-weight="700">${ru ? 'Отказ от помощи' : 'Forgone Care'}</text>
+      <text x="251" y="69" text-anchor="middle" fill="#cbd5e1" font-size="9">${ru ? '• Финансовый барьер OOP' : '• Financial barrier (OOP)'}</text>
+      <text x="251" y="81" text-anchor="middle" fill="#cbd5e1" font-size="9">${ru ? '• Очереди / география' : '• Waiting / geography'}</text>
+
+      <path d="M 130 140 L 175 182" fill="none" stroke="#3ecf8e" stroke-width="1.6" marker-end="url(#arr6)"/>
+      <rect x="180" y="158" width="132" height="48" rx="8" fill="#112224" stroke="#3ecf8e" stroke-width="1.4"/>
+      <text x="246" y="179" text-anchor="middle" fill="#6ee7b7" font-size="10.5" font-weight="700">${ru ? 'Помощь получена' : 'Care Received'}</text>
+      <text x="246" y="194" text-anchor="middle" fill="#cbd5e1" font-size="9">${ru ? 'Проверка нагрузки OOP' : 'OOP burden check'}</text>
+
+      <path d="M 312 170 L 352 126" fill="none" stroke="#3ecf8e" stroke-width="1.4" marker-end="url(#arr6)"/>
+      <rect x="357" y="102" width="152" height="44" rx="7" fill="#112224" stroke="#3ecf8e" stroke-width="1.2"/>
+      <text x="433" y="121" text-anchor="middle" fill="#3ecf8e" font-size="10" font-weight="700">${ru ? 'Финансовая защита' : 'Financially Protected'}</text>
+      <text x="433" y="135" text-anchor="middle" fill="#cbd5e1" font-size="9">${ru ? 'OOP (прямые платежи) посильны' : 'Affordable OOP share'}</text>
+
+      <path d="M 312 184 L 352 184" fill="none" stroke="#f5a623" stroke-width="1.4" marker-end="url(#arr6)"/>
+      <rect x="357" y="160" width="152" height="46" rx="7" fill="#231c14" stroke="#f5a623" stroke-width="1.2"/>
+      <text x="433" y="179" text-anchor="middle" fill="#fcd34d" font-size="10" font-weight="700">${ru ? 'Катастрофические OOP' : 'Catastrophic OOP'}</text>
+      <text x="433" y="193" text-anchor="middle" fill="#cbd5e1" font-size="8.8">${ru ? '>40% дискрец. бюджета' : '>40% non-subsistence budget'}</text>
+
+      <path d="M 312 196 L 352 232" fill="none" stroke="#e05a68" stroke-width="1.4" marker-end="url(#arr6)"/>
+      <rect x="357" y="214" width="152" height="44" rx="7" fill="#241319" stroke="#e05a68" stroke-width="1.2"/>
+      <text x="433" y="232" text-anchor="middle" fill="#fda4af" font-size="10" font-weight="700">${ru ? 'Обедняющие OOP' : 'Impoverishing OOP'}</text>
+      <text x="433" y="246" text-anchor="middle" fill="#cbd5e1" font-size="8.8">${ru ? 'Падение за черту бедности' : 'Pushed below poverty line'}</text>
+    </svg>
+  `;
+
+  document.getElementById('tab-5').innerHTML = `
+    <div class="section-banner">
+      <div>
+        <h2>${ru ? '5. Страхование, справедливость, эффективный охват и финансовая защита' : '5. Insurance, Equity, Effective Coverage & Financial Protection'}</h2>
+        <p>${ru
+          ? 'Баланс между защитой домохозяйств от катастрофических OOP (прямых платежей из кармана) и сдерживанием морального риска (Moral Hazard) через дизайн сооплаты.'
+          : 'Balancing household protection against catastrophic OOP (Out-of-Pocket Payments) with Moral Hazard containment through copayment design.'}</p>
+      </div>
+      <span class="source-tag">${ru ? 'Разделы 8–10 лекции · Horizontal & Vertical Equity' : 'Lecture Sections 8–10 · Horizontal & Vertical Equity'}</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="neon-card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">${ru ? 'Каскад: от потребности к эффективному охвату' : 'Cascade: From Need to Effective Coverage'}</div>
+            <div class="card-subtitle">${ru ? 'Симулятор барьеров доступа и потерь клинического качества' : 'Access barrier & clinical quality loss simulator'}</div>
+          </div>
+          <span class="fig-badge">${ru ? 'Рис. 5' : 'Fig. 5'}</span>
+        </div>
+
+        <div class="chart-frame" id="t5-cascade-chart"></div>
+
+        <div class="control-box" style="margin-top:12px;">
+          <div class="slider-row">
+            <div class="slider-label-line">
+              <span>${ru ? 'Финансовый барьер (отказ из-за цены OOP — прямых платежей из кармана):' : 'Financial Barrier (Forgone Care due to OOP):'}</span>
+              <span class="slider-val" id="t5-fin-val"></span>
+            </div>
+            <input type="range" class="radio-slider" style="--slider-accent:#38bdf8;" min="0" max="40" value="${state.covFinBarrier}"
+              oninput="state.covFinBarrier=Number(this.value); updateTab5();">
+          </div>
+          <div class="slider-row">
+            <div class="slider-label-line">
+              <span>${ru ? 'Организационный барьер (очереди, география):' : 'Non-Financial Barrier (Queues, Distance):'}</span>
+              <span class="slider-val" id="t5-acc-val"></span>
+            </div>
+            <input type="range" class="radio-slider" style="--slider-accent:#f5a623;" min="0" max="35" value="${state.covAccessBarrier}"
+              oninput="state.covAccessBarrier=Number(this.value); updateTab5();">
+          </div>
+          <div class="slider-row">
+            <div class="slider-label-line">
+              <span>${ru ? 'Дефекты качества лечения (недостижение клинического исхода):' : 'Clinical Quality Gap (Suboptimal Outcomes):'}</span>
+              <span class="slider-val" id="t5-qual-val"></span>
+            </div>
+            <input type="range" class="radio-slider" style="--slider-accent:#3ecf8e;" min="0" max="35" value="${state.covQualityGap}"
+              oninput="state.covQualityGap=Number(this.value); updateTab5();">
+          </div>
+        </div>
+      </div>
+
+      <div class="neon-card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">${ru ? 'Схема финансовой защиты и симулятор сооплаты' : 'Financial Protection Tree & Copayment Simulator'}</div>
+            <div class="card-subtitle">${ru ? 'Порог катастрофических расходов (>40% дискреционного бюджета)' : 'Catastrophic expenditure threshold (>40% non-subsistence income)'}</div>
+          </div>
+          <span class="fig-badge coral">${ru ? 'Рис. 6' : 'Fig. 6'}</span>
+        </div>
+
+        <div class="chart-frame">${fig6Svg}</div>
+
+        <div class="grid-2" style="margin-top:12px; margin-bottom:0; gap:12px; align-items:stretch;">
+          <div class="control-box" style="margin-bottom:0; display:flex; flex-direction:column; justify-content:center;">
+            <div class="slider-row">
+              <div class="slider-label-line">
+                <span>${ru ? 'Сооплата пациента:' : 'Patient Copay Rate:'}</span>
+                <span class="slider-val" id="t5-copay-val"></span>
+              </div>
+              <input type="range" class="radio-slider" style="--slider-accent:#f5a623;" min="0" max="80" value="${state.copayRate}"
+                oninput="state.copayRate=Number(this.value); updateTab5();">
+            </div>
+            <div class="slider-row">
+              <div class="slider-label-line">
+                <span>${ru ? 'Доход семьи (тыс. ₸):' : 'Household Income (K KZT):'}</span>
+                <span class="slider-val" id="t5-inc-val"></span>
+              </div>
+              <input type="range" class="radio-slider" style="--slider-accent:#5c9ce6;" min="180" max="1200" step="20" value="${state.hhIncome}"
+                oninput="state.hhIncome=Number(this.value); updateTab5();">
+            </div>
+            <div style="font-size:12px; color:#cbd5e1; margin-top:8px;" id="t5-oop-summary"></div>
+          </div>
+
+          <div class="gauge-wrapper" style="margin-bottom:0;" id="t5-gauge-box"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="neon-card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">${ru ? 'Пять измерений справедливости (Equity) в здравоохранении' : 'Five Dimensions of Equity in Healthcare'}</div>
+          <div class="card-subtitle">${ru ? 'Горизонтальная (равное лечение при равной потребности) и вертикальная (прогрессивность взносов)' : 'Horizontal (equal treatment for equal need) & vertical (progressive financing)'}</div>
+        </div>
+        <span class="fig-badge emerald">${ru ? 'Таблица 6' : 'Table 6'}</span>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>${ru ? 'Измерение справедливости' : 'Equity Dimension'}</th>
+              <th>${ru ? 'Принцип оценки' : 'Evaluation Principle'}</th>
+              <th>${ru ? 'Индикатор нарушения' : 'Inequity Signal'}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. ${ru ? 'Финансирование (Вертикальная)' : 'Financing (Vertical Equity)'}</strong></td>
+              <td>${ru ? 'Взносы пропорциональны или прогрессивны относительно дохода домохозяйства' : 'Contributions are proportional or progressive relative to household income'}</td>
+              <td>${ru ? 'Регрессивная нагрузка OOP (прямых платежей из кармана) на беднейший квинтиль Q1' : 'Regressive OOP (Out-of-Pocket Payments) burden on poorest quintile Q1'}</td>
+            </tr>
+            <tr>
+              <td><strong>2. ${ru ? 'Физическая доступность (Горизонтальная)' : 'Physical Access (Horizontal)'}</strong></td>
+              <td>${ru ? 'Одинаковый доступ к врачам и оборудованию в городе и на селе при равной болезни' : 'Equal access to clinicians & diagnostics across urban/rural areas for equal illness'}</td>
+              <td>${ru ? 'Концентрация специалистов и аппаратов МРТ только в крупных мегаполисах' : 'Concentration of specialists and MRI scanners exclusively in major cities'}</td>
+            </tr>
+            <tr>
+              <td><strong>3. ${ru ? 'Время ожидания (Горизонтальная)' : 'Waiting Times (Horizontal)'}</strong></td>
+              <td>${ru ? 'Очерёдность определяется клинической срочностью, а не доходом или связями' : 'Queue priority determined by clinical urgency rather than ability to pay'}</td>
+              <td>${ru ? 'Многомесячные очереди в гарантированном пакете при мгновенном платном приёме' : 'Multi-month queues in public packages alongside instant private paid access'}</td>
+            </tr>
+            <tr>
+              <td><strong>4. ${ru ? 'Качество помощи (Горизонтальная)' : 'Quality of Care (Horizontal)'}</strong></td>
+              <td>${ru ? 'Единые клинические стандарты и современные препараты для всех групп населения' : 'Uniform clinical protocols and modern medicines across all socioeconomic groups'}</td>
+              <td>${ru ? 'Устаревшие схемы терапии для незастрахованных или малообеспеченных пациентов' : 'Outdated treatment regimens for uninsured or low-income patients'}</td>
+            </tr>
+            <tr>
+              <td><strong>5. ${ru ? 'Итоговое здоровье' : 'Health Outcomes'}</strong></td>
+              <td>${ru ? 'Сокращение разрыва в ожидаемой продолжительности жизни и предотвратимой смертности' : 'Narrowing gaps in life expectancy and amenable mortality across groups'}</td>
+              <td>${ru ? 'Устойчивый разрыв в показателях смертности между регионами и доходными группами' : 'Persistent mortality gaps across regions and income quintiles'}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+  updateTab5();
+}
+
+/* ============================================================
+   TAB 6: HTA, QALY & 120M KZT MBA Case Simulator
+   ============================================================ */
+function updateTab6() {
+  const ru = currentLang === 'ru';
+  const sx = e => 155 + (e / 15) * 290;
+  const sy = c => 195 - (c / 120) * 145;
+
+  const maxE = Math.min(15, 115 / state.htaLambda);
+  const maxC = maxE * state.htaLambda;
+
+  const hFactor = state.caseHorizon / 5;
+  const covFactor = state.caseCoverage / 75;
+  const adhFactor = state.caseAdherence / 70;
+
+  const qalyA = 16.5 * Math.pow(hFactor, 0.85) * (0.7 + 0.3 * covFactor);
+  const icerA = 120 / qalyA;
+  const hospAvertedA = Math.round(420 * hFactor * covFactor);
+  const equityA = 54;
+
+  const qalyB = 26.0 * Math.pow(hFactor, 1.18) * covFactor * adhFactor;
+  const icerB = 120 / qalyB;
+  const hospAvertedB = Math.round(690 * Math.pow(hFactor, 1.1) * covFactor * adhFactor);
+  const equityB = Math.round(78 + 10 * covFactor);
+
+  const bWins = icerB < icerA && icerB <= state.htaLambda;
+
+  document.getElementById('t6-ce-chart').innerHTML = `
+    <svg viewBox="0 0 490 285">
+      <rect x="155" y="30" width="295" height="165" fill="rgba(92, 156, 230, 0.06)"/>
+      <rect x="155" y="195" width="295" height="65" fill="rgba(62, 207, 142, 0.10)"/>
+      <rect x="55" y="30" width="100" height="165" fill="rgba(224, 90, 104, 0.09)"/>
+
+      <line x1="55" y1="195" x2="455" y2="195" stroke="#94a3b8" stroke-width="1.5"/>
+      <line x1="155" y1="260" x2="155" y2="25" stroke="#94a3b8" stroke-width="1.5"/>
+
+      <line x1="155" y1="195" x2="${sx(maxE).toFixed(1)}" y2="${sy(maxC).toFixed(1)}"
+            stroke="#f5a623" stroke-width="2" stroke-dasharray="5,3"/>
+      <text x="${sx(maxE)-6}" y="${sy(maxC)-7}" text-anchor="end" fill="#f5a623" font-size="10" font-weight="700">
+        λ = ${state.htaLambda.toFixed(1)} ${ru ? 'млн ₸ / QALY' : 'M KZT / QALY'}
+      </text>
+
+      <circle cx="${sx(Math.min(14.5, qalyA/2.3))}" cy="${sy(95)}" r="6.5" fill="#a78bfa" stroke="#fff" stroke-width="1.5"/>
+      <text x="${sx(Math.min(14.5, qalyA/2.3))}" y="${sy(95)-10}" text-anchor="middle" fill="#a78bfa" font-size="10" font-weight="700">
+        ${ru ? 'А: Дневной стационар' : 'A: Day Hospital'}
+      </text>
+
+      <circle cx="${sx(Math.min(14.5, qalyB/2.3))}" cy="${sy(82)}" r="7" fill="#3ecf8e" stroke="#fff" stroke-width="1.5"/>
+      <text x="${sx(Math.min(14.5, qalyB/2.3))}" y="${sy(82)+16}" text-anchor="middle" fill="#3ecf8e" font-size="10" font-weight="700">
+        ${ru ? 'Б: Скрининг ССЗ' : 'B: CVD Prevention'}
+      </text>
+
+      <text x="163" y="248" fill="#3ecf8e" font-size="9.5" font-weight="700">
+        ${ru ? 'ДОМИНИРУЮЩАЯ ЗОНА (ΔE > 0, ΔC < 0)' : 'DOMINANT ZONE (ΔE > 0, ΔC < 0)'}
+      </text>
+      <text x="62" y="46" fill="#e05a68" font-size="9" font-weight="700">
+        ${ru ? 'ОТКЛОНИТЬ' : 'DOMINATED'}
+      </text>
+
+      <text x="275" y="278" text-anchor="middle" fill="#cbd5e1" font-size="10.5" font-weight="600">
+        ${ru ? 'Прирост здоровья ΔE — QALY (годы жизни с поправкой на качество)' : 'Incremental Health Gain ΔE — QALY (Quality-Adjusted Life Year)'}
+      </text>
+      <text x="16" y="135" text-anchor="middle" fill="#cbd5e1" font-size="10.5" font-weight="600" transform="rotate(-90, 16, 135)">
+        ${ru ? 'Прирост затрат ΔC (млн ₸)' : 'Incremental Cost ΔC (M KZT)'}
+      </text>
+    </svg>
+  `;
+
+  document.getElementById('t6-lambda-val').textContent = `${state.htaLambda.toFixed(1)} ${ru ? 'млн ₸ / QALY' : 'M KZT / QALY'}`;
+  document.getElementById('t6-hor-val').textContent = `${state.caseHorizon} ${ru ? 'лет' : 'yrs'}`;
+  document.getElementById('t6-cov-val').textContent = `${state.caseCoverage}%`;
+  document.getElementById('t6-adh-val').textContent = `${state.caseAdherence}%`;
+
+  document.getElementById('t6-kpi-a').innerHTML = `
+    <div class="kpi-label">${ru ? 'Вариант А: ICER (за 1 QALY)' : 'Option A: ICER per QALY'}</div>
+    <div class="kpi-value" style="color:var(--accent-purple);">${icerA.toFixed(2)} ${ru ? 'млн ₸' : 'M KZT'}</div>
+    <div style="font-size:11px; color:var(--text-secondary);">+${qalyA.toFixed(1)} QALY · ${hospAvertedA} ${ru ? 'койко-эпизодов' : 'episodes'}</div>
+  `;
+
+  document.getElementById('t6-kpi-b').innerHTML = `
+    <div class="kpi-label">${ru ? 'Вариант Б: ICER (за 1 QALY)' : 'Option B: ICER per QALY'}</div>
+    <div class="kpi-value" style="color:var(--accent-emerald);">${icerB.toFixed(2)} ${ru ? 'млн ₸' : 'M KZT'}</div>
+    <div style="font-size:11px; color:var(--text-secondary);">+${qalyB.toFixed(1)} QALY · ${hospAvertedB} ${ru ? 'предотвр. инфарктов/госп.' : 'averted events'}</div>
+  `;
+
+  const recEl = document.getElementById('t6-rec-box');
+  recEl.className = `insight-callout ${bWins ? 'emerald' : 'amber'}`;
+  recEl.innerHTML = ru
+    ? (bWins
+      ? `<strong>Рекомендация совета директоров:</strong> при горизонте ${state.caseHorizon} лет и приверженности ${state.caseAdherence}% <strong>Вариант Б (ранний скрининг и контроль ССЗ)</strong> выигрывает по критерию аллокативной эффективности (${icerB.toFixed(2)} vs ${icerA.toFixed(2)} млн ₸/QALY) и справедливости (индекс ${equityB}/100 против ${equityA}/100).`
+      : `<strong>Внимание на горизонт и приверженность:</strong> на коротком горизонте (${state.caseHorizon} г.) или при низкой приверженности (${state.caseAdherence}%) <strong>Вариант А (дневной стационар)</strong> даёт более быстрый операционный выпуск, но уступает Варианту Б в долгосрочном приросте QALY.`)
+    : (bWins
+      ? `<strong>Executive Recommendation:</strong> over a ${state.caseHorizon}-year horizon with ${state.caseAdherence}% adherence, <strong>Option B (Early CVD Screening & Control)</strong> dominates on allocative efficiency (${icerB.toFixed(2)} vs ${icerA.toFixed(2)}M KZT/QALY) and equity (${equityB}/100 vs ${equityA}/100).`
+      : `<strong>Horizon & Adherence Alert:</strong> over a short horizon (${state.caseHorizon} yr) or low adherence (${state.caseAdherence}%), <strong>Option A (Day Hospital)</strong> delivers faster immediate volume but trails Option B in long-term QALY gains.`);
+
+  document.getElementById('t6-tbl-qaly-a').textContent = ru
+    ? `Умеренный (+${qalyA.toFixed(1)} QALY — годов жизни с поправкой на качество)`
+    : `Moderate (+${qalyA.toFixed(1)} QALY — Quality-Adjusted Life Years)`;
+  document.getElementById('t6-tbl-qaly-b').textContent = ru
+    ? `Высокий накопительный (+${qalyB.toFixed(1)} QALY — годов жизни с поправкой на качество — за счёт предотвращения инфарктов и инсультов)`
+    : `High cumulative (+${qalyB.toFixed(1)} QALY — Quality-Adjusted Life Years — via averted heart attacks & strokes)`;
+}
+
+function renderTab6() {
+  const ru = currentLang === 'ru';
+  document.getElementById('tab-6').innerHTML = `
+    <div class="section-banner">
+      <div>
+        <h2>${ru ? '6. Оценка медицинских технологий — HTA (оценка медицинских технологий), QALY и мини-кейс на 120 млн ₸' : '6. Health Technology Assessment (HTA), QALY & 120M KZT MBA Case'}</h2>
+        <p>${ru
+          ? 'Сравнение инвестиционных альтернатив с помощью ICER (инкрементального соотношения «затраты — эффективность»), порога готовности платить λ и 6 вопросов управленческого решения.'
+          : 'Comparing healthcare investment options via ICER (Incremental Cost-Effectiveness Ratio), willingness-to-pay threshold λ, and the 6 managerial decision questions.'}</p>
+      </div>
+      <span class="source-tag">${ru ? 'Раздел 14 лекции · Рис. 10 · Кейс 120 млн ₸' : 'Lecture Section 14 · Fig. 10 · 120M KZT Case'}</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="neon-card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">${ru ? 'Плоскость «Затраты — эффективность» и порог λ' : 'Cost-Effectiveness Plane & Threshold λ'}</div>
+            <div class="card-subtitle">${ru ? 'Сравнение проектов ниже и выше луча готовности платить за 1 QALY' : 'Evaluating projects below and above the willingness-to-pay ray per QALY'}</div>
+          </div>
+          <span class="fig-badge">HTA · ICER</span>
+        </div>
+
+        <div class="chart-frame" id="t6-ce-chart"></div>
+
+        <div class="control-box" style="margin-top:12px;">
+          <div class="slider-row">
+            <div class="slider-label-line">
+              <span>${ru ? 'Порог готовности платить λ за 1 QALY (год жизни с поправкой на качество):' : 'Willingness-to-Pay Threshold λ per QALY:'}</span>
+              <span class="slider-val" id="t6-lambda-val"></span>
+            </div>
+            <input type="range" class="radio-slider" style="--slider-accent:#f5a623;" min="3.0" max="10.0" step="0.5" value="${state.htaLambda}"
+              oninput="state.htaLambda=Number(this.value); updateTab6();">
+          </div>
+        </div>
+
+        <div class="insight-callout">
+          ${ru
+            ? '<strong>Формула принятия решения HTA (оценки медицинских технологий):</strong> проект экономически оправдан, если <strong>ICER = ΔC / ΔE ≤ λ</strong>. Если проект попадает ниже луча λ, он приносит больше QALY (годов жизни с поправкой на качество) на каждый миллион тенге, чем альтернативное использование бюджета.'
+            : '<strong>HTA Decision Rule:</strong> an intervention is cost-effective if <strong>ICER = ΔC / ΔE ≤ λ</strong>. Projects below the λ ray generate more QALY (Quality-Adjusted Life Year) per million KZT than the system opportunity cost.'}
+        </div>
+      </div>
+
+      <div class="neon-card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">${ru ? 'Интерактивный симулятор кейса: распределение 120 млн ₸' : 'Interactive Case Simulator: Allocating 120M KZT'}</div>
+            <div class="card-subtitle">${ru ? 'Вариант А (дневной стационар) vs Вариант Б (раннее выявление риска ССЗ)' : 'Option A (Day Hospital Expansion) vs Option B (Early CVD Risk Detection)'}</div>
+          </div>
+          <span class="fig-badge emerald">${ru ? 'Кейс 120 млн ₸' : '120M KZT Case'}</span>
+        </div>
+
+        <div class="control-box">
+          <div class="slider-row">
+            <div class="slider-label-line">
+              <span>${ru ? 'Горизонт управленческой оценки (лет):' : 'Evaluation Time Horizon (Years):'}</span>
+              <span class="slider-val" id="t6-hor-val"></span>
+            </div>
+            <input type="range" class="radio-slider" style="--slider-accent:#5c9ce6;" min="1" max="10" value="${state.caseHorizon}"
+              oninput="state.caseHorizon=Number(this.value); updateTab6();">
+          </div>
+          <div class="slider-row">
+            <div class="slider-label-line">
+              <span>${ru ? 'Охват целевой группы населения (%):' : 'Target Population Coverage (%):'}</span>
+              <span class="slider-val" id="t6-cov-val"></span>
+            </div>
+            <input type="range" class="radio-slider" style="--slider-accent:#3ecf8e;" min="40" max="100" value="${state.caseCoverage}"
+              oninput="state.caseCoverage=Number(this.value); updateTab6();">
+          </div>
+          <div class="slider-row">
+            <div class="slider-label-line">
+              <span>${ru ? 'Приверженность пациентов терапии в ПМСП (%):' : 'Patient Adherence in Primary Care (%):'}</span>
+              <span class="slider-val" id="t6-adh-val"></span>
+            </div>
+            <input type="range" class="radio-slider" style="--slider-accent:#a78bfa;" min="35" max="95" value="${state.caseAdherence}"
+              oninput="state.caseAdherence=Number(this.value); updateTab6();">
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box" id="t6-kpi-a"></div>
+          <div class="kpi-box" id="t6-kpi-b"></div>
+        </div>
+
+        <div class="insight-callout emerald" id="t6-rec-box" style="margin-top:12px;"></div>
+      </div>
+    </div>
+
+    <div class="neon-card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">${ru ? 'Шесть вопросов управленческого решения (Алгоритм выбора по лекции)' : 'Six Managerial Decision Questions (Lecture Selection Framework)'}</div>
+          <div class="card-subtitle">${ru ? 'Чек-лист перед утверждением любого инвестиционного пакета в здравоохранении' : 'Mandatory checklist before approving any healthcare investment package'}</div>
+        </div>
+        <span class="fig-badge">${ru ? 'Рис. 10' : 'Fig. 10'}</span>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>${ru ? 'Управленческий вопрос' : 'Managerial Question'}</th>
+              <th>${ru ? 'Вариант А: Дневной стационар (120 млн ₸)' : 'Option A: Day Hospital (120M KZT)'}</th>
+              <th>${ru ? 'Вариант Б: Раннее выявление риска ССЗ (120 млн ₸)' : 'Option B: Early CVD Risk Program (120M KZT)'}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td><strong>${ru ? 'Какую проблему и группу решает?' : 'Problem & target group?'}</strong></td>
+              <td>${ru ? 'Разгрузка круглосуточных коек для плановых пациентов города' : 'High premature mortality from CVD in working-age adults'}</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td><strong>${ru ? 'Каков прирост здоровья в QALY (годах жизни с поправкой на качество) / DALY (годах жизни, скорректированных по нетрудоспособности)?' : 'Health gain (QALY / DALY)?'}</strong></td>
+              <td id="t6-tbl-qaly-a"></td>
+              <td id="t6-tbl-qaly-b"></td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td><strong>${ru ? 'Каковы полные затраты системы?' : 'Full system costs?'}</strong></td>
+              <td>${ru ? '120 млн ₸ на оборудование/ремонт + операционные расходы' : '120 млн ₸ на скрининг и лекарства + экономия на экстренных госпитализациях'}</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td><strong>${ru ? 'Что является альтернативной стоимостью?' : 'Opportunity cost?'}</strong></td>
+              <td>${ru ? 'Отказ от профилактики осложнений у тысяч пациентов в ПМСП' : 'Более медленная разгрузка плановых стационарных коек в первый год'}</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td><strong>${ru ? 'Влияние на справедливость (Equity)?' : 'Equity impact?'}</strong></td>
+              <td>${ru ? 'Нейтральное / смещено к городским жителям' : 'Прогрессивное: охватывает уязвимые группы и снижает их будущие OOP (прямые платежи)'}</td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td><strong>${ru ? 'Риски и KPI мониторинга?' : 'Implementation risks & KPIs?'}</strong></td>
+              <td>${ru ? 'Риск недозагрузки; контроль доли повторных госпитализаций' : 'Риск низкой приверженности; контроль целевого АД и уровня холестерина'}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+  updateTab6();
+}
+
+/* ============================================================
+   TAB 7: UHC & Global Macro Data 2025 + Preston Curve
+   ============================================================ */
+function updateTab7() {
+  const ru = currentLang === 'ru';
+  const sciCalc = Math.pow(state.sciRmnch * state.sciId * state.sciNcd * state.sciCap, 0.25);
+
+  document.getElementById('t7-rmnch-val').textContent = state.sciRmnch;
+  document.getElementById('t7-id-val').textContent = state.sciId;
+  document.getElementById('t7-ncd-val').textContent = state.sciNcd;
+  document.getElementById('t7-cap-val').textContent = state.sciCap;
+
+  const pillars = [
+    { code: 'RMNCH', val: state.sciRmnch, color: '#3ecf8e' },
+    { code: 'ID', val: state.sciId, color: '#38bdf8' },
+    { code: 'NCD', val: state.sciNcd, color: '#f5a623' },
+    { code: 'Capacity', val: state.sciCap, color: '#a78bfa' }
+  ];
+
+  const barsSvg = `
+    <svg viewBox="0 0 320 135" style="width:100%; height:auto; display:block;">
+      ${pillars.map((p, i) => {
+        const y = 12 + i * 30;
+        const w = (p.val / 100) * 195;
+        return `
+          <text x="6" y="${y + 14}" fill="#cbd5e1" font-size="11" font-weight="700">${p.code}</text>
+          <rect x="75" y="${y + 2}" width="198" height="16" rx="4" fill="#162033" stroke="#1e293b"/>
+          <rect x="75" y="${y + 2}" width="${w.toFixed(1)}" height="16" rx="4" fill="${p.color}"/>
+          <text x="282" y="${y + 14}" fill="#ffffff" font-size="11" font-weight="800" font-family="monospace">${p.val}</text>
+        `;
+      }).join('')}
+    </svg>
+  `;
+
+  document.getElementById('t7-sci-visual').innerHTML = `
+    <div class="grid-2" style="margin-bottom:0; gap:12px; align-items:center;">
+      <div class="gauge-wrapper" style="margin-bottom:0;">
+        ${buildSpeedometerSVG(
+          sciCalc,
+          ru ? 'Расчётный индекс SCI' : 'Computed SCI Score',
+          ru ? `Ориентир мира 2023: 71.0` : `Global 2023 Benchmark: 71.0`
+        )}
+      </div>
+      <div class="chart-frame" style="padding:12px;">
+        <div style="font-size:11.5px; font-weight:700; color:#94a3b8; margin-bottom:6px;">
+          ${ru ? 'Профиль 4 субиндексов SCI (0–100):' : '4 SCI Sub-Index Profile (0–100):'}
+        </div>
+        ${barsSvg}
+      </div>
+    </div>
+  `;
+
+  // Preston Curve update
+  const leAtSpend = s => Math.min(85.5, 56 + 7.2 * Math.log(Math.max(80, s) / 80));
+  const curLE = leAtSpend(state.prestonSpend);
+  const px = s => 58 + (s / 8500) * 400;
+  const py = le => 245 - ((le - 52) / 36) * 205;
+
+  let prestonPath = '';
+  for (let s = 100; s <= 8200; s += 200) {
+    const le = leAtSpend(s);
+    prestonPath += (s === 100 ? `M ${px(s).toFixed(1)} ${py(le).toFixed(1)}` : ` L ${px(s).toFixed(1)} ${py(le).toFixed(1)}`);
+  }
+
+  document.getElementById('t7-preston-chart').innerHTML = `
+    <svg viewBox="0 0 490 280">
+      ${[1000,3000,5000,7000].map(s => `
+        <line x1="${px(s)}" y1="25" x2="${px(s)}" y2="245" stroke="#1e293b" stroke-width="1"/>
+        <text x="${px(s)}" y="261" text-anchor="middle" fill="#64748b" font-size="10">$${s}</text>
+      `).join('')}
+      ${[55,65,75,85].map(le => `
+        <line x1="58" y1="${py(le)}" x2="462" y2="${py(le)}" stroke="#1e293b" stroke-width="1"/>
+        <text x="50" y="${py(le)+3}" text-anchor="end" fill="#64748b" font-size="10">${le}</text>
+      `).join('')}
+
+      <path d="${prestonPath}" fill="none" stroke="#38bdf8" stroke-width="2.8"/>
+
+      <circle cx="${px(380)}" cy="${py(67.5)}" r="4.5" fill="#94a3b8"/>
+      <text x="${px(380)+7}" y="${py(67.5)+3}" fill="#94a3b8" font-size="9.5">Таджикистан / Кыргызстан</text>
+
+      <circle cx="${px(1150)}" cy="${py(74.4)}" r="5" fill="#3ecf8e"/>
+      <text x="${px(1150)+8}" y="${py(74.4)-4}" fill="#3ecf8e" font-size="10" font-weight="700">Казахстан</text>
+
+      <circle cx="${px(5400)}" cy="${py(84.2)}" r="4.5" fill="#a78bfa"/>
+      <text x="${px(5400)-8}" y="${py(84.2)-7}" text-anchor="end" fill="#a78bfa" font-size="9.5">Япония / ЕС</text>
+
+      <line x1="${px(state.prestonSpend)}" y1="245" x2="${px(state.prestonSpend)}" y2="${py(curLE)}" stroke="#f5a623" stroke-width="1.2" stroke-dasharray="2,2"/>
+      <circle cx="${px(state.prestonSpend)}" cy="${py(curLE)}" r="7.5" fill="#f5a623" stroke="#080c14" stroke-width="2"/>
+
+      <line x1="58" y1="245" x2="465" y2="245" stroke="#94a3b8" stroke-width="1.5"/>
+      <line x1="58" y1="245" x2="58" y2="22" stroke="#94a3b8" stroke-width="1.5"/>
+      <text x="260" y="275" text-anchor="middle" fill="#cbd5e1" font-size="10.5" font-weight="600">
+        ${ru ? 'CHE (текущие расходы на здравоохранение) на душу, $ PPP (ППС)' : 'CHE (Current Health Expenditure) per Capita, $ PPP'}
+      </text>
+      <text x="15" y="135" text-anchor="middle" fill="#cbd5e1" font-size="10.5" font-weight="600" transform="rotate(-90, 15, 135)">
+        ${ru ? 'Ожидаемая продолжительность жизни (лет)' : 'Life Expectancy at Birth (Years)'}
+      </text>
+    </svg>
+  `;
+
+  document.getElementById('t7-preston-val').textContent = `$${state.prestonSpend} → ${curLE.toFixed(1)} ${ru ? 'лет' : 'yrs'}`;
+}
+
+function renderTab7() {
+  const ru = currentLang === 'ru';
+
+  const yrs = ['2000', '2015', '2023', ru ? '2030 (прогноз)' : '2030 (proj.)'];
+  const sciVals = [54, 65, 71, 74];
+  const fhVals = [34, 29, 26, 24];
+  const x8 = i => 65 + i * 115;
+  const y8 = v => 210 - (v / 90) * 165;
+
+  const fig8Svg = `
+    <svg viewBox="0 0 490 255">
+      ${[20,40,60,80].map(v => `
+        <line x1="55" y1="${y8(v)}" x2="450" y2="${y8(v)}" stroke="#1e293b" stroke-width="1"/>
+        <text x="47" y="${y8(v)+3}" text-anchor="end" fill="#64748b" font-size="10">${v}</text>
+      `).join('')}
+
+      <polyline points="${sciVals.map((v,i)=>`${x8(i)},${y8(v)}`).join(' ')}" fill="none" stroke="#3ecf8e" stroke-width="3"/>
+      ${sciVals.map((v,i)=>`
+        <circle cx="${x8(i)}" cy="${y8(v)}" r="5.5" fill="#3ecf8e" stroke="#080c14" stroke-width="1.5"/>
+        <text x="${x8(i)}" y="${y8(v)-10}" text-anchor="middle" fill="#3ecf8e" font-size="11" font-weight="800">${v}</text>
+      `).join('')}
+
+      <polyline points="${fhVals.map((v,i)=>`${x8(i)},${y8(v)}`).join(' ')}" fill="none" stroke="#e05a68" stroke-width="3" stroke-dasharray="5,3"/>
+      ${fhVals.map((v,i)=>`
+        <circle cx="${x8(i)}" cy="${y8(v)}" r="5.5" fill="#e05a68" stroke="#080c14" stroke-width="1.5"/>
+        <text x="${x8(i)}" y="${y8(v)+16}" text-anchor="middle" fill="#e05a68" font-size="11" font-weight="800">${v}%</text>
+      `).join('')}
+
+      ${yrs.map((yr,i)=>`
+        <text x="${x8(i)}" y="230" text-anchor="middle" fill="#cbd5e1" font-size="10.5" font-weight="600">${yr}</text>
+      `).join('')}
+
+      <circle cx="70" cy="20" r="5" fill="#3ecf8e"/>
+      <text x="80" y="24" fill="#cbd5e1" font-size="10.5" font-weight="600">
+        ${ru ? 'SCI (Индекс охвата услугами, SDG 3.8.1)' : 'SCI (Service Coverage Index, SDG 3.8.1)'}
+      </text>
+      <circle cx="70" cy="37" r="5" fill="#e05a68"/>
+      <text x="80" y="41" fill="#cbd5e1" font-size="10.5" font-weight="600">
+        ${ru ? 'Финансовые трудности от OOP (прямых платежей), %' : 'Financial Hardship from OOP, %'}
+      </text>
+    </svg>
+  `;
+
+  const qLabels = ['Q1 (беднейшие)', 'Q2', 'Q3', 'Q4', 'Q5 (богатейшие)'];
+  const qLabelsEn = ['Q1 (Poorest)', 'Q2', 'Q3', 'Q4', 'Q5 (Richest)'];
+  const q2000 = [64, 41, 31, 22, 12];
+  const q2022 = [76, 33, 21, 14, 7];
+
+  const fig9Svg = `
+    <svg viewBox="0 0 490 255">
+      ${[20,40,60,80].map(v => `
+        <line x1="50" y1="${215 - (v/85)*170}" x2="465" y2="${215 - (v/85)*170}" stroke="#1e293b" stroke-width="1"/>
+        <text x="42" y="${218 - (v/85)*170}" text-anchor="end" fill="#64748b" font-size="10">${v}%</text>
+      `).join('')}
+
+      ${q2000.map((v0, i) => {
+        const v1 = q2022[i];
+        const gx = 68 + i * 80;
+        const h0 = (v0 / 85) * 170;
+        const h1 = (v1 / 85) * 170;
+        return `
+          <rect x="${gx}" y="${215 - h0}" width="24" height="${h0}" rx="3" fill="#64748b"/>
+          <text x="${gx + 12}" y="${210 - h0}" text-anchor="middle" fill="#cbd5e1" font-size="9.5" font-weight="700">${v0}%</text>
+
+          <rect x="${gx + 28}" y="${215 - h1}" width="24" height="${h1}" rx="3" fill="${i === 0 ? '#e05a68' : '#5c9ce6'}"/>
+          <text x="${gx + 40}" y="${210 - h1}" text-anchor="middle" fill="${i === 0 ? '#fda4af' : '#93c5fd'}" font-size="9.5" font-weight="800">${v1}%</text>
+
+          <text x="${gx + 26}" y="232" text-anchor="middle" fill="#cbd5e1" font-size="9.8" font-weight="600">${ru ? qLabels[i] : qLabelsEn[i]}</text>
+        `;
+      }).join('')}
+
+      <rect x="65" y="12" width="12" height="10" rx="2" fill="#64748b"/>
+      <text x="82" y="21" fill="#cbd5e1" font-size="10.5">2000</text>
+      <rect x="135" y="12" width="12" height="10" rx="2" fill="#5c9ce6"/>
+      <text x="152" y="21" fill="#cbd5e1" font-size="10.5">2022 (${ru ? 'рост в Q1: 64% → 76%' : 'Q1 surge: 64% → 76%'})</text>
+    </svg>
+  `;
+
+  document.getElementById('tab-7').innerHTML = `
+    <div class="section-banner">
+      <div>
+        <h2>${ru ? '7. Всеобщий охват — UHC (ВОУЗ) и глобальные макроданные WHO (ВОЗ) / WB (ВБ) 2025' : '7. Universal Health Coverage (UHC) & Global Macro Data 2025'}</h2>
+        <p>${ru
+          ? 'Две опоры UHC (ВОУЗ — всеобщего охвата услугами здравоохранения): индекс охвата услугами SDG (ЦУР) 3.8.1 и финансовая защита SDG (ЦУР) 3.8.2 по отчёту WHO (ВОЗ) и World Bank (ВБ) 2025.'
+          : 'Two pillars of UHC (Universal Health Coverage): Service Coverage Index SDG 3.8.1 and Financial Protection SDG 3.8.2 from the WHO & World Bank 2025 Global Monitoring Report.'}</p>
+      </div>
+      <span class="source-tag">${ru ? 'Разделы 11–13 лекции · WHO & World Bank (2025)' : 'Lecture Sections 11–13 · WHO & World Bank (2025)'}</span>
+    </div>
+
+    <div class="neon-card" style="margin-bottom:20px;">
+      <div class="card-header">
+        <div>
+          <div class="card-title">${ru ? 'Калькулятор индекса охвата услугами SCI (SDG 3.8.1) и две опоры UHC (ВОУЗ)' : 'Service Coverage Index SCI (SDG 3.8.1) Calculator & Two Pillars of UHC'}</div>
+          <div class="card-subtitle">${ru ? 'Передвигайте ползунки 4 субиндексов — справа в реальном времени обновляются шкалы и спидометр SCI' : 'Drag the 4 sub-index sliders — the pillar bars and SCI speedometer gauge on the right update live'}</div>
+        </div>
+        <span class="fig-badge emerald">${ru ? 'Рис. 7 · Калькулятор SCI' : 'Fig. 7 · SCI Calculator'}</span>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:0; align-items:start;">
+        <div class="control-box" style="margin-bottom:0;">
+          <div style="font-weight:700; color:var(--accent-emerald); margin-bottom:8px; font-size:13px;">
+            ${ru ? 'Формула SCI = (RMNCH × ID × NCD × Capacity)^(1/4)' : 'Formula SCI = (RMNCH × ID × NCD × Capacity)^(1/4)'}
+          </div>
+          <div class="slider-row">
+            <div class="slider-label-line">
+              <span>${ru ? '1. RMNCH (охрана материнства и детства):' : '1. RMNCH (Reproductive, Maternal & Child):'}</span>
+              <span class="slider-val" id="t7-rmnch-val"></span>
+            </div>
+            <input type="range" class="radio-slider" style="--slider-accent:#3ecf8e;" min="30" max="98" value="${state.sciRmnch}"
+              oninput="state.sciRmnch=Number(this.value); updateTab7();">
+          </div>
+          <div class="slider-row">
+            <div class="slider-label-line">
+              <span>${ru ? '2. ID (контроль инфекционных заболеваний):' : '2. ID (Infectious Disease Control):'}</span>
+              <span class="slider-val" id="t7-id-val"></span>
+            </div>
+            <input type="range" class="radio-slider" style="--slider-accent:#38bdf8;" min="30" max="98" value="${state.sciId}"
+              oninput="state.sciId=Number(this.value); updateTab7();">
+          </div>
+          <div class="slider-row">
+            <div class="slider-label-line">
+              <span>${ru ? '3. NCD (неинфекционные заболевания — ССЗ, диабет):' : '3. NCD (Non-Communicable Diseases):'}</span>
+              <span class="slider-val" id="t7-ncd-val"></span>
+            </div>
+            <input type="range" class="radio-slider" style="--slider-accent:#f5a623;" min="30" max="98" value="${state.sciNcd}"
+              oninput="state.sciNcd=Number(this.value); updateTab7();">
+          </div>
+          <div class="slider-row">
+            <div class="slider-label-line">
+              <span>${ru ? '4. Capacity (кадры, койки и доступность):' : '4. Service Capacity & Access:'}</span>
+              <span class="slider-val" id="t7-cap-val"></span>
+            </div>
+            <input type="range" class="radio-slider" style="--slider-accent:#a78bfa;" min="30" max="98" value="${state.sciCap}"
+              oninput="state.sciCap=Number(this.value); updateTab7();">
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div id="t7-sci-visual"></div>
+          <div class="insight-callout coral" style="margin-top:0;">
+            ${ru
+              ? '<strong>Опора 2 (SDG 3.8.2 — финансовая защита):</strong> ~<strong>2,1 млрд человек</strong> в мире несут финансовые трудности из-за OOP (прямых платежей из кармана), из них <strong>~1,6 млрд</strong> оказываются за чертой бедности. Геометрическое среднее SCI штрафует «узкие места» (например, низкий контроль NCD).'
+              : '<strong>Pillar 2 (SDG 3.8.2 — Financial Protection):</strong> ~<strong>2.1 billion people</strong> globally face OOP financial hardship, with <strong>~1.6 billion</strong> pushed into poverty. The geometric mean penalizes bottlenecks like weak NCD control.'}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="neon-card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">${ru ? 'Глобальная траектория UHC (ВОУЗ) 2000–2030' : 'Global UHC Trajectory 2000–2030'}</div>
+            <div class="card-subtitle">${ru ? 'Исторические данные и прогноз ВОЗ/ВБ (замедление после 2015 г.)' : 'Historical WHO/WB empirical trend & 2030 projection (post-2015 slowdown)'}</div>
+          </div>
+          <span class="fig-badge">${ru ? 'Рис. 8 · WHO/WB 2025' : 'Fig. 8 · WHO/WB 2025'}</span>
+        </div>
+        <div class="chart-frame">${fig8Svg}</div>
+        <div class="insight-callout amber">
+          ${ru
+            ? 'Индекс <strong>SCI (Индекс охвата услугами)</strong> вырос с 54 (2000) до 71 (2023), но к 2030 г. достигнет лишь ~74. Доля населения с финансовыми трудностями снижалась медленно: 34% → 29% → 26% → 24%.'
+            : '<strong>SCI (Service Coverage Index)</strong> rose from 54 (2000) to 71 (2023), projected to reach only ~74 by 2030. Financial hardship fell slowly: 34% → 29% → 26% → 24%.'}
+        </div>
+      </div>
+
+      <div class="neon-card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">${ru ? 'Финансовые трудности по квинтилям дохода (2000 vs 2022)' : 'Financial Hardship by Income Quintile (2000 vs 2022)'}</div>
+            <div class="card-subtitle">${ru ? 'Рост нагрузки в беднейшем квинтиле Q1 (64% → 76%) и роль лекарств (>55% OOP)' : 'Rising burden in poorest Q1 (64% → 76%) & outpatient drug share (>55% OOP)'}</div>
+          </div>
+          <span class="fig-badge coral">${ru ? 'Рис. 9 · WHO/WB 2025' : 'Fig. 9 · WHO/WB 2025'}</span>
+        </div>
+        <div class="chart-frame">${fig9Svg}</div>
+        <div class="insight-callout coral">
+          ${ru
+            ? '<strong>Главный драйвер катастрофических OOP (прямых платежей из кармана):</strong> амбулаторные лекарства составляют <strong>более 55%</strong> всех прямых расходов домохозяйств, особенно ударяя по беднейшему квинтилю Q1 (рост доли с 64% до 76%).'
+            : '<strong>Primary driver of catastrophic OOP (Out-of-Pocket Payments):</strong> outpatient medicines account for <strong>over 55%</strong> of household OOP spending, hitting the poorest quintile Q1 hardest (64% → 76%).'}
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:0;">
+      <div class="neon-card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">${ru ? 'Региональный профиль: Центральная Азия (WHO / WB 2025)' : 'Regional Profile: Central Asia (WHO / WB 2025)'}</div>
+            <div class="card-subtitle">${ru ? 'Сравнение стран региона с указанием года последнего обследования' : 'Cross-country regional snapshot with survey years'}</div>
+          </div>
+          <span class="fig-badge emerald">${ru ? 'Таблица 7 · ЦА' : 'Table 7 · Central Asia'}</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>${ru ? 'Страна' : 'Country'}</th>
+                <th>${ru ? 'Год обслед.' : 'Survey Yr'}</th>
+                <th>SCI</th>
+                <th>${ru ? 'Ключевая особенность финансовой защиты' : 'Financial Protection & OOP Profile'}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>${ru ? 'Казахстан' : 'Kazakhstan'}</strong></td>
+                <td>2021</td>
+                <td><strong>80</strong></td>
+                <td>${ru ? 'Наивысший SCI (Индекс охвата услугами) в регионе; основной источник OOP (прямых платежей) — амбулаторные лекарства и стоматология' : 'Highest SCI in region; main OOP driver is outpatient drugs & dental care'}</td>
+              </tr>
+              <tr>
+                <td><strong>${ru ? 'Кыргызстан' : 'Kyrgyzstan'}</strong></td>
+                <td>2020</td>
+                <td><strong>70</strong></td>
+                <td>${ru ? 'Высокая доля OOP (прямых платежей из кармана) в CHE (текущих расходах); лекарства — главный фактор риска' : 'High OOP share in CHE (Current Health Expenditure); outpatient medicines drive hardship'}</td>
+              </tr>
+              <tr>
+                <td><strong>${ru ? 'Таджикистан' : 'Tajikistan'}</strong></td>
+                <td>2018</td>
+                <td><strong>67</strong></td>
+                <td>${ru ? 'Максимальная в регионе зависимость от прямых платежей домохозяйств (>60% CHE)' : 'Highest regional reliance on household OOP (>60% of CHE)'}</td>
+              </tr>
+              <tr>
+                <td><strong>${ru ? 'Туркменистан' : 'Turkmenistan'}</strong></td>
+                <td>2019</td>
+                <td><strong>75</strong></td>
+                <td>${ru ? 'Высокий формальный охват базовыми услугами при дефиците актуальных открытых обследований бюджетов' : 'High nominal service coverage with limited recent open household survey data'}</td>
+              </tr>
+              <tr>
+                <td><strong>${ru ? 'Узбекистан' : 'Uzbekistan'}</strong></td>
+                <td>2022</td>
+                <td><strong>74</strong></td>
+                <td>${ru ? 'Активное внедрение реимбурсации лекарств и реформы первичного звена для снижения OOP' : 'Scaling outpatient drug reimbursement & PHC reforms to curb high OOP'}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="neon-card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">${ru ? 'Кривая Престона (Preston Curve) и предельная отдача расходов' : 'Preston Curve & Diminishing Marginal Returns'}</div>
+            <div class="card-subtitle">${ru ? 'Связь CHE (текущих расходов на здравоохранение) на душу в $ PPP (ППС) и продолжительности жизни' : 'CHE (Current Health Expenditure) per capita ($ PPP) vs. Life Expectancy'}</div>
+          </div>
+          <span class="fig-badge">Preston (1975)</span>
+        </div>
+        <div class="chart-frame" id="t7-preston-chart"></div>
+        <div class="control-box" style="margin-top:12px;">
+          <div class="slider-row">
+            <div class="slider-label-line">
+              <span>${ru ? 'Расходы на здравоохранение на душу населения, $ PPP (ППС):' : 'Health Spending per Capita, $ PPP:'}</span>
+              <span class="slider-val" id="t7-preston-val"></span>
+            </div>
+            <input type="range" class="radio-slider" style="--slider-accent:#38bdf8;" min="200" max="7500" step="100" value="${state.prestonSpend}"
+              oninput="state.prestonSpend=Number(this.value); updateTab7();">
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+  updateTab7();
+}
+
+/* ============================================================
+   TAB 8: Takeaways, Literature, Glossary & MBA Quiz
+   ============================================================ */
+const GLOSSARY_DATA = [
+  {
+    termRu: 'UHC (ВОУЗ — всеобщий охват услугами здравоохранения)',
+    termEn: 'UHC (Universal Health Coverage)',
+    defRu: 'Обеспечение всем людям доступа к необходимым качественным медицинским услугам без возникновения финансовых трудностей из-за их оплаты (цель SDG 3.8).',
+    defEn: 'Ensuring all people have access to needed, quality health services without suffering financial hardship (SDG target 3.8).'
+  },
+  {
+    termRu: 'SCI (Индекс охвата услугами здравоохранения — SDG 3.8.1)',
+    termEn: 'SCI (Service Coverage Index — SDG 3.8.1)',
+    defRu: 'Сводный индикатор по шкале 0–100, рассчитываемый как геометрическое среднее 14 индикаторов по 4 блокам: RMNCH, ID, NCD и мощность системы.',
+    defEn: 'Summary index (0–100) calculated as the geometric mean of 14 tracer indicators across RMNCH, ID, NCD, and service capacity.'
+  },
+  {
+    termRu: 'OOP (Прямые платежи из кармана пациента)',
+    termEn: 'OOP (Out-of-Pocket Payments)',
+    defRu: 'Прямые расходы домохозяйств в момент получения медицинской помощи или покупки лекарств, не возмещаемые страховкой или бюджетом.',
+    defEn: 'Direct payments made by households at the point of care or for medicines, not reimbursed by insurance or public budgets.'
+  },
+  {
+    termRu: 'QALY (Годы жизни с поправкой на качество)',
+    termEn: 'QALY (Quality-Adjusted Life Year)',
+    defRu: 'Универсальный показатель результата в здравоохранении: 1 год жизни, умноженный на коэффициент качества жизни от 0 (смерть) до 1 (полное здоровье).',
+    defEn: 'Generic health outcome measure: 1 year of life multiplied by a health-related quality weight from 0 (death) to 1 (full health).'
+  },
+  {
+    termRu: 'DALY (Годы жизни, скорректированные по нетрудоспособности)',
+    termEn: 'DALY (Disability-Adjusted Life Year)',
+    defRu: 'Показатель глобального бремени болезней: сумма лет жизни, потерянных из-за преждевременной смерти (YLL) и прожитых с инвалидностью (YLD).',
+    defEn: 'Global disease burden metric: sum of Years of Life Lost (YLL) due to premature mortality and Years Lived with Disability (YLD).'
+  },
+  {
+    termRu: 'HPSR (Исследования политики и систем здравоохранения)',
+    termEn: 'HPSR (Health Policy and Systems Research)',
+    defRu: 'Междисциплинарная область, изучающая, как общества организуют финансирование, управление, кадры и институты для достижения целей здоровья.',
+    defEn: 'Interdisciplinary field studying how societies organize financing, governance, workforce, and institutions to achieve health goals.'
+  },
+  {
+    termRu: 'HTA (Оценка медицинских технологий)',
+    termEn: 'HTA (Health Technology Assessment)',
+    defRu: 'Систематическая оценка клинической эффективности, безопасности, затрат (ICER) и этических последствий внедрения лекарств, приборов и программ.',
+    defEn: 'Systematic evaluation of clinical effectiveness, safety, cost-effectiveness (ICER), and ethical impacts of medical technologies.'
+  },
+  {
+    termRu: 'DRG (Клинико-затратные группы / КЗГ)',
+    termEn: 'DRG (Diagnosis-Related Groups)',
+    defRu: 'Система классификации стационарных случаев в клинически и ресурсно однородные группы для оплаты клинике фиксированного тарифа за пролеченный случай.',
+    defEn: 'Patient classification system grouping inpatient cases with similar clinical profiles and resource use for fixed case-based hospital payment.'
+  },
+  {
+    termRu: 'P4P (Оплата за результат)',
+    termEn: 'P4P (Pay-for-Performance)',
+    defRu: 'Механизм финансового стимулирования клиник и врачей за достижение измеримых индикаторов качества и клинических исходов.',
+    defEn: 'Financial incentive mechanism rewarding providers for achieving measurable quality and clinical outcome targets.'
+  },
+  {
+    termRu: 'PED (Ценовая эластичность спроса)',
+    termEn: 'PED (Price Elasticity of Demand)',
+    defRu: 'Процентное изменение объёма спроса на медицинскую услугу при изменении цены (сооплаты) на 1%. В экстренной медицине близка к нулю.',
+    defEn: 'Percentage change in quantity demanded of a healthcare service resulting from a 1% change in price/copayment; near zero in emergencies.'
+  },
+  {
+    termRu: 'SID (Спрос, индуцированный поставщиком)',
+    termEn: 'SID (Supplier-Induced Demand)',
+    defRu: 'Назначение врачом или клиникой избыточного объёма диагностических или лечебных услуг сверх клинической необходимости за счёт асимметрии информации.',
+    defEn: 'Provider exploitation of information asymmetry to recommend medical services beyond what a fully informed patient would choose.'
+  },
+  {
+    termRu: 'CHE (Текущие расходы на здравоохранение)',
+    termEn: 'CHE (Current Health Expenditure)',
+    defRu: 'Совокупные текущие государственные и частные расходы на медицинские товары и услуги в экономике за год (без капитальных инвестиций).',
+    defEn: 'Aggregate public and private current spending on healthcare goods and services in a given year (excluding capital formation).'
+  },
+  {
+    termRu: 'GDP (ВВП — валовой внутренний продукт) и PPP (ППС — паритет покупательной способности)',
+    termEn: 'GDP (Gross Domestic Product) & PPP (Purchasing Power Parity)',
+    defRu: 'Макроэкономические показатели для межстранового сравнения расходов: доля CHE в GDP (ВВП) и расходы на душу населения в международных долларах PPP (ППС).',
+    defEn: 'Macroeconomic benchmarks for cross-country comparisons: CHE share of GDP and per capita health spending in international PPP dollars.'
+  },
+  {
+    termRu: 'SDG (ЦУР — Цели устойчивого развития ООН)',
+    termEn: 'SDG (Sustainable Development Goals)',
+    defRu: 'Глобальная повестка ООН до 2030 г.; задача SDG 3.8 посвящена достижению всеобщего охвата услугами здравоохранения — UHC (ВОУЗ).',
+    defEn: 'UN 2030 global agenda; Target SDG 3.8 specifically tracks progress toward Universal Health Coverage (UHC).'
+  },
+  {
+    termRu: 'ICER (Инкрементальное соотношение «затраты — эффективность»)',
+    termEn: 'ICER (Incremental Cost-Effectiveness Ratio)',
+    defRu: 'Отношение разницы в затратах (ΔC) к разнице в эффекте (ΔE, обычно в QALY) при сравнении новой технологии с текущей практикой.',
+    defEn: 'Ratio of incremental cost (ΔC) to incremental health effect (ΔE, typically in QALY) comparing an intervention against standard care.'
+  },
+  {
+    termRu: 'Катастрофические расходы домохозяйств',
+    termEn: 'Catastrophic Health Expenditure',
+    defRu: 'Прямые платежи OOP (прямые платежи из кармана), превышающие 10% совокупного бюджета семьи или 40% её дискреционного дохода (после базовых нужд).',
+    defEn: 'Household OOP spending exceeding 10% of total household consumption or 40% of non-subsistence (discretionary) income.'
+  }
+];
+
+const QUIZ_DATA = [
+  {
+    qRu: '1. Клиника сократила среднюю длительность госпитализации на 25% и снизила себестоимость случая на 15%, но доля экстренных повторных госпитализаций в течение 30 дней выросла с 4% до 18%. Как это классифицируется на схеме Value for Money (Рис. 4)?',
+    qEn: '1. A hospital cuts average length of stay by 25% and unit cost by 15%, but 30-day emergency readmissions jump from 4% to 18%. How is this classified on the Value for Money chart (Fig. 4)?',
+    optsRu: ['Улучшение процесса (переход в зону высокой ценности)', 'Сокращение затрат без контроля качества (ложная экономия)', 'Затратно-эффективная новая технология', 'Аллокативный оптимум'],
+    optsEn: ['Process Improvement (shift to High Value zone)', 'Quality-Blind Cost Cutting (False Economy)', 'Cost-Effective New Technology', 'Allocative Optimum'],
+    ans: 1,
+    expRu: 'Верно! Снижение затрат без контроля клинических исходов ухудшает итоговое здоровье пациента (рост повторных госпитализаций) и разрушает общественную ценность.',
+    expEn: 'Correct! Cost reduction without clinical quality control harms patient outcomes (higher readmissions) and destroys societal value.'
+  },
+  {
+    qRu: '2. На границе производственных возможностей (КПВ, Рис. 3) система здравоохранения находится во внутренней точке D (48; 43), тогда как на самой границе доступна точка B (48; 72). Что означает переход D → B?',
+    qEn: '2. On the Production Possibility Frontier (PPF, Fig. 3), a health system sits at interior point D (48; 43) while point B (48; 72) lies on the frontier. What does moving D → B represent?',
+    optsRu: ['Рост альтернативной стоимости профилактики', 'Устранение организационной и технической неэффективности без потери объёма первичной помощи', 'Необходимость увеличения налогов на здравоохранение', 'Переход к оплате за отдельную услугу — FFS (оплате за отдельную услугу)'],
+    optsEn: ['Rising opportunity cost of prevention', 'Eliminating organizational & technical slack with zero loss in primary care', 'Mandatory tax hike for healthcare', 'Shift to FFS (Fee-for-Service) payment'],
+    ans: 1,
+    expRu: 'Верно! Движение из внутренней точки D на границу КПВ в точку B увеличивает специализированную помощь на +29 единиц без сокращения профилактики (нулевая альтернативная стоимость).',
+    expEn: 'Correct! Moving from interior point D onto the frontier at B expands inpatient output by +29 units with zero sacrifice in prevention.'
+  },
+  {
+    qRu: '3. По данным отчёта WHO (ВОЗ) и World Bank (ВБ) 2025 года, что произошло с долей домохозяйств, испытывающих финансовые трудности из-за OOP (прямых платежей из кармана), в беднейшем квинтиле дохода Q1 с 2000 по 2022 год?',
+    qEn: '3. According to the WHO & World Bank 2025 report, how did the share of households facing OOP financial hardship in the poorest quintile Q1 change from 2000 to 2022?',
+    optsRu: ['Снизилась с 64% до 24%', 'Осталась неизменной на уровне 50%', 'Выросла с 64% до 76%, главным образом из-за расходов на амбулаторные лекарства (>55% OOP)', 'Полностью исчезла благодаря внедрению DRG (клинико-затратных групп)'],
+    optsEn: ['Dropped from 64% to 24%', 'Remained unchanged at 50%', 'Increased from 64% to 76%, driven largely by outpatient medicines (>55% of OOP)', 'Disappeared completely due to DRG adoption'],
+    ans: 2,
+    expRu: 'Верно! Несмотря на глобальный прогресс по средним цифрам, в беднейшем квинтиле Q1 доля испытывающих финансовые трудности выросла с 64% до 76%, а более 55% OOP приходится на лекарства.',
+    expEn: 'Correct! Despite aggregate global gains, financial hardship in the poorest quintile Q1 rose from 64% to 76%, with outpatient medicines driving over 55% of OOP.'
+  },
+  {
+    qRu: '4. Почему индекс охвата услугами SCI (Индекс охвата услугами — SDG 3.8.1) рассчитывается как геометрическое, а не арифметическое среднее четырёх компонентов: RMNCH (охрана материнства и детства), ID (инфекционные болезни), NCD (неинфекционные болезни) и Capacity (мощность системы)?',
+    qEn: '4. Why is the Service Coverage Index SCI (SDG 3.8.1) calculated as a geometric rather than arithmetic mean of its four components (RMNCH, ID, NCD, Capacity)?',
+    optsRu: ['Чтобы искусственно завысить показатели развитых стран', 'Чтобы не позволять высокому охвату в одном направлении (например, вакцинации) маскировать провал в другом (например, контроле неинфекционных заболеваний)', 'Потому что компоненты измеряются в разных валютах PPP (ППС)', 'Для упрощения расчёта в Excel'],
+    optsEn: ['To artificially inflate high-income country scores', 'To prevent high coverage in one domain (e.g., immunization) from masking failure in another (e.g., NCD control)', 'Because components are measured in different PPP currencies', 'To simplify spreadsheet calculations'],
+    ans: 1,
+    expRu: 'Верно! Геометрическое среднее чувствительно к «узким местам» и стимулирует сбалансированное развитие всех четырёх компонентов UHC (ВОУЗ).',
+    expEn: 'Correct! A geometric mean penalizes bottlenecks and encourages balanced progress across all four UHC domains.'
+  },
+  {
+    qRu: '5. Какой метод оплаты стационарной помощи наиболее эффективно сдерживает как избыточное назначение процедур — SID (спрос, индуцированный поставщиком), так и необоснованное затягивание сроков госпитализации?',
+    qEn: '5. Which inpatient payment method best curbs both supplier-induced over-testing — SID (Supplier-Induced Demand) — and unnecessary length-of-stay extensions?',
+    optsRu: ['Оплата за каждую отдельную услугу — FFS (оплата за отдельную услугу)', 'Посуточная оплата за каждый проведённый койко-день', 'Оплата по DRG (клинико-затратным группам) с аудитом качества и контролем повторных госпитализаций', 'Возмещение фактических затрат клиники по счетам без лимита'],
+    optsEn: ['FFS (Fee-for-Service) per procedure', 'Unadjusted per-diem payment per bed-day', 'DRG (Diagnosis-Related Groups) case payments paired with quality & readmission audits', 'Open-ended retrospective cost reimbursement'],
+    ans: 2,
+    expRu: 'Верно! Фиксированный тариф за пролеченный случай по DRG (клинико-затратным группам) делает лишние тесты и лишние койко-дни финансово невыгодными для клиники, а аудит качества защищает от преждевременной выписки.',
+    expEn: 'Correct! Fixed case-based DRG payment removes incentives for excess procedures or prolonged stays, while quality audits prevent premature discharge.'
+  },
+  {
+    qRu: '6. Новая технология лечения требует дополнительных затрат ΔC = 18 млн ₸ и приносит дополнительно ΔE = 3 QALY (года жизни с поправкой на качество). Порог готовности платить в системе λ = 7 млн ₸ за 1 QALY. Какое решение следует принять в рамках HTA (оценки медицинских технологий)?',
+    qEn: '6. A new therapy requires incremental cost ΔC = 18M KZT and yields ΔE = 3 QALY (Quality-Adjusted Life Year). The system threshold is λ = 7M KZT per QALY. What is the HTA decision?',
+    optsRu: ['Отклонить, так как технология дороже текущей практики', 'Одобрить, так как ICER = 18 / 3 = 6 млн ₸/QALY, что ниже порога λ = 7 млн ₸/QALY', 'Одобрить только при 100% оплате из кармана пациента — OOP (прямых платежах из кармана)', 'Отложить решение, так как QALY нельзя сравнивать с затратами'],
+    optsEn: ['Reject because it costs more than standard care', 'Approve because ICER = 18 / 3 = 6M KZT/QALY, which is below threshold λ = 7M KZT/QALY', 'Approve only with 100% patient OOP payment', 'Defer because QALY cannot be compared to costs'],
+    ans: 1,
+    expRu: 'Верно! Инкрементальное соотношение ICER (коэффициент «затраты — эффективность») = 18 / 3 = 6,0 млн ₸ за 1 QALY (год жизни с поправкой на качество) ≤ 7,0 млн ₸ (порог λ), следовательно, технология является затратно-эффективной.',
+    expEn: 'Correct! ICER = 18 / 3 = 6.0M KZT per QALY ≤ 7.0M KZT (threshold λ), so the technology is cost-effective.'
+  }
+];
+
+function checkQuiz(qIdx, optIdx, btn) {
+  const card = btn.closest('.quiz-card');
+  const opts = card.querySelectorAll('.quiz-opt');
+  opts.forEach((o, i) => {
+    o.classList.remove('correct', 'wrong');
+    if (i === QUIZ_DATA[qIdx].ans) o.classList.add('correct');
+    else if (i === optIdx) o.classList.add('wrong');
+  });
+  card.querySelector('.quiz-exp').classList.add('show');
+}
+
+function updateTab8Glossary() {
+  const ru = currentLang === 'ru';
+  const qFilter = state.glossaryFilter.trim().toLowerCase();
+  const filteredGlossary = GLOSSARY_DATA.filter(item => {
+    const t = ru ? item.termRu : item.termEn;
+    const d = ru ? item.defRu : item.defEn;
+    return t.toLowerCase().includes(qFilter) || d.toLowerCase().includes(qFilter);
+  });
+
+  document.getElementById('t8-glossary-count').textContent = `${filteredGlossary.length} ${ru ? 'терминов' : 'terms'}`;
+  document.getElementById('t8-glossary-grid').innerHTML = filteredGlossary.map(g => `
+    <div class="glossary-item">
+      <div class="glossary-term">${ru ? g.termRu : g.termEn}</div>
+      <div class="glossary-def">${ru ? g.defRu : g.defEn}</div>
+    </div>
+  `).join('');
+}
+
+function renderTab8() {
+  const ru = currentLang === 'ru';
+
+  const takeaways = ru ? [
+    'Экономика здравоохранения изучает не «экономию на больных», а максимизацию здоровья и ценности на каждый ограниченный ресурс (Street & Gutacker, 2023).',
+    'Необходимо строго различать здоровье (цель), медицинскую помощь (промежуточный ресурс) и систему здравоохранения (институциональную архитектуру — предмет HPSR (исследований политики и систем здравоохранения)).',
+    'Управленческие решения оцениваются на трёх уровнях — макро (система), мезо (клиника) и микро (пациент/врач) — с учётом 6 форм дефицита ресурсов.',
+    'Движение из внутренней точки D на границу КПВ (устранение потерь) повышает выпуск без альтернативных издержек, тогда как движение вдоль КПВ требует явного выбора приоритетов.',
+    'Измерение должно идти по всей причинной цепочке: Ресурсы → Деятельность → Выпуски → Клинические исходы в QALY (годах жизни с поправкой на качество) / DALY (годах жизни, скорректированных по нетрудоспособности) → Общественная ценность.',
+    'Экономия средств без контроля клинического качества ведёт к ложной экономии и росту повторных госпитализаций (Рис. 4).',
+    'Синтез Musgrove (2004): устойчивая политика требует одновременного баланса экономической эффективности, этической справедливости и политической реализуемости.',
+    'По данным WHO (ВОЗ) и World Bank (ВБ) 2025 года, глобальный индекс охвата SCI (Индекс охвата услугами) достиг 71, но ~2,1 млрд человек по-прежнему несут финансовые трудности из-за OOP (прямых платежей из кармана).',
+    'В беднейшем квинтиле дохода Q1 доля испытывающих финансовые трудности выросла с 64% (2000) до 76% (2022), а лекарства формируют более 55% всех OOP (прямых платежей из кармана).',
+    'Инструменты HTA (оценки медицинских технологий) и расчёт ICER (инкрементального соотношения «затраты — эффективность») на 1 QALY (год жизни с поправкой на качество) позволяют прозрачно распределять ограниченные бюджеты (как в кейсе на 120 млн ₸).'
+  ] : [
+    'Health economics is not about cutting care for patients, but maximizing health and societal value per scarce resource (Street & Gutacker, 2023).',
+    'Analysts must distinguish health (the goal), medical care (an intermediate input), and the health system (institutional rules studied via HPSR).',
+    'Decisions span macro (system), meso (organization), and micro (patient/clinician) tiers across six distinct forms of scarcity.',
+    'Moving from interior point D onto the PPF eliminates slack at zero opportunity cost, whereas moving along the PPF requires explicit priority trade-offs.',
+    'Measurement must span the full causal chain: Inputs → Activities → Outputs → Health Outcomes (QALY / DALY) → Societal Value.',
+    'Cost containment without quality oversight produces false economies and higher readmission rates (Fig. 4).',
+    'Musgrove (2004) synthesis: durable health reform requires balancing economic efficiency, ethical equity, and political feasibility.',
+    'Per WHO & World Bank (2025), global SCI reached 71, yet ~2.1 billion people still suffer financial hardship from OOP (Out-of-Pocket Payments).',
+    'In the poorest income quintile Q1, financial hardship rose from 64% (2000) to 76% (2022), driven primarily by outpatient medicines (>55% of OOP).',
+    'HTA (Health Technology Assessment) and ICER per QALY provide transparent decision rules for allocating scarce budgets (such as the 120M KZT case).'
+  ];
+
+  const discussions = ru ? [
+    {
+      q: 'Дискуссия 1: Почему рост расходов на здравоохранение в % от GDP (ВВП) сам по себе не гарантирует роста ожидаемой продолжительности жизни?',
+      a: 'Ориентир: Кривая Престона демонстрирует убывающую предельную отдачу. При слабой аллокативной эффективности, высоких OOP (прямых платежах из кармана) на лекарства и доминировании стационаров над профилактикой дополнительные средства уходят в ценовую инфляцию и избыточную активность — SID (спрос, индуцированный поставщиком), а не в QALY (годы жизни с поправкой на качество).'
+    },
+    {
+      q: 'Дискуссия 2: Где проходит граница между защитой от морального риска и созданием финансового барьера для бедных пациентов?',
+      a: 'Ориентир: Универсальная высокая сооплата (flat copay) регрессивна и заставляет беднейший квинтиль Q1 отказываться от базовой терапии. Решение — освобождение от сооплаты в первичном звене и для хронических больных из Q1 при сохранении фильтров на избыточные плановые услуги.'
+    },
+    {
+      q: 'Дискуссия 3: Как главному врачу клиники перестроить работу при переходе от оплаты за койко-день к оплате по DRG (клинико-затратным группам)?',
+      a: 'Ориентир: Внедрить стандартизированные клинические маршруты, перенести предоперационную диагностику на амбулаторный этап, развивать хирургию одного дня и отслеживать 30-дневную повторную госпитализацию.'
+    },
+    {
+      q: 'Дискуссия 4: Почему амбулаторное лекарственное обеспечение является главным рычагом снижения финансовых трудностей в Центральной Азии?',
+      a: 'Ориентир: Более 55% прямых платежей из кармана (OOP) приходится на лекарства. Включение базовых препаратов от гипертонии, диабета и астмы в реимбурсацию UHC (ВОУЗ) предотвращает дорогостоящие инфаркты и инсульты и защищает семейные бюджеты.'
+    },
+    {
+      q: 'Дискуссия 5: Как разрешить конфликт между эффективностью и справедливостью при распределении бюджета в 120 млн ₸?',
+      a: 'Ориентир: Использовать многокритериальный анализ (MCDA) или взвешенный по справедливости QALY (Equity-Weighted QALY), явно оценивая не только средний ICER, но и долю выгоды, получаемую наиболее уязвимыми группами населения.'
+    }
+  ] : [
+    {
+      q: 'Discussion 1: Why does higher healthcare spending as a % of GDP not automatically translate into higher life expectancy?',
+      a: 'Guide: The Preston Curve shows diminishing marginal returns. Without allocative efficiency, high outpatient drug OOP, and primary care focus, extra spending leaks into price inflation and supplier-induced volume (SID) rather than QALY gains.'
+    },
+    {
+      q: 'Discussion 2: Where is the optimal line between curbing moral hazard and creating financial barriers for low-income patients?',
+      a: 'Guide: Flat copayments are regressive and deter poor Q1 households from essential care. Targeted exemptions for primary care, chronic medications, and Q1 households protect equity while retaining guardrails on non-essential elective care.'
+    },
+    {
+      q: 'Discussion 3: How should a hospital CEO redesign operations when shifting from per-diem bed payments to DRG case payments?',
+      a: 'Guide: Standardize clinical pathways, shift pre-op diagnostics to outpatient clinics, expand day surgery, and monitor 30-day readmission rates to safeguard clinical quality.'
+    },
+    {
+      q: 'Discussion 4: Why is outpatient drug reimbursement the single strongest lever against financial hardship in Central Asia?',
+      a: 'Guide: Over 55% of OOP spending goes to medicines. Reimbursing essential antihypertensives, diabetes, and asthma drugs under UHC prevents costly hospitalizations and shields household budgets.'
+    },
+    {
+      q: 'Discussion 5: How should leaders resolve efficiency-equity trade-offs when allocating a 120M KZT budget?',
+      a: 'Guide: Apply Multi-Criteria Decision Analysis (MCDA) or Equity-Weighted QALY so decision-makers explicitly value health gains accruing to disadvantaged groups alongside average ICER.'
+    }
+  ];
+
+  document.getElementById('tab-8').innerHTML = `
+    <div class="section-banner">
+      <div>
+        <h2>${ru ? '8. Ключевые выводы, вопросы для дискуссии, глоссарий и тест MBA' : '8. Key Takeaways, Discussion Prompts, Glossary & MBA Self-Test'}</h2>
+        <p>${ru
+          ? 'Синтез материалов Лекции 1, академические первоисточники, двуязычный глоссарий с расшифровкой всех аббревиатур и проверочный тест.'
+          : 'Synthesis of Lecture 1, academic references, bilingual glossary of all abbreviations, and interactive MBA self-assessment.'}</p>
+      </div>
+      <span class="source-tag">${ru ? 'Раздел 15 лекции · Итоговый модуль' : 'Lecture Section 15 · Synthesis Module'}</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="neon-card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">${ru ? 'Десять ключевых выводов Лекции 1' : 'Ten Key Takeaways from Lecture 1'}</div>
+            <div class="card-subtitle">${ru ? 'Базовые принципы экономического мышления руководителя в здравоохранении' : 'Core principles of economic reasoning for healthcare leaders'}</div>
+          </div>
+          <span class="fig-badge emerald">${ru ? 'Резюме' : 'Summary'}</span>
+        </div>
+        <ol style="padding-left:18px; font-size:13px; color:#e2e8f0; display:flex; flex-direction:column; gap:7px;">
+          ${takeaways.map(t => `<li>${t}</li>`).join('')}
+        </ol>
+      </div>
+
+      <div class="neon-card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">${ru ? 'Пять вопросов для семинарской дискуссии MBA' : 'Five MBA Seminar Discussion Prompts'}</div>
+            <div class="card-subtitle">${ru ? 'Нажмите на вопрос, чтобы открыть аналитический ориентир для ответа' : 'Click any question to reveal analytical discussion notes'}</div>
+          </div>
+          <span class="fig-badge amber">${ru ? 'Семинар' : 'Seminar'}</span>
+        </div>
+        ${discussions.map(d => `
+          <div class="discussion-item">
+            <div class="discussion-q" onclick="this.nextElementSibling.classList.toggle('open')">
+              <span>${d.q}</span>
+              <span style="color:var(--accent-cyan); font-size:16px;">+</span>
+            </div>
+            <div class="discussion-a">${d.a}</div>
+          </div>
+        `).join('')}
+
+        <div class="control-box" style="margin-top:12px; margin-bottom:0;">
+          <div style="font-weight:700; color:#fff; font-size:13px; margin-bottom:6px;">
+            ${ru ? 'Основные академические источники лекции:' : 'Core Academic References:'}
+          </div>
+          <ul style="padding-left:18px; font-size:12px; color:#94a3b8; line-height:1.5;">
+            <li><strong>Street, A., & Gutacker, N. (2023).</strong> <em>Health Economics and Health Systems.</em> Oxford / Cambridge University Press.</li>
+            <li><strong>Musgrove, P. (2004).</strong> <em>Health Economics in Development.</em> The World Bank, Washington, DC.</li>
+            <li><strong>WHO & World Bank (2025).</strong> <em>Tracking Universal Health Coverage: 2025 Global Monitoring Report.</em> Geneva / Washington, DC.</li>
+            <li><strong>Arrow, K. J. (1963).</strong> Uncertainty and the Welfare Economics of Medical Care. <em>American Economic Review</em>, 53(5), 941–973.</li>
+            <li><strong>Grossman, M. (1972).</strong> On the Concept of Health Capital and the Demand for Health. <em>Journal of Political Economy</em>, 80(2), 223–255.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="neon-card" style="margin-bottom:20px;">
+      <div class="card-header">
+        <div>
+          <div class="card-title">${ru ? 'Глоссарий ключевых терминов и аббревиатур' : 'Glossary of Key Terms & Abbreviations'}</div>
+          <div class="card-subtitle">${ru ? 'Все международные аббревиатуры приведены с расшифровкой на русском языке' : 'All international abbreviations with full definitions'}</div>
+        </div>
+        <span class="fig-badge" id="t8-glossary-count"></span>
+      </div>
+      <input type="text" class="search-input"
+        placeholder="${ru ? 'Поиск по термину или аббревиатуре (например: UHC, SCI, OOP, QALY, DALY, HPSR, HTA, DRG, P4P, PED, SID, CHE, GDP, PPP, SDG)...' : 'Search term or abbreviation (e.g., UHC, SCI, OOP, QALY, DALY, HPSR, HTA, DRG, P4P)...'}"
+        value="${state.glossaryFilter}"
+        oninput="state.glossaryFilter=this.value; updateTab8Glossary();">
+      <div class="glossary-grid" id="t8-glossary-grid"></div>
+    </div>
+
+    <div class="neon-card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">${ru ? 'Интерактивный тест самопроверки MBA (6 кейс-вопросов)' : 'Interactive MBA Self-Assessment Quiz (6 Case Questions)'}</div>
+          <div class="card-subtitle">${ru ? 'Выберите вариант ответа для мгновенной проверки и разбора' : 'Select an option for instant feedback and explanation'}</div>
+        </div>
+        <span class="fig-badge emerald">${ru ? 'Самопроверка' : 'Quiz'}</span>
+      </div>
+
+      ${QUIZ_DATA.map((item, qIdx) => `
+        <div class="quiz-card">
+          <div class="quiz-q">${ru ? item.qRu : item.qEn}</div>
+          ${(ru ? item.optsRu : item.optsEn).map((opt, oIdx) => `
+            <button class="quiz-opt" onclick="checkQuiz(${qIdx}, ${oIdx}, this)">${opt}</button>
+          `).join('')}
+          <div class="quiz-exp">${ru ? item.expRu : item.expEn}</div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+  updateTab8Glossary();
+}
+
+function renderAllContent() {
+  renderTab1();
+  renderTab2();
+  renderTab3();
+  renderTab4();
+  renderTab5();
+  renderTab6();
+  renderTab7();
+  renderTab8();
+}
+
+renderTabs();
+renderAllContent();
+</script>
+</body>
+</html>

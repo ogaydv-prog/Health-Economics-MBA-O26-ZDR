@@ -1,0 +1,2223 @@
+<!doctype html>
+<html lang="ru" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Экономика здравоохранения — MBA Премодуль | AlmaU | GSB | MBA-O26-ZDR</title>
+  <!-- Chart.js & Tailwind CSS -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            darkbg: '#070d17',
+            cardbg: '#0f172a',
+            panelborder: 'rgba(255,255,255,0.08)',
+            accentblue: '#0052ff',
+            emeraldgreen: '#00c853',
+            crimsonred: '#ff1744',
+            burgundy: '#800020'
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background-color: #070d17;
+      color: #f1f5f9;
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .mono-font { font-family: 'JetBrains Mono', monospace; }
+
+    /* Винтажный металлический слайдер с узкой красной полоской */
+    input[type="range"].vintage-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: #141d2e;
+      height: 8px;
+      border-radius: 4px;
+      outline: none;
+      border: 1px solid #2d3748;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.8);
+    }
+    input[type="range"].vintage-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 24px;
+      border-radius: 2px;
+      background: linear-gradient(
+        to right,
+        #2a2a2a 0%,
+        #a2a2a2 15%,
+        #ffffff 45%,
+        #ff1744 46%,
+        #ff1744 54%,
+        #ffffff 55%,
+        #a2a2a2 85%,
+        #2a2a2a 100%
+      );
+      border: 1px solid #111;
+      cursor: pointer;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.6);
+      transition: transform 0.1s;
+    }
+    input[type="range"].vintage-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+    }
+
+    /* Логотип Almaty GSB без белой прямоугольной подложки */
+    .gsb-logo-pad {
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: none;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    .gsb-logo-pad:hover {
+      transform: translateY(-1px);
+      opacity: 0.92;
+    }
+    .gsb-logo-pad img {
+      max-height: 64px;
+      max-width: 280px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Sankey Interactive Styles */
+    .sankey-ribbon {
+      transition: opacity 0.18s ease;
+      cursor: pointer;
+    }
+    .sankey-node-rect {
+      transition: filter 0.18s ease, opacity 0.18s ease;
+      cursor: pointer;
+    }
+    .sankey-node-rect:hover {
+      filter: brightness(1.18) drop-shadow(0 0 8px rgba(255,255,255,0.22));
+    }
+    #healthFlowTooltip {
+      pointer-events: none;
+      backdrop-filter: blur(12px);
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid #334155;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.78);
+    }
+  </style>
+</head>
+<body class="p-3 md:p-6">
+
+<div class="w-full max-w-[1720px] mx-auto space-y-5">
+
+  <!-- Header -->
+  <header class="bg-[#0f172a] border border-slate-800 rounded-2xl p-5 shadow-2xl flex flex-col lg:flex-row justify-between items-start lg:items-center gap-5">
+    <div class="flex flex-col sm:flex-row items-start sm:items-center gap-5">
+      <div class="gsb-logo-pad shrink-0" onclick="document.getElementById('gsbLogoInput').click()" title="Нажмите, чтобы прикрепить логотип Almaty GSB (Graduate School of Business)">
+        <img id="gsbLogoImg" src="gsb-logo.png" alt="Almaty GSB — Graduate School of Business" onload="onLogoLoad()" onerror="onLogoError()">
+        <div id="gsbLogoPlaceholder" class="flex items-center gap-3 text-slate-100 select-none">
+          <svg class="w-10 h-11 shrink-0" viewBox="0 0 40 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4H36V21C36 31.2 28.8 37.5 20 41C11.2 37.5 4 31.2 4 21V4Z" fill="#0F294A" stroke="#C59B27" stroke-width="2.2"/>
+            <path d="M10 12H30M20 12V33M12 21H28" stroke="#C59B27" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="20" cy="21" r="4" fill="#FFFFFF"/>
+          </svg>
+          <div class="leading-tight text-left">
+            <div class="text-sm font-black tracking-wide text-white">ALMATY GSB</div>
+            <div class="text-[11px] font-bold text-slate-300">Graduate School of Business</div>
+            <div id="logo-upload-hint" class="text-[10px] text-sky-400 font-semibold mt-0.5">+ Нажмите, чтобы вставить герб</div>
+          </div>
+        </div>
+        <input type="file" id="gsbLogoInput" accept="image/*" class="hidden" onchange="handleLogoUpload(event)">
+      </div>
+
+      <div>
+        <div class="flex flex-wrap items-center gap-2 mb-1.5">
+          <span class="bg-[#800020] text-white text-[11px] font-black px-2.5 py-0.5 rounded tracking-widest uppercase" data-i18n="badge_premodule">MBA Премодуль</span>
+          <span class="bg-[#0052ff]/20 border border-[#0052ff]/40 text-sky-300 text-[11px] font-bold px-2.5 py-0.5 rounded tracking-wider uppercase" data-i18n="badge_group">Группа: MBA O26 ZDR</span>
+        </div>
+        <h1 class="text-2xl md:text-3xl font-black text-white" data-i18n="main_title">Экономика здравоохранения</h1>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-1.5 bg-[#070d17] p-1.5 rounded-xl border border-slate-800 self-end lg:self-center">
+      <button onclick="setLang('ru')" id="btn-lang-ru" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-white bg-[#0052ff] transition-all cursor-pointer">RU</button>
+      <button onclick="setLang('en')" id="btn-lang-en" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition-all cursor-pointer">EN</button>
+    </div>
+  </header>
+
+  <!-- Навигационная дорожка (Sticky Nav — 7 вкладок) -->
+  <nav class="sticky top-3 z-50 flex items-center gap-1.5 overflow-x-auto bg-[#0f172a]/90 backdrop-blur-md p-2 rounded-2xl border border-slate-800 shadow-xl">
+    <button onclick="switchTab('start', this)" class="nav-btn px-3.5 py-2 rounded-xl text-xs font-bold text-white bg-[#0052ff] shadow-lg transition-all whitespace-nowrap cursor-pointer" data-i18n="tab_1">1. Старт</button>
+    <button onclick="switchTab('lens', this)" class="nav-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition-all whitespace-nowrap cursor-pointer" data-i18n="tab_2">2. Экономическая оптика</button>
+    <button onclick="switchTab('ppf', this)" class="nav-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition-all whitespace-nowrap cursor-pointer" data-i18n="tab_3">3. Дефицит и PPF</button>
+    <button onclick="switchTab('market', this)" class="nav-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition-all whitespace-nowrap cursor-pointer" data-i18n="tab_4">4. Потребность и спрос</button>
+    <button onclick="switchTab('special', this)" class="nav-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition-all whitespace-nowrap cursor-pointer" data-i18n="tab_5">5. Особый рынок</button>
+    <button onclick="switchTab('flows', this)" class="nav-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition-all whitespace-nowrap cursor-pointer" data-i18n="tab_6">6. Финансирование: КЗ и США</button>
+    <button onclick="switchTab('case', this)" class="nav-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition-all whitespace-nowrap cursor-pointer" data-i18n="tab_7">7. Решение MBA</button>
+  </nav>
+
+  <!-- ==================== ПАНЕЛЬ 1: Старт ==================== -->
+  <section id="start" class="panel active space-y-4">
+    <div class="bg-[#0f172a] border border-slate-800 rounded-2xl p-6 shadow-xl">
+      <h2 class="text-xl font-bold text-white mb-2" data-i18n="s1_title">Зачем руководителю экономика здравоохранения?</h2>
+      <p class="text-sm text-slate-400 leading-relaxed mb-6 max-w-4xl" data-i18n="s1_sub">
+        Клинически полезное вмешательство ещё не означает, что его следует финансировать первым. Экономика добавляет вопросы о дефиците, вытесненных возможностях, стимулах и справедливости.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-[#141d2e] p-5 rounded-xl border border-slate-700/50">
+          <h3 class="text-sm font-bold text-[#0052ff] uppercase tracking-wider mb-4" data-i18n="s1_outcomes_hdr">После премодуля вы сможете:</h3>
+          <ol class="space-y-3 text-xs text-slate-200">
+            <li class="flex items-start gap-3"><span class="w-5 h-5 rounded-full bg-[#0052ff]/20 text-[#0052ff] font-bold flex items-center justify-center text-[10px] shrink-0">1</span><span data-i18n="s1_o1">Отличать здоровье от медицинской помощи и результат от объёма услуг;</span></li>
+            <li class="flex items-start gap-3"><span class="w-5 h-5 rounded-full bg-[#0052ff]/20 text-[#0052ff] font-bold flex items-center justify-center text-[10px] shrink-0">2</span><span data-i18n="s1_o2">Объяснять альтернативную стоимость управленческого решения;</span></li>
+            <li class="flex items-start gap-3"><span class="w-5 h-5 rounded-full bg-[#0052ff]/20 text-[#0052ff] font-bold flex items-center justify-center text-[10px] shrink-0">3</span><span data-i18n="s1_o3">Различать потребность, обращение, спрос и фактически оказанную помощь;</span></li>
+            <li class="flex items-start gap-3"><span class="w-5 h-5 rounded-full bg-[#0052ff]/20 text-[#0052ff] font-bold flex items-center justify-center text-[10px] shrink-0">4</span><span data-i18n="s1_o4">Понимать, как налоги и взносы формируют бюджет медицины (на примере КЗ и США);</span></li>
+            <li class="flex items-start gap-3"><span class="w-5 h-5 rounded-full bg-[#0052ff]/20 text-[#0052ff] font-bold flex items-center justify-center text-[10px] shrink-0">5</span><span data-i18n="s1_o5">Защищать решение при ограниченном бюджете и конфликтующих целях.</span></li>
+          </ol>
+        </div>
+
+        <div class="bg-[#141d2e] p-5 rounded-xl border border-slate-700/50 flex flex-col justify-between">
+          <div>
+            <h3 class="text-sm font-bold text-amber-400 uppercase tracking-wider mb-3" data-i18n="s1_q_hdr">Главный управленческий вопрос:</h3>
+            <div class="p-4 bg-amber-500/10 border-l-4 border-amber-400 rounded-r-xl text-xs text-amber-200 leading-relaxed font-semibold mb-4" data-i18n="s1_q_text">
+              Что именно система теряет, когда выбирает ещё одну услугу, койку, аппарат или программу?
+            </div>
+            <p class="text-xs text-slate-400" data-i18n="s1_deliverable"><strong>Результат слушателя:</strong> одностраничная аргументация распределения бюджета, а не пересказ терминов.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ПАНЕЛЬ 2: Экономическая оптика ==================== -->
+  <section id="lens" class="panel space-y-4">
+    <div class="bg-[#0f172a] border border-slate-800 rounded-2xl p-6 shadow-xl space-y-6">
+      <div>
+        <h2 class="text-xl font-bold text-white" data-i18n="s2_title">Как микроэкономика переносится в здравоохранение</h2>
+        <p class="text-xs text-slate-400 mt-1" data-i18n="s2_sub">Модели остаются знакомыми, но меняются объект результата, роли участников и механизм принятия решения.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-[#141d2e] p-4 rounded-xl border border-slate-700">
+          <h3 class="text-xs font-bold text-slate-300 uppercase mb-2" data-i18n="s2_fn_hdr">Здоровье — результат, помощь — один из ресурсов</h3>
+          <div class="p-3 bg-[#070d17] rounded-lg border border-slate-800 text-center mono-font font-bold text-[#0052ff] text-sm mb-3">
+            H = f(M, L, E, S, T)
+          </div>
+          <p class="text-[11px] text-slate-400 leading-normal" data-i18n="s2_fn_desc">
+            <strong>H</strong> — здоровье; <strong>M</strong> — медицинская помощь; <strong>L</strong> — образ жизни; <strong>E</strong> — среда; <strong>S</strong> — социальные условия; <strong>T</strong> — технология.
+          </p>
+        </div>
+
+        <div class="bg-[#141d2e] p-4 rounded-xl border border-slate-700">
+          <h3 class="text-xs font-bold text-slate-300 uppercase mb-3" data-i18n="s2_map_hdr">Интерактивный перенос категорий</h3>
+          <div class="grid grid-cols-5 gap-1.5 mb-3 text-[11px]">
+            <button onclick="selectActor('consumer', this)" data-actor="consumer" class="actor-btn p-2 rounded-lg bg-[#0052ff] font-bold text-white text-center cursor-pointer" data-i18n="act_consumer">Потребитель</button>
+            <button onclick="selectActor('firm', this)" data-actor="firm" class="actor-btn p-2 rounded-lg bg-[#070d17] border border-slate-700 text-slate-300 text-center cursor-pointer" data-i18n="act_firm">Фирма</button>
+            <button onclick="selectActor('price', this)" data-actor="price" class="actor-btn p-2 rounded-lg bg-[#070d17] border border-slate-700 text-slate-300 text-center cursor-pointer" data-i18n="act_price">Цена</button>
+            <button onclick="selectActor('demand', this)" data-actor="demand" class="actor-btn p-2 rounded-lg bg-[#070d17] border border-slate-700 text-slate-300 text-center cursor-pointer" data-i18n="act_demand">Спрос</button>
+            <button onclick="selectActor('supply', this)" data-actor="supply" class="actor-btn p-2 rounded-lg bg-[#070d17] border border-slate-700 text-slate-300 text-center cursor-pointer" data-i18n="act_supply">Предложение</button>
+          </div>
+          <div class="p-3 bg-[#070d17] rounded-lg border border-slate-800 text-xs space-y-1">
+            <div class="flex justify-between text-slate-400"><span data-i18n="s2_micro_lbl">Микроэкономика:</span><strong id="actor-src-val" class="text-white">Потребитель</strong></div>
+            <div class="flex justify-between text-slate-400"><span data-i18n="s2_hlth_lbl">Здравоохранение:</span><strong id="actor-hlth-val" class="text-[#00c853]">Пациент, семья, застрахованный</strong></div>
+            <p id="actor-desc-val" class="text-[11px] text-amber-300 pt-2 border-t border-slate-800 mt-2">Кто выбирает, кто получает услугу и кто фактически платит?</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-4 border-t border-slate-800">
+        <div class="lg:col-span-4 space-y-4">
+          <h3 class="text-sm font-bold text-white uppercase" data-i18n="s2_choice_hdr">Мини-модель выбора домохозяйства</h3>
+          <div class="p-2.5 bg-[#070d17] rounded-lg border border-slate-800 text-center mono-font text-xs text-[#00c853]">
+            max U(H(m), x),  p_m · m + x ≤ Y
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs text-slate-300 mb-1"><span data-i18n="s2_sl_y">Доход домохозяйства (Y)</span><strong id="lbl-Y" class="text-[#00c853] mono-font">100 тыс. ₸</strong></div>
+            <input type="range" id="slider-Y" min="50" max="180" value="100" class="vintage-slider w-full" oninput="updateChoiceSim()">
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs text-slate-300 mb-1"><span data-i18n="s2_sl_pm">Цена помощи «из кармана» (P_m)</span><strong id="lbl-Pm" class="text-[#ff1744] mono-font">10 тыс. ₸</strong></div>
+            <input type="range" id="slider-Pm" min="3" max="25" value="10" class="vintage-slider w-full" oninput="updateChoiceSim()">
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs text-slate-300 mb-1"><span data-i18n="s2_sl_a">Предпочтение здоровья (α)</span><strong id="lbl-alpha" class="text-amber-400 mono-font">45%</strong></div>
+            <input type="range" id="slider-alpha" min="20" max="80" value="45" class="vintage-slider w-full" oninput="updateChoiceSim()">
+          </div>
+
+          <div class="p-3 bg-[#141d2e] rounded-xl border border-slate-700 text-xs text-slate-300">
+            <span data-i18n="s2_opt_prefix">Оптимальный выбор:</span> <strong id="choice-res-text" class="text-white">4.5 уп. помощи и 55.0 тыс. ₸ на другие блага</strong>
+          </div>
+        </div>
+
+        <div class="lg:col-span-8 h-[330px]">
+          <canvas id="choiceChartCanvas"></canvas>
+        </div>
+      </div>
+
+      <div class="p-4 bg-[#141d2e] rounded-xl border border-slate-700/80 text-xs text-slate-300 leading-relaxed" data-i18n="s2_comment">
+        <strong class="text-sky-400 block mb-1">Как читать график оптимума домохозяйства:</strong>
+        Синяя прямая показывает бюджетное ограничение семьи (все доступные комбинации медицинских услуг <em>m</em> и прочих расходов <em>x</em>). Зелёная выпуклая кривая безразличия отражает одинаковый уровень благополучия (полезности). Красная точка — точка касания, где предельная норма замещения здоровья другими благами равна соотношению цен (<em>MRS = P<sub>m</sub></em>). Рост платежа «из кармана» (<em>P<sub>m</sub></em>) делает бюджетную прямую круче и резко сокращает доступный объём медицинской помощи, особенно для семей с невысоким доходом <em>Y</em>.
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ПАНЕЛЬ 3: Дефицит и PPF ==================== -->
+  <section id="ppf" class="panel space-y-4">
+    <div class="bg-[#0f172a] border border-slate-800 rounded-2xl p-6 shadow-xl space-y-6">
+      <div>
+        <h2 class="text-xl font-bold text-white" data-i18n="s3_title">Дефицит, выбор и альтернативная стоимость</h2>
+        <p class="text-xs text-slate-400 mt-1" data-i18n="s3_sub">Граница производственных возможностей (PPF) показывает множества достижимых комбинаций при данных ресурсах и технологии.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-4 space-y-4">
+          <h3 class="text-sm font-bold text-white uppercase" data-i18n="s3_sim_hdr">Симулятор: Профилактика или Лечение</h3>
+
+          <div>
+            <div class="flex justify-between text-xs text-slate-300 mb-1"><span data-i18n="s3_sl_b">Ресурсный бюджет системы</span><strong id="lbl-ppf-B" class="text-[#0052ff] mono-font">100 ед.</strong></div>
+            <input type="range" id="slider-ppf-B" min="60" max="140" value="100" class="vintage-slider w-full" oninput="updatePPFSim()">
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs text-slate-300 mb-1"><span data-i18n="s3_sl_t">Технологический коэффициент</span><strong id="lbl-ppf-T" class="text-amber-400 mono-font">1.00</strong></div>
+            <input type="range" id="slider-ppf-T" min="0.8" max="1.3" step="0.05" value="1.00" class="vintage-slider w-full" oninput="updatePPFSim()">
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs text-slate-300 mb-1"><span data-i18n="s3_sl_s">Выбор в пользу профилактики</span><strong id="lbl-ppf-S" class="text-[#00c853] mono-font">40%</strong></div>
+            <input type="range" id="slider-ppf-S" min="0" max="95" value="40" class="vintage-slider w-full" oninput="updatePPFSim()">
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 text-center text-xs">
+            <div class="p-2.5 bg-[#141d2e] rounded-lg border border-slate-700">
+              <span class="text-[10px] text-slate-400 block" data-i18n="s3_box_x">Профилактика</span>
+              <strong id="ppf-out-x" class="text-[#00c853] mono-font text-sm">40.0</strong>
+            </div>
+            <div class="p-2.5 bg-[#141d2e] rounded-lg border border-slate-700">
+              <span class="text-[10px] text-slate-400 block" data-i18n="s3_box_y">Лечение</span>
+              <strong id="ppf-out-y" class="text-[#0052ff] mono-font text-sm">91.7</strong>
+            </div>
+            <div class="p-2.5 bg-[#141d2e] rounded-lg border border-slate-700">
+              <span class="text-[10px] text-slate-400 block" data-i18n="s3_box_mrt">+5 ед. проф.</span>
+              <strong id="ppf-out-mrt" class="text-[#ff1744] mono-font text-sm">2.5</strong>
+            </div>
+          </div>
+
+          <div class="p-3 bg-slate-900 border border-slate-800 rounded-xl text-xs text-slate-300 leading-normal" id="ppf-interp-text">
+            Добавление 5 единиц профилактики в этой точке вытесняет примерно 2.5 единицы лечебной мощности.
+          </div>
+        </div>
+
+        <div class="lg:col-span-8 h-[340px]">
+          <canvas id="ppfChartCanvas"></canvas>
+        </div>
+      </div>
+
+      <div class="p-4 bg-[#141d2e] rounded-xl border border-slate-700/80 text-xs text-slate-300 leading-relaxed" data-i18n="s3_comment">
+        <strong class="text-sky-400 block mb-1">Управленческий смысл границы производственных возможностей (PPF):</strong>
+        1) <strong>Вогнутость дуги (закон возрастающей альтернативной стоимости):</strong> перевод первых ресурсов из стационаров в профилактику (скрининг, вакцинация) обходится системе дёшево — вытесняется мало лечебных мощностей. Но по мере движения вправо по дуге каждый следующий шаг в профилактику требует перепрофилирования всё более узких клинических специалистов и обходится всё дороже.<br>
+        2) <strong>Сдвиг всей границы наружу:</strong> единственные два способа получить <em>больше и профилактики, и лечения одновременно</em> без вытеснения — увеличить ресурсный бюджет (<em>B</em>) либо внедрить более производительные медицинские и управленческие технологии (<em>T &gt; 1.0</em>, например, ИИ-диагностику или цифровые протоколы).
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ПАНЕЛЬ 4: Потребность и спрос ==================== -->
+  <section id="market" class="panel space-y-4">
+    <div class="bg-[#0f172a] border border-slate-800 rounded-2xl p-6 shadow-xl space-y-6">
+      <div>
+        <h2 class="text-xl font-bold text-white" data-i18n="s4_title">Потребность ≠ Спрос ≠ Полученная помощь</h2>
+        <p class="text-xs text-slate-400 mt-1" data-i18n="s4_sub">Между объективным состоянием здоровья и фактически оказанной услугой стоят информация, доступ, страховое покрытие, соплатёж и мощности клиник.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 bg-[#141d2e] p-4 rounded-xl border border-slate-700 space-y-3">
+          <h3 class="text-xs font-bold text-slate-300 uppercase" data-i18n="s4_sl_hdr">Параметры воронки доступа</h3>
+
+          <div>
+            <div class="flex justify-between text-xs text-slate-300 mb-1"><span data-i18n="s4_sl_pop">Население</span><strong id="lbl-pop" class="mono-font text-white">100 тыс.</strong></div>
+            <input type="range" id="slider-pop" min="20" max="500" value="100" class="vintage-slider w-full" oninput="updateMarketSim()">
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs text-slate-300 mb-1"><span data-i18n="s4_sl_prev">Распространённость заболевания</span><strong id="lbl-prev" class="mono-font text-[#ff1744]">12%</strong></div>
+            <input type="range" id="slider-prev" min="2" max="35" value="12" class="vintage-slider w-full" oninput="updateMarketSim()">
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs text-slate-300 mb-1"><span data-i18n="s4_sl_aware">Осведомлённость / диагностика</span><strong id="lbl-aware" class="mono-font text-amber-400">70%</strong></div>
+            <input type="range" id="slider-aware" min="20" max="100" value="70" class="vintage-slider w-full" oninput="updateMarketSim()">
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs text-slate-300 mb-1"><span data-i18n="s4_sl_cov">Финансовая доступность (ОСМС)</span><strong id="lbl-cov" class="mono-font text-[#0052ff]">80%</strong></div>
+            <input type="range" id="slider-cov" min="20" max="100" value="80" class="vintage-slider w-full" oninput="updateMarketSim()">
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs text-slate-300 mb-1"><span data-i18n="s4_sl_copay">Соплатёж пациента (из кармана)</span><strong id="lbl-copay" class="mono-font text-slate-300">10%</strong></div>
+            <input type="range" id="slider-copay" min="0" max="60" value="10" class="vintage-slider w-full" oninput="updateMarketSim()">
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs text-slate-300 mb-1"><span data-i18n="s4_sl_cap">Мощность поставщиков (клиник)</span><strong id="lbl-cap" class="mono-font text-[#00c853]">7 тыс.</strong></div>
+            <input type="range" id="slider-cap" min="1" max="60" value="7" class="vintage-slider w-full" oninput="updateMarketSim()">
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-4">
+          <div class="h-[210px]">
+            <canvas id="funnelChartCanvas"></canvas>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center pt-2">
+            <div class="flex flex-col items-center bg-[#141d2e] p-3 rounded-xl border border-slate-700/60">
+              <svg id="gaugeSvg" viewBox="0 0 200 120" class="w-full max-h-[135px]"></svg>
+            </div>
+            <div class="space-y-2.5 text-xs">
+              <div class="p-3 bg-[#141d2e] rounded-lg border border-slate-700 flex justify-between items-center">
+                <span class="text-slate-400" data-i18n="s4_unmet_lbl">Неудовлетворённая потребность:</span>
+                <strong id="res-unmet" class="text-[#ff1744] mono-font text-sm">7,510</strong>
+              </div>
+              <div class="p-3 bg-[#141d2e] rounded-lg border border-slate-700 flex justify-between items-center">
+                <span class="text-slate-400" data-i18n="s4_gap_lbl">Дефицит мощностей (очередь):</span>
+                <strong id="res-gap" class="text-amber-400 mono-font text-sm">0</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 bg-[#141d2e] rounded-xl border border-slate-700/80 text-xs text-slate-300 leading-relaxed" data-i18n="s4_comment">
+        <strong class="text-sky-400 block mb-1">Почему в здравоохранении нельзя приравнивать потребность к спросу (формула воронки):</strong>
+• <strong>Потребность (Need)</strong> — все люди в популяции, объективно нуждающиеся в лечении (<em>Население × Распространённость</em>).<br>
+• <strong>Распознанная потребность</strong> — только те, кто знает о своём диагнозе благодаря скринингу и первичной диагностике.<br>
+• <strong>Платёжеспособный спрос (Demand)</strong> — пациенты, дошедшие до врача с учётом охвата страховкой (ОСМС) и барьера соплатежа из собственного кармана.<br>
+• <strong>Полученная помощь</strong> — фактический объём услуг, ограниченный пропускной способностью клиник и врачей. Если спрос превышает мощность поставщиков, возникает <em>дефицит мощностей (очередь)</em>, и простое расширение страхового пакета без инвестиций в врачей и койки лишь удлинит лист ожидания.
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ПАНЕЛЬ 5: Особый рынок ==================== -->
+  <section id="special" class="panel space-y-4">
+    <div class="bg-[#0f172a] border border-slate-800 rounded-2xl p-6 shadow-xl space-y-6">
+      <div>
+        <h2 class="text-xl font-bold text-white" data-i18n="s5_title">Почему обычной рыночной модели недостаточно</h2>
+        <p class="text-xs text-slate-400 mt-1" data-i18n="s5_sub">Это означает, что спрос, предложение, цена и контракт работают в институциональной среде с систематическими отклонениями (теорема К. Эрроу).</p>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div class="p-4 bg-[#141d2e] rounded-xl border border-slate-700 text-center space-y-1">
+          <span class="text-2xl">👤</span>
+          <strong class="block text-xs text-white" data-i18n="s5_p1_t">Пациент</strong>
+          <span class="text-[10px] text-slate-400 block" data-i18n="s5_p1_d">испытывает потребность, но не всегда выбирает лечение сам</span>
+        </div>
+        <div class="p-4 bg-[#141d2e] rounded-xl border border-slate-700 text-center space-y-1">
+          <span class="text-2xl">🩺</span>
+          <strong class="block text-xs text-white" data-i18n="s5_p2_t">Врач</strong>
+          <span class="text-[10px] text-slate-400 block" data-i18n="s5_p2_d">советует, назначает и одновременно создаёт предложение</span>
+        </div>
+        <div class="p-4 bg-[#141d2e] rounded-xl border border-slate-700 text-center space-y-1">
+          <span class="text-2xl">💳</span>
+          <strong class="block text-xs text-white" data-i18n="s5_p3_t">Плательщик</strong>
+          <span class="text-[10px] text-slate-400 block" data-i18n="s5_p3_d">финансирует помощь и задаёт правила оплаты</span>
+        </div>
+        <div class="p-4 bg-[#141d2e] rounded-xl border border-slate-700 text-center space-y-1">
+          <span class="text-2xl">⚖️</span>
+          <strong class="block text-xs text-white" data-i18n="s5_p4_t">Регулятор</strong>
+          <span class="text-[10px] text-slate-400 block" data-i18n="s5_p4_d">определяет стандарты, доступ и допустимые стимулы</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+        <div class="p-4 bg-[#141d2e] rounded-xl border border-slate-700 space-y-2">
+          <span class="text-[#0052ff] font-bold block uppercase" data-i18n="s5_f1_t">Асимметрия информации</span>
+          <p class="text-slate-300" data-i18n="s5_f1_d">Пациент делегирует часть выбора врачу. Возникает риск индуцированного спроса (Supplier-Induced Demand).</p>
+        </div>
+        <div class="p-4 bg-[#141d2e] rounded-xl border border-slate-700 space-y-2">
+          <span class="text-amber-400 font-bold block uppercase" data-i18n="s5_f2_t">Неопределённость</span>
+          <p class="text-slate-300" data-i18n="s5_f2_d">Время болезни и расходы неизвестны. Страхование объединяет риски, но меняет цену обращения (Moral Hazard).</p>
+        </div>
+        <div class="p-4 bg-[#141d2e] rounded-xl border border-slate-700 space-y-2">
+          <span class="text-[#00c853] font-bold block uppercase" data-i18n="s5_f3_t">Внешние эффекты</span>
+          <p class="text-slate-300" data-i18n="s5_f3_d">Решение одного человека влияет на других (вакцинация, лечение инфекций снижают общественные риски).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ПАНЕЛЬ 6: Финансирование медицины (КЗ и США • Sankey) ==================== -->
+  <section id="flows" class="panel space-y-4">
+    <div class="bg-[#0f172a] border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xl space-y-4">
+
+      <!-- Шапка панели с переключателем страны и режима контура -->
+      <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <h2 class="text-xl font-bold text-white" data-i18n="hf_title">Откуда берутся деньги на медицину: Казахстан vs США (2026)</h2>
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30">МЗ РК • КГД МФ РК • CBO</span>
+          </div>
+          <p class="text-xs text-slate-400" data-i18n="hf_sub">
+            Сравните строгий бюджет МЗ РК (2 639,13 млрд ₸) с полным контуром системы (+ прямые взносы работодателей и работников в ФСМС ≈ 3,36 трлн ₸) и федеральной моделью США.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <!-- Переключатель страны -->
+          <div class="inline-flex p-1 rounded-xl bg-[#070d17] border border-slate-700">
+            <button id="hf-tab-KZ" onclick="switchHealthCountry('KZ')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0052ff] text-white transition-all flex items-center gap-1.5 cursor-pointer">
+              <span>🇰🇿</span>
+              <span data-i18n="hf_btn_kz">Казахстан (2026)</span>
+            </button>
+            <button id="hf-tab-US" onclick="switchHealthCountry('US')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition-all flex items-center gap-1.5 cursor-pointer">
+              <span>🇺🇸</span>
+              <span data-i18n="hf_btn_us">США (FY2026)</span>
+            </button>
+          </div>
+
+          <!-- Переключатель контура КЗ (Бюджет МЗ РК vs Полный контур с прямыми взносами ФСМС) -->
+          <div id="hf-kz-scope-wrap" class="inline-flex p-1 rounded-xl bg-[#070d17] border border-slate-700">
+            <button id="hf-scope-budget" onclick="switchKzScope('budget')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-emerald-600 text-white transition-all cursor-pointer" data-i18n="hf_scope_b">
+              Бюджет МЗ (2 639,1 млрд ₸)
+            </button>
+            <button id="hf-scope-full" onclick="switchKzScope('full')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition-all cursor-pointer" data-i18n="hf_scope_f">
+              + Взносы ФСМС (~3,36 трлн ₸)
+            </button>
+          </div>
+
+          <button onclick="resetHealthFlows()" class="px-3 py-1.5 rounded-xl bg-[#141d2e] hover:bg-slate-800 text-slate-200 border border-slate-700 text-xs font-bold transition-all cursor-pointer" data-i18n="hf_reset">
+            ↺ Сброс
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 KPI карточки: Чёткий мостик между Бюджетом МЗ (2 639,1 млрд ₸) и Полным контуром (+ взносы ФСМС) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+        <div class="bg-[#141d2e] border border-slate-700/80 rounded-xl p-3">
+          <div class="flex items-center justify-between text-[11px] text-slate-400 mb-0.5">
+            <span id="hf-kpi1-lbl">Бюджет МЗ РК (Респ. бюджет)</span>
+            <span id="hf-kpi1-delta" class="mono-font text-[10px] font-bold px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300">ФАКТ 2026</span>
+          </div>
+          <div id="hf-kpi1-val" class="mono-font text-lg font-black text-white">2 639,1 млрд ₸</div>
+          <div id="hf-kpi1-sub" class="text-[10.5px] text-slate-400 mt-0.5">Гражданский бюджет МЗ РК (корр. 8)</div>
+        </div>
+
+        <div class="bg-[#141d2e] border border-slate-700/80 rounded-xl p-3">
+          <div class="flex items-center justify-between text-[11px] text-slate-400 mb-0.5">
+            <span id="hf-kpi2-lbl">Внебюджетные взносы в ФСМС</span>
+            <span id="hf-kpi2-tag" class="mono-font text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300">3% + 2% / 5%</span>
+          </div>
+          <div id="hf-kpi2-val" class="mono-font text-lg font-black text-[#00c853]">+720,0 млрд ₸</div>
+          <div id="hf-kpi2-sub" class="text-[10.5px] text-slate-400 mt-0.5">Работодатели, работники и ИП мимо РБ</div>
+        </div>
+
+        <div class="bg-[#141d2e] border border-slate-700/80 rounded-xl p-3">
+          <div class="flex items-center justify-between text-[11px] text-slate-400 mb-0.5">
+            <span id="hf-kpi3-lbl">Полный контур системы</span>
+            <span id="hf-kpi3-tag" class="mono-font text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300">2.49% ВВП</span>
+          </div>
+          <div id="hf-kpi3-val" class="mono-font text-lg font-black text-amber-400">3 359,1 млрд ₸</div>
+          <div id="hf-kpi3-sub" class="text-[10.5px] text-slate-400 mt-0.5">Бюджет МЗ (2,64 трлн) + взносы ФСМС (0,72 трлн)</div>
+        </div>
+
+        <div class="bg-[#141d2e] border border-slate-700/80 rounded-xl p-3">
+          <div class="flex items-center justify-between text-[11px] text-slate-400 mb-0.5">
+            <span id="hf-kpi4-lbl">На 1 жителя в год (20,2 млн)</span>
+            <span id="hf-kpi4-badge" class="mono-font text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-300">PER CAPITA</span>
+          </div>
+          <div id="hf-kpi4-val" class="mono-font text-lg font-black text-sky-400">130,6 / 166,3 тыс. ₸</div>
+          <div id="hf-kpi4-sub" class="text-[10.5px] text-slate-400 mt-0.5">Только Бюджет МЗ / Полный контур системы</div>
+        </div>
+      </div>
+
+      <!-- Рабочая зона: Слайдеры слева + Полноразмерная 3-этапная диаграмма Sankey справа -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+
+        <!-- Левая колонка: Слайдеры -->
+        <div class="lg:col-span-4 bg-[#141d2e] border border-slate-700/80 rounded-2xl p-3.5 flex flex-col justify-between space-y-2.5">
+          <div class="flex items-center justify-between border-b border-slate-700 pb-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-sky-400" data-i18n="hf_sl_hdr">Источники и ставки (2026)</span>
+            <span id="hf-source-badge" class="mono-font text-[10px] text-slate-300 bg-[#070d17] px-2 py-0.5 rounded border border-slate-700">КГД МФ РК • МЗ РК</span>
+          </div>
+          <div id="hf-sliders-container" class="space-y-2.5 flex-1"></div>
+        </div>
+
+        <!-- Правая колонка: SVG Sankey во всю высоту и ширину блока без пустых отступов -->
+        <div class="lg:col-span-8 bg-[#070d17] border border-slate-800 rounded-2xl p-3 flex flex-col justify-between">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs pb-1.5 border-b border-slate-800/80">
+            <span id="hf-sankey-title" class="font-bold text-slate-200">Движение средств: Налоги РБ (КГД) → Бюджет МЗ РК → Бюджетные программы</span>
+            <span class="text-[10.5px] text-slate-400" data-i18n="hf_hover_hint">Наведите на поток или блок для деталей</span>
+          </div>
+
+          <div class="grid grid-cols-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 py-1.5 px-1">
+            <div class="text-left" data-i18n="hf_col1">1. Источники поступления</div>
+            <div class="text-center" data-i18n="hf_col2">2. Бюджетные контуры / фонды</div>
+            <div class="text-right" data-i18n="hf_col3">3. Бюджетные программы</div>
+          </div>
+
+          <div class="w-full flex-1 flex items-stretch overflow-x-auto">
+            <svg id="healthSankeySvg" class="w-full min-w-[760px] h-[540px] lg:h-[580px] select-none block" viewBox="0 0 1200 580" preserveAspectRatio="none"></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Методический комментарий с точными ссылками на документы -->
+      <div class="p-4 bg-[#141d2e] rounded-xl border border-slate-700/80 text-xs text-slate-300 leading-relaxed" data-i18n="hf_comment">
+        <strong class="text-sky-400 block mb-1.5">Методическая сверка по документам (МЗ РК + КГД МФ РК + U.S. CBO):</strong>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <p class="bg-[#0f172a]/80 border border-slate-800 rounded-lg p-3">
+            <strong class="text-white block mb-1">🇰🇿 Казахстан — два контура финансирования (2 639,13 млрд ₸ vs ~3,36 трлн ₸):</strong>
+            1) <strong>Казначейский контур МЗ РК (2 639,13 млрд ₸ — факт Гражданского бюджета МЗ РК, корр. 8):</strong> формируется из общих налогов Республиканского бюджета (по фактической структуре КГД за 9 мес. 2026 г.: НДС — <strong>45,6%</strong>, КПН — <strong>27,5%</strong>, таможенные пошлины — <strong>16,0%</strong>, прочие налоги РБ — <strong>10,9%</strong>). Из них <strong>2 415,44 млрд ₸ (91,5%)</strong> уходит по программе <code>002</code> в ФСМС (ГОБМП + взнос государства за 11+ млн льготников).<br>
+            2) <strong>Внебюджетный контур ФСМС (+~720 млрд ₸):</strong> отчисления работодателей (3%, потолок 40 МЗП) и взносы работников/ИП (2% / 5% от 1,4 МЗП) идут <em>мимо Республиканского бюджета</em> напрямую на спецсчёт НАО «ФСМС», доводя общий ресурс системы до <strong>~3,36 трлн ₸</strong>.
+          </p>
+          <p class="bg-[#0f172a]/80 border border-slate-800 rounded-lg p-3">
+            <strong class="text-white block mb-1">🇺🇸 США — категориальная модель (Medicare + Medicaid, ~$2,07 трлн FY2026):</strong>
+            По данным <strong>CBO (Congressional Budget Office)</strong>, федеральное правительство США не финансирует медицину всего населения, но тратит <strong>~6,8% ВВП</strong> на целевые программы: <strong>Medicare</strong> (~$1,07 трлн для граждан 65+ и инвалидов — опирается на целевой налог на зарплату <code>2,9% HI + 0,9%</code>, взносы бенефициаров Part B/D и дотации общего бюджета), <strong>Medicaid / CHIP</strong> (~$640 млрд для малообеспеченных — из общих налогов Form 1040 и корпоративного налога 21% совместно со штатами) и <strong>VA / ACA / NIH</strong> (~$355 млрд).
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== ПАНЕЛЬ 7: Решение MBA ==================== -->
+  <section id="case" class="panel space-y-4">
+    <div class="bg-[#0f172a] border border-slate-800 rounded-2xl p-6 shadow-xl space-y-6">
+      <div>
+        <h2 class="text-xl font-bold text-white" data-i18n="s6_title">Кейс MBA: Распределите бюджет региона</h2>
+        <p class="text-xs text-slate-400 mt-1" data-i18n="s6_sub">Вы руководите региональной системой здравоохранения. На новые инициативы выделено 1,2 млрд ₸. Нельзя максимизировать всё одновременно.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-4 space-y-4">
+          <h3 class="text-xs font-bold text-amber-400 uppercase" data-i18n="s6_port_hdr">Ваш портфель (1,2 млрд ₸ = 100%)</h3>
+
+          <div>
+            <div class="flex justify-between text-xs text-slate-300 mb-1"><span data-i18n="s6_sl_a">Профилактика и скрининг</span><strong id="lbl-c-a" class="mono-font text-white">30%</strong></div>
+            <input type="range" id="slider-c-a" min="0" max="100" value="30" class="vintage-slider w-full" oninput="updateCaseSim('a')">
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs text-slate-300 mb-1"><span data-i18n="s6_sl_b">Первичка (ПМСП) и сельская доступность</span><strong id="lbl-c-b" class="mono-font text-white">40%</strong></div>
+            <input type="range" id="slider-c-b" min="0" max="100" value="40" class="vintage-slider w-full" oninput="updateCaseSim('b')">
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs text-slate-300 mb-1"><span data-i18n="s6_sl_c">Высокотехнологичный стационар</span><strong id="lbl-c-c" class="mono-font text-white">30%</strong></div>
+            <input type="range" id="slider-c-c" min="0" max="100" value="30" class="vintage-slider w-full" oninput="updateCaseSim('c')">
+          </div>
+
+          <div id="case-status" class="p-3 bg-[#00c853]/10 border border-[#00c853]/30 rounded-xl text-center text-xs font-bold text-[#00c853]" data-i18n="s6_status">
+            Портфель сбалансирован: 100% (1,20 млрд ₸)
+          </div>
+        </div>
+
+        <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="h-[240px]">
+            <canvas id="casePieCanvas"></canvas>
+          </div>
+          <div class="h-[240px]">
+            <canvas id="caseBarCanvas"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 bg-[#141d2e] rounded-xl border border-slate-700/80 text-xs text-slate-300 leading-relaxed space-y-2" data-i18n="s6_comment">
+        <strong class="text-amber-400 block">На чём основана модель и что нужно сделать группе (MBA O26 ZDR):</strong>
+        <p><strong>1. Логика весов (многокритериальная оценка MCDA):</strong> каждый процент бюджета (12 млн ₸) приносит разную отдачу по трём конфликтующим целям руководителя:<br>
+• <em>Профилактика и скрининг</em> дают максимальный долгосрочный прирост популяционного здоровья (коэф. <strong>1.25</strong>), но слабый быстрый политический эффект (<strong>0.70</strong>).<br>
+• <em>Первичка (ПМСП) и сельская доступность</em> обеспечивают максимальную социальную справедливость и выравнивание доступа (коэф. <strong>1.35</strong>).<br>
+• <em>Высокотехнологичный стационар</em> даёт высокую мгновенную «видимость» результата для отчётности и медиа (коэф. <strong>1.50</strong>), но самую низкую отдачу на единицу затрат по здоровью населения в целом (<strong>0.80</strong>) и справедливости (<strong>0.55</strong>).</p>
+        <p><strong>2. Задание для защиты:</strong> зафиксируйте вашу пропорцию бюджета в симуляторе и подготовьте 3–4 тезиса: <em>какую главную цель вы ставите (здоровье, справедливость или быстрая видимость), от каких результатов осознанно отказываетесь (альтернативная стоимость) и как компенсируете провал по просевшему критерию?</em></p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- Всплывающая подсказка для Sankey -->
+<div id="healthFlowTooltip" class="fixed z-50 hidden max-w-sm rounded-xl p-3.5 text-xs text-slate-200">
+  <div class="flex items-center justify-between gap-2 mb-1.5 pb-1.5 border-b border-slate-700">
+    <div class="flex items-center gap-2">
+      <span id="hft-dot" class="w-2.5 h-2.5 rounded-full shrink-0"></span>
+      <span id="hft-title" class="font-bold text-white"></span>
+    </div>
+    <span id="hft-badge" class="mono-font text-[10.5px] font-bold px-2 py-0.5 rounded bg-slate-800 text-sky-300 border border-slate-700"></span>
+  </div>
+  <div id="hft-metrics" class="grid grid-cols-2 gap-2 my-2 bg-[#070d17] p-2 rounded-lg border border-slate-800 mono-font text-[11px]"></div>
+  <p id="hft-desc" class="text-slate-300 leading-relaxed text-[11px]"></p>
+  <div id="hft-legal" class="mt-2 pt-1.5 border-t border-slate-800 text-[10px] text-slate-400 italic"></div>
+</div>
+
+<script>
+  let currentLang = 'ru';
+
+  const i18n = {
+    ru: {
+      badge_premodule: 'MBA Премодуль',
+      badge_group: 'Группа: MBA O26 ZDR',
+      main_title: 'Экономика здравоохранения',
+      logo_hint: '+ Нажмите, чтобы вставить герб',
+      tab_1: '1. Старт',
+      tab_2: '2. Экономическая оптика',
+      tab_3: '3. Дефицит и PPF',
+      tab_4: '4. Потребность и спрос',
+      tab_5: '5. Особый рынок',
+      tab_6: '6. Финансирование: КЗ и США',
+      tab_7: '7. Решение MBA',
+      s1_title: 'Зачем руководителю экономика здравоохранения?',
+      s1_sub: 'Клинически полезное вмешательство ещё не означает, что его следует финансировать первым. Экономика добавляет вопросы о дефиците, вытесненных возможностях, стимулах и справедливости.',
+      s1_outcomes_hdr: 'После премодуля вы сможете:',
+      s1_o1: 'Отличать здоровье от медицинской помощи и результат от объёма услуг;',
+      s1_o2: 'Объяснять альтернативную стоимость управленческого решения;',
+      s1_o3: 'Различать потребность, обращение, спрос и фактически оказанную помощь;',
+      s1_o4: 'Понимать, как налоги и взносы формируют бюджет медицины (на примере КЗ и США);',
+      s1_o5: 'Защищать решение при ограниченном бюджете и конфликтующих целях.',
+      s1_q_hdr: 'Главный управленческий вопрос:',
+      s1_q_text: 'Что именно система теряет, когда выбирает ещё одну услугу, койку, аппарат или программу?',
+      s1_deliverable: '<strong>Результат слушателя:</strong> одностраничная аргументация распределения бюджета, а не пересказ терминов.',
+      s2_title: 'Как микроэкономика переносится в здравоохранение',
+      s2_sub: 'Модели остаются знакомыми, но меняются объект результата, роли участников и механизм принятия решения.',
+      s2_fn_hdr: 'Здоровье — результат, помощь — один из ресурсов',
+      s2_fn_desc: '<strong>H</strong> — здоровье; <strong>M</strong> — медицинская помощь; <strong>L</strong> — образ жизни; <strong>E</strong> — среда; <strong>S</strong> — социальные условия; <strong>T</strong> — технология.',
+      s2_map_hdr: 'Интерактивный перенос категорий',
+      act_consumer: 'Потребитель',
+      act_firm: 'Фирма',
+      act_price: 'Цена',
+      act_demand: 'Спрос',
+      act_supply: 'Предложение',
+      s2_micro_lbl: 'Микроэкономика:',
+      s2_hlth_lbl: 'Здравоохранение:',
+      s2_choice_hdr: 'Мини-модель выбора домохозяйства',
+      s2_sl_y: 'Доход домохозяйства (Y)',
+      s2_sl_pm: 'Цена помощи «из кармана» (P_m)',
+      s2_sl_a: 'Предпочтение здоровья (α)',
+      s2_opt_prefix: 'Оптимальный выбор:',
+      s2_comment: '<strong class="text-sky-400 block mb-1">Как читать график оптимума домохозяйства:</strong> Синяя прямая показывает бюджетное ограничение семьи (все доступные комбинации медицинских услуг <em>m</em> и прочих расходов <em>x</em>). Зелёная выпуклая кривая безразличия отражает одинаковый уровень благополучия (полезности). Красная точка — точка касания, где предельная норма замещения здоровья другими благами равна соотношению цен (<em>MRS = P<sub>m</sub></em>). Рост платежа «из кармана» (<em>P<sub>m</sub></em>) делает бюджетную прямую круче и резко сокращает доступный объём медицинской помощи, особенно для семей с невысоким доходом <em>Y</em>.',
+      s3_title: 'Дефицит, выбор и альтернативная стоимость',
+      s3_sub: 'Граница производственных возможностей (PPF) показывает множества достижимых комбинаций при данных ресурсах и технологии.',
+      s3_sim_hdr: 'Симулятор: Профилактика или Лечение',
+      s3_sl_b: 'Ресурсный бюджет системы',
+      s3_sl_t: 'Технологический коэффициент',
+      s3_sl_s: 'Выбор в пользу профилактики',
+      s3_box_x: 'Профилактика',
+      s3_box_y: 'Лечение',
+      s3_box_mrt: '+5 ед. проф.',
+      s3_comment: '<strong class="text-sky-400 block mb-1">Управленческий смысл границы производственных возможностей (PPF):</strong> 1) <strong>Вогнутость дуги (закон возрастающей альтернативной стоимости):</strong> перевод первых ресурсов из стационаров в профилактику (скрининг, вакцинация) обходится системе дёшево — вытесняется мало лечебных мощностей. Но по мере движения вправо по дуге каждый следующий шаг в профилактику требует перепрофилирования всё более узких клинических специалистов и обходится всё дороже.<br>2) <strong>Сдвиг всей границы наружу:</strong> единственные два способа получить <em>больше и профилактики, и лечения одновременно</em> без вытеснения — увеличить ресурсный бюджет (<em>B</em>) либо внедрить более производительные медицинские и управленческие технологии (<em>T &gt; 1.0</em>, например, ИИ-диагностику или цифровые протоколы).',
+      s4_title: 'Потребность ≠ Спрос ≠ Полученная помощь',
+      s4_sub: 'Между объективным состоянием здоровья и фактически оказанной услугой стоят информация, доступ, страховое покрытие, соплатёж и мощности клиник.',
+      s4_sl_hdr: 'Параметры воронки доступа',
+      s4_sl_pop: 'Население',
+      s4_sl_prev: 'Распространённость заболевания',
+      s4_sl_aware: 'Осведомлённость / диагностика',
+      s4_sl_cov: 'Финансовая доступность (ОСМС)',
+      s4_sl_copay: 'Соплатёж пациента (из кармана)',
+      s4_sl_cap: 'Мощность поставщиков (клиник)',
+      s4_unmet_lbl: 'Неудовлетворённая потребность:',
+      s4_gap_lbl: 'Дефицит мощностей (очередь):',
+      s4_comment: '<strong class="text-sky-400 block mb-1">Почему в здравоохранении нельзя приравнивать потребность к спросу (формула воронки):</strong> • <strong>Потребность (Need)</strong> — все люди в популяции, объективно нуждающиеся в лечении (<em>Население × Распространённость</em>).<br>• <strong>Распознанная потребность</strong> — только те, кто знает о своём диагнозе благодаря скринингу и первичной диагностике.<br>• <strong>Платёжеспособный спрос (Demand)</strong> — пациенты, дошедшие до врача с учётом охвата страховкой (ОСМС) и барьера соплатежа из собственного кармана.<br>• <strong>Полученная помощь</strong> — фактический объём услуг, ограниченный пропускной способностью клиник и врачей. Если спрос превышает мощность поставщиков, возникает <em>дефицит мощностей (очередь)</em>, и простое расширение страхового пакета без инвестиций в врачей и койки лишь удлинит лист ожидания.',
+      s5_title: 'Почему обычной рыночной модели недостаточно',
+      s5_sub: 'Это означает, что спрос, предложение, цена и контракт работают в институциональной среде с систематическими отклонениями (теорема К. Эрроу).',
+      s5_p1_t: 'Пациент',
+      s5_p1_d: 'испытывает потребность, но не всегда выбирает лечение сам',
+      s5_p2_t: 'Врач',
+      s5_p2_d: 'советует, назначает и одновременно создаёт предложение',
+      s5_p3_t: 'Плательщик',
+      s5_p3_d: 'финансирует помощь и задаёт правила оплаты',
+      s5_p4_t: 'Регулятор',
+      s5_p4_d: 'определяет стандарты, доступ и допустимые стимулы',
+      s5_f1_t: 'Асимметрия информации',
+      s5_f1_d: 'Пациент делегирует часть выбора врачу. Возникает риск индуцированного спроса (Supplier-Induced Demand).',
+      s5_f2_t: 'Неопределённость',
+      s5_f2_d: 'Время болезни и расходы неизвестны. Страхование объединяет риски, но меняет цену обращения (Moral Hazard).',
+      s5_f3_t: 'Внешние эффекты',
+      s5_f3_d: 'Решение одного человека влияет на других (вакцинация, лечение инфекций снижают общественные риски).',
+      hf_title: 'Откуда берутся деньги на медицину: Казахстан vs США (2026)',
+      hf_sub: 'Сравните строгий бюджет МЗ РК (2 639,13 млрд ₸) с полным контуром системы (+ прямые взносы работодателей и работников в ФСМС ≈ 3,36 трлн ₸) и федеральной моделью США.',
+      hf_btn_kz: 'Казахстан (2026)',
+      hf_btn_us: 'США (FY2026)',
+      hf_scope_b: 'Бюджет МЗ (2 639,1 млрд ₸)',
+      hf_scope_f: '+ Взносы ФСМС (~3,36 трлн ₸)',
+      hf_reset: '↺ Сброс',
+      hf_sl_hdr: 'Источники и ставки (2026)',
+      hf_hover_hint: 'Наведите на поток или блок для деталей',
+      hf_col1: '1. Источники поступления',
+      hf_col2: '2. Бюджетные контуры / фонды',
+      hf_col3: '3. Бюджетные программы',
+      hf_comment: '<strong class="text-sky-400 block mb-1.5">Методическая сверка по документам (МЗ РК + КГД МФ РК + U.S. CBO):</strong><div class="grid grid-cols-1 md:grid-cols-2 gap-4"><p class="bg-[#0f172a]/80 border border-slate-800 rounded-lg p-3"><strong class="text-white block mb-1">🇰🇿 Казахстан — два контура финансирования (2 639,13 млрд ₸ vs ~3,36 трлн ₸):</strong>1) <strong>Казначейский контур МЗ РК (2 639,13 млрд ₸ — факт Гражданского бюджета МЗ РК, корр. 8):</strong> формируется из общих налогов Республиканского бюджета (по фактической структуре КГД за 9 мес. 2026 г.: НДС — <strong>45,6%</strong>, КПН — <strong>27,5%</strong>, таможенные пошлины — <strong>16,0%</strong>, прочие налоги РБ — <strong>10,9%</strong>). Из них <strong>2 415,44 млрд ₸ (91,5%)</strong> уходит по программе <code>002</code> в ФСМС (ГОБМП + взнос государства за 11+ млн льготников).<br>2) <strong>Внебюджетный контур ФСМС (+~720 млрд ₸):</strong> отчисления работодателей (3%, потолок 40 МЗП) и взносы работников/ИП (2% / 5% от 1,4 МЗП) идут <em>мимо Республиканского бюджета</em> напрямую на спецсчёт НАО «ФСМС», доводя общий ресурс системы до <strong>~3,36 трлн ₸</strong>.</p><p class="bg-[#0f172a]/80 border border-slate-800 rounded-lg p-3"><strong class="text-white block mb-1">🇺🇸 США — категориальная модель (Medicare + Medicaid, ~$2,07 трлн FY2026):</strong>По данным <strong>CBO (Congressional Budget Office)</strong>, федеральное правительство США не финансирует медицину всего населения, но тратит <strong>~6,8% ВВП</strong> на целевые программы: <strong>Medicare</strong> (~$1,07 трлн для граждан 65+ и инвалидов — опирается на целевой налог на зарплату <code>2,9% HI + 0,9%</code>, взносы бенефициаров Part B/D и дотации общего бюджета), <strong>Medicaid / CHIP</strong> (~$640 млрд для малообеспеченных — из общих налогов Form 1040 и корпоративного налога 21% совместно со штатами) и <strong>VA / ACA / NIH</strong> (~$355 млрд).</p></div>',
+      s6_title: 'Кейс MBA: Распределите бюджет региона',
+      s6_sub: 'Вы руководите региональной системой здравоохранения. На новые инициативы выделено 1,2 млрд ₸. Нельзя максимизировать всё одновременно.',
+      s6_port_hdr: 'Ваш портфель (1,2 млрд ₸ = 100%)',
+      s6_sl_a: 'Профилактика и скрининг',
+      s6_sl_b: 'Первичка (ПМСП) и сельская доступность',
+      s6_sl_c: 'Высокотехнологичный стационар',
+      s6_status: 'Портфель сбалансирован: 100% (1,20 млрд ₸)',
+      s6_comment: '<strong class="text-amber-400 block">На чём основана модель и что нужно сделать группе (MBA O26 ZDR):</strong><p><strong>1. Логика весов (многокритериальная оценка MCDA):</strong> каждый процент бюджета (12 млн ₸) приносит разную отдачу по трём конфликтующим целям руководителя:<br>• <em>Профилактика и скрининг</em> дают максимальный долгосрочный прирост популяционного здоровья (коэф. <strong>1.25</strong>), но слабый быстрый политический эффект (<strong>0.70</strong>).<br>• <em>Первичка (ПМСП) и сельская доступность</em> обеспечивают максимальную социальную справедливость и выравнивание доступа (коэф. <strong>1.35</strong>).<br>• <em>Высокотехнологичный стационар</em> даёт высокую мгновенную «видимость» результата для отчётности и медиа (коэф. <strong>1.50</strong>), но самую низкую отдачу на единицу затрат по здоровью населения в целом (<strong>0.80</strong>) и справедливости (<strong>0.55</strong>).</p><p><strong>2. Задание для защиты:</strong> зафиксируйте вашу пропорцию бюджета в симуляторе и подготовьте 3–4 тезиса: <em>какую главную цель вы ставите (здоровье, справедливость или быстрая видимость), от каких результатов осознанно отказываетесь (альтернативная стоимость) и как компенсируете провал по просевшему критерию?</em></p>'
+    },
+    en: {
+      badge_premodule: 'MBA Pre-Module',
+      badge_group: 'Cohort: MBA O26 ZDR',
+      main_title: 'Health Economics',
+      logo_hint: '+ Click to attach GSB crest',
+      tab_1: '1. Start',
+      tab_2: '2. Economic Lens',
+      tab_3: '3. Scarcity & PPF',
+      tab_4: '4. Need vs. Demand',
+      tab_5: '5. Special Market',
+      tab_6: '6. Health Financing: KZ & US',
+      tab_7: '7. MBA Decision',
+      s1_title: 'Why Does a Healthcare Leader Need Health Economics?',
+      s1_sub: 'A clinically beneficial intervention does not automatically mean it should be funded first. Economics introduces questions of scarcity, opportunity cost, incentives, and equity.',
+      s1_outcomes_hdr: 'After this pre-module you will be able to:',
+      s1_o1: 'Distinguish health outcomes from medical care and service volume;',
+      s1_o2: 'Explain the opportunity cost of an executive resource decision;',
+      s1_o3: 'Differentiate clinical need, care-seeking, effective demand, and delivered care;',
+      s1_o4: 'Understand how taxes and payroll contributions fund health systems (KZ vs. US);',
+      s1_o5: 'Defend resource allocation under tight budgets and competing objectives.',
+      s1_q_hdr: 'Core Executive Question:',
+      s1_q_text: 'What exactly does the health system lose when it funds one more procedure, bed, scanner, or program?',
+      s1_deliverable: '<strong>Participant Deliverable:</strong> a one-page budget allocation defense rather than textbook definitions.',
+      s2_title: 'Translating Microeconomics into Healthcare',
+      s2_sub: 'The analytical models remain familiar, but the outcome object, actor roles, and decision mechanisms change fundamentally.',
+      s2_fn_hdr: 'Health is the Outcome; Medical Care is Only One Input',
+      s2_fn_desc: '<strong>H</strong> — health; <strong>M</strong> — medical care; <strong>L</strong> — lifestyle; <strong>E</strong> — environment; <strong>S</strong> — social determinants; <strong>T</strong> — technology.',
+      s2_map_hdr: 'Interactive Category Translation',
+      act_consumer: 'Consumer',
+      act_firm: 'Firm',
+      act_price: 'Price',
+      act_demand: 'Demand',
+      act_supply: 'Supply',
+      s2_micro_lbl: 'Microeconomics:',
+      s2_hlth_lbl: 'Healthcare:',
+      s2_choice_hdr: 'Household Choice Mini-Model',
+      s2_sl_y: 'Household Income (Y)',
+      s2_sl_pm: 'Out-of-Pocket Care Price (P_m)',
+      s2_sl_a: 'Health Preference Weight (α)',
+      s2_opt_prefix: 'Optimal Choice:',
+      s2_comment: '<strong class="text-sky-400 block mb-1">How to Read the Household Optimum Chart:</strong> The blue line shows the family’s budget constraint (affordable combinations of medical care <em>m</em> and other goods <em>x</em>). The green convex indifference curve represents constant utility. The red dot marks the tangency optimum where the marginal rate of substitution equals the relative price (<em>MRS = P<sub>m</sub></em>). Higher out-of-pocket prices (<em>P<sub>m</sub></em>) steepen the budget line and sharply reduce care utilization, especially for lower-income households.',
+      s3_title: 'Scarcity, Choice & Opportunity Cost',
+      s3_sub: 'The Production Possibilities Frontier (PPF) shows attainable combinations of prevention and treatment given available resources and technology.',
+      s3_sim_hdr: 'Simulator: Prevention vs. Treatment',
+      s3_sl_b: 'System Resource Budget',
+      s3_sl_t: 'Technology Coefficient',
+      s3_sl_s: 'Allocation Share to Prevention',
+      s3_box_x: 'Prevention',
+      s3_box_y: 'Treatment',
+      s3_box_mrt: '+5 Prevention',
+      s3_comment: '<strong class="text-sky-400 block mb-1">Executive Takeaways from the PPF Curve:</strong> 1) <strong>Concavity (Increasing Opportunity Cost):</strong> shifting initial resources from inpatient care into prevention (screening, immunization) is inexpensive—very little curative capacity is displaced. Moving further right along the arc requires reallocating specialized clinical staff, rapidly increasing the curative capacity sacrificed per unit of prevention.<br>2) <strong>Outward Shift of the Frontier:</strong> the only ways to get <em>more prevention and more treatment simultaneously</em> are expanding the resource budget (<em>B</em>) or raising productivity via medical and organizational innovation (<em>T &gt; 1.0</em>, e.g., AI diagnostics or care pathways).',
+      s4_title: 'Need ≠ Demand ≠ Care Delivered',
+      s4_sub: 'Between objective health status and actual care received stand diagnosis, access, insurance coverage, co-payments, and provider capacity.',
+      s4_sl_hdr: 'Access Funnel Parameters',
+      s4_sl_pop: 'Population',
+      s4_sl_prev: 'Disease Prevalence',
+      s4_sl_aware: 'Awareness / Diagnosis Rate',
+      s4_sl_cov: 'Financial Coverage (Insurance)',
+      s4_sl_copay: 'Patient Co-payment (OOP)',
+      s4_sl_cap: 'Provider Capacity',
+      s4_unmet_lbl: 'Unmet Clinical Need:',
+      s4_gap_lbl: 'Capacity Shortfall (Queue):',
+      s4_comment: '<strong class="text-sky-400 block mb-1">Why Clinical Need Cannot Be Equated with Demand (Funnel Logic):</strong> • <strong>Clinical Need</strong> — everyone in the population objectively requiring care (<em>Population × Prevalence</em>).<br>• <strong>Recognized Need</strong> — individuals diagnosed through screening and primary detection.<br>• <strong>Effective Demand</strong> — patients seeking care after insurance coverage and out-of-pocket co-payment barriers.<br>• <strong>Care Delivered</strong> — actual services provided, capped by clinical capacity. When demand exceeds provider capacity, a <em>capacity shortfall (waiting list)</em> emerges—expanding insurance coverage without investing in clinicians and facilities simply lengthens queues.',
+      s5_title: 'Why Standard Market Models Fall Short',
+      s5_sub: 'Demand, supply, price, and contracting operate within an institutional environment marked by systematic market failures (Kenneth Arrow, 1963).',
+      s5_p1_t: 'Patient',
+      s5_p1_d: 'experiences need, but rarely selects the clinical treatment independently',
+      s5_p2_t: 'Physician',
+      s5_p2_d: 'advises, prescribes, and simultaneously generates supply',
+      s5_p3_t: 'Payer',
+      s5_p3_d: 'finances care and designs reimbursement incentives',
+      s5_p4_t: 'Regulator',
+      s5_p4_d: 'sets quality standards, access rules, and permissible incentives',
+      s5_f1_t: 'Information Asymmetry',
+      s5_f1_d: 'The patient delegates clinical choice to the physician, creating the risk of Supplier-Induced Demand.',
+      s5_f2_t: 'Uncertainty',
+      s5_f2_d: 'Illness timing and costs are unpredictable. Insurance pools risk but lowers point-of-service price (Moral Hazard).',
+      s5_f3_t: 'Externalities',
+      s5_f3_d: 'One individual’s health choice affects others (vaccination and infectious disease control reduce societal risk).',
+      hf_title: 'Where Health Funding Comes From: Kazakhstan vs. USA (2026)',
+      hf_sub: 'Compare the official MoH RK Republican Budget (2,639.13B ₸) with the full system contour (+ direct employer/employee SHIF contributions ≈ 3.36 Tln ₸) and the U.S. federal model.',
+      hf_btn_kz: 'Kazakhstan (2026)',
+      hf_btn_us: 'USA (FY2026)',
+      hf_scope_b: 'MoH Budget (2,639.1B ₸)',
+      hf_scope_f: '+ Direct SHIF (~3.36 Tln ₸)',
+      hf_reset: '↺ Reset',
+      hf_sl_hdr: 'Funding Sources & Rates (2026)',
+      hf_hover_hint: 'Hover over any ribbon or block for details',
+      hf_col1: '1. Revenue Sources',
+      hf_col2: '2. Budget Contours / Funds',
+      hf_col3: '3. Budget Programs',
+      hf_comment: '<strong class="text-sky-400 block mb-1.5">Official Document Reconciliation (MoH RK + SRC MoF RK + U.S. CBO):</strong><div class="grid grid-cols-1 md:grid-cols-2 gap-4"><p class="bg-[#0f172a]/80 border border-slate-800 rounded-lg p-3"><strong class="text-white block mb-1">🇰🇿 Kazakhstan — Two Financing Contours (2,639.13B ₸ vs. ~3.36 Tln ₸):</strong>1) <strong>MoH RK Treasury Contour (2,639.13B ₸ — official Citizen Budget of MoH RK, Adj. 8):</strong> funded from general Republican Budget taxes (SRC 9M 2026 actual shares: VAT <strong>45.6%</strong>, CIT <strong>27.5%</strong>, customs duties <strong>16.0%</strong>, other RB taxes <strong>10.9%</strong>). Of this, <strong>2,415.44B ₸ (91.5%)</strong> flows via Program <code>002</code> into FSMS (GOBMP + state contributions for 11M+ exempt citizens).<br>2) <strong>Off-Budget FSMS Contour (+~720B ₸):</strong> employer payroll deductions (3%, 40 MW cap) and employee/self-employed contributions (2% / 5% of 1.4 MW) flow <em>outside the Republican Budget</em> directly into FSMS, bringing total system resources to <strong>~3.36 Tln ₸</strong>.</p><p class="bg-[#0f172a]/80 border border-slate-800 rounded-lg p-3"><strong class="text-white block mb-1">🇺🇸 USA — Categorical Model (Medicare + Medicaid, ~$2.07T FY2026):</strong>Per <strong>CBO (Congressional Budget Office)</strong>, the U.S. federal government spends <strong>~6.8% of GDP</strong> on targeted programs: <strong>Medicare</strong> (~$1.07T for seniors 65+ & disabled, combining the earmarked <code>2.9% HI + 0.9%</code> payroll tax, Part B/D beneficiary premiums, and General Fund transfers), <strong>Medicaid / CHIP</strong> (~$640B for low-income families from general taxes alongside states), and <strong>VA / ACA / NIH</strong> (~$355B).</p></div>',
+      s6_title: 'MBA Case: Allocate the Regional Health Budget',
+      s6_sub: 'You lead a regional health system with 1.2 billion ₸ in new initiative funding. You cannot maximize every objective simultaneously.',
+      s6_port_hdr: 'Your Portfolio (1.2B ₸ = 100%)',
+      s6_sl_a: 'Prevention & Screening',
+      s6_sl_b: 'Primary Care (PHC) & Rural Access',
+      s6_sl_c: 'High-Tech Tertiary Hospitals',
+      s6_status: 'Portfolio Balanced: 100% (1.20B ₸)',
+      s6_comment: '<strong class="text-amber-400 block">Model Basis & Cohort Assignment (MBA O26 ZDR):</strong><p><strong>1. MCDA Weighting Logic:</strong> each 1% of budget (12M ₸) generates different returns across three competing executive goals:<br>• <em>Prevention & Screening</em> deliver the highest long-term population health gain (weight <strong>1.25</strong>) but low short-term political visibility (<strong>0.70</strong>).<br>• <em>Primary Care & Rural Access</em> maximize social equity and access fairness (weight <strong>1.35</strong>).<br>• <em>High-Tech Tertiary Hospitals</em> create strong immediate political/media visibility (weight <strong>1.50</strong>), yet yield the lowest population-wide health gain per tenge (<strong>0.80</strong>) and lowest equity score (<strong>0.55</strong>).</p><p><strong>2. Executive Defense Task:</strong> lock in your budget split on the sliders and prepare 3–4 concise arguments: <em>which primary objective you prioritize (health, equity, or visibility), what outcomes you consciously sacrifice (opportunity cost), and how you mitigate the weakest dimension.</em></p>'
+    }
+  };
+
+  let activeActorKey = 'consumer';
+  const actorMap = {
+    ru: {
+      consumer: ['Потребитель', 'Пациент, семья, застрахованный', 'Кто выбирает, кто получает услугу и кто фактически платит?'],
+      firm: ['Фирма', 'Клиника, больница, аптека', 'Что производит поставщик: объём услуг, качество или конечное здоровье?'],
+      price: ['Цена', 'Тариф, соплатёж, страховая премия', 'Какую цену видит пациент, а какую несёт общество?'],
+      demand: ['Спрос', 'Обращение с учётом потребности и покрытия', 'Почему медицинская потребность не всегда превращается в помощь?'],
+      supply: ['Предложение', 'Кадры, мощности, технологии', 'Какие ограничения и стимулы определяют доступный объём?']
+    },
+    en: {
+      consumer: ['Consumer', 'Patient, household, insured member', 'Who chooses, who receives care, and who actually pays?'],
+      firm: ['Firm', 'Clinic, hospital, pharmacy', 'What does the provider produce: service volume, clinical quality, or final health?'],
+      price: ['Price', 'Tariff, co-payment, insurance premium', 'What price does the patient face versus the true societal cost?'],
+      demand: ['Demand', 'Care-seeking filtered by need and coverage', 'Why does objective medical need often fail to become effective demand?'],
+      supply: ['Supply', 'Clinicians, bed capacity, technologies', 'Which capacity constraints and payment incentives govern available care?']
+    }
+  };
+
+  // ==================== ДАННЫЕ ДЛЯ 6-Й ВКЛАДКИ (МЗ РК + КГД МФ РК + U.S. CBO 2026) ====================
+  // Точные суммы МЗ РК 2026 (млрд ₸) из Гражданского бюджета МЗ РК (корр. 8):
+  // Программа 002 (ОСМС/трансферт в ФСМС): 2415.44
+  // Программа 067 (ГОБМП напрямую МЗ): 17.32
+  // Программа 070 (Охрана общ. здоровья и санэпид): 49.20
+  // Программы 006+072+005 (Медобразование и кадры): 63.54
+  // Программа 053 (Строительство больниц, инфраструктура, резерв): 46.69
+  // Программы 001+013+024+074 (Управление, наука, информсистемы): 46.94
+  // ИТОГО Бюджет МЗ РК = 2639.13 млрд ₸.
+  // Доли налоговых поступлений РБ по фактическим данным КГД МФ РК за 9 мес. 2026 г.:
+  // НДС (1051xx) = 5921.34 / 12972.27 = 45.646% -> 1204.66 млрд ₸
+  // КПН (101110) = 3570.93 / 12972.27 = 27.527% -> 726.48 млрд ₸
+  // Таможенные пошлины (106) = 2069.50 / 12972.27 = 15.953% -> 421.03 млрд ₸
+  // Прочие налоги и сборы РБ = 1410.50 / 12972.27 = 10.873% -> 286.96 млрд ₸
+
+  const HEALTH_FLOW_DATA = {
+    KZ_BUDGET: {
+      unitRu: 'млрд ₸',
+      unitEn: 'B ₸',
+      gdp: 134800,
+      popMillions: 20.2,
+      sourceBadge: { ru: 'МЗ РК (корр. 8) • КГД МФ РК 2026', en: 'MoH RK (Adj. 8) • SRC MoF RK 2026' },
+      sankeyTitle: {
+        ru: 'Казначейский контур: Налоги РБ (КГД) → Бюджет МЗ РК (2 639,13 млрд ₸) → Программы МЗ',
+        en: 'Treasury Contour: RB Taxes (SRC) → MoH RK Budget (2,639.13B ₸) → MoH Programs'
+      },
+      sources: [
+        {
+          id: 'kzb_vat',
+          color: '#00e5ff',
+          min: 8, max: 24, step: 0.5, baseline: 16.0,
+          baseVal: 1204.66, // 45.646% от 2639.13
+          elasticity: 0.16,
+          unit: '%',
+          name: { ru: 'НДС (доля в налогах РБ: 45,6%)', en: 'VAT (45.6% of RB Taxes)' },
+          shortName: { ru: 'НДС (ставка 16%)', en: 'VAT (16% Rate)' },
+          alloc: { kzb_rb: 1.0 },
+          desc: {
+            ru: 'По фактической выгрузке КГД МФ РК за 9 мес. 2026 г. НДС (коды БК 1051xx) обеспечил 5 921,34 млрд ₸ или 45,6% всех налоговых доходов Республиканского бюджета.',
+            en: 'Per SRC MoF RK 9M 2026 actuals, VAT (BK 1051xx) generated 5,921.34B ₸ or 45.6% of all Republican Budget tax revenues.'
+          },
+          legal: { ru: 'НК РК 2026 • КГД МФ РК (БК 1051xx)', en: 'Tax Code RK 2026 • SRC MoF RK' }
+        },
+        {
+          id: 'kzb_cit',
+          color: '#3b82f6',
+          min: 10, max: 30, step: 0.5, baseline: 20.0,
+          baseVal: 726.48, // 27.527% от 2639.13
+          elasticity: 0.22,
+          unit: '%',
+          name: { ru: 'КПН юрлиц (доля в РБ: 27,5%)', en: 'Corporate Income Tax (27.5%)' },
+          shortName: { ru: 'КПН (ставка 20%)', en: 'CIT (20% Rate)' },
+          alloc: { kzb_rb: 1.0 },
+          desc: {
+            ru: 'Корпоративный подоходный налог ненефтяного сектора (код БК 101110) за 9 мес. 2026 г. принёс в Республиканский бюджет 3 570,93 млрд ₸ (27,5% налогов РБ).',
+            en: 'Non-oil corporate income tax (BK 101110) contributed 3,570.93B ₸ (27.5% of RB taxes) in 9M 2026.'
+          },
+          legal: { ru: 'КГД МФ РК (БК 101110) • Налоговый кодекс', en: 'SRC MoF RK (BK 101110)' }
+        },
+        {
+          id: 'kzb_customs',
+          color: '#818cf8',
+          min: 5, max: 25, step: 0.5, baseline: 16.0,
+          baseVal: 421.03, // 15.953% от 2639.13
+          elasticity: 0.14,
+          unit: '%',
+          name: { ru: 'Таможенные пошлины (доля: 16,0%)', en: 'Customs Duties (16.0% Share)' },
+          shortName: { ru: 'Таможенные пошлины', en: 'Customs Duties' },
+          alloc: { kzb_rb: 1.0 },
+          desc: {
+            ru: 'Налоги на международную торговлю и внешние операции (код БК 106, включая распределённые пошлины ЕАЭС и ЭТП) — 2 069,50 млрд ₸ или 16,0% налогов РБ по данным КГД.',
+            en: 'International trade taxes and customs duties (BK 106, including EAEU distributed duties) — 2,069.50B ₸ or 16.0% of RB taxes.'
+          },
+          legal: { ru: 'КГД МФ РК (БК 106) • Таможенный кодекс', en: 'SRC MoF RK (BK 106)' }
+        },
+        {
+          id: 'kzb_other',
+          color: '#f59e0b',
+          min: 5, max: 20, step: 0.5, baseline: 10.9,
+          baseVal: 286.96, // 10.873% от 2639.13
+          elasticity: 0.10,
+          unit: '%',
+          name: { ru: 'Прочие налоги и сборы РБ (10,9%)', en: 'Other RB Taxes & Fees (10.9%)' },
+          shortName: { ru: 'Прочие доходы РБ', en: 'Other RB Revenues' },
+          alloc: { kzb_rb: 1.0 },
+          desc: {
+            ru: 'Оставшиеся налоговые и неналоговые поступления Республиканского бюджета (акцизы, плата за пользование ресурсами, сборы — 10,9% структуры РБ).',
+            en: 'Remaining tax and non-tax revenues of the Republican Budget (excises, resource fees — 10.9% of RB structure).'
+          },
+          legal: { ru: 'Принцип единства бюджета • БК РК', en: 'Budget Unity Principle • Budget Code RK' }
+        }
+      ],
+      pools: [
+        {
+          id: 'kzb_rb',
+          color: '#38bdf8',
+          name: { ru: 'Бюджет МЗ РК (Респ. бюджет 2026)', en: 'MoH RK Budget (2026 RB Plan)' },
+          desc: {
+            ru: 'Утверждённый бюджет Министерства здравоохранения РК на 2026 год по Гражданскому бюджету (корректировка 8) — ровно 2 639 131,2 млн ₸ (2 639,13 млрд ₸).',
+            en: 'Approved 2026 budget of the Ministry of Health of RK per the Citizen Budget (Adjustment 8) — exact total 2,639,131.2M ₸ (2,639.13B ₸).'
+          },
+          legal: { ru: 'Закон о РБ 2025–2027 • Гражданский бюджет МЗ (корр. 8)', en: 'Republican Budget Law • MoH Citizen Budget' }
+        }
+      ],
+      programs: [
+        {
+          id: 'kzb_p002',
+          color: '#00c853',
+          baseVal: 2415.44,
+          name: { ru: 'Прог. 002: Трансферты в ФСМС (ГОБМП + льготники)', en: 'Prog. 002: Transfers to FSMS (GOBMP + Exempt)' },
+          desc: {
+            ru: 'Крупнейшая статья МЗ РК (2 415 436,9 млн ₸ или 91,5% бюджета ведомства): оплата гарантированного пакета ГОБМП и целевой взнос государства в ФСМС за 15 льготных категорий граждан.',
+            en: 'Largest MoH RK line item (2,415,436.9M ₸ or 91.5%): funding the guaranteed GOBMP package and state SHIF contributions for 15 exempt categories.'
+          },
+          legal: { ru: 'Бюджетная программа 002 (подпрогр. 100, 101, 102)', en: 'Budget Program 002 (Subprograms 100, 101, 102)' }
+        },
+        {
+          id: 'kzb_p006',
+          color: '#0052ff',
+          baseVal: 63.54,
+          name: { ru: 'Прог. 006/072: Медобразование и стипендии', en: 'Prog. 006/072: Medical Education & Grants' },
+          desc: {
+            ru: 'Подготовка врачей и специалистов с высшим/послевузовским образованием (56,89 млрд ₸), стипендии ТиПО (6,59 млрд ₸) и повышение квалификации (0,07 млрд ₸).',
+            en: 'Training of physicians and specialists (56.89B ₸), vocational scholarships (6.59B ₸), and continuing medical education (0.07B ₸).'
+          },
+          legal: { ru: 'Бюджетные программы 006, 072, 005 (63 542,5 млн ₸)', en: 'Budget Programs 006, 072, 005 (63,542.5M ₸)' }
+        },
+        {
+          id: 'kzb_p070',
+          color: '#10b981',
+          baseVal: 49.20,
+          name: { ru: 'Прог. 070: Охрана общ. здоровья и санэпид', en: 'Prog. 070: Public Health & Sanitary Control' },
+          desc: {
+            ru: 'Санитарно-эпидемиологическое благополучие населения (35,97 млрд ₸), трансферты регионам (10,08 млрд ₸), капрасходы СЭС (1,72 млрд ₸), QazBioPharm (1,01 млрд ₸), профилактика СПИД и ЗОЖ.',
+            en: 'Sanitary and epidemiological control (35.97B ₸), regional transfers (10.08B ₸), QazBioPharm R&D (1.01B ₸), HIV prevention & healthy lifestyle.'
+          },
+          legal: { ru: 'Стратег. направление 1 • Программа 070 (49 196,7 млн ₸)', en: 'Strategic Direction 1 • Program 070 (49,196.7M ₸)' }
+        },
+        {
+          id: 'kzb_p001',
+          color: '#a855f7',
+          baseVal: 46.94,
+          name: { ru: 'Прог. 001/013/074: Управление, наука, ИТ', en: 'Prog. 001/013/074: Governance, Science & IT' },
+          desc: {
+            ru: 'Администрирование и информсистемы МЗ РК (40,54 млрд ₸), прикладная медицинская наука и клиники UMC (4,98 млрд ₸), доплаты медикам МИО (1,42 млрд ₸).',
+            en: 'MoH governance & IT systems (40.54B ₸), applied medical research & UMC clinics (4.98B ₸), and regional salary top-ups (1.42B ₸).'
+          },
+          legal: { ru: 'Программы 001, 013, 024, 074 (46 938,7 млн ₸)', en: 'Programs 001, 013, 024, 074 (46,938.7M ₸)' }
+        },
+        {
+          id: 'kzb_p053',
+          color: '#f59e0b',
+          baseVal: 46.69,
+          name: { ru: 'Прог. 053: Строительство больниц и медрезерв', en: 'Prog. 053: Hospital Construction & Reserve' },
+          desc: {
+            ru: 'Строительство и реконструкция больниц и поликлиник в ВКО, Кызылординской, Атырауской и Павлодарской областях (16,12 млрд ₸), хранение спецмедрезерва (0,51 млрд ₸) и инфраструктура.',
+            en: 'Construction and reconstruction of hospitals and polyclinics in EKR, Kyzylorda, Atyrau, and Pavlodar regions (16.12B ₸) plus medical reserve.'
+          },
+          legal: { ru: 'Стратег. направление 3 • Программа 053 (46 693,0 млн ₸)', en: 'Strategic Direction 3 • Program 053 (46,693.0M ₸)' }
+        },
+        {
+          id: 'kzb_p067',
+          color: '#ff1744',
+          baseVal: 17.32,
+          name: { ru: 'Прог. 067: Прямые расходы МЗ на ГОБМП', en: 'Prog. 067: Direct MoH GOBMP Delivery' },
+          desc: {
+            ru: 'Непосредственные расходы Министерства здравоохранения на оказание гарантированного объёма бесплатной медицинской помощи на республиканском уровне (17 323,4 млн ₸).',
+            en: 'Direct Ministry of Health expenditures for delivering guaranteed free medical care at the national level (17,323.4M ₸).'
+          },
+          legal: { ru: 'Бюджетная программа 067 (17 323,4 млн ₸)', en: 'Budget Program 067 (17,323.4M ₸)' }
+        }
+      ]
+    },
+
+    KZ_FULL: {
+      unitRu: 'млрд ₸',
+      unitEn: 'B ₸',
+      gdp: 134800,
+      popMillions: 20.2,
+      sourceBadge: { ru: 'МЗ РК (2 639,1) + Взносы ФСМС (+720,0)', en: 'MoH RK (2,639.1) + Direct SHIF (+720.0)' },
+      sankeyTitle: {
+        ru: 'Полный контур системы: Бюджет МЗ РК (2 639,1 млрд ₸) + Внебюджетные взносы в ФСМС (+720,0 млрд ₸)',
+        en: 'Full System Contour: MoH RK Budget (2,639.1B ₸) + Off-Budget SHIF Contributions (+720.0B ₸)'
+      },
+      sources: [
+        {
+          id: 'kzf_vat',
+          color: '#00e5ff',
+          min: 8, max: 24, step: 0.5, baseline: 16.0,
+          baseVal: 1204.66,
+          elasticity: 0.16,
+          unit: '%',
+          name: { ru: 'НДС (доля РБ: 45,6% • факт КГД)', en: 'VAT (45.6% RB Share • SRC Actual)' },
+          shortName: { ru: 'НДС в РБ (16%)', en: 'VAT to RB (16%)' },
+          alloc: { kzf_moh: 1.0, kzf_fsms_direct: 0.0 },
+          desc: {
+            ru: 'Доля НДС в финансировании бюджета МЗ РК (45,6% налоговых поступлений Республиканского бюджета по данным КГД за 9 мес. 2026 г.).',
+            en: 'VAT share funding the MoH RK budget (45.6% of Republican Budget tax revenues per SRC 9M 2026 actuals).'
+          },
+          legal: { ru: 'КГД МФ РК (БК 1051xx) → Респ. бюджет', en: 'SRC MoF RK → Republican Budget' }
+        },
+        {
+          id: 'kzf_cit_other',
+          color: '#3b82f6',
+          min: 10, max: 30, step: 0.5, baseline: 20.0,
+          baseVal: 1434.47, // 726.48 КПН + 421.03 тамож + 286.96 прочие
+          elasticity: 0.18,
+          unit: '%',
+          name: { ru: 'КПН, пошлины и прочие налоги РБ (54,4%)', en: 'CIT, Customs & Other RB Taxes (54.4%)' },
+          shortName: { ru: 'КПН и пошлины РБ', en: 'CIT & Customs RB' },
+          alloc: { kzf_moh: 1.0, kzf_fsms_direct: 0.0 },
+          desc: {
+            ru: 'КПН (27,5%), таможенные пошлины (16,0%) и прочие доходы РБ (10,9%), обеспечивающие вторую половину бюджета МЗ РК (всего бюджет МЗ = 2 639,13 млрд ₸).',
+            en: 'CIT (27.5%), customs duties (16.0%), and other RB revenues (10.9%) funding the remainder of the 2,639.13B ₸ MoH RK budget.'
+          },
+          legal: { ru: 'КГД МФ РК + Гражданский бюджет МЗ РК', en: 'SRC MoF RK + MoH Citizen Budget' }
+        },
+        {
+          id: 'kzf_emp',
+          color: '#00c853',
+          min: 1.0, max: 6.0, step: 0.2, baseline: 3.0,
+          baseVal: 450.0,
+          elasticity: 0.12,
+          unit: '%',
+          name: { ru: 'Отчисления работодателей (ОСМС 3%)', en: 'Employer SHIF Deductions (3.0%)' },
+          shortName: { ru: 'Работодатели (3.0%)', en: 'Employers (3.0%)' },
+          alloc: { kzf_moh: 0.0, kzf_fsms_direct: 1.0 },
+          desc: {
+            ru: 'Внебюджетные целевые отчисления работодателей (3% от ФОТ, верхний порог с 2026 г. — 40 МЗП = 3,4 млн ₸). Идут мимо Республиканского бюджета напрямую в НАО «ФСМС».',
+            en: 'Off-budget employer payroll contributions (3% of wages, 40 MW cap = 3.4M ₸ in 2026) flowing directly to FSMS outside the Republican Budget.'
+          },
+          legal: { ru: 'Закон об ОСМС, ст. 27 • Предел 40 МЗП', en: 'SHIF Law, Art. 27 • 40 MW Cap' }
+        },
+        {
+          id: 'kzf_worker',
+          color: '#10b981',
+          min: 0.5, max: 4.0, step: 0.1, baseline: 2.0,
+          baseVal: 270.0,
+          elasticity: 0.10,
+          unit: '%',
+          name: { ru: 'Взносы работников, ГПХ и ИП (2% / 5%)', en: 'Employee, Contractor & SE Contributions' },
+          shortName: { ru: 'Работники и ИП (2%)', en: 'Workers & SE (2%)' },
+          alloc: { kzf_moh: 0.0, kzf_fsms_direct: 1.0 },
+          desc: {
+            ru: 'Внебюджетные взносы работников и ГПХ (2%, порог 20 МЗП = 1,7 млн ₸), ИП (5% от 1,4 МЗП = 5 950 ₸/мес.) и самоплательщиков (4 250 ₸/мес.) напрямую на спецсчёт ФСМС.',
+            en: 'Off-budget employee/contractor withholdings (2%, 20 MW cap) and fixed monthly contributions from entrepreneurs (5,950 ₸) directly to FSMS.'
+          },
+          legal: { ru: 'Закон об ОСМС, ст. 28 (МЗП 2026 = 85 000 ₸)', en: 'SHIF Law, Art. 28 (2026 MW = 85,000 ₸)' }
+        }
+      ],
+      pools: [
+        {
+          id: 'kzf_moh',
+          color: '#38bdf8',
+          name: { ru: 'Бюджет МЗ РК (РБ: 2 639,1 млрд ₸)', en: 'MoH RK Budget (RB: 2,639.1B ₸)' },
+          desc: {
+            ru: 'Официальный казначейский бюджет Минздрава РК на 2026 г.: 2 415,44 млрд ₸ передаёт по прог. 002 в ФСМС, а 223,69 млрд ₸ оставляет на санэпид, образование, стройки и аппарат.',
+            en: 'Official 2026 MoH RK Treasury budget: transfers 2,415.44B ₸ via Prog. 002 to FSMS and retains 223.69B ₸ for public health, education, infrastructure, and governance.'
+          },
+          legal: { ru: 'Гражданский бюджет МЗ РК (корр. 8)', en: 'MoH RK Citizen Budget (Adj. 8)' }
+        },
+        {
+          id: 'kzf_fsms_direct',
+          color: '#00c853',
+          name: { ru: 'Прямые сборы ФСМС (+720,0 млрд ₸)', en: 'Direct FSMS Collections (+720.0B ₸)' },
+          desc: {
+            ru: 'Внебюджетные взносы работодателей и граждан, поступающие напрямую в НАО «ФСМС» (вместе с трансфертом МЗ 2 415,44 млрд ₸ формируют пул ФСМС ~3,14 трлн ₸).',
+            en: 'Off-budget employer and employee contributions flowing directly into FSMS (combining with the 2,415.44B ₸ MoH transfer to form a ~3.14 Tln ₸ FSMS pool).'
+          },
+          legal: { ru: 'Спецсчёт НАО «ФСМС» в Нацбанке РК', en: 'FSMS Dedicated Account at NBK' }
+        }
+      ],
+      programs: [
+        {
+          id: 'kzf_pr_fsms_services',
+          color: '#00c853',
+          baseVal: 2740.0, // Закуп медуслуг в регионах (~2.7 трлн ₸ по TengriHealth / ФСМС)
+          name: { ru: 'Закуп медуслуг ФСМС в регионах (ГОБМП + ОСМС)', en: 'FSMS Regional Care Procurement (GOBMP + SHIF)' },
+          desc: {
+            ru: 'Прямой закуп стационарной, амбулаторной (ПМСП), диагностической и высокотехнологичной помощи у клиник по всей стране (~2,74 трлн ₸ — цифра из региональной раскладки ФСМС / TengriHealth).',
+            en: 'Direct procurement of inpatient, primary, diagnostic, and tertiary care from providers nationwide (~2.74 Tln ₸ — matching FSMS / TengriHealth regional allocations).'
+          },
+          legal: { ru: 'НАО «ФСМС» • Региональный закуп медуслуг 2026', en: 'FSMS • 2026 Regional Care Procurement' }
+        },
+        {
+          id: 'kzf_pr_alo',
+          color: '#a855f7',
+          baseVal: 395.44, // Амбулаторное лекобеспечение (СК-Фармация) и централизованные закупки ФСМС
+          name: { ru: 'Амбулаторные лекарства (СК-Фармация) и резерв ФСМС', en: 'Outpatient Drugs (SK-Pharmacy) & FSMS Central' },
+          desc: {
+            ru: 'Бесплатное амбулаторное лекарственное обеспечение (АЛО) через единого дистрибьютора «СК-Фармация» и централизованные программы ФСМС (разница между общим пулом ФСМС 3,14 трлн ₸ и закупом услуг 2,74 трлн ₸).',
+            en: 'Free outpatient drug reimbursement via SK-Pharmacy and centralized FSMS programs (bridging the 3.14 Tln ₸ FSMS pool and 2.74 Tln ₸ regional service procurement).'
+          },
+          legal: { ru: 'Перечень АЛО • ТОО «СК-Фармация»', en: 'Outpatient Formulary • SK-Pharmacy' }
+        },
+        {
+          id: 'kzf_pr_moh_own',
+          color: '#38bdf8',
+          baseVal: 223.69, // 2639.13 - 2415.44 = 223.69 млрд ₸ (программы 070, 006, 053, 001, 067)
+          name: { ru: 'Собственные программы МЗ (СЭС, вузы, стройки, 067)', en: 'Direct MoH Programs (Public Health, Edu, Infra)' },
+          desc: {
+            ru: 'Точная сумма программ МЗ РК вне прог. 002: охрана общественного здоровья 070 (49,20 млрд ₸), медобразование 006 (63,54 млрд ₸), строительство больниц 053 (46,69 млрд ₸), управление и наука (46,94 млрд ₸), ГОБМП 067 (17,32 млрд ₸).',
+            en: 'Exact MoH RK programs outside Prog. 002: Public Health 070 (49.20B ₸), Med Education 006 (63.54B ₸), Hospital Construction 053 (46.69B ₸), Governance/Science (46.94B ₸), GOBMP 067 (17.32B ₸).'
+          },
+          legal: { ru: 'Гражданский бюджет МЗ РК (корр. 8) • Прог. 070, 006, 053, 001, 067', en: 'MoH RK Citizen Budget • Programs 070, 006, 053, 001, 067' }
+        }
+      ]
+    },
+
+    US: {
+      unitRu: 'млрд $',
+      unitEn: '$B',
+      gdp: 30400,
+      popMillions: 338.0,
+      sourceBadge: { ru: 'U.S. CBO • CMS • Treasury FY2026', en: 'U.S. CBO • CMS • Treasury FY2026' },
+      sankeyTitle: {
+        ru: 'Федеральный контур США (FY2026, CBO): Налоги и взносы → Траст-фонды → Программы ($2 065 млрд)',
+        en: 'U.S. Federal Contour (FY2026, CBO): Taxes & Premiums → Trust Funds → Programs ($2,065B)'
+      },
+      sources: [
+        {
+          id: 'us_h_medicare_tax',
+          color: '#818cf8',
+          min: 1.5, max: 6.0, step: 0.1, baseline: 2.9,
+          baseVal: 430,
+          elasticity: 0.10,
+          unit: '%',
+          name: { ru: 'Целевой налог Medicare (HI 2.9% + 0.9%)', en: 'Earmarked Medicare HI Tax (2.9% + 0.9%)' },
+          shortName: { ru: 'Medicare Tax (2.9%)', en: 'Medicare Tax (2.9%)' },
+          alloc: { us_medicare_tf: 1.0, us_gen_fund: 0.0 },
+          desc: {
+            ru: 'Единственный целевой «медицинский» налог в США (1,45% работник + 1,45% работодатель без потолка зарплаты + 0,9% для высоких доходов), поступающий в траст-фонд Medicare Part A.',
+            en: 'The only earmarked federal health payroll tax (1.45% employee + 1.45% employer uncapped + 0.9% surtax), flowing directly into the Medicare Part A Trust Fund.'
+          },
+          legal: { ru: 'IRC § 3101(b) • CBO FY2026 Baseline', en: 'IRC § 3101(b) • CBO FY2026 Baseline' }
+        },
+        {
+          id: 'us_h_iit',
+          color: '#00e5ff',
+          min: 10, max: 35, step: 0.5, baseline: 22.0,
+          baseVal: 1180,
+          elasticity: 0.22,
+          unit: '%',
+          name: { ru: 'Подоходный налог (Form 1040 • доля в ОБ)', en: 'Individual Income Tax (Form 1040 Share)' },
+          shortName: { ru: 'Подоходный (Form 1040)', en: 'Indiv. Income (1040)' },
+          alloc: { us_medicare_tf: 0.42, us_gen_fund: 0.58 },
+          desc: {
+            ru: 'Пропорциональная доля индивидуального подоходного налога в Общем федеральном фонде Казначейства США (покрывает ~75% дотаций Medicare Part B/D и федеральную долю Medicaid).',
+            en: 'Proportional share of individual income taxes in the U.S. General Fund (subsidizing ~75% of Medicare Part B/D and federal Medicaid grants).'
+          },
+          legal: { ru: 'IRC § 1 • U.S. Treasury General Fund', en: 'IRC § 1 • U.S. Treasury General Fund' }
+        },
+        {
+          id: 'us_h_cit',
+          color: '#3b82f6',
+          min: 10, max: 32, step: 0.5, baseline: 21.0,
+          baseVal: 260,
+          elasticity: 0.26,
+          unit: '%',
+          name: { ru: 'Корпоративный налог (21% • доля в ОБ)', en: 'Corporate Income Tax (21% Share)' },
+          shortName: { ru: 'Корп. налог (21%)', en: 'Corporate Tax (21%)' },
+          alloc: { us_medicare_tf: 0.25, us_gen_fund: 0.75 },
+          desc: {
+            ru: 'Доля налога на прибыль корпораций США в Общем фонде Казначейства (направляется на Medicaid, медицину ветеранов VA и гранты NIH).',
+            en: 'Corporate income tax share in the U.S. General Fund supporting Medicaid, Veterans Health (VA), and NIH research.'
+          },
+          legal: { ru: 'IRC § 11 • Flat 21% Corporate Rate', en: 'IRC § 11 • Flat 21% Corporate Rate' }
+        },
+        {
+          id: 'us_h_premiums',
+          color: '#00c853',
+          min: 10, max: 40, step: 1.0, baseline: 25.0,
+          baseVal: 195,
+          elasticity: 0.08,
+          unit: '%',
+          name: { ru: 'Взносы бенефициаров Medicare (Part B/D)', en: 'Medicare Part B/D Beneficiary Premiums' },
+          shortName: { ru: 'Взносы граждан (25%)', en: 'Beneficiary Prem. (25%)' },
+          alloc: { us_medicare_tf: 1.0, us_gen_fund: 0.0 },
+          desc: {
+            ru: 'Ежемесячные страховые взносы самих пенсионеров за амбулаторную и лекарственную страховку Medicare Part B и Part D (по закону ~25% расходов SMI).',
+            en: 'Monthly premiums paid by Medicare beneficiaries covering ~25% of Part B outpatient and Part D prescription drug costs.'
+          },
+          legal: { ru: 'Social Security Act Title XVIII (Part B & D)', en: 'Social Security Act Title XVIII (Part B & D)' }
+        }
+      ],
+      pools: [
+        {
+          id: 'us_medicare_tf',
+          color: '#818cf8',
+          name: { ru: 'Траст-фонды Medicare (HI и SMI)', en: 'Medicare Trust Funds (HI & SMI)' },
+          desc: {
+            ru: 'Целевые фонды федеральной программы для граждан 65+ и лиц с инвалидностью (~$1,07 трлн в FY2026 по оценке CBO).',
+            en: 'Dedicated federal trust funds for Americans aged 65+ and disabled beneficiaries (~$1.07T in FY2026 per CBO).'
+          },
+          legal: { ru: 'CMS • Centers for Medicare & Medicaid Services', en: 'CMS • Medicare Trust Funds' }
+        },
+        {
+          id: 'us_gen_fund',
+          color: '#38bdf8',
+          name: { ru: 'Общий федеральный фонд (U.S. Treasury)', en: 'Federal General Fund (HHS / VA)' },
+          desc: {
+            ru: 'Общий счёт Казначейства США, финансирующий федеральные трансферты штатам на Medicaid, субсидии ACA, госпитальную сеть ветеранов VA и NIH.',
+            en: 'Primary U.S. Treasury account funding federal Medicaid matching grants, ACA subsidies, VA hospitals, and NIH.'
+          },
+          legal: { ru: 'U.S. Dept. of Health & Human Services (HHS)', en: 'U.S. Dept. of Health & Human Services (HHS)' }
+        }
+      ],
+      programs: [
+        {
+          id: 'us_pr_medicare',
+          color: '#818cf8',
+          baseVal: 1070,
+          name: { ru: 'Medicare (пожилые 65+ и инвалиды)', en: 'Medicare (Seniors 65+ & Disabled)' },
+          desc: {
+            ru: 'Крупнейшая федеральная программа США (~$1,07 трлн в FY2026 по данным CBO), охватывающая более 68 млн человек.',
+            en: 'Largest federal health program (~$1.07T in FY2026 per CBO), covering 68M+ seniors and disabled Americans.'
+          },
+          legal: { ru: 'CBO FY2026 Outlays • ~$1.07 Trillion', en: 'CBO FY2026 Outlays • ~$1.07 Trillion' }
+        },
+        {
+          id: 'us_pr_medicaid',
+          color: '#00c853',
+          baseVal: 640,
+          name: { ru: 'Medicaid и детский CHIP (малоимущие)', en: 'Medicaid & CHIP (Low-Income)' },
+          desc: {
+            ru: 'Федеральная доля софинансирования программ штатов для семей с низким доходом, детей и долгосрочного ухода (~$640 млрд в FY2026 по CBO).',
+            en: 'Federal matching share for state low-income family, child, and long-term care programs (~$640B in FY2026 per CBO).'
+          },
+          legal: { ru: 'Social Security Act Title XIX & XXI', en: 'Social Security Act Title XIX & XXI' }
+        },
+        {
+          id: 'us_pr_va_aca',
+          color: '#f59e0b',
+          baseVal: 355,
+          name: { ru: 'Медицина ветеранов (VA), ACA и NIH', en: 'Veterans Health (VA), ACA & NIH' },
+          desc: {
+            ru: 'Госпитали для ветеранов (VA ~$145 млрд), субсидии бирж ACA Marketplace (~$110 млрд) и биомедицинская наука (NIH/CDC ~$100 млрд).',
+            en: 'Veterans Health Administration (~$145B), ACA Marketplace premium tax credits (~$110B), and NIH/CDC research (~$100B).'
+          },
+          legal: { ru: 'CBO FY2026 • VA, ACA & NIH', en: 'CBO FY2026 • VA, ACA & NIH' }
+        }
+      ]
+    }
+  };
+
+  let currentHealthCountry = 'KZ';
+  let currentKzScope = 'budget'; // 'budget' (2639.13) | 'full' (3359.13)
+  let healthRates = {};
+
+  function getActiveHealthDataset() {
+    if (currentHealthCountry === 'US') return HEALTH_FLOW_DATA.US;
+    return currentKzScope === 'budget' ? HEALTH_FLOW_DATA.KZ_BUDGET : HEALTH_FLOW_DATA.KZ_FULL;
+  }
+
+  function initHealthRates() {
+    ['KZ_BUDGET', 'KZ_FULL', 'US'].forEach(k => {
+      HEALTH_FLOW_DATA[k].sources.forEach(s => {
+        healthRates[s.id] = s.baseline;
+      });
+    });
+  }
+
+  function computeHealthSourceVal(src) {
+    const r = healthRates[src.id];
+    if (r <= 0 || src.baseline === 0) return 0;
+    const ratio = r / src.baseline;
+    const mult = Math.max(0.4, 1 - src.elasticity * (ratio - 1) * 0.4);
+    return src.baseVal * ratio * mult;
+  }
+
+  function fmtHealthMoney(val, d) {
+    const u = currentLang === 'ru' ? d.unitRu : d.unitEn;
+    const numStr = val >= 100
+      ? Math.round(val).toLocaleString(currentLang === 'ru' ? 'ru-RU' : 'en-US')
+      : val.toFixed(1).replace('.', currentLang === 'ru' ? ',' : '.');
+    return `${numStr} ${u}`;
+  }
+
+  function switchHealthCountry(country) {
+    currentHealthCountry = country;
+    const btnKZ = document.getElementById('hf-tab-KZ');
+    const btnUS = document.getElementById('hf-tab-US');
+    const scopeWrap = document.getElementById('hf-kz-scope-wrap');
+
+    if (country === 'KZ') {
+      btnKZ.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0052ff] text-white transition-all flex items-center gap-1.5 cursor-pointer';
+      btnUS.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition-all flex items-center gap-1.5 cursor-pointer';
+      scopeWrap.style.display = 'inline-flex';
+    } else {
+      btnUS.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0052ff] text-white transition-all flex items-center gap-1.5 cursor-pointer';
+      btnKZ.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition-all flex items-center gap-1.5 cursor-pointer';
+      scopeWrap.style.display = 'none';
+    }
+    renderHealthSliders();
+    updateHealthFlows();
+  }
+
+  function switchKzScope(scope) {
+    currentKzScope = scope;
+    const bBtn = document.getElementById('hf-scope-budget');
+    const fBtn = document.getElementById('hf-scope-full');
+    if (scope === 'budget') {
+      bBtn.className = 'px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-emerald-600 text-white transition-all cursor-pointer';
+      fBtn.className = 'px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition-all cursor-pointer';
+    } else {
+      fBtn.className = 'px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-emerald-600 text-white transition-all cursor-pointer';
+      bBtn.className = 'px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition-all cursor-pointer';
+    }
+    renderHealthSliders();
+    updateHealthFlows();
+  }
+
+  function resetHealthFlows() {
+    const d = getActiveHealthDataset();
+    d.sources.forEach(s => {
+      healthRates[s.id] = s.baseline;
+    });
+    renderHealthSliders();
+    updateHealthFlows();
+  }
+
+  function renderHealthSliders() {
+    const d = getActiveHealthDataset();
+    document.getElementById('hf-source-badge').textContent = d.sourceBadge[currentLang];
+    document.getElementById('hf-sankey-title').textContent = d.sankeyTitle[currentLang];
+
+    const container = document.getElementById('hf-sliders-container');
+    container.innerHTML = '';
+
+    d.sources.forEach(src => {
+      const rate = healthRates[src.id];
+      const val = computeHealthSourceVal(src);
+      const decimals = src.step < 0.5 ? 1 : 0;
+
+      const card = document.createElement('div');
+      card.className = 'bg-[#0f172a] border border-slate-800 rounded-xl p-2.5 space-y-1.5';
+      card.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${src.color}"></span>
+            <span class="text-[11.5px] font-bold text-slate-200 truncate" title="${src.name[currentLang]}">${src.name[currentLang]}</span>
+          </div>
+          <span id="hf-rate-${src.id}" class="mono-font text-[11px] font-bold px-1.5 py-0.5 rounded bg-[#070d17] border border-slate-700 shrink-0" style="color:${src.color}">
+            ${rate.toFixed(decimals)}${src.unit}
+          </span>
+        </div>
+        <input type="range" min="${src.min}" max="${src.max}" step="${src.step}" value="${rate}"
+          class="vintage-slider w-full"
+          oninput="onHealthSliderInput('${src.id}', this.value)">
+        <div class="flex justify-between text-[10.5px] text-slate-400 mono-font">
+          <span id="hf-val-${src.id}">${fmtHealthMoney(val, d)}</span>
+          <span id="hf-sh-${src.id}">0.0%</span>
+        </div>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  function onHealthSliderInput(srcId, rawVal) {
+    const d = getActiveHealthDataset();
+    const src = d.sources.find(s => s.id === srcId);
+    if (!src) return;
+    const val = parseFloat(rawVal);
+    healthRates[srcId] = val;
+    const decimals = src.step < 0.5 ? 1 : 0;
+    const el = document.getElementById(`hf-rate-${srcId}`);
+    if (el) el.textContent = `${val.toFixed(decimals)}${src.unit}`;
+    updateHealthFlows();
+  }
+
+  function updateHealthFlows() {
+    const d = getActiveHealthDataset();
+    const srcResults = d.sources.map(s => ({ ...s, val: computeHealthSourceVal(s) }));
+    const total = srcResults.reduce((acc, s) => acc + s.val, 0);
+    const baseTotal = d.sources.reduce((acc, s) => acc + s.baseVal, 0);
+
+    srcResults.forEach(s => {
+      const sh = total > 0 ? (s.val / total) * 100 : 0;
+      const vEl = document.getElementById(`hf-val-${s.id}`);
+      const sEl = document.getElementById(`hf-sh-${s.id}`);
+      if (vEl) vEl.textContent = fmtHealthMoney(s.val, d);
+      if (sEl) sEl.textContent = `${sh.toFixed(1)}%`;
+    });
+
+    // Update KPI bridge cards
+    if (currentHealthCountry === 'KZ') {
+      const mohBudget = currentKzScope === 'budget'
+        ? total
+        : srcResults.filter(s => (s.alloc.kzf_moh || 0) > 0).reduce((a, s) => a + s.val, 0);
+      const fsmsDirect = currentKzScope === 'budget'
+        ? 720.0
+        : srcResults.filter(s => (s.alloc.kzf_fsms_direct || 0) > 0).reduce((a, s) => a + s.val, 0);
+      const fullSystem = mohBudget + fsmsDirect;
+
+      document.getElementById('hf-kpi1-lbl').textContent = currentLang === 'ru' ? 'Бюджет МЗ РК (Респ. бюджет)' : 'MoH RK Budget (RB Plan)';
+      document.getElementById('hf-kpi1-val').textContent = `${mohBudget.toFixed(1).replace('.', currentLang === 'ru' ? ',' : '.')} ${currentLang === 'ru' ? 'млрд ₸' : 'B ₸'}`;
+      document.getElementById('hf-kpi1-delta').textContent = currentKzScope === 'budget'
+        ? (currentLang === 'ru' ? 'АКТИВНЫЙ КОНТУР' : 'ACTIVE VIEW')
+        : (currentLang === 'ru' ? 'КАЗНАЧЕЙСКИЙ ФАКТ' : 'TREASURY FACT');
+      document.getElementById('hf-kpi1-sub').textContent = currentLang === 'ru'
+        ? 'Гражданский бюджет МЗ РК (корр. 8: 2 639,13 млрд ₸)'
+        : 'MoH RK Citizen Budget (Adj. 8: 2,639.13B ₸)';
+
+      document.getElementById('hf-kpi2-lbl').textContent = currentLang === 'ru' ? 'Прямые взносы в ФСМС (вне РБ)' : 'Off-Budget FSMS Contributions';
+      document.getElementById('hf-kpi2-val').textContent = `+${fsmsDirect.toFixed(1).replace('.', currentLang === 'ru' ? ',' : '.')} ${currentLang === 'ru' ? 'млрд ₸' : 'B ₸'}`;
+      document.getElementById('hf-kpi2-tag').textContent = '3% + 2% / 5%';
+      document.getElementById('hf-kpi2-sub').textContent = currentLang === 'ru'
+        ? 'Работодатели (3%) и работники/ИП (2%/5%) мимо РБ'
+        : 'Employers (3%) & employees/SE (2%/5%) outside RB';
+
+      const gdpPct = (fullSystem / d.gdp) * 100;
+      document.getElementById('hf-kpi3-lbl').textContent = currentLang === 'ru' ? 'Полный контур системы' : 'Full System Contour';
+      document.getElementById('hf-kpi3-val').textContent = `${fullSystem.toFixed(1).replace('.', currentLang === 'ru' ? ',' : '.')} ${currentLang === 'ru' ? 'млрд ₸' : 'B ₸'}`;
+      document.getElementById('hf-kpi3-tag').textContent = `${gdpPct.toFixed(2)}% ${currentLang === 'ru' ? 'ВВП' : 'GDP'}`;
+      document.getElementById('hf-kpi3-sub').textContent = currentLang === 'ru'
+        ? 'Бюджет МЗ (2,64 трлн) + взносы ФСМС (0,72 трлн)'
+        : 'MoH Budget (2.64 Tln) + FSMS inflows (0.72 Tln)';
+
+      const pcMoh = (mohBudget / d.popMillions);
+      const pcFull = (fullSystem / d.popMillions);
+      document.getElementById('hf-kpi4-lbl').textContent = currentLang === 'ru' ? 'На 1 жителя в год (20,2 млн)' : 'Per Capita / Year (20.2M)';
+      document.getElementById('hf-kpi4-val').textContent = currentLang === 'ru'
+        ? `${pcMoh.toFixed(1)} / ${pcFull.toFixed(1)} тыс. ₸`
+        : `${pcMoh.toFixed(1)}k / ${pcFull.toFixed(1)}k ₸`;
+      document.getElementById('hf-kpi4-sub').textContent = currentLang === 'ru'
+        ? 'Только Бюджет МЗ / Полный контур системы'
+        : 'MoH Budget Only / Full System Contour';
+    } else {
+      const deltaPct = baseTotal > 0 ? ((total - baseTotal) / baseTotal) * 100 : 0;
+      const sign = deltaPct >= 0 ? '+' : '';
+      document.getElementById('hf-kpi1-lbl').textContent = currentLang === 'ru' ? 'Федеральный бюджет медицины США' : 'U.S. Federal Health Spending';
+      document.getElementById('hf-kpi1-val').textContent = `$${(total / 1000).toFixed(2)} ${currentLang === 'ru' ? 'трлн' : 'Tln'}`;
+      document.getElementById('hf-kpi1-delta').textContent = `${sign}${deltaPct.toFixed(1)}%`;
+      document.getElementById('hf-kpi1-sub').textContent = currentLang === 'ru'
+        ? 'Оценка CBO на FY2026: $2,07 трлн'
+        : 'CBO FY2026 Baseline: $2.07 Trillion';
+
+      const medicareVal = srcResults.reduce((a, s) => a + s.val * (s.alloc.us_medicare_tf || 0), 0);
+      document.getElementById('hf-kpi2-lbl').textContent = currentLang === 'ru' ? 'Траст-фонды Medicare (65+)' : 'Medicare Trust Funds (65+)';
+      document.getElementById('hf-kpi2-val').textContent = `$${Math.round(medicareVal).toLocaleString('en-US')} ${currentLang === 'ru' ? 'млрд' : 'B'}`;
+      document.getElementById('hf-kpi2-tag').textContent = 'HI 2.9% + SMI';
+      document.getElementById('hf-kpi2-sub').textContent = currentLang === 'ru'
+        ? 'Целевой налог, взносы граждан и дотации ОБ'
+        : 'Payroll tax, beneficiary premiums & General Fund';
+
+      const gdpPct = (total / d.gdp) * 100;
+      document.getElementById('hf-kpi3-lbl').textContent = currentLang === 'ru' ? 'Доля от ВВП США ($30,4 трлн)' : 'Share of U.S. GDP ($30.4T)';
+      document.getElementById('hf-kpi3-val').textContent = `${gdpPct.toFixed(2)}% ${currentLang === 'ru' ? 'ВВП' : 'GDP'}`;
+      document.getElementById('hf-kpi3-tag').textContent = 'FEDERAL ONLY';
+      document.getElementById('hf-kpi3-sub').textContent = currentLang === 'ru'
+        ? 'Только фед. программы (всего с частным ~17,6% ВВП)'
+        : 'Federal only (total US health ~17.6% of GDP)';
+
+      const pcUs = (total / d.popMillions) * 1000;
+      document.getElementById('hf-kpi4-lbl').textContent = currentLang === 'ru' ? 'Фед. расходы на 1 жителя (338 млн)' : 'Federal Spend per Capita (338M)';
+      document.getElementById('hf-kpi4-val').textContent = `$${Math.round(pcUs).toLocaleString('en-US')}`;
+      document.getElementById('hf-kpi4-sub').textContent = currentLang === 'ru'
+        ? 'Без учёта частных страховок и расходов штатов'
+        : 'Excludes private insurance & state Medicaid share';
+    }
+
+    drawHealthSankey(srcResults, total, baseTotal);
+  }
+
+  function drawHealthSankey(srcResults, total, baseTotal) {
+    const svg = document.getElementById('healthSankeySvg');
+    if (!svg) return;
+    const d = getActiveHealthDataset();
+    const safeTotal = Math.max(total, 0.001);
+    const scaleFactor = baseTotal > 0 ? total / baseTotal : 1;
+
+    // Минимальные отступы сверху/снизу (по 8px), чтобы диаграмма заполняла весь блок!
+    const svgW = 1200;
+    const svgH = 580;
+    const padTop = 8;
+    const padBottom = 8;
+    const usableH = svgH - padTop - padBottom;
+    const nodeW = 22;
+    const col1X = 215;
+    const col2X = 590;
+    const col3X = 955;
+
+    // Stage 1: Sources
+    const gap1 = 10;
+    const availH1 = usableH - gap1 * (srcResults.length - 1);
+    let y1 = padTop;
+    const s1Nodes = srcResults.map(s => {
+      const h = Math.max(22, (s.val / safeTotal) * availH1);
+      const n = { ...s, x: col1X - nodeW, y: y1, w: nodeW, h, outOffset: 0 };
+      y1 += h + gap1;
+      return n;
+    });
+    const scale1 = usableH / (y1 - gap1 - padTop);
+    let cy1 = padTop;
+    s1Nodes.forEach(n => { n.y = cy1; n.h *= scale1; cy1 += n.h + gap1 * scale1; });
+
+    // Stage 2: Pools
+    const poolTotals = {};
+    d.pools.forEach(p => poolTotals[p.id] = 0);
+    s1Nodes.forEach(s => {
+      d.pools.forEach(p => {
+        poolTotals[p.id] += s.val * (s.alloc[p.id] || 0);
+      });
+    });
+
+    const gap2 = d.pools.length > 1 ? 22 : 0;
+    const availH2 = usableH - gap2 * (d.pools.length - 1);
+    let y2 = padTop;
+    const s2Nodes = d.pools.map(p => {
+      const val = poolTotals[p.id];
+      const h = d.pools.length === 1 ? usableH : Math.max(44, (val / safeTotal) * availH2);
+      const n = { ...p, val, x: col2X, y: y2, w: nodeW, h, inOffset: 0, outOffset: 0 };
+      y2 += h + gap2;
+      return n;
+    });
+    const scale2 = usableH / (y2 - gap2 - padTop);
+    let cy2 = padTop;
+    s2Nodes.forEach(n => { n.y = cy2; n.h *= scale2; cy2 += n.h + gap2 * scale2; });
+
+    // Stage 3: Programs (with exact routing for KZ_FULL vs proportional for single/split pools)
+    const progItems = d.programs.map(pr => ({
+      ...pr,
+      val: pr.baseVal * scaleFactor
+    }));
+    const progSum = progItems.reduce((a, p) => a + p.val, 0) || 1;
+
+    const gap3 = 12;
+    const availH3 = usableH - gap3 * (progItems.length - 1);
+    let y3 = padTop;
+    const s3Nodes = progItems.map(pr => {
+      const h = Math.max(24, (pr.val / progSum) * availH3);
+      const n = { ...pr, share: pr.val / progSum, x: col3X, y: y3, w: nodeW, h, inOffset: 0 };
+      y3 += h + gap3;
+      return n;
+    });
+    const scale3 = usableH / (y3 - gap3 - padTop);
+    let cy3 = padTop;
+    s3Nodes.forEach(n => { n.y = cy3; n.h *= scale3; cy3 += n.h + gap3 * scale3; });
+
+    let defs = '<defs>';
+    let ribbons = '<g>';
+    let nodes = '<g>';
+    let idx = 0;
+
+    // Links 1 -> 2
+    s1Nodes.forEach(sNode => {
+      d.pools.forEach(p => {
+        const sh = sNode.alloc[p.id] || 0;
+        if (sh <= 0) return;
+        const tNode = s2Nodes.find(n => n.id === p.id);
+        const fVal = sNode.val * sh;
+        const sThick = sh * sNode.h;
+        const tThick = tNode.val > 0 ? (fVal / tNode.val) * tNode.h : 0;
+
+        const sy0 = sNode.y + sNode.outOffset;
+        const sy1 = sy0 + sThick;
+        sNode.outOffset += sThick;
+
+        const ty0 = tNode.y + tNode.inOffset;
+        const ty1 = ty0 + tThick;
+        tNode.inOffset += tThick;
+
+        const gid = `hfg_12_${idx++}`;
+        defs += `<linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="${sNode.x + sNode.w}" y1="0" x2="${tNode.x}" y2="0">
+          <stop offset="0%" stop-color="${sNode.color}" stop-opacity="0.62"/>
+          <stop offset="100%" stop-color="${tNode.color}" stop-opacity="0.48"/>
+        </linearGradient>`;
+
+        const pathD = buildRibbonPath(sNode.x + sNode.w, sy0, sy1, tNode.x, ty0, ty1);
+        const totSh = ((fVal / safeTotal) * 100).toFixed(1);
+        ribbons += `<path d="${pathD}" fill="url(#${gid})" class="sankey-ribbon" data-src="${sNode.id}" data-dst="${tNode.id}"
+          onmouseenter="hfHighlightRibbon(event, this, '${escAttr(sNode.name[currentLang])} → ${escAttr(tNode.name[currentLang])}', '${fmtHealthMoney(fVal, d)}', '${totSh}%', '${sNode.color}', '${escAttr(sNode.desc[currentLang])}', '${escAttr(sNode.legal[currentLang])}')"
+          onmousemove="hfMoveTooltip(event)" onmouseleave="hfResetHighlight()"></path>`;
+      });
+    });
+
+    // Links 2 -> 3 (explicit institutional matrix for KZ_FULL, proportional otherwise)
+    let links23 = [];
+    if (currentHealthCountry === 'KZ' && currentKzScope === 'full') {
+      const pMoh = s2Nodes.find(n => n.id === 'kzf_moh');
+      const pFsms = s2Nodes.find(n => n.id === 'kzf_fsms_direct');
+      const prServ = s3Nodes.find(n => n.id === 'kzf_pr_fsms_services');
+      const prAlo = s3Nodes.find(n => n.id === 'kzf_pr_alo');
+      const prOwn = s3Nodes.find(n => n.id === 'kzf_pr_moh_own');
+
+      // Из Бюджета МЗ (2639.13): 223.69 в собственные программы МЗ, 395.44 в АЛО, 2020.00 в закуп медуслуг ФСМС
+      // Из прямых взносов ФСМС (720.00): 720.00 в закуп медуслуг ФСМС (итого закуп = 2740.00)
+      const fMohOwn = Math.min(pMoh.val, prOwn.val);
+      const remMoh = Math.max(0, pMoh.val - fMohOwn);
+      const fMohAlo = Math.min(remMoh, prAlo.val);
+      const fMohServ = Math.max(0, remMoh - fMohAlo);
+      const fFsmsServ = pFsms.val;
+
+      links23 = [
+        { src: pMoh, dst: prServ, val: fMohServ },
+        { src: pMoh, dst: prAlo, val: fMohAlo },
+        { src: pMoh, dst: prOwn, val: fMohOwn },
+        { src: pFsms, dst: prServ, val: fFsmsServ }
+      ];
+    } else {
+      s2Nodes.forEach(pNode => {
+        s3Nodes.forEach(prNode => {
+          links23.push({ src: pNode, dst: prNode, val: pNode.val * prNode.share });
+        });
+      });
+    }
+
+    links23.forEach(lk => {
+      if (lk.val <= 0) return;
+      const sThick = lk.src.val > 0 ? (lk.val / lk.src.val) * lk.src.h : 0;
+      const tThick = lk.dst.val > 0 ? (lk.val / lk.dst.val) * lk.dst.h : 0;
+
+      const sy0 = lk.src.y + lk.src.outOffset;
+      const sy1 = sy0 + sThick;
+      lk.src.outOffset += sThick;
+
+      const ty0 = lk.dst.y + lk.dst.inOffset;
+      const ty1 = ty0 + tThick;
+      lk.dst.inOffset += tThick;
+
+      const gid = `hfg_23_${idx++}`;
+      defs += `<linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="${lk.src.x + lk.src.w}" y1="0" x2="${lk.dst.x}" y2="0">
+        <stop offset="0%" stop-color="${lk.src.color}" stop-opacity="0.52"/>
+        <stop offset="100%" stop-color="${lk.dst.color}" stop-opacity="0.58"/>
+      </linearGradient>`;
+
+      const pathD = buildRibbonPath(lk.src.x + lk.src.w, sy0, sy1, lk.dst.x, ty0, ty1);
+      const totSh = ((lk.val / safeTotal) * 100).toFixed(1);
+      ribbons += `<path d="${pathD}" fill="url(#${gid})" class="sankey-ribbon" data-src="${lk.src.id}" data-dst="${lk.dst.id}"
+        onmouseenter="hfHighlightRibbon(event, this, '${escAttr(lk.src.name[currentLang])} → ${escAttr(lk.dst.name[currentLang])}', '${fmtHealthMoney(lk.val, d)}', '${totSh}%', '${lk.dst.color}', '${escAttr(lk.dst.desc[currentLang])}', '${escAttr(lk.dst.legal[currentLang])}')"
+        onmousemove="hfMoveTooltip(event)" onmouseleave="hfResetHighlight()"></path>`;
+    });
+
+    defs += '</defs>';
+    ribbons += '</g>';
+
+    // Render Stage 1 Nodes
+    s1Nodes.forEach(n => {
+      const sh = ((n.val / safeTotal) * 100).toFixed(1);
+      const midY = n.y + n.h / 2;
+      const rStr = `${healthRates[n.id].toFixed(n.step < 0.5 ? 1 : 0)}${n.unit}`;
+      nodes += `<g onmouseenter="hfHighlightNode(event, '${n.id}', '${escAttr(n.name[currentLang])}', '${fmtHealthMoney(n.val, d)}', '${sh}%', '${rStr}', '${n.color}', '${escAttr(n.desc[currentLang])}', '${escAttr(n.legal[currentLang])}')"
+        onmousemove="hfMoveTooltip(event)" onmouseleave="hfResetHighlight()">
+        <rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="4" fill="${n.color}" stroke="#070d17" stroke-width="1.2" class="sankey-node-rect"/>
+        <text x="${n.x - 10}" y="${midY - 3}" text-anchor="end" fill="#f1f5f9" font-size="11.5" font-weight="700">${n.shortName[currentLang]}</text>
+        <text x="${n.x - 10}" y="${midY + 11}" text-anchor="end" fill="#94a3b8" font-size="10.5" class="mono-font">${fmtHealthMoney(n.val, d)} (${sh}%)</text>
+      </g>`;
+    });
+
+    // Render Stage 2 Nodes
+    s2Nodes.forEach(n => {
+      const sh = ((n.val / safeTotal) * 100).toFixed(1);
+      const midY = n.y + n.h / 2;
+      nodes += `<g onmouseenter="hfHighlightNode(event, '${n.id}', '${escAttr(n.name[currentLang])}', '${fmtHealthMoney(n.val, d)}', '${sh}%', 'Контур', '${n.color}', '${escAttr(n.desc[currentLang])}', '${escAttr(n.legal[currentLang])}')"
+        onmousemove="hfMoveTooltip(event)" onmouseleave="hfResetHighlight()">
+        <rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="5" fill="${n.color}" stroke="#070d17" stroke-width="1.5" class="sankey-node-rect"/>
+        <rect x="${n.x - 110}" y="${midY - 21}" width="242" height="42" rx="8" fill="#0f172a" fill-opacity="0.95" stroke="${n.color}" stroke-opacity="0.7" stroke-width="1.2"/>
+        <text x="${n.x + 11}" y="${midY - 3}" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">${n.name[currentLang]}</text>
+        <text x="${n.x + 11}" y="${midY + 12}" text-anchor="middle" fill="${n.color}" font-size="10.5" font-weight="700" class="mono-font">${fmtHealthMoney(n.val, d)} • ${sh}%</text>
+      </g>`;
+    });
+
+    // Render Stage 3 Nodes
+    s3Nodes.forEach(n => {
+      const sh = (n.share * 100).toFixed(1);
+      const midY = n.y + n.h / 2;
+      nodes += `<g onmouseenter="hfHighlightNode(event, '${n.id}', '${escAttr(n.name[currentLang])}', '${fmtHealthMoney(n.val, d)}', '${sh}%', '${sh}%', '${n.color}', '${escAttr(n.desc[currentLang])}', '${escAttr(n.legal[currentLang])}')"
+        onmousemove="hfMoveTooltip(event)" onmouseleave="hfResetHighlight()">
+        <rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="4" fill="${n.color}" stroke="#070d17" stroke-width="1.2" class="sankey-node-rect"/>
+        <text x="${n.x + n.w + 10}" y="${midY - 3}" text-anchor="start" fill="#f1f5f9" font-size="11" font-weight="700">${n.name[currentLang]}</text>
+        <text x="${n.x + n.w + 10}" y="${midY + 11}" text-anchor="start" fill="#94a3b8" font-size="10" class="mono-font">${fmtHealthMoney(n.val, d)} (${sh}%)</text>
+      </g>`;
+    });
+
+    nodes += '</g>';
+    svg.innerHTML = defs + ribbons + nodes;
+  }
+
+  function buildRibbonPath(x0, y0Top, y0Bot, x1, y1Top, y1Bot) {
+    const xi = x0 + (x1 - x0) * 0.5;
+    return `M ${x0} ${y0Top} C ${xi} ${y0Top}, ${xi} ${y1Top}, ${x1} ${y1Top} L ${x1} ${y1Bot} C ${xi} ${y1Bot}, ${xi} ${y0Bot}, ${x0} ${y0Bot} Z`;
+  }
+
+  function escAttr(str) {
+    return String(str).replace(/'/g, "\\'").replace(/"/g, '&quot;');
+  }
+
+  function hfHighlightNode(e, id, title, amount, share, badge, color, desc, legal) {
+    document.querySelectorAll('#healthSankeySvg .sankey-ribbon').forEach(r => {
+      r.style.opacity = (r.dataset.src === id || r.dataset.dst === id) ? '1' : '0.16';
+    });
+    hfShowTooltip(e, title, amount, share, badge, color, desc, legal);
+  }
+
+  function hfHighlightRibbon(e, el, title, amount, share, color, desc, legal) {
+    document.querySelectorAll('#healthSankeySvg .sankey-ribbon').forEach(r => {
+      r.style.opacity = (r === el) ? '1' : '0.18';
+    });
+    hfShowTooltip(e, title, amount, share, share, color, desc, legal);
+  }
+
+  function hfResetHighlight() {
+    document.querySelectorAll('#healthSankeySvg .sankey-ribbon').forEach(r => {
+      r.style.opacity = '1';
+    });
+    document.getElementById('healthFlowTooltip').classList.add('hidden');
+  }
+
+  function hfShowTooltip(e, title, amount, share, badge, color, desc, legal) {
+    const tt = document.getElementById('healthFlowTooltip');
+    document.getElementById('hft-dot').style.backgroundColor = color;
+    document.getElementById('hft-title').textContent = title;
+    document.getElementById('hft-badge').textContent = badge;
+    document.getElementById('hft-metrics').innerHTML = `
+      <div><div class="text-slate-400 text-[10px]">${currentLang === 'ru' ? 'Объём потока' : 'Flow Volume'}</div><div class="text-white font-bold">${amount}</div></div>
+      <div><div class="text-slate-400 text-[10px]">${currentLang === 'ru' ? 'Доля контура' : 'Contour Share'}</div><div class="font-bold" style="color:${color}">${share}</div></div>
+    `;
+    document.getElementById('hft-desc').textContent = desc;
+    document.getElementById('hft-legal').textContent = legal;
+    tt.classList.remove('hidden');
+    hfMoveTooltip(e);
+  }
+
+  function hfMoveTooltip(e) {
+    const tt = document.getElementById('healthFlowTooltip');
+    if (tt.classList.contains('hidden')) return;
+    const rect = tt.getBoundingClientRect();
+    let left = e.clientX + 16;
+    let top = e.clientY + 16;
+    if (left + rect.width > window.innerWidth - 12) left = e.clientX - rect.width - 16;
+    if (top + rect.height > window.innerHeight - 12) top = e.clientY - rect.height - 16;
+    tt.style.left = `${Math.max(10, left)}px`;
+    tt.style.top = `${Math.max(10, top)}px`;
+  }
+
+  // ==================== ЛОГОТИП, ЯЗЫК И НАВИГАЦИЯ ====================
+  const LOGO_KEY = 'almau_gsb_prem_logo_v1';
+  function initLogo() {
+    const saved = localStorage.getItem(LOGO_KEY);
+    if (saved) document.getElementById('gsbLogoImg').src = saved;
+  }
+  function onLogoLoad() {
+    document.getElementById('gsbLogoImg').style.display = 'block';
+    document.getElementById('gsbLogoPlaceholder').style.display = 'none';
+  }
+  function onLogoError() {
+    document.getElementById('gsbLogoImg').style.display = 'none';
+    document.getElementById('gsbLogoPlaceholder').style.display = 'flex';
+  }
+  function handleLogoUpload(e) {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      localStorage.setItem(LOGO_KEY, ev.target.result);
+      document.getElementById('gsbLogoImg').src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function setLang(lang) {
+    currentLang = lang;
+    document.documentElement.lang = lang;
+
+    document.getElementById('btn-lang-ru').className = lang === 'ru'
+      ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-white bg-[#0052ff] transition-all cursor-pointer'
+      : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition-all cursor-pointer';
+    document.getElementById('btn-lang-en').className = lang === 'en'
+      ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-white bg-[#0052ff] transition-all cursor-pointer'
+      : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition-all cursor-pointer';
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (i18n[lang][key]) el.innerHTML = i18n[lang][key];
+    });
+
+    const hint = document.getElementById('logo-upload-hint');
+    if (hint) hint.textContent = i18n[lang].logo_hint;
+
+    renderActorCard();
+    updateChoiceSim();
+    updatePPFSim();
+    updateMarketSim();
+    renderHealthSliders();
+    updateHealthFlows();
+    updateCaseSim();
+  }
+
+  function switchTab(id, btn) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => {
+      b.classList.remove('bg-[#0052ff]', 'text-white', 'shadow-lg');
+      b.classList.add('text-slate-400');
+    });
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('bg-[#0052ff]', 'text-white', 'shadow-lg');
+    btn.classList.remove('text-slate-400');
+
+    if (id === 'lens') initChoiceChart();
+    if (id === 'ppf') initPPFChart();
+    if (id === 'market') initMarketCharts();
+    if (id === 'flows') {
+      renderHealthSliders();
+      updateHealthFlows();
+    }
+    if (id === 'case') initCaseCharts();
+  }
+
+  // ==================== ОСТАЛЬНЫЕ СИМУЛЯТОРЫ ПРЕМОДУЛЯ ====================
+  function selectActor(key, btn) {
+    activeActorKey = key;
+    document.querySelectorAll('.actor-btn').forEach(b => {
+      b.classList.remove('bg-[#0052ff]', 'text-white', 'font-bold');
+      b.classList.add('bg-[#070d17]', 'border', 'border-slate-700', 'text-slate-300');
+    });
+    if (btn) {
+      btn.classList.remove('bg-[#070d17]', 'border', 'border-slate-700', 'text-slate-300');
+      btn.classList.add('bg-[#0052ff]', 'text-white', 'font-bold');
+    }
+    renderActorCard();
+  }
+
+  function renderActorCard() {
+    const data = actorMap[currentLang][activeActorKey];
+    document.getElementById('actor-src-val').innerText = data[0];
+    document.getElementById('actor-hlth-val').innerText = data[1];
+    document.getElementById('actor-desc-val').innerText = data[2];
+  }
+
+  let choiceChart = null;
+  function initChoiceChart() {
+    if (choiceChart) { updateChoiceSim(); return; }
+    const ctx = document.getElementById('choiceChartCanvas').getContext('2d');
+    choiceChart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        datasets: [
+          { label: 'Бюджетное ограничение', data: [], borderColor: '#0052ff', borderWidth: 2.5, pointRadius: 0, tension: 0 },
+          { label: 'Кривая безразличия', data: [], borderColor: '#00c853', borderWidth: 2.5, pointRadius: 0, tension: 0.25 },
+          { label: 'Оптимум выбора', data: [], backgroundColor: '#ff1744', borderColor: '#ffffff', borderWidth: 2, pointRadius: 7, showLine: false }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: false,
+        scales: {
+          x: { type: 'linear', position: 'bottom', min: 0, title: { display: true, text: 'Медицинская помощь (m, уп.)', color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.06)' }, ticks: { color: '#94a3b8' } },
+          y: { min: 0, title: { display: true, text: 'Другие блага (x, тыс. ₸)', color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.06)' }, ticks: { color: '#94a3b8' } }
+        },
+        plugins: { legend: { labels: { color: '#e2e8f0', font: { size: 11 } } } }
+      }
+    });
+    updateChoiceSim();
+  }
+
+  function updateChoiceSim() {
+    const Y = +document.getElementById('slider-Y').value;
+    const Pm = +document.getElementById('slider-Pm').value;
+    const a = +document.getElementById('slider-alpha').value / 100;
+
+    const unitKzt = currentLang === 'ru' ? ' тыс. ₸' : 'k ₸';
+    document.getElementById('lbl-Y').innerText = Y + unitKzt;
+    document.getElementById('lbl-Pm').innerText = Pm + unitKzt;
+    document.getElementById('lbl-alpha').innerText = Math.round(a * 100) + '%';
+
+    const M_max = Y / Pm;
+    const m_opt = (a * Y) / Pm;
+    const x_opt = (1 - a) * Y;
+
+    document.getElementById('choice-res-text').innerText = currentLang === 'ru'
+      ? `${m_opt.toFixed(1)} уп. помощи и ${x_opt.toFixed(1)} тыс. ₸ на другие блага`
+      : `${m_opt.toFixed(1)} care units & ${x_opt.toFixed(1)}k ₸ on other goods`;
+
+    if (!choiceChart) return;
+    choiceChart.data.datasets[0].label = currentLang === 'ru' ? 'Бюджетное ограничение' : 'Budget Constraint';
+    choiceChart.data.datasets[1].label = currentLang === 'ru' ? 'Кривая безразличия' : 'Indifference Curve';
+    choiceChart.data.datasets[2].label = currentLang === 'ru' ? 'Оптимум выбора' : 'Optimal Choice';
+    choiceChart.options.scales.x.title.text = currentLang === 'ru' ? 'Медицинская помощь (m, уп.)' : 'Medical Care (m, units)';
+    choiceChart.options.scales.y.title.text = currentLang === 'ru' ? 'Другие блага (x, тыс. ₸)' : 'Other Goods (x, thousand ₸)';
+
+    const xMaxBound = Math.max(10, Math.ceil(M_max * 1.35));
+    const yMaxBound = Math.ceil(Y * 1.35);
+    choiceChart.options.scales.x.max = xMaxBound;
+    choiceChart.options.scales.y.max = yMaxBound;
+    choiceChart.data.datasets[0].data = [{ x: 0, y: Y }, { x: M_max, y: 0 }];
+
+    const U = Math.pow(m_opt, a) * Math.pow(x_opt, 1 - a);
+    const mStart = Math.max(M_max * 0.04, Math.pow(U / Math.pow(yMaxBound * 0.98, 1 - a), 1 / a));
+    const mEnd = xMaxBound * 0.98;
+    const indiffData = [];
+    for (let i = 0; i <= 90; i++) {
+      const m = mStart + ((mEnd - mStart) * i) / 90;
+      const x = Math.pow(U / Math.pow(m, a), 1 / (1 - a));
+      if (isFinite(x) && x >= 0 && x <= yMaxBound) indiffData.push({ x: m, y: x });
+    }
+    choiceChart.data.datasets[1].data = indiffData;
+    choiceChart.data.datasets[2].data = [{ x: m_opt, y: x_opt }];
+    choiceChart.update('none');
+  }
+
+  let ppfChart = null;
+  function initPPFChart() {
+    if (ppfChart) { updatePPFSim(); return; }
+    const ctx = document.getElementById('ppfChartCanvas').getContext('2d');
+    ppfChart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        datasets: [
+          { label: 'Граница PPF', data: [], borderColor: '#0052ff', borderWidth: 2.5, fill: true, backgroundColor: 'rgba(0, 82, 255, 0.12)', pointRadius: 0, tension: 0 },
+          { label: 'Текущий выбор', data: [], backgroundColor: '#ff1744', borderColor: '#ffffff', borderWidth: 2, pointRadius: 7, showLine: false }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: false,
+        scales: {
+          x: { type: 'linear', position: 'bottom', min: 0, max: 190, title: { display: true, text: 'Профилактика (X, ед.)', color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.06)' }, ticks: { color: '#94a3b8' } },
+          y: { min: 0, max: 190, title: { display: true, text: 'Лечение (Y, ед.)', color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.06)' }, ticks: { color: '#94a3b8' } }
+        },
+        plugins: { legend: { labels: { color: '#e2e8f0', font: { size: 11 } } } }
+      }
+    });
+    updatePPFSim();
+  }
+
+  function updatePPFSim() {
+    const B = +document.getElementById('slider-ppf-B').value;
+    const T = +document.getElementById('slider-ppf-T').value;
+    const S = +document.getElementById('slider-ppf-S').value / 100;
+
+    document.getElementById('lbl-ppf-B').innerText = B + (currentLang === 'ru' ? ' ед.' : ' u.');
+    document.getElementById('lbl-ppf-T').innerText = T.toFixed(2);
+    document.getElementById('lbl-ppf-S').innerText = Math.round(S * 100) + '%';
+
+    const K = B * T;
+    const X_val = K * S;
+    const Y_val = Math.sqrt(Math.max(0, K * K - X_val * X_val));
+    const X2 = Math.min(K, X_val + 5);
+    const Y2 = Math.sqrt(Math.max(0, K * K - X2 * X2));
+    const MRT = Y_val - Y2;
+
+    document.getElementById('ppf-out-x').innerText = X_val.toFixed(1);
+    document.getElementById('ppf-out-y').innerText = Y_val.toFixed(1);
+    document.getElementById('ppf-out-mrt').innerText = MRT.toFixed(1);
+    document.getElementById('ppf-interp-text').innerText = currentLang === 'ru'
+      ? `Добавление 5 единиц профилактики в этой точке вытесняет примерно ${MRT.toFixed(1)} ед. лечебной мощности.`
+      : `Adding 5 units of prevention at this point displaces approximately ${MRT.toFixed(1)} units of curative capacity.`;
+
+    if (!ppfChart) return;
+    ppfChart.data.datasets[0].label = currentLang === 'ru' ? 'Граница PPF' : 'PPF Frontier';
+    ppfChart.data.datasets[1].label = currentLang === 'ru' ? 'Текущий выбор' : 'Current Choice';
+    ppfChart.options.scales.x.title.text = currentLang === 'ru' ? 'Профилактика (X, ед.)' : 'Prevention (X, units)';
+    ppfChart.options.scales.y.title.text = currentLang === 'ru' ? 'Лечение (Y, ед.)' : 'Treatment (Y, units)';
+
+    const ppfData = [];
+    for (let i = 0; i <= 90; i++) {
+      const theta = (Math.PI / 2) * (1 - i / 90);
+      ppfData.push({ x: K * Math.cos(theta), y: K * Math.sin(theta) });
+    }
+    ppfChart.data.datasets[0].data = ppfData;
+    ppfChart.data.datasets[1].data = [{ x: X_val, y: Y_val }];
+    ppfChart.update('none');
+  }
+
+  let funnelChart = null;
+  function initMarketCharts() {
+    if (funnelChart) { updateMarketSim(); return; }
+    const ctx = document.getElementById('funnelChartCanvas').getContext('2d');
+    funnelChart = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['Потребность', 'Распознанная', 'Спрос', 'Помощь'],
+        datasets: [{ data: [], backgroundColor: ['#ff1744', '#f59e0b', '#0052ff', '#00c853'], borderRadius: 6 }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: { grid: { color: 'rgba(255,255,255,0.06)' }, ticks: { color: '#94a3b8' } },
+          x: { grid: { display: false }, ticks: { color: '#e2e8f0', font: { size: 11 } } }
+        }
+      }
+    });
+    updateMarketSim();
+  }
+
+  function updateMarketSim() {
+    const pop = +document.getElementById('slider-pop').value * 1000;
+    const pr = +document.getElementById('slider-prev').value / 100;
+    const aw = +document.getElementById('slider-aware').value / 100;
+    const cov = +document.getElementById('slider-cov').value / 100;
+    const cp = +document.getElementById('slider-copay').value / 100;
+    const cap = +document.getElementById('slider-cap').value * 1000;
+
+    const unitK = currentLang === 'ru' ? ' тыс.' : 'k';
+    document.getElementById('lbl-pop').innerText = (pop / 1000) + unitK;
+    document.getElementById('lbl-prev').innerText = Math.round(pr * 100) + '%';
+    document.getElementById('lbl-aware').innerText = Math.round(aw * 100) + '%';
+    document.getElementById('lbl-cov').innerText = Math.round(cov * 100) + '%';
+    document.getElementById('lbl-copay').innerText = Math.round(cp * 100) + '%';
+    document.getElementById('lbl-cap').innerText = (cap / 1000) + unitK;
+
+    const need = pop * pr;
+    const recognized = need * aw;
+    const demand = recognized * cov * (1 - 0.65 * cp);
+    const served = Math.min(demand, cap);
+
+    const locale = currentLang === 'ru' ? 'ru-RU' : 'en-US';
+    document.getElementById('res-unmet').innerText = Math.round(need - served).toLocaleString(locale);
+    document.getElementById('res-gap').innerText = Math.round(Math.max(0, demand - cap)).toLocaleString(locale);
+
+    if (funnelChart) {
+      funnelChart.data.labels = currentLang === 'ru'
+        ? ['Потребность', 'Распознанная', 'Спрос', 'Помощь']
+        : ['Need', 'Recognized', 'Demand', 'Delivered'];
+      funnelChart.data.datasets[0].data = [need, recognized, demand, served];
+      funnelChart.update('none');
+    }
+
+    const pct = need ? (served / need) * 100 : 0;
+    const svg = document.getElementById('gaugeSvg');
+    const rad = (pct / 100) * Math.PI;
+    const gx = 100 - 60 * Math.cos(rad);
+    const gy = 95 - 60 * Math.sin(rad);
+    const gaugeLabel = currentLang === 'ru' ? `${pct.toFixed(0)}% охват` : `${pct.toFixed(0)}% met`;
+
+    svg.innerHTML = `
+      <path d="M 40 95 A 60 60 0 0 1 160 95" fill="none" stroke="#2d3748" stroke-width="12" stroke-linecap="round"/>
+      <path d="M 40 95 A 60 60 0 0 1 ${gx.toFixed(1)} ${gy.toFixed(1)}" fill="none" stroke="${pct > 50 ? '#00c853' : '#ff1744'}" stroke-width="12" stroke-linecap="round"/>
+      <circle cx="100" cy="95" r="5" fill="#fff"/>
+      <text x="100" y="115" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle">${gaugeLabel}</text>
+    `;
+  }
+
+  let casePie = null, caseBar = null;
+  function initCaseCharts() {
+    if (casePie && caseBar) { updateCaseSim(); return; }
+    const ctx1 = document.getElementById('casePieCanvas').getContext('2d');
+    casePie = new Chart(ctx1, {
+      type: 'pie',
+      data: {
+        labels: ['Профилактика', 'ПМСП', 'Стационар'],
+        datasets: [{ data: [30, 40, 30], backgroundColor: ['#0052ff', '#00c853', '#f59e0b'], borderColor: '#0f172a', borderWidth: 2 }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: false,
+        plugins: { legend: { position: 'bottom', labels: { color: '#e2e8f0', font: { size: 11 } } } }
+      }
+    });
+
+    const ctx2 = document.getElementById('caseBarCanvas').getContext('2d');
+    caseBar = new Chart(ctx2, {
+      type: 'bar',
+      data: {
+        labels: ['Здоровье', 'Справедливость', 'Видимость'],
+        datasets: [{ data: [103.5, 96.0, 98.0], backgroundColor: ['#0052ff', '#00c853', '#f59e0b'], borderRadius: 6 }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: { min: 0, max: 155, grid: { color: 'rgba(255,255,255,0.06)' }, ticks: { color: '#94a3b8' } },
+          x: { grid: { display: false }, ticks: { color: '#e2e8f0', font: { size: 11 } } }
+        }
+      }
+    });
+    updateCaseSim();
+  }
+
+  function updateCaseSim(changed) {
+    const ids = ['a', 'b', 'c'];
+    let v = ids.map(id => +document.getElementById('slider-c-' + id).value);
+
+    if (changed) {
+      const i = ids.indexOf(changed);
+      const others = ids.filter(id => id !== changed);
+      const rem = 100 - v[i];
+      const sum = others.reduce((s, id) => s + +document.getElementById('slider-c-' + id).value, 0);
+      if (sum === 0) {
+        document.getElementById('slider-c-' + others[0]).value = Math.round(rem / 2);
+        document.getElementById('slider-c-' + others[1]).value = rem - Math.round(rem / 2);
+      } else {
+        document.getElementById('slider-c-' + others[0]).value = Math.round((rem * +document.getElementById('slider-c-' + others[0]).value) / sum);
+        document.getElementById('slider-c-' + others[1]).value = rem - +document.getElementById('slider-c-' + others[0]).value;
+      }
+      v = ids.map(id => +document.getElementById('slider-c-' + id).value);
+    }
+
+    ids.forEach((id, i) => document.getElementById('lbl-c-' + id).innerText = v[i] + '%');
+
+    const health = +(1.25 * v[0] + 1.05 * v[1] + 0.80 * v[2]).toFixed(1);
+    const equity = +(0.85 * v[0] + 1.35 * v[1] + 0.55 * v[2]).toFixed(1);
+    const visible = +(0.70 * v[0] + 0.80 * v[1] + 1.50 * v[2]).toFixed(1);
+
+    if (casePie && caseBar) {
+      casePie.data.labels = currentLang === 'ru'
+        ? ['Профилактика', 'ПМСП', 'Стационар']
+        : ['Prevention', 'Primary Care', 'Hospital'];
+      casePie.data.datasets[0].data = v;
+      casePie.update('none');
+
+      caseBar.data.labels = currentLang === 'ru'
+        ? ['Здоровье', 'Справедливость', 'Видимость']
+        : ['Health Impact', 'Equity', 'Visibility'];
+      caseBar.data.datasets[0].data = [health, equity, visible];
+      caseBar.update('none');
+    }
+  }
+
+  // Инициализация
+  initLogo();
+  initHealthRates();
+</script>
+</body>
+</html>
