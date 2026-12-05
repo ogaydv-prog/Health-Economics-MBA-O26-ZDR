@@ -94,7 +94,7 @@
             box-shadow: 0 6px 16px rgba(0, 51, 141, 0.22);
         }
 
-        /* ==================== ВСЕ 7 КАРТОЧЕК В ОДИН РЯД ПО ЦЕНТРУ СТРАНИЦЫ ==================== */
+        /* ==================== ДЕСКТОП: ВСЕ 7 КАРТОЧЕК В ОДИН РЯД ПО ЦЕНТРУ ==================== */
         .cards-stage {
             flex: 1;
             width: 100%;
@@ -135,7 +135,6 @@
                 box-shadow 0.28s ease;
         }
 
-        /* Единая высота ряда — ширина подстраивается ровно под реальные пропорции каждого PNG */
         .module-card img {
             display: block;
             height: clamp(175px, 17.5vw, 245px);
@@ -212,17 +211,22 @@
             background: #ffffff;
         }
 
-        /* ==================== МОБИЛЬНАЯ АДАПТАЦИЯ ==================== */
+        /* ==================== СМАРТФОН: ЛОГОТИП ПО ЦЕНТРУ, 2 КАРТОЧКИ В РЯД, 7-Я ПОСЕРЕДИНЕ ==================== */
         @media (max-width: 960px) {
+            body {
+                padding: 14px 12px 10px;
+            }
+
             .header-container {
                 grid-template-columns: 1fr;
+                justify-items: center;
                 text-align: center;
                 gap: 10px;
             }
 
             .gsb-header-logo {
                 justify-self: center;
-                height: 46px;
+                height: 48px;
             }
 
             .back-btn {
@@ -230,12 +234,21 @@
             }
 
             .cards-row {
-                flex-wrap: wrap;
+                display: grid;
+                grid-template-columns: repeat(2, auto);
+                justify-content: center;
+                justify-items: center;
                 gap: 14px;
             }
 
+            .cards-row .module-card:last-child {
+                grid-column: 1 / -1;
+                justify-self: center;
+            }
+
             .module-card img {
-                height: 210px;
+                height: clamp(190px, 52vw, 235px);
+                width: auto;
             }
         }
     </style>
