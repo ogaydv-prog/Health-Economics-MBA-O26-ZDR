@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тема 1. Экономические механизмы функционирования системы здравоохранения | Graduate School of Business AlmaU 2026</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #333333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 16px 24px 12px;
+            position: relative;
+        }
+
+        /* ==================== ШАПКА: ЛОГОТИП СЛЕВА, ТЕМА В ЦЕНТРЕ, НАЗАД СПРАВА ==================== */
+        .header-container {
+            width: 100%;
+            max-width: 1380px;
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            gap: 18px;
+            padding-bottom: 14px;
+            position: relative;
+        }
+
+        .header-container::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(680px, 92%);
+            height: 1.5px;
+            background: #c3d1e6;
+        }
+
+        .gsb-header-logo {
+            height: 54px;
+            width: auto;
+            max-width: 220px;
+            object-fit: contain;
+            display: block;
+            justify-self: start;
+        }
+
+        .header-title-block {
+            text-align: center;
+            padding: 0 12px;
+        }
+
+        h1 {
+            font-size: clamp(16px, 1.45vw, 20px);
+            font-weight: 700;
+            color: #00338D;
+            line-height: 1.3;
+            letter-spacing: 0.3px;
+        }
+
+        .back-btn {
+            justify-self: end;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 9px 16px;
+            border-radius: 10px;
+            border: 1.5px solid #00338D;
+            background: #f5f8ff;
+            color: #00338D;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+            white-space: nowrap;
+            transition: all 0.22s ease;
+            box-shadow: 0 2px 8px rgba(0, 51, 141, 0.08);
+        }
+
+        .back-btn:hover {
+            background: #00338D;
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 51, 141, 0.22);
+        }
+
+        /* ==================== ВСЕ 7 КАРТОЧЕК В ОДИН РЯД ПО ЦЕНТРУ СТРАНИЦЫ ==================== */
+        .cards-stage {
+            flex: 1;
+            width: 100%;
+            max-width: 1440px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 0;
+        }
+
+        .cards-row {
+            display: flex;
+            flex-wrap: nowrap;
+            justify-content: center;
+            align-items: center;
+            gap: clamp(10px, 1.15vw, 18px);
+            width: 100%;
+        }
+
+        /* Рамка плотно обжимает каждую карточку строго по размеру её рисунка */
+        .module-card {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 1 auto;
+            text-decoration: none;
+            background: #ffffff;
+            border: 2px solid #b58963;
+            border-radius: 14px;
+            padding: 0;
+            line-height: 0;
+            overflow: hidden;
+            box-shadow: 0 5px 14px rgba(139, 94, 52, 0.12);
+            cursor: pointer;
+            transition:
+                transform 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+                border-color 0.25s ease,
+                box-shadow 0.28s ease;
+        }
+
+        /* Единая высота ряда — ширина подстраивается ровно под реальные пропорции каждого PNG */
+        .module-card img {
+            display: block;
+            height: clamp(175px, 17.5vw, 245px);
+            width: auto;
+            border-radius: 12px;
+            transition: transform 0.28s ease, filter 0.28s ease;
+        }
+
+        .module-card:hover {
+            transform: translateY(-8px) scale(1.05);
+            border-color: #9c6b3f;
+            box-shadow:
+                0 16px 32px rgba(139, 94, 52, 0.28),
+                0 0 0 3.5px rgba(181, 137, 99, 0.32);
+            z-index: 5;
+        }
+
+        .module-card:hover img {
+            filter: brightness(1.03) contrast(1.02);
+        }
+
+        /* ==================== ПОДВАЛ ==================== */
+        footer {
+            font-size: 11.5px;
+            color: #b8c0cc;
+            padding-top: 8px;
+            padding-bottom: 4px;
+            text-align: center;
+            line-height: 1.35;
+            width: 100%;
+            letter-spacing: 0.3px;
+        }
+
+        /* ==================== ПОЛНОЭКРАННЫЙ ПРОСМОТРЩИК ==================== */
+        .course-viewer {
+            position: fixed;
+            inset: 0;
+            background: #ffffff;
+            z-index: 9999;
+            display: none;
+        }
+
+        .course-viewer.open {
+            display: block;
+        }
+
+        .viewer-back-btn {
+            position: fixed;
+            top: 12px;
+            right: 16px;
+            padding: 8px 14px;
+            border-radius: 10px;
+            border: 1.5px solid #00338D;
+            background: rgba(255, 255, 255, 0.94);
+            color: #00338D;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            z-index: 10000;
+            box-shadow: 0 4px 12px rgba(0, 51, 141, 0.16);
+            transition: all 0.2s ease;
+        }
+
+        .viewer-back-btn:hover {
+            background: #00338D;
+            color: #ffffff;
+        }
+
+        .viewer-frame {
+            width: 100%;
+            height: 100vh;
+            border: none;
+            display: block;
+            background: #ffffff;
+        }
+
+        /* ==================== МОБИЛЬНАЯ АДАПТАЦИЯ ==================== */
+        @media (max-width: 960px) {
+            .header-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 10px;
+            }
+
+            .gsb-header-logo {
+                justify-self: center;
+                height: 46px;
+            }
+
+            .back-btn {
+                justify-self: center;
+            }
+
+            .cards-row {
+                flex-wrap: wrap;
+                gap: 14px;
+            }
+
+            .module-card img {
+                height: 210px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header-container">
+        <img src="gsb.png" alt="Graduate School of Business AlmaU" class="gsb-header-logo">
+
+        <div class="header-title-block">
+            <h1>Тема 1. Экономические механизмы функционирования системы здравоохранения и healthcare-рынков</h1>
+        </div>
+
+        <a href="index.html" class="back-btn" title="Вернуться на главную страницу">← Назад</a>
+    </header>
+
+    <main class="cards-stage">
+        <div class="cards-row">
+            <a href="pre-modul-pro-1.html" class="module-card" title="Пре-модуль" onclick="openModule(event, this)">
+                <img src="pic-pre-module.png" alt="Пре-модуль">
+            </a>
+
+            <a href="lecture1-he.html" class="module-card" title="Лекция 1" onclick="openModule(event, this)">
+                <img src="pic-lecture1.png" alt="Лекция 1">
+            </a>
+
+            <a href="sim-health-production.html" class="module-card" title="Симулятор: Функция производства здоровья" onclick="openModule(event, this)">
+                <img src="pic-sim-hpf.png" alt="Симулятор: Функция производства здоровья">
+            </a>
+
+            <a href="sim-ef-eq-he1.html" class="module-card" title="Симулятор: Эффективность и справедливость" onclick="openModule(event, this)">
+                <img src="pic-sim-ef-eq.png" alt="Симулятор: Эффективность и справедливость">
+            </a>
+
+            <a href="sim-financing-architecture.html" class="module-card" title="Симулятор: Архитектура финансирования" onclick="openModule(event, this)">
+                <img src="pic-sim-af.png" alt="Симулятор: Архитектура финансирования">
+            </a>
+
+            <a href="who-report-2023.html" class="module-card" title="Отчёт ВОЗ 2023" onclick="openModule(event, this)">
+                <img src="pic-who.png" alt="Отчёт ВОЗ 2023">
+            </a>
+
+            <a href="https://drive.google.com/file/d/1VZ8lLlynaMA7URrB5VrtaGnb-5lPuM8f/view?usp=sharing"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="module-card"
+               title="Материалы для чтения (PDF)">
+                <img src="pic-reading1.png" alt="Материалы для чтения">
+            </a>
+        </div>
+    </main>
+
+    <footer>
+        <p>Graduate School of Business | MBA-O26-ZDR | AlmaU 2026</p>
+    </footer>
+
+    <div id="courseViewer" class="course-viewer" aria-hidden="true">
+        <button type="button" class="viewer-back-btn" onclick="closeModule()" title="Вернуться к Теме 1">← К Теме 1</button>
+        <iframe id="viewerFrame" class="viewer-frame" src="about:blank" title="Учебный модуль"></iframe>
+    </div>
+
+    <script>
+        function openModule(e, link) {
+            e.preventDefault();
+            const url = link.getAttribute('href');
+            if (!url || url === '#') return;
+
+            document.getElementById('viewerFrame').src = url;
+            document.getElementById('courseViewer').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModule() {
+            document.getElementById('courseViewer').classList.remove('open');
+            document.getElementById('viewerFrame').src = 'about:blank';
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModule();
+            }
+        });
+    </script>
+
+</body>
+</html>
