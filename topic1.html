@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Тема 1. Экономические механизмы функционирования системы здравоохранения | Graduate School of Business AlmaU 2026</title>
+    <title>Тема 1. Экономические механизмы функционирования системы здравоохранения и healthcare-рынков | Graduate School of Business AlmaU 2026</title>
     <style>
         * {
             box-sizing: border-box;
@@ -19,18 +19,17 @@
             flex-direction: column;
             align-items: center;
             min-height: 100vh;
-            padding: 16px 24px 12px;
+            padding: 16px 28px 12px;
             position: relative;
         }
 
-        /* ==================== ШАПКА: ЛОГОТИП СЛЕВА, ТЕМА В ЦЕНТРЕ, НАЗАД СПРАВА ==================== */
+        /* ==================== ШАПКА: РАЗВЕДЕНА ПО КРАЯМ ЭКРАНА ==================== */
         .header-container {
             width: 100%;
-            max-width: 1380px;
             display: grid;
-            grid-template-columns: auto 1fr auto;
+            grid-template-columns: 180px 1fr 180px;
             align-items: center;
-            gap: 18px;
+            gap: 16px;
             padding-bottom: 14px;
             position: relative;
         }
@@ -41,15 +40,15 @@
             bottom: 0;
             left: 50%;
             transform: translateX(-50%);
-            width: min(680px, 92%);
+            width: min(740px, 85%);
             height: 1.5px;
             background: #c3d1e6;
         }
 
         .gsb-header-logo {
-            height: 54px;
+            height: 68px;
             width: auto;
-            max-width: 220px;
+            max-width: 180px;
             object-fit: contain;
             display: block;
             justify-self: start;
@@ -57,14 +56,14 @@
 
         .header-title-block {
             text-align: center;
-            padding: 0 12px;
+            padding: 0 10px;
         }
 
         h1 {
-            font-size: clamp(16px, 1.45vw, 20px);
+            font-size: clamp(16px, 1.45vw, 21px);
             font-weight: 700;
             color: #00338D;
-            line-height: 1.3;
+            line-height: 1.35;
             letter-spacing: 0.3px;
         }
 
@@ -72,33 +71,32 @@
             justify-self: end;
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            padding: 9px 16px;
-            border-radius: 10px;
+            gap: 5px;
+            padding: 6px 12px;
+            border-radius: 8px;
             border: 1.5px solid #00338D;
             background: #f5f8ff;
             color: #00338D;
             text-decoration: none;
-            font-size: 13px;
+            font-size: 12px;
             font-weight: 700;
             letter-spacing: 0.2px;
             white-space: nowrap;
             transition: all 0.22s ease;
-            box-shadow: 0 2px 8px rgba(0, 51, 141, 0.08);
+            box-shadow: 0 2px 6px rgba(0, 51, 141, 0.08);
         }
 
         .back-btn:hover {
             background: #00338D;
             color: #ffffff;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 16px rgba(0, 51, 141, 0.22);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 51, 141, 0.22);
         }
 
-        /* ==================== ДЕСКТОП: ВСЕ 7 КАРТОЧЕК В ОДИН РЯД ПО ЦЕНТРУ ==================== */
+        /* ==================== 7 КАРТОЧЕК В ОДИН РЯД ПО ВСЕМУ ЭКРАНУ ==================== */
         .cards-stage {
             flex: 1;
             width: 100%;
-            max-width: 1440px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -108,26 +106,25 @@
         .cards-row {
             display: flex;
             flex-wrap: nowrap;
-            justify-content: center;
+            justify-content: space-between;
             align-items: center;
-            gap: clamp(10px, 1.15vw, 18px);
+            gap: clamp(12px, 1.4vw, 22px);
             width: 100%;
         }
 
-        /* Рамка плотно обжимает каждую карточку строго по размеру её рисунка */
+        /* Коричневая рамка с радиусом 10px и лёгким scale картинки внутри, чтобы убрать белые поля PNG */
         .module-card {
-            display: inline-flex;
+            flex: 1 1 0;
+            min-width: 0;
+            display: flex;
             align-items: center;
             justify-content: center;
-            flex: 0 1 auto;
             text-decoration: none;
             background: #ffffff;
-            border: 2px solid #b58963;
-            border-radius: 14px;
-            padding: 0;
-            line-height: 0;
+            border: 2.5px solid #9c6b3f;
+            border-radius: 10px;
             overflow: hidden;
-            box-shadow: 0 5px 14px rgba(139, 94, 52, 0.12);
+            box-shadow: 0 6px 16px rgba(139, 94, 52, 0.16);
             cursor: pointer;
             transition:
                 transform 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275),
@@ -137,22 +134,25 @@
 
         .module-card img {
             display: block;
-            height: clamp(175px, 17.5vw, 245px);
-            width: auto;
-            border-radius: 12px;
+            width: 100%;
+            height: auto;
+            max-height: 410px;
+            object-fit: cover;
+            transform: scale(1.035);
             transition: transform 0.28s ease, filter 0.28s ease;
         }
 
         .module-card:hover {
-            transform: translateY(-8px) scale(1.05);
-            border-color: #9c6b3f;
+            transform: translateY(-9px) scale(1.055);
+            border-color: #7c4d25;
             box-shadow:
-                0 16px 32px rgba(139, 94, 52, 0.28),
-                0 0 0 3.5px rgba(181, 137, 99, 0.32);
+                0 18px 34px rgba(124, 77, 37, 0.32),
+                0 0 0 3.5px rgba(181, 137, 99, 0.35);
             z-index: 5;
         }
 
         .module-card:hover img {
+            transform: scale(1.05);
             filter: brightness(1.03) contrast(1.02);
         }
 
@@ -185,12 +185,12 @@
             position: fixed;
             top: 12px;
             right: 16px;
-            padding: 8px 14px;
-            border-radius: 10px;
+            padding: 7px 13px;
+            border-radius: 8px;
             border: 1.5px solid #00338D;
             background: rgba(255, 255, 255, 0.94);
             color: #00338D;
-            font-size: 12.5px;
+            font-size: 12px;
             font-weight: 700;
             cursor: pointer;
             z-index: 10000;
@@ -214,7 +214,7 @@
         /* ==================== СМАРТФОН: ЛОГОТИП ПО ЦЕНТРУ, 2 КАРТОЧКИ В РЯД, 7-Я ПОСЕРЕДИНЕ ==================== */
         @media (max-width: 960px) {
             body {
-                padding: 14px 12px 10px;
+                padding: 14px 14px 10px;
             }
 
             .header-container {
@@ -226,7 +226,7 @@
 
             .gsb-header-logo {
                 justify-self: center;
-                height: 48px;
+                height: 54px;
             }
 
             .back-btn {
@@ -235,20 +235,19 @@
 
             .cards-row {
                 display: grid;
-                grid-template-columns: repeat(2, auto);
+                grid-template-columns: repeat(2, minmax(0, 180px));
                 justify-content: center;
-                justify-items: center;
                 gap: 14px;
             }
 
             .cards-row .module-card:last-child {
                 grid-column: 1 / -1;
+                max-width: 180px;
                 justify-self: center;
             }
 
             .module-card img {
-                height: clamp(190px, 52vw, 235px);
-                width: auto;
+                max-height: none;
             }
         }
     </style>
@@ -259,7 +258,10 @@
         <img src="gsb.png" alt="Graduate School of Business AlmaU" class="gsb-header-logo">
 
         <div class="header-title-block">
-            <h1>Тема 1. Экономические механизмы функционирования системы здравоохранения и healthcare-рынков</h1>
+            <h1>
+                Тема 1. Экономические механизмы функционирования<br>
+                системы здравоохранения и healthcare-рынков
+            </h1>
         </div>
 
         <a href="index.html" class="back-btn" title="Вернуться на главную страницу">← Назад</a>
