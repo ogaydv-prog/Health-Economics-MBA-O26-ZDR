@@ -26,7 +26,7 @@
         /* ==================== ШАПКА: ЛОГОТИП СЛЕВА, ТЕМА В ЦЕНТРЕ, НАЗАД СПРАВА ==================== */
         .header-container {
             width: 100%;
-            max-width: 1260px;
+            max-width: 1280px;
             display: grid;
             grid-template-columns: 160px 1fr 160px;
             align-items: center;
@@ -42,6 +42,7 @@
             justify-self: start;
         }
 
+        /* Блок заголовка по ширине самого текста, линия строго равна ширине текста */
         .header-title-block {
             justify-self: center;
             width: fit-content;
@@ -101,7 +102,7 @@
         .cards-stage {
             flex: 1;
             width: 100%;
-            max-width: 1200px;
+            max-width: 1280px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -109,23 +110,26 @@
         }
 
         .cards-row {
-            display: grid;
-            grid-template-columns: repeat(6, minmax(0, 178px));
+            display: flex;
+            flex-wrap: nowrap;
             justify-content: center;
             align-items: center;
             gap: clamp(12px, 1.3vw, 18px);
             width: 100%;
         }
 
-        /* Пропорции 221/293 как на главной и тонкая серая рамка без обрезки краёв */
+        /* Рамка строго по размеру самой картинки, без сжатия и без зазоров */
         .module-card {
-            display: block;
-            width: 100%;
-            aspect-ratio: 221 / 293;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 1 auto;
+            width: fit-content;
+            height: auto;
             text-decoration: none;
             background: #ffffff;
             border: 1.5px solid #cbd5e1;
-            border-radius: 13px;
+            border-radius: 12px;
             padding: 0;
             overflow: hidden;
             line-height: 0;
@@ -139,18 +143,19 @@
 
         .module-card img {
             display: block;
-            width: 100%;
-            height: 100%;
-            object-fit: fill;
+            height: clamp(185px, 17.5vw, 245px);
+            width: auto;
+            max-width: 100%;
+            border-radius: 10.5px;
             transition: filter 0.28s ease;
         }
 
         .module-card:hover {
-            transform: translateY(-7px) scale(1.045);
+            transform: translateY(-6px) scale(1.035);
             border-color: #94a3b8;
             box-shadow:
-                0 14px 28px rgba(15, 23, 42, 0.16),
-                0 0 0 3px rgba(148, 163, 184, 0.25);
+                0 12px 24px rgba(15, 23, 42, 0.15),
+                0 0 0 3px rgba(148, 163, 184, 0.22);
             z-index: 5;
         }
 
@@ -240,8 +245,16 @@
             }
 
             .cards-row {
-                grid-template-columns: repeat(2, minmax(0, 175px));
+                display: grid;
+                grid-template-columns: repeat(2, auto);
+                justify-content: center;
+                justify-items: center;
                 gap: 14px;
+            }
+
+            .module-card img {
+                height: clamp(165px, 42vw, 210px);
+                width: auto;
             }
         }
     </style>
