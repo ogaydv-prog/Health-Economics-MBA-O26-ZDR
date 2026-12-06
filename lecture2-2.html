@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MBA: Экономика здравоохранения — Тема 2 • Аналитический ридер</title>
+    <!-- Подключение Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Подключение Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Подключение Google Fonts: Inter и JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        neonBg: '#101216',
+                        neonCard: '#181b22',
+                        neonBorder: '#2a303d',
+                        vividRed: '#ff1e42',
+                        vividGreen: '#00e676',
+                        vividBlue: '#2979ff',
+                        vividCyan: '#00e5ff',
+                        vividAmber: '#ffab00',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #101216;
+            color: #f1f5f9;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        .tab-panel {
+            display: none;
+            animation: fadeInSlide 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .tab-panel.active {
+            display: block;
+        }
+        @keyframes fadeInSlide {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .chart-container {
+            position: relative;
+            height: 340px;
+            width: 100%;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #101216; }
+        ::-webkit-scrollbar-thumb { background: #2a303d; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #2979ff; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-vividBlue/30 selection:text-white">
+
+    <!-- Верхняя панель заголовка -->
+    <header class="border-b border-neonBorder bg-neonCard/90 backdrop-blur-md sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-1">
+                        <span class="px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider rounded-full bg-vividGreen/15 text-vividGreen border border-vividGreen/40">
+                            MBA • Материалы для чтения
+                        </span>
+                        <span class="px-2.5 py-0.5 text-xs font-medium rounded-full bg-vividBlue/15 text-vividBlue border border-vividBlue/40">
+                            Disease Control Priorities, 4th Edition: Country-Led Priority Setting for Health (World Bank, 2025)
+                        </span>
+                    </div>
+                    <h1 class="text-lg sm:text-xl lg:text-2xl font-bold text-white tracking-tight">
+                        От пакета медицинских гарантий к реальному бюджету и рынку поставщиков
+                    </h1>
+                </div>
+                <div class="text-xs text-slate-300 flex flex-wrap items-center gap-3">
+                    <span class="flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-vividBlue shadow-[0_0_8px_#2979ff]"></span> Архитектура UHC
+                    </span>
+                    <span class="flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-vividGreen shadow-[0_0_8px_#00e676]"></span> Бюджет и пулинг
+                    </span>
+                    <span class="flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-vividRed shadow-[0_0_8px_#ff1e42]"></span> Риски и частный рынок
+                    </span>
+                </div>
+            </div>
+
+            <!-- Навигация по 4 разделам -->
+            <nav class="mt-4 flex overflow-x-auto pb-1 gap-2" aria-label="Разделы материалов">
+                <button onclick="switchTab('r-tab1')" id="btn-r-tab1" class="tab-btn active whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 border border-vividBlue bg-vividBlue/20 text-white shadow-[0_0_15px_rgba(41,121,255,0.25)]">
+                    1. Архитектура пакетов гарантий и Куб UHC
+                </button>
+                <button onclick="switchTab('r-tab2')" id="btn-r-tab2" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 border border-neonBorder bg-neonBg/70 text-slate-400 hover:text-white hover:border-slate-500">
+                    2. Фискальное пространство, кейс Казахстана и закупки
+                </button>
+                <button onclick="switchTab('r-tab3')" id="btn-r-tab3" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 border border-neonBorder bg-neonBg/70 text-slate-400 hover:text-white hover:border-slate-500">
+                    3. Частный сектор, стимулы и смешанные рынки
+                </button>
+                <button onclick="switchTab('r-tab4')" id="btn-r-tab4" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 border border-neonBorder bg-neonBg/70 text-slate-400 hover:text-white hover:border-slate-500">
+                    4. Словарь управленца и задачи к симуляторам
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- ===================================================================== -->
+        <!-- ВКЛАДКА 1: АРХИТЕКТУРА ПАКЕТОВ ГАРАНТИЙ И 3D-КУБ UHC -->
+        <!-- ===================================================================== -->
+        <section id="r-tab1" class="tab-panel active space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <!-- Левая колонка: Логика реформ и прогрессивный универсализм -->
+                <div class="lg:col-span-6 bg-neonCard border border-neonBorder rounded-2xl p-5 sm:p-6 shadow-lg flex flex-col justify-between">
+                    <div>
+                        <div class="text-xs font-bold uppercase tracking-wider text-vividCyan mb-1.5">
+                            Проектирование пакетов медицинских услуг (EPHS / ГОБМП / ОСМС)
+                        </div>
+                        <h2 class="text-xl font-bold text-white mb-3">
+                            Почему идеальные пакеты гарантий буксуют при внедрении?
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
+                            Всеобщий охват услугами здравоохранения (UHC) означает доступ всех граждан к качественной помощи без риска финансового разорения. В мире среднемировой индекс охвата UHC достиг 71 балла, но 13,5% домохозяйств по-прежнему несут катастрофические расходы из кармана (OOP &gt; 10% бюджета семьи). Главная причина — разрыв между двумя фазами реформ:
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+                            <div class="bg-neonBg border border-vividGreen/50 rounded-xl p-3.5">
+                                <div class="text-xs font-bold text-vividGreen mb-1">Фаза 1: Доказательства → Политика</div>
+                                <p class="text-xs text-slate-300 leading-relaxed">
+                                    Научились считать бремя болезней и затратоэффективность (CEA), формируя научно обоснованные перечни услуг.
+                                </p>
+                            </div>
+                            <div class="bg-neonBg border border-vividRed/50 rounded-xl p-3.5">
+                                <div class="text-xs font-bold text-vividRed mb-1">Фаза 2: Политика → Практика (Сбой)</div>
+                                <p class="text-xs text-slate-300 leading-relaxed">
+                                    Внедрение срывается из-за отрыва пакета от реального бюджета, нехватки врачей и отсутствия вовлечения Минфина на этапе проектирования.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-vividBlue/10 border border-vividBlue/40 rounded-xl p-3.5 text-xs text-slate-200">
+                        <span class="font-bold text-vividBlue">Прогрессивный универсализм:</span> При ограниченном бюджете нельзя обещать «всё и сразу». Эталонная модель предлагает начинать с ядра наиболее затратоэффективных вмешательств (<span class="text-white font-bold">108 базовых услуг</span> для стран с низким доходом и <span class="text-white font-bold">218 услуг</span> — для стран со средним доходом), концентрируясь на болезнях, которые сильнее всего бьют по уязвимым слоям, и расширять пакет только по мере роста реального бюджета.
+                    </div>
+                </div>
+
+                <!-- Правая колонка: Настоящий отрисованный 3D-Куб UHC (Рисунок 1.1) -->
+                <div class="lg:col-span-6 bg-neonCard border border-neonBorder rounded-2xl p-5 sm:p-6 shadow-lg flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-vividAmber">Рисунок 1.1 • Трехмерный Куб ВОЗ (UHC Cube)</span>
+                            <span class="text-[11px] font-mono text-slate-300 bg-neonBg px-2 py-0.5 rounded border border-neonBorder">Интерактивная модель</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-1">Баланс трех измерений при фиксированном бюджете</h3>
+                        <p class="text-xs text-slate-300 mb-3">
+                            Внешний каркас — полная потребность общества. Внутренний зелёный куб — текущий пул средств. Переключите стратегию, чтобы увидеть компромисс:
+                        </p>
+
+                        <!-- SVG 3D Изометрический Куб -->
+                        <div class="bg-neonBg border border-neonBorder rounded-xl p-2 flex flex-col items-center justify-center">
+                            <svg id="uhc-cube-svg" viewBox="0 0 460 250" class="w-full max-w-[440px] h-auto">
+                                <defs>
+                                    <linearGradient id="topGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#00e676" stop-opacity="0.95"/>
+                                        <stop offset="100%" stop-color="#00b248" stop-opacity="0.85"/>
+                                    </linearGradient>
+                                    <linearGradient id="leftGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" stop-color="#00c853" stop-opacity="0.85"/>
+                                        <stop offset="100%" stop-color="#00701a" stop-opacity="0.9"/>
+                                    </linearGradient>
+                                    <linearGradient id="rightGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#009624" stop-opacity="0.85"/>
+                                        <stop offset="100%" stop-color="#004d10" stop-opacity="0.95"/>
+                                    </linearGradient>
+                                </defs>
+
+                                <!-- Внешний каркас куба (100% потребность) -->
+                                <polygon points="150,25 350,25 350,145 150,145" fill="none" stroke="#334155" stroke-width="1.2" stroke-dasharray="4,4"/>
+                                <line x1="80" y1="75" x2="150" y2="25" stroke="#475569" stroke-width="1.5"/>
+                                <line x1="280" y1="75" x2="350" y2="25" stroke="#475569" stroke-width="1.5"/>
+                                <line x1="280" y1="195" x2="350" y2="145" stroke="#475569" stroke-width="1.5"/>
+                                <line x1="80" y1="195" x2="150" y2="145" stroke="#334155" stroke-width="1.2" stroke-dasharray="4,4"/>
+                                <polygon points="80,75 280,75 280,195 80,195" fill="rgba(41,121,255,0.03)" stroke="#64748b" stroke-width="1.8"/>
+
+                                <!-- Внутренний динамический куб (Текущий пул средств) -->
+                                <g id="inner-cube-group">
+                                    <polygon id="cube-top" points="80,105 240,105 282,75 122,75" fill="url(#topGrad)" stroke="#69f0ae" stroke-width="1.2"/>
+                                    <polygon id="cube-front" points="80,105 240,105 240,195 80,195" fill="url(#leftGrad)" stroke="#69f0ae" stroke-width="1.2"/>
+                                    <polygon id="cube-side" points="240,105 282,75 282,165 240,195" fill="url(#rightGrad)" stroke="#69f0ae" stroke-width="1.2"/>
+                                    <text id="cube-label-inner" x="160" y="155" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle">Пул средств</text>
+                                </g>
+
+                                <!-- Подписи трех осей -->
+                                <line x1="80" y1="212" x2="280" y2="212" stroke="#2979ff" stroke-width="2"/>
+                                <polygon points="280,212 272,208 272,216" fill="#2979ff"/>
+                                <text id="axis-pop-text" x="180" y="229" fill="#60a5fa" font-size="11" font-weight="700" text-anchor="middle">1. Население (Широта): 85%</text>
+
+                                <line x1="292" y1="195" x2="362" y2="145" stroke="#00e5ff" stroke-width="2"/>
+                                <polygon points="362,145 353,146 358,153" fill="#00e5ff"/>
+                                <text id="axis-srv-text" x="355" y="182" fill="#00e5ff" font-size="11" font-weight="700" text-anchor="start">2. Услуги:</text>
+                                <text id="axis-srv-val" x="355" y="196" fill="#ffffff" font-size="11" font-weight="700" text-anchor="start">55%</text>
+
+                                <line x1="368" y1="145" x2="368" y2="25" stroke="#ff1e42" stroke-width="2"/>
+                                <polygon points="368,25 364,33 372,33" fill="#ff1e42"/>
+                                <text x="376" y="72" fill="#ff5252" font-size="11" font-weight="700" text-anchor="start">3. Покрытие</text>
+                                <text x="376" y="86" fill="#ff5252" font-size="11" font-weight="700" text-anchor="start">затрат:</text>
+                                <text id="axis-cost-val" x="376" y="102" fill="#ffffff" font-size="12" font-weight="700" text-anchor="start">80%</text>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Кнопки переключения конфигураций куба -->
+                    <div class="mt-3">
+                        <div class="grid grid-cols-3 gap-2">
+                            <button type="button" onclick="setCubePreset('phc')" id="cube-btn-phc" class="cube-btn px-2.5 py-2 rounded-xl text-xs font-bold bg-vividBlue text-white shadow-[0_0_12px_rgba(41,121,255,0.4)] transition">
+                                ПМСП-ядро (Таиланд)
+                            </button>
+                            <button type="button" onclick="setCubePreset('wide')" id="cube-btn-wide" class="cube-btn px-2.5 py-2 rounded-xl text-xs font-semibold bg-neonBg text-slate-300 border border-neonBorder hover:text-white transition">
+                                Широкий перечень (ГОБМП)
+                            </button>
+                            <button type="button" onclick="setCubePreset('open')" id="cube-btn-open" class="cube-btn px-2.5 py-2 rounded-xl text-xs font-semibold bg-neonBg text-slate-300 border border-neonBorder hover:text-white transition">
+                                Открытый пакет (Риск OOP)
+                            </button>
+                        </div>
+                        <p id="cube-caption" class="text-xs text-slate-300 mt-2.5 leading-relaxed">
+                            <strong class="text-vividBlue">Стратегия базового ядра:</strong> Охват почти всего населения (85%) базовыми услугами ПМСП (55%) с высокой финансовой защитой (80% затрат покрывает пул). Дорогие стационарные вмешательства вынесены в сооплату.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- График 1: Глобальный бенчмаркинг Казахстана по регионам мира -->
+            <div class="bg-neonCard border border-neonBorder rounded-2xl p-5 sm:p-6 shadow-lg">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-vividGreen">Международный бенчмаркинг • Всемирный банк и ВОЗ (2023–2025)</span>
+                        <h3 class="text-lg sm:text-xl font-bold text-white">Казахстан в мировой системе координат: охват услугами, личные платежи (OOP) и бюджет</h3>
+                        <p class="text-xs text-slate-400">Сравнение по регионам мира: Европа (Швеция), Океания (Австралия), Вост. Азия (Юж. Корея, Китай), Юж. Америка (Чили), ЮВА (Таиланд), Центр. Азия (Казахстан) и Афганистан</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 bg-neonBg p-1.5 rounded-xl border border-neonBorder">
+                        <button type="button" onclick="updateReaderChart1('oop')" id="rc1-btn-oop" class="rc1-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-vividBlue text-white transition">
+                            1. Индекс охвата UHC (0–100) vs Доля OOP (%)
+                        </button>
+                        <button type="button" onclick="updateReaderChart1('spend')" id="rc1-btn-spend" class="rc1-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition">
+                            2. Госбюджет vs Карман граждан ($/чел.)
+                        </button>
+                        <button type="button" onclick="updateReaderChart1('gap')" id="rc1-btn-gap" class="rc1-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition">
+                            3. Разрыв стоимости пакета EPHS ($/чел.)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Блок пояснения шкалы UHC SCI (0–100) и ссылок на базы данных -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-3 mb-4 bg-neonBg border border-neonBorder rounded-xl p-3.5 text-xs">
+                    <div class="md:col-span-8">
+                        <span class="font-bold text-vividCyan">Как читать Индекс охвата UHC (UHC Service Coverage Index, индикатор ЦУР 3.8.1):</span>
+                        <span class="text-slate-300"> Шкала от <strong class="text-white">0 до 100 баллов</strong> (среднее геометрическое 14 индикаторов: охрана материнства, инфекции, гипертония/диабет, кадры и койки). Градация ВОЗ: </span>
+                        <span class="text-vividRed font-semibold">&lt;40 (критически низкий)</span> •
+                        <span class="text-vividAmber font-semibold">40–59 (низкий)</span> •
+                        <span class="text-vividBlue font-semibold">60–79 (средний, мир = 71)</span> •
+                        <span class="text-vividGreen font-semibold">80+ (высокий уровень, Казахстан = 83)</span>.
+                    </div>
+                    <div class="md:col-span-4 flex flex-col justify-center border-t md:border-t-0 md:border-l border-neonBorder pt-2 md:pt-0 md:pl-3 text-[11px] text-slate-400">
+                        <div>База UHC: <a href="https://data.worldbank.org/indicator/SH.UHC.SRVS.CV.XD" target="_blank" class="text-vividBlue underline hover:text-white">World Bank Open Data (SH.UHC.SRVS.CV.XD)</a></div>
+                        <div>База расходов: <a href="https://apps.who.int/nha/database" target="_blank" class="text-vividGreen underline hover:text-white">WHO Global Health Expenditure Database</a></div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <div class="lg:col-span-8 chart-container">
+                        <canvas id="readerChart1"></canvas>
+                    </div>
+                    <div class="lg:col-span-4 bg-neonBg border border-neonBorder rounded-xl p-4 space-y-3">
+                        <h4 id="rc1-title" class="text-sm font-bold text-vividGreen">Место Казахстана в глобальном рейтинге</h4>
+                        <p id="rc1-text" class="text-xs text-slate-300 leading-relaxed">
+                            По охвату базовыми услугами (<span class="text-vividGreen font-bold">83 балла</span>) <strong>Казахстан</strong> находится на уровне Чили (84), Таиланда (82) и близок к Швеции (85) и Южной Корее (88), кратно опережая Афганистан (41). Но по финансовой защите Казахстан отстаёт: доля прямых расходов из кармана (<span class="text-vividRed font-bold">OOP — 32,6%</span>) в 2,5–3 раза выше, чем в Швеции (<span class="text-vividGreen font-bold">13,0%</span>) и Таиланде (<span class="text-vividGreen font-bold">10,6%</span>).
+                        </p>
+                        <div id="rc1-box" class="p-3 rounded-lg bg-vividBlue/10 border border-vividBlue/40 text-xs text-slate-200">
+                            <span class="font-bold text-vividBlue">Ориентир Таиланда:</span> При сопоставимом индексе охвата (82 балла) и меньших подушевых расходах ($326,5 против $489,7 в РК) Таиланд снизил долю платежей из кармана до <span class="text-vividGreen font-bold">10,6%</span> за счёт жёсткого подушевого финансирования ПМСП и КСГ в стационарах.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- ВКЛАДКА 2: ФИСКАЛЬНОЕ ПРОСТРАНСТВО, КЕЙС КАЗАХСТАНА И ЗАКУПКИ -->
+        <!-- ===================================================================== -->
+        <section id="r-tab2" class="tab-panel space-y-6">
+            <div class="bg-neonCard border border-neonBorder rounded-2xl p-5 sm:p-6 shadow-lg">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-vividAmber">Финансирование здравоохранения и бюджетный процесс</span>
+                    <span class="text-xs font-mono px-2.5 py-0.5 rounded bg-vividAmber/15 text-vividAmber border border-vividAmber/40">Фокус: Казахстан, Индонезия, Китай</span>
+                </div>
+                <h2 class="text-xl font-bold text-white mb-4">
+                    Три главные финансовые ловушки при реализации пакетов гарантий
+                </h2>
+
+                <!-- Выделенный блок про Казахстан -->
+                <div class="bg-neonBg border-2 border-vividBlue/60 rounded-2xl p-4 sm:p-5 mb-5 shadow-[0_0_20px_rgba(41,121,255,0.15)]">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="px-2.5 py-0.5 text-xs font-bold rounded bg-vividBlue text-white">КЕЙС №1: КАЗАХСТАН</span>
+                        <h3 class="text-base sm:text-lg font-bold text-white">Ловушка целевых налогов и «эффект вытеснения» (Fungibility)</h3>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-200 leading-relaxed mb-3">
+                        В мировой практике (и в монографии Всемирного банка, с. 251) для расширения бюджета здравоохранения часто предлагают вводить целевые «налоги на здоровье» (акцизы на табак, алкоголь, сахаросодержащие напитки) или целевые страховые отчисления. Однако эмпирический анализ бюджетной политики <strong class="text-vividCyan">Казахстана</strong> и Ганы (на базе исследований Всемирного банка <em>Cashin, Sparkes, and Bloom</em>) выявил системную бюджетную ловушку:
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                        <div class="p-3 rounded-xl bg-neonCard border border-neonBorder">
+                            <div class="font-bold text-vividCyan mb-1">1. Механизм вытеснения</div>
+                            <p class="text-slate-300">Когда в систему поступают новые целевые доходы (акцизы или целевые взносы), Министерство финансов со временем пропорционально сокращает трансферты на здравоохранение из общих налогов бюджета.</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-neonCard border border-neonBorder">
+                            <div class="font-bold text-vividAmber mb-1">2. Нулевой чистый прирост</div>
+                            <p class="text-slate-300">В результате происходит не реальное увеличение фискального пространства отрасли, а замещение одного источника финансирования другим — общий бюджетный пирог медицины не растёт.</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-neonCard border border-neonBorder">
+                            <div class="font-bold text-vividGreen mb-1">3. Управленческое решение</div>
+                            <p class="text-slate-300">Переход от постатейного финансирования ресурсов (коек и штатов) к программному бюджетированию с жесткой привязкой трансфертов Минфина к индикаторам охвата UHC и подушевому нормативу.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Два других мировых кейса-предупреждения -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-neonBg border border-vividRed/40 rounded-xl p-4">
+                        <div class="text-xs font-bold text-vividRed mb-1">КЕЙС №2: ИНДОНЕЗИЯ • Обратное субсидирование</div>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Программа JKN ввела «открытый» пакет (покрывается всё без лимитов и сооплаты) и оплату стационаров за объем случаев. Из-за нехватки больниц в бедных регионах сельские жители не могли воспользоваться услугами, и их взносы через единый пул пошли на оплату дорогих клиник в богатых мегаполисах.
+                        </p>
+                    </div>
+                    <div class="bg-neonBg border border-vividAmber/40 rounded-xl p-4">
+                        <div class="text-xs font-bold text-vividAmber mb-1">КЕЙС №3: КИТАЙ • Рост бюджета без финансовой защиты</div>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            За 2000–2019 гг. Китай увеличил госрасходы на медицину почти в 15 раз (с $24 до $336 на душу населения, с 1% до 3% ВВП). Но из-за сохранения бесконтрольной оплаты <em>Fee-for-service</em> и соплатежей больницы раздули объем назначений, и финансовая защита семей почти не улучшилась.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- График 2: Драйверы роста госрасходов и сравнение Китай vs Индия -->
+            <div class="bg-neonCard border border-neonBorder rounded-2xl p-5 sm:p-6 shadow-lg">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-vividGreen">Макро-фискальная аналитика • Данные Всемирного банка</span>
+                        <h3 class="text-lg font-bold text-white">За счёт чего растут государственные расходы на здравоохранение?</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2 bg-neonBg p-1.5 rounded-xl border border-neonBorder">
+                        <button type="button" onclick="updateReaderChart2('drivers')" id="rc2-btn-drivers" class="rc2-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-vividGreen text-neonBg transition">
+                            1. Драйверы роста 2000–2019 (%)
+                        </button>
+                        <button type="button" onclick="updateReaderChart2('china_india')" id="rc2-btn-china_india" class="rc2-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition">
+                            2. Траектории: Китай vs Индия ($/чел.)
+                        </button>
+                        <button type="button" onclick="updateReaderChart2('aid')" id="rc2-btn-aid" class="rc2-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition">
+                            3. Эффект вытеснения (Целевые vs Бюджет)
+                        </button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <div class="lg:col-span-8 chart-container">
+                        <canvas id="readerChart2"></canvas>
+                    </div>
+                    <div class="lg:col-span-4 bg-neonBg border border-neonBorder rounded-xl p-4 space-y-3">
+                        <h4 id="rc2-title" class="text-sm font-bold text-vividGreen">Рост экономики важнее лозунгов Минздрава</h4>
+                        <p id="rc2-text" class="text-xs text-slate-300 leading-relaxed">
+                            В странах с доходом выше среднего (куда входит Казахстан — Upper-middle-income) госрасходы на медицину росли в среднем на <span class="text-vividGreen font-bold">7,9% в год</span> (с $67 до $286 в среднем по группе). Половину этого прироста (3,7 п.п.) обеспечил общий рост ВВП, а вторую половину (3,5 п.п.) — повышение приоритета медицины в бюджете.
+                        </p>
+                        <div class="p-3 rounded-lg bg-vividBlue/10 border border-vividBlue/40 text-xs text-slate-200">
+                            <span class="font-bold text-vividBlue">Связь с закупками:</span> Сам по себе пакет услуг не увеличивает бюджет. Но он становится главным инструментом <strong>стратегических закупок</strong> — определяет, какие услуги оплачивать по тарифу (аллокативная эффективность) и как привязать оплату к результату (техническая эффективность).
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- ВКЛАДКА 3: ЧАСТНЫЙ СЕКТОР, СТИМУЛЫ И СМЕШАННЫЕ РЫНКИ -->
+        <!-- ===================================================================== -->
+        <section id="r-tab3" class="tab-panel space-y-6">
+            <!-- График 3: Доля частного сектора в расходах и амбулаторных визитах -->
+            <div class="bg-neonCard border border-neonBorder rounded-2xl p-5 sm:p-6 shadow-lg">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-vividRed">Эмпирика смешанных рынков • Данные исследования</span>
+                        <h3 class="text-lg font-bold text-white">Роль частного сектора в финансировании и оказании медицинской помощи</h3>
+                        <p class="text-xs text-slate-400">Доля частных расходов в общих затратах на медицину (THE) и доля частных клиник в амбулаторных визитах</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <div class="lg:col-span-7 chart-container">
+                        <canvas id="readerChart3"></canvas>
+                    </div>
+                    <div class="lg:col-span-5 bg-neonBg border border-neonBorder rounded-xl p-4 space-y-3">
+                        <h4 class="text-sm font-bold text-vividRed">Парадокс: частник лечит большинство, но не участвует в планировании</h4>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            В изученных странах частный сектор обеспечивает от <span class="text-vividAmber font-bold">47% до 80%</span> всех амбулаторных визитов и занимает до <span class="text-vividRed font-bold">70–77%</span> в общих расходах на здравоохранение. При этом частные клиники привлекались к проектированию гарантированных пакетов лишь в 2 из 7 стран!
+                        </p>
+                        <div class="p-3 rounded-lg bg-vividRed/10 border border-vividRed/40 text-xs text-slate-200">
+                            <span class="font-bold text-vividRed">Вывод для ФСМС и Минздрава:</span> Игнорировать частный сектор при формировании госзаказа невозможно, но допускать его без жесткой аккредитации и антимонопольных фильтров — значит провоцировать перерасход бюджета.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Типология 4 сегментов и 4 ловушки -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <div class="lg:col-span-6 bg-neonCard border border-neonBorder rounded-2xl p-5 sm:p-6 shadow-lg">
+                    <span class="text-xs font-bold uppercase tracking-wider text-vividCyan">Структура предложения</span>
+                    <h3 class="text-lg font-bold text-white mt-1 mb-3">4 сегмента частного сектора и инструменты регулирования</h3>
+                    <div class="space-y-2.5 text-xs">
+                        <div class="bg-neonBg border border-neonBorder rounded-xl p-3">
+                            <div class="font-bold text-vividRed mb-0.5">1. Нелицензированные поставщики и лавки</div>
+                            <p class="text-slate-300">Нелегальная торговля лекарствами, знахари. Главный источник помощи для бедных в слабых системах. <em>Мера:</em> жесткий госконтроль и запрет.</p>
+                        </div>
+                        <div class="bg-neonBg border border-neonBorder rounded-xl p-3">
+                            <div class="font-bold text-vividGreen mb-0.5">2. Некоммерческие организации (НПО и фонды)</div>
+                            <p class="text-slate-300">Благотворительные и миссионерские клиники в отдаленных районах. <em>Мера:</em> долгосрочное контрактование (contracting-out) с оплатой по KPI.</p>
+                        </div>
+                        <div class="bg-neonBg border border-neonBorder rounded-xl p-3">
+                            <div class="font-bold text-vividAmber mb-0.5">3. Малый и средний коммерческий бизнес</div>
+                            <p class="text-slate-300">Частные кабинеты и диагностические центры (<em>Fee-for-service</em>). Склонны к гипердиагностике. <em>Мера:</em> стратегические закупки и социальный франчайзинг.</p>
+                        </div>
+                        <div class="bg-neonBg border border-neonBorder rounded-xl p-3">
+                            <div class="font-bold text-vividBlue mb-0.5">4. Корпоративный госпитальный сектор</div>
+                            <p class="text-slate-300">Крупные частные клиники для обеспеченных слоев. Высокие цены ограничивают массовый госзаказ. <em>Мера:</em> аккредитация и тарифные потолки.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 bg-neonCard border border-neonBorder rounded-2xl p-5 sm:p-6 shadow-lg">
+                    <span class="text-xs font-bold uppercase tracking-wider text-vividAmber">Поведенческие искажения</span>
+                    <h3 class="text-lg font-bold text-white mt-1 mb-3">4 ловушки нерегулируемого частного рынка</h3>
+                    <div class="space-y-2.5 text-xs">
+                        <div class="p-3 rounded-xl bg-vividRed/10 border border-vividRed/40">
+                            <div class="font-bold text-vividRed mb-0.5">1. Снятие сливок (Cream-skimming)</div>
+                            <p class="text-slate-300">Частник забирает простых, рентабельных и плановых пациентов, сбрасывая экстренных и тяжелых больных, а также нерентабельную профилактику на госбольницы.</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-vividAmber/10 border border-vividAmber/40">
+                            <div class="font-bold text-vividAmber mb-0.5">2. Индуцированный спрос (Supplier-Induced Demand)</div>
+                            <p class="text-slate-300">Избыточное назначение дорогой диагностики (МРТ/КТ), лишних анализов и антибиотиков без показаний (риск антибиотикорезистентности).</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-vividBlue/10 border border-vividBlue/40">
+                            <div class="font-bold text-vividBlue mb-0.5">3. Иллюзия качества (Perceived vs Technical Quality)</div>
+                            <p class="text-slate-300">Пациенты ценят комфорт и отсутствие очередей (<em>воспринимаемое качество</em>), но <em>клиническое (техническое) качество</em> в частных клиниках без аудита часто не выше, чем в госсекторе.</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-vividCyan/10 border border-vividCyan/40">
+                            <div class="font-bold text-vividCyan mb-0.5">4. Двойная практика (Dual Practice)</div>
+                            <p class="text-slate-300">Врач совмещает работу в государственной поликлинике и частном центре, используя госприем как воронку для перенаправления платежеспособных пациентов на платные услуги.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Переключатель 5 моделей смешанных систем -->
+            <div class="bg-neonCard border border-neonBorder rounded-2xl p-5 sm:p-6 shadow-lg">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-vividCyan">Классификация рынков</span>
+                        <h3 class="text-lg font-bold text-white">5 моделей взаимодействия государственного и частного секторов</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 bg-neonBg p-1.5 rounded-xl border border-neonBorder">
+                        <button type="button" onclick="selectMixModel(0)" id="mix-btn-0" class="mix-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-vividBlue text-white transition">1. Доминирование частника</button>
+                        <button type="button" onclick="selectMixModel(1)" id="mix-btn-1" class="mix-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition">2. Стратифицированная</button>
+                        <button type="button" onclick="selectMixModel(2)" id="mix-btn-2" class="mix-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition">3. Сегментированная (ДМС)</button>
+                        <button type="button" onclick="selectMixModel(3)" id="mix-btn-3" class="mix-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition">4. Универсальная гос. модель</button>
+                        <button type="button" onclick="selectMixModel(4)" id="mix-btn-4" class="mix-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition">5. Переходная модель</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 bg-neonBg border border-neonBorder rounded-xl p-4">
+                    <div class="lg:col-span-2 space-y-2">
+                        <div class="flex items-center gap-2">
+                            <span id="mix-countries" class="px-2.5 py-0.5 text-xs font-bold rounded bg-vividBlue/20 text-vividBlue">Примеры: Индия, Нигерия</span>
+                            <h4 id="mix-title" class="text-base font-bold text-white">Доминирующий частный сектор и высокие платежи из кармана (OOP)</h4>
+                        </div>
+                        <p id="mix-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            Низкие государственные расходы на здравоохранение и сборы в госклиниках толкают население к частным поставщикам в первичном и вторичном звеньях. В отсутствие жесткого регулирования процветает рынок неквалифицированных поставщиков, а доля платежей из кармана (OOP) превышает 50–70%.
+                        </p>
+                    </div>
+                    <div class="bg-neonCard border border-vividGreen/40 rounded-xl p-3.5">
+                        <div class="text-xs font-bold text-vividGreen mb-1">Инструмент выравнивания стимулов</div>
+                        <p id="mix-policy" class="text-xs text-slate-300 leading-relaxed">
+                            Внедрение программ стратегических закупок (как Ayushman Bharat в Индии для 500 млн бедных граждан), жесткая аккредитация частных стационаров и переход от оплаты за ресурсы к оплате за пролеченный случай (output-based purchasing).
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- ВКЛАДКА 4: СЛОВАРЬ УПРАВЛЕНЦА И ЗАДАЧИ К СИМУЛЯТОРАМ -->
+        <!-- ===================================================================== -->
+        <section id="r-tab4" class="tab-panel space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <div class="lg:col-span-7 bg-neonCard border border-neonBorder rounded-2xl p-5 sm:p-6 shadow-lg">
+                    <span class="text-xs font-bold uppercase tracking-wider text-vividBlue">Словарь управленца MBA</span>
+                    <h2 class="text-xl font-bold text-white mt-1 mb-4">
+                        Ключевые понятия для работы с симуляторами
+                    </h2>
+                    <div class="space-y-2.5 text-xs">
+                        <div class="p-3 rounded-xl bg-neonBg border border-neonBorder">
+                            <span class="font-bold text-vividCyan">EPHS (Essential Package of Health Services):</span> Гарантированный пакет базовых медицинских услуг (аналог ГОБМП), который государство обязуется обеспечить всем гражданам за счет бюджетных или страховых средств.
+                        </div>
+                        <div class="p-3 rounded-xl bg-neonBg border border-neonBorder">
+                            <span class="font-bold text-vividGreen">Progressive Universalism (Прогрессивный универсализм):</span> Стратегия поэтапного движения к всеобщему охвату: сначала бесплатный доступ к базовым затратоэффективным услугам для бедных, затем расширение перечня по мере роста бюджета.
+                        </div>
+                        <div class="p-3 rounded-xl bg-neonBg border border-neonBorder">
+                            <span class="font-bold text-vividAmber">Fiscal Space &amp; Fungibility (Фискальное пространство и эффект вытеснения):</span> Способность бюджета выделить дополнительные средства на медицину. Эффект вытеснения (кейс Казахстана) возникает, когда Минфин сокращает общие трансферты пропорционально новым целевым поступлениям (акцизам).
+                        </div>
+                        <div class="p-3 rounded-xl bg-neonBg border border-neonBorder">
+                            <span class="font-bold text-vividRed">Reverse Cross-Subsidization (Обратное перекрестное субсидирование):</span> Перекос в едином страховом фонде, когда взносы жителей бедных/сельских регионов (где мало больниц) расходуются на оплату дорогостоящего лечения обеспеченных жителей мегаполисов.
+                        </div>
+                        <div class="p-3 rounded-xl bg-neonBg border border-neonBorder">
+                            <span class="font-bold text-vividBlue">Contracting-out vs Contracting-in:</span> Модели ГЧП. При <em>contracting-out</em> частник/НПО полностью берет на себя управление клиникой и найм персонала по контракту с KPI; при <em>contracting-in</em> привлекается только управленческая команда при сохранении госштата.
+                        </div>
+                        <div class="p-3 rounded-xl bg-neonBg border border-neonBorder">
+                            <span class="font-bold text-vividCyan">Dual Practice (Двойная практика):</span> Одновременная работа врача в государственной и частной клиниках, создающая риск конфликта интересов и перетока платежеспособных пациентов.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 bg-neonCard border border-neonBorder rounded-2xl p-5 sm:p-6 shadow-lg flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-vividGreen">Практикум MBA • Подготовка к симуляторам</span>
+                        <h2 class="text-xl font-bold text-white mt-1 mb-3">
+                            4 управленческие задачи для разбора
+                        </h2>
+                        <div class="space-y-3 text-xs text-slate-300">
+                            <div class="p-3.5 rounded-xl bg-neonBg border border-vividBlue/50">
+                                <div class="font-bold text-vividBlue mb-1">Задача 1 (Кейс Казахстана — Бюджет и акцизы):</div>
+                                Введен целевой акциз на сладкие напитки и табак (+120 млрд ₸ в год), но Минфин урезал базовый трансферт в ФСМС на 60 млрд ₸. Как изменится реальный бюджетный разрыв при расширении пакета амбулаторных лекарств?
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-neonBg border border-vividRed/50">
+                                <div class="font-bold text-vividRed mb-1">Задача 2 (Региональное неравенство и пулинг):</div>
+                                Если включить дорогостоящую высокотехнологичную помощь в пакет без лимитов при концентрации 70% оборудования в Астане и Алматы, к какому перераспределению страховых взносов между регионами это приведет?
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-neonBg border border-vividAmber/50">
+                                <div class="font-bold text-vividAmber mb-1">Задача 3 (Частный сектор в госзаказе):</div>
+                                Частная диагностическая сеть вошла в госзаказ по тарифу <em>Fee-for-service</em> за каждый снимок МРТ/КТ. Какие два индикатора в договоре помогут отсечь индуцированный спрос без тотальной проверки каждой истории болезни?
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-neonBg border border-vividGreen/50">
+                                <div class="font-bold text-vividGreen mb-1">Задача 4 (Регулирование Dual Practice):</div>
+                                Какие управленческие альтернативы полному запрету совместительства (который может вызвать отток лучших хирургов из госсектора) применимы в крупных многопрофильных больницах?
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-neonBorder text-xs text-slate-300">
+                        Далее: откройте <strong>Симулятор 1 (Карточка 3)</strong> для моделирования Куба UHC и бюджетного пространства.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Подвал с полными библиографическими ссылками -->
+    <footer class="border-t border-neonBorder bg-neonCard/80 py-4 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-slate-400">
+            <div>MBA «Экономика здравоохранения» • Тема 2 • Материалы для чтения</div>
+            <div>Источники: Alwan A., Mirutse M.K., Twea P.D., Norheim O.F. (Eds.). Country-Led Priority Setting for Health (DCP4, Vol. 1). World Bank, 2025; WHO Global Health Observatory &amp; Global Health Expenditure Database (2025–2026)</div>
+        </div>
+    </footer>
+
+    <!-- Скрипты интерактивности и графиков -->
+    <script>
+        let rChart1 = null;
+        let rChart2 = null;
+        let rChart3 = null;
+
+        Chart.defaults.color = '#cbd5e1';
+        Chart.defaults.font.family = "'Inter', sans-serif";
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            const target = document.getElementById(tabId);
+            if (target) target.classList.add('active');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active', 'border-vividBlue', 'bg-vividBlue/20', 'text-white', 'shadow-[0_0_15px_rgba(41,121,255,0.25)]');
+                btn.classList.add('border-neonBorder', 'bg-neonBg/70', 'text-slate-400');
+            });
+            const activeBtn = document.getElementById('btn-' + tabId);
+            if (activeBtn) {
+                activeBtn.classList.remove('border-neonBorder', 'bg-neonBg/70', 'text-slate-400');
+                activeBtn.classList.add('active', 'border-vividBlue', 'bg-vividBlue/20', 'text-white', 'shadow-[0_0_15px_rgba(41,121,255,0.25)]');
+            }
+
+            setTimeout(() => {
+                if (tabId === 'r-tab1' && rChart1) rChart1.resize();
+                if (tabId === 'r-tab2') {
+                    if (!rChart2) initReaderChart2();
+                    else rChart2.resize();
+                }
+                if (tabId === 'r-tab3') {
+                    if (!rChart3) initReaderChart3();
+                    else rChart3.resize();
+                }
+            }, 30);
+        }
+
+        // =========================================================================
+        // 1. ИНТЕРАКТИВНЫЙ 3D SVG-КУБ ВОЗ (Рисунок 1.1)
+        // =========================================================================
+        function updateCubeGeometry(popPct, srvPct, costPct) {
+            const x0 = 80;
+            const y0 = 195;
+            const w = 200 * (popPct / 100);
+            const h = 120 * (costPct / 100);
+            const dx = 70 * (srvPct / 100);
+            const dy = -50 * (srvPct / 100);
+
+            const pFrontBL = `${x0},${y0}`;
+            const pFrontBR = `${x0 + w},${y0}`;
+            const pFrontTR = `${x0 + w},${y0 - h}`;
+            const pFrontTL = `${x0},${y0 - h}`;
+
+            const pBackTL = `${x0 + dx},${y0 - h + dy}`;
+            const pBackTR = `${x0 + w + dx},${y0 - h + dy}`;
+            const pBackBR = `${x0 + w + dx},${y0 + dy}`;
+
+            document.getElementById('cube-front').setAttribute('points', `${pFrontTL} ${pFrontTR} ${pFrontBR} ${pFrontBL}`);
+            document.getElementById('cube-top').setAttribute('points', `${pFrontTL} ${pFrontTR} ${pBackTR} ${pBackTL}`);
+            document.getElementById('cube-side').setAttribute('points', `${pFrontTR} ${pBackTR} ${pBackBR} ${pFrontBR}`);
+
+            const label = document.getElementById('cube-label-inner');
+            label.setAttribute('x', x0 + w / 2);
+            label.setAttribute('y', y0 - h / 2 + 4);
+        }
+
+        const cubePresets = {
+            phc: {
+                pop: 85, srv: 55, cost: 80,
+                caption: '<strong class="text-vividBlue">Стратегия базового ядра (Таиланд):</strong> Охват почти всего населения (85%) базовыми услугами ПМСП (55%) с высокой финансовой защитой (80% затрат покрывает пул). Дорогие стационарные вмешательства вынесены в сооплату.'
+            },
+            wide: {
+                pop: 65, srv: 85, cost: 45,
+                caption: '<strong class="text-vividGreen">Широкий перечень услуг:</strong> В пакет включено множество вмешательств (85%), но при ограниченном бюджете реальный охват населения (65%) и глубина финансовой защиты (45%) вынужденно сжимаются.'
+            },
+            open: {
+                pop: 85, srv: 90, cost: 28,
+                caption: '<strong class="text-vividRed">Декларативный «открытый» пакет без денег:</strong> Обещаны почти все услуги всем гражданам, но реальный пул покрывает лишь 28% затрат — остальное превращается в очереди, дефицит лекарств и платежи из кармана (OOP).'
+            }
+        };
+
+        function setCubePreset(key) {
+            const p = cubePresets[key];
+            if (!p) return;
+            document.querySelectorAll('.cube-btn').forEach(b => {
+                b.classList.remove('bg-vividBlue', 'text-white', 'shadow-[0_0_12px_rgba(41,121,255,0.4)]');
+                b.classList.add('bg-neonBg', 'text-slate-300', 'border', 'border-neonBorder');
+            });
+            const btn = document.getElementById('cube-btn-' + key);
+            btn.classList.remove('bg-neonBg', 'text-slate-300', 'border', 'border-neonBorder');
+            btn.classList.add('bg-vividBlue', 'text-white', 'shadow-[0_0_12px_rgba(41,121,255,0.4)]');
+
+            updateCubeGeometry(p.pop, p.srv, p.cost);
+            document.getElementById('axis-pop-text').textContent = `1. Население (Широта): ${p.pop}%`;
+            document.getElementById('axis-srv-val').textContent = `${p.srv}%`;
+            document.getElementById('axis-cost-val').textContent = `${p.cost}%`;
+            document.getElementById('cube-caption').innerHTML = p.caption;
+        }
+
+        // =========================================================================
+        // 2. ГРАФИК 1 (ВКЛАДКА 1): МИРОВОЙ БЕНЧМАРКИНГ (ВОЗ / ВСЕМИРНЫЙ БАНК)
+        // =========================================================================
+        function initReaderChart1() {
+            const ctx = document.getElementById('readerChart1').getContext('2d');
+            rChart1 = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Юж. Корея', 'Австралия', 'Швеция', 'Чили', 'КАЗАХСТАН', 'Таиланд', 'Китай', 'Афганистан'],
+                    datasets: [
+                        {
+                            label: 'Индекс охвата услугами UHC SCI (шкала 0–100 баллов)',
+                            data: [88, 87, 85, 84, 83, 82, 82, 41],
+                            backgroundColor: 'rgba(0, 230, 118, 0.85)',
+                            borderColor: '#00e676',
+                            borderWidth: 1.5,
+                            borderRadius: 6
+                        },
+                        {
+                            label: 'Расходы граждан из кармана (OOP, % от общих расходов)',
+                            data: [31.8, 13.8, 13.0, 39.1, 32.6, 10.6, 33.9, 74.8],
+                            backgroundColor: 'rgba(255, 30, 66, 0.85)',
+                            borderColor: '#ff1e42',
+                            borderWidth: 1.5,
+                            borderRadius: 6
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'top', labels: { color: '#f1f5f9', usePointStyle: true } },
+                        tooltip: { backgroundColor: '#181b22', borderColor: '#2a303d', borderWidth: 1 }
+                    },
+                    scales: {
+                        y: { beginAtZero: true, max: 100, grid: { color: 'rgba(255,255,255,0.07)' } },
+                        x: { grid: { display: false }, ticks: { color: '#f1f5f9', font: { weight: '700' } } }
+                    }
+                }
+            });
+        }
+
+        function updateReaderChart1(mode) {
+            document.querySelectorAll('.rc1-btn').forEach(b => {
+                b.classList.remove('bg-vividBlue', 'text-white');
+                b.classList.add('text-slate-400');
+            });
+            const active = document.getElementById('rc1-btn-' + mode);
+            active.classList.remove('text-slate-400');
+            active.classList.add('bg-vividBlue', 'text-white');
+
+            if (mode === 'oop') {
+                rChart1.data.labels = ['Юж. Корея', 'Австралия', 'Швеция', 'Чили', 'КАЗАХСТАН', 'Таиланд', 'Китай', 'Афганистан'];
+                rChart1.data.datasets = [
+                    {
+                        label: 'Индекс охвата услугами UHC SCI (шкала 0–100 баллов)',
+                        data: [88, 87, 85, 84, 83, 82, 82, 41],
+                        backgroundColor: 'rgba(0, 230, 118, 0.85)',
+                        borderColor: '#00e676',
+                        borderWidth: 1.5,
+                        borderRadius: 6
+                    },
+                    {
+                        label: 'Расходы граждан из кармана (OOP, % от общих расходов)',
+                        data: [31.8, 13.8, 13.0, 39.1, 32.6, 10.6, 33.9, 74.8],
+                        backgroundColor: 'rgba(255, 30, 66, 0.85)',
+                        borderColor: '#ff1e42',
+                        borderWidth: 1.5,
+                        borderRadius: 6
+                    }
+                ];
+                rChart1.options.scales.y.max = 100;
+                rChart1.options.scales.x.stacked = false;
+                rChart1.options.scales.y.stacked = false;
+                document.getElementById('rc1-title').textContent = 'Место Казахстана в глобальном рейтинге';
+                document.getElementById('rc1-text').innerHTML = 'По охвату базовыми услугами (<span class="text-vividGreen font-bold">83 балла</span>) <strong>Казахстан</strong> находится на уровне Чили (84), Таиланда (82) и близок к Швеции (85) и Южной Корее (88), кратно опережая Афганистан (41). Но по финансовой защите Казахстан отстаёт: доля прямых расходов из кармана (<span class="text-vividRed font-bold">OOP — 32,6%</span>) в 2,5–3 раза выше, чем в Швеции (<span class="text-vividGreen font-bold">13,0%</span>) и Таиланде (<span class="text-vividGreen font-bold">10,6%</span>).';
+                document.getElementById('rc1-box').innerHTML = '<span class="font-bold text-vividBlue">Ориентир Таиланда:</span> При сопоставимом индексе охвата (82 балла) и меньших подушевых расходах ($326,5 против $489,7 в РК) Таиланд снизил долю платежей из кармана до <span class="text-vividGreen font-bold">10,6%</span> за счёт жёсткого подушевого финансирования ПМСП и КСГ в стационарах.';
+            } else if (mode === 'spend') {
+                rChart1.data.labels = ['Юж. Корея', 'Чили', 'Китай', 'КАЗАХСТАН', 'Таиланд', 'Афганистан'];
+                rChart1.data.datasets = [
+                    {
+                        label: 'Государственные расходы и ОМС ($/чел., бюджет + фонды)',
+                        data: [1950, 745, 425, 330, 232, 3],
+                        backgroundColor: 'rgba(41, 121, 255, 0.85)',
+                        borderColor: '#2979ff',
+                        borderWidth: 1.5,
+                        borderRadius: 6
+                    },
+                    {
+                        label: 'Расходы населения из кармана OOP ($/чел.)',
+                        data: [993, 540, 259, 160, 35, 60],
+                        backgroundColor: 'rgba(255, 30, 66, 0.85)',
+                        borderColor: '#ff1e42',
+                        borderWidth: 1.5,
+                        borderRadius: 6
+                    }
+                ];
+                rChart1.options.scales.y.max = 3200;
+                rChart1.options.scales.x.stacked = true;
+                rChart1.options.scales.y.stacked = true;
+                document.getElementById('rc1-title').textContent = 'Разбор $489,7 в Казахстане: Госбюджет (~$330) + Карман граждан (~$160)';
+                document.getElementById('rc1-text').innerHTML = 'Важное методологическое уточнение: общие расходы на здоровье в <strong>Казахстане ($489,7 на чел. по данным ВОЗ)</strong> складываются из двух частей — <span class="text-vividBlue font-bold">~$330 (около 150 тыс. ₸)</span> государственных средств (бюджет ГОБМП + ФСМС) и <span class="text-vividRed font-bold">~$160</span> личных платежей граждан из кармана (аптеки, платные приёмы и анализы). Для сравнения: в Швеции ($6 206) и Австралии ($6 500) расходы в 12–13 раз выше.';
+                document.getElementById('rc1-box').innerHTML = '<span class="font-bold text-vividGreen">Главный резерв для РК:</span> Даже при государственном бюджете ~$330 на человека можно резко сократить карманные расходы граждан ($160), если перенаправить средства с неэффективных госпитализаций на бесплатные амбулаторные лекарства.';
+            } else {
+                rChart1.data.labels = ['Занзибар', 'Пакистан', 'Либерия', 'Судан', 'Эфиопия', 'Афганистан'];
+                rChart1.data.datasets = [
+                    {
+                        label: 'Фактические госрасходы на здоровье ($/чел.)',
+                        data: [16.8, 13.4, 9.5, 8.0, 8.1, 6.1],
+                        backgroundColor: 'rgba(0, 230, 118, 0.85)',
+                        borderColor: '#00e676',
+                        borderWidth: 1.5,
+                        borderRadius: 6
+                    },
+                    {
+                        label: 'Расчетная стоимость базового пакета EPHS ($/чел.)',
+                        data: [37.0, 13.0, 14.18, 23.3, 40.0, 6.9],
+                        backgroundColor: 'rgba(255, 30, 66, 0.85)',
+                        borderColor: '#ff1e42',
+                        borderWidth: 1.5,
+                        borderRadius: 6
+                    }
+                ];
+                rChart1.options.scales.y.max = 45;
+                rChart1.options.scales.x.stacked = false;
+                rChart1.options.scales.y.stacked = false;
+                document.getElementById('rc1-title').textContent = 'Бюджетный разрыв (Fiscal Gap) в странах с низким доходом';
+                document.getElementById('rc1-text').innerHTML = 'В монографии Всемирного банка (2025) показано, что происходит, когда пакет услуг не привязан к бюджету: в Эфиопии расчетная стоимость пакета (<span class="text-vividRed font-bold">$40,0</span>) почти в 5 раз превышает реальный госбюджет (<span class="text-vividGreen font-bold">$8,1</span>). В Пакистане и Либерии пришлось провести второй раунд приоритизации и урезать пакет до реального бюджетного коридора ($13–14).';
+                document.getElementById('rc1-box').innerHTML = '<span class="font-bold text-vividRed">Урок для любого Минздрава:</span> Обещание пакета услуг без обеспечения реальным тарифом и бюджетом неизбежно превращается в очереди и неформальные доплаты пациентов.';
+            }
+            rChart1.update();
+        }
+
+        // =========================================================================
+        // 3. ГРАФИК 2 (ВКЛАДКА 2): ДРАЙВЕРЫ РОСТА, КИТАЙ VS ИНДИЯ, ВЫТЕСНЕНИЕ
+        // =========================================================================
+        function initReaderChart2() {
+            const ctx = document.getElementById('readerChart2').getContext('2d');
+            rChart2 = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Низкий доход', 'Ниже среднего', 'Выше среднего (группа РК)', 'Высокий доход'],
+                    datasets: [
+                        {
+                            label: 'Вклад экономического роста (ВВП), п.п.',
+                            data: [1.3, 3.9, 3.7, 2.2],
+                            backgroundColor: 'rgba(0, 230, 118, 0.85)',
+                            borderRadius: 6
+                        },
+                        {
+                            label: 'Изменение общих госрасходов, п.п.',
+                            data: [2.3, 0.0, 0.0, 0.0],
+                            backgroundColor: 'rgba(41, 121, 255, 0.85)',
+                            borderRadius: 6
+                        },
+                        {
+                            label: 'Повышение приоритета медицины в бюджете, п.п.',
+                            data: [0.2, 0.9, 3.5, 0.7],
+                            backgroundColor: 'rgba(255, 171, 0, 0.85)',
+                            borderRadius: 6
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'top', labels: { color: '#f1f5f9', usePointStyle: true } },
+                        tooltip: { backgroundColor: '#181b22', borderColor: '#2a303d', borderWidth: 1 }
+                    },
+                    scales: {
+                        x: { stacked: true, grid: { display: false }, ticks: { color: '#f1f5f9' } },
+                        y: { stacked: true, max: 9, grid: { color: 'rgba(255,255,255,0.07)' }, title: { display: true, text: 'Среднегодовой темп прироста, %', color: '#cbd5e1' } }
+                    }
+                }
+            });
+        }
+
+        function updateReaderChart2(mode) {
+            document.querySelectorAll('.rc2-btn').forEach(b => {
+                b.classList.remove('bg-vividGreen', 'text-neonBg');
+                b.classList.add('text-slate-400');
+            });
+            const active = document.getElementById('rc2-btn-' + mode);
+            active.classList.remove('text-slate-400');
+            active.classList.add('bg-vividGreen', 'text-neonBg');
+
+            if (rChart2) rChart2.destroy();
+            const ctx = document.getElementById('readerChart2').getContext('2d');
+
+            if (mode === 'drivers') {
+                initReaderChart2();
+                document.getElementById('rc2-title').textContent = 'Рост экономики важнее лозунгов Минздрава';
+                document.getElementById('rc2-text').innerHTML = 'В странах с доходом выше среднего (куда входит Казахстан — Upper-middle-income) госрасходы на медицину росли в среднем на <span class="text-vividGreen font-bold">7,9% в год</span> (с $67 до $286 в среднем по группе). Половину этого прироста (3,7 п.п.) обеспечил общий рост ВВП, а вторую половину (3,5 п.п.) — повышение приоритета медицины в бюджете.';
+            } else if (mode === 'china_india') {
+                rChart2 = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: ['2000', '2004', '2008', '2012', '2016', '2019'],
+                        datasets: [
+                            {
+                                label: 'Китай: Госрасходы на медицину ($/чел.)',
+                                data: [24, 46, 92, 186, 273, 336],
+                                borderColor: '#ff1e42',
+                                backgroundColor: 'rgba(255, 30, 66, 0.18)',
+                                fill: true,
+                                tension: 0.3,
+                                pointRadius: 5,
+                                borderWidth: 2.5
+                            },
+                            {
+                                label: 'Индия: Госрасходы на медицину ($/чел.)',
+                                data: [7.3, 7.5, 10.3, 14.7, 18.6, 23.3],
+                                borderColor: '#00e5ff',
+                                backgroundColor: 'rgba(0, 229, 255, 0.18)',
+                                fill: true,
+                                tension: 0.3,
+                                pointRadius: 5,
+                                borderWidth: 2.5
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { position: 'top', labels: { color: '#f1f5f9', usePointStyle: true } },
+                            tooltip: { backgroundColor: '#181b22', borderColor: '#2a303d', borderWidth: 1 }
+                        },
+                        scales: {
+                            y: { beginAtZero: true, max: 360, grid: { color: 'rgba(255,255,255,0.07)' } },
+                            x: { grid: { display: false }, ticks: { color: '#f1f5f9' } }
+                        }
+                    }
+                });
+                document.getElementById('rc2-title').textContent = 'Китай vs Индия (2000–2019): две траектории реформ';
+                document.getElementById('rc2-text').innerHTML = 'В 2000 г. обе страны тратили около 1% ВВП ($7 в Индии и $24 в Китае). В Индии доля медицины в ВВП 20 лет оставалась ~1%, но подушевые расходы утроились до $23,3 за счет роста экономики. Китай поднял долю до <span class="text-vividRed font-bold">3% ВВП</span>, увеличив расходы почти в 15 раз (до $336), но из-за оплаты <em>Fee-for-service</em> значительная часть денег ушла в избыточные назначения.';
+            } else {
+                rChart2 = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: ['2000', '2004', '2008', '2011', '2014', '2017', '2019'],
+                        datasets: [
+                            {
+                                label: 'Целевое / внешнее финансирование ($/чел., левая ось)',
+                                data: [8.7, 9.0, 9.6, 10.5, 10.9, 10.2, 10.0],
+                                borderColor: '#00e676',
+                                backgroundColor: 'rgba(0, 230, 118, 0.15)',
+                                yAxisID: 'y',
+                                tension: 0.3,
+                                pointRadius: 4,
+                                borderWidth: 2.5
+                            },
+                            {
+                                label: 'Доля базовых госрасходов бюджета (%, правая ось)',
+                                data: [4.78, 4.72, 4.48, 4.42, 4.48, 4.48, 4.46],
+                                borderColor: '#ff1e42',
+                                backgroundColor: 'rgba(255, 30, 66, 0.15)',
+                                yAxisID: 'y1',
+                                tension: 0.3,
+                                pointRadius: 4,
+                                borderWidth: 2.5
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { position: 'top', labels: { color: '#f1f5f9', usePointStyle: true } },
+                            tooltip: { backgroundColor: '#181b22', borderColor: '#2a303d', borderWidth: 1 }
+                        },
+                        scales: {
+                            y: { type: 'linear', position: 'left', min: 8, max: 11.5, grid: { color: 'rgba(255,255,255,0.07)' } },
+                            y1: { type: 'linear', position: 'right', min: 4.2, max: 4.9, grid: { drawOnChartArea: false } },
+                            x: { grid: { display: false }, ticks: { color: '#f1f5f9' } }
+                        }
+                    }
+                });
+                document.getElementById('rc2-title').textContent = 'Иллюстрация эффекта вытеснения (Рисунок 14.3)';
+                document.getElementById('rc2-text').innerHTML = 'График наглядно демонстрирует закон замещения в бюджете: по мере роста внешних или целевых поступлений (зелёная кривая) Министерство финансов постепенно снижает долю общих бюджетных расходов на медицину (красная кривая). Тот же механизм срабатывает при введении целевых акцизов в Казахстане и Гане.';
+            }
+        }
+
+        // =========================================================================
+        // 4. ГРАФИК 3 (ВКЛАДКА 3): ДОЛЯ ЧАСТНОГО СЕКТОРА
+        // =========================================================================
+        function initReaderChart3() {
+            const ctx = document.getElementById('readerChart3').getContext('2d');
+            rChart3 = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Афганистан', 'Судан', 'Пакистан', 'Эфиопия', 'Занзибар'],
+                    datasets: [
+                        {
+                            label: 'Частные расходы (% от общих расходов на медицину)',
+                            data: [77.0, 70.3, 66.9, 46.8, 16.0],
+                            backgroundColor: 'rgba(255, 30, 66, 0.85)',
+                            borderColor: '#ff1e42',
+                            borderWidth: 1.5,
+                            borderRadius: 6
+                        },
+                        {
+                            label: 'Доля частных клиник в амбулаторных визитах (%)',
+                            data: [77.5, 47.0, 60.0, 35.0, 28.0],
+                            backgroundColor: 'rgba(41, 121, 255, 0.85)',
+                            borderColor: '#2979ff',
+                            borderWidth: 1.5,
+                            borderRadius: 6
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'top', labels: { color: '#f1f5f9', usePointStyle: true } },
+                        tooltip: { backgroundColor: '#181b22', borderColor: '#2a303d', borderWidth: 1 }
+                    },
+                    scales: {
+                        y: { beginAtZero: true, max: 90, grid: { color: 'rgba(255,255,255,0.07)' }, ticks: { callback: v => v + '%' } },
+                        x: { grid: { display: false }, ticks: { color: '#f1f5f9' } }
+                    }
+                }
+            });
+        }
+
+        // Интерактивный переключатель 5 моделей смешанных систем (Вкладка 3)
+        const mixModels = [
+            {
+                countries: 'Примеры: Индия, Нигерия',
+                title: 'Доминирующий частный сектор и высокие платежи из кармана (OOP)',
+                desc: 'Низкие государственные расходы на здравоохранение и сборы в госклиниках толкают население к частным поставщикам в первичном и вторичном звеньях. В отсутствие жесткого регулирования процветает рынок неквалифицированных поставщиков, а доля платежей из кармана (OOP) превышает 50–70%.',
+                policy: 'Внедрение программ стратегических закупок (как Ayushman Bharat в Индии для 500 млн бедных граждан), жесткая аккредитация частных стационаров и переход от оплаты за ресурсы к оплате за пролеченный случай (output-based purchasing).'
+            },
+            {
+                countries: 'Примеры: Гана, Малави, Непал, Занзибар',
+                title: 'Стратифицированный частный рынок (расслоение по доходу)',
+                desc: 'Рынок жестко разделен: обеспеченные граждане лечатся в платных частных клиниках и госпиталях, а бедное население вынуждено обращаться в мелкие частные аптечные лавки без рецептов из-за платы за вход в госклиники.',
+                policy: 'Отмена пользовательских сборов (user fees) на уровне ПМСП и интеграция лицензированных частных аптек и кабинетов в программы социального франчайзинга с контролем цен на базовые лекарства.'
+            },
+            {
+                countries: 'Примеры: Аргентина, ЮАР',
+                title: 'Сегментированная система с дорогим ДМС для обеспеченных',
+                desc: 'Высокозатратный частный сектор обслуживает преимущественно состоятельных пациентов через добровольное медицинское страхование (ДМС), тогда как большинство населения полагается на государственный сектор с минимальными соплатежами.',
+                policy: 'Жесткое разграничение финансовых потоков (исключение перекрестного субсидирования частного ДМС за счет налоговых льгот) и привязка выплат в госсекторе к результатам лечения (как в программе Plan Nacer / Sumar в Аргентине).'
+            },
+            {
+                countries: 'Примеры: Шри-Ланка, Таиланд',
+                title: 'Универсальный госсектор, дополняемый частными клиниками',
+                desc: 'Хорошо финансируемый и качественный государственный сектор закрывает базовые потребности всего населения, удерживая частный сектор в дополнительной нише (сервис, выбор врача, платные палаты). Это эффективно сдерживает катастрофические расходы из кармана (OOP).',
+                policy: 'Разделение оплаты: базовые оклады в госсекторе финансируются по бюджету предложения, а оплата за объем/результат (через Национальный офис безопасности здоровья в Таиланде) выравнивает стимулы для государственных и аккредитованных частных клиник.'
+            },
+            {
+                countries: 'Пример: Китай',
+                title: 'Переходная система (декоммерциализация госклиник)',
+                desc: 'Исторически небольшой частный сектор сочетался с высокой долей личных расходов граждан из-за того, что сами государственные больницы работали на коммерческих принципах и зарабатывали на наценках на лекарства и диагностику.',
+                policy: 'Запрет на коммерческую наценку на лекарства в государственных больницах, введение глобальных бюджетов и КСГ (DRG) вместо бесконтрольной оплаты за каждую манипуляцию (Fee-for-service).'
+            }
+        ];
+
+        function selectMixModel(idx) {
+            const m = mixModels[idx];
+            if (!m) return;
+            document.querySelectorAll('.mix-btn').forEach((b, i) => {
+                if (i === idx) {
+                    b.classList.remove('text-slate-400');
+                    b.classList.add('bg-vividBlue', 'text-white');
+                } else {
+                    b.classList.remove('bg-vividBlue', 'text-white');
+                    b.classList.add('text-slate-400');
+                }
+            });
+            document.getElementById('mix-countries').textContent = m.countries;
+            document.getElementById('mix-title').textContent = m.title;
+            document.getElementById('mix-desc').textContent = m.desc;
+            document.getElementById('mix-policy').textContent = m.policy;
+        }
+
+        // Инициализация при загрузке
+        window.addEventListener('DOMContentLoaded', () => {
+            updateCubeGeometry(85, 55, 80);
+            initReaderChart1();
+        });
+    </script>
+</body>
+</html>

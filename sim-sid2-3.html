@@ -1,0 +1,2179 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Индуцированный спрос, моральный риск и стратегические закупки — Симулятор</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #14171c;
+      --bg-surface: #1c2026;
+      --bg-elevated: #232830;
+      --border-subtle: #2b303a;
+      --text-primary: #eef1f6;
+      --text-secondary: #a0a8b8;
+      --accent-blue: #5c9ce6;
+      --accent-green: #3ecf8e;
+      --accent-red: #e05a68;
+      --accent-amber: #f5a623;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .exec-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .exec-panel {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+    }
+
+    .term-pill {
+      display: inline-block;
+      padding: 1px 8px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background-color: rgba(92, 156, 230, 0.14);
+      color: #8abcf5;
+      border: 1px solid rgba(92, 156, 230, 0.3);
+      vertical-align: baseline;
+    }
+
+    .abbr-hint {
+      display: block;
+      font-size: 11px;
+      line-height: 1.35;
+      color: #8c95a6;
+      margin-top: 2px;
+    }
+
+    .tab-btn {
+      color: var(--text-secondary);
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+      background-color: rgba(255, 255, 255, 0.03);
+    }
+
+    .tab-btn.active {
+      color: var(--accent-blue);
+      border-bottom-color: var(--accent-blue);
+      background-color: rgba(92, 156, 230, 0.08);
+    }
+
+    .flip-wrapper {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .flip-chart-card {
+      min-height: 455px;
+    }
+
+    .flip-theory-card {
+      min-height: 225px;
+    }
+
+    .flip-wrapper .flip-back {
+      display: none;
+    }
+
+    .flip-wrapper.flipped .flip-front {
+      display: none;
+    }
+
+    .flip-wrapper.flipped .flip-back {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+    }
+
+    .flip-front {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      padding: 1.25rem;
+    }
+
+    .flip-back {
+      padding: 1.25rem;
+      background-color: #191d24;
+      border-radius: 14px;
+    }
+
+    .chart-box {
+      position: relative;
+      height: 255px;
+      width: 100%;
+    }
+
+    input[type="range"].radio-dial {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      background: #14171c;
+      border: 1px solid #38404e;
+      border-radius: 999px;
+      outline: none;
+      background-image: repeating-linear-gradient(
+        to right,
+        rgba(160, 168, 184, 0.25) 0px,
+        rgba(160, 168, 184, 0.25) 1px,
+        transparent 1px,
+        transparent 10%
+      );
+    }
+
+    input[type="range"].radio-dial::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 24px;
+      border-radius: 3px;
+      background: var(--accent-blue);
+      border: 2px solid #eef1f6;
+      cursor: pointer;
+      box-shadow: 0 0 8px rgba(92, 156, 230, 0.6);
+    }
+
+    input[type="range"].radio-dial::-moz-range-thumb {
+      width: 14px;
+      height: 24px;
+      border-radius: 3px;
+      background: var(--accent-blue);
+      border: 2px solid #eef1f6;
+      cursor: pointer;
+      box-shadow: 0 0 8px rgba(92, 156, 230, 0.6);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#5c9ce6]/30 selection:text-white">
+
+  <!-- TOP EXECUTIVE HEADER -->
+  <header class="sticky top-0 z-40 bg-[#14171c]/95 backdrop-blur-md border-b border-[#2b303a]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="flex items-center gap-3.5">
+        <!-- AlmaU GSB Crisp Inline SVG Emblem -->
+        <div class="flex items-center gap-2.5 pr-3.5 border-r border-[#2b303a] shrink-0">
+          <svg width="40" height="46" viewBox="0 0 76 88" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="AlmaU Graduate School of Business">
+            <path d="M4 3H72V46C72 67.5 55.2 80.5 38 85C20.8 80.5 4 67.5 4 46V3Z" stroke="#eef1f6" stroke-width="3.5" fill="#1c2026" />
+            <text x="38" y="21" text-anchor="middle" fill="#eef1f6" font-family="Inter, sans-serif" font-weight="800" font-size="13" letter-spacing="0.5">ALMAU</text>
+            <line x1="11" y1="26" x2="65" y2="26" stroke="#eef1f6" stroke-width="2" />
+            <path d="M18 33C25 31 32 33 38 37C44 33 51 31 58 33V51C51 49 44 51 38 55C32 51 25 49 18 51V33Z" stroke="#eef1f6" stroke-width="2.2" fill="none" />
+            <line x1="38" y1="37" x2="38" y2="55" stroke="#eef1f6" stroke-width="2" />
+            <circle cx="38" cy="54" r="10.5" fill="#1c2026" stroke="#eef1f6" stroke-width="2.2" />
+            <path d="M38 48C35.5 45.5 31.5 47.5 32.5 51.5C33.5 55.5 38 59.5 38 59.5C38 59.5 42.5 55.5 43.5 51.5C44.5 47.5 40.5 45.5 38 48Z" stroke="#eef1f6" stroke-width="1.8" fill="none" />
+            <path d="M35.5 53C35.5 51.5 39.5 51.5 39.5 53.5C39.5 55.5 36.5 55.5 36.5 57" stroke="#eef1f6" stroke-width="1.6" stroke-linecap="round" />
+            <text x="38" y="75" text-anchor="middle" fill="#eef1f6" font-family="Inter, sans-serif" font-weight="700" font-size="10.5" letter-spacing="1.2">G•S•B</text>
+          </svg>
+          <div class="leading-tight hidden md:block">
+            <div class="text-[11px] font-bold tracking-wide text-[#eef1f6]">Graduate</div>
+            <div class="text-[11px] font-bold tracking-wide text-[#eef1f6]">School of</div>
+            <div class="text-[11px] font-bold tracking-wide text-[#eef1f6]">Business</div>
+          </div>
+        </div>
+
+        <div>
+          <h1 class="text-base sm:text-xl font-bold text-[#eef1f6] leading-snug" data-i18n="mainTitle">
+            Индуцированный спрос, моральный риск и стратегические закупки
+          </h1>
+          <div class="mt-1 flex flex-wrap items-center gap-2">
+            <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider bg-[#5c9ce6]/15 text-[#5c9ce6] border border-[#5c9ce6]/30" data-i18n="simSubtitle">
+              Симулятор
+            </span>
+            <span class="inline-block px-2.5 py-0.5 rounded text-[11px] mono font-semibold bg-[#232830] text-[#a0a8b8] border border-[#2b303a]">
+              MBA O26-ZDR
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact RU / EN Switch -->
+      <div class="inline-flex rounded-xl bg-[#1c2026] p-1 border border-[#2b303a] self-start sm:self-auto">
+        <button id="btn-ru" onclick="setLanguage('ru')" class="px-3.5 py-1.5 text-xs font-bold rounded-lg transition-all bg-[#2b303a] text-white shadow">
+          RU
+        </button>
+        <button id="btn-en" onclick="setLanguage('en')" class="px-3.5 py-1.5 text-xs font-bold rounded-lg transition-all text-[#a0a8b8] hover:text-white">
+          EN
+        </button>
+      </div>
+    </div>
+
+    <!-- THREE TABS -->
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex overflow-x-auto border-t border-[#2b303a]/60">
+      <button onclick="switchTab('tab1')" data-tab="tab1" class="tab-btn active px-5 py-3 text-xs sm:text-sm font-semibold whitespace-nowrap" data-i18n="tab1Title">
+        1. Индуцированный спрос (SID)
+      </button>
+      <button onclick="switchTab('tab2')" data-tab="tab2" class="tab-btn px-5 py-3 text-xs sm:text-sm font-semibold whitespace-nowrap" data-i18n="tab2Title">
+        2. Доля платежей пациента и моральный риск
+      </button>
+      <button onclick="switchTab('tab3')" data-tab="tab3" class="tab-btn px-5 py-3 text-xs sm:text-sm font-semibold whitespace-nowrap" data-i18n="tab3Title">
+        3. Стратегические закупки ФСМС и частный сектор РК
+      </button>
+    </nav>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 space-y-7">
+
+    <!-- ==================== TAB 1: INDUCED DEMAND ==================== -->
+    <section id="tab1" class="tab-panel space-y-7">
+
+      <!-- Flip-Card: Why Healthcare Markets Don't Work by the Textbook -> Who is Kenneth Arrow? -->
+      <div id="cardArrow" class="flip-wrapper flip-theory-card">
+        <div class="flip-front">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#2b303a] pb-3 mb-4">
+            <h2 class="text-base sm:text-lg font-bold text-[#eef1f6]" data-i18n="arrowFrontTitle">
+              Почему рынок медицины не работает по учебнику
+            </h2>
+            <button onclick="toggleFlip('cardArrow', event)" class="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-[#232830] hover:bg-[#2f3642] text-[#5c9ce6] border border-[#38404e] transition shrink-0">
+              <span data-i18n="arrowFlipBtn">Кто такой Кеннет Эрроу? ↻</span>
+            </button>
+          </div>
+          <div id="arrowFrontContent" class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs sm:text-sm text-[#c8d0de]"></div>
+        </div>
+
+        <div class="flip-back">
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#2b303a] pb-3">
+              <h3 class="text-base font-bold text-[#5c9ce6]" data-i18n="arrowBackTitle">
+                Кеннет Эрроу (Kenneth J. Arrow, 1921–2017) и статья 1963 года
+              </h3>
+              <button onclick="toggleFlip('cardArrow', event)" class="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-[#232830] hover:bg-[#2f3642] text-[#eef1f6] border border-[#38404e] transition shrink-0">
+                <span data-i18n="backBtn">← Назад</span>
+              </button>
+            </div>
+            <div id="arrowBackContent" class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs sm:text-sm text-[#c8d0de] leading-relaxed"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Grid: SID & PED -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Chart SID -->
+        <div id="cardChartSID" class="flip-wrapper flip-chart-card">
+          <div class="flip-front">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-3">
+                <div>
+                  <span class="text-[11px] font-semibold uppercase tracking-wider text-[#e05a68]">Information Asymmetry &amp; SID</span>
+                  <h3 class="text-base font-bold text-[#eef1f6]" data-i18n="sidChartTitle">Спрос, индуцированный поставщиком (SID)</h3>
+                </div>
+                <button onclick="toggleFlip('cardChartSID', event)" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#232830] hover:bg-[#2f3642] text-[#e05a68] border border-[#38404e] transition shrink-0">
+                  <span data-i18n="flipBtn">Разбор ↻</span>
+                </button>
+              </div>
+              <div class="chart-box">
+                <canvas id="chartSID"></canvas>
+              </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-[#2b303a] space-y-2">
+              <div class="flex justify-between text-xs">
+                <span class="text-[#a0a8b8]" data-i18n="sidSliderLabel">Сдвиг спроса при оплате за услугу (Fee-for-Service):</span>
+                <span id="sidSliderVal" class="mono font-semibold text-[#e05a68]">+35%</span>
+              </div>
+              <input id="sidSlider" type="range" min="0" max="60" value="35" class="radio-dial" oninput="updateSIDChart(this.value)" />
+              <div id="sidReadout" class="text-xs text-[#f5a623] mono"></div>
+            </div>
+          </div>
+          <div class="flip-back">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between border-b border-[#2b303a] pb-2">
+                <h4 class="text-sm font-bold text-[#e05a68]" data-i18n="sidBackTitle">Разбор графика: Индуцированный спрос (SID)</h4>
+                <button onclick="toggleFlip('cardChartSID', event)" class="px-3 py-1 text-xs font-semibold rounded-lg bg-[#232830] text-[#eef1f6] border border-[#38404e]">
+                  <span data-i18n="flipBackBtn">← График</span>
+                </button>
+              </div>
+              <div id="sidBackContent" class="text-xs text-[#c8d0de] space-y-2.5 leading-relaxed"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chart PED -->
+        <div id="cardChartPED" class="flip-wrapper flip-chart-card">
+          <div class="flip-front">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-3">
+                <div>
+                  <span class="text-[11px] font-semibold uppercase tracking-wider text-[#f5a623]">Price Elasticity of Demand (PED)</span>
+                  <h3 class="text-base font-bold text-[#eef1f6]" data-i18n="pedChartTitle">Ценовая эластичность спроса по видам помощи</h3>
+                </div>
+                <button onclick="toggleFlip('cardChartPED', event)" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#232830] hover:bg-[#2f3642] text-[#f5a623] border border-[#38404e] transition shrink-0">
+                  <span data-i18n="flipBtn">Разбор ↻</span>
+                </button>
+              </div>
+              <div class="chart-box">
+                <canvas id="chartPED"></canvas>
+              </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-[#2b303a] space-y-2">
+              <div class="flex justify-between text-xs">
+                <span class="text-[#a0a8b8]" data-i18n="pedSliderLabel">Рост долевого платежа для пациента:</span>
+                <span id="pedSliderVal" class="mono font-semibold text-[#f5a623]">+20%</span>
+              </div>
+              <input id="pedSlider" type="range" min="5" max="50" value="20" class="radio-dial" oninput="updatePEDChart(this.value)" />
+              <div id="pedReadout" class="text-xs text-[#3ecf8e] mono"></div>
+            </div>
+          </div>
+          <div class="flip-back">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between border-b border-[#2b303a] pb-2">
+                <h4 class="text-sm font-bold text-[#f5a623]" data-i18n="pedBackTitle">Разбор графика: Ценовая эластичность (PED)</h4>
+                <button onclick="toggleFlip('cardChartPED', event)" class="px-3 py-1 text-xs font-semibold rounded-lg bg-[#232830] text-[#eef1f6] border border-[#38404e]">
+                  <span data-i18n="flipBackBtn">← График</span>
+                </button>
+              </div>
+              <div id="pedBackContent" class="text-xs text-[#c8d0de] space-y-2.5 leading-relaxed"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sector Matrix Table -->
+      <div class="exec-card p-5 sm:p-6 space-y-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#5c9ce6]">Sector Comparison</span>
+          <h3 class="text-base sm:text-lg font-bold text-[#eef1f6]" data-i18n="sectorMatrixTitle">Сравнение рыночных условий и регуляторных рычагов по секторам</h3>
+        </div>
+        <div class="overflow-x-auto">
+          <table id="sectorMatrixTable" class="w-full text-left border-collapse text-xs"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: PATIENT COST-SHARING & MORAL HAZARD ==================== -->
+    <section id="tab2" class="tab-panel hidden space-y-7">
+
+      <!-- Flip-Card: Moral Hazard & Cost-Sharing -> Who is Mark Pauly? -->
+      <div id="cardPauly" class="flip-wrapper flip-theory-card">
+        <div class="flip-front">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#2b303a] pb-3 mb-4">
+            <h2 class="text-base sm:text-lg font-bold text-[#eef1f6]" data-i18n="paulyFrontTitle">
+              Моральный риск и доля платежей пациента
+            </h2>
+            <button onclick="toggleFlip('cardPauly', event)" class="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-[#232830] hover:bg-[#2f3642] text-[#3ecf8e] border border-[#38404e] transition shrink-0">
+              <span data-i18n="paulyFlipBtn">Кто такой Марк Паули? ↻</span>
+            </button>
+          </div>
+          <div id="paulyFrontContent" class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs sm:text-sm text-[#c8d0de]"></div>
+        </div>
+
+        <div class="flip-back">
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#2b303a] pb-3">
+              <h3 class="text-base font-bold text-[#3ecf8e]" data-i18n="paulyBackTitle">
+                Марк Паули (Mark V. Pauly) и статья 1968 года о моральном риске
+              </h3>
+              <button onclick="toggleFlip('cardPauly', event)" class="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-[#232830] hover:bg-[#2f3642] text-[#eef1f6] border border-[#38404e] transition shrink-0">
+                <span data-i18n="backBtn">← Назад</span>
+              </button>
+            </div>
+            <div id="paulyBackContent" class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs sm:text-sm text-[#c8d0de] leading-relaxed"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Grid: Moral Hazard & UHC Radar -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Chart Moral Hazard -->
+        <div id="cardChartMH" class="flip-wrapper flip-chart-card">
+          <div class="flip-front">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-3">
+                <div>
+                  <span class="text-[11px] font-semibold uppercase tracking-wider text-[#5c9ce6]">Ex-Post Moral Hazard &amp; DWL</span>
+                  <h3 class="text-base font-bold text-[#eef1f6]" data-i18n="mhChartTitle">Моральный риск при нулевой и долевой оплате пациента</h3>
+                </div>
+                <button onclick="toggleFlip('cardChartMH', event)" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#232830] hover:bg-[#2f3642] text-[#5c9ce6] border border-[#38404e] transition shrink-0">
+                  <span data-i18n="flipBtn">Разбор ↻</span>
+                </button>
+              </div>
+              <div class="chart-box">
+                <canvas id="chartMoralHazard"></canvas>
+              </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-[#2b303a] space-y-2">
+              <div class="flex justify-between text-xs">
+                <span class="text-[#a0a8b8]" data-i18n="mhSliderLabel">Доля платежа пациента (Co-insurance Rate):</span>
+                <span id="mhSliderVal" class="mono font-semibold text-[#5c9ce6]">20%</span>
+              </div>
+              <input id="mhSlider" type="range" min="0" max="100" step="5" value="20" class="radio-dial" oninput="updateMHChart(this.value)" />
+              <div id="mhReadout" class="text-xs text-[#f5a623] mono"></div>
+            </div>
+          </div>
+          <div class="flip-back">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between border-b border-[#2b303a] pb-2">
+                <h4 class="text-sm font-bold text-[#5c9ce6]" data-i18n="mhBackTitle">Разбор графика: Моральный риск (Ex-Post Moral Hazard)</h4>
+                <button onclick="toggleFlip('cardChartMH', event)" class="px-3 py-1 text-xs font-semibold rounded-lg bg-[#232830] text-[#eef1f6] border border-[#38404e]">
+                  <span data-i18n="flipBackBtn">← График</span>
+                </button>
+              </div>
+              <div id="mhBackContent" class="text-xs text-[#c8d0de] space-y-2.5 leading-relaxed"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chart UHC Radar -->
+        <div id="cardChartUHC" class="flip-wrapper flip-chart-card">
+          <div class="flip-front">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-3">
+                <div>
+                  <span class="text-[11px] font-semibold uppercase tracking-wider text-[#3ecf8e]">Universal Health Coverage (UHC)</span>
+                  <h3 class="text-base font-bold text-[#eef1f6]" data-i18n="uhcChartTitle">Профиль всеобщего охвата (UHC Cube)</h3>
+                </div>
+                <button onclick="toggleFlip('cardChartUHC', event)" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#232830] hover:bg-[#2f3642] text-[#3ecf8e] border border-[#38404e] transition shrink-0">
+                  <span data-i18n="flipBtn">Разбор ↻</span>
+                </button>
+              </div>
+              <div class="chart-box">
+                <canvas id="chartUHCRadar"></canvas>
+              </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-[#2b303a] text-xs text-[#a0a8b8]">
+             <span data-i18n="uhcFooter">Внешний бенчмарк к 3D-кубу ВОЗ: здесь тот же механизм защиты от прямых платежей (OOP) показан в сравнении с группами стран с разным уровнем дохода — с акцентом на два главных канала уязвимости: лекарства (Essential Medicines) и непрерывность ПМСП (Primary Care Continuity).</span>
+            </div>
+          </div>
+          <div class="flip-back">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between border-b border-[#2b303a] pb-2">
+                <h4 class="text-sm font-bold text-[#3ecf8e]" data-i18n="uhcBackTitle">Разбор графика: Профиль всеобщего охвата (UHC Cube)</h4>
+                <button onclick="toggleFlip('cardChartUHC', event)" class="px-3 py-1 text-xs font-semibold rounded-lg bg-[#232830] text-[#eef1f6] border border-[#38404e]">
+                  <span data-i18n="flipBackBtn">← График</span>
+                </button>
+              </div>
+              <div id="uhcBackContent" class="text-xs text-[#c8d0de] space-y-2.5 leading-relaxed"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIMULATOR: CO-PAYMENT TRADE-OFF WITH CLEAN NUMERIC DUAL-CURVE CHART -->
+      <div class="exec-card p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-[#2b303a] pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#3ecf8e]">Policy Trade-Off Simulator</span>
+            <h3 class="text-base sm:text-lg font-bold text-[#eef1f6]" data-i18n="sim2Title">
+              Дилемма доли платежей пациента: сдерживание морального риска против катастрофических расходов (CHE)
+            </h3>
+          </div>
+          <div class="exec-panel px-4 py-1.5 text-xs mono">
+            <span class="text-[#a0a8b8]" data-i18n="sim2BadgeLabel">Доля пациента:</span>
+            <span id="sim2CopayVal" class="font-bold text-[#5c9ce6] ml-1">20%</span>
+          </div>
+        </div>
+
+        <input id="sim2Copay" type="range" min="0" max="80" step="5" value="20" class="radio-dial" oninput="recalcSim2(this.value)" />
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <div class="lg:col-span-7 exec-panel p-4 flex flex-col justify-between">
+            <div class="text-xs font-semibold text-[#eef1f6] mb-2" data-i18n="tradeoffChartHeader">
+              Встречные кривые: избыточный спрос (Moral Hazard) против доли семей с CHE &gt;10%
+            </div>
+            <div class="chart-box">
+              <canvas id="chartTradeOff"></canvas>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 flex flex-col justify-between space-y-4">
+            <div class="grid grid-cols-3 gap-2.5">
+              <div class="exec-panel p-3.5">
+                <div class="text-[10px] uppercase text-[#a0a8b8]" data-i18n="m1Label">Moral Hazard</div>
+                <div id="sim2MoralIndex" class="mono text-lg font-bold text-[#f5a623] mt-1">+22.4%</div>
+                <div class="text-[10px] text-[#a0a8b8] mt-0.5" data-i18n="m1Sub">сверх оптимума</div>
+              </div>
+              <div class="exec-panel p-3.5">
+                <div class="text-[10px] uppercase text-[#a0a8b8]" data-i18n="m2Label">Нагрузка фонда</div>
+                <div id="sim2InsurerCost" class="mono text-lg font-bold text-[#5c9ce6] mt-1">97.9 млн</div>
+                <div class="text-[10px] text-[#a0a8b8] mt-0.5" data-i18n="m2Sub">индекс пула</div>
+              </div>
+              <div class="exec-panel p-3.5">
+                <div class="text-[10px] uppercase text-[#a0a8b8]" data-i18n="m3Label">Риск CHE &gt;10%</div>
+                <div id="sim2CheRate" class="mono text-lg font-bold text-[#e05a68] mt-1">3.6%</div>
+                <div class="text-[10px] text-[#a0a8b8] mt-0.5" data-i18n="m3Sub">доля семей</div>
+              </div>
+            </div>
+
+            <div id="sim2Explanation" class="exec-panel p-4 text-xs sm:text-sm text-[#c8d0de] space-y-2 border-l-4 border-l-[#3ecf8e]"></div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== TAB 3: STRATEGIC PURCHASING & PRIVATE SECTOR (KZ) ==================== -->
+    <section id="tab3" class="tab-panel hidden space-y-7">
+
+      <!-- Official Budget Year & Scope Switcher (Гражданский бюджет МЗ РК 2025-2027, корр. 8) -->
+      <div class="exec-card p-5 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#3ecf8e]/15 text-[#3ecf8e] border border-[#3ecf8e]/30" data-i18n="spBudgetSourceBadge">
+                Гражданский бюджет МЗ РК (корр. 8)
+              </span>
+              <span class="text-[11px] mono text-[#a0a8b8]" id="spPoolBreakdownLine">
+                ГОБМП (067): 19.7 млрд ₸ • ОСМС (002): 2 265.0 млрд ₸
+              </span>
+            </div>
+            <h2 class="text-sm sm:text-base font-bold text-[#eef1f6]" id="spActivePoolHeadline">
+              Ресурсная база закупок на 2025 год: 2 284.7 млрд ₸ (Расходы на оказание медпомощи)
+            </h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <!-- Year Selector: 2025 / 2026 / 2027 -->
+            <div class="inline-flex rounded-xl bg-[#14171c] p-1 border border-[#2b303a]" role="group" aria-label="Budget Year">
+              <button type="button" id="yrBtn2025" onclick="setBudgetYear(2025)" class="px-3.5 py-1.5 text-xs font-bold rounded-lg transition-all bg-[#5c9ce6] text-[#14171c] shadow">
+                2025
+              </button>
+              <button type="button" id="yrBtn2026" onclick="setBudgetYear(2026)" class="px-3.5 py-1.5 text-xs font-bold rounded-lg transition-all text-[#a0a8b8] hover:text-white">
+                2026
+              </button>
+              <button type="button" id="yrBtn2027" onclick="setBudgetYear(2027)" class="px-3.5 py-1.5 text-xs font-bold rounded-lg transition-all text-[#a0a8b8] hover:text-white">
+                2027
+              </button>
+            </div>
+
+            <!-- Pool Scope Toggle: Medical Care Pool (067+002) vs Total MoH Budget -->
+            <div class="inline-flex rounded-xl bg-[#14171c] p-1 border border-[#2b303a]" role="group" aria-label="Budget Scope">
+              <button type="button" id="scopeBtnMed" onclick="setBudgetScope('med')" class="px-3 py-1.5 text-xs font-semibold rounded-lg transition-all bg-[#2b303a] text-[#eef1f6] shadow" data-i18n="spScopeMed">
+                Пул медпомощи (067+002)
+              </button>
+              <button type="button" id="scopeBtnTotal" onclick="setBudgetScope('total')" class="px-3 py-1.5 text-xs font-semibold rounded-lg transition-all text-[#a0a8b8] hover:text-white" data-i18n="spScopeTotal">
+                Весь бюджет МЗ РК
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-Year Official Budget Strip -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+          <button type="button" onclick="setBudgetYear(2025)" id="yrCard2025" class="exec-panel p-3 text-left transition border-[#5c9ce6]/60 bg-[#232830]">
+            <div class="flex items-center justify-between text-[11px] text-[#a0a8b8]">
+              <span class="font-semibold text-[#eef1f6]" data-i18n="yr2025Lbl">2025 год (план)</span>
+              <span class="mono text-[#5c9ce6]" id="yr2025ShareBadge">89.6% бюджета МЗ</span>
+            </div>
+            <div class="mono text-base font-bold text-[#eef1f6] mt-1" id="yr2025MainNum">2 284.7 млрд ₸</div>
+            <div class="text-[11px] text-[#8c95a6] mt-0.5" id="yr2025SubNum">Всего МЗ РК: 2 549.2 млрд ₸</div>
+          </button>
+
+          <button type="button" onclick="setBudgetYear(2026)" id="yrCard2026" class="exec-panel p-3 text-left transition hover:border-[#38404e]">
+            <div class="flex items-center justify-between text-[11px] text-[#a0a8b8]">
+              <span class="font-semibold text-[#eef1f6]" data-i18n="yr2026Lbl">2026 год (план)</span>
+              <span class="mono text-[#3ecf8e]" id="yr2026ShareBadge">+6.5% к 2025</span>
+            </div>
+            <div class="mono text-base font-bold text-[#eef1f6] mt-1" id="yr2026MainNum">2 432.8 млрд ₸</div>
+            <div class="text-[11px] text-[#8c95a6] mt-0.5" id="yr2026SubNum">Всего МЗ РК: 2 639.1 млрд ₸</div>
+          </button>
+
+          <button type="button" onclick="setBudgetYear(2027)" id="yrCard2027" class="exec-panel p-3 text-left transition hover:border-[#38404e]">
+            <div class="flex items-center justify-between text-[11px] text-[#a0a8b8]">
+              <span class="font-semibold text-[#eef1f6]" data-i18n="yr2027Lbl">2027 год (план)</span>
+              <span class="mono text-[#3ecf8e]" id="yr2027ShareBadge">+7.9% к 2025</span>
+            </div>
+            <div class="mono text-base font-bold text-[#eef1f6] mt-1" id="yr2027MainNum">2 464.5 млрд ₸</div>
+            <div class="text-[11px] text-[#8c95a6] mt-0.5" id="yr2027SubNum">Всего МЗ РК: 2 646.4 млрд ₸</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Scenario Presets Bar -->
+      <div class="exec-card px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-semibold text-[#eef1f6]" id="spPresetsLblDynamic">Готовые сценарии закупок ФСМС (пул 2025 г.: 2 284.7 млрд ₸):</span>
+          <span class="abbr-hint" data-i18n="spPresetsHint">ФСМС — Фонд социального медицинского страхования (единый стратегический закупщик медуслуг в РК)</span>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="applySpPreset('current')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#232830] hover:bg-[#2f3642] text-[#eef1f6] border border-[#38404e] transition" data-i18n="spPreset1">
+            1. Текущая практика РК
+          </button>
+          <button type="button" onclick="applySpPreset('strategic')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#3ecf8e]/15 hover:bg-[#3ecf8e]/25 text-[#3ecf8e] border border-[#3ecf8e]/35 transition" data-i18n="spPreset2">
+            2. Стратегические закупки (P4P + единый тариф)
+          </button>
+          <button type="button" onclick="applySpPreset('deregulated')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#e05a68]/15 hover:bg-[#e05a68]/25 text-[#e05a68] border border-[#e05a68]/35 transition" data-i18n="spPreset3">
+            3. Дерегуляция рынка
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 KPI Flip-Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- KPI 1 -->
+        <div id="spKpi1" class="flip-wrapper">
+          <div class="flip-front">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-1.5">
+                <div>
+                  <span class="text-xs font-semibold text-[#eef1f6]" data-i18n="spK1Title">Потери пула (SID / приписки)</span>
+                  <span class="abbr-hint" data-i18n="spK1Hint">Индуцированный спрос и фиктивные услуги</span>
+                </div>
+                <button onclick="toggleFlip('spKpi1', event)" class="px-2 py-0.5 text-[11px] font-semibold rounded bg-[#232830] text-[#5c9ce6] border border-[#38404e] shrink-0" data-i18n="flipBtn">Разбор ↻</button>
+              </div>
+              <div id="spLeakVal" class="mono text-2xl font-bold text-[#e05a68]">219 млрд ₸</div>
+            </div>
+            <div id="spLeakSub" class="text-xs text-[#a0a8b8] mt-3 pt-2.5 border-t border-[#2b303a]">9.6% от пула закупок ФСМС</div>
+          </div>
+          <div class="flip-back">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between border-b border-[#2b303a] pb-1.5">
+                <span class="text-xs font-bold text-[#e05a68]" data-i18n="spK1BackT">Механизм утечек пула</span>
+                <button onclick="toggleFlip('spKpi1', event)" class="px-2 py-0.5 text-[11px] font-semibold rounded bg-[#232830] text-[#eef1f6] border border-[#38404e]" data-i18n="backBtn">← Назад</button>
+              </div>
+              <p class="text-xs text-[#c8d0de]" data-i18n="spK1BackD">Индуцированный спрос (SID) и апкодинг (утяжеление диагноза в отчёте) при высокой доле FFS/КСГ за вычетом эффекта цифрового аудита КИМ.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI 2 -->
+        <div id="spKpi2" class="flip-wrapper">
+          <div class="flip-front">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-1.5">
+                <div>
+                  <span class="text-xs font-semibold text-[#eef1f6]" data-i18n="spK2Title">Доля ПМСП в пуле</span>
+                  <span class="abbr-hint" data-i18n="spK2Hint">Первичная медико-санитарная помощь (поликлиники)</span>
+                </div>
+                <button onclick="toggleFlip('spKpi2', event)" class="px-2 py-0.5 text-[11px] font-semibold rounded bg-[#232830] text-[#5c9ce6] border border-[#38404e] shrink-0" data-i18n="flipBtn">Разбор ↻</button>
+              </div>
+              <div id="spPhcVal" class="mono text-2xl font-bold text-[#f5a623]">36.2%</div>
+            </div>
+            <div id="spPhcSub" class="text-xs text-[#a0a8b8] mt-3 pt-2.5 border-t border-[#2b303a]">Цель ВОЗ: ≥40% (~827 млрд ₸)</div>
+          </div>
+          <div class="flip-back">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between border-b border-[#2b303a] pb-1.5">
+                <span class="text-xs font-bold text-[#3ecf8e]" data-i18n="spK2BackT">Приоритет ПМСП</span>
+                <button onclick="toggleFlip('spKpi2', event)" class="px-2 py-0.5 text-[11px] font-semibold rounded bg-[#232830] text-[#eef1f6] border border-[#38404e]" data-i18n="backBtn">← Назад</button>
+              </div>
+              <p class="text-xs text-[#c8d0de]" data-i18n="spK2BackD">Комплексный подушевой норматив (КПН) и бонусы за результат (P4P/СКПН) перенаправляют ресурсы на профилактику в поликлиниках.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI 3 -->
+        <div id="spKpi3" class="flip-wrapper">
+          <div class="flip-front">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-1.5">
+                <div>
+                  <span class="text-xs font-semibold text-[#eef1f6]" data-i18n="spK3Title">Доплаты в частных клиниках</span>
+                  <span class="abbr-hint" data-i18n="spK3Hint">Balance Billing — взимание платы сверх тарифа ФСМС</span>
+                </div>
+                <button onclick="toggleFlip('spKpi3', event)" class="px-2 py-0.5 text-[11px] font-semibold rounded bg-[#232830] text-[#5c9ce6] border border-[#38404e] shrink-0" data-i18n="flipBtn">Разбор ↻</button>
+              </div>
+              <div id="spBbVal" class="mono text-2xl font-bold text-[#f5a623]">15.8%</div>
+            </div>
+            <div id="spBbSub" class="text-xs text-[#a0a8b8] mt-3 pt-2.5 border-t border-[#2b303a]">~173 млрд ₸ сверх тарифа (Balance Billing)</div>
+          </div>
+          <div class="flip-back">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between border-b border-[#2b303a] pb-1.5">
+                <span class="text-xs font-bold text-[#f5a623]" data-i18n="spK3BackT">Риск Balance Billing</span>
+                <button onclick="toggleFlip('spKpi3', event)" class="px-2 py-0.5 text-[11px] font-semibold rounded bg-[#232830] text-[#eef1f6] border border-[#38404e]" data-i18n="backBtn">← Назад</button>
+              </div>
+              <p class="text-xs text-[#c8d0de]" data-i18n="spK3BackD">Двойная оплата: клиника получает возмещение из пула ФСМС по госзаказу и дополнительно берёт доплату с пациента из кармана (OOP).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI 4 -->
+        <div id="spKpi4" class="flip-wrapper">
+          <div class="flip-front">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-1.5">
+                <div>
+                  <span class="text-xs font-semibold text-[#eef1f6]" data-i18n="spK4Title">Индекс ценности закупок</span>
+                  <span class="abbr-hint" data-i18n="spK4Hint">Value-Based Purchasing — баланс цены и качества</span>
+                </div>
+                <button onclick="toggleFlip('spKpi4', event)" class="px-2 py-0.5 text-[11px] font-semibold rounded bg-[#232830] text-[#5c9ce6] border border-[#38404e] shrink-0" data-i18n="flipBtn">Разбор ↻</button>
+              </div>
+              <div id="spQualVal" class="mono text-2xl font-bold text-[#3ecf8e]">64.0 / 100</div>
+            </div>
+            <div id="spQualSub" class="text-xs text-[#a0a8b8] mt-3 pt-2.5 border-t border-[#2b303a]">Госпитализации по ХНИЗ: умеренно</div>
+          </div>
+          <div class="flip-back">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between border-b border-[#2b303a] pb-1.5">
+                <span class="text-xs font-bold text-[#3ecf8e]" data-i18n="spK4BackT">Value-Based Purchasing</span>
+                <button onclick="toggleFlip('spKpi4', event)" class="px-2 py-0.5 text-[11px] font-semibold rounded bg-[#232830] text-[#eef1f6] border border-[#38404e]" data-i18n="backBtn">← Назад</button>
+              </div>
+              <p class="text-xs text-[#c8d0de]" data-i18n="spK4BackD">Сводный индикатор баланса между конкуренцией частных клиник, контролем качества (P4P) и снижением осложнений по ХНИЗ (хроническим неинфекционным заболеваниям).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls + Charts Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Left Column: Sliders & Toggles -->
+        <div class="lg:col-span-5 exec-card p-5 space-y-5 flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#5c9ce6] border-b border-[#2b303a] pb-2" data-i18n="spCtrlHdr">
+              Рычаги контрактования ФСМС и частного сектора
+            </div>
+
+            <!-- Slider 1: FFS / DRG -->
+            <div class="space-y-1.5">
+              <div class="flex justify-between items-start text-xs gap-2">
+                <div>
+                  <span class="text-[#eef1f6] font-medium" data-i18n="spSl1">Оплата за объём / случай (FFS и КСГ):</span>
+                  <span class="abbr-hint" data-i18n="spSl1Hint">FFS (Fee-for-Service) — оплата за услугу; КСГ — клинико-затратные группы</span>
+                </div>
+                <span id="spLblFfs" class="mono font-semibold text-[#f5a623] shrink-0">62%</span>
+              </div>
+              <input id="spSlFfs" type="range" min="20" max="85" value="62" class="radio-dial" oninput="recalcPurchasing()" />
+            </div>
+
+            <!-- Slider 2: P4P -->
+            <div class="space-y-1.5">
+              <div class="flex justify-between items-start text-xs gap-2">
+                <div>
+                  <span class="text-[#eef1f6] font-medium" data-i18n="spSl2">Бонусы за качество и результат (P4P / СКПН):</span>
+                  <span class="abbr-hint" data-i18n="spSl2Hint">P4P (Pay-for-Performance) / СКПН — стимулирующий компонент подушевого норматива</span>
+                </div>
+                <span id="spLblP4p" class="mono font-semibold text-[#3ecf8e] shrink-0">6%</span>
+              </div>
+              <input id="spSlP4p" type="range" min="0" max="25" value="6" class="radio-dial" oninput="recalcPurchasing()" />
+              <div id="spKpnNote" class="text-[11px] text-[#a0a8b8]">
+                Подушевой норматив (КПН — комплексный подушевой норматив на 1 жителя в ПМСП): <span class="mono font-semibold text-[#5c9ce6]">32%</span>
+              </div>
+            </div>
+
+            <!-- Slider 3: Digital Audit -->
+            <div class="space-y-1.5">
+              <div class="flex justify-between items-start text-xs gap-2">
+                <div>
+                  <span class="text-[#eef1f6] font-medium" data-i18n="spSl3">Глубина цифрового аудита счетов (КИМ):</span>
+                  <span class="abbr-hint" data-i18n="spSl3Hint">КИМ — клинико-экономический мониторинг счетов и выявление приписок</span>
+                </div>
+                <span id="spLblAudit" class="mono font-semibold text-[#5c9ce6] shrink-0">45%</span>
+              </div>
+              <input id="spSlAudit" type="range" min="10" max="95" step="5" value="45" class="radio-dial" oninput="recalcPurchasing()" />
+            </div>
+
+            <!-- Slider 4: Private Sector Share -->
+            <div class="space-y-1.5">
+              <div class="flex justify-between items-start text-xs gap-2">
+                <div>
+                  <span class="text-[#eef1f6] font-medium" data-i18n="spSl4">Доля частных клиник в пуле ФСМС:</span>
+                  <span class="abbr-hint" data-i18n="spSl4Hint">Участие частных медорганизаций в исполнении госзаказа ГОБМП и ОСМС</span>
+                </div>
+                <span id="spLblPriv" class="mono font-semibold text-[#3ecf8e] shrink-0">48%</span>
+              </div>
+              <input id="spSlPriv" type="range" min="15" max="70" value="48" class="radio-dial" oninput="recalcPurchasing()" />
+            </div>
+          </div>
+
+          <!-- Checkboxes -->
+          <div class="space-y-2.5 pt-2 border-t border-[#2b303a]">
+            <label class="flex items-start gap-2.5 p-3 exec-panel cursor-pointer">
+              <input id="spChkBanBb" type="checkbox" class="mt-0.5 accent-[#3ecf8e]" onchange="recalcPurchasing()" />
+              <div class="text-xs">
+                <div class="font-semibold text-[#eef1f6]" data-i18n="spChk1T">Запрет доплат сверх тарифа (No Balance Billing)</div>
+                <div class="text-[11px] text-[#a0a8b8]" data-i18n="spChk1D">Частная клиника принимает тариф ФСМС как полную оплату без поборов с пациента</div>
+              </div>
+            </label>
+
+            <label class="flex items-start gap-2.5 p-3 exec-panel cursor-pointer">
+              <input id="spChkAccred" type="checkbox" checked class="mt-0.5 accent-[#5c9ce6]" onchange="recalcPurchasing()" />
+              <div class="text-xs">
+                <div class="font-semibold text-[#eef1f6]" data-i18n="spChk2T">Единая аккредитация и интеграция с МИС</div>
+                <div class="text-[11px] text-[#a0a8b8]" data-i18n="spChk2D">МИС — медицинская информационная система; допуск только при подтверждённой базе</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Right Column: Two Charts -->
+        <div class="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="exec-card p-5 flex flex-col justify-between">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-[#5c9ce6]">SHIF Pool Allocation</span>
+              <h3 class="text-sm font-bold text-[#eef1f6] mb-3" id="spCh1TDynamic">Структура пула закупок 2025 (2 284.7 млрд ₸)</h3>
+              <div class="chart-box">
+                <canvas id="chartSpMix"></canvas>
+              </div>
+            </div>
+            <div id="spDiagBox1" class="mt-3 pt-2.5 border-t border-[#2b303a] text-xs text-[#c8d0de]"></div>
+          </div>
+
+          <div class="exec-card p-5 flex flex-col justify-between">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-[#3ecf8e]">Public vs Private Providers</span>
+              <h3 class="text-sm font-bold text-[#eef1f6] mb-3" data-i18n="spCh2T">Госсектор, частные клиники и доплаты (млрд ₸)</h3>
+              <div class="chart-box">
+                <canvas id="chartSpSector"></canvas>
+              </div>
+            </div>
+            <div id="spDiagBox2" class="mt-3 pt-2.5 border-t border-[#2b303a] text-xs text-[#c8d0de]"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Practical Case Assignment for MBA O26-ZDR + Compact Glossary & Methodology -->
+      <div class="exec-card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#2b303a] pb-2.5">
+          <h3 class="text-sm sm:text-base font-bold text-[#eef1f6]" data-i18n="spTaskHdr">
+            Практическое задание для группы MBA O26-ZDR
+          </h3>
+          <span class="text-[11px] mono text-[#a0a8b8]">Гражданский бюджет МЗ РК 2025–2027 (корр. 8) • World Bank DCP4</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-[#c8d0de]">
+          <div class="exec-panel p-4 border-l-4 border-l-[#3ecf8e]" id="spTask1"></div>
+          <div class="exec-panel p-4 border-l-4 border-l-[#5c9ce6]" id="spTask2"></div>
+          <div class="exec-panel p-4 border-l-4 border-l-[#f5a623]" id="spTask3"></div>
+        </div>
+
+        <!-- Methodology & Official Budget Breakdown Note -->
+        <div class="exec-panel p-3.5 text-[11px] text-[#a0a8b8] leading-relaxed" id="spMethodNote"></div>
+
+        <!-- Compact Glossary Strip -->
+        <div class="pt-3 border-t border-[#2b303a] text-[11px] text-[#8c95a6] leading-relaxed" id="spGlossaryBox"></div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script>
+    let currentLang = 'ru';
+    const charts = {};
+
+    // Official data from Civil Budget of MoH RK 2025–2027 (Adjustment 8, million KZT -> converted to billion KZT)
+    const BUDGET_DATA = {
+      2025: {
+        gobmp: 19.7399,   // БП 067: 19 739,9 млн ₸
+        osms: 2264.9999,  // БП 002 (002-100, 002-101, 002-102): 2 264 999,9 млн ₸
+        medCare: 2284.7,  // Расходы на оказание медпомощи: 2 284 739,8 млн ₸
+        totalMoh: 2549.2, // Всего поддержанные расходы МЗ РК: 2 549 243,3 млн ₸
+        phPublic: 48.1,   // БП 070 Охрана общественного здоровья: 48 087,0 млн ₸
+        strat2: 2353.8,   // СН 2 Совершенствование организации медпомощи: 2 353 805,6 млн ₸
+        strat3: 98.7,     // СН 3 Совершенствование финансирования медпомощи (БП 053): 98 665,6 млн ₸
+        outside: 48.7     // Расходы вне стратегических направлений: 48 685,1 млн ₸
+      },
+      2026: {
+        gobmp: 17.3234,   // БП 067: 17 323,4 млн ₸
+        osms: 2415.4369,  // БП 002: 2 415 436,9 млн ₸
+        medCare: 2432.8,  // Расходы на оказание медпомощи: 2 432 760,3 млн ₸
+        totalMoh: 2639.1, // Всего поддержанные расходы МЗ РК: 2 639 131,2 млн ₸
+        phPublic: 49.2,   // БП 070: 49 196,7 млн ₸
+        strat2: 2502.7,   // СН 2: 2 502 701,1 млн ₸
+        strat3: 46.7,     // СН 3 (БП 053): 46 693,0 млн ₸
+        outside: 40.5     // Расходы вне стратегических направлений: 40 540,4 млн ₸
+      },
+      2027: {
+        gobmp: 17.3526,   // БП 067: 17 352,6 млн ₸
+        osms: 2447.1478,  // БП 002: 2 447 147,8 млн ₸
+        medCare: 2464.5,  // Расходы на оказание медпомощи: 2 464 500,4 млн ₸
+        totalMoh: 2646.4, // Всего поддержанные расходы МЗ РК: 2 646 360,1 млн ₸
+        phPublic: 47.5,   // БП 070: 47 466,8 млн ₸
+        strat2: 2529.5,   // СН 2: 2 529 520,2 млн ₸
+        strat3: 28.6,     // СН 3 (БП 053): 28 601,6 млн ₸
+        outside: 40.8     // Расходы вне стратегических направлений: 40 771,5 млн ₸
+      }
+    };
+
+    let selectedYear = 2025;
+    let selectedScope = 'med'; // 'med' = 067 + 002 (Расходы на оказание медпомощи), 'total' = Весь бюджет МЗ РК
+
+    function getActivePool() {
+      const yrObj = BUDGET_DATA[selectedYear];
+      return selectedScope === 'med' ? yrObj.medCare : yrObj.totalMoh;
+    }
+
+    function fmtNum(val, decimals = 1) {
+      const fixed = Number(val).toFixed(decimals);
+      const parts = fixed.split('.');
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      return decimals > 0 ? parts.join('.') : parts[0];
+    }
+
+    const dwlTrianglePlugin = {
+      id: 'dwlTrianglePlugin',
+      beforeDatasetsDraw(chart) {
+        const tri = chart.options.plugins && chart.options.plugins.dwlTriangle;
+        if (!tri || !tri.vertices || tri.vertices.length !== 3) return;
+
+        const xScale = chart.scales.x;
+        const yScale = chart.scales.y;
+        if (!xScale || !yScale) return;
+
+        const ctx = chart.ctx;
+        ctx.save();
+        ctx.beginPath();
+        tri.vertices.forEach((pt, idx) => {
+          const px = xScale.getPixelForValue(pt.x);
+          const py = yScale.getPixelForValue(pt.y);
+          if (idx === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        });
+        ctx.closePath();
+        ctx.fillStyle = tri.fillColor || 'rgba(224, 90, 104, 0.30)';
+        ctx.fill();
+        ctx.restore();
+      }
+    };
+
+    const copayMarkerPlugin = {
+      id: 'copayMarkerPlugin',
+      afterDatasetsDraw(chart) {
+        const marker = chart.options.plugins && chart.options.plugins.copayMarker;
+        if (!marker || typeof marker.x !== 'number') return;
+
+        const xScale = chart.scales.x;
+        const yScale = chart.scales.y;
+        if (!xScale || !yScale) return;
+
+        const px = xScale.getPixelForValue(marker.x);
+        const pyMh = yScale.getPixelForValue(marker.yMh);
+        const pyChe = yScale.getPixelForValue(marker.yChe);
+
+        const ctx = chart.ctx;
+        ctx.save();
+
+        ctx.beginPath();
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = 'rgba(238, 241, 246, 0.35)';
+        ctx.lineWidth = 1.5;
+        ctx.moveTo(px, yScale.top);
+        ctx.lineTo(px, yScale.bottom);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.beginPath();
+        ctx.arc(px, pyMh, 6, 0, Math.PI * 2);
+        ctx.fillStyle = '#f5a623';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#eef1f6';
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(px, pyChe, 6, 0, Math.PI * 2);
+        ctx.fillStyle = '#e05a68';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#eef1f6';
+        ctx.stroke();
+
+        ctx.restore();
+      }
+    };
+
+    Chart.register(dwlTrianglePlugin, copayMarkerPlugin);
+
+    const i18n = {
+      ru: {
+        mainTitle: 'Индуцированный спрос, моральный риск и стратегические закупки',
+        simSubtitle: 'Симулятор',
+        tab1Title: '1. Индуцированный спрос (SID)',
+        tab2Title: '2. Доля платежей пациента и моральный риск',
+        tab3Title: '3. Стратегические закупки ФСМС и частный сектор РК',
+        arrowFrontTitle: 'Почему рынок медицины не работает по учебнику',
+        arrowFlipBtn: 'Кто такой Кеннет Эрроу? ↻',
+        arrowBackTitle: 'Кеннет Эрроу (Kenneth J. Arrow, 1921–2017) и статья 1963 года',
+        backBtn: '← Назад',
+        sidChartTitle: 'Спрос, индуцированный поставщиком (SID)',
+        sidSliderLabel: 'Сдвиг спроса при оплате за услугу (Fee-for-Service):',
+        sidBackTitle: 'Разбор графика: Индуцированный спрос (SID)',
+        pedChartTitle: 'Ценовая эластичность спроса по видам помощи',
+        pedSliderLabel: 'Рост долевого платежа для пациента:',
+        pedBackTitle: 'Разбор графика: Ценовая эластичность (PED)',
+        sectorMatrixTitle: 'Сравнение рыночных условий и регуляторных рычагов по секторам',
+        paulyFrontTitle: 'Моральный риск и доля платежей пациента',
+        paulyFlipBtn: 'Кто такой Марк Паули? ↻',
+        paulyBackTitle: 'Марк Паули (Mark V. Pauly) и статья 1968 года о моральном риске',
+        mhChartTitle: 'Моральный риск при нулевой и долевой оплате пациента',
+        mhSliderLabel: 'Доля платежа пациента (Co-insurance Rate):',
+        mhBackTitle: 'Разбор графика: Моральный риск (Ex-Post Moral Hazard)',
+        uhcChartTitle: 'Профиль всеобщего охвата (UHC Cube)',
+        uhcFooter: 'Внешний бенчмарк к 3D-кубу ВОЗ: здесь тот же механизм защиты от прямых платежей (OOP) показан в сравнении с группами стран с разным уровнем дохода — с акцентом на два главных канала уязвимости: лекарства (Essential Medicines) и непрерывность ПМСП (Primary Care Continuity).',
+        uhcBackTitle: 'Разбор графика: Профиль всеобщего охвата (UHC Cube)',
+        sim2Title: 'Дилемма доли платежей пациента: сдерживание морального риска против катастрофических расходов (CHE)',
+        sim2BadgeLabel: 'Доля пациента:',
+        tradeoffChartHeader: 'Встречные кривые: избыточный спрос (Moral Hazard) против доли семей с CHE >10%',
+        m1Label: 'Moral Hazard',
+        m1Sub: 'сверх оптимума',
+        m2Label: 'Нагрузка фонда',
+        m2Sub: 'индекс пула',
+        m3Label: 'Риск CHE >10%',
+        m3Sub: 'доля семей',
+        flipBtn: 'Разбор ↻',
+        flipBackBtn: '← График',
+        spBudgetSourceBadge: 'Гражданский бюджет МЗ РК (корр. 8)',
+        spScopeMed: 'Пул медпомощи (067+002)',
+        spScopeTotal: 'Весь бюджет МЗ РК',
+        yr2025Lbl: '2025 год (план)',
+        yr2026Lbl: '2026 год (план)',
+        yr2027Lbl: '2027 год (план)',
+        spPresetsHint: 'ФСМС — Фонд социального медицинского страхования (единый стратегический закупщик медуслуг в РК)',
+        spPreset1: '1. Текущая практика РК',
+        spPreset2: '2. Стратегические закупки (P4P + единый тариф)',
+        spPreset3: '3. Дерегуляция рынка',
+        spK1Title: 'Потери пула (SID / приписки)',
+        spK1Hint: 'Индуцированный спрос и фиктивные услуги',
+        spK1BackT: 'Механизм утечек пула',
+        spK1BackD: 'Индуцированный спрос (SID) и апкодинг (утяжеление диагноза в отчёте) при высокой доле FFS/КСГ за вычетом эффекта цифрового аудита КИМ.',
+        spK2Title: 'Доля ПМСП в пуле',
+        spK2Hint: 'Первичная медико-санитарная помощь (поликлиники)',
+        spK2BackT: 'Приоритет ПМСП',
+        spK2BackD: 'Комплексный подушевой норматив (КПН) и бонусы за результат (P4P/СКПН) перенаправляют ресурсы на профилактику в поликлиниках.',
+        spK3Title: 'Доплаты в частных клиниках',
+        spK3Hint: 'Balance Billing — взимание платы сверх тарифа ФСМС',
+        spK3BackT: 'Риск Balance Billing',
+        spK3BackD: 'Двойная оплата: клиника получает возмещение из пула ФСМС по госзаказу и дополнительно берёт доплату с пациента из кармана (OOP).',
+        spK4Title: 'Индекс ценности закупок',
+        spK4Hint: 'Value-Based Purchasing — баланс цены и качества',
+        spK4BackT: 'Value-Based Purchasing',
+        spK4BackD: 'Сводный индикатор баланса между конкуренцией частных клиник, контролем качества (P4P) и снижением осложнений по ХНИЗ (хроническим неинфекционным заболеваниям).',
+        spCtrlHdr: 'Рычаги контрактования ФСМС и частного сектора',
+        spSl1: 'Оплата за объём / случай (FFS и КСГ):',
+        spSl1Hint: 'FFS (Fee-for-Service) — оплата за услугу; КСГ — клинико-затратные группы (оплата за пролеченный случай)',
+        spSl2: 'Бонусы за качество и результат (P4P / СКПН):',
+        spSl2Hint: 'P4P (Pay-for-Performance) / СКПН — стимулирующий компонент подушевого норматива за результат',
+        spSl3: 'Глубина цифрового аудита счетов (КИМ):',
+        spSl3Hint: 'КИМ — клинико-экономический мониторинг счетов и выявление приписок',
+        spSl4: 'Доля частных клиник в пуле ФСМС:',
+        spSl4Hint: 'Участие частных медорганизаций в исполнении госзаказа ГОБМП и ОСМС',
+        spChk1T: 'Запрет доплат сверх тарифа (No Balance Billing)',
+        spChk1D: 'Частная клиника принимает тариф ФСМС как полную оплату без поборов с пациента',
+        spChk2T: 'Единая аккредитация и интеграция с МИС',
+        spChk2D: 'МИС — медицинская информационная система; допуск только при подтверждённой базе',
+        spCh2T: 'Госсектор, частные клиники и доплаты (млрд ₸)',
+        spTaskHdr: 'Практическое задание для группы MBA O26-ZDR'
+      },
+      en: {
+        mainTitle: 'Induced Demand, Moral Hazard & Strategic Purchasing',
+        simSubtitle: 'Simulator',
+        tab1Title: '1. Supplier-Induced Demand (SID)',
+        tab2Title: '2. Patient Cost-Sharing & Moral Hazard',
+        tab3Title: '3. SHIF Strategic Purchasing & Private Sector (RK)',
+        arrowFrontTitle: "Why Healthcare Markets Don't Work by the Textbook",
+        arrowFlipBtn: 'Who is Kenneth Arrow? ↻',
+        arrowBackTitle: 'Kenneth J. Arrow (1921–2017) & His Landmark 1963 Paper',
+        backBtn: '← Back',
+        sidChartTitle: 'Supplier-Induced Demand (SID)',
+        sidSliderLabel: 'Demand shift under Fee-for-Service incentives:',
+        sidBackTitle: 'Chart Breakdown: Supplier-Induced Demand (SID)',
+        pedChartTitle: 'Price Elasticity of Demand (PED) by Care Type',
+        pedSliderLabel: 'Patient cost-sharing / price increase:',
+        pedBackTitle: 'Chart Breakdown: Price Elasticity (PED)',
+        sectorMatrixTitle: 'Comparison of Market Conditions & Policy Levers by Sector',
+        paulyFrontTitle: 'Moral Hazard & Patient Cost-Sharing',
+        paulyFlipBtn: 'Who is Mark Pauly? ↻',
+        paulyBackTitle: 'Mark V. Pauly & His Classic 1968 Moral Hazard Analysis',
+        mhChartTitle: 'Ex-Post Moral Hazard Under Zero vs. Partial Patient Cost-Sharing',
+        mhSliderLabel: 'Patient Co-Insurance Rate:',
+        mhBackTitle: 'Chart Breakdown: Ex-Post Moral Hazard',
+        uhcChartTitle: 'Universal Health Coverage Profile (UHC Cube)',
+        uhcFooter: 'External benchmark to the WHO 3D Cube: the same OOP protection mechanism is shown across country income groups, highlighting the two primary vulnerability channels—Essential Medicines and Primary Care Continuity.',
+        uhcBackTitle: 'Chart Breakdown: Universal Health Coverage Profile (UHC Cube)',
+        sim2Title: 'Patient Cost-Sharing Trade-Off: Containing Moral Hazard vs. Catastrophic Health Expenditure (CHE)',
+        sim2BadgeLabel: 'Patient share:',
+        tradeoffChartHeader: 'Opposing Curves: Excess Demand (Moral Hazard) vs. Households with CHE >10%',
+        m1Label: 'Moral Hazard',
+        m1Sub: 'above optimum',
+        m2Label: 'Insurer Outlay',
+        m2Sub: 'pool index',
+        m3Label: 'CHE >10% Risk',
+        m3Sub: 'households',
+        flipBtn: 'Breakdown ↻',
+        flipBackBtn: '← Chart',
+        spBudgetSourceBadge: 'MoH RK Civil Budget (Adj. 8)',
+        spScopeMed: 'Medical Care Pool (067+002)',
+        spScopeTotal: 'Total MoH RK Budget',
+        yr2025Lbl: '2025 Plan',
+        yr2026Lbl: '2026 Plan',
+        yr2027Lbl: '2027 Plan',
+        spPresetsHint: 'SHIF — Social Health Insurance Fund (single strategic purchaser in Kazakhstan)',
+        spPreset1: '1. Current RK Practice',
+        spPreset2: '2. Strategic Purchasing (P4P + Unified Tariff)',
+        spPreset3: '3. Market Deregulation',
+        spK1Title: 'Pool Leakage (SID / Upcoding)',
+        spK1Hint: 'Supplier-induced demand & phantom claims',
+        spK1BackT: 'Pool Leakage Mechanism',
+        spK1BackD: 'Supplier-induced demand (SID) and diagnostic upcoding under high FFS/DRG shares adjusted for digital claims auditing.',
+        spK2Title: 'PHC Share in Pool',
+        spK2Hint: 'Primary Health Care clinics & family doctors',
+        spK2BackT: 'Primary Care Priority',
+        spK2BackD: 'Capitation and Pay-for-Performance (P4P) bonuses shift resources toward prevention in primary clinics.',
+        spK3Title: 'Private Clinic Extra Billing',
+        spK3Hint: 'Balance Billing — charging patients above SHIF tariff',
+        spK3BackT: 'Balance Billing Risk',
+        spK3BackD: 'Double billing: clinics collect the SHIF tariff while charging patients additional out-of-pocket (OOP) fees.',
+        spK4Title: 'Purchasing Value Index',
+        spK4Hint: 'Value-Based Purchasing — cost & quality balance',
+        spK4BackT: 'Value-Based Purchasing',
+        spK4BackD: 'Composite score balancing private competition, quality incentives (P4P), and lower avoidable NCD hospitalizations.',
+        spCtrlHdr: 'SHIF Contracting & Private Sector Levers',
+        spSl1: 'Volume / Case Payment (FFS & DRG):',
+        spSl1Hint: 'FFS (Fee-for-Service) per procedure; DRG (Diagnosis-Related Groups) per inpatient case',
+        spSl2: 'Quality & Outcome Bonuses (P4P):',
+        spSl2Hint: 'P4P (Pay-for-Performance) outcome bonuses for early detection & chronic care control',
+        spSl3: 'Digital Claims Audit Depth:',
+        spSl3Hint: 'Automated clinical & billing utilization audit to detect phantom claims',
+        spSl4: 'Private Provider Share in SHIF Pool:',
+        spSl4Hint: 'Share of private clinics contracted under public benefit packages',
+        spChk1T: 'Strict Ban on Extra Charges (No Balance Billing)',
+        spChk1D: 'Private clinics accept SHIF tariff as payment in full without extra patient fees',
+        spChk2T: 'Unified Accreditation & HIS Integration',
+        spChk2D: 'HIS — Health Information System; contracting limited to verified clinical facilities',
+        spCh2T: 'Public, Private Providers & Extra Billing (B ₸)',
+        spTaskHdr: 'Practical Case Assignment for MBA O26-ZDR'
+      }
+    };
+
+    const contentBlocks = {
+      ru: {
+        arrowFront: `
+          <div class="exec-panel p-4 space-y-2">
+            <h3 class="font-bold text-[#5c9ce6] text-sm">1. Неопределённость болезни и исхода</h3>
+            <p class="text-xs text-[#c8d0de]">Момент наступления болезни случаен (<span class="term-pill">Uncertainty</span>), а результат лечения не гарантирован. Неприятие риска (<span class="term-pill">Risk Aversion</span>) порождает спрос на страхование, но сама страховка меняет поведение пациентов и клиник.</p>
+          </div>
+          <div class="exec-panel p-4 space-y-2">
+            <h3 class="font-bold text-[#f5a623] text-sm">2. Информационная асимметрия</h3>
+            <p class="text-xs text-[#c8d0de]">Врач знает о диагнозе и методах лечения неизмеримо больше пациента (<span class="term-pill">Information Asymmetry</span>). Пациент выступает принципалом, а врач — агентом (<span class="term-pill">Principal–Agent</span>), принимающим решения от имени пациента.</p>
+          </div>
+          <div class="exec-panel p-4 space-y-2">
+            <h3 class="font-bold text-[#e05a68] text-sm">3. Индуцированный спрос (SID)</h3>
+            <p class="text-xs text-[#c8d0de]">При оплате за каждую отдельную услугу (<span class="term-pill">Fee-for-Service</span>) финансовый стимул врача может сдвигать спрос вправо сверх клинической необходимости — возникает <span class="term-pill">Supplier-Induced Demand</span> и чистые потери благосостояния (<span class="term-pill">DWL</span>).</p>
+          </div>
+        `,
+        arrowBack: `
+          <div class="exec-panel p-4 space-y-2">
+            <h4 class="font-bold text-[#eef1f6] text-sm">Кто такой Кеннет Эрроу?</h4>
+            <p class="text-xs text-[#c8d0de]">Американский экономист, лауреат Нобелевской премии по экономике (1972) за новаторский вклад в теорию общего экономического равновесия и экономику благосостояния. Его статья 1963 года <em>«Uncertainty and the Welfare Economics of Medical Care»</em> считается точкой отсчёта современной экономики здравоохранения как самостоятельной дисциплины.</p>
+          </div>
+          <div class="exec-panel p-4 space-y-2">
+            <h4 class="font-bold text-[#5c9ce6] text-sm">Главный вывод Эрроу для управленцев</h4>
+            <p class="text-xs text-[#c8d0de]">Эрроу доказал, что классическая теорема о невидимой руке рынка в медицине не работает из-за нестрахуемых рисков и <span class="term-pill">Information Asymmetry</span>. Когда рынок не способен обеспечить оптимальное распределение ресурсов, общество формирует нерыночные институты: обязательное страхование, лицензирование врачей, клинический аудит и оплату за результат (<span class="term-pill">DRG / Capitation</span>).</p>
+          </div>
+        `,
+        paulyFront: `
+          <div class="exec-panel p-4 space-y-2">
+            <h3 class="font-bold text-[#3ecf8e] text-sm">1. Смысл долевого платежа пациента</h3>
+            <p class="text-xs text-[#c8d0de]">В страховании <span class="term-pill">Co-Payment</span> (фиксированная доплата) и <span class="term-pill">Co-Insurance</span> (процентная доля) означают <strong>долевой платёж самого пациента</strong> в точке обращения, когда остальную часть счёта оплачивает страховой фонд или бюджет.</p>
+          </div>
+          <div class="exec-panel p-4 space-y-2">
+            <h3 class="font-bold text-[#5c9ce6] text-sm">2. Механизм Ex-Post Moral Hazard</h3>
+            <p class="text-xs text-[#c8d0de]">Когда полис снижает цену визита для пациента до нуля (<span class="term-pill">c = 0%</span>), пациент обращается за услугами, чья реальная ценность ниже затрат на их производство (<span class="term-pill">MC</span>). Возникает избыточный объём <span class="term-pill">Q₁ − Q₀</span> и потери благосостояния (<span class="term-pill">DWL</span>).</p>
+          </div>
+          <div class="exec-panel p-4 space-y-2">
+            <h3 class="font-bold text-[#e05a68] text-sm">3. Обратная сторона: риск CHE &gt;10%</h3>
+            <p class="text-xs text-[#c8d0de]">Если сделать долю пациента слишком высокой, лишние визиты исчезнут, но при тяжёлой болезни расходы из кармана (<span class="term-pill">Out-of-Pocket</span>) превысят 10% бюджета семьи — это катастрофические расходы (<span class="term-pill">CHE</span>) или отказ от лечения.</p>
+          </div>
+        `,
+        paulyBack: `
+          <div class="exec-panel p-4 space-y-2">
+            <h4 class="font-bold text-[#eef1f6] text-sm">Кто такой Марк Паули?</h4>
+            <p class="text-xs text-[#c8d0de]">Американский экономист здравоохранения (Wharton School, Университет Пенсильвании). В 1968 году он опубликовал знаменитую статью <em>«The Economics of Moral Hazard: Comment»</em> в American Economic Review в развитие идей Кеннета Эрроу.</p>
+          </div>
+          <div class="exec-panel p-4 space-y-2">
+            <h4 class="font-bold text-[#3ecf8e] text-sm">Главный вывод Паули о сооплате</h4>
+            <p class="text-xs text-[#c8d0de]">Паули показал, что моральный риск в медицине — это не «нечестность» пациента, а рациональная экономическая реакция на снижение цены в точке обращения. Если медицина имеет ненулевую ценовую эластичность (<span class="term-pill">PED &gt; 0</span>), полное бесплатное покрытие (<span class="term-pill">c = 0%</span>) порождает потери благосостояния. Поэтому оптимальный полис сочетает страховую защиту с умеренным долевым участием пациента (<span class="term-pill">Deductible / Co-insurance</span>).</p>
+          </div>
+        `,
+        sidBack: `
+          <p><strong class="text-[#e05a68]">1. Две параллельные линии спроса:</strong> Синяя линия <span class="term-pill">D₀</span> — спрос информированного пациента (<span class="term-pill">P = 100 − Q</span>). При предельных затратах <span class="term-pill">MC = 50</span> оптимум составляет <span class="term-pill">Q₀ = 50</span>. Красная линия <span class="term-pill">D₁</span> — сдвинутый вправо спрос при стимулах оплаты за услугу.</p>
+          <p><strong class="text-[#eef1f6]">2. Закрашенный треугольник DWL:</strong> При объёме <span class="term-pill">Q₁</span> ценность дополнительной процедуры для информированного пациента (<span class="term-pill">100 − Q₁</span>) ниже предельных затрат <span class="term-pill">MC = 50</span>. Закрашенный красный треугольник с вершинами <span class="term-pill">(50, 50)</span>, <span class="term-pill">(Q₁, 50)</span> и <span class="term-pill">(Q₁, 100 − Q₁)</span> измеряет чистые потери благосостояния.</p>
+          <p><strong class="text-[#3ecf8e]">3. Управленческий рычаг:</strong> Переход от чистой оплаты за услугу к подушевому финансированию (<span class="term-pill">Capitation</span>), тарифам <span class="term-pill">DRG</span> и клиническому аудиту.</p>
+        `,
+        pedBack: `
+          <p><strong class="text-[#f5a623]">1. Почему столбик Emergency такой низкий:</strong> Коэффициент эластичности (<span class="term-pill">|PED|</span>) показывает, на сколько процентов снизится спрос при росте цены на 1%. Для экстренной хирургии (<span class="term-pill">|PED| = 0.05</span>) и инсулина (<span class="term-pill">0.10</span>) спрос почти не зависит от цены — пациент не может отложить спасение жизни.</p>
+          <p><strong class="text-[#eef1f6]">2. Где цена сдерживает спрос:</strong> Плановая стоматология (<span class="term-pill">|PED| = 0.85</span>) и диагностическая визуализация (<span class="term-pill">0.45</span>) заметно реагируют на доплату пациента.</p>
+          <p><strong class="text-[#3ecf8e]">3. Вывод для дизайна пакета:</strong> Вводить доплату на экстренную помощь опасно — она не снизит поток пациентов, но вызовет финансовый шок у семей.</p>
+        `,
+        mhBack: `
+          <p><strong class="text-[#5c9ce6]">1. Движение вдоль кривой спроса:</strong> Без страховки (<span class="term-pill">c = 100%</span>) пациент платит полную стоимость <span class="term-pill">P = MC = 50</span> и потребляет оптимум <span class="term-pill">Q₀ = 50</span>. Когда страховка снижает цену до <span class="term-pill">P_eff = c × 50</span> (при 20% это <span class="term-pill">10</span>), объём обращений растёт до <span class="term-pill">Q₁ = 90</span>.</p>
+          <p><strong class="text-[#eef1f6]">2. Закрашенный треугольник DWL:</strong> Правее точки <span class="term-pill">Q₀ = 50</span> затраты системы (<span class="term-pill">MC = 50</span>) превышают предельную пользу для пациента (<span class="term-pill">MB</span>). Жёлтый треугольник <span class="term-pill">(50, 50) → (Q₁, 50) → (Q₁, P_eff)</span> равен <span class="term-pill">0.5 × (Q₁ − 50) × (50 − P_eff)</span>.</p>
+          <p><strong class="text-[#3ecf8e]">3. Вывод:</strong> Умеренный долевой платёж (<span class="term-pill">15–25%</span>) заметно уменьшает площадь треугольника потерь.</p>
+        `,
+        uhcBack: `
+          <p><strong class="text-[#3ecf8e]">1. Три базовые оси куба ВОЗ (UHC Cube):</strong> Классическая модель ВОЗ оценивает систему по 3 главным измерениям: охват населения (<span class="term-pill">Population Coverage</span>), глубина пакета услуг (<span class="term-pill">Service SCI</span>) и финансовая защита от прямых платежей из кармана (<span class="term-pill">100 − OOP%</span>).</p>
+          <p><strong class="text-[#5c9ce6]">2. Зачем на «паутинке» добавлены ещё 2 оси:</strong> Оси <span class="term-pill">Essential Medicines</span> (покрытие амбулаторных лекарств) и <span class="term-pill">Primary Care Continuity</span> (непрерывность наблюдения в ПМСП) детализируют два самых уязвимых канала. Даже при 90% охвате страховкой пациент платит за лекарства в аптеке из кармана или попадает в стационар из-за разрыва наблюдения у участкового врача.</p>
+        `,
+        spTasks: [
+          '<strong class="text-[#3ecf8e]">1. Сократите потери пула от приписок ниже 80 млрд ₸ (&lt;3.5%):</strong> уменьшите долю оплаты за объём (<span class="term-pill">FFS / КСГ</span>) в пользу подушевого норматива (<span class="term-pill">КПН</span>), усильте цифровой аудит счетов (<span class="term-pill">КИМ</span>) и сравните эффект в 2025 и 2027 годах.',
+          '<strong class="text-[#5c9ce6]">2. Выведите долю ПМСП на уровень ≥ 40% и P4P до 12–15%:</strong> оцените, как рост пула на +179.8 млрд ₸ к 2027 году при профилактике ХНИЗ в поликлиниках разгружает стационары.',
+          '<strong class="text-[#f5a623]">3. Интегрируйте частный сектор без двойной оплаты:</strong> доведите долю частных клиник до 55–60% при запрете <span class="term-pill">Balance Billing</span> и объясните устойчивость их бизнес-модели.'
+        ],
+        spMethodNote: `
+          <strong class="text-[#eef1f6]">Методологическая справка:</strong>
+          Ресурсная база вкладки основана на официальных данных <strong>Гражданского бюджета МЗ РК на 2025–2027 годы (корректировка 8)</strong>:
+          расходы на оказание медицинской помощи (БП 067 «ГОБМП» + БП 002 «Целевой взнос в ФСМС») составляют
+          <span class="mono text-[#eef1f6]">2 284.7 млрд ₸</span> (2025), <span class="mono text-[#eef1f6]">2 432.8 млрд ₸</span> (2026) и <span class="mono text-[#eef1f6]">2 464.5 млрд ₸</span> (2027);
+          общий бюджет МЗ РК — <span class="mono text-[#eef1f6]">2 549.2</span>, <span class="mono text-[#eef1f6]">2 639.1</span> и <span class="mono text-[#eef1f6]">2 646.4 млрд ₸</span> соответственно.
+          Параметры утечек (<span class="term-pill">SID</span>), <span class="term-pill">Balance Billing</span> и индекса ценности закупок (<span class="term-pill">VBP</span>) представляют собой калиброванную имитационную модель стратегических закупок по концептуальной рамке отчёта Всемирного банка (<em>Country-Led Priority Setting for Health</em>, 2025, гл. 1, 14, 18).
+        `,
+        spGlossary: `
+          <strong class="text-[#c8d0de]">Справочник сокращений:</strong>
+          <strong class="text-[#eef1f6]">КПН</strong> — комплексный подушевой норматив (фиксированная сумма на 1 прикреплённого жителя в ПМСП);
+          <strong class="text-[#eef1f6]">FFS</strong> (<em>Fee-for-Service</em>) — оплата за каждую отдельную услугу;
+          <strong class="text-[#eef1f6]">КСГ</strong> (<em>DRG</em>) — клинико-затратные группы (оплата стационару за пролеченный случай);
+          <strong class="text-[#eef1f6]">P4P / СКПН</strong> — оплата за результат / стимулирующий компонент подушевого норматива;
+          <strong class="text-[#eef1f6]">КИМ</strong> — клинико-экономический мониторинг счетов (цифровой аудит приписок);
+          <strong class="text-[#eef1f6]">Balance Billing</strong> — взимание частной клиникой доплаты с пациента сверх тарифа ФСМС;
+          <strong class="text-[#eef1f6]">ПМСП</strong> — первичная медико-санитарная помощь;
+          <strong class="text-[#eef1f6]">OOP</strong> — прямые платежи из кармана пациента.
+        `
+      },
+      en: {
+        arrowFront: `
+          <div class="exec-panel p-4 space-y-2">
+            <h3 class="font-bold text-[#5c9ce6] text-sm">1. Uncertainty of Illness & Outcomes</h3>
+            <p class="text-xs text-[#c8d0de]">Illness onset is stochastic (<span class="term-pill">Uncertainty</span>) and treatment outcomes are not guaranteed. <span class="term-pill">Risk Aversion</span> drives demand for insurance, which alters patient and provider incentives.</p>
+          </div>
+          <div class="exec-panel p-4 space-y-2">
+            <h3 class="font-bold text-[#f5a623] text-sm">2. Information Asymmetry & Agency</h3>
+            <p class="text-xs text-[#c8d0de]">Physicians hold far more clinical information than patients (<span class="term-pill">Information Asymmetry</span>). Patients (principals) delegate care decisions to physicians (agents) under a <span class="term-pill">Principal–Agent</span> relationship.</p>
+          </div>
+          <div class="exec-panel p-4 space-y-2">
+            <h3 class="font-bold text-[#e05a68] text-sm">3. Supplier-Induced Demand (SID)</h3>
+            <p class="text-xs text-[#c8d0de]">Under <span class="term-pill">Fee-for-Service</span> payment, financial incentives can shift demand beyond clinical necessity, creating <span class="term-pill">Supplier-Induced Demand</span> and <span class="term-pill">Deadweight Loss (DWL)</span>.</p>
+          </div>
+        `,
+        arrowBack: `
+          <div class="exec-panel p-4 space-y-2">
+            <h4 class="font-bold text-[#eef1f6] text-sm">Who is Kenneth Arrow?</h4>
+            <p class="text-xs text-[#c8d0de]">American economist and 1972 Nobel Laureate in Economics. His landmark 1963 paper, <em>"Uncertainty and the Welfare Economics of Medical Care"</em>, established modern health economics as a distinct discipline.</p>
+          </div>
+          <div class="exec-panel p-4 space-y-2">
+            <h4 class="font-bold text-[#5c9ce6] text-sm">Arrow's Key Takeaway for Executives</h4>
+            <p class="text-xs text-[#c8d0de]">Arrow proved that textbook competitive markets fail in healthcare due to uninsurable risks and <span class="term-pill">Information Asymmetry</span>, explaining why societies rely on non-market institutions such as social insurance, licensing, clinical audits, and <span class="term-pill">DRG / Capitation</span> payment models.</p>
+          </div>
+        `,
+        paulyFront: `
+          <div class="exec-panel p-4 space-y-2">
+            <h3 class="font-bold text-[#3ecf8e] text-sm">1. Meaning of Patient Cost-Sharing</h3>
+            <p class="text-xs text-[#c8d0de]">In health insurance, <span class="term-pill">Co-Payment</span> (flat fee) and <span class="term-pill">Co-Insurance</span> (percentage share) represent the <strong>patient's out-of-pocket share</strong> at the point of use while the insurer covers the rest.</p>
+          </div>
+          <div class="exec-panel p-4 space-y-2">
+            <h3 class="font-bold text-[#5c9ce6] text-sm">2. Ex-Post Moral Hazard Mechanism</h3>
+            <p class="text-xs text-[#c8d0de]">When insurance reduces point-of-use price to zero (<span class="term-pill">c = 0%</span>), patients consume care whose marginal benefit falls below marginal cost (<span class="term-pill">MC</span>), creating excess volume <span class="term-pill">Q₁ − Q₀</span> and <span class="term-pill">DWL</span>.</p>
+          </div>
+          <div class="exec-panel p-4 space-y-2">
+            <h3 class="font-bold text-[#e05a68] text-sm">3. The Flip Side: CHE &gt;10% Risk</h3>
+            <p class="text-xs text-[#c8d0de]">Setting patient co-insurance too high eliminates excess utilization but pushes households into <span class="term-pill">Catastrophic Health Expenditure (CHE)</span> (&gt;10% of household budget) or forgone care.</p>
+          </div>
+        `,
+        paulyBack: `
+          <div class="exec-panel p-4 space-y-2">
+            <h4 class="font-bold text-[#eef1f6] text-sm">Who is Mark Pauly?</h4>
+            <p class="text-xs text-[#c8d0de]">Renowned health economist at the Wharton School, University of Pennsylvania. In 1968, he published the seminal paper <em>"The Economics of Moral Hazard: Comment"</em> in the American Economic Review extending Kenneth Arrow's framework.</p>
+          </div>
+          <div class="exec-panel p-4 space-y-2">
+            <h4 class="font-bold text-[#3ecf8e] text-sm">Pauly's Core Insight on Cost-Sharing</h4>
+            <p class="text-xs text-[#c8d0de]">Pauly demonstrated that healthcare moral hazard reflects rational consumer price sensitivity rather than immoral behavior. Whenever demand has non-zero price elasticity (<span class="term-pill">PED &gt; 0</span>), zero point-of-use pricing (<span class="term-pill">c = 0%</span>) generates welfare loss, justifying moderate <span class="term-pill">Deductibles / Co-insurance</span>.</p>
+          </div>
+        `,
+        sidBack: `
+          <p><strong class="text-[#e05a68]">1. Two Parallel Demand Lines:</strong> The blue line <span class="term-pill">D₀</span> is informed patient demand (<span class="term-pill">P = 100 − Q</span>), intersecting <span class="term-pill">MC = 50</span> at optimum <span class="term-pill">Q₀ = 50</span>. The red line <span class="term-pill">D₁</span> is shifted demand under fee-for-service incentives.</p>
+          <p><strong class="text-[#eef1f6]">2. Shaded DWL Triangle:</strong> At <span class="term-pill">Q₁</span>, informed marginal valuation (<span class="term-pill">100 − Q₁</span>) lies below <span class="term-pill">MC = 50</span>. The red triangle with vertices <span class="term-pill">(50, 50)</span>, <span class="term-pill">(Q₁, 50)</span>, and <span class="term-pill">(Q₁, 100 − Q₁)</span> measures exact welfare loss.</p>
+          <p><strong class="text-[#3ecf8e]">3. Policy Lever:</strong> Shifting from pure fee-for-service to <span class="term-pill">Capitation</span>, <span class="term-pill">DRG</span> tariffs, and clinical utilization review.</p>
+        `,
+        pedBack: `
+          <p><strong class="text-[#f5a623]">1. Why Emergency PED Is Small:</strong> <span class="term-pill">|PED|</span> measures the percentage drop in volume from a 1% price rise. Emergency surgery (<span class="term-pill">|PED| = 0.05</span>) and insulin (<span class="term-pill">0.10</span>) are nearly price-inelastic.</p>
+          <p><strong class="text-[#eef1f6]">2. Elastic Discretionary Care:</strong> Elective dental care (<span class="term-pill">|PED| = 0.85</span>) and diagnostic imaging (<span class="term-pill">0.45</span>) respond strongly to patient cost-sharing.</p>
+          <p><strong class="text-[#3ecf8e]">3. Benefit Design Takeaway:</strong> Co-payments on emergency care do not curb volume and only inflict financial hardship.</p>
+        `,
+        mhBack: `
+          <p><strong class="text-[#5c9ce6]">1. Movement Along Demand:</strong> Without coverage (<span class="term-pill">c = 100%</span>), patients pay <span class="term-pill">P = MC = 50</span> and consume <span class="term-pill">Q₀ = 50</span>. Lowering point-of-use price to <span class="term-pill">P_eff = c × 50</span> expands volume to <span class="term-pill">Q₁ = 100 − P_eff</span>.</p>
+          <p><strong class="text-[#eef1f6]">2. Shaded DWL Triangle:</strong> Beyond <span class="term-pill">Q₀ = 50</span>, <span class="term-pill">MC = 50</span> exceeds marginal benefit. The amber triangle <span class="term-pill">(50, 50) → (Q₁, 50) → (Q₁, P_eff)</span> equals <span class="term-pill">0.5 × (Q₁ − 50) × (50 − P_eff)</span>.</p>
+          <p><strong class="text-[#3ecf8e]">3. Takeaway:</strong> Moderate co-insurance (<span class="term-pill">15–25%</span>) sharply shrinks the DWL triangle while preserving risk protection.</p>
+        `,
+        uhcBack: `
+          <p><strong class="text-[#3ecf8e]">1. Three Core WHO UHC Cube Axes:</strong> The classic WHO framework evaluates systems along 3 primary dimensions: <span class="term-pill">Population Coverage</span>, <span class="term-pill">Service (SCI)</span> breadth, and financial protection (<span class="term-pill">100 − OOP%</span>).</p>
+          <p><strong class="text-[#5c9ce6]">2. Why Two Extra Axes Appear on the Radar:</strong> <span class="term-pill">Essential Medicines</span> and <span class="term-pill">Primary Care Continuity</span> highlight the two main vulnerability channels where insured patients still pay out-of-pocket for outpatient drugs or suffer avoidable inpatient admissions.</p>
+        `,
+        spTasks: [
+          '<strong class="text-[#3ecf8e]">1. Cut SHIF Upcoding Leakage Below 80B ₸ (&lt;3.5%):</strong> reduce volume payment (<span class="term-pill">FFS / DRG</span>) in favor of <span class="term-pill">Capitation</span>, deepen digital claims auditing, and compare 2025 vs. 2027.',
+          '<strong class="text-[#5c9ce6]">2. Raise PHC Share to ≥ 40% and P4P to 12–15%:</strong> evaluate how the +179.8B ₸ pool expansion by 2027 relieves avoidable NCD hospital admissions.',
+          '<strong class="text-[#f5a623]">3. Integrate Private Clinics Without Double Billing:</strong> expand private share to 55–60% under a strict <span class="term-pill">Balance Billing</span> ban and explain why private clinics stay profitable.'
+        ],
+        spMethodNote: `
+          <strong class="text-[#eef1f6]">Methodological Note:</strong>
+          Resource envelopes are grounded in the official <strong>Civil Budget of the Ministry of Health of RK for 2025–2027 (Adjustment 8)</strong>:
+          medical care expenditures (Program 067 GOBMP + Program 002 SHIF) equal
+          <span class="mono text-[#eef1f6]">2,284.7B ₸</span> (2025), <span class="mono text-[#eef1f6]">2,432.8B ₸</span> (2026), and <span class="mono text-[#eef1f6]">2,464.5B ₸</span> (2027);
+          total MoH RK supported expenditures equal <span class="mono text-[#eef1f6]">2,549.2B</span>, <span class="mono text-[#eef1f6]">2,639.1B</span>, and <span class="mono text-[#eef1f6]">2,646.4B ₸</span>.
+          Leakage (<span class="term-pill">SID</span>), <span class="term-pill">Balance Billing</span>, and Value-Based Purchasing (<span class="term-pill">VBP</span>) parameters represent a calibrated simulation aligned with the World Bank DCP4 framework (<em>Country-Led Priority Setting for Health</em>, 2025, Ch. 1, 14, 18).
+        `,
+        spGlossary: `
+          <strong class="text-[#c8d0de]">Glossary of Terms:</strong>
+          <strong class="text-[#eef1f6]">Capitation (КПН)</strong> — fixed per-enrollee payment to primary clinics;
+          <strong class="text-[#eef1f6]">FFS</strong> — Fee-for-Service payment per procedure;
+          <strong class="text-[#eef1f6]">DRG (КСГ)</strong> — Diagnosis-Related Groups payment per inpatient case;
+          <strong class="text-[#eef1f6]">P4P</strong> — Pay-for-Performance clinical outcome bonuses;
+          <strong class="text-[#eef1f6]">Balance Billing</strong> — private clinics charging patients extra fees above SHIF tariffs;
+          <strong class="text-[#eef1f6]">PHC</strong> — Primary Health Care;
+          <strong class="text-[#eef1f6]">OOP</strong> — Out-of-Pocket household spending.
+        `
+      }
+    };
+
+    const sectorMatrixData = {
+      ru: {
+        headers: ['Сектор здравоохранения', 'Число поставщиков', 'Ценовая осведомлённость пациента', 'Наблюдаемость качества', 'Инструменты снижения затрат', 'Инструменты контроля качества'],
+        rows: [
+          ['Дома сестринского ухода (Long-Term Care)', 'Много конкурирующих организаций', 'Высокая: значительная доля частной оплаты', 'Низкая: уязвимые пациенты (деменция)', 'Ценовая конкуренция между провайдерами', 'Регулярные инспекции и публикация рейтингов'],
+          ['Первичная помощь (Primary Care / GP)', 'Несколько практик в районе', 'Нулевая в точке обращения (покрытие ОМС/бюджет)', 'Умеренная (повторные визиты при хрониках)', 'Подушевое финансирование (Capitation) и контракты', 'Pay-for-Performance (P4P) по клиническим индикаторам'],
+          ['Многопрофильные больницы (Acute Hospitals)', 'Локальная монополия (Local Monopoly)', 'Нулевая в точке обращения', 'Средняя (публичная статистика исходов)', 'Монопсония плательщика и тарифы DRG (Yardstick Competition)', 'Инспекции, Best Practice Tariffs и штрафы за повторную госпитализацию']
+        ]
+      },
+      en: {
+        headers: ['Healthcare Sector', 'Number of Providers', 'Patient Price Awareness', 'Quality Observability', 'Cost Containment Mechanism', 'Quality Assurance Mechanism'],
+        rows: [
+          ['Long-Term Care Homes', 'Many competing facilities', 'High: substantial out-of-pocket fees', 'Low: vulnerable residents (e.g., dementia)', 'Price competition across facilities', 'Mandatory regulatory inspections & public ratings'],
+          ['Primary Care / GP Practices', 'Several practices locally', 'Zero at point of use (tax / SHI funded)', 'Moderate (repeat visits for chronic care)', 'Capitation & negotiated national contracts', 'Pay-for-Performance (P4P) clinical targets'],
+          ['Acute Care Hospitals', 'Local Monopoly', 'Zero at point of use', 'Medium (publicly reported outcomes)', 'Payer Monopsony & DRG tariffs (Yardstick Competition)', 'Inspections, Best Practice Tariffs & readmission penalties']
+        ]
+      }
+    };
+
+    const commonChartOptions = {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: { duration: 100 },
+      plugins: {
+        legend: {
+          labels: { color: '#a0a8b8', font: { family: 'Inter', size: 11 }, boxWidth: 12 }
+        },
+        tooltip: {
+          backgroundColor: '#111317',
+          titleColor: '#eef1f6',
+          bodyColor: '#c8d0de',
+          borderColor: '#38404e',
+          borderWidth: 1
+        }
+      },
+      scales: {
+        x: {
+          ticks: { color: '#8c95a6', font: { size: 11 } },
+          grid: { color: 'rgba(43, 48, 58, 0.55)' }
+        },
+        y: {
+          ticks: { color: '#8c95a6', font: { size: 11 } },
+          grid: { color: 'rgba(43, 48, 58, 0.55)' }
+        }
+      }
+    };
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(tabId).classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+
+      requestAnimationFrame(() => {
+        Object.values(charts).forEach(ch => {
+          if (ch && typeof ch.resize === 'function') ch.resize();
+        });
+      });
+    }
+
+    function toggleFlip(cardId, event) {
+      if (event) event.stopPropagation();
+      const el = document.getElementById(cardId);
+      if (el) el.classList.toggle('flipped');
+    }
+
+    function setBudgetYear(yr) {
+      selectedYear = yr;
+      updateBudgetHeaderUI();
+      recalcPurchasing();
+    }
+
+    function setBudgetScope(scope) {
+      selectedScope = scope;
+      updateBudgetHeaderUI();
+      recalcPurchasing();
+    }
+
+    function updateBudgetHeaderUI() {
+      [2025, 2026, 2027].forEach(yr => {
+        const btn = document.getElementById(`yrBtn${yr}`);
+        const card = document.getElementById(`yrCard${yr}`);
+        if (yr === selectedYear) {
+          btn.className = 'px-3.5 py-1.5 text-xs font-bold rounded-lg transition-all bg-[#5c9ce6] text-[#14171c] shadow';
+          card.className = 'exec-panel p-3 text-left transition border-[#5c9ce6] ring-1 ring-[#5c9ce6]/40 bg-[#232830]';
+        } else {
+          btn.className = 'px-3.5 py-1.5 text-xs font-bold rounded-lg transition-all text-[#a0a8b8] hover:text-white';
+          card.className = 'exec-panel p-3 text-left transition hover:border-[#38404e] opacity-80 hover:opacity-100';
+        }
+      });
+
+      const btnMed = document.getElementById('scopeBtnMed');
+      const btnTotal = document.getElementById('scopeBtnTotal');
+      if (selectedScope === 'med') {
+        btnMed.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg transition-all bg-[#2b303a] text-[#eef1f6] shadow';
+        btnTotal.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg transition-all text-[#a0a8b8] hover:text-white';
+      } else {
+        btnTotal.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg transition-all bg-[#2b303a] text-[#eef1f6] shadow';
+        btnMed.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg transition-all text-[#a0a8b8] hover:text-white';
+      }
+
+      const d = BUDGET_DATA[selectedYear];
+      const pool = getActivePool();
+      const unit = currentLang === 'ru' ? ' млрд ₸' : 'B ₸';
+
+      // Update the 3 year cards according to scope
+      [2025, 2026, 2027].forEach(yr => {
+        const yd = BUDGET_DATA[yr];
+        const primaryVal = selectedScope === 'med' ? yd.medCare : yd.totalMoh;
+        const secondaryVal = selectedScope === 'med' ? yd.totalMoh : yd.medCare;
+        document.getElementById(`yr${yr}MainNum`).textContent = `${fmtNum(primaryVal, 1)}${unit}`;
+        document.getElementById(`yr${yr}SubNum`).textContent = currentLang === 'ru'
+          ? (selectedScope === 'med' ? `Всего МЗ РК: ${fmtNum(secondaryVal, 1)} млрд ₸` : `Медпомощь (067+002): ${fmtNum(secondaryVal, 1)} млрд ₸`)
+          : (selectedScope === 'med' ? `Total MoH RK: ${fmtNum(secondaryVal, 1)}B ₸` : `Medical Care (067+002): ${fmtNum(secondaryVal, 1)}B ₸`);
+      });
+
+      const base2025 = selectedScope === 'med' ? BUDGET_DATA[2025].medCare : BUDGET_DATA[2025].totalMoh;
+      const g26 = (((selectedScope === 'med' ? BUDGET_DATA[2026].medCare : BUDGET_DATA[2026].totalMoh) / base2025 - 1) * 100).toFixed(1);
+      const g27 = (((selectedScope === 'med' ? BUDGET_DATA[2027].medCare : BUDGET_DATA[2027].totalMoh) / base2025 - 1) * 100).toFixed(1);
+
+      document.getElementById('yr2025ShareBadge').textContent = currentLang === 'ru' ? 'Базовый год' : 'Base year';
+      document.getElementById('yr2026ShareBadge').textContent = currentLang === 'ru' ? `+${g26}% к 2025` : `+${g26}% vs 2025`;
+      document.getElementById('yr2027ShareBadge').textContent = currentLang === 'ru' ? `+${g27}% к 2025` : `+${g27}% vs 2025`;
+
+      if (currentLang === 'ru') {
+        const scopeLabel = selectedScope === 'med'
+          ? 'Расходы на оказание медпомощи (ГОБМП + ОСМС)'
+          : 'Всего поддержанные расходы МЗ РК (10 бюджетных программ)';
+        document.getElementById('spActivePoolHeadline').textContent =
+          `Ресурсная база закупок на ${selectedYear} год: ${fmtNum(pool, 1)} млрд ₸ (${scopeLabel})`;
+
+        document.getElementById('spPoolBreakdownLine').textContent = selectedScope === 'med'
+          ? `ГОБМП (БП 067): ${fmtNum(d.gobmp, 1)} млрд ₸ • ОСМС (БП 002): ${fmtNum(d.osms, 1)} млрд ₸`
+          : `Медпомощь: ${fmtNum(d.medCare, 1)} • Обществ. здоровье (070): ${fmtNum(d.phPublic, 1)} • Фин. и инфрастр. (053): ${fmtNum(d.strat3, 1)} • Прочие: ${fmtNum(d.totalMoh - d.medCare - d.phPublic - d.strat3, 1)} млрд ₸`;
+
+        document.getElementById('spPresetsLblDynamic').textContent =
+          `Готовые сценарии закупок ФСМС (пул ${selectedYear} г.: ${fmtNum(pool, 1)} млрд ₸):`;
+
+        document.getElementById('spCh1TDynamic').textContent =
+          `Структура пула ${selectedYear} (${fmtNum(pool, 1)} млрд ₸)`;
+      } else {
+        const scopeLabel = selectedScope === 'med'
+          ? 'Medical Care Expenditures (GOBMP + SHIF)'
+          : 'Total Supported MoH RK Budget (10 Budget Programs)';
+        document.getElementById('spActivePoolHeadline').textContent =
+          `${selectedYear} Purchasing Resource Envelope: ${fmtNum(pool, 1)}B ₸ (${scopeLabel})`;
+
+        document.getElementById('spPoolBreakdownLine').textContent = selectedScope === 'med'
+          ? `GOBMP (Prog. 067): ${fmtNum(d.gobmp, 1)}B ₸ • SHIF (Prog. 002): ${fmtNum(d.osms, 1)}B ₸`
+          : `Medical Care: ${fmtNum(d.medCare, 1)}B • Public Health (070): ${fmtNum(d.phPublic, 1)}B • Financing/Infra (053): ${fmtNum(d.strat3, 1)}B • Other: ${fmtNum(d.totalMoh - d.medCare - d.phPublic - d.strat3, 1)}B ₸`;
+
+        document.getElementById('spPresetsLblDynamic').textContent =
+          `SHIF Purchasing Scenarios (${selectedYear} Pool: ${fmtNum(pool, 1)}B ₸):`;
+
+        document.getElementById('spCh1TDynamic').textContent =
+          `${selectedYear} Pool Allocation (${fmtNum(pool, 1)}B ₸)`;
+      }
+    }
+
+    function initCharts() {
+      // 1. SID Chart
+      charts.sid = new Chart(document.getElementById('chartSID'), {
+        type: 'scatter',
+        data: {
+          datasets: [
+            {
+              label: 'Informed Demand (D₀)',
+              data: [{ x: 0, y: 100 }, { x: 100, y: 0 }],
+              showLine: true,
+              borderColor: '#5c9ce6',
+              borderWidth: 2.2,
+              tension: 0,
+              pointRadius: 0,
+              fill: false
+            },
+            {
+              label: 'Induced Demand (D₁)',
+              data: [{ x: 0, y: 117.5 }, { x: 100, y: 17.5 }],
+              showLine: true,
+              borderColor: '#e05a68',
+              borderWidth: 2.2,
+              tension: 0,
+              pointRadius: 0,
+              fill: false
+            },
+            {
+              label: 'Tariff / Marginal Cost (MC = 50)',
+              data: [{ x: 0, y: 50 }, { x: 100, y: 50 }],
+              showLine: true,
+              borderColor: '#3ecf8e',
+              borderDash: [5, 5],
+              borderWidth: 2,
+              pointRadius: 0,
+              fill: false
+            },
+            {
+              label: 'DWL (Shaded Triangle)',
+              data: [{ x: 50, y: 50 }, { x: 67.5, y: 50 }, { x: 67.5, y: 32.5 }],
+              showLine: false,
+              backgroundColor: 'rgba(224, 90, 104, 0.34)',
+              borderColor: '#e05a68',
+              pointRadius: 3.5
+            }
+          ]
+        },
+        options: {
+          ...commonChartOptions,
+          plugins: {
+            ...commonChartOptions.plugins,
+            dwlTriangle: {
+              vertices: [{ x: 50, y: 50 }, { x: 67.5, y: 50 }, { x: 67.5, y: 32.5 }],
+              fillColor: 'rgba(224, 90, 104, 0.32)'
+            }
+          },
+          scales: {
+            x: {
+              ...commonChartOptions.scales.x,
+              min: 0,
+              max: 100,
+              title: { display: true, text: 'Quantity of Procedures (Q)', color: '#a0a8b8', font: { size: 11 } }
+            },
+            y: {
+              ...commonChartOptions.scales.y,
+              min: 0,
+              max: 140,
+              title: { display: true, text: 'Price / Marginal Benefit', color: '#a0a8b8', font: { size: 11 } }
+            }
+          }
+        }
+      });
+
+      // 2. PED Chart
+      charts.ped = new Chart(document.getElementById('chartPED'), {
+        type: 'bar',
+        data: {
+          labels: ['Emergency Surgery', 'Insulin Therapy', 'Primary Care', 'Imaging', 'Elective Dental'],
+          datasets: [
+            {
+              label: '|PED| Coefficient',
+              data: [0.05, 0.10, 0.22, 0.45, 0.85],
+              backgroundColor: '#5c9ce6',
+              borderRadius: 6
+            },
+            {
+              label: 'Volume Drop (%)',
+              data: [1.0, 2.0, 4.4, 9.0, 17.0],
+              backgroundColor: '#f5a623',
+              borderRadius: 6
+            }
+          ]
+        },
+        options: {
+          ...commonChartOptions,
+          scales: {
+            x: { ...commonChartOptions.scales.x },
+            y: { ...commonChartOptions.scales.y, beginAtZero: true }
+          }
+        }
+      });
+
+      // 3. Moral Hazard Chart
+      charts.mh = new Chart(document.getElementById('chartMoralHazard'), {
+        type: 'scatter',
+        data: {
+          datasets: [
+            {
+              label: 'Demand Curve (MB)',
+              data: [{ x: 0, y: 100 }, { x: 100, y: 0 }],
+              showLine: true,
+              borderColor: '#5c9ce6',
+              borderWidth: 2.2,
+              tension: 0,
+              pointRadius: 0,
+              fill: false
+            },
+            {
+              label: 'Marginal Cost (MC = 50)',
+              data: [{ x: 0, y: 50 }, { x: 100, y: 50 }],
+              showLine: true,
+              borderColor: '#e05a68',
+              borderDash: [5, 5],
+              borderWidth: 2,
+              pointRadius: 0,
+              fill: false
+            },
+            {
+              label: 'Effective Patient Price (c × MC)',
+              data: [{ x: 0, y: 10 }, { x: 100, y: 10 }],
+              showLine: true,
+              borderColor: '#3ecf8e',
+              borderWidth: 2,
+              pointRadius: 0,
+              fill: false
+            },
+            {
+              label: 'DWL (Shaded Triangle)',
+              data: [{ x: 50, y: 50 }, { x: 90, y: 50 }, { x: 90, y: 10 }],
+              showLine: false,
+              backgroundColor: 'rgba(245, 166, 35, 0.34)',
+              borderColor: '#f5a623',
+              pointRadius: 3.5
+            }
+          ]
+        },
+        options: {
+          ...commonChartOptions,
+          plugins: {
+            ...commonChartOptions.plugins,
+            dwlTriangle: {
+              vertices: [{ x: 50, y: 50 }, { x: 90, y: 50 }, { x: 90, y: 10 }],
+              fillColor: 'rgba(245, 166, 35, 0.30)'
+            }
+          },
+          scales: {
+            x: {
+              ...commonChartOptions.scales.x,
+              min: 0,
+              max: 100,
+              title: { display: true, text: 'Care Utilization Volume (Q)', color: '#a0a8b8', font: { size: 11 } }
+            },
+            y: {
+              ...commonChartOptions.scales.y,
+              min: 0,
+              max: 110,
+              title: { display: true, text: 'Price / Cost', color: '#a0a8b8', font: { size: 11 } }
+            }
+          }
+        }
+      });
+
+      // 4. UHC Radar Chart
+      charts.uhcRadar = new Chart(document.getElementById('chartUHCRadar'), {
+        type: 'radar',
+        data: {
+          labels: [
+            'Population Coverage (%)',
+            'Service Coverage (SCI)',
+            'Financial Protection (100 − OOP%)',
+            'Essential Medicines',
+            'Primary Care Continuity'
+          ],
+          datasets: [
+            {
+              label: 'High-Income UHC',
+              data: [98, 86, 86, 90, 84],
+              borderColor: '#3ecf8e',
+              backgroundColor: 'rgba(62, 207, 142, 0.15)',
+              pointBackgroundColor: '#3ecf8e'
+            },
+            {
+              label: 'Upper-Middle Income',
+              data: [88, 78, 67, 70, 68],
+              borderColor: '#5c9ce6',
+              backgroundColor: 'rgba(92, 156, 230, 0.15)',
+              pointBackgroundColor: '#5c9ce6'
+            },
+            {
+              label: 'Low-Income Systems',
+              data: [48, 45, 56, 42, 44],
+              borderColor: '#e05a68',
+              backgroundColor: 'rgba(224, 90, 104, 0.15)',
+              pointBackgroundColor: '#e05a68'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          animation: { duration: 100 },
+          plugins: commonChartOptions.plugins,
+          scales: {
+            r: {
+              min: 0,
+              max: 100,
+              ticks: { display: false },
+              grid: { color: 'rgba(43, 48, 58, 0.8)' },
+              angleLines: { color: 'rgba(43, 48, 58, 0.8)' },
+              pointLabels: { color: '#a0a8b8', font: { size: 10.5 } }
+            }
+          }
+        }
+      });
+
+      // 5. Dual-Curve Trade-Off Chart
+      const rates = [];
+      for (let c = 0; c <= 80; c += 5) rates.push(c);
+
+      const mhPoints = rates.map(c => ({
+        x: c,
+        y: Number((30 * Math.pow(1 - c / 100, 1.3)).toFixed(1))
+      }));
+      const chePoints = rates.map(c => ({
+        x: c,
+        y: Number((1.8 + 18.5 * Math.pow(c / 100, 1.45)).toFixed(1))
+      }));
+
+      charts.tradeOff = new Chart(document.getElementById('chartTradeOff'), {
+        type: 'scatter',
+        data: {
+          datasets: [
+            {
+              label: 'Moral Hazard (+%)',
+              data: mhPoints,
+              showLine: true,
+              borderColor: '#f5a623',
+              backgroundColor: 'rgba(245, 166, 35, 0.10)',
+              borderWidth: 2.5,
+              tension: 0.35,
+              pointRadius: 2.5,
+              pointHoverRadius: 5,
+              fill: false
+            },
+            {
+              label: 'CHE >10% (%)',
+              data: chePoints,
+              showLine: true,
+              borderColor: '#e05a68',
+              backgroundColor: 'rgba(224, 90, 104, 0.10)',
+              borderWidth: 2.5,
+              tension: 0.35,
+              pointRadius: 2.5,
+              pointHoverRadius: 5,
+              fill: false
+            }
+          ]
+        },
+        options: {
+          ...commonChartOptions,
+          plugins: {
+            ...commonChartOptions.plugins,
+            copayMarker: {
+              x: 20,
+              yMh: 22.4,
+              yChe: 3.6
+            },
+            tooltip: {
+              ...commonChartOptions.plugins.tooltip,
+              callbacks: {
+                label(ctx) {
+                  return `${ctx.dataset.label}: ${ctx.parsed.y}% (${ctx.parsed.x}%)`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              ...commonChartOptions.scales.x,
+              type: 'linear',
+              min: 0,
+              max: 80,
+              ticks: {
+                color: '#8c95a6',
+                font: { size: 11 },
+                stepSize: 10,
+                callback: v => `${v}%`
+              },
+              title: { display: true, text: 'Patient Cost-Sharing Rate (%)', color: '#a0a8b8', font: { size: 11 } }
+            },
+            y: {
+              ...commonChartOptions.scales.y,
+              min: 0,
+              max: 35,
+              ticks: {
+                color: '#8c95a6',
+                font: { size: 11 },
+                callback: v => `${v}%`
+              },
+              title: { display: true, text: 'Share / Excess (%)', color: '#a0a8b8', font: { size: 11 } }
+            }
+          }
+        }
+      });
+
+      // 6. Strategic Purchasing Mix Chart
+      charts.spMix = new Chart(document.getElementById('chartSpMix'), {
+        type: 'bar',
+        data: {
+          labels: ['КПН', 'P4P', 'Чистый FFS', 'Утечки (SID)'],
+          datasets: [{
+            data: [731, 137, 1198, 219],
+            backgroundColor: ['#5c9ce6', '#3ecf8e', '#8abcf5', '#e05a68'],
+            borderRadius: 6,
+            barPercentage: 0.58
+          }]
+        },
+        options: {
+          ...commonChartOptions,
+          plugins: {
+            legend: { display: false },
+            tooltip: commonChartOptions.plugins.tooltip
+          },
+          scales: {
+            x: { ...commonChartOptions.scales.x },
+            y: { ...commonChartOptions.scales.y, beginAtZero: true, max: 2000 }
+          }
+        }
+      });
+
+      // 7. Strategic Purchasing Sector Chart
+      charts.spSector = new Chart(document.getElementById('chartSpSector'), {
+        type: 'bar',
+        data: {
+          labels: ['Госклиники', 'Частные (ФСМС)', 'Доплаты (OOP)'],
+          datasets: [{
+            data: [1188, 1097, 203],
+            backgroundColor: ['#5c9ce6', '#3ecf8e', '#f5a623'],
+            borderRadius: 6,
+            barPercentage: 0.55
+          }]
+        },
+        options: {
+          ...commonChartOptions,
+          plugins: {
+            legend: { display: false },
+            tooltip: commonChartOptions.plugins.tooltip
+          },
+          scales: {
+            x: { ...commonChartOptions.scales.x },
+            y: { ...commonChartOptions.scales.y, beginAtZero: true, max: 2200 }
+          }
+        }
+      });
+    }
+
+    function updateSIDChart(shift) {
+      const s = Number(shift);
+      document.getElementById('sidSliderVal').textContent =
+        currentLang === 'ru' ? `+${s}% избыточных назначений` : `+${s}% induced procedures`;
+
+      const shiftVal = Number((s * 0.5).toFixed(1));
+      const q1 = Number((50 + shiftVal).toFixed(1));
+      const informedValAtQ1 = Number((100 - q1).toFixed(1));
+      const dwl = (0.5 * (q1 - 50) * (50 - informedValAtQ1)).toFixed(1);
+
+      if (charts.sid) {
+        charts.sid.data.datasets[1].data = [
+          { x: 0, y: 100 + shiftVal },
+          { x: 100, y: shiftVal }
+        ];
+        const vertices = [
+          { x: 50, y: 50 },
+          { x: q1, y: 50 },
+          { x: q1, y: informedValAtQ1 }
+        ];
+        charts.sid.data.datasets[3].data = vertices;
+        charts.sid.options.plugins.dwlTriangle.vertices = vertices;
+        charts.sid.update('none');
+      }
+
+      document.getElementById('sidReadout').textContent =
+        currentLang === 'ru'
+          ? `Deadweight Loss (DWL): ${dwl} ед. | Объём Q₀=50 → Q₁=${q1} (ΔQ = +${shiftVal.toFixed(1)})`
+          : `Deadweight Loss (DWL): ${dwl} units | Volume Q₀=50 → Q₁=${q1} (ΔQ = +${shiftVal.toFixed(1)})`;
+    }
+
+    function updatePEDChart(shock) {
+      const p = Number(shock);
+      document.getElementById('pedSliderVal').textContent = `+${p}%`;
+      const peds = [0.05, 0.10, 0.22, 0.45, 0.85];
+      const drops = peds.map(e => Number((e * p).toFixed(1)));
+      if (charts.ped) {
+        charts.ped.data.datasets[1].label = currentLang === 'ru' ? `Снижение объёма при +${p}% цены (%)` : `Volume Drop at +${p}% Price (%)`;
+        charts.ped.data.datasets[1].data = drops;
+        charts.ped.update('none');
+      }
+      document.getElementById('pedReadout').textContent =
+        currentLang === 'ru'
+          ? `Экстренная хирургия: −${drops[0]}% объёма | Плановая стоматология: −${drops[4]}% объёма`
+          : `Emergency Surgery: −${drops[0]}% volume | Elective Dental: −${drops[4]}% volume`;
+    }
+
+    function updateMHChart(coRate) {
+      const c = Number(coRate);
+      document.getElementById('mhSliderVal').textContent = `${c}%`;
+
+      const effPrice = Number(((c / 100) * 50).toFixed(1));
+      const q1 = Number((100 - effPrice).toFixed(1));
+      const excessQ = Math.max(0, Number((q1 - 50).toFixed(1)));
+      const dwl = (0.5 * excessQ * (50 - effPrice)).toFixed(1);
+
+      if (charts.mh) {
+        charts.mh.data.datasets[2].data = [{ x: 0, y: effPrice }, { x: 100, y: effPrice }];
+        const vertices = [
+          { x: 50, y: 50 },
+          { x: q1, y: 50 },
+          { x: q1, y: effPrice }
+        ];
+        charts.mh.data.datasets[3].data = vertices;
+        charts.mh.options.plugins.dwlTriangle.vertices = vertices;
+        charts.mh.update('none');
+      }
+
+      document.getElementById('mhReadout').textContent =
+        currentLang === 'ru'
+          ? `Цена пациента: ${effPrice} | Объём Q₁: ${q1} (оптимум 50) | Deadweight Loss: ${dwl}`
+          : `Patient Price: ${effPrice} | Volume Q₁: ${q1} (optimum 50) | Deadweight Loss: ${dwl}`;
+    }
+
+    function recalcSim2(copayVal) {
+      const c = Number(copayVal);
+      document.getElementById('sim2CopayVal').textContent = `${c}%`;
+
+      const excessDemand = Number((30 * Math.pow(1 - c / 100, 1.3)).toFixed(1));
+      const totalVolumeIndex = 1 + excessDemand / 100;
+      const insurerOutlay = (100 * totalVolumeIndex * (1 - c / 100)).toFixed(1);
+      const cheIncidence = Number((1.8 + 18.5 * Math.pow(c / 100, 1.45)).toFixed(1));
+
+      document.getElementById('sim2MoralIndex').textContent = `+${excessDemand}%`;
+      document.getElementById('sim2InsurerCost').textContent =
+        currentLang === 'ru' ? `${insurerOutlay} млн` : `${insurerOutlay}M`;
+      document.getElementById('sim2CheRate').textContent = `${cheIncidence}%`;
+
+      if (charts.tradeOff) {
+        charts.tradeOff.options.plugins.copayMarker = {
+          x: c,
+          yMh: excessDemand,
+          yChe: cheIncidence
+        };
+        charts.tradeOff.update('none');
+      }
+
+      const expEl = document.getElementById('sim2Explanation');
+      if (currentLang === 'ru') {
+        const zone = c <= 15
+          ? 'Низкий долевой платёж максимально защищает семьи от катастрофических расходов (CHE), но оставляет высокий уровень избыточных обращений (Moral Hazard).'
+          : c <= 35
+            ? 'Умеренная зона (15–35%): классический управленческий баланс — лишние визиты заметно сокращаются, а доля семей с CHE остаётся контролируемой.'
+            : 'Высокий долевой платёж почти убирает моральный риск, но резко повышает риск катастрофических расходов (>10% бюджета семьи) и отказа от лечения.';
+        expEl.innerHTML = `
+          <div class="font-bold text-[#3ecf8e]">Управленческий вывод при доле пациента ${c}%</div>
+          <p class="text-xs text-[#c8d0de]">${zone}</p>
+          <p class="text-xs text-[#a0a8b8]">Жёлтая кривая показывает снижение избыточного спроса, красная — рост доли семей в зоне финансового шока (CHE &gt;10%).</p>
+        `;
+      } else {
+        const zone = c <= 15
+          ? 'Low patient cost-sharing provides strong financial protection against CHE, but leaves substantial excess utilization (Moral Hazard).'
+          : c <= 35
+            ? 'Balanced range (15–35%): meaningfully curbs unnecessary visits while keeping household CHE exposure contained.'
+            : 'High patient cost-sharing eliminates moral hazard but sharply increases catastrophic spending (>10% of household budget) and forgone care.';
+        expEl.innerHTML = `
+          <div class="font-bold text-[#3ecf8e]">Policy Interpretation at ${c}% Patient Share</div>
+          <p class="text-xs text-[#c8d0de]">${zone}</p>
+          <p class="text-xs text-[#a0a8b8]">The amber curve tracks declining moral hazard, while the red curve shows rising household CHE (&gt;10%) incidence.</p>
+        `;
+      }
+    }
+
+    function recalcPurchasing() {
+      const totalPool = getActivePool();
+      const ffsPct = Number(document.getElementById('spSlFfs').value);
+      const p4pPct = Number(document.getElementById('spSlP4p').value);
+      const auditPct = Number(document.getElementById('spSlAudit').value);
+      const privPct = Number(document.getElementById('spSlPriv').value);
+      const banBb = document.getElementById('spChkBanBb').checked;
+      const accred = document.getElementById('spChkAccred').checked;
+
+      const kpnPct = Math.max(5, 100 - ffsPct - p4pPct);
+
+      document.getElementById('spLblFfs').textContent = `${ffsPct}%`;
+      document.getElementById('spLblP4p').textContent = `${p4pPct}%`;
+      document.getElementById('spLblAudit').textContent = `${auditPct}%`;
+      document.getElementById('spLblPriv').textContent = `${privPct}%`;
+
+      document.getElementById('spKpnNote').innerHTML = currentLang === 'ru'
+        ? `Подушевой норматив (КПН — комплексный подушевой норматив на 1 жителя в ПМСП): <span class="mono font-semibold text-[#5c9ce6]">${kpnPct}%</span>`
+        : `Capitation share (fixed per-enrollee payment for PHC): <span class="mono font-semibold text-[#5c9ce6]">${kpnPct}%</span>`;
+
+      const ffsPool = Number((totalPool * (ffsPct / 100)).toFixed(1));
+      const rawLeakRate = (ffsPct / 100) * 0.24 * (1 - (auditPct / 100) * 0.68) * (accred ? 0.88 : 1.15);
+      const leakB = Math.max(20, Number((ffsPool * rawLeakRate).toFixed(1)));
+      const leakShare = ((leakB / totalPool) * 100).toFixed(1);
+      const netFfsB = Math.max(100, Number((ffsPool - leakB).toFixed(1)));
+      const kpnB = Number((totalPool * (kpnPct / 100)).toFixed(1));
+      const p4pB = Math.max(0, Number((totalPool - ffsPool - kpnB).toFixed(1)));
+
+      const phcShare = Number(Math.min(58, kpnPct * 0.85 + p4pPct * 0.75 + 4.5).toFixed(1));
+      const phcB = Number((totalPool * (phcShare / 100)).toFixed(1));
+
+      const privPoolB = Number((totalPool * (privPct / 100)).toFixed(1));
+      const pubPoolB = Number((totalPool - privPoolB).toFixed(1));
+      let bbRate = banBb ? (3.2 + (100 - auditPct) * 0.04) : (14.5 + (privPct - 30) * 0.22 - (auditPct * 0.06));
+      bbRate = Math.max(2.0, Math.min(35.0, Number(bbRate.toFixed(1))));
+      const bbB = Number((privPoolB * (bbRate / 100)).toFixed(1));
+
+      let qualScore = 52 + (p4pPct * 1.15) + (kpnPct * 0.35) + (auditPct * 0.14) + (accred ? 5.5 : -4.0) + (banBb ? 4.0 : -3.5) - (Number(leakShare) * 1.1);
+      qualScore = Math.max(35.0, Math.min(96.0, Number(qualScore.toFixed(1))));
+
+      const unit = currentLang === 'ru' ? ' млрд ₸' : 'B ₸';
+
+      const leakEl = document.getElementById('spLeakVal');
+      leakEl.textContent = `${fmtNum(leakB, 1)}${unit}`;
+      leakEl.className = leakB <= 90 ? 'mono text-2xl font-bold text-[#3ecf8e]' : 'mono text-2xl font-bold text-[#e05a68]';
+      document.getElementById('spLeakSub').textContent = currentLang === 'ru'
+        ? `${leakShare}% от пула (${selectedYear} г.)`
+        : `${leakShare}% of ${selectedYear} pool`;
+
+      const phcEl = document.getElementById('spPhcVal');
+      phcEl.textContent = `${phcShare}%`;
+      phcEl.className = phcShare >= 40 ? 'mono text-2xl font-bold text-[#3ecf8e]' : 'mono text-2xl font-bold text-[#f5a623]';
+      document.getElementById('spPhcSub').textContent = currentLang === 'ru'
+        ? `Цель ВОЗ: ≥40% (~${fmtNum(phcB, 1)}${unit})`
+        : `WHO Goal: ≥40% (~${fmtNum(phcB, 1)}${unit})`;
+
+      const bbEl = document.getElementById('spBbVal');
+      bbEl.textContent = `${bbRate}%`;
+      bbEl.className = bbRate <= 6 ? 'mono text-2xl font-bold text-[#3ecf8e]' : 'mono text-2xl font-bold text-[#f5a623]';
+      document.getElementById('spBbSub').textContent = currentLang === 'ru'
+        ? `~${fmtNum(bbB, 1)}${unit} сверх тарифа (Balance Billing)`
+        : `~${fmtNum(bbB, 1)}${unit} above tariff (Balance Billing)`;
+
+      document.getElementById('spQualVal').textContent = `${qualScore} / 100`;
+      document.getElementById('spQualSub').textContent = currentLang === 'ru'
+        ? (qualScore >= 75 ? 'Госпитализации по ХНИЗ: низкие' : qualScore >= 58 ? 'Госпитализации по ХНИЗ: умеренно' : 'Госпитализации по ХНИЗ: высокие')
+        : (qualScore >= 75 ? 'Avoidable NCD admissions: Low' : qualScore >= 58 ? 'Avoidable NCD admissions: Moderate' : 'Avoidable NCD admissions: High');
+
+      document.getElementById('spDiagBox1').innerHTML = currentLang === 'ru'
+        ? (leakB > 110
+            ? '<span class="text-[#e05a68] font-semibold">Высокий риск SID:</span> преобладание оплаты за объём (FFS/КСГ) стимулирует приписки.'
+            : '<span class="text-[#3ecf8e] font-semibold">Сбалансированный пул:</span> подушевой норматив (КПН) и аудит КИМ сдерживают приписки.')
+        : (leakB > 110
+            ? '<span class="text-[#e05a68] font-semibold">High SID Risk:</span> dominant FFS/DRG triggers upcoding and induced volume.'
+            : '<span class="text-[#3ecf8e] font-semibold">Balanced Pool:</span> capitation and auditing curb excess billing.');
+
+      document.getElementById('spDiagBox2').innerHTML = currentLang === 'ru'
+        ? (!banBb && privPct >= 40
+            ? '<span class="text-[#f5a623] font-semibold">Риск Balance Billing:</span> частные клиники берут доплаты с пациентов сверх тарифа ФСМС.'
+            : '<span class="text-[#3ecf8e] font-semibold">Защита пациента:</span> единый тариф обеспечивает честную конкуренцию клиник.')
+        : (!banBb && privPct >= 40
+            ? '<span class="text-[#f5a623] font-semibold">Balance Billing Risk:</span> private providers charge extra fees above SHIF tariff.'
+            : '<span class="text-[#3ecf8e] font-semibold">Patient Protected:</span> unified tariff aligns private competition on quality.');
+
+      if (charts.spMix) {
+        charts.spMix.data.labels = currentLang === 'ru'
+          ? ['КПН (подушевой)', 'P4P (результат)', 'Чистый FFS/КСГ', 'Утечки (SID)']
+          : ['Capitation', 'P4P', 'Net FFS/DRG', 'SID Leakage'];
+        charts.spMix.data.datasets[0].data = [kpnB, p4pB, netFfsB, leakB];
+        charts.spMix.update('none');
+      }
+
+      if (charts.spSector) {
+        charts.spSector.data.labels = currentLang === 'ru'
+          ? ['Госклиники', 'Частные (ФСМС)', 'Доплаты (OOP)']
+          : ['Public Clinics', 'Private (SHIF)', 'Extra Billing'];
+        charts.spSector.data.datasets[0].data = [pubPoolB, privPoolB, bbB];
+        charts.spSector.update('none');
+      }
+    }
+
+    function applySpPreset(mode) {
+      if (mode === 'current') {
+        document.getElementById('spSlFfs').value = 62;
+        document.getElementById('spSlP4p').value = 6;
+        document.getElementById('spSlAudit').value = 45;
+        document.getElementById('spSlPriv').value = 48;
+        document.getElementById('spChkBanBb').checked = false;
+        document.getElementById('spChkAccred').checked = true;
+      } else if (mode === 'strategic') {
+        document.getElementById('spSlFfs').value = 40;
+        document.getElementById('spSlP4p').value = 14;
+        document.getElementById('spSlAudit').value = 85;
+        document.getElementById('spSlPriv').value = 55;
+        document.getElementById('spChkBanBb').checked = true;
+        document.getElementById('spChkAccred').checked = true;
+      } else if (mode === 'deregulated') {
+        document.getElementById('spSlFfs').value = 78;
+        document.getElementById('spSlP4p').value = 2;
+        document.getElementById('spSlAudit').value = 20;
+        document.getElementById('spSlPriv').value = 65;
+        document.getElementById('spChkBanBb').checked = false;
+        document.getElementById('spChkAccred').checked = false;
+      }
+      recalcPurchasing();
+    }
+
+    function renderSectorMatrix() {
+      const data = sectorMatrixData[currentLang];
+      const thead = `<thead><tr class="border-b border-[#2b303a] text-[#5c9ce6]">${data.headers.map(h => `<th class="py-2.5 px-3 font-semibold">${h}</th>`).join('')}</tr></thead>`;
+      const tbody = `<tbody class="divide-y divide-[#2b303a]/60 text-[#c8d0de]">${data.rows.map(r => `<tr class="hover:bg-[#20242b]/70">${r.map((cell, i) => `<td class="py-2.5 px-3 ${i === 0 ? 'font-semibold text-[#eef1f6]' : ''}">${cell}</td>`).join('')}</tr>`).join('')}</tbody>`;
+      document.getElementById('sectorMatrixTable').innerHTML = thead + tbody;
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      const btnRu = document.getElementById('btn-ru');
+      const btnEn = document.getElementById('btn-en');
+
+      if (lang === 'ru') {
+        btnRu.className = 'px-3.5 py-1.5 text-xs font-bold rounded-lg transition-all bg-[#2b303a] text-white shadow';
+        btnEn.className = 'px-3.5 py-1.5 text-xs font-bold rounded-lg transition-all text-[#a0a8b8] hover:text-white';
+      } else {
+        btnEn.className = 'px-3.5 py-1.5 text-xs font-bold rounded-lg transition-all bg-[#2b303a] text-white shadow';
+        btnRu.className = 'px-3.5 py-1.5 text-xs font-bold rounded-lg transition-all text-[#a0a8b8] hover:text-white';
+      }
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[lang] && i18n[lang][key]) {
+          el.textContent = i18n[lang][key];
+        }
+      });
+
+      document.getElementById('arrowFrontContent').innerHTML = contentBlocks[lang].arrowFront;
+      document.getElementById('arrowBackContent').innerHTML = contentBlocks[lang].arrowBack;
+      document.getElementById('paulyFrontContent').innerHTML = contentBlocks[lang].paulyFront;
+      document.getElementById('paulyBackContent').innerHTML = contentBlocks[lang].paulyBack;
+      document.getElementById('sidBackContent').innerHTML = contentBlocks[lang].sidBack;
+      document.getElementById('pedBackContent').innerHTML = contentBlocks[lang].pedBack;
+      document.getElementById('mhBackContent').innerHTML = contentBlocks[lang].mhBack;
+      document.getElementById('uhcBackContent').innerHTML = contentBlocks[lang].uhcBack;
+
+      document.getElementById('spTask1').innerHTML = contentBlocks[lang].spTasks[0];
+      document.getElementById('spTask2').innerHTML = contentBlocks[lang].spTasks[1];
+      document.getElementById('spTask3').innerHTML = contentBlocks[lang].spTasks[2];
+      document.getElementById('spMethodNote').innerHTML = contentBlocks[lang].spMethodNote;
+      document.getElementById('spGlossaryBox').innerHTML = contentBlocks[lang].spGlossary;
+
+      updateBudgetHeaderUI();
+      renderSectorMatrix();
+      updateSIDChart(document.getElementById('sidSlider').value);
+      updatePEDChart(document.getElementById('pedSlider').value);
+      updateMHChart(document.getElementById('mhSlider').value);
+      recalcSim2(document.getElementById('sim2Copay').value);
+      recalcPurchasing();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initCharts();
+      setLanguage('ru');
+    });
+  </script>
+</body>
+</html>

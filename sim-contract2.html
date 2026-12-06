@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Симулятор контрактов медицинского центра: стимулы, оплата и риск</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Segoe UI', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            base: {
+              bg: '#0e1015',
+              card: '#161922',
+              inset: '#1c202b',
+              border: '#2a3040',
+              hover: '#232836',
+            },
+            neon: {
+              blue: '#3b82f6',
+              green: '#10b981',
+              coral: '#ef4444',
+              amber: '#f59e0b',
+              indigo: '#818cf8',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0e1015;
+      color: #e6edf3;
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Radio-Dial Slider Styling */
+    .dial-wrapper {
+      position: relative;
+      padding: 6px 0 2px 0;
+    }
+
+    .dial-ticks {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      height: 10px;
+      padding: 0 7px;
+      margin-bottom: 4px;
+      pointer-events: none;
+    }
+
+    .dial-tick {
+      width: 1px;
+      height: 4px;
+      background-color: #363e52;
+    }
+
+    .dial-tick.major {
+      height: 9px;
+      width: 1.5px;
+      background-color: #6b7694;
+    }
+
+    input[type="range"].radio-dial {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      background: #0e1015;
+      border-radius: 999px;
+      border: 1px solid #2a3040;
+      outline: none;
+      cursor: pointer;
+      position: relative;
+      z-index: 2;
+    }
+
+    input[type="range"].radio-dial::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 22px;
+      border-radius: 3px;
+      background: linear-gradient(180deg, #60a5fa 0%, #3b82f6 100%);
+      border: 1px solid #dbeafe;
+      box-shadow: 0 0 10px rgba(59, 130, 246, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      cursor: grab;
+      transition: transform 0.1s ease, box-shadow 0.15s ease;
+    }
+
+    input[type="range"].radio-dial.green-dial::-webkit-slider-thumb {
+      background: linear-gradient(180deg, #34d399 0%, #10b981 100%);
+      border-color: #d1fae5;
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    input[type="range"].radio-dial.coral-dial::-webkit-slider-thumb {
+      background: linear-gradient(180deg, #f87171 0%, #ef4444 100%);
+      border-color: #fee2e2;
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    input[type="range"].radio-dial.amber-dial::-webkit-slider-thumb {
+      background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
+      border-color: #fef3c7;
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    input[type="range"].radio-dial:active::-webkit-slider-thumb {
+      cursor: grabbing;
+      transform: scale(1.08);
+    }
+
+    input[type="range"].radio-dial::-moz-range-thumb {
+      width: 14px;
+      height: 22px;
+      border-radius: 3px;
+      background: linear-gradient(180deg, #60a5fa 0%, #3b82f6 100%);
+      border: 1px solid #dbeafe;
+      box-shadow: 0 0 10px rgba(59, 130, 246, 0.45);
+      cursor: grab;
+    }
+
+    input[type="range"].radio-dial.green-dial::-moz-range-thumb {
+      background: linear-gradient(180deg, #34d399 0%, #10b981 100%);
+      border-color: #d1fae5;
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.45);
+    }
+
+    input[type="range"].radio-dial.coral-dial::-moz-range-thumb {
+      background: linear-gradient(180deg, #f87171 0%, #ef4444 100%);
+      border-color: #fee2e2;
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.45);
+    }
+
+    input[type="range"].radio-dial.amber-dial::-moz-range-thumb {
+      background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
+      border-color: #fef3c7;
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.45);
+    }
+
+    .bg-grid-pattern {
+      background-image: radial-gradient(rgba(59, 130, 246, 0.05) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+  </style>
+</head>
+<body class="bg-grid-pattern min-h-screen antialiased selection:bg-neon-blue/20 selection:text-neon-blue">
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-6">
+
+    <!-- Header -->
+    <header class="bg-base-card border border-base-border rounded-2xl p-5 sm:p-6 shadow-xl">
+      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-5">
+        <!-- Left: Logo + Title & Subtitle -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5">
+          <!-- AlmaU GSB Logo -->
+          <div class="shrink-0 flex items-center gap-3 bg-black border border-base-border rounded-xl px-3.5 py-2.5 w-fit">
+            <img
+              src="gsb.logo.jpg"
+              alt="AlmaU GSB"
+              class="h-11 sm:h-12 w-auto object-contain select-none"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div style="display: none;" class="items-center gap-2.5">
+              <svg class="h-11 w-9 text-white shrink-0" viewBox="0 0 80 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M6 6H74V52C74 73 40 90 40 90C40 90 6 73 6 52V6Z" stroke="currentColor" stroke-width="4"/>
+                <text x="40" y="25" text-anchor="middle" fill="currentColor" font-family="Georgia, serif" font-size="13" font-weight="bold" letter-spacing="1">ALMAU</text>
+                <path d="M20 42C27 39 35 41 40 45C45 41 53 39 60 42V55C53 52 45 54 40 58C35 54 27 52 20 55V42Z" stroke="currentColor" stroke-width="2.5"/>
+                <circle cx="40" cy="64" r="7" stroke="currentColor" stroke-width="2.5"/>
+                <text x="40" y="81" text-anchor="middle" fill="currentColor" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" letter-spacing="2">G•S•B</text>
+              </svg>
+              <div class="leading-tight text-white font-semibold text-xs sm:text-sm tracking-tight">
+                <div>Graduate</div>
+                <div>School of</div>
+                <div>Business</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Title & Course Subtitle -->
+          <div class="space-y-1">
+            <h1 id="main-title" class="text-xl sm:text-2xl lg:text-[25px] font-bold tracking-tight text-white leading-snug">
+              Симулятор контрактов медицинского центра: стимулы, оплата и риск
+            </h1>
+            <div class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-neon-blue">
+              <span class="w-2 h-2 rounded-full bg-neon-blue"></span>
+              <span id="main-subtitle">Экономика здравоохранения • MBA-O26-ZDR</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Language Switcher + Preset Switcher + Currency Switcher -->
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <!-- Language Switcher -->
+          <div class="bg-base-inset p-1.5 rounded-xl border border-base-border flex items-center gap-1" role="group" aria-label="Language">
+            <button id="btn-lang-ru" onclick="setLanguage('ru')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-neon-blue/20 text-neon-blue border border-neon-blue/40 transition-all">
+              RU
+            </button>
+            <button id="btn-lang-en" onclick="setLanguage('en')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-gray-400 hover:text-white border border-transparent transition-all">
+              EN
+            </button>
+          </div>
+
+          <!-- Country Preset Switcher -->
+          <div class="bg-base-inset p-1.5 rounded-xl border border-base-border flex items-center gap-1" role="group" aria-label="Preset">
+            <button id="btn-preset-kz" onclick="applyPreset('kz')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-neon-blue/20 text-neon-blue border border-neon-blue/40 transition-all">
+              Казахстан
+            </button>
+            <button id="btn-preset-uk" onclick="applyPreset('uk')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-gray-400 hover:text-white border border-transparent transition-all">
+              Англия (NHS / Street &amp; Gutacker)
+            </button>
+          </div>
+
+          <!-- Currency Switcher -->
+          <div class="bg-base-inset p-1.5 rounded-xl border border-base-border flex items-center gap-1" role="group" aria-label="Currency">
+            <button id="btn-curr-kzt" onclick="setCurrency('KZT')" class="px-3 py-1.5 rounded-lg text-xs font-semibold tabular-nums bg-base-hover text-white border border-gray-600 transition-all">
+              ₸ KZT
+            </button>
+            <button id="btn-curr-gbp" onclick="setCurrency('GBP')" class="px-3 py-1.5 rounded-lg text-xs font-semibold tabular-nums text-gray-400 hover:text-white border border-transparent transition-all">
+              £ GBP
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace: Left Column (10 Sliders) + Right Column (KPI Cards & Visual Comparisons) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left Column (5 cols): Parameters -->
+      <section class="lg:col-span-5 bg-base-card border border-base-border rounded-2xl p-5 sm:p-6 space-y-4 shadow-lg">
+        <div class="flex items-center justify-between border-b border-base-border pb-3.5">
+          <div>
+            <h2 id="panel-params-title" class="text-base sm:text-lg font-semibold text-white">Параметры медицинского центра</h2>
+            <p id="panel-params-sub" class="text-xs text-gray-400 mt-0.5">Контингент, тарифы, визиты и условия контракта</p>
+          </div>
+          <button id="btn-reset" onclick="resetCurrentPreset()" class="text-xs font-medium text-gray-300 hover:text-neon-blue px-3 py-1.5 rounded-lg bg-base-inset border border-base-border transition-colors">
+            Сброс
+          </button>
+        </div>
+
+        <div class="space-y-3">
+          <!-- 1. Attached Population -->
+          <div class="bg-base-inset border border-base-border rounded-xl p-3.5">
+            <div class="flex justify-between items-baseline mb-1">
+              <label id="lbl-pop" for="sl-pop" class="text-xs font-medium text-gray-200">1. Прикреплённое население (чел.)</label>
+              <span id="val-pop" class="tabular-nums text-xs sm:text-sm font-bold text-neon-blue">50 000</span>
+            </div>
+            <div class="dial-wrapper">
+              <div class="dial-ticks" data-ticks="14"></div>
+              <input id="sl-pop" type="range" min="10000" max="150000" step="5000" value="50000" class="radio-dial" />
+            </div>
+            <div class="flex justify-between text-[11px] tabular-nums text-gray-500 mt-1">
+              <span>10 000</span>
+              <span>50 000</span>
+              <span>150 000</span>
+            </div>
+          </div>
+
+          <!-- 2. Share of Chronic Patients 30+ -->
+          <div class="bg-base-inset border border-base-border rounded-xl p-3.5">
+            <div class="flex justify-between items-baseline mb-1">
+              <label id="lbl-chronic" for="sl-chronic" class="text-xs font-medium text-gray-200">2. Доля хронических пациентов 30+ (%)</label>
+              <span id="val-chronic" class="tabular-nums text-xs sm:text-sm font-bold text-neon-blue">28%</span>
+            </div>
+            <div class="dial-wrapper">
+              <div class="dial-ticks" data-ticks="10"></div>
+              <input id="sl-chronic" type="range" min="10" max="60" step="1" value="28" class="radio-dial" />
+            </div>
+            <div class="flex justify-between text-[11px] tabular-nums text-gray-500 mt-1">
+              <span>10%</span>
+              <span>35%</span>
+              <span>60%</span>
+            </div>
+          </div>
+
+          <!-- 3 & 4: Primary Visit Tariff & Follow-up Share -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="bg-base-inset border border-base-border rounded-xl p-3.5">
+              <div class="flex justify-between items-baseline mb-1">
+                <label id="lbl-primary" for="sl-primary" class="text-xs font-medium text-gray-200">3. Первичный приём врача</label>
+                <span id="val-primary" class="tabular-nums text-xs font-bold text-neon-blue">12 000 ₸</span>
+              </div>
+              <div class="dial-wrapper">
+                <div class="dial-ticks" data-ticks="10"></div>
+                <input id="sl-primary" type="range" min="5000" max="45000" step="500" value="12000" class="radio-dial" />
+              </div>
+              <div class="flex justify-between text-[10px] tabular-nums text-gray-500 mt-1">
+                <span id="min-primary">5 000 ₸</span>
+                <span id="max-primary">45 000 ₸</span>
+              </div>
+            </div>
+
+            <div class="bg-base-inset border border-base-border rounded-xl p-3.5">
+              <div class="flex justify-between items-baseline mb-1">
+                <label id="lbl-followup" for="sl-followup" class="text-xs font-medium text-gray-200">4. Повторный приём (%)</label>
+                <span id="val-followup" class="tabular-nums text-xs font-bold text-neon-blue">65%</span>
+              </div>
+              <div class="dial-wrapper">
+                <div class="dial-ticks" data-ticks="10"></div>
+                <input id="sl-followup" type="range" min="40" max="90" step="5" value="65" class="radio-dial" />
+              </div>
+              <div class="flex justify-between text-[10px] tabular-nums text-gray-500 mt-1">
+                <span>40%</span>
+                <span>90%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5 & 6: Diagnostics & Annual Visits per Enrollee (Always prominent!) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="bg-base-inset border border-base-border rounded-xl p-3.5">
+              <div class="flex justify-between items-baseline mb-1">
+                <label id="lbl-diag" for="sl-diag" class="text-xs font-medium text-gray-200">5. Средняя диагностика</label>
+                <span id="val-diag" class="tabular-nums text-xs font-bold text-neon-blue">6 500 ₸</span>
+              </div>
+              <div class="dial-wrapper">
+                <div class="dial-ticks" data-ticks="10"></div>
+                <input id="sl-diag" type="range" min="3000" max="50000" step="500" value="6500" class="radio-dial" />
+              </div>
+              <div class="flex justify-between text-[10px] tabular-nums text-gray-500 mt-1">
+                <span id="min-diag">3 000 ₸</span>
+                <span id="max-diag">50 000 ₸</span>
+              </div>
+            </div>
+
+            <div class="bg-base-inset border border-neon-amber/30 rounded-xl p-3.5">
+              <div class="flex justify-between items-baseline mb-1">
+                <label id="lbl-visits" for="sl-visits" class="text-xs font-medium text-gray-200">6. Визитов на чел. в год</label>
+                <span id="val-visits" class="tabular-nums text-xs font-bold text-neon-amber">4.2</span>
+              </div>
+              <div class="dial-wrapper">
+                <div class="dial-ticks" data-ticks="12"></div>
+                <input id="sl-visits" type="range" min="2.0" max="8.0" step="0.1" value="4.2" class="radio-dial amber-dial" />
+              </div>
+              <div class="flex justify-between text-[10px] tabular-nums text-gray-500 mt-1">
+                <span>2.0</span>
+                <span id="mid-visits">6.2 (лимит)</span>
+                <span>8.0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 7. Out-of-Pocket (OOP) -->
+          <div class="bg-base-inset border border-base-border rounded-xl p-3.5">
+            <div class="flex justify-between items-baseline mb-1">
+              <label id="lbl-oop" for="sl-oop" class="text-xs font-medium text-gray-200">7. Доля оплаты пациентом (OOP, %)</label>
+              <span id="val-oop" class="tabular-nums text-xs sm:text-sm font-bold text-neon-coral">25%</span>
+            </div>
+            <div class="dial-wrapper">
+              <div class="dial-ticks" data-ticks="14"></div>
+              <input id="sl-oop" type="range" min="0" max="70" step="1" value="25" class="radio-dial coral-dial" />
+            </div>
+            <div class="flex justify-between text-[11px] tabular-nums text-gray-500 mt-1">
+              <span>0%</span>
+              <span>35%</span>
+              <span>70%</span>
+            </div>
+          </div>
+
+          <!-- 8. Annual Capitation Rate -->
+          <div class="bg-base-inset border border-base-border rounded-xl p-3.5">
+            <div class="flex justify-between items-baseline mb-1">
+              <label id="lbl-cap" for="sl-cap" class="text-xs font-medium text-gray-200">8. Подушевой норматив в год (на 1 чел.)</label>
+              <span id="val-cap" class="tabular-nums text-xs sm:text-sm font-bold text-neon-green">58 000 ₸</span>
+            </div>
+            <div class="dial-wrapper">
+              <div class="dial-ticks" data-ticks="12"></div>
+              <input id="sl-cap" type="range" min="20000" max="180000" step="2000" value="58000" class="radio-dial green-dial" />
+            </div>
+            <div class="flex justify-between text-[11px] tabular-nums text-gray-500 mt-1">
+              <span id="min-cap">20 000 ₸</span>
+              <span id="max-cap">180 000 ₸</span>
+            </div>
+          </div>
+
+          <!-- 9 & 10: KPI Bonus Pool & Data Quality / Risk Adjustment -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="bg-base-inset border border-base-border rounded-xl p-3.5">
+              <div class="flex justify-between items-baseline mb-1">
+                <label id="lbl-kpi" for="sl-kpi" class="text-xs font-medium text-gray-200">9. Надбавка за KPI (%)</label>
+                <span id="val-kpi" class="tabular-nums text-xs font-bold text-neon-green">15%</span>
+              </div>
+              <div class="dial-wrapper">
+                <div class="dial-ticks" data-ticks="7"></div>
+                <input id="sl-kpi" type="range" min="0" max="35" step="1" value="15" class="radio-dial green-dial" />
+              </div>
+              <div class="flex justify-between text-[10px] tabular-nums text-gray-500 mt-1">
+                <span>0%</span>
+                <span>35%</span>
+              </div>
+            </div>
+
+            <div class="bg-base-inset border border-base-border rounded-xl p-3.5">
+              <div class="flex justify-between items-baseline mb-1">
+                <label id="lbl-riskadj" for="sl-riskadj" class="text-xs font-medium text-gray-200">10. Качество данных / риск-корр.</label>
+                <span id="val-riskadj" class="tabular-nums text-xs font-bold text-neon-blue">55%</span>
+              </div>
+              <div class="dial-wrapper">
+                <div class="dial-ticks" data-ticks="9"></div>
+                <input id="sl-riskadj" type="range" min="10" max="100" step="5" value="55" class="radio-dial" />
+              </div>
+              <div class="flex justify-between text-[10px] tabular-nums text-gray-500 mt-1">
+                <span>10%</span>
+                <span>100%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column (7 cols): Tabs, 5 KPI Summary Cards, Stacked Bar & 4 Comparison Bars -->
+      <section class="lg:col-span-7 space-y-6">
+
+        <!-- Contract Selector Tabs + KPI Cards + Revenue Structure -->
+        <div class="bg-base-card border border-base-border rounded-2xl p-4 sm:p-5 shadow-lg space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 bg-base-inset p-1.5 rounded-xl border border-base-border">
+            <button id="tab-ffs" onclick="setActiveContract('ffs')" class="py-2.5 px-3 rounded-lg text-xs font-semibold transition-all text-center border border-transparent text-gray-400 hover:text-white">
+              1. Оплата за услугу (FFS)
+            </button>
+            <button id="tab-cap" onclick="setActiveContract('cap')" class="py-2.5 px-3 rounded-lg text-xs font-semibold transition-all text-center border border-transparent text-gray-400 hover:text-white">
+              2. Подушевой платёж
+            </button>
+            <button id="tab-mix" onclick="setActiveContract('mix')" class="py-2.5 px-3 rounded-lg text-xs font-semibold transition-all text-center bg-neon-blue/20 text-neon-blue border border-neon-blue/40 shadow-sm">
+              3. Смешанный контракт
+            </button>
+          </div>
+
+          <!-- Top Row: 2 Revenue KPI Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <!-- Card 1: Annual Revenue -->
+            <div class="bg-base-inset border border-base-border rounded-xl p-4 flex flex-col justify-between">
+              <div class="flex items-start justify-between gap-2">
+                <span id="lbl-card-rev" class="text-xs text-gray-400 font-medium">Годовая выручка центра</span>
+                <span id="badge-overload" class="hidden shrink-0 text-[11px] font-semibold px-2 py-0.5 rounded bg-neon-coral/15 text-neon-coral border border-neon-coral/30 tabular-nums">
+                  Перегрузка мощностей
+                </span>
+              </div>
+              <div id="kpi-revenue" class="mt-2 text-2xl sm:text-3xl font-bold text-white tracking-tight tabular-nums">
+                2 850 млн ₸
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-base-border flex items-center justify-between text-xs">
+                <span id="lbl-card-rev-sub" class="text-gray-400">Операц. маржа / визиты:</span>
+                <span id="kpi-rev-sub" class="font-semibold text-gray-200 tabular-nums">+16.4% • 189 тыс. виз.</span>
+              </div>
+            </div>
+
+            <!-- Card 2: Revenue per Enrollee -->
+            <div class="bg-base-inset border border-base-border rounded-xl p-4 flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-2">
+                <span id="lbl-card-percap" class="text-xs text-gray-400 font-medium">Выручка на 1 прикреплённого</span>
+                <span id="kpi-cap-load-badge" class="text-xs font-semibold px-2 py-0.5 rounded bg-neon-blue/15 text-neon-blue tabular-nums">61% мощности</span>
+              </div>
+              <div id="kpi-percap" class="mt-2 text-2xl sm:text-3xl font-bold text-white tracking-tight tabular-nums">
+                57 000 ₸
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-base-border flex items-center justify-between text-xs">
+                <span id="lbl-card-percap-sub" class="text-gray-400">Факт визитов / чел. в год:</span>
+                <span id="kpi-percap-sub" class="font-semibold text-gray-200 tabular-nums">3.8 виз./год</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Second Row: 3 Behavioral & Risk KPI Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <!-- Card 3: Cash Flow Stability -->
+            <div class="bg-base-inset border border-base-border rounded-xl p-3.5 flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-1.5">
+                <span id="lbl-card-stab" class="text-xs text-gray-400 font-medium">Устойчивость потока</span>
+                <span id="kpi-stability-label" class="text-[11px] font-semibold px-1.5 py-0.5 rounded bg-neon-green/15 text-neon-green">Высокая</span>
+              </div>
+              <div id="kpi-stability" class="mt-2 text-xl sm:text-2xl font-bold text-white tracking-tight tabular-nums">
+                82%
+              </div>
+              <div class="mt-2 pt-2 border-t border-base-border flex items-center justify-between text-[11px]">
+                <span id="lbl-card-stab-sub" class="text-gray-400">Риск волатильности:</span>
+                <span id="kpi-stab-sub" class="font-semibold text-gray-200 tabular-nums">18%</span>
+              </div>
+            </div>
+
+            <!-- Card 4: Cream-Skimming Risk -->
+            <div class="bg-base-inset border border-base-border rounded-xl p-3.5 flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-1.5">
+                <span id="lbl-card-skim" class="text-xs text-gray-400 font-medium">Риск отбора пациентов</span>
+                <span id="kpi-skim-badge" class="text-[11px] font-semibold px-1.5 py-0.5 rounded bg-amber-400/15 text-amber-400">Умеренный</span>
+              </div>
+              <div id="kpi-skimming" class="mt-2 text-xl sm:text-2xl font-bold text-amber-400 tracking-tight tabular-nums">
+                28 / 100
+              </div>
+              <div class="mt-2 pt-2 border-t border-base-border flex items-center justify-between text-[11px]">
+                <span id="lbl-card-skim-sub" class="text-gray-400">Риск-коррекция:</span>
+                <span id="kpi-skim-sub" class="font-semibold text-gray-200 tabular-nums">55%</span>
+              </div>
+            </div>
+
+            <!-- Card 5: Prevention & Chronic Control Index -->
+            <div class="bg-base-inset border border-base-border rounded-xl p-3.5 flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-1.5">
+                <span id="lbl-card-prev" class="text-xs text-gray-400 font-medium">Индекс профилактики</span>
+                <span class="text-[11px] font-semibold text-neon-green">0–100</span>
+              </div>
+              <div id="kpi-prevention" class="mt-2 text-xl sm:text-2xl font-bold text-neon-green tracking-tight tabular-nums">
+                78 / 100
+              </div>
+              <div class="mt-2 pt-2 border-t border-base-border flex items-center justify-between text-[11px]">
+                <span id="lbl-card-prev-sub" class="text-gray-400">Снижение госпитализ.:</span>
+                <span id="kpi-hosp-sub" class="font-semibold text-neon-green tabular-nums">-23.5%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Compact Stacked Bar: Revenue Structure -->
+          <div class="bg-base-inset border border-base-border rounded-xl p-4 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-gray-200" id="rev-struct-title">Структура выручки: 3. Смешанный контракт</span>
+              <span class="text-xs font-bold text-white tabular-nums" id="rev-struct-total">2 850 млн ₸</span>
+            </div>
+            <div id="rev-struct-bar" class="w-full h-3.5 bg-base-card rounded-full overflow-hidden flex border border-base-border">
+              <!-- Populated by JS -->
+            </div>
+            <div id="rev-struct-legend" class="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-gray-300 pt-0.5">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual Comparison Bars Across All 3 Contracts (4 Metrics) -->
+        <div class="bg-base-card border border-base-border rounded-2xl p-5 sm:p-6 shadow-lg space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 id="comp-title" class="text-base sm:text-lg font-semibold text-white">Сравнение трёх моделей контракта</h3>
+              <p id="comp-sub" class="text-xs text-gray-400">Годовая выручка, профилактика, риск отбора пациентов и финансовая устойчивость</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 text-xs font-medium">
+              <span class="flex items-center gap-1.5 text-gray-300"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> <span id="leg-ffs">FFS</span></span>
+              <span class="flex items-center gap-1.5 text-gray-300"><span class="w-2.5 h-2.5 rounded-full bg-neon-green"></span> <span id="leg-cap">Подушевой</span></span>
+              <span class="flex items-center gap-1.5 text-gray-300"><span class="w-2.5 h-2.5 rounded-full bg-neon-blue"></span> <span id="leg-mix">Смешанный</span></span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5" id="comparison-bars">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </div>
+
+      </section>
+    </div>
+
+    <!-- Bottom Section: 7-Criteria Comparative Matrix Table -->
+    <section class="bg-base-card border border-base-border rounded-2xl overflow-hidden shadow-lg">
+      <div class="p-5 sm:p-6 border-b border-base-border">
+        <h3 id="matrix-title" class="text-base sm:text-lg font-semibold text-white">Сравнительная матрица контрактов по 7 критериям</h3>
+        <p id="matrix-sub" class="text-xs text-gray-400 mt-0.5">Предсказуемость выручки, стимулы к объёму и профилактике, риск отбора и барьер OOP</p>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-base-inset border-b border-base-border text-gray-400 text-xs">
+              <th id="th-crit" class="py-3.5 px-4 sm:px-6 font-semibold w-1/4">Критерий</th>
+              <th id="th-ffs" class="py-3.5 px-4 font-semibold w-1/4 text-amber-400">1. Оплата за услугу (FFS)</th>
+              <th id="th-cap" class="py-3.5 px-4 font-semibold w-1/4 text-neon-green">2. Подушевой платёж</th>
+              <th id="th-mix" class="py-3.5 px-4 sm:px-6 font-semibold w-1/4 text-neon-blue bg-neon-blue/10">3. Смешанный контракт</th>
+            </tr>
+          </thead>
+          <tbody id="matrix-body" class="divide-y divide-base-border">
+            <!-- Populated dynamically by JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // Fixed conversion parity: 1 GBP = 595 KZT
+    const KZT_PER_GBP = 595;
+
+    // Native clean slider bounds & steps per currency (no ugly decimals!)
+    const CURRENCY_CONFIG = {
+      KZT: {
+        symbol: '₸',
+        primary: { min: 5000, max: 45000, step: 500 },
+        diag:    { min: 3000, max: 50000, step: 500 },
+        cap:     { min: 20000, max: 180000, step: 2000 }
+      },
+      GBP: {
+        symbol: '£',
+        primary: { min: 10, max: 80, step: 1 },
+        diag:    { min: 5, max: 100, step: 1 },
+        cap:     { min: 50, max: 400, step: 5 }
+      }
+    };
+
+    // Clean country presets in their native currencies
+    const PRESETS = {
+      kz: {
+        currency: 'KZT',
+        pop: 50000,
+        chronic: 28,
+        primary: 12000,
+        followupPct: 65,
+        diag: 6500,
+        visitsPerYear: 4.2,
+        oopPct: 25,
+        cap: 58000,
+        kpiPct: 15,
+        riskAdjPct: 55
+      },
+      uk: {
+        currency: 'GBP',
+        pop: 50000,
+        chronic: 32,
+        primary: 35,
+        followupPct: 70,
+        diag: 25,
+        visitsPerYear: 4.8,
+        oopPct: 5,
+        cap: 165,
+        kpiPct: 20,
+        riskAdjPct: 85
+      }
+    };
+
+    // Full bilingual UI dictionary
+    const I18N = {
+      ru: {
+        pageTitle: 'Симулятор контрактов медицинского центра: стимулы, оплата и риск',
+        mainTitle: 'Симулятор контрактов медицинского центра: стимулы, оплата и риск',
+        mainSubtitle: 'Экономика здравоохранения • MBA-O26-ZDR',
+        presetKz: 'Казахстан',
+        presetUk: 'Англия (NHS / Street & Gutacker)',
+        paramsTitle: 'Параметры медицинского центра',
+        paramsSub: 'Контингент, тарифы, визиты и условия контракта',
+        resetBtn: 'Сброс',
+        lblPop: '1. Прикреплённое население (чел.)',
+        lblChronic: '2. Доля хронических пациентов 30+ (%)',
+        lblPrimary: '3. Первичный приём врача',
+        lblFollowup: '4. Повторный приём (% от первич.)',
+        lblDiag: '5. Средняя диагностика и анализы',
+        lblVisits: '6. Визитов на прикреплённого в год',
+        midVisits: '6.2 (лимит)',
+        lblOop: '7. Доля оплаты пациентом (OOP, %)',
+        lblCap: '8. Подушевой норматив в год (на 1 чел.)',
+        lblKpi: '9. Надбавка за профилактику и KPI (%)',
+        lblRiskAdj: '10. Качество данных и риск-корр.',
+        tabFfs: '1. Оплата за услугу (FFS)',
+        tabCap: '2. Подушевой платёж',
+        tabMix: '3. Смешанный контракт',
+        shortFfs: 'Оплата за услугу (FFS)',
+        shortCap: 'Подушевой',
+        shortMix: 'Смешанный',
+        cardRev: 'Годовая выручка центра',
+        cardRevSub: 'Операц. маржа / визиты:',
+        overloadBadge: 'Перегрузка мощностей',
+        cardPercap: 'Выручка на 1 прикреплённого',
+        cardPercapSub: 'Факт визитов / чел. в год:',
+        capLoadSuffix: '% мощности',
+        visitsPerYrUnit: 'виз./год',
+        thousandsVisitsUnit: 'тыс. виз.',
+        marginWord: 'маржа',
+        cardStab: 'Устойчивость потока',
+        cardStabSub: 'Риск волатильности:',
+        stabHigh: 'Высокая',
+        stabMod: 'Умеренная',
+        stabLow: 'Низкая',
+        cardSkim: 'Риск отбора пациентов',
+        cardSkimSub: 'Риск-коррекция:',
+        skimHigh: 'Высокий',
+        skimMod: 'Умеренный',
+        skimLow: 'Низкий',
+        cardPrev: 'Индекс профилактики',
+        cardPrevSub: 'Снижение госпитализ.:',
+        revStructPrefix: 'Структура выручки:',
+        segBase: 'Базовая оплата',
+        segDiag: 'Диагностика и активность',
+        segKpi: 'KPI и риск-корректировка',
+        compTitle: 'Сравнение трёх моделей контракта',
+        compSub: 'Годовая выручка, профилактика, риск отбора пациентов и финансовая устойчивость',
+        compRev: 'Годовая выручка',
+        compPrev: 'Индекс профилактики и контроля',
+        compSkim: 'Риск отбора пациентов',
+        compStab: 'Финансовая устойчивость',
+        matrixTitle: 'Сравнительная матрица контрактов по 7 критериям',
+        matrixSub: 'Предсказуемость выручки, стимулы к объёму и профилактике, риск отбора и барьер OOP',
+        thCrit: 'Критерий',
+        thFfs: '1. Оплата за услугу (FFS)',
+        thCap: '2. Подушевой платёж',
+        thMix: '3. Смешанный контракт',
+        mCrit1: '1. Предсказуемость выручки',
+        mCrit2: '2. Стимул к объёму услуг',
+        mCrit3: '3. Стимул к профилактике и контролю АД',
+        mCrit4: '4. Риск отбора пациентов (cream-skimming)',
+        mCrit5: '5. Административная и информационная нагрузка',
+        mCrit6: '6. Влияние барьера OOP пациента',
+        mCrit7: '7. Пригодность для ведения хроники 30+'
+      },
+      en: {
+        pageTitle: 'Medical Center Contract Simulator: Incentives, Payment & Risk',
+        mainTitle: 'Medical Center Contract Simulator: Incentives, Payment & Risk',
+        mainSubtitle: 'Health Economics • MBA-O26-ZDR',
+        presetKz: 'Kazakhstan',
+        presetUk: 'England (NHS / Street & Gutacker)',
+        paramsTitle: 'Medical Center Parameters',
+        paramsSub: 'Enrollee pool, tariffs, visit utilization & contract terms',
+        resetBtn: 'Reset',
+        lblPop: '1. Attached Population (enrollees)',
+        lblChronic: '2. Share of Chronic Patients 30+ (%)',
+        lblPrimary: '3. Primary Consultation Fee',
+        lblFollowup: '4. Follow-up Visit Rate (% of primary)',
+        lblDiag: '5. Avg. Diagnostics & Labs',
+        lblVisits: '6. Annual Visits per Enrollee',
+        midVisits: '6.2 (ceiling)',
+        lblOop: '7. Patient Out-of-Pocket Share (OOP, %)',
+        lblCap: '8. Annual Capitation Rate (per enrollee)',
+        lblKpi: '9. Prevention & KPI Bonus Pool (%)',
+        lblRiskAdj: '10. Data Quality & Risk Adjustment',
+        tabFfs: '1. Fee-for-Service (FFS)',
+        tabCap: '2. Capitation',
+        tabMix: '3. Mixed Contract',
+        shortFfs: 'Fee-for-Service',
+        shortCap: 'Capitation',
+        shortMix: 'Mixed',
+        cardRev: 'Annual Center Revenue',
+        cardRevSub: 'Operating margin / visits:',
+        overloadBadge: 'Capacity Overload',
+        cardPercap: 'Revenue per Enrollee',
+        cardPercapSub: 'Realized visits / enrollee / yr:',
+        capLoadSuffix: '% capacity',
+        visitsPerYrUnit: 'visits/yr',
+        thousandsVisitsUnit: 'k visits',
+        marginWord: 'margin',
+        cardStab: 'Cash Flow Stability',
+        cardStabSub: 'Volatility risk:',
+        stabHigh: 'High',
+        stabMod: 'Moderate',
+        stabLow: 'Low',
+        cardSkim: 'Cream-Skimming Risk',
+        cardSkimSub: 'Risk adjustment:',
+        skimHigh: 'High',
+        skimMod: 'Moderate',
+        skimLow: 'Low',
+        cardPrev: 'Prevention & Chronic Index',
+        cardPrevSub: 'Avoidable hosp. drop:',
+        revStructPrefix: 'Revenue Structure:',
+        segBase: 'Base Payment',
+        segDiag: 'Diagnostics & Activity',
+        segKpi: 'KPI & Risk Adjustment',
+        compTitle: 'Three-Contract Model Comparison',
+        compSub: 'Annual revenue, prevention index, cream-skimming risk & financial stability',
+        compRev: 'Annual Revenue',
+        compPrev: 'Prevention & Chronic Control Index',
+        compSkim: 'Cream-Skimming Risk',
+        compStab: 'Financial Stability',
+        matrixTitle: '7-Criteria Comparative Contract Matrix',
+        matrixSub: 'Revenue predictability, volume & prevention incentives, patient selection & OOP barrier',
+        thCrit: 'Criterion',
+        thFfs: '1. Fee-for-Service (FFS)',
+        thCap: '2. Capitation',
+        thMix: '3. Mixed Contract',
+        mCrit1: '1. Revenue Predictability',
+        mCrit2: '2. Service Volume Incentive',
+        mCrit3: '3. Prevention & BP Control Incentive',
+        mCrit4: '4. Cream-Skimming Risk',
+        mCrit5: '5. Administrative & Data Burden',
+        mCrit6: '6. Patient OOP Barrier Impact',
+        mCrit7: '7. Suitability for Chronic Care 30+'
+      }
+    };
+
+    const state = {
+      lang: 'ru',
+      preset: 'kz',
+      currency: 'KZT',
+      activeContract: 'mix',
+      pop: PRESETS.kz.pop,
+      chronic: PRESETS.kz.chronic,
+      primary: PRESETS.kz.primary,
+      followupPct: PRESETS.kz.followupPct,
+      diag: PRESETS.kz.diag,
+      visitsPerYear: PRESETS.kz.visitsPerYear,
+      oopPct: PRESETS.kz.oopPct,
+      cap: PRESETS.kz.cap,
+      kpiPct: PRESETS.kz.kpiPct,
+      riskAdjPct: PRESETS.kz.riskAdjPct
+    };
+
+    function snapToStep(val, min, max, step) {
+      const clamped = Math.max(min, Math.min(max, val));
+      const steps = Math.round((clamped - min) / step);
+      return min + steps * step;
+    }
+
+    function renderTicks() {
+      document.querySelectorAll('.dial-ticks').forEach(container => {
+        const count = parseInt(container.dataset.ticks || '10', 10);
+        container.innerHTML = '';
+        for (let i = 0; i <= count; i++) {
+          const tick = document.createElement('span');
+          tick.className = 'dial-tick' + (i === 0 || i === count || i === Math.floor(count / 2) ? ' major' : '');
+          container.appendChild(tick);
+        }
+      });
+    }
+
+    function formatMoney(amountInActiveCurr, compactMillions = false) {
+      const locale = state.lang === 'ru' ? 'ru-RU' : 'en-US';
+      if (state.currency === 'KZT') {
+        if (compactMillions) {
+          const mln = amountInActiveCurr / 1e6;
+          const suffix = state.lang === 'ru' ? 'млн ₸' : 'M ₸';
+          return `${mln.toLocaleString(locale, { maximumFractionDigits: 0 })} ${suffix}`;
+        }
+        return `${Math.round(amountInActiveCurr).toLocaleString(locale)} ₸`;
+      } else {
+        if (compactMillions) {
+          const mln = amountInActiveCurr / 1e6;
+          return `£${mln.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}M`;
+        }
+        return `£${Math.round(amountInActiveCurr).toLocaleString('en-US')}`;
+      }
+    }
+
+    function configureCurrencySliders() {
+      const cfg = CURRENCY_CONFIG[state.currency];
+
+      const slPrimary = document.getElementById('sl-primary');
+      slPrimary.min = cfg.primary.min;
+      slPrimary.max = cfg.primary.max;
+      slPrimary.step = cfg.primary.step;
+      slPrimary.value = state.primary;
+
+      const slDiag = document.getElementById('sl-diag');
+      slDiag.min = cfg.diag.min;
+      slDiag.max = cfg.diag.max;
+      slDiag.step = cfg.diag.step;
+      slDiag.value = state.diag;
+
+      const slCap = document.getElementById('sl-cap');
+      slCap.min = cfg.cap.min;
+      slCap.max = cfg.cap.max;
+      slCap.step = cfg.cap.step;
+      slCap.value = state.cap;
+
+      document.getElementById('min-primary').textContent = formatMoney(cfg.primary.min);
+      document.getElementById('max-primary').textContent = formatMoney(cfg.primary.max);
+      document.getElementById('min-diag').textContent = formatMoney(cfg.diag.min);
+      document.getElementById('max-diag').textContent = formatMoney(cfg.diag.max);
+      document.getElementById('min-cap').textContent = formatMoney(cfg.cap.min);
+      document.getElementById('max-cap').textContent = formatMoney(cfg.cap.max);
+    }
+
+    function syncAllSlidersFromState() {
+      document.getElementById('sl-pop').value = state.pop;
+      document.getElementById('sl-chronic').value = state.chronic;
+      document.getElementById('sl-followup').value = state.followupPct;
+      document.getElementById('sl-visits').value = state.visitsPerYear;
+      document.getElementById('sl-oop').value = state.oopPct;
+      document.getElementById('sl-kpi').value = state.kpiPct;
+      document.getElementById('sl-riskadj').value = state.riskAdjPct;
+      configureCurrencySliders();
+    }
+
+    function updateToggleStyles() {
+      // Language buttons
+      const btnRu = document.getElementById('btn-lang-ru');
+      const btnEn = document.getElementById('btn-lang-en');
+      btnRu.className = state.lang === 'ru'
+        ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-neon-blue/20 text-neon-blue border border-neon-blue/40 transition-all'
+        : 'px-3 py-1.5 rounded-lg text-xs font-semibold text-gray-400 hover:text-white border border-transparent transition-all';
+      btnEn.className = state.lang === 'en'
+        ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-neon-blue/20 text-neon-blue border border-neon-blue/40 transition-all'
+        : 'px-3 py-1.5 rounded-lg text-xs font-semibold text-gray-400 hover:text-white border border-transparent transition-all';
+
+      // Preset buttons
+      const btnKz = document.getElementById('btn-preset-kz');
+      const btnUk = document.getElementById('btn-preset-uk');
+      btnKz.className = state.preset === 'kz'
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-neon-blue/20 text-neon-blue border border-neon-blue/40 transition-all'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-gray-400 hover:text-white border border-transparent transition-all';
+      btnUk.className = state.preset === 'uk'
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-neon-blue/20 text-neon-blue border border-neon-blue/40 transition-all'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-gray-400 hover:text-white border border-transparent transition-all';
+
+      // Currency buttons
+      const btnKzt = document.getElementById('btn-curr-kzt');
+      const btnGbp = document.getElementById('btn-curr-gbp');
+      btnKzt.className = state.currency === 'KZT'
+        ? 'px-3 py-1.5 rounded-lg text-xs font-semibold tabular-nums bg-base-hover text-white border border-gray-600 transition-all'
+        : 'px-3 py-1.5 rounded-lg text-xs font-semibold tabular-nums text-gray-400 hover:text-white border border-transparent transition-all';
+      btnGbp.className = state.currency === 'GBP'
+        ? 'px-3 py-1.5 rounded-lg text-xs font-semibold tabular-nums bg-base-hover text-white border border-gray-600 transition-all'
+        : 'px-3 py-1.5 rounded-lg text-xs font-semibold tabular-nums text-gray-400 hover:text-white border border-transparent transition-all';
+    }
+
+    function applyStaticTranslations() {
+      const t = I18N[state.lang];
+      document.documentElement.lang = state.lang;
+      document.title = t.pageTitle;
+      document.getElementById('main-title').textContent = t.mainTitle;
+      document.getElementById('main-subtitle').textContent = t.mainSubtitle;
+      document.getElementById('btn-preset-kz').textContent = t.presetKz;
+      document.getElementById('btn-preset-uk').textContent = t.presetUk;
+
+      document.getElementById('panel-params-title').textContent = t.paramsTitle;
+      document.getElementById('panel-params-sub').textContent = t.paramsSub;
+      document.getElementById('btn-reset').textContent = t.resetBtn;
+
+      document.getElementById('lbl-pop').textContent = t.lblPop;
+      document.getElementById('lbl-chronic').textContent = t.lblChronic;
+      document.getElementById('lbl-primary').textContent = t.lblPrimary;
+      document.getElementById('lbl-followup').textContent = t.lblFollowup;
+      document.getElementById('lbl-diag').textContent = t.lblDiag;
+      document.getElementById('lbl-visits').textContent = t.lblVisits;
+      document.getElementById('mid-visits').textContent = t.midVisits;
+      document.getElementById('lbl-oop').textContent = t.lblOop;
+      document.getElementById('lbl-cap').textContent = t.lblCap;
+      document.getElementById('lbl-kpi').textContent = t.lblKpi;
+      document.getElementById('lbl-riskadj').textContent = t.lblRiskAdj;
+
+      document.getElementById('tab-ffs').textContent = t.tabFfs;
+      document.getElementById('tab-cap').textContent = t.tabCap;
+      document.getElementById('tab-mix').textContent = t.tabMix;
+
+      document.getElementById('lbl-card-rev').textContent = t.cardRev;
+      document.getElementById('lbl-card-rev-sub').textContent = t.cardRevSub;
+      document.getElementById('lbl-card-percap').textContent = t.cardPercap;
+      document.getElementById('lbl-card-percap-sub').textContent = t.cardPercapSub;
+      document.getElementById('lbl-card-stab').textContent = t.cardStab;
+      document.getElementById('lbl-card-stab-sub').textContent = t.cardStabSub;
+      document.getElementById('lbl-card-skim').textContent = t.cardSkim;
+      document.getElementById('lbl-card-skim-sub').textContent = t.cardSkimSub;
+      document.getElementById('lbl-card-prev').textContent = t.cardPrev;
+      document.getElementById('lbl-card-prev-sub').textContent = t.cardPrevSub;
+
+      document.getElementById('comp-title').textContent = t.compTitle;
+      document.getElementById('comp-sub').textContent = t.compSub;
+      document.getElementById('leg-ffs').textContent = t.shortFfs;
+      document.getElementById('leg-cap').textContent = t.shortCap;
+      document.getElementById('leg-mix').textContent = t.shortMix;
+
+      document.getElementById('matrix-title').textContent = t.matrixTitle;
+      document.getElementById('matrix-sub').textContent = t.matrixSub;
+      document.getElementById('th-crit').textContent = t.thCrit;
+      document.getElementById('th-ffs').textContent = t.thFfs;
+      document.getElementById('th-cap').textContent = t.thCap;
+      document.getElementById('th-mix').textContent = t.thMix;
+    }
+
+    function setLanguage(lang) {
+      state.lang = lang;
+      updateToggleStyles();
+      applyStaticTranslations();
+      recalculate();
+    }
+
+    function applyPreset(presetKey) {
+      state.preset = presetKey;
+      const p = PRESETS[presetKey];
+      state.currency = p.currency;
+      state.pop = p.pop;
+      state.chronic = p.chronic;
+      state.primary = p.primary;
+      state.followupPct = p.followupPct;
+      state.diag = p.diag;
+      state.visitsPerYear = p.visitsPerYear;
+      state.oopPct = p.oopPct;
+      state.cap = p.cap;
+      state.kpiPct = p.kpiPct;
+      state.riskAdjPct = p.riskAdjPct;
+
+      updateToggleStyles();
+      syncAllSlidersFromState();
+      recalculate();
+    }
+
+    function resetCurrentPreset() {
+      applyPreset(state.preset);
+    }
+
+    function setCurrency(targetCurr) {
+      if (state.currency === targetCurr) return;
+      const factor = targetCurr === 'GBP' ? (1 / KZT_PER_GBP) : KZT_PER_GBP;
+      const cfg = CURRENCY_CONFIG[targetCurr];
+
+      state.primary = snapToStep(state.primary * factor, cfg.primary.min, cfg.primary.max, cfg.primary.step);
+      state.diag = snapToStep(state.diag * factor, cfg.diag.min, cfg.diag.max, cfg.diag.step);
+      state.cap = snapToStep(state.cap * factor, cfg.cap.min, cfg.cap.max, cfg.cap.step);
+      state.currency = targetCurr;
+
+      updateToggleStyles();
+      configureCurrencySliders();
+      recalculate();
+    }
+
+    function setActiveContract(contractKey) {
+      state.activeContract = contractKey;
+      const tabs = {
+        ffs: { el: document.getElementById('tab-ffs'), activeClass: 'bg-amber-400/15 text-amber-300 border-amber-400/40 shadow-sm' },
+        cap: { el: document.getElementById('tab-cap'), activeClass: 'bg-neon-green/15 text-neon-green border-neon-green/40 shadow-sm' },
+        mix: { el: document.getElementById('tab-mix'), activeClass: 'bg-neon-blue/20 text-neon-blue border-neon-blue/40 shadow-sm' }
+      };
+
+      Object.keys(tabs).forEach(k => {
+        const base = 'py-2.5 px-3 rounded-lg text-xs font-semibold transition-all text-center border ';
+        tabs[k].el.className = base + (k === contractKey ? tabs[k].activeClass : 'border-transparent text-gray-400 hover:text-white');
+      });
+
+      recalculate();
+    }
+
+    // Health Economics Simulation Engine (evaluated directly in active currency with exact 595 parity)
+    function computeModel() {
+      const t = I18N[state.lang];
+      const N = state.pop;
+      const chronicShare = state.chronic / 100;
+      const oopShare = state.oopPct / 100;
+      const kpiRate = state.kpiPct / 100;
+      const riskAdj = state.riskAdjPct / 100;
+
+      // Exact currency unit converter from KZT anchor constants so 1 GBP = 595 KZT parity holds strictly
+      const toCurr = kztVal => (state.currency === 'KZT' ? kztVal : kztVal / KZT_PER_GBP);
+
+      // Effective demand adjusted for chronic burden and patient OOP barrier
+      const chronicFactor = 0.82 + chronicShare * 0.65;
+      const oopBarrierFactor = 1 - oopShare * 0.25;
+      const adjVisitsPerPerson = state.visitsPerYear * chronicFactor * oopBarrierFactor;
+
+      // Physical doctor capacity ceiling in FFS: 6.2 visits per enrollee per year
+      const maxAnnualVisitsCapacity = N * 6.2;
+
+      // Visit pricing: 35% primary, 65% follow-up + diagnostics attached to 55% of episodes
+      const followUpPrice = state.primary * (state.followupPct / 100);
+      const avgConsultPrice = 0.35 * state.primary + 0.65 * followUpPrice;
+      const avgDiagPerVisit = state.diag * 0.55;
+      const avgEpisodeCheck = avgConsultPrice + avgDiagPerVisit;
+
+      // Operating costs of the medical center (scaled cleanly with currency parity)
+      const fixedCost = N * toCurr(18500);
+      const varCostPerVisit = avgEpisodeCheck * 0.55;
+
+      // 1. FEE-FOR-SERVICE (with 6.2 visits/yr physical capacity ceiling)
+      const ffsRequestedVisits = N * adjVisitsPerPerson * 1.15;
+      const ffsBilledVisits = Math.min(ffsRequestedVisits, maxAnnualVisitsCapacity);
+      const ffsCapacityPct = Math.round((ffsRequestedVisits / maxAnnualVisitsCapacity) * 100);
+      const ffsOverloaded = ffsRequestedVisits > maxAnnualVisitsCapacity;
+      const ffsCongestionPenalty = ffsOverloaded ? Math.min(28, Math.round((ffsCapacityPct - 100) * 0.5)) : 0;
+
+      const ffsConsultRev = ffsBilledVisits * avgConsultPrice;
+      const ffsDiagRev = ffsBilledVisits * avgDiagPerVisit;
+      const ffsRevenue = ffsConsultRev + ffsDiagRev;
+      const ffsCost = fixedCost + ffsBilledVisits * varCostPerVisit + (ffsOverloaded ? ffsRevenue * 0.035 : 0);
+      const ffsMarginPct = ((ffsRevenue - ffsCost) / Math.max(ffsRevenue, 1)) * 100;
+
+      const ffsStability = Math.max(24, Math.min(72, Math.round(64 - oopShare * 30 - ffsCongestionPenalty * 0.4)));
+      const ffsPrevention = Math.max(14, Math.min(82, Math.round(44 - oopShare * 20 + kpiRate * 8 - ffsCongestionPenalty)));
+      const ffsHospRed = +(2.5 + ffsPrevention * 0.05).toFixed(1);
+      const ffsSkimming = Math.max(6, Math.min(35, Math.round(16 - riskAdj * 7)));
+
+      // 2. CAPITATION
+      const capVisits = Math.min(N * adjVisitsPerPerson * 0.85, maxAnnualVisitsCapacity);
+      const capCapacityPct = Math.round((capVisits / maxAnnualVisitsCapacity) * 100);
+      const capBaseRev = N * state.cap;
+      const capRiskAdjRev = Math.max(0, capBaseRev * (chronicShare - 0.20) * 0.42 * riskAdj);
+      const capRevenue = capBaseRev + capRiskAdjRev;
+      const capCost = fixedCost + capVisits * varCostPerVisit + N * toCurr(2400);
+      const capMarginPct = ((capRevenue - capCost) / Math.max(capRevenue, 1)) * 100;
+
+      const capStability = Math.max(78, Math.min(97, Math.round(88 + riskAdj * 7)));
+      const capPrevention = Math.max(36, Math.min(92, Math.round(62 - oopShare * 16 + riskAdj * 14)));
+      const capHospRed = +(9.0 + capPrevention * 0.14).toFixed(1);
+      const capSkimming = Math.max(12, Math.min(90, Math.round(68 - riskAdj * 46 + (chronicShare - 0.24) * 34)));
+
+      // 3. MIXED CONTRACT (70% Capitation + Prevention/Diagnostics Fee + KPI & Risk Bonus)
+      const mixVisits = Math.min(N * adjVisitsPerPerson * 0.94, maxAnnualVisitsCapacity);
+      const mixCapacityPct = Math.round((mixVisits / maxAnnualVisitsCapacity) * 100);
+      const mixBaseRev = N * state.cap * 0.70;
+      const mixPrevDiagRev = mixVisits * (avgDiagPerVisit * 0.72) + N * toCurr(3200) * (0.65 + kpiRate * 0.45);
+      const mixKpiAchieve = Math.max(0.40, Math.min(1.0, 0.56 + kpiRate * 0.85 + riskAdj * 0.22 - oopShare * 0.20));
+      const mixKpiRev = N * state.cap * kpiRate * mixKpiAchieve + Math.max(0, mixBaseRev * (chronicShare - 0.20) * 0.35 * riskAdj);
+      const mixRevenue = mixBaseRev + mixPrevDiagRev + mixKpiRev;
+      const mixCost = fixedCost + mixVisits * varCostPerVisit + N * toCurr(3100);
+      const mixMarginPct = ((mixRevenue - mixCost) / Math.max(mixRevenue, 1)) * 100;
+
+      const mixStability = Math.max(64, Math.min(94, Math.round(87 - kpiRate * 20 + riskAdj * 8)));
+      const mixPrevention = Math.max(46, Math.min(97, Math.round(66 + kpiRate * 58 + riskAdj * 10 - oopShare * 15)));
+      const mixHospRed = +(11.5 + mixPrevention * 0.16).toFixed(1);
+      const mixSkimming = Math.max(8, Math.min(54, Math.round(35 - riskAdj * 24 - kpiRate * 15)));
+
+      return {
+        ffs: {
+          key: 'ffs',
+          name: t.tabFfs,
+          shortName: t.shortFfs,
+          revenue: ffsRevenue,
+          perCapRev: ffsRevenue / N,
+          marginPct: ffsMarginPct,
+          visits: Math.round(ffsBilledVisits),
+          realizedVisitsPerPerson: ffsBilledVisits / N,
+          capacityPct: ffsCapacityPct,
+          overloaded: ffsOverloaded,
+          stability: ffsStability,
+          stabilityLabel: ffsStability >= 60 ? t.stabMod : t.stabLow,
+          prevention: ffsPrevention,
+          hospRed: ffsHospRed,
+          skimming: ffsSkimming,
+          structure: [
+            { label: t.segBase, val: ffsConsultRev, color: 'bg-amber-400', dot: 'bg-amber-400' },
+            { label: t.segDiag, val: ffsDiagRev, color: 'bg-amber-200', dot: 'bg-amber-200' },
+            { label: t.segKpi, val: 0, color: 'bg-neon-indigo', dot: 'bg-neon-indigo' }
+          ]
+        },
+        cap: {
+          key: 'cap',
+          name: t.tabCap,
+          shortName: t.shortCap,
+          revenue: capRevenue,
+          perCapRev: capRevenue / N,
+          marginPct: capMarginPct,
+          visits: Math.round(capVisits),
+          realizedVisitsPerPerson: capVisits / N,
+          capacityPct: capCapacityPct,
+          overloaded: false,
+          stability: capStability,
+          stabilityLabel: t.stabHigh,
+          prevention: capPrevention,
+          hospRed: capHospRed,
+          skimming: capSkimming,
+          structure: [
+            { label: t.segBase, val: capBaseRev, color: 'bg-neon-green', dot: 'bg-neon-green' },
+            { label: t.segDiag, val: 0, color: 'bg-sky-300', dot: 'bg-sky-300' },
+            { label: t.segKpi, val: capRiskAdjRev, color: 'bg-emerald-200', dot: 'bg-emerald-200' }
+          ]
+        },
+        mix: {
+          key: 'mix',
+          name: t.tabMix,
+          shortName: t.shortMix,
+          revenue: mixRevenue,
+          perCapRev: mixRevenue / N,
+          marginPct: mixMarginPct,
+          visits: Math.round(mixVisits),
+          realizedVisitsPerPerson: mixVisits / N,
+          capacityPct: mixCapacityPct,
+          overloaded: false,
+          stability: mixStability,
+          stabilityLabel: mixStability >= 75 ? t.stabHigh : t.stabMod,
+          prevention: mixPrevention,
+          hospRed: mixHospRed,
+          skimming: mixSkimming,
+          structure: [
+            { label: t.segBase, val: mixBaseRev, color: 'bg-neon-blue', dot: 'bg-neon-blue' },
+            { label: t.segDiag, val: mixPrevDiagRev, color: 'bg-sky-200', dot: 'bg-sky-200' },
+            { label: t.segKpi, val: mixKpiRev, color: 'bg-neon-indigo', dot: 'bg-neon-indigo' }
+          ]
+        }
+      };
+    }
+
+    function recalculate() {
+      const t = I18N[state.lang];
+      const locale = state.lang === 'ru' ? 'ru-RU' : 'en-US';
+
+      // Update slider readouts
+      document.getElementById('val-pop').textContent = state.pop.toLocaleString(locale);
+      document.getElementById('val-chronic').textContent = `${state.chronic}%`;
+      document.getElementById('val-primary').textContent = formatMoney(state.primary);
+      document.getElementById('val-followup').textContent = `${state.followupPct}%`;
+      document.getElementById('val-diag').textContent = formatMoney(state.diag);
+      document.getElementById('val-visits').textContent = state.visitsPerYear.toFixed(1);
+      document.getElementById('val-oop').textContent = `${state.oopPct}%`;
+      document.getElementById('val-cap').textContent = formatMoney(state.cap);
+      document.getElementById('val-kpi').textContent = `${state.kpiPct}%`;
+      document.getElementById('val-riskadj').textContent = `${state.riskAdjPct}%`;
+
+      const res = computeModel();
+      const active = res[state.activeContract];
+
+      // Card 1: Annual Revenue
+      document.getElementById('kpi-revenue').textContent = formatMoney(active.revenue, true);
+      const overloadBadge = document.getElementById('badge-overload');
+      if (active.overloaded) {
+        overloadBadge.classList.remove('hidden');
+        overloadBadge.textContent = `${t.overloadBadge} (${active.capacityPct}%)`;
+      } else {
+        overloadBadge.classList.add('hidden');
+      }
+      const marginSign = active.marginPct >= 0 ? '+' : '';
+      const visitsK = Math.round(active.visits / 1000);
+      document.getElementById('kpi-rev-sub').textContent = `${marginSign}${active.marginPct.toFixed(1)}% ${t.marginWord} • ${visitsK} ${t.thousandsVisitsUnit}`;
+
+      // Card 2: Revenue per Enrollee
+      document.getElementById('kpi-percap').textContent = formatMoney(active.perCapRev);
+      const loadBadge = document.getElementById('kpi-cap-load-badge');
+      loadBadge.textContent = `${Math.min(100, active.capacityPct)}${t.capLoadSuffix}`;
+      loadBadge.className = `text-xs font-semibold px-2 py-0.5 rounded tabular-nums ${
+        active.overloaded ? 'bg-neon-coral/15 text-neon-coral' : 'bg-neon-blue/15 text-neon-blue'
+      }`;
+      document.getElementById('kpi-percap-sub').textContent = `${active.realizedVisitsPerPerson.toFixed(1)} ${t.visitsPerYrUnit}`;
+
+      // Card 3: Cash Flow Stability
+      document.getElementById('kpi-stability').textContent = `${active.stability}%`;
+      const stabLabelEl = document.getElementById('kpi-stability-label');
+      stabLabelEl.textContent = active.stabilityLabel;
+      stabLabelEl.className = `text-[11px] font-semibold px-1.5 py-0.5 rounded ${
+        active.stability >= 75
+          ? 'bg-neon-green/15 text-neon-green'
+          : active.stability >= 60
+          ? 'bg-amber-400/15 text-amber-400'
+          : 'bg-neon-coral/15 text-neon-coral'
+      }`;
+      document.getElementById('kpi-stab-sub').textContent = `${100 - active.stability}%`;
+
+      // Card 4: Cream-Skimming Risk
+      const skimValEl = document.getElementById('kpi-skimming');
+      const skimBadgeEl = document.getElementById('kpi-skim-badge');
+      skimValEl.textContent = `${active.skimming} / 100`;
+      if (active.skimming >= 48) {
+        skimValEl.className = 'mt-2 text-xl sm:text-2xl font-bold text-neon-coral tracking-tight tabular-nums';
+        skimBadgeEl.className = 'text-[11px] font-semibold px-1.5 py-0.5 rounded bg-neon-coral/15 text-neon-coral';
+        skimBadgeEl.textContent = t.skimHigh;
+      } else if (active.skimming >= 26) {
+        skimValEl.className = 'mt-2 text-xl sm:text-2xl font-bold text-amber-400 tracking-tight tabular-nums';
+        skimBadgeEl.className = 'text-[11px] font-semibold px-1.5 py-0.5 rounded bg-amber-400/15 text-amber-400';
+        skimBadgeEl.textContent = t.skimMod;
+      } else {
+        skimValEl.className = 'mt-2 text-xl sm:text-2xl font-bold text-neon-green tracking-tight tabular-nums';
+        skimBadgeEl.className = 'text-[11px] font-semibold px-1.5 py-0.5 rounded bg-neon-green/15 text-neon-green';
+        skimBadgeEl.textContent = t.skimLow;
+      }
+      document.getElementById('kpi-skim-sub').textContent = `${state.riskAdjPct}%`;
+
+      // Card 5: Prevention & Chronic Index
+      document.getElementById('kpi-prevention').textContent = `${active.prevention} / 100`;
+      document.getElementById('kpi-hosp-sub').textContent = `-${active.hospRed}%`;
+
+      // Stacked Revenue Structure Bar
+      document.getElementById('rev-struct-title').textContent = `${t.revStructPrefix} ${active.name}`;
+      document.getElementById('rev-struct-total').textContent = formatMoney(active.revenue, true);
+
+      const barEl = document.getElementById('rev-struct-bar');
+      const legendEl = document.getElementById('rev-struct-legend');
+      barEl.innerHTML = active.structure
+        .filter(s => s.val > 0)
+        .map(s => {
+          const pct = (s.val / Math.max(active.revenue, 1)) * 100;
+          return `<div class="h-full ${s.color} transition-all duration-300" style="width: ${pct.toFixed(1)}%" title="${s.label}: ${formatMoney(s.val, true)} (${pct.toFixed(0)}%)"></div>`;
+        })
+        .join('');
+
+      legendEl.innerHTML = active.structure
+        .map(s => {
+          const pct = active.revenue > 0 ? Math.round((s.val / active.revenue) * 100) : 0;
+          return `
+            <span class="inline-flex items-center gap-1.5 tabular-nums">
+              <span class="w-2.5 h-2.5 rounded-sm ${s.dot}"></span>
+              <span class="text-gray-400">${s.label}:</span>
+              <span class="font-semibold text-gray-200">${pct}%</span>
+            </span>
+          `;
+        })
+        .join('');
+
+      renderComparisonBars(res);
+      renderMatrix(res);
+    }
+
+    function renderComparisonBars(res) {
+      const t = I18N[state.lang];
+      const maxRev = Math.max(res.ffs.revenue, res.cap.revenue, res.mix.revenue, 1);
+
+      const groups = [
+        {
+          title: t.compRev,
+          rows: [
+            { label: t.shortFfs, text: formatMoney(res.ffs.revenue, true), pct: (res.ffs.revenue / maxRev) * 100, bar: 'bg-amber-400' },
+            { label: t.shortCap, text: formatMoney(res.cap.revenue, true), pct: (res.cap.revenue / maxRev) * 100, bar: 'bg-neon-green' },
+            { label: t.shortMix, text: formatMoney(res.mix.revenue, true), pct: (res.mix.revenue / maxRev) * 100, bar: 'bg-neon-blue' }
+          ]
+        },
+        {
+          title: t.compPrev,
+          rows: [
+            { label: t.shortFfs, text: `${res.ffs.prevention} / 100`, pct: res.ffs.prevention, bar: 'bg-amber-400' },
+            { label: t.shortCap, text: `${res.cap.prevention} / 100`, pct: res.cap.prevention, bar: 'bg-neon-green' },
+            { label: t.shortMix, text: `${res.mix.prevention} / 100`, pct: res.mix.prevention, bar: 'bg-neon-blue' }
+          ]
+        },
+        {
+          title: t.compSkim,
+          rows: [
+            { label: t.shortFfs, text: `${res.ffs.skimming} / 100`, pct: res.ffs.skimming, bar: 'bg-amber-400' },
+            { label: t.shortCap, text: `${res.cap.skimming} / 100`, pct: res.cap.skimming, bar: res.cap.skimming >= 48 ? 'bg-neon-coral' : 'bg-neon-green' },
+            { label: t.shortMix, text: `${res.mix.skimming} / 100`, pct: res.mix.skimming, bar: 'bg-neon-blue' }
+          ]
+        },
+        {
+          title: t.compStab,
+          rows: [
+            { label: t.shortFfs, text: `${res.ffs.stability}%`, pct: res.ffs.stability, bar: 'bg-amber-400' },
+            { label: t.shortCap, text: `${res.cap.stability}%`, pct: res.cap.stability, bar: 'bg-neon-green' },
+            { label: t.shortMix, text: `${res.mix.stability}%`, pct: res.mix.stability, bar: 'bg-neon-blue' }
+          ]
+        }
+      ];
+
+      const container = document.getElementById('comparison-bars');
+      container.innerHTML = groups.map(g => `
+        <div class="bg-base-inset border border-base-border rounded-xl p-4 space-y-2.5">
+          <div class="text-xs font-semibold text-gray-200">${g.title}</div>
+          <div class="space-y-2">
+            ${g.rows.map(r => `
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="text-gray-400 font-medium">${r.label}</span>
+                  <span class="text-gray-200 font-semibold tabular-nums">${r.text}</span>
+                </div>
+                <div class="w-full h-2 bg-base-card rounded-full overflow-hidden border border-base-border">
+                  <div class="h-full ${r.bar} rounded-full transition-all duration-300" style="width: ${Math.max(6, Math.min(100, r.pct))}%"></div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderMatrix(res) {
+      const t = I18N[state.lang];
+      const thFfs = document.getElementById('th-ffs');
+      const thCap = document.getElementById('th-cap');
+      const thMix = document.getElementById('th-mix');
+
+      thFfs.className = 'py-3.5 px-4 font-semibold w-1/4 text-amber-400 ' + (state.activeContract === 'ffs' ? 'bg-amber-400/10' : '');
+      thCap.className = 'py-3.5 px-4 font-semibold w-1/4 text-neon-green ' + (state.activeContract === 'cap' ? 'bg-neon-green/10' : '');
+      thMix.className = 'py-3.5 px-4 sm:px-6 font-semibold w-1/4 text-neon-blue ' + (state.activeContract === 'mix' ? 'bg-neon-blue/10' : '');
+
+      const cFfs = state.activeContract === 'ffs' ? 'bg-amber-400/5' : '';
+      const cCap = state.activeContract === 'cap' ? 'bg-neon-green/5' : '';
+      const cMix = state.activeContract === 'mix' ? 'bg-neon-blue/5' : '';
+
+      const rows = state.lang === 'ru'
+        ? [
+            {
+              crit: t.mCrit1,
+              ffs: `${res.ffs.stabilityLabel} (<span class="tabular-nums font-semibold">${res.ffs.stability}%</span>): зависит от потока обращений и потолка мощности 6.2 виз./год`,
+              cap: `<span class="text-neon-green font-semibold">${res.cap.stabilityLabel} (${res.cap.stability}%)</span>: фиксированный бюджет по нормативу <span class="tabular-nums text-white font-medium">${formatMoney(state.cap)}</span>/год`,
+              mix: `<span class="text-neon-blue font-semibold">${res.mix.stabilityLabel} (${res.mix.stability}%)</span>: 70% подушевой базы + оплата активности и KPI-фонд ${state.kpiPct}%`
+            },
+            {
+              crit: t.mCrit2,
+              ffs: `Максимальный: доход растёт с каждым приёмом (<span class="tabular-nums">${res.ffs.capacityPct}%</span> спроса от мощности)`,
+              cap: `Сдерживающий: лишние визиты увеличивают расходы центра без роста выручки`,
+              mix: `Сбалансированный: лишние визиты не поощряются, но диагностика и скрининг оплачиваются`
+            },
+            {
+              crit: t.mCrit3,
+              ffs: `Низкий (<span class="tabular-nums font-semibold">${res.ffs.prevention}/100</span>): плановая профилактика вытесняется текущим приёмом`,
+              cap: `Средний/высокий (<span class="tabular-nums font-semibold">${res.cap.prevention}/100</span>): выгодно предупреждать обострения (-${res.cap.hospRed}% госпитализ.)`,
+              mix: `Максимальный (<span class="tabular-nums font-semibold text-neon-green">${res.mix.prevention}/100</span>): прямые выплаты за профилактику и контроль АД (-${res.mix.hospRed}%)`
+            },
+            {
+              crit: t.mCrit4,
+              ffs: `Низкий (<span class="tabular-nums text-neon-green font-semibold">${res.ffs.skimming}/100</span>): сложные пациенты приносят больше оплачиваемых визитов`,
+              cap: `${res.cap.skimming >= 48 ? 'Высокий' : 'Умеренный'} (<span class="tabular-nums ${res.cap.skimming >= 48 ? 'text-neon-coral' : 'text-amber-400'} font-semibold">${res.cap.skimming}/100</span>): стимул избегать тяжёлых хронических больных без риск-коррекции`,
+              mix: `Сглаженный (<span class="tabular-nums text-neon-blue font-semibold">${res.mix.skimming}/100</span>): компенсируется риск-корректировкой и KPI-бонусами`
+            },
+            {
+              crit: t.mCrit5,
+              ffs: `Учёт счетов по кодам приёмов и услуг; слабая привязка к клиническим исходам`,
+              cap: `Регистр прикреплённых и стратификация тяжести (качество данных: <span class="tabular-nums text-white font-medium">${state.riskAdjPct}%</span>)`,
+              mix: `<span class="text-neon-blue font-medium">Высокая:</span> аудит профилактики, регистр АД/диабета и верификация KPI`
+            },
+            {
+              crit: t.mCrit6,
+              ffs: `При OOP <span class="tabular-nums font-medium text-white">${state.oopPct}%</span> снижается обращаемость и растёт отложенный спрос`,
+              cap: `Высокий OOP (<span class="tabular-nums font-medium text-white">${state.oopPct}%</span>) тормозит раннюю диагностику и ухудшает контроль хроники`,
+              mix: `Для профилактики соплатежи (<span class="tabular-nums font-medium text-white">${state.oopPct}%</span>) должны быть минимальны, чтобы не срывать KPI`
+            },
+            {
+              crit: t.mCrit7,
+              ffs: `Слабая: фрагментированные эпизоды без ответственности за годовой результат`,
+              cap: `Хорошая при высокой риск-коррекции (${state.riskAdjPct}%), но есть риск недообследования`,
+              mix: `<span class="text-neon-green font-semibold">Оптимальная:</span> сочетает непрерывное ведение пациента и оплату за результат`
+            }
+          ]
+        : [
+            {
+              crit: t.mCrit1,
+              ffs: `${res.ffs.stabilityLabel} (<span class="tabular-nums font-semibold">${res.ffs.stability}%</span>): depends on visit demand and 6.2 visits/yr capacity ceiling`,
+              cap: `<span class="text-neon-green font-semibold">${res.cap.stabilityLabel} (${res.cap.stability}%)</span>: predictable annual budget at <span class="tabular-nums text-white font-medium">${formatMoney(state.cap)}</span>/enrollee`,
+              mix: `<span class="text-neon-blue font-semibold">${res.mix.stabilityLabel} (${res.mix.stability}%)</span>: 70% capitation base + activity fees & ${state.kpiPct}% KPI pool`
+            },
+            {
+              crit: t.mCrit2,
+              ffs: `Maximum: revenue rises with each visit (<span class="tabular-nums">${res.ffs.capacityPct}%</span> demand vs capacity)`,
+              cap: `Restraining: extra visits raise operating costs without additional revenue`,
+              mix: `Balanced: unnecessary visits are curbed while diagnostics & screening are paid`
+            },
+            {
+              crit: t.mCrit3,
+              ffs: `Low (<span class="tabular-nums font-semibold">${res.ffs.prevention}/100</span>): preventive care is crowded out by acute visit volume`,
+              cap: `Moderate/High (<span class="tabular-nums font-semibold">${res.cap.prevention}/100</span>): strong incentive to avoid exacerbations (-${res.cap.hospRed}% hosp.)`,
+              mix: `Maximum (<span class="tabular-nums font-semibold text-neon-green">${res.mix.prevention}/100</span>): direct rewards for screening & BP control (-${res.mix.hospRed}%)`
+            },
+            {
+              crit: t.mCrit4,
+              ffs: `Low (<span class="tabular-nums text-neon-green font-semibold">${res.ffs.skimming}/100</span>): complex patients generate more billable episodes`,
+              cap: `${res.cap.skimming >= 48 ? 'High' : 'Moderate'} (<span class="tabular-nums ${res.cap.skimming >= 48 ? 'text-neon-coral' : 'text-amber-400'} font-semibold">${res.cap.skimming}/100</span>): incentive to avoid high-cost chronic enrollees without risk adjustment`,
+              mix: `Mitigated (<span class="tabular-nums text-neon-blue font-semibold">${res.mix.skimming}/100</span>): offset by risk adjustment and chronic KPI rewards`
+            },
+            {
+              crit: t.mCrit5,
+              ffs: `Fee-code billing and claims audit; minimal tracking of clinical outcomes`,
+              cap: `Enrollee registry and morbidity stratification (data quality: <span class="tabular-nums text-white font-medium">${state.riskAdjPct}%</span>)`,
+              mix: `<span class="text-neon-blue font-medium">High:</span> preventive audit, BP/diabetes registry & KPI verification`
+            },
+            {
+              crit: t.mCrit6,
+              ffs: `At <span class="tabular-nums font-medium text-white">${state.oopPct}%</span> OOP, visit demand drops and care is delayed`,
+              cap: `High OOP (<span class="tabular-nums font-medium text-white">${state.oopPct}%</span>) restricts early diagnostics and weakens chronic control`,
+              mix: `Preventive services should waive OOP (<span class="tabular-nums font-medium text-white">${state.oopPct}%</span>) to avoid blocking KPI targets`
+            },
+            {
+              crit: t.mCrit7,
+              ffs: `Weak: fragmented episodic care without longitudinal accountability`,
+              cap: `Solid when risk adjustment (${state.riskAdjPct}%) is strong, though under-provision risk remains`,
+              mix: `<span class="text-neon-green font-semibold">Optimal:</span> aligns longitudinal chronic management with outcome rewards`
+            }
+          ];
+
+      const tbody = document.getElementById('matrix-body');
+      tbody.innerHTML = rows.map(r => `
+        <tr class="hover:bg-base-hover/60 transition-colors">
+          <td class="py-3.5 px-4 sm:px-6 font-medium text-gray-200 align-top">${r.crit}</td>
+          <td class="py-3.5 px-4 text-gray-300 align-top leading-relaxed ${cFfs}">${r.ffs}</td>
+          <td class="py-3.5 px-4 text-gray-300 align-top leading-relaxed ${cCap}">${r.cap}</td>
+          <td class="py-3.5 px-4 sm:px-6 text-gray-300 align-top leading-relaxed ${cMix}">${r.mix}</td>
+        </tr>
+      `).join('');
+    }
+
+    function bindListeners() {
+      const map = [
+        { id: 'sl-pop', key: 'pop', parse: v => parseInt(v, 10) },
+        { id: 'sl-chronic', key: 'chronic', parse: v => parseInt(v, 10) },
+        { id: 'sl-primary', key: 'primary', parse: v => parseInt(v, 10) },
+        { id: 'sl-followup', key: 'followupPct', parse: v => parseInt(v, 10) },
+        { id: 'sl-diag', key: 'diag', parse: v => parseInt(v, 10) },
+        { id: 'sl-visits', key: 'visitsPerYear', parse: v => parseFloat(v) },
+        { id: 'sl-oop', key: 'oopPct', parse: v => parseInt(v, 10) },
+        { id: 'sl-cap', key: 'cap', parse: v => parseInt(v, 10) },
+        { id: 'sl-kpi', key: 'kpiPct', parse: v => parseInt(v, 10) },
+        { id: 'sl-riskadj', key: 'riskAdjPct', parse: v => parseInt(v, 10) }
+      ];
+
+      map.forEach(item => {
+        document.getElementById(item.id).addEventListener('input', e => {
+          state[item.key] = item.parse(e.target.value);
+          recalculate();
+        });
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderTicks();
+      bindListeners();
+      updateToggleStyles();
+      applyStaticTranslations();
+      syncAllSlidersFromState();
+      recalculate();
+    });
+  </script>
+</body>
+</html>

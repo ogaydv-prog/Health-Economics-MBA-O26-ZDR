@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Симулятор архитектуры пакета UHC • MBA O26-ZDR</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['IBM Plex Mono', 'monospace'],
+                    },
+                    colors: {
+                        bgMain: '#11141a',
+                        bgCard: '#181c25',
+                        bgSub: '#12161f',
+                        borderBase: '#272d3b',
+                        accentBlue: '#3b82f6',
+                        accentGreen: '#10b981',
+                        accentRed: '#ef4444',
+                        accentAmber: '#f59e0b',
+                        accentCyan: '#06b6d4',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #11141a;
+            color: #e2e8f0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+        input[type="range"].clean-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 6px;
+            background: #0e1117;
+            border: 1px solid #272d3b;
+            border-radius: 4px;
+            outline: none;
+            cursor: pointer;
+        }
+        input[type="range"].clean-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 14px;
+            height: 22px;
+            background: #f8fafc;
+            border: 2px solid #3b82f6;
+            border-radius: 3px;
+            cursor: grab;
+        }
+        input[type="range"].clean-slider::-moz-range-thumb {
+            width: 14px;
+            height: 22px;
+            background: #f8fafc;
+            border: 2px solid #3b82f6;
+            border-radius: 3px;
+            cursor: grab;
+        }
+        .chart-box {
+            position: relative;
+            height: 245px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+    <!-- ШАПКА С ЛОГОТИПОМ ALMAU GSB -->
+    <header class="border-b border-borderBase bg-bgCard sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+            <div class="flex items-center gap-3.5">
+                <img src="gsb.logo_3.jpg" alt="AlmaU Graduate School of Business" class="h-10 w-auto object-contain rounded bg-black px-1.5 py-0.5 border border-borderBase">
+                <div class="h-7 w-px bg-borderBase hidden sm:block"></div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <h1 id="ui-title" class="text-base sm:text-lg font-bold text-white tracking-tight">
+                        Симулятор архитектуры пакета UHC
+                    </h1>
+                    <span class="px-2.5 py-0.5 text-xs font-mono font-bold rounded-md bg-accentBlue/15 text-accentBlue border border-accentBlue/30">
+                        MBA O26-ZDR
+                    </span>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+                <button type="button" onclick="toggleInfoModal()" id="ui-btn-info" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-bgSub border border-borderBase text-slate-300 hover:text-white hover:border-slate-500 transition">
+                    Справка и методика
+                </button>
+                <div class="flex items-center bg-bgSub border border-borderBase rounded-lg p-0.5 text-xs font-mono">
+                    <button type="button" onclick="setLang('ru')" id="lang-ru" class="px-3 py-1 rounded-md font-bold bg-accentBlue text-white transition">RU</button>
+                    <button type="button" onclick="setLang('en')" id="lang-en" class="px-3 py-1 rounded-md text-slate-400 hover:text-white transition">EN</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- МОДАЛЬНОЕ ОКНО СПРАВКИ -->
+    <div id="info-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-bgCard border border-borderBase rounded-2xl max-w-2xl w-full p-6 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-borderBase pb-3">
+                <h3 id="ui-modal-title" class="text-base font-bold text-white">Методика расчёта и официальные источники</h3>
+                <button type="button" onclick="toggleInfoModal()" class="text-slate-400 hover:text-white text-sm font-bold px-2 py-1">✕</button>
+            </div>
+            <div id="ui-modal-body" class="text-xs sm:text-sm text-slate-300 space-y-2.5 leading-relaxed">
+                <p><strong class="text-white">1. Бюджет МЗ РК (2025–2027 гг.):</strong> По данным Гражданского бюджета МЗ РК (корр. 8), общий бюджет министерства составляет <strong>2 549,2 млрд ₸</strong> (2025 г.), <strong>2 639,1 млрд ₸</strong> (2026 г.) и <strong>2 646,4 млрд ₸</strong> (2027 г.). На оказание медпомощи в 2025 г. направлено 2 284,7 млрд ₸ (прогр. 002 ФСМС — 2 265,0 млрд ₸ и прогр. 067 ГОБМП — 19,7 млрд ₸) плюс взносы работников и работодателей в ФСМС (~200 млрд ₸).</p>
+                <p><strong class="text-white">2. Численность населения:</strong> 20 646 000 чел. (БНС АСПиР РК, ~5,56 млн домохозяйств). Расчётный курс: 495 ₸/$.</p>
+                <p><strong class="text-white">3. Методология:</strong> Построено на базе <em>Disease Control Priorities 4, Vol. 1 (World Bank, 2025)</em> и трёхмерного куба охвата ВОЗ (UHC Cube).</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ОСНОВНОЙ КОНТЕНТ -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-5">
+
+        <!-- ПАНЕЛЬ БЫСТРЫХ СЦЕНАРИЕВ -->
+        <div class="bg-bgCard border border-borderBase rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <span id="ui-presets-lbl" class="text-xs font-semibold text-slate-400">Готовые конфигурации системы:</span>
+            <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="applyPreset('current')" id="ui-preset-1" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-bgSub border border-borderBase text-slate-200 hover:border-accentBlue transition">
+                    1. Текущая модель (2025)
+                </button>
+                <button type="button" onclick="applyPreset('balanced')" id="ui-preset-2" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-accentGreen/15 border border-accentGreen/40 text-accentGreen hover:bg-accentGreen/25 transition">
+                    2. Поэтапное расширение (приоритет ПМСП)
+                </button>
+                <button type="button" onclick="applyPreset('unlimited')" id="ui-preset-3" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-accentRed/15 border border-accentRed/40 text-accentRed hover:bg-accentRed/25 transition">
+                    3. Безлимитный пакет (риск дефицита)
+                </button>
+            </div>
+        </div>
+
+        <!-- 4 КЛЮЧЕВЫХ ИНДИКАТОРА (KPI) С ОБРАТНОЙ СТОРОНОЙ -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- KPI 1 -->
+            <div id="kpi-gap-card" class="bg-bgCard border border-accentRed/50 rounded-xl p-4 flex flex-col justify-between">
+                <div id="kpi1-front">
+                    <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
+                        <span id="ui-kpi1-title">Баланс бюджета пула</span>
+                        <span id="kpi-gap-badge" class="px-2 py-0.5 rounded text-[10px] font-bold bg-accentRed/15 text-accentRed">ДЕФИЦИТ</span>
+                    </div>
+                    <div id="kpi-gap-val" class="text-2xl font-mono font-bold text-accentRed">−431 млрд ₸</div>
+                    <div id="kpi-gap-sub" class="text-xs text-slate-400 mt-1">Обеспеченность: 86,6%</div>
+                </div>
+                <div id="kpi1-back" class="hidden text-xs text-slate-300 leading-relaxed">
+                    <div id="ui-kpi1-back-t" class="font-bold text-white mb-1">Формула баланса:</div>
+                    <p id="ui-kpi1-back-d">Доходы пула (Бюджет МЗ + Взносы ФСМС + Чистые акцизы) минус Расчётная стоимость пакета.</p>
+                </div>
+                <button type="button" onclick="flipCard(1)" id="ui-flip-1" class="mt-2.5 pt-2 border-t border-borderBase/70 text-[11px] font-medium text-accentBlue hover:underline text-left">
+                    ⓘ Показать формулу / расчёт
+                </button>
+            </div>
+
+            <!-- KPI 2 -->
+            <div class="bg-bgCard border border-borderBase rounded-xl p-4 flex flex-col justify-between">
+                <div id="kpi2-front">
+                    <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
+                        <span id="ui-kpi2-title">Платежи из кармана (OOP)</span>
+                        <span id="ui-kpi2-goal" class="text-[11px] font-mono text-slate-400">Цель ВОЗ: &lt;20%</span>
+                    </div>
+                    <div id="kpi-oop-val" class="text-2xl font-mono font-bold text-accentAmber">32,6%</div>
+                    <div id="kpi-oop-sub" class="text-xs text-slate-400 mt-1">~$132 / чел. (2025)</div>
+                </div>
+                <div id="kpi2-back" class="hidden text-xs text-slate-300 leading-relaxed">
+                    <div id="ui-kpi2-back-t" class="font-bold text-white mb-1">Личные расходы (OOP):</div>
+                    <p id="ui-kpi2-back-d">Доля расходов граждан на лекарства и услуги. Складывается из сооплаты и дефицита тарифов ФСМС.</p>
+                </div>
+                <button type="button" onclick="flipCard(2)" id="ui-flip-2" class="mt-2.5 pt-2 border-t border-borderBase/70 text-[11px] font-medium text-accentBlue hover:underline text-left">
+                    ⓘ Показать формулу / расчёт
+                </button>
+            </div>
+
+            <!-- KPI 3 -->
+            <div class="bg-bgCard border border-borderBase rounded-xl p-4 flex flex-col justify-between">
+                <div id="kpi3-front">
+                    <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
+                        <span id="ui-kpi3-title">Катастрофические расходы</span>
+                        <span id="ui-kpi3-goal" class="text-[11px] font-mono text-slate-400">&gt;10% бюджета семьи</span>
+                    </div>
+                    <div id="kpi-cat-val" class="text-2xl font-mono font-bold text-slate-100">9,5%</div>
+                    <div id="kpi-cat-sub" class="text-xs text-slate-400 mt-1">~528 тыс. семей</div>
+                </div>
+                <div id="kpi3-back" class="hidden text-xs text-slate-300 leading-relaxed">
+                    <div id="ui-kpi3-back-t" class="font-bold text-white mb-1">Индикатор ЦУР 3.8.2:</div>
+                    <p id="ui-kpi3-back-d">Доля из 5,56 млн семей РК, тратящих на лечение более 10% годового дохода домохозяйства.</p>
+                </div>
+                <button type="button" onclick="flipCard(3)" id="ui-flip-3" class="mt-2.5 pt-2 border-t border-borderBase/70 text-[11px] font-medium text-accentBlue hover:underline text-left">
+                    ⓘ Показать формулу / расчёт
+                </button>
+            </div>
+
+            <!-- KPI 4 -->
+            <div class="bg-bgCard border border-borderBase rounded-xl p-4 flex flex-col justify-between">
+                <div id="kpi4-front">
+                    <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
+                        <span id="ui-kpi4-title">Индекс охвата UHC SCI</span>
+                        <span class="text-[11px] font-mono text-accentGreen">0–100 (ВОЗ)</span>
+                    </div>
+                    <div id="kpi-uhc-val" class="text-2xl font-mono font-bold text-accentGreen">83,0</div>
+                    <div id="kpi-uhc-sub" class="text-xs text-slate-400 mt-1">Ориентир ОЭСР: 84–88</div>
+                </div>
+                <div id="kpi4-back" class="hidden text-xs text-slate-300 leading-relaxed">
+                    <div id="ui-kpi4-back-t" class="font-bold text-white mb-1">Индекс ВОЗ (0–100):</div>
+                    <p id="ui-kpi4-back-d">Оценивает доступность базовой медпомощи. 84+ балла соответствует уровню развитых стран ОЭСР.</p>
+                </div>
+                <button type="button" onclick="flipCard(4)" id="ui-flip-4" class="mt-2.5 pt-2 border-t border-borderBase/70 text-[11px] font-medium text-accentBlue hover:underline text-left">
+                    ⓘ Показать формулу / расчёт
+                </button>
+            </div>
+        </div>
+
+        <!-- РАБОЧАЯ ЗОНА -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+            <!-- ЛЕВАЯ КОЛОНКА: ПУЛЬТ УПРАВЛЕНИЯ -->
+            <div class="lg:col-span-5 space-y-4">
+                <div class="bg-bgCard border border-borderBase rounded-xl p-5 space-y-4">
+                    <div id="ui-sec1-hdr" class="text-xs font-bold uppercase tracking-wider text-accentBlue border-b border-borderBase pb-2">
+                        1. Параметры пакета гарантий (ГОБМП + ОСМС)
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-center text-xs mb-1.5">
+                            <span id="ui-sl1-lbl" class="font-medium text-slate-200">Охват населения системой ОСМС:</span>
+                            <span id="lbl-pop" class="font-mono font-bold text-accentBlue">83%</span>
+                        </div>
+                        <input type="range" id="sl-pop" min="70" max="100" value="83" step="1" class="clean-slider" oninput="recalculate()">
+                        <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                            <span>70%</span>
+                            <span>85%</span>
+                            <span>100%</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center text-xs">
+                            <span id="ui-pkg-lbl" class="font-medium text-slate-200">Объём гарантированных услуг:</span>
+                            <span id="lbl-pkg" class="font-mono font-semibold text-accentGreen">Базовый + АЛО</span>
+                        </div>
+
+                        <label class="flex items-start gap-2.5 p-2.5 rounded-lg bg-bgSub border border-borderBase cursor-pointer hover:border-slate-500 transition">
+                            <input type="radio" name="pkg-depth" value="core" class="mt-0.5 accent-accentGreen" onchange="recalculate()">
+                            <div class="text-xs">
+                                <div id="ui-pkg-a-t" class="font-semibold text-white">А. Базовое ядро ПМСП и экстренной помощи</div>
+                                <div id="ui-pkg-a-d" class="text-[11px] text-slate-400">Приоритет профилактики и базовых лекарств для уязвимых групп</div>
+                            </div>
+                        </label>
+
+                        <label class="flex items-start gap-2.5 p-2.5 rounded-lg bg-bgSub border border-accentBlue/50 cursor-pointer hover:border-accentBlue transition">
+                            <input type="radio" name="pkg-depth" value="standard" checked class="mt-0.5 accent-accentBlue" onchange="recalculate()">
+                            <div class="text-xs">
+                                <div id="ui-pkg-b-t" class="font-semibold text-white">Б. Текущий пакет + амбулаторные лекарства (АЛО)</div>
+                                <div id="ui-pkg-b-d" class="text-[11px] text-slate-400">Включает бесплатные препараты при гипертонии, диабете, астме</div>
+                            </div>
+                        </label>
+
+                        <label class="flex items-start gap-2.5 p-2.5 rounded-lg bg-bgSub border border-borderBase cursor-pointer hover:border-slate-500 transition">
+                            <input type="radio" name="pkg-depth" value="open" class="mt-0.5 accent-accentRed" onchange="recalculate()">
+                            <div class="text-xs">
+                                <div id="ui-pkg-c-t" class="font-semibold text-white">В. Безлимитный пакет (высокотехнологичная помощь без квот)</div>
+                                <div id="ui-pkg-c-d" class="text-[11px] text-slate-400">Покрытие любых дорогостоящих стационарных вмешательств без ограничений</div>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-center text-xs mb-1.5">
+                            <span id="ui-sl2-lbl" class="font-medium text-slate-200">Сооплата пациента (Co-payment):</span>
+                            <span id="lbl-copay" class="font-mono font-bold text-accentAmber">15%</span>
+                        </div>
+                        <input type="range" id="sl-copay" min="0" max="40" value="15" step="1" class="clean-slider" oninput="recalculate()">
+                        <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                            <span>0%</span>
+                            <span>20%</span>
+                            <span>40%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-bgCard border border-borderBase rounded-xl p-5 space-y-4">
+                    <div id="ui-sec2-hdr" class="text-xs font-bold uppercase tracking-wider text-accentGreen border-b border-borderBase pb-2">
+                        2. Бюджетное финансирование и налоги
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-center text-xs mb-1.5">
+                            <span id="ui-sl3-lbl" class="font-medium text-slate-200">Бюджет МЗ РК (база 2025 г.):</span>
+                            <span id="lbl-budget" class="font-mono font-bold text-accentGreen">2 549 млрд ₸</span>
+                        </div>
+                        <input type="range" id="sl-budget" min="2200" max="3500" value="2549" step="10" class="clean-slider" oninput="recalculate()">
+                        <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                            <span>2 200 млрд</span>
+                            <span>2 549 млрд (2025)</span>
+                            <span>3 500 млрд</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-center text-xs mb-1.5">
+                            <span id="ui-sl4-lbl" class="font-medium text-slate-200">Целевые акцизы (табак, алкоголь, сахар):</span>
+                            <span id="lbl-tax" class="font-mono font-bold text-accentCyan">+100 млрд ₸</span>
+                        </div>
+                        <input type="range" id="sl-tax" min="0" max="300" value="100" step="20" class="clean-slider" oninput="recalculate()">
+                    </div>
+
+                    <div class="space-y-2 pt-1">
+                        <label class="flex items-start gap-2.5 p-2.5 rounded-lg bg-bgSub border border-borderBase cursor-pointer">
+                            <input type="checkbox" id="chk-fungibility" checked class="mt-0.5 accent-accentAmber" onchange="recalculate()">
+                            <div class="text-xs">
+                                <div id="ui-chk1-t" class="font-semibold text-slate-200">Эффект замещения Минфина (Fungibility)</div>
+                                <div id="ui-chk1-d" class="text-[11px] text-slate-400">Минфин сокращает базовый трансферт на 60% от суммы новых акцизов</div>
+                            </div>
+                        </label>
+
+                        <label class="flex items-start gap-2.5 p-2.5 rounded-lg bg-bgSub border border-borderBase cursor-pointer">
+                            <input type="checkbox" id="chk-inequality" checked class="mt-0.5 accent-accentRed" onchange="recalculate()">
+                            <div class="text-xs">
+                                <div id="ui-chk2-t" class="font-semibold text-slate-200">Концентрация клиник в мегаполисах</div>
+                                <div id="ui-chk2-d" class="text-[11px] text-slate-400">70% высокотехнологичных коек в Астане, Алматы и Шымкенте</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ПРАВАЯ КОЛОНКА: 3D-КУБ И СИНХРОНИЗИРОВАННЫЕ ГРАФИКИ -->
+            <div class="lg:col-span-7 space-y-4">
+                <div class="bg-bgCard border border-borderBase rounded-xl p-5">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                        <div class="md:col-span-6 bg-bgSub border border-borderBase rounded-xl p-3 flex flex-col items-center">
+                            <div id="ui-cube-title" class="text-xs font-semibold text-slate-400 mb-1">Трёхмерный куб охвата (ВОЗ)</div>
+                            <svg viewBox="0 0 420 220" class="w-full max-w-[360px] h-auto">
+                                <defs>
+                                    <linearGradient id="cTop" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#10b981" stop-opacity="0.9"/>
+                                        <stop offset="100%" stop-color="#059669" stop-opacity="0.8"/>
+                                    </linearGradient>
+                                    <linearGradient id="cFront" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" stop-color="#059669" stop-opacity="0.85"/>
+                                        <stop offset="100%" stop-color="#065f46" stop-opacity="0.9"/>
+                                    </linearGradient>
+                                    <linearGradient id="cSide" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#047857" stop-opacity="0.85"/>
+                                        <stop offset="100%" stop-color="#064e3b" stop-opacity="0.95"/>
+                                    </linearGradient>
+                                </defs>
+                                <polygon points="135,20 315,20 315,130 135,130" fill="none" stroke="#334155" stroke-width="1.2" stroke-dasharray="4,4"/>
+                                <line x1="70" y1="65" x2="135" y2="20" stroke="#475569" stroke-width="1.4"/>
+                                <line x1="250" y1="65" x2="315" y2="20" stroke="#475569" stroke-width="1.4"/>
+                                <line x1="250" y1="175" x2="315" y2="130" stroke="#475569" stroke-width="1.4"/>
+                                <line x1="70" y1="175" x2="135" y2="130" stroke="#334155" stroke-width="1.2" stroke-dasharray="4,4"/>
+                                <polygon points="70,65 250,65 250,175 70,175" fill="rgba(59,130,246,0.03)" stroke="#64748b" stroke-width="1.6"/>
+
+                                <polygon id="sim-cube-top" points="70,95 220,95 260,65 110,65" fill="url(#cTop)" stroke="#34d399" stroke-width="1"/>
+                                <polygon id="sim-cube-front" points="70,95 220,95 220,175 70,175" fill="url(#cFront)" stroke="#34d399" stroke-width="1"/>
+                                <polygon id="sim-cube-side" points="220,95 260,65 260,145 220,175" fill="url(#cSide)" stroke="#34d399" stroke-width="1"/>
+                                <text id="sim-cube-pct" x="145" y="140" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle">51%</text>
+
+                                <text id="sim-ax-pop" x="160" y="196" fill="#60a5fa" font-size="11" font-weight="600" text-anchor="middle">Население: 83%</text>
+                                <text id="sim-ax-srv" x="322" y="136" fill="#22d3ee" font-size="11" font-weight="600" text-anchor="start">Услуги: 72%</text>
+                                <text id="sim-ax-cost" x="322" y="75" fill="#fbbf24" font-size="11" font-weight="600" text-anchor="start">Защита: 67%</text>
+                            </svg>
+                        </div>
+
+                        <div class="md:col-span-6 space-y-2.5">
+                            <div id="ui-diag-hdr" class="text-xs font-bold uppercase tracking-wider text-slate-400">Оценка устойчивости</div>
+                            <div id="alert-deficit" class="p-3 rounded-lg bg-accentRed/10 border border-accentRed/30 text-xs"></div>
+                            <div id="alert-fungibility" class="p-3 rounded-lg bg-accentAmber/10 border border-accentAmber/30 text-xs"></div>
+                            <div id="alert-subsidy" class="p-3 rounded-lg bg-bgSub border border-borderBase text-xs"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-bgCard border border-borderBase rounded-xl p-4">
+                        <div id="ui-ch1-t" class="text-xs font-bold text-white mb-0.5">1. Баланс пула на 2025 г. (млрд ₸)</div>
+                        <div id="ui-ch1-s" class="text-[11px] text-slate-400 mb-2">Доходы Фонда против стоимости пакета</div>
+                        <div class="chart-box">
+                            <canvas id="budgetChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="bg-bgCard border border-borderBase rounded-xl p-4">
+                        <div id="ui-ch2-t" class="text-xs font-bold text-white mb-0.5">2. Расходы на 1 жителя ($/чел., 2025–2027)</div>
+                        <div id="ui-ch2-s" class="text-[11px] text-slate-400 mb-2">Государство/ФСМС и личные расходы (OOP) по годам</div>
+                        <div class="chart-box">
+                            <canvas id="perCapitaChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ПРАКТИЧЕСКОЕ ЗАДАНИЕ ДЛЯ ГРУППЫ MBA O26-ZDR (ПРОПИСАНО СРАЗУ В HTML + ОБНОВЛЯЕТСЯ ПРИ СМЕНЕ ЯЗЫКА) -->
+        <div class="bg-bgCard border border-borderBase rounded-xl p-5 space-y-3">
+            <div id="ui-task-hdr" class="text-xs font-bold uppercase tracking-wider text-white border-b border-borderBase pb-2">
+                Практическое задание для группы MBA O26-ZDR
+            </div>
+
+            <div class="flex items-start gap-3 p-3 rounded-lg bg-accentGreen/10 border-l-4 border-accentGreen text-xs sm:text-sm">
+                <span class="font-mono font-bold text-accentGreen">01.</span>
+                <div id="ui-task-1" class="text-slate-200">
+                    <strong class="text-accentGreen">Ликвидируйте бюджетный дефицит (Баланс ≥ 0 млрд ₸):</strong> подберите комбинацию охвата ОСМС, сооплаты и объёма пакета так, чтобы стоимость обязательств не превышала реальные доходы Фонда. <em>Пример: при бюджете 2 646 млрд ₸ (план 2027 г.) и базовом ядре ПМСП дефицит исчезает даже при сооплате 6–10%.</em>
+                </div>
+            </div>
+
+            <div class="flex items-start gap-3 p-3 rounded-lg bg-accentBlue/10 border-l-4 border-accentBlue text-xs sm:text-sm">
+                <span class="font-mono font-bold text-accentBlue">02.</span>
+                <div id="ui-task-2" class="text-slate-200">
+                    <strong class="text-accentBlue">Снизьте долю личных расходов граждан (OOP) ниже 22%:</strong> оцените, как сохранение бесплатных амбулаторных лекарств (АЛО) и отказ от эффекта вытеснения акцизов Минфином сокращают платежи из кармана. <em>Пример: удержание 100% целевых акцизов (+200 млрд ₸) снижает OOP на ~2,5 п.п. без роста дефицита.</em>
+                </div>
+            </div>
+
+            <div class="flex items-start gap-3 p-3 rounded-lg bg-accentAmber/10 border-l-4 border-accentAmber text-xs sm:text-sm">
+                <span class="font-mono font-bold text-accentAmber">03.</span>
+                <div id="ui-task-3" class="text-slate-200">
+                    <strong class="text-accentAmber">Исключите переток взносов из регионов в мегаполисы:</strong> смоделируйте переход к безлимитному пакету при высокой концентрации клиник в трёх мегаполисах и обоснуйте механизм выравнивания тарифов для сельской ПМСП.
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ПОДВАЛ -->
+    <footer class="border-t border-borderBase bg-bgCard py-3 mt-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-slate-400">
+            <div>AlmaU Graduate School of Business • MBA O26-ZDR</div>
+            <div id="ui-footer-src">Источники: Гражданский бюджет МЗ РК (2025–2027 гг.); БНС АСПиР РК; World Bank DCP4 (2025)</div>
+        </div>
+    </footer>
+
+    <script>
+        const KZ_POPULATION = 20646000;
+        const USD_KZT_RATE = 495;
+        let currentLang = 'ru';
+        let budgetChart = null;
+        let perCapitaChart = null;
+        const flippedState = { 1: false, 2: false, 3: false, 4: false };
+
+        const i18n = {
+            ru: {
+                title: 'Симулятор архитектуры пакета UHC',
+                btnInfo: 'Справка и методика',
+                modalTitle: 'Методика расчёта и официальные источники',
+                presetsLbl: 'Готовые конфигурации системы:',
+                preset1: '1. Текущая модель (2025)',
+                preset2: '2. Поэтапное расширение (приоритет ПМСП)',
+                preset3: '3. Безлимитный пакет (риск дефицита)',
+                kpi1Title: 'Баланс бюджета пула',
+                kpi2Title: 'Платежи из кармана (OOP)',
+                kpi2Goal: 'Цель ВОЗ: <20%',
+                kpi3Title: 'Катастрофические расходы',
+                kpi3Goal: '>10% бюджета семьи',
+                kpi4Title: 'Индекс охвата UHC SCI',
+                kpi1BackT: 'Формула баланса пула:',
+                kpi1BackD: 'Доходы (Бюджет МЗ + Взносы ФСМС + Чистые акцизы) минус Расчётная стоимость пакета.',
+                kpi2BackT: 'Личные расходы (OOP):',
+                kpi2BackD: 'Доля расходов граждан на лекарства и услуги. Складывается из сооплаты и дефицита тарифов ФСМС.',
+                kpi3BackT: 'Индикатор ЦУР 3.8.2:',
+                kpi3BackD: 'Доля из 5,56 млн семей РК, тратящих на лечение более 10% годового дохода домохозяйства.',
+                kpi4BackT: 'Индекс ВОЗ (0–100):',
+                kpi4BackD: 'Оценивает доступность базовой медпомощи. 84+ балла соответствует уровню развитых стран ОЭСР.',
+                flipToBack: 'ⓘ Показать формулу / расчёт',
+                flipToFront: '↩ Вернуться к показателю',
+                sec1Hdr: '1. Параметры пакета гарантий (ГОБМП + ОСМС)',
+                sl1Lbl: 'Охват населения системой ОСМС:',
+                pkgLbl: 'Объём гарантированных услуг:',
+                pkgAT: 'А. Базовое ядро ПМСП и экстренной помощи',
+                pkgAD: 'Приоритет профилактики и базовых лекарств для уязвимых групп',
+                pkgBT: 'Б. Текущий пакет + амбулаторные лекарства (АЛО)',
+                pkgBD: 'Включает бесплатные препараты при гипертонии, диабете, астме',
+                pkgCT: 'В. Безлимитный пакет (высокотехнологичная помощь без квот)',
+                pkgCD: 'Покрытие любых дорогостоящих стационарных вмешательств без ограничений',
+                sl2Lbl: 'Сооплата пациента (Co-payment):',
+                sec2Hdr: '2. Бюджетное финансирование и налоги',
+                sl3Lbl: 'Бюджет МЗ РК (база 2025 г.):',
+                sl4Lbl: 'Целевые акцизы (табак, алкоголь, сахар):',
+                chk1T: 'Эффект замещения Минфина (Fungibility)',
+                chk1D: 'Минфин сокращает базовый трансферт на 60% от суммы новых акцизов',
+                chk2T: 'Концентрация клиник в мегаполисах',
+                chk2D: '70% высокотехнологичных коек в Астане, Алматы и Шымкенте',
+                cubeTitle: 'Трёхмерный куб охвата (ВОЗ)',
+                diagHdr: 'Оценка устойчивости',
+                ch1T: '1. Баланс пула на 2025 г. (млрд ₸)',
+                ch1S: 'Доходы Фонда против стоимости пакета',
+                ch2T: '2. Расходы на 1 жителя ($/чел., 2025–2027)',
+                ch2S: 'Государство/ФСМС и личные расходы (OOP) по годам',
+                taskHdr: 'Практическое задание для группы MBA O26-ZDR',
+                task1: '<strong class="text-accentGreen">Ликвидируйте бюджетный дефицит (Баланс ≥ 0 млрд ₸):</strong> подберите комбинацию охвата ОСМС, сооплаты и объёма пакета так, чтобы стоимость обязательств не превышала реальные доходы Фонда. <em>Пример: при бюджете 2 646 млрд ₸ (план 2027 г.) и базовом ядре ПМСП дефицит исчезает даже при сооплате 6–10%.</em>',
+                task2: '<strong class="text-accentBlue">Снизьте долю личных расходов граждан (OOP) ниже 22%:</strong> оцените, как сохранение бесплатных амбулаторных лекарств (АЛО) и отказ от эффекта вытеснения акцизов Минфином сокращают платежи из кармана. <em>Пример: удержание 100% целевых акцизов (+200 млрд ₸) снижает OOP на ~2,5 п.п. без роста дефицита.</em>',
+                task3: '<strong class="text-accentAmber">Исключите переток взносов из регионов в мегаполисы:</strong> смоделируйте переход к безлимитному пакету при высокой концентрации клиник в трёх мегаполисах и обоснуйте механизм выравнивания тарифов для сельской ПМСП.',
+                chart1Labels: ['Доходы пула', 'Стоимость пакета'],
+                chart2Labels: ['2025 (План)', '2026 (Прогноз)', '2027 (Прогноз)'],
+                chart2DS1: 'Государство и ФСМС ($/чел.)',
+                chart2DS2: 'Карман граждан OOP ($/чел.)',
+                badgeDeficit: 'ДЕФИЦИТ',
+                badgeSurplus: 'СБАЛАНСИРОВАН',
+                pkgNameCore: 'Ядро ПМСП',
+                pkgNameStd: 'Базовый + АЛО',
+                pkgNameOpen: 'Безлимитный',
+                cubePop: 'Население',
+                cubeSrv: 'Услуги',
+                cubeProt: 'Защита',
+                kpiCovPrefix: 'Обеспеченность:',
+                kpiOopUnit: '/ чел. (2025)',
+                kpiFamUnit: 'тыс. семей',
+                kpiUhcSub: 'Ориентир ОЭСР: 84–88',
+                footerSrc: 'Источники: Гражданский бюджет МЗ РК (2025–2027 гг.); БНС АСПиР РК; World Bank DCP4 (2025)',
+                diagDeficitT: 'Дефицит',
+                diagDeficitD: 'Обязательства выше доходов пула. Риск очередей и покупки лекарств за свой счёт.',
+                diagSurplusT: 'Профицит',
+                diagSurplusD: 'Пакет полностью обеспечен бюджетом МЗ РК и взносами ФСМС.',
+                diagFungT: 'Вытеснение акцизов',
+                diagFungD1: 'В медицине осталось +',
+                diagFungD2: ' млрд ₸ из +',
+                diagNoFungT: 'Целевые акцизы защищены',
+                diagNoFungD1: 'Все +',
+                diagNoFungD2: ' млрд ₸ идут в чистый прирост бюджета медицины.',
+                diagSubRiskT: 'Переток взносов в мегаполисы',
+                diagSubRiskD: 'Взносы регионов уходят на оплату дорогих клиник в трёх мегаполисах.',
+                diagSubOkT: 'Региональный баланс',
+                diagSubOkD: 'Распределение средств соответствует доступности ПМСП в регионах.'
+            },
+            en: {
+                title: 'UHC Benefit Package Architecture Simulator',
+                btnInfo: 'Methodology & Sources',
+                modalTitle: 'Calculation Methodology & Official Sources',
+                presetsLbl: 'System Configurations:',
+                preset1: '1. Current Baseline (2025)',
+                preset2: '2. Phased Expansion (PHC Priority)',
+                preset3: '3. Unlimited Package (Deficit Risk)',
+                kpi1Title: 'Pool Budget Balance',
+                kpi2Title: 'Out-of-Pocket (OOP)',
+                kpi2Goal: 'WHO Target: <20%',
+                kpi3Title: 'Catastrophic Spending',
+                kpi3Goal: '>10% Household Budget',
+                kpi4Title: 'UHC Coverage Index (SCI)',
+                kpi1BackT: 'Pool Balance Formula:',
+                kpi1BackD: 'Revenues (MoH Budget + SHIF Contributions + Net Health Taxes) minus Estimated Package Cost.',
+                kpi2BackT: 'Out-of-Pocket Share (OOP):',
+                kpi2BackD: 'Share of health spending paid directly by households via co-payments and unfunded drug costs.',
+                kpi3BackT: 'SDG Indicator 3.8.2:',
+                kpi3BackD: 'Share of 5.56M Kazakhstani households spending over 10% of annual income on healthcare.',
+                kpi4BackT: 'WHO SCI Index (0–100):',
+                kpi4BackD: 'Measures essential service coverage. A score of 84+ matches the OECD benchmark.',
+                flipToBack: 'ⓘ Show formula / logic',
+                flipToFront: '↩ Back to metric',
+                sec1Hdr: '1. Benefit Package Parameters (GOBMP + SHIF)',
+                sl1Lbl: 'Population Coverage (SHIF):',
+                pkgLbl: 'Guaranteed Service Depth:',
+                pkgAT: 'A. Core PHC & Emergency Services',
+                pkgAD: 'Focus on prevention and essential medicines for vulnerable groups',
+                pkgBT: 'B. Current Package + Outpatient Drugs (ALO)',
+                pkgBD: 'Includes free outpatient drugs for hypertension, diabetes, asthma',
+                pkgCT: 'C. Unlimited Package (High-Tech Care Without Quotas)',
+                pkgCD: 'Covers all costly inpatient interventions without volume caps',
+                sl2Lbl: 'Patient Co-payment Rate:',
+                sec2Hdr: '2. Fiscal Space & Health Taxes',
+                sl3Lbl: 'MoH Budget (2025 Baseline):',
+                sl4Lbl: 'Earmarked Health Taxes (tobacco, alcohol, sugar):',
+                chk1T: 'Ministry of Finance Fungibility Effect',
+                chk1D: 'MoF offsets 60% of earmarked health taxes by cutting general transfers',
+                chk2T: 'Hospital Concentration in Megacities',
+                chk2D: '70% of high-tech beds located in Astana, Almaty, and Shymkent',
+                cubeTitle: 'Three-Dimensional UHC Cube (WHO)',
+                diagHdr: 'Sustainability Diagnostics',
+                ch1T: '1. 2025 Pool Balance (Billion ₸)',
+                ch1S: 'Fund Revenues vs. Package Cost',
+                ch2T: '2. Per Capita Spending ($/person, 2025–2027)',
+                ch2S: 'Public/SHIF vs. Out-of-Pocket (OOP) trajectory',
+                taskHdr: 'Practical Case Assignment for MBA O26-ZDR',
+                task1: '<strong class="text-accentGreen">Eliminate the Fiscal Deficit (Balance ≥ 0B ₸):</strong> adjust SHIF coverage, co-payment, and package depth so liabilities do not exceed real pool revenues. <em>Example: with a 2,646B ₸ budget (2027 plan) and Core PHC, the deficit disappears even at 6–10% co-payment.</em>',
+                task2: '<strong class="text-accentBlue">Reduce Out-of-Pocket (OOP) Share Below 22%:</strong> evaluate how retaining outpatient medicines (ALO) and preventing MoF tax fungibility lowers household OOP burden. <em>Example: retaining 100% of health taxes (+200B ₸) cuts OOP by ~2.5 pp without increasing deficit.</em>',
+                task3: '<strong class="text-accentAmber">Prevent Reverse Cross-Subsidization:</strong> simulate an unlimited package under megacity hospital concentration and justify tariff equalization for rural PHC.',
+                chart1Labels: ['Pool Revenues', 'Package Cost'],
+                chart2Labels: ['2025 (Plan)', '2026 (Proj.)', '2027 (Proj.)'],
+                chart2DS1: 'Public & SHIF ($/capita)',
+                chart2DS2: 'Out-of-Pocket OOP ($/capita)',
+                badgeDeficit: 'DEFICIT',
+                badgeSurplus: 'BALANCED',
+                pkgNameCore: 'Core PHC',
+                pkgNameStd: 'Standard + ALO',
+                pkgNameOpen: 'Unlimited',
+                cubePop: 'Population',
+                cubeSrv: 'Services',
+                cubeProt: 'Protection',
+                kpiCovPrefix: 'Funding ratio:',
+                kpiOopUnit: '/ capita (2025)',
+                kpiFamUnit: 'k households',
+                kpiUhcSub: 'OECD Benchmark: 84–88',
+                footerSrc: 'Sources: MoH RK Citizen Budget (2025–2027); Bureau of National Statistics RK; World Bank DCP4 (2025)',
+                diagDeficitT: 'Fiscal Deficit',
+                diagDeficitD: 'Liabilities exceed pool revenues. High risk of queues and out-of-pocket drug purchases.',
+                diagSurplusT: 'Budget Surplus',
+                diagSurplusD: 'Benefit package is fully backed by MoH budget and SHIF contributions.',
+                diagFungT: 'Tax Fungibility Offset',
+                diagFungD1: 'Only +',
+                diagFungD2: 'B ₸ remained in health out of +',
+                diagNoFungT: 'Health Taxes Protected',
+                diagNoFungD1: '100% (+',
+                diagNoFungD2: 'B ₸) goes directly into net health budget growth.',
+                diagSubRiskT: 'Reverse Cross-Subsidization',
+                diagSubRiskD: 'Regional contributions subsidize costly high-tech hospitals in the 3 megacities.',
+                diagSubOkT: 'Regional Equity',
+                diagSubOkD: 'Pool allocation aligns with regional primary healthcare access.'
+            }
+        };
+
+        function flipCard(num) {
+            flippedState[num] = !flippedState[num];
+            const front = document.getElementById(`kpi${num}-front`);
+            const back = document.getElementById(`kpi${num}-back`);
+            const btn = document.getElementById(`ui-flip-${num}`);
+            const t = i18n[currentLang];
+
+            if (flippedState[num]) {
+                front.classList.add('hidden');
+                back.classList.remove('hidden');
+                btn.textContent = t.flipToFront;
+            } else {
+                front.classList.remove('hidden');
+                back.classList.add('hidden');
+                btn.textContent = t.flipToBack;
+            }
+        }
+
+        function toggleInfoModal() {
+            document.getElementById('info-modal').classList.toggle('hidden');
+        }
+
+        function setLang(lang) {
+            currentLang = lang;
+            ['ru', 'en'].forEach(l => {
+                const btn = document.getElementById('lang-' + l);
+                if (l === lang) {
+                    btn.className = 'px-3 py-1 rounded-md font-bold bg-accentBlue text-white transition';
+                } else {
+                    btn.className = 'px-3 py-1 rounded-md text-slate-400 hover:text-white transition';
+                }
+            });
+
+            const t = i18n[lang];
+            document.getElementById('ui-title').textContent = t.title;
+            document.getElementById('ui-btn-info').textContent = t.btnInfo;
+            document.getElementById('ui-modal-title').textContent = t.modalTitle;
+            document.getElementById('ui-presets-lbl').textContent = t.presetsLbl;
+            document.getElementById('ui-preset-1').textContent = t.preset1;
+            document.getElementById('ui-preset-2').textContent = t.preset2;
+            document.getElementById('ui-preset-3').textContent = t.preset3;
+            document.getElementById('ui-kpi1-title').textContent = t.kpi1Title;
+            document.getElementById('ui-kpi2-title').textContent = t.kpi2Title;
+            document.getElementById('ui-kpi2-goal').textContent = t.kpi2Goal;
+            document.getElementById('ui-kpi3-title').textContent = t.kpi3Title;
+            document.getElementById('ui-kpi3-goal').textContent = t.kpi3Goal;
+            document.getElementById('ui-kpi4-title').textContent = t.kpi4Title;
+            document.getElementById('ui-kpi1-back-t').textContent = t.kpi1BackT;
+            document.getElementById('ui-kpi1-back-d').textContent = t.kpi1BackD;
+            document.getElementById('ui-kpi2-back-t').textContent = t.kpi2BackT;
+            document.getElementById('ui-kpi2-back-d').textContent = t.kpi2BackD;
+            document.getElementById('ui-kpi3-back-t').textContent = t.kpi3BackT;
+            document.getElementById('ui-kpi3-back-d').textContent = t.kpi3BackD;
+            document.getElementById('ui-kpi4-back-t').textContent = t.kpi4BackT;
+            document.getElementById('ui-kpi4-back-d').textContent = t.kpi4BackD;
+
+            [1, 2, 3, 4].forEach(n => {
+                document.getElementById(`ui-flip-${n}`).textContent = flippedState[n] ? t.flipToFront : t.flipToBack;
+            });
+
+            document.getElementById('ui-sec1-hdr').textContent = t.sec1Hdr;
+            document.getElementById('ui-sl1-lbl').textContent = t.sl1Lbl;
+            document.getElementById('ui-pkg-lbl').textContent = t.pkgLbl;
+            document.getElementById('ui-pkg-a-t').textContent = t.pkgAT;
+            document.getElementById('ui-pkg-a-d').textContent = t.pkgAD;
+            document.getElementById('ui-pkg-b-t').textContent = t.pkgBT;
+            document.getElementById('ui-pkg-b-d').textContent = t.pkgBD;
+            document.getElementById('ui-pkg-c-t').textContent = t.pkgCT;
+            document.getElementById('ui-pkg-c-d').textContent = t.pkgCD;
+            document.getElementById('ui-sl2-lbl').textContent = t.sl2Lbl;
+            document.getElementById('ui-sec2-hdr').textContent = t.sec2Hdr;
+            document.getElementById('ui-sl3-lbl').textContent = t.sl3Lbl;
+            document.getElementById('ui-sl4-lbl').textContent = t.sl4Lbl;
+            document.getElementById('ui-chk1-t').textContent = t.chk1T;
+            document.getElementById('ui-chk1-d').textContent = t.chk1D;
+            document.getElementById('ui-chk2-t').textContent = t.chk2T;
+            document.getElementById('ui-chk2-d').textContent = t.chk2D;
+            document.getElementById('ui-cube-title').textContent = t.cubeTitle;
+            document.getElementById('ui-diag-hdr').textContent = t.diagHdr;
+            document.getElementById('ui-ch1-t').textContent = t.ch1T;
+            document.getElementById('ui-ch1-s').textContent = t.ch1S;
+            document.getElementById('ui-ch2-t').textContent = t.ch2T;
+            document.getElementById('ui-ch2-s').textContent = t.ch2S;
+            document.getElementById('ui-task-hdr').textContent = t.taskHdr;
+            document.getElementById('ui-task-1').innerHTML = t.task1;
+            document.getElementById('ui-task-2').innerHTML = t.task2;
+            document.getElementById('ui-task-3').innerHTML = t.task3;
+            document.getElementById('ui-footer-src').textContent = t.footerSrc;
+
+            if (budgetChart) {
+                budgetChart.data.labels = t.chart1Labels;
+            }
+            if (perCapitaChart) {
+                perCapitaChart.data.labels = t.chart2Labels;
+                perCapitaChart.data.datasets[0].label = t.chart2DS1;
+                perCapitaChart.data.datasets[1].label = t.chart2DS2;
+            }
+            recalculate();
+        }
+
+        Chart.defaults.color = '#cbd5e1';
+        Chart.defaults.font.family = "'Plus Jakarta Sans', sans-serif";
+
+        function initCharts() {
+            const ctx1 = document.getElementById('budgetChart').getContext('2d');
+            budgetChart = new Chart(ctx1, {
+                type: 'bar',
+                data: {
+                    labels: ['Доходы пула', 'Стоимость пакета'],
+                    datasets: [{
+                        label: 'млрд ₸',
+                        data: [2789, 3220],
+                        backgroundColor: ['rgba(16, 185, 129, 0.85)', 'rgba(239, 68, 68, 0.85)'],
+                        borderRadius: 6,
+                        barPercentage: 0.55
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#181c25',
+                            borderColor: '#272d3b',
+                            borderWidth: 1,
+                            callbacks: { label: c => c.parsed.y.toLocaleString('ru-RU') + (currentLang === 'ru' ? ' млрд ₸' : ' B ₸') }
+                        }
+                    },
+                    scales: {
+                        y: { beginAtZero: true, max: 5000, grid: { color: 'rgba(255,255,255,0.06)' } },
+                        x: { grid: { display: false }, ticks: { color: '#e2e8f0', font: { weight: '600' } } }
+                    }
+                }
+            });
+
+            const ctx2 = document.getElementById('perCapitaChart').getContext('2d');
+            perCapitaChart = new Chart(ctx2, {
+                type: 'bar',
+                data: {
+                    labels: ['2025 (План)', '2026 (Прогноз)', '2027 (Прогноз)'],
+                    datasets: [
+                        {
+                            label: 'Государство и ФСМС ($/чел.)',
+                            data: [273, 282, 283],
+                            backgroundColor: 'rgba(59, 130, 246, 0.85)',
+                            borderRadius: 4,
+                            barPercentage: 0.55
+                        },
+                        {
+                            label: 'Карман граждан OOP ($/чел.)',
+                            data: [132, 136, 137],
+                            backgroundColor: 'rgba(245, 158, 11, 0.85)',
+                            borderRadius: 4,
+                            barPercentage: 0.55
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'top', labels: { color: '#e2e8f0', usePointStyle: true, boxWidth: 8, font: { size: 11 } } },
+                        tooltip: {
+                            backgroundColor: '#181c25',
+                            borderColor: '#272d3b',
+                            borderWidth: 1,
+                            callbacks: { label: c => c.dataset.label + ': $' + c.parsed.y }
+                        }
+                    },
+                    scales: {
+                        x: { stacked: true, grid: { display: false }, ticks: { color: '#e2e8f0', font: { weight: '600' } } },
+                        y: { stacked: true, max: 550, grid: { color: 'rgba(255,255,255,0.06)' } }
+                    }
+                }
+            });
+        }
+
+        function updateSimCube(popPct, srvPct, protPct) {
+            const t = i18n[currentLang];
+            const x0 = 70;
+            const y0 = 175;
+            const w = 180 * (popPct / 100);
+            const h = 110 * (protPct / 100);
+            const dx = 65 * (srvPct / 100);
+            const dy = -45 * (srvPct / 100);
+
+            const pFrontBL = `${x0},${y0}`;
+            const pFrontBR = `${x0 + w},${y0}`;
+            const pFrontTR = `${x0 + w},${y0 - h}`;
+            const pFrontTL = `${x0},${y0 - h}`;
+
+            const pBackTL = `${x0 + dx},${y0 - h + dy}`;
+            const pBackTR = `${x0 + w + dx},${y0 - h + dy}`;
+            const pBackBR = `${x0 + w + dx},${y0 + dy}`;
+
+            document.getElementById('sim-cube-front').setAttribute('points', `${pFrontTL} ${pFrontTR} ${pFrontBR} ${pFrontBL}`);
+            document.getElementById('sim-cube-top').setAttribute('points', `${pFrontTL} ${pFrontTR} ${pBackTR} ${pBackTL}`);
+            document.getElementById('sim-cube-side').setAttribute('points', `${pFrontTR} ${pBackTR} ${pBackBR} ${pFrontBR}`);
+
+            const volPct = Math.round((popPct / 100) * (srvPct / 100) * (protPct / 100) * 100);
+            const lbl = document.getElementById('sim-cube-pct');
+            lbl.setAttribute('x', x0 + w / 2);
+            lbl.setAttribute('y', y0 - h / 2 + 4);
+            lbl.textContent = `${volPct}%`;
+
+            document.getElementById('sim-ax-pop').textContent = `${t.cubePop}: ${popPct}%`;
+            document.getElementById('sim-ax-srv').textContent = `${t.cubeSrv}: ${srvPct}%`;
+            document.getElementById('sim-ax-cost').textContent = `${t.cubeProt}: ${protPct}%`;
+        }
+
+        function recalculate() {
+            const t = i18n[currentLang];
+            const unitB = currentLang === 'ru' ? ' млрд ₸' : 'B ₸';
+            const pop = parseInt(document.getElementById('sl-pop').value, 10);
+            const copay = parseInt(document.getElementById('sl-copay').value, 10);
+            const mzBudget = parseInt(document.getElementById('sl-budget').value, 10);
+            const healthTax = parseInt(document.getElementById('sl-tax').value, 10);
+            const fungibility = document.getElementById('chk-fungibility').checked;
+            const inequality = document.getElementById('chk-inequality').checked;
+
+            let pkgType = 'standard';
+            document.getElementsByName('pkg-depth').forEach(r => {
+                if (r.checked) pkgType = r.value;
+            });
+
+            document.getElementById('lbl-pop').textContent = pop + '%';
+            document.getElementById('lbl-copay').textContent = copay + '%';
+            document.getElementById('lbl-budget').textContent = mzBudget.toLocaleString('ru-RU') + unitB;
+            document.getElementById('lbl-tax').textContent = '+' + healthTax + unitB;
+
+            let pkgCostFactor = 1.0;
+            let srvDepthPct = 72;
+            let baseOopReduction = 3.5;
+            let pkgLabel = t.pkgNameStd;
+
+            if (pkgType === 'core') {
+                pkgCostFactor = 0.80;
+                srvDepthPct = 52;
+                baseOopReduction = -4.0;
+                pkgLabel = t.pkgNameCore;
+            } else if (pkgType === 'open') {
+                pkgCostFactor = 1.34;
+                srvDepthPct = 95;
+                baseOopReduction = 6.0;
+                pkgLabel = t.pkgNameOpen;
+            }
+            document.getElementById('lbl-pkg').textContent = pkgLabel;
+
+            const privateFsmsContrib = Math.round(200 + (pop - 83) * 14);
+            const effectiveTax = fungibility ? Math.round(healthTax * 0.4) : healthTax;
+            const totalRevenue = mzBudget + privateFsmsContrib + effectiveTax;
+
+            const copayDiscount = 1 - (copay * 0.0085);
+            const popScale = pop / 83;
+            const totalCost = Math.round(3690 * pkgCostFactor * popScale * copayDiscount);
+
+            const fiscalGap = totalRevenue - totalCost;
+            const coverageRatio = Math.min(100, Math.round((totalRevenue / totalCost) * 100));
+
+            const deficitOopPenalty = fiscalGap < 0 ? Math.abs(fiscalGap) / 95 : 0;
+            let oopPct = 26.0 + (copay * 0.48) - baseOopReduction - ((pop - 83) * 0.25) + deficitOopPenalty;
+            oopPct = Math.max(11.0, Math.min(58.0, Number(oopPct.toFixed(1))));
+
+            let catPct = Number((oopPct * 0.29 - (pkgType === 'core' ? 0.8 : 0)).toFixed(1));
+            catPct = Math.max(2.1, catPct);
+            const catFamilies = Math.round((catPct / 100) * 5560);
+
+            let uhcScore = 76 + (pop - 70) * 0.25 + (srvDepthPct * 0.06) - (copay * 0.12) - (fiscalGap < 0 ? 1.5 : 0);
+            uhcScore = Math.min(92.0, Math.max(68.0, Number(uhcScore.toFixed(1))));
+
+            const gapCard = document.getElementById('kpi-gap-card');
+            const gapBadge = document.getElementById('kpi-gap-badge');
+            const gapVal = document.getElementById('kpi-gap-val');
+
+            if (fiscalGap >= 0) {
+                gapCard.className = 'bg-bgCard border border-accentGreen/50 rounded-xl p-4 flex flex-col justify-between';
+                gapBadge.className = 'px-2 py-0.5 rounded text-[10px] font-bold bg-accentGreen/15 text-accentGreen';
+                gapBadge.textContent = t.badgeSurplus;
+                gapVal.className = 'text-2xl font-mono font-bold text-accentGreen';
+                gapVal.textContent = '+' + fiscalGap.toLocaleString('ru-RU') + unitB;
+            } else {
+                gapCard.className = 'bg-bgCard border border-accentRed/50 rounded-xl p-4 flex flex-col justify-between';
+                gapBadge.className = 'px-2 py-0.5 rounded text-[10px] font-bold bg-accentRed/15 text-accentRed';
+                gapBadge.textContent = t.badgeDeficit;
+                gapVal.className = 'text-2xl font-mono font-bold text-accentRed';
+                gapVal.textContent = '−' + Math.abs(fiscalGap).toLocaleString('ru-RU') + unitB;
+            }
+            document.getElementById('kpi-gap-sub').textContent = `${t.kpiCovPrefix} ${coverageRatio}%`;
+
+            const oopEl = document.getElementById('kpi-oop-val');
+            oopEl.textContent = (currentLang === 'ru' ? oopPct.toFixed(1).replace('.', ',') : oopPct.toFixed(1)) + '%';
+            oopEl.className = oopPct <= 22 ? 'text-2xl font-mono font-bold text-accentGreen' : (oopPct <= 30 ? 'text-2xl font-mono font-bold text-accentAmber' : 'text-2xl font-mono font-bold text-accentRed');
+
+            const gov2025Usd = Math.round((totalRevenue * 1e9) / KZ_POPULATION / USD_KZT_RATE);
+            const oop2025Usd = Math.round(gov2025Usd * (oopPct / (100 - oopPct)));
+            document.getElementById('kpi-oop-sub').textContent = `~$${oop2025Usd} ${t.kpiOopUnit}`;
+
+            document.getElementById('kpi-cat-val').textContent = (currentLang === 'ru' ? catPct.toFixed(1).replace('.', ',') : catPct.toFixed(1)) + '%';
+            document.getElementById('kpi-cat-sub').textContent = `~${catFamilies} ${t.kpiFamUnit}`;
+            document.getElementById('kpi-uhc-val').textContent = currentLang === 'ru' ? uhcScore.toFixed(1).replace('.', ',') : uhcScore.toFixed(1);
+            document.getElementById('kpi-uhc-sub').textContent = t.kpiUhcSub;
+
+            const protectionPct = Math.max(20, Math.round(100 - oopPct));
+            updateSimCube(pop, srvDepthPct, protectionPct);
+
+            const alertDef = document.getElementById('alert-deficit');
+            if (fiscalGap < 0) {
+                alertDef.className = 'p-3 rounded-lg bg-accentRed/10 border border-accentRed/30 text-xs';
+                alertDef.innerHTML = `<div class="font-bold text-accentRed mb-0.5">${t.diagDeficitT} (−${Math.abs(fiscalGap)}${unitB})</div><p class="text-slate-300">${t.diagDeficitD}</p>`;
+            } else {
+                alertDef.className = 'p-3 rounded-lg bg-accentGreen/10 border border-accentGreen/30 text-xs';
+                alertDef.innerHTML = `<div class="font-bold text-accentGreen mb-0.5">${t.diagSurplusT} (+${fiscalGap}${unitB})</div><p class="text-slate-300">${t.diagSurplusD}</p>`;
+            }
+
+            const alertFung = document.getElementById('alert-fungibility');
+            if (fungibility && healthTax > 0) {
+                const cut = healthTax - effectiveTax;
+                alertFung.className = 'p-3 rounded-lg bg-accentAmber/10 border border-accentAmber/30 text-xs';
+                alertFung.innerHTML = `<div class="font-bold text-accentAmber mb-0.5">${t.diagFungT} (−${cut}${unitB})</div><p class="text-slate-300">${t.diagFungD1}${effectiveTax}${t.diagFungD2}${healthTax}${unitB}.</p>`;
+            } else {
+                alertFung.className = 'p-3 rounded-lg bg-bgSub border border-borderBase text-xs';
+                alertFung.innerHTML = `<div class="font-bold text-accentCyan mb-0.5">${t.diagNoFungT}</div><p class="text-slate-300">${t.diagNoFungD1}${healthTax}${t.diagNoFungD2}</p>`;
+            }
+
+            const alertSub = document.getElementById('alert-subsidy');
+            if (inequality && pkgType === 'open') {
+                alertSub.className = 'p-3 rounded-lg bg-accentRed/10 border border-accentRed/30 text-xs';
+                alertSub.innerHTML = `<div class="font-bold text-accentRed mb-0.5">${t.diagSubRiskT}</div><p class="text-slate-300">${t.diagSubRiskD}</p>`;
+            } else {
+                alertSub.className = 'p-3 rounded-lg bg-bgSub border border-borderBase text-xs';
+                alertSub.innerHTML = `<div class="font-bold text-accentCyan mb-0.5">${t.diagSubOkT}</div><p class="text-slate-300">${t.diagSubOkD}</p>`;
+            }
+
+            if (budgetChart) {
+                budgetChart.data.datasets[0].data = [totalRevenue, totalCost];
+                budgetChart.data.datasets[0].backgroundColor[0] = fiscalGap >= 0 ? 'rgba(16, 185, 129, 0.85)' : 'rgba(245, 158, 11, 0.85)';
+                budgetChart.update();
+            }
+
+            if (perCapitaChart) {
+                const gov2026Usd = Math.round(gov2025Usd * 1.035);
+                const gov2027Usd = Math.round(gov2025Usd * 1.038);
+                const oop2026Usd = Math.round(gov2026Usd * (oopPct / (100 - oopPct)));
+                const oop2027Usd = Math.round(gov2027Usd * (oopPct / (100 - oopPct)));
+
+                perCapitaChart.data.datasets[0].data = [gov2025Usd, gov2026Usd, gov2027Usd];
+                perCapitaChart.data.datasets[1].data = [oop2025Usd, oop2026Usd, oop2027Usd];
+                perCapitaChart.update();
+            }
+        }
+
+        function applyPreset(name) {
+            if (name === 'current') {
+                document.getElementById('sl-pop').value = 83;
+                document.getElementsByName('pkg-depth')[1].checked = true;
+                document.getElementById('sl-copay').value = 15;
+                document.getElementById('sl-budget').value = 2549;
+                document.getElementById('sl-tax').value = 100;
+                document.getElementById('chk-fungibility').checked = true;
+                document.getElementById('chk-inequality').checked = true;
+            } else if (name === 'balanced') {
+                document.getElementById('sl-pop').value = 94;
+                document.getElementsByName('pkg-depth')[0].checked = true;
+                document.getElementById('sl-copay').value = 6;
+                document.getElementById('sl-budget').value = 2646;
+                document.getElementById('sl-tax').value = 200;
+                document.getElementById('chk-fungibility').checked = false;
+                document.getElementById('chk-inequality').checked = false;
+            } else if (name === 'unlimited') {
+                document.getElementById('sl-pop').value = 98;
+                document.getElementsByName('pkg-depth')[2].checked = true;
+                document.getElementById('sl-copay').value = 0;
+                document.getElementById('sl-budget').value = 2549;
+                document.getElementById('sl-tax').value = 60;
+                document.getElementById('chk-fungibility').checked = true;
+                document.getElementById('chk-inequality').checked = true;
+            }
+            recalculate();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initCharts();
+            setLang('ru');
+        });
+    </script>
+</body>
+</html>

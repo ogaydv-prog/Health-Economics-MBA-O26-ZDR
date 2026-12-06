@@ -1,0 +1,1959 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MBA: Экономика здравоохранения — Тема 2</title>
+    <!-- Подключение Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Подключение Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Подключение Google Fonts: Inter и JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        neonBg: '#121418',
+                        neonCard: '#1a1d24',
+                        neonBorder: '#2a2f3a',
+                        neonCoral: '#ff4d6d',
+                        neonEmerald: '#10b981',
+                        neonBlue: '#3b82f6',
+                        neonCyan: '#06b6d4',
+                        neonAmber: '#f59e0b',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #121418;
+            color: #e2e8f0;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        /* Плавные переходы вкладок */
+        .tab-panel {
+            display: none;
+            animation: fadeInSlide 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .tab-panel.active {
+            display: block;
+        }
+        @keyframes fadeInSlide {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* Сетка 5 карточек рыночных сбоев на десктопе */
+        .failure-grid {
+            display: grid;
+            grid-template-columns: repeat(1, minmax(0, 1fr));
+            gap: 12px;
+        }
+        @media (min-width: 768px) {
+            .failure-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+        @media (min-width: 1180px) {
+            .failure-grid {
+                grid-template-columns: repeat(5, minmax(0, 1fr));
+            }
+        }
+        .failure-card {
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .failure-card:hover {
+            transform: translateY(-4px);
+        }
+        /* Контейнер графиков строго фиксированной высоты */
+        .chart-wrapper,
+        .chart-container {
+            position: relative;
+            height: 340px;
+            width: 100%;
+            min-height: 300px;
+        }
+        /* Стилизация полосы прокрутки */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #121418;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2a2f3a;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3b82f6;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-neonBlue/30 selection:text-white">
+
+    <!-- Верхняя панель заголовка и метаданных курса -->
+    <header class="border-b border-neonBorder bg-neonCard/85 backdrop-blur-md sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-6 flex-1 min-w-0">
+                    <!-- Выделенный не сжимаемый слот логотипа AlmaU Graduate School of Business с воздухом вокруг -->
+                    <div id="brand-logo-container" class="w-[240px] sm:w-[270px] shrink-0 px-2 py-1 flex items-center justify-start" title="AlmaU Graduate School of Business">
+                        <img
+                            src="gsb.logo.jpg"
+                            alt="AlmaU Graduate School of Business"
+                            class="h-16 sm:h-20 w-auto object-contain mix-blend-screen select-none"
+                            onerror="this.style.display='none'; document.getElementById('almau-gsb-exact-svg').style.display='block';"
+                        />
+                        <!-- Точная векторная отрисовка оригинального герба AlmaU Graduate School of Business -->
+                        <svg id="almau-gsb-exact-svg" viewBox="0 0 360 130" class="w-full h-auto select-none" style="display:none;" role="img" aria-label="AlmaU Graduate School of Business">
+                            <!-- Внешний и тонкий внутренний контуры геральдического щита -->
+                            <path d="M12 8 H108 V72 C108 98 60 120 60 120 C60 120 12 98 12 72 Z" fill="#000000" stroke="#ffffff" stroke-width="3.2" stroke-linejoin="round" />
+                            <path d="M17.5 13.5 H102.5 V70.5 C102.5 93 60 113.5 60 113.5 C60 113.5 17.5 93 17.5 70.5 Z" fill="none" stroke="#ffffff" stroke-width="1.3" stroke-linejoin="round" />
+
+                            <!-- Верхняя дуговая линия под ALMAU -->
+                            <path d="M21 38 Q60 35 99 38" fill="none" stroke="#ffffff" stroke-width="1.2" opacity="0.85" />
+
+                            <!-- Засечная надпись ALMAU с акцентированными крайними A и U -->
+                            <text x="60" y="32" text-anchor="middle" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-weight="700" letter-spacing="0.8">
+                                <tspan font-size="18.5">A</tspan><tspan font-size="15.5">LMA</tspan><tspan font-size="18.5">U</tspan>
+                            </text>
+
+                            <!-- Раскрытая белая книга в центре щита -->
+                            <g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round">
+                                <!-- Внешняя обложка книги -->
+                                <path d="M27 44 Q43 40 60 46 Q77 40 93 44 V65 Q77 61 60 67 Q43 61 27 65 Z" stroke-width="2.4" />
+                                <!-- Верхний веер страниц -->
+                                <path d="M31 42 Q45 38.5 60 45 Q75 38.5 89 42" stroke-width="1.4" />
+                                <path d="M34 40 Q47 37 60 44 Q73 37 86 40" stroke-width="1.1" />
+                                <!-- Центральный переплёт -->
+                                <line x1="60" y1="45" x2="60" y2="67" stroke-width="1.8" />
+                            </g>
+
+                            <!-- Стилизованное белое контурное яблоко со спиралью поверх нижней части книги -->
+                            <g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round">
+                                <!-- Листочек сверху -->
+                                <path d="M60 55 C62 49 69 48 71 52 C68 55 63 56 60 55 Z" fill="#ffffff" stroke-width="1.2" />
+                                <!-- Внешний контур яблока и внутренняя спираль -->
+                                <path d="M60 56.5 C53 54.5 43.5 58 43.5 68.5 C43.5 79.5 52 87 60 87 C68 87 76.5 79.5 76.5 68.5 C76.5 58 67 54.5 60 56.5" stroke-width="2.6" />
+                                <path d="M60 56.5 C55 58 50 62.5 50 69 C50 75.5 55 80.5 61 80.5 C66.5 80.5 70.5 76 70.5 70.5 C70.5 65.5 66.5 62 61.5 62 C57.5 62 55 65 55 68.5 C55 71.5 57.5 73.5 60.5 73.5 C62.8 73.5 64.2 71.8 64.2 69.8" stroke-width="2.2" />
+                            </g>
+
+                            <!-- Нижняя надпись G·S·B в сужающейся части щита -->
+                            <text x="60" y="102" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.6">
+                                G·S·B
+                            </text>
+
+                            <!-- Три строки крупного белого гротескного текста справа от щита -->
+                            <text x="132" y="44" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="600" letter-spacing="-0.4">Graduate</text>
+                            <text x="132" y="78" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="600" letter-spacing="-0.4">School of</text>
+                            <text x="132" y="112" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="600" letter-spacing="-0.4">Business</text>
+                        </svg>
+                    </div>
+
+                    <div class="min-w-0">
+                        <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider rounded-full bg-neonBlue/15 text-neonBlue border border-neonBlue/30">
+                                Экономика здравоохранения • MBA-O26-ZDR
+                            </span>
+                        </div>
+                        <h1 class="text-lg sm:text-xl lg:text-2xl font-bold text-white tracking-tight leading-snug">
+                            Тема 2. Экономические механизмы функционирования системы здравоохранения и healthcare рынков
+                        </h1>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                            Интерактивный образовательный модуль
+                        </p>
+                    </div>
+                </div>
+
+                <div class="text-xs text-slate-400 flex flex-wrap items-center gap-3 shrink-0">
+                    <span class="flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-neonCoral"></span> Рыночные сбои и риски
+                    </span>
+                    <span class="flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-neonEmerald"></span> Защита и стимулы
+                    </span>
+                    <span class="flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-neonBlue"></span> Аналитика и контракты
+                    </span>
+                </div>
+            </div>
+
+            <!-- Панель вкладок (6 логических разделов) -->
+            <nav class="mt-4 flex overflow-x-auto pb-1 gap-2 no-scrollbar" aria-label="Разделы темы 2">
+                <button onclick="switchTab('tab1')" id="btn-tab1" class="tab-btn active whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 border border-neonBlue bg-neonBlue/15 text-white shadow-[0_0_15px_rgba(59,130,246,0.2)]">
+1. Введение и рыночные сбои
+                </button>
+                <button onclick="switchTab('tab2')" id="btn-tab2" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 border border-neonBorder bg-neonBg/60 text-slate-400 hover:text-white hover:border-slate-600">
+2. Асимметрия и страхование
+                </button>
+                <button onclick="switchTab('tab3')" id="btn-tab3" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 border border-neonBorder bg-neonBg/60 text-slate-400 hover:text-white hover:border-slate-600">
+3. Внешние эффекты и UHC (WHO 2025)
+                </button>
+                <button onclick="switchTab('tab4')" id="btn-tab4" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 border border-neonBorder bg-neonBg/60 text-slate-400 hover:text-white hover:border-slate-600">
+4. Способы оплаты и индуцированный спрос
+                </button>
+                <button onclick="switchTab('tab5')" id="btn-tab5" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 border border-neonBorder bg-neonBg/60 text-slate-400 hover:text-white hover:border-slate-600">
+5. Тарифы, контракты и выводы
+                </button>
+                <button onclick="switchTab('tab6')" id="btn-tab6" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 border border-neonBorder bg-neonBg/60 text-slate-400 hover:text-white hover:border-slate-600">
+6. Словарь аббревиатур
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- ===================================================================== -->
+        <!-- ВКЛАДКА 1: ВВЕДЕНИЕ И РЫНОЧНЫЕ СБОИ -->
+        <!-- ===================================================================== -->
+        <section id="tab1" class="tab-panel active space-y-6">
+            <!-- Резюме архитектуры рынка -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                <div class="lg:col-span-2 bg-neonCard border border-neonBorder rounded-2xl p-5 sm:p-6 shadow-lg">
+                    <div class="flex items-center gap-2 text-neonCyan text-xs font-semibold uppercase tracking-wider mb-2">
+                        <span>Архитектура системы здравоохранения</span>
+                    </div>
+                    <h2 class="text-xl font-bold text-white mb-3">
+                        Почему рынок медицинских услуг не работает как классический конкурентный рынок? <span class="text-sm font-normal text-slate-400">(К. Эрроу, 1963; Ф. Масгроув, Глава 2)</span>
+                    </h2>
+                    <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                        В классической микроэкономике суверенный потребитель обладает полной информацией о товаре, сравнивает цены и качество и оплачивает покупку из собственного кармана. В здравоохранении эта конструкция распадается на четыре несовпадающие роли:
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="bg-neonBg/80 border border-neonBorder rounded-xl p-3.5">
+                            <div class="text-xs font-semibold text-neonBlue mb-1">1. Пациент (Потребитель)</div>
+                            <p class="text-xs text-slate-300">Испытывает потребность в здоровье, но не владеет клинической экспертизой для выбора тактики лечения.</p>
+                        </div>
+                        <div class="bg-neonBg/80 border border-neonBorder rounded-xl p-3.5">
+                            <div class="text-xs font-semibold text-neonCoral mb-1">2. Врач / Клиника (Агент и поставщик)</div>
+                            <p class="text-xs text-slate-300">Выступает советником (формирует спрос от имени пациента) и одновременно производителем услуг.</p>
+                        </div>
+                        <div class="bg-neonBg/80 border border-neonBorder rounded-xl p-3.5">
+                            <div class="text-xs font-semibold text-neonEmerald mb-1">3. Третья сторона (Плательщик)</div>
+                            <p class="text-xs text-slate-300">Фонд (ФСМС <span class="text-[11px] text-slate-400">(Фонд социального медицинского страхования)</span>), бюджет или страховщик аккумулируют взносы и оплачивают счёт вместо пациента.</p>
+                        </div>
+                        <div class="bg-neonBg/80 border border-neonBorder rounded-xl p-3.5">
+                            <div class="text-xs font-semibold text-neonAmber mb-1">4. Отложенный стохастический исход</div>
+                            <p class="text-xs text-slate-300">Клинический эффект (ΔE <span class="text-[11px] text-slate-400">(прирост клинической эффективности)</span>, прирост QALY <span class="text-[11px] text-slate-400">(Quality-Adjusted Life Year — год жизни с поправкой на качество)</span>) проявляется с задержкой и зависит от случайных факторов.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Два ключевых барьера конкуренции по Street & Gutacker (2023) -->
+                <div class="bg-neonCard border border-neonBorder rounded-2xl p-5 sm:p-6 shadow-lg flex flex-col justify-between">
+                    <div>
+                        <div class="text-xs font-semibold uppercase tracking-wider text-neonAmber mb-2">
+                            Ограничения рыночного механизма
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-3">
+                            Два структурных барьера конкуренции <span class="text-xs font-normal text-slate-400">(Э. Стрит и Н. Гутакер, 2023, раздел 2.2)</span>
+                        </h3>
+                        <div class="space-y-3.5">
+                            <div class="p-3.5 rounded-xl bg-neonCoral/10 border border-neonCoral/30">
+                                <div class="text-xs font-bold text-neonCoral mb-1">
+                                    Барьер 1: Непрозрачность качества
+                                </div>
+                                <p class="text-xs text-slate-300 leading-relaxed">
+                                    Пациенту трудно оценить качество до, во время и после лечения. Выздоровление или осложнение часто имеют неясную причинно-следственную связь с действиями врача (проблема доверительных благ).
+                                </p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-neonBlue/10 border border-neonBlue/30">
+                                <div class="text-xs font-bold text-neonBlue mb-1">
+                                    Барьер 2: Страховая защита в точке доступа
+                                </div>
+                                <p class="text-xs text-slate-300 leading-relaxed">
+                                    Нулевая или субсидируемая цена в момент визита (0 ₸ в рамках пакетов покрытия ГОБМП <span class="text-[11px] text-slate-400">(Гарантированный объём бесплатной медицинской помощи)</span> и ОСМС <span class="text-[11px] text-slate-400">(Обязательное социальное медицинское страхование)</span>) защищает от разорения, но отключает ценовую чувствительность пациента и рыночное давление на тарифы поставщиков.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-neonBorder text-xs text-slate-400">
+                        Вывод: конкуренция в медицине без регулирования склонна снижать ненаблюдаемое качество вместо снижения цен.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Интерактивная матрица: 5 рыночных сбоев и инструменты политики -->
+            <div class="bg-neonCard border border-neonBorder rounded-2xl p-5 sm:p-6 shadow-lg">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-neonCoral">Интерактивная схема</span>
+                        <h3 class="text-lg sm:text-xl font-bold text-white">5 рыночных сбоев и ответные инструменты политики <span class="text-xs font-normal text-slate-400">(Ф. Масгроув, Глава 2)</span></h3>
+                    </div>
+                    <span class="text-xs text-slate-400 bg-neonBg px-3 py-1.5 rounded-lg border border-neonBorder">
+                        Нажмите на карточку для детального разбора
+                    </span>
+                </div>
+
+                <!-- 5 карточек в один ряд на десктопе -->
+                <div class="failure-grid" id="failure-cards-container">
+                    <!-- Карточка 1 -->
+                    <button type="button" onclick="selectFailure(0)" id="fcard-0" class="failure-card text-left rounded-xl p-3.5 bg-neonBg border-2 border-[#e11d48] shadow-[0_0_20px_rgba(225,29,72,0.2)] flex flex-col justify-between h-full">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-[#e11d48]/20 text-[#fb7185]">СБОЙ 01</span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-[#e11d48]"></span>
+                            </div>
+                            <h4 class="text-sm font-bold text-white mb-2 leading-snug">Неопределённость и асимметрия информации</h4>
+                            <p class="text-xs text-slate-400 mb-3">Врач знает о диагнозе и полезности процедур больше пациента и плательщика.</p>
+                        </div>
+                        <div class="pt-2.5 border-t border-neonBorder/80">
+                            <span class="block text-[10px] font-semibold uppercase tracking-wider text-neonEmerald mb-1">Инструмент политики</span>
+                            <p class="text-xs text-slate-200 font-medium">Лицензирование, клинические протоколы, аудит CQC <span class="text-[11px] text-slate-400 font-normal">(Care Quality Commission — инспекция качества медпомощи, Англия)</span>, публичная отчётность исходов.</p>
+                        </div>
+                    </button>
+
+                    <!-- Карточка 2 -->
+                    <button type="button" onclick="selectFailure(1)" id="fcard-1" class="failure-card text-left rounded-xl p-3.5 bg-neonBg border border-neonBorder hover:border-[#dc2626] flex flex-col justify-between h-full">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-[#dc2626]/20 text-[#f87171]">СБОЙ 02</span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-[#dc2626]"></span>
+                            </div>
+                            <h4 class="text-sm font-bold text-white mb-2 leading-snug">Страховой риск: отбор и моральный риск</h4>
+                            <p class="text-xs text-slate-400 mb-3">Неблагоприятный отбор больных, «снятие сливок» страховщиками и избыточный спрос.</p>
+                        </div>
+                        <div class="pt-2.5 border-t border-neonBorder/80">
+                            <span class="block text-[10px] font-semibold uppercase tracking-wider text-neonCyan mb-1">Инструмент политики</span>
+                            <p class="text-xs text-slate-200 font-medium">Обязательный пулинг рисков, риск-коррекция, соплатежи (VBID <span class="text-[11px] text-slate-400 font-normal">(Value-Based Insurance Design — страхование на основе ценности)</span>), умный контрактинг.</p>
+                        </div>
+                    </button>
+
+                    <!-- Карточка 3 -->
+                    <button type="button" onclick="selectFailure(2)" id="fcard-2" class="failure-card text-left rounded-xl p-3.5 bg-neonBg border border-neonBorder hover:border-[#ea580c] flex flex-col justify-between h-full">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-[#ea580c]/20 text-[#fb923c]">СБОЙ 03</span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-[#ea580c]"></span>
+                            </div>
+                            <h4 class="text-sm font-bold text-white mb-2 leading-snug">Внешние эффекты и общественные блага</h4>
+                            <p class="text-xs text-slate-400 mb-3">Частный рынок недопроизводит вакцинацию и эпиднадзор, но перепроизводит факторы риска.</p>
+                        </div>
+                        <div class="pt-2.5 border-t border-neonBorder/80">
+                            <span class="block text-[10px] font-semibold uppercase tracking-wider text-neonEmerald mb-1">Инструмент политики</span>
+                            <p class="text-xs text-slate-200 font-medium">Акцизы (табак, алкоголь, сахар), субсидии, прямое бюджетное финансирование.</p>
+                        </div>
+                    </button>
+
+                    <!-- Карточка 4 -->
+                    <button type="button" onclick="selectFailure(3)" id="fcard-3" class="failure-card text-left rounded-xl p-3.5 bg-neonBg border border-neonBorder hover:border-[#d97706] flex flex-col justify-between h-full">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-[#d97706]/20 text-[#fbbf24]">СБОЙ 04</span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-[#d97706]"></span>
+                            </div>
+                            <h4 class="text-sm font-bold text-white mb-2 leading-snug">Рыночная власть и индуцированный спрос</h4>
+                            <p class="text-xs text-slate-400 mb-3">Локальные монополии стационаров и навязывание лишних услуг при гонорарной оплате.</p>
+                        </div>
+                        <div class="pt-2.5 border-t border-neonBorder/80">
+                            <span class="block text-[10px] font-semibold uppercase tracking-wider text-neonCyan mb-1">Инструмент политики</span>
+                            <p class="text-xs text-slate-200 font-medium">Регулирование тарифов, эталонная конкуренция (yardstick), оплата за результат.</p>
+                        </div>
+                    </button>
+
+                    <!-- Карточка 5 -->
+                    <button type="button" onclick="selectFailure(4)" id="fcard-4" class="failure-card text-left rounded-xl p-3.5 bg-neonBg border border-neonBorder hover:border-[#be123c] flex flex-col justify-between h-full">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-[#be123c]/20 text-[#fda4af]">СБОЙ 05</span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-[#be123c]"></span>
+                            </div>
+                            <h4 class="text-sm font-bold text-white mb-2 leading-snug">Бедность и катастрофические расходы</h4>
+                            <p class="text-xs text-slate-400 mb-3">Платёжеспособный спрос не совпадает с клинической потребностью уязвимых групп.</p>
+                        </div>
+                        <div class="pt-2.5 border-t border-neonBorder/80">
+                            <span class="block text-[10px] font-semibold uppercase tracking-wider text-neonEmerald mb-1">Инструмент политики</span>
+                            <p class="text-xs text-slate-200 font-medium">Предоплата, целевые субсидии бедным, гарантированные пакеты без барьеров на входе.</p>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Развёрнутая карточка-пояснение выбранного сбоя + предупреждение о провале государства -->
+                <div id="failure-detail-box" class="mt-4 bg-neonBg/90 border border-neonBorder rounded-xl p-4 sm:p-5 transition-all">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
+                        <div class="lg:col-span-2 space-y-2">
+                            <div class="flex items-center gap-2">
+                                <span id="fd-badge" class="px-2.5 py-0.5 text-xs font-bold rounded bg-[#e11d48]/20 text-[#fb7185]">Разбор сбоя 01</span>
+                                <h4 id="fd-title" class="text-base font-bold text-white">Неопределённость и асимметрия информации</h4>
+                            </div>
+                            <p id="fd-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                Кеннет Эрроу (1963) показал, что неопределённость заболеваемости и эффективности лечения является центральной чертой медицины. Пациент не может протестировать хирургическую операцию до покупки, а врач выступает одновременно диагностом и поставщиком. Для снижения асимметрии применяются лицензирование врачей, клинические руководства (протоколы) и независимые инспекции качества (например, Care Quality Commission в Англии) с публикацией показателей смертности.
+                            </p>
+                            <div class="pt-1">
+                                <span class="text-xs font-semibold text-neonBlue">Отраслевой пример <span class="text-slate-400 font-normal">(Э. Стрит и Н. Гутакер, 2023)</span>: </span>
+                                <span id="fd-example" class="text-xs text-slate-300">В кардиохирургии Англии публикация стандартизованной по риску смертности отдельных хирургов повысила прозрачность, но потребовала жёсткой корректировки на тяжесть пациентов, чтобы врачи не отказывались оперировать тяжёлых больных.</span>
+                            </div>
+                        </div>
+                        <div class="bg-neonAmber/10 border border-neonAmber/30 rounded-xl p-3.5">
+                            <div class="flex items-center gap-1.5 text-xs font-bold text-neonAmber mb-1.5">
+                                <span>⚠ Риск «провала государства» (Government Failure)</span>
+                            </div>
+                            <p id="fd-gov-failure" class="text-xs text-slate-300 leading-relaxed">
+                                Наличие рыночного сбоя не означает, что любое государственное вмешательство улучшит ситуацию. Избыточная бюрократизация стандартов, формальная отчётность «для галочки» и высокие транзакционные издержки аудита могут подавлять клиническую гибкость и вытеснять реальную заботу о пациенте.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Сравнительная таблица из Street & Gutacker (Глава 2-3, Таблица 1) -->
+            <div class="bg-neonCard border border-neonBorder rounded-2xl p-5 sm:p-6 shadow-lg">
+                <div class="mb-4">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-neonBlue">Секторальный анализ</span>
+                    <h3 class="text-lg sm:text-xl font-bold text-white">Три сектора здравоохранения и механизмы стимулов <span class="text-xs font-normal text-slate-400">(Э. Стрит и Н. Гутакер, 2023, Таблица 1)</span></h3>
+                    <p class="text-xs text-slate-400 mt-1">Почему единый рыночный или административный шаблон не подходит ко всем звеньям системы</p>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="border-b border-neonBorder text-slate-400 bg-neonBg/60">
+                                <th class="py-3 px-3.5 font-semibold">Параметр сравнения</th>
+                                <th class="py-3 px-3.5 font-semibold text-neonCyan">Дома престарелых (Долгосрочный уход)</th>
+                                <th class="py-3 px-3.5 font-semibold text-neonEmerald">Первичная помощь (ПМСП <span class="text-[11px] text-slate-400 font-normal">(первичная медико-санитарная помощь)</span> / GP <span class="text-[11px] text-slate-400 font-normal">(General Practitioner — врач общей практики)</span>)</th>
+                                <th class="py-3 px-3.5 font-semibold text-neonCoral">Больничный сектор (Стационары)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-neonBorder/70 text-slate-300">
+                            <tr class="hover:bg-neonBg/40 transition-colors">
+                                <td class="py-3 px-3.5 font-medium text-white">Число конкурентов на локальном рынке</td>
+                                <td class="py-3 px-3.5">Высокое (много частных и некоммерческих учреждений)</td>
+                                <td class="py-3 px-3.5">Умеренное / высокое в городах, низкое в сельских районах</td>
+                                <td class="py-3 px-3.5">Низкое (естественные локальные олигополии и монополии из-за эффекта масштаба)</td>
+                            </tr>
+                            <tr class="hover:bg-neonBg/40 transition-colors">
+                                <td class="py-3 px-3.5 font-medium text-white">Осведомлённость пациента о цене</td>
+                                <td class="py-3 px-3.5">Высокая (высокая доля личных средств семьи или муниципальных доплат)</td>
+                                <td class="py-3 px-3.5">Нулевая в точке доступа (покрыто страхованием / пакетом ГОБМП <span class="text-[11px] text-slate-400">(Гарантированный объём бесплатной медицинской помощи)</span>)</td>
+                                <td class="py-3 px-3.5">Нулевая в точке доступа (оплата третьей стороной по тарифам)</td>
+                            </tr>
+                            <tr class="hover:bg-neonBg/40 transition-colors">
+                                <td class="py-3 px-3.5 font-medium text-white">Осведомлённость о качестве</td>
+                                <td class="py-3 px-3.5">Средняя по бытовым условиям, низкая по клиническому уходу (инспекции CQC <span class="text-[11px] text-slate-400">(Care Quality Commission)</span>)</td>
+                                <td class="py-3 px-3.5">Высокая по сервису и эмпатии при повторных визитах, низкая по клинической точности</td>
+                                <td class="py-3 px-3.5">Очень низкая (редкие сложные эпизоды; сложно отделить мастерство от тяжести случая)</td>
+                            </tr>
+                            <tr class="hover:bg-neonBg/40 transition-colors">
+                                <td class="py-3 px-3.5 font-medium text-white">Инструмент снижения затрат</td>
+                                <td class="py-3 px-3.5">Ценовая конкуренция и жёсткие тарифные потолки местных бюджетов</td>
+                                <td class="py-3 px-3.5">Подушевое финансирование (capitation) + роль привратника (gatekeeping)</td>
+                                <td class="py-3 px-3.5">Эталонная конкуренция (yardstick competition) через фиксированные тарифы DRG <span class="text-[11px] text-slate-400">(Diagnosis-Related Groups — диагностически связанные группы)</span> / HRG <span class="text-[11px] text-slate-400">(Healthcare Resource Groups — британский аналог DRG)</span></td>
+                            </tr>
+                            <tr class="hover:bg-neonBg/40 transition-colors">
+                                <td class="py-3 px-3.5 font-medium text-white">Инструмент повышения качества</td>
+                                <td class="py-3 px-3.5">Лицензирование, минимальные штатные нормативы, рейтинги инспекций</td>
+                                <td class="py-3 px-3.5">Свобода выбора врача пациентом + выплаты за результат (P4P <span class="text-[11px] text-slate-400">(Pay-for-Performance — оплата за результат)</span> / QOF <span class="text-[11px] text-slate-400">(Quality and Outcomes Framework — система оценки качества ПМСП, Великобритания)</span>)</td>
+                                <td class="py-3 px-3.5">Клинический аудит, публикация скорректированных исходов, штрафы за повторные госпитализации</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- ВКЛАДКА 2: АСИММЕТРИЯ И СТРАХОВАНИЕ -->
+        <!-- ===================================================================== -->
+        <section id="tab2" class="tab-panel space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <!-- Модель Принципал - Агент и кейс Иэна Патерсона -->
+                <div class="lg:col-span-6 bg-neonCard border border-neonBorder rounded-2xl p-5 sm:p-6 shadow-lg flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-neonBlue">Агентские отношения в медицине</span>
+                        <h2 class="text-xl font-bold text-white mt-1 mb-3">
+                            Модель «Принципал — Агент» и роль двойного агента <span class="text-xs font-normal text-slate-400">(Э. Стрит и Н. Гутакер, раздел 2.2.1; Ф. Масгроув, Глава 2)</span>
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
+                            Пациент (принципал) делегирует врачу (агенту) право принимать решения о диагностике и лечении. Идеальный агент действует так, как действовал бы сам пациент, если бы обладал всей полнотой медицинских знаний. Однако на практике врач является <span class="text-white font-semibold">двойным агентом</span>: он должен учитывать интересы пациента и бюджетные ограничения плательщика (общества), имея при этом собственные финансовые и репутационные интересы.
+                        </p>
+                        <!-- Кейс Иэна Патерсона -->
+                        <div class="bg-neonCoral/10 border border-neonCoral/35 rounded-xl p-4 mb-4">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="text-xs font-bold uppercase tracking-wider text-neonCoral">Кейс-стади: Доктор Иэн Патерсон (Великобритания)</span>
+                                <span class="text-[11px] font-mono text-neonCoral bg-neonCoral/15 px-2 py-0.5 rounded">Экстремальный сбой агентства</span>
+                            </div>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Хирург-маммолог Иэн Патерсон (осуждён в 2017 г.) на протяжении 14 лет в частных и государственных клиниках убеждал сотни пациенток в наличии рака молочной железы и выполнял необоснованные калечащие операции (включая неполные мастэктомии), извлекая финансовую выгоду и статус. Кейс доказывает: без независимого патоморфологического контроля, мультидисциплинарных консилиумов и клинического аудита информационная асимметрия делает пациента абсолютно беззащитным.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="bg-neonBg/80 border border-neonBorder rounded-xl p-3.5 text-xs text-slate-300">
+                        <span class="font-semibold text-neonEmerald">Управленческий баланс:</span> Полный отказ от доверия (тотальный микроменеджмент каждого назначения) парализует медицину. Оптимум достигается через сочетание профессиональной этики, коллегиального пересмотра диагнозов и риск-ориентированного аудита отклонений.
+                    </div>
+                </div>
+
+                <!-- Механика страхования: пулинг, adverse selection, moral hazard, VBID -->
+                <div class="lg:col-span-6 bg-neonCard border border-neonBorder rounded-2xl p-5 sm:p-6 shadow-lg flex flex-col justify-between space-y-4">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-neonCyan">Экономика страхования</span>
+                        <h2 class="text-xl font-bold text-white mt-1 mb-3">
+                            Пулинг рисков, неблагоприятный отбор и моральный риск <span class="text-xs font-normal text-slate-400">(Ф. Масгроув, Глава 2)</span>
+                        </h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+                            <div class="bg-neonBg border border-neonBorder rounded-xl p-3.5">
+                                <h4 class="text-xs font-bold text-neonBlue mb-1">Объединение рисков (Пулинг)</h4>
+                                <p class="text-xs text-slate-300 leading-relaxed">
+                                    Индивидуальный риск болезни непредсказуем, но на уровне популяции из 100 000 человек частота инфарктов или онкологии статистически стабильна. Взносы здоровых покрывают лечение заболевших.
+                                </p>
+                            </div>
+                            <div class="bg-neonBg border border-neonBorder rounded-xl p-3.5">
+                                <h4 class="text-xs font-bold text-neonAmber mb-1">Неблагоприятный отбор (Adverse Selection)</h4>
+                                <p class="text-xs text-slate-300 leading-relaxed">
+                                    При добровольном страховании люди с высоким риском охотнее покупают полис, взвинчивая тариф. Здоровые уходят из пула, вызывая «спираль смерти» страховщика. Решение: обязательность участия (ОСМС <span class="text-[11px] text-slate-400">(Обязательное социальное медицинское страхование)</span>) и риск-выравнивание.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Различие ценного использования и расточительного морального риска -->
+                        <div class="bg-neonBg border border-neonBorder rounded-xl p-3.5 mb-3">
+                            <h4 class="text-xs font-bold text-neonCoral mb-1">Моральный риск (Moral Hazard): два лица одного явления</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Наличие страховки снижает цену помощи для пациента до нуля, увеличивая потребление. Экономисты разделяют этот прирост на два компонента:
+                            </p>
+                            <ul class="mt-2 space-y-1 text-xs text-slate-300 list-disc list-inside">
+                                <li><span class="text-neonEmerald font-medium">Ценное дополнительное потребление:</span> страховка снимает финансовый барьер и позволяет вовремя получить эффективное лечение, повышающее здоровье (ΔE <span class="text-[11px] text-slate-400">(прирост клинического эффекта)</span> &gt; затрат).</li>
+                                <li><span class="text-neonCoral font-medium">Расточительный моральный риск:</span> потребление услуг, предельная клиническая польза которых ниже их реальной экономической стоимости (лишние МРТ, визиты при лёгкой простуде).</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Концепция VBID -->
+                    <div class="bg-neonEmerald/10 border border-neonEmerald/35 rounded-xl p-3.5">
+                        <div class="text-xs font-bold text-neonEmerald mb-1">
+                            Value-Based Insurance Design (VBID — Страхование, основанное на ценности)
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Классический плоский соплатёж (например, 25% на всё) бьёт вслепую: пациенты бросают жизненно важные лекарства от диабета и гипертонии, что приводит к дорогим инсультам. <span class="text-white font-medium">VBID привязывает размер соплатежа к клинической ценности:</span> 0 ₸ за инсулин, статины и скрининг, но высокий соплатёж (30–50%) за процедуры с низкой доказанной эффективностью.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Интерактивный график 1: Моральный риск и эластичность спроса: классический соплатёж vs VBID -->
+            <div class="bg-neonCard border border-neonBorder rounded-2xl p-5 sm:p-6 shadow-lg">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-neonCyan">Интерактивная модель 1 • Эластичность спроса и дизайн соплатежей</span>
+                        <h3 class="text-lg sm:text-xl font-bold text-white">Классический соплатёж против VBID <span class="text-xs text-slate-400 font-normal">(Value-Based Insurance Design)</span>: влияние на объём услуг и затраты</h3>
+                        <p class="text-xs text-slate-400 mt-0.5">Сравнение реакции спроса на высокоценную терапию (хронические болезни) и малоценные назначения при изменении ставки соплатежа</p>
+                    </div>
+                    <!-- Переключатели уровня соплатежа -->
+                    <div class="flex flex-wrap items-center gap-2 bg-neonBg p-1.5 rounded-xl border border-neonBorder">
+                        <span class="text-xs text-slate-400 px-2">Ставка соплатежа:</span>
+                        <button type="button" onclick="updateChart1(0)" id="c1-btn-0" class="c1-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-neonBlue text-white transition">0% (Бесплатно)</button>
+                        <button type="button" onclick="updateChart1(10)" id="c1-btn-10" class="c1-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition">10%</button>
+                        <button type="button" onclick="updateChart1(25)" id="c1-btn-25" class="c1-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition">25%</button>
+                        <button type="button" onclick="updateChart1(50)" id="c1-btn-50" class="c1-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition">50%</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
+                    <div class="lg:col-span-2 chart-container">
+                        <canvas id="chart1Canvas"></canvas>
+                    </div>
+                    <div class="space-y-3 bg-neonBg border border-neonBorder rounded-xl p-4">
+                        <div class="text-xs font-bold uppercase tracking-wider text-neonBlue">Симуляция при соплатеже <span id="c1-rate-label" class="text-white">0%</span></div>
+                        <div class="grid grid-cols-2 gap-2.5 pt-1">
+                            <div class="p-2.5 rounded-lg bg-neonCard border border-neonBorder">
+                                <div class="text-[11px] text-slate-400">Охват ценной терапией (Классика)</div>
+                                <div id="c1-classic-high" class="text-base font-mono font-bold text-neonCoral mt-0.5">100%</div>
+                            </div>
+                            <div class="p-2.5 rounded-lg bg-neonCard border border-neonBorder">
+                                <div class="text-[11px] text-slate-400">Охват ценной терапией (VBID <span class="text-[10px] text-slate-500">(ценностный дизайн)</span>)</div>
+                                <div id="c1-vbid-high" class="text-base font-mono font-bold text-neonEmerald mt-0.5">100%</div>
+                            </div>
+                            <div class="p-2.5 rounded-lg bg-neonCard border border-neonBorder">
+                                <div class="text-[11px] text-slate-400">Избыточные услуги (Классика)</div>
+                                <div id="c1-classic-low" class="text-base font-mono font-bold text-neonAmber mt-0.5">100%</div>
+                            </div>
+                            <div class="p-2.5 rounded-lg bg-neonCard border border-neonBorder">
+                                <div class="text-[11px] text-slate-400">Чистая экономия бюджета (VBID)</div>
+                                <div id="c1-net-saving" class="text-base font-mono font-bold text-neonCyan mt-0.5">0 млн ₸</div>
+                            </div>
+                        </div>
+                        <p id="c1-insight" class="text-xs text-slate-300 leading-relaxed pt-2 border-t border-neonBorder">
+                            При нулевом соплатеже (0%) обеспечен максимальный охват базовой терапией (100%), но наблюдается максимальный моральный риск в сегменте малоценных услуг (100% от потенциала избыточных назначений). Попробуйте повысить ставку до 25% или 50%.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- ВКЛАДКА 3: ВНЕШНИЕ ЭФФЕКТЫ И UHC (WHO 2025) -->
+        <!-- ===================================================================== -->
+        <section id="tab3" class="tab-panel space-y-6">
+            <!-- Внешние эффекты и методологическая ловушка курения (Musgrove, гл. 3) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <div class="lg:col-span-5 bg-neonCard border border-neonBorder rounded-2xl p-5 sm:p-6 shadow-lg flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-neonAmber">Общественное здоровье и экстерналии</span>
+                        <h2 class="text-xl font-bold text-white mt-1 mb-3">
+                            Внешние эффекты, общественные блага и парадокс экономики курения <span class="text-xs font-normal text-slate-400">(Ф. Масгроув, Главы 2–3)</span>
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-3">
+                            Вакцинация, эпиднадзор и санитария создают мощные <span class="text-neonEmerald font-medium">положительные внешние эффекты</span> (коллективный иммунитет) и свойства неисключаемых общественных благ: без государственного финансирования население недоинвестирует в них.
+                        </p>
+                        <div class="bg-neonAmber/10 border border-neonAmber/35 rounded-xl p-3.5">
+                            <h4 class="text-xs font-bold text-neonAmber mb-1">
+                                Методологическая ловушка пожизненного баланса: почему нельзя считать только будущие медзатраты курильщика? <span class="font-normal text-slate-400">(Ф. Масгроув, Глава 3)</span>
+                            </h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Популярный аргумент «курильщики обходятся бюджету дороже из-за лечения рака лёгких и ХОБЛ <span class="text-[11px] text-slate-400">(хроническая обструктивная болезнь лёгких)</span>» экономически неполон. В пожизненном балансе (life-cycle accounting) необходимо учитывать: (1) уже уплаченные курильщиком табачные акцизы, (2) более раннюю смертность, которая сокращает выплаты пенсий и расходов на долгосрочный уход в глубокой старости, и (3) издержки пассивного курения для окружающих. Поэтому эффективная антитабачная политика строится не на споре об одной цифре чистого фискального ущерба, а на комплексе мер: высокие акцизы (снижают спрос среди молодёжи и бедных), запрет рекламы, бездымная среда и программы помощи в отказе.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ключевые метрики отчёта WHO / World Bank 2025 -->
+                <div class="lg:col-span-7 bg-neonCard border border-neonBorder rounded-2xl p-5 sm:p-6 shadow-lg flex flex-col justify-between">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-neonEmerald">Глобальный мониторинг UHC <span class="text-[11px] text-slate-400 font-normal lowercase">(Universal Health Coverage — всеобщий охват услугами здравоохранения)</span></span>
+                            <span class="text-[11px] font-mono bg-neonEmerald/15 text-neonEmerald px-2.5 py-0.5 rounded-full border border-neonEmerald/30">Пересмотренная методология ООН/ВОЗ <span class="text-[10px] text-slate-300 font-sans font-normal">(Всемирная организация здравоохранения)</span></span>
+                        </div>
+                        <h2 class="text-xl font-bold text-white mb-3">
+                            Всеобщий охват услугами здравоохранения (UHC <span class="text-xs font-normal text-slate-400">(Universal Health Coverage)</span>) и финансовая защита в 2025 году <span class="text-xs font-normal text-slate-400">(WHO / World Bank Global Monitoring Report, 2025)</span>
+                        </h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+                            <div class="bg-neonBg border border-neonBorder rounded-xl p-3.5">
+                                <div class="text-[11px] text-slate-400">Индекс охвата UHC SCI <span class="text-[10px] text-slate-500">(Service Coverage Index — индекс охвата базовыми услугами)</span> (SDG 3.8.1 <span class="text-[10px] text-slate-500">(Цель устойчивого развития ООН 3.8.1)</span>)</div>
+                                <div class="text-2xl font-mono font-bold text-neonEmerald mt-1">71 <span class="text-xs font-normal text-slate-400">балл (2023)</span></div>
+                                <p class="text-[11px] text-slate-300 mt-1">Рост с 54 в 2000 г., но темп замедлился с 1,5% до 0,5%/год после 2015 г. <span class="text-neonCoral font-semibold">4,6 млрд чел.</span> без полного охвата.</p>
+                            </div>
+                            <div class="bg-neonBg border border-neonBorder rounded-xl p-3.5">
+                                <div class="text-[11px] text-slate-400">Финансовое бремя (SDG 3.8.2 <span class="text-[10px] text-slate-500">(индикатор ЦУР 3.8.2: катастрофические и обедняющие медрасходы)</span>, 2022)</div>
+                                <div class="text-2xl font-mono font-bold text-neonCoral mt-1">26% <span class="text-xs font-normal text-slate-400">(2,1 млрд)</span></div>
+                                <p class="text-[11px] text-slate-300 mt-1">Тратят &gt;40% дискреционного бюджета сверх черты SPL <span class="text-[10px] text-slate-500">(Societal Poverty Line — черта общественной бедности)</span>: <span class="text-white font-semibold">1,6 млрд</span> — обедняющие OOP <span class="text-[10px] text-slate-500">(Out-of-Pocket — прямые платежи из кармана)</span>, <span class="text-white font-semibold">450 млн</span> — крупные OOP.</p>
+                            </div>
+                            <div class="bg-neonBg border border-neonBorder rounded-xl p-3.5">
+                                <div class="text-[11px] text-slate-400">Главный драйвер расходов (OOP <span class="text-[10px] text-slate-500">(Out-of-Pocket — личные платежи из кармана)</span>)</div>
+                                <div class="text-2xl font-mono font-bold text-neonAmber mt-1">56% <span class="text-xs font-normal text-slate-400">лекарства</span></div>
+                                <p class="text-[11px] text-slate-300 mt-1">В беднейшем квинтиле Q1 <span class="text-[10px] text-slate-500">(нижние 20% населения по уровню дохода)</span> доля лекарств достигает <span class="text-neonCoral font-semibold">60,3%</span>. На селе бремя выше на <span class="text-white font-semibold">13,7 п.п.</span> <span class="text-[10px] text-slate-500">(процентных пунктов)</span> (27,3% vs 13,6%).</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-neonBlue/10 border border-neonBlue/30 rounded-xl p-3.5 text-xs text-slate-300">
+                        <span class="font-bold text-neonBlue">Методологический прорыв SDG 3.8.2 <span class="text-[11px] text-slate-400 font-normal">(индикатор финансовой защиты ЦУР ООН)</span> (2025):</span> Вместо старых порогов (10% и 25% от общего бюджета, которые недооценивали тяжесть даже мелких платежей для бедняков) введён подход <span class="text-white font-medium">дискреционного бюджета сверх черты общественной бедности (Societal Poverty Line, SPL <span class="text-[11px] text-slate-400 font-normal">(динамический порог бедности Всемирного банка)</span>)</span>. Любые прямые платежи (OOP <span class="text-[11px] text-slate-400 font-normal">(Out-of-Pocket — платежи из кармана пациента)</span>) у домохозяйств ниже черты SPL автоматически признаются финансовым бременем.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Интерактивный график 2: Динамика глобального прогресса UHC (WHO 2025) -->
+            <div class="bg-neonCard border border-neonBorder rounded-2xl p-5 sm:p-6 shadow-lg">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-neonEmerald">Интерактивная модель 2</span>
+                        <h3 class="text-lg sm:text-xl font-bold text-white">Динамика охвата услугами (SCI <span class="text-xs text-slate-400 font-normal">(Service Coverage Index)</span>) и финансового бремени (SDG 3.8.2 <span class="text-xs text-slate-400 font-normal">(индикатор ЦУР 3.8.2)</span>) <span class="text-xs font-normal text-slate-400">(WHO / World Bank, 2025)</span></h3>
+                    </div>
+                    <!-- Переключатель режимов графика 2 -->
+                    <div class="flex flex-wrap gap-2 bg-neonBg p-1.5 rounded-xl border border-neonBorder">
+                        <button type="button" onclick="updateChart2('trend')" id="c2-btn-trend" class="c2-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-neonEmerald text-neonBg transition">
+                            (а) Тренд SCI vs Бремя (2000–2030)
+                        </button>
+                        <button type="button" onclick="updateChart2('quintiles')" id="c2-btn-quintiles" class="c2-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition">
+                            (б) Квинтили дохода (Q1–Q5 <span class="text-[10px] opacity-80 font-normal">(от беднейших 20% к богатейшим 20%)</span>)
+                        </button>
+                        <button type="button" onclick="updateChart2('oop')" id="c2-btn-oop" class="c2-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition">
+                            (в) Структура прямых расходов (OOP)
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
+                    <div class="lg:col-span-2 chart-container">
+                        <canvas id="chart2Canvas"></canvas>
+                    </div>
+                    <div class="bg-neonBg border border-neonBorder rounded-xl p-4 space-y-3">
+                        <h4 id="c2-panel-title" class="text-sm font-bold text-neonEmerald">
+                            Траектория 2000–2030: прогресс в услугах при стагнации финансовой защиты
+                        </h4>
+                        <p id="c2-panel-text" class="text-xs text-slate-300 leading-relaxed">
+                            С 2000 по 2023 год индекс охвата услугами UHC SCI <span class="text-[11px] text-slate-400">(Service Coverage Index — индекс охвата базовыми медуслугами)</span> вырос на 17 пунктов (с 54 до 71), однако доля населения, сталкивающегося с финансовым бременем при оплате медицины (SDG 3.8.2 <span class="text-[11px] text-slate-400">(индикатор финансовой защиты ЦУР)</span>), снижалась крайне медленно — с 34% в 2000 г. до 26% в 2022 г. При сохранении текущих темпов к 2030 году индекс SCI достигнет лишь 74 баллов (далеко от целевых 80+).
+                        </p>
+                        <div id="c2-panel-highlight" class="p-3 rounded-lg bg-neonCoral/10 border border-neonCoral/30 text-xs text-slate-200">
+                            <span class="font-bold text-neonCoral">Ключевой парадокс:</span> Расширение доступа к диагностике и лечению без включения амбулаторных лекарств в пакет страхования перекладывает счета на карман пациента.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- ВКЛАДКА 4: СПОСОБЫ ОПЛАТЫ И ИНДУЦИРОВАННЫЙ СПРОС -->
+        <!-- ===================================================================== -->
+        <section id="tab4" class="tab-panel space-y-6">
+            <!-- Интерактивная таблица 7 способов оплаты поставщиков -->
+            <div class="bg-neonCard border border-neonBorder rounded-2xl p-5 sm:p-6 shadow-lg">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-neonBlue">Механизмы финансирования клиник</span>
+                        <h3 class="text-lg sm:text-xl font-bold text-white">7 моделей оплаты поставщиков медицинской помощи <span class="text-xs font-normal text-slate-400">(Ф. Масгроув, Глава 4; Э. Стрит и Н. Гутакер, Глава 3)</span></h3>
+                    </div>
+                    <!-- Фильтр по степени переноса риска на поставщика -->
+                    <div class="flex flex-wrap items-center gap-1.5 bg-neonBg p-1.5 rounded-xl border border-neonBorder">
+                        <span class="text-xs text-slate-400 px-2">Риск поставщика:</span>
+                        <button type="button" onclick="filterPaymentTable('all')" id="pt-all" class="pt-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-neonBlue text-white">Все (7)</button>
+                        <button type="button" onclick="filterPaymentTable('low')" id="pt-low" class="pt-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white">Низкий</button>
+                        <button type="button" onclick="filterPaymentTable('medium')" id="pt-medium" class="pt-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white">Средний</button>
+                        <button type="button" onclick="filterPaymentTable('high')" id="pt-high" class="pt-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white">Высокий</button>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm" id="payment-table">
+                        <thead>
+                            <tr class="border-b border-neonBorder text-slate-400 bg-neonBg/60">
+                                <th class="py-3 px-3 font-semibold">Модель оплаты</th>
+                                <th class="py-3 px-3 font-semibold">Единица расчёта</th>
+                                <th class="py-3 px-3 font-semibold">Риск поставщика</th>
+                                <th class="py-3 px-3 font-semibold text-neonEmerald">Сильные стимулы (+)</th>
+                                <th class="py-3 px-3 font-semibold text-neonCoral">Искажения и риски (−)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-neonBorder/70 text-slate-300">
+                            <tr data-risk="low" class="hover:bg-neonBg/50 transition-colors">
+                                <td class="py-3 px-3 font-bold text-white">1. Гонорар за услугу (Fee-for-service <span class="text-[11px] text-slate-400 font-normal">(FFS — оплата за каждую оказанную услугу)</span>)</td>
+                                <td class="py-3 px-3">Каждая манипуляция, визит, тест</td>
+                                <td class="py-3 px-3"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-neonCoral/15 text-neonCoral">Низкий (ретроспективно)</span></td>
+                                <td class="py-3 px-3">Высокая производительность, отсутствие очередей, готовность брать сложных пациентов</td>
+                                <td class="py-3 px-3">Индуцированный спрос (SID <span class="text-[11px] text-slate-400">(Supplier-Induced Demand — спрос, индуцированный врачом)</span>), рост затрат бюджета, фрагментация помощи</td>
+                            </tr>
+                            <tr data-risk="low" class="hover:bg-neonBg/50 transition-colors">
+                                <td class="py-3 px-3 font-bold text-white">2. Оплата за койко-день (Per diem <span class="text-[11px] text-slate-400 font-normal">(посуточная оплата пребывания в стационаре)</span>)</td>
+                                <td class="py-3 px-3">1 день пребывания в стационаре</td>
+                                <td class="py-3 px-3"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-neonCoral/15 text-neonCoral">Низкий</span></td>
+                                <td class="py-3 px-3">Стимулирует полную загрузку коечного фонда и уход за тяжёлыми больными</td>
+                                <td class="py-3 px-3">Искусственное затягивание сроков госпитализации, экономия на интенсивной диагностике</td>
+                            </tr>
+                            <tr data-risk="medium" class="hover:bg-neonBg/50 transition-colors">
+                                <td class="py-3 px-3 font-bold text-white">3. Оплата за случай (DRG <span class="text-[11px] text-slate-400 font-normal">(Diagnosis-Related Groups)</span> / HRG <span class="text-[11px] text-slate-400 font-normal">(Healthcare Resource Groups)</span>)</td>
+                                <td class="py-3 px-3">Законченный пролеченный случай (КЗГ <span class="text-[11px] text-slate-400">(клинико-затратная группа)</span>)</td>
+                                <td class="py-3 px-3"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-neonAmber/15 text-neonAmber">Средний (проспективно)</span></td>
+                                <td class="py-3 px-3">Сокращение лишних койко-дней, эталонная конкуренция (yardstick) по себестоимости</td>
+                                <td class="py-3 px-3">«Утяжеление» кодов (upcoding), преждевременная выписка, рост повторных госпитализаций</td>
+                            </tr>
+                            <tr data-risk="high" class="hover:bg-neonBg/50 transition-colors">
+                                <td class="py-3 px-3 font-bold text-white">4. Подушевое финансирование (Capitation <span class="text-[11px] text-slate-400 font-normal">(фиксированный подушевой норматив)</span>)</td>
+                                <td class="py-3 px-3">1 прикреплённый житель в год/месяц</td>
+                                <td class="py-3 px-3"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-neonEmerald/15 text-neonEmerald">Высокий</span></td>
+                                <td class="py-3 px-3">Предсказуемость бюджета, стимул к профилактике и управлению хроническими болезнями</td>
+                                <td class="py-3 px-3">«Снятие сливок» (отказ от тяжёлых больных), недооказание помощи, перенаправление в стационар</td>
+                            </tr>
+                            <tr data-risk="high" class="hover:bg-neonBg/50 transition-colors">
+                                <td class="py-3 px-3 font-bold text-white">5. Глобальный бюджет (Global budget)</td>
+                                <td class="py-3 px-3">Фиксированный лимит клиники на год</td>
+                                <td class="py-3 px-3"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-neonEmerald/15 text-neonEmerald">Высокий</span></td>
+                                <td class="py-3 px-3">Макроэкономический контроль расходов, гибкость перераспределения ресурсов внутри</td>
+                                <td class="py-3 px-3">Листы ожидания (очереди), снижение интенсивности труда в конце финансового года</td>
+                            </tr>
+                            <tr data-risk="high" class="hover:bg-neonBg/50 transition-colors">
+                                <td class="py-3 px-3 font-bold text-white">6. Фиксированная зарплата (Salary)</td>
+                                <td class="py-3 px-3">Отработанное время врача (ставка)</td>
+                                <td class="py-3 px-3"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-neonEmerald/15 text-neonEmerald">Высокий (для клиники)</span></td>
+                                <td class="py-3 px-3">Отсутствие финансового мотива назначать лишние процедуры, командная работа</td>
+                                <td class="py-3 px-3">Низкая производительность, перекладывание сложных пациентов на коллег</td>
+                            </tr>
+                            <tr data-risk="medium" class="hover:bg-neonBg/50 transition-colors">
+                                <td class="py-3 px-3 font-bold text-white">7. Оплата за результат (P4P <span class="text-[11px] text-slate-400 font-normal">(Pay-for-Performance)</span> / QOF <span class="text-[11px] text-slate-400 font-normal">(Quality and Outcomes Framework)</span>)</td>
+                                <td class="py-3 px-3">Достижение целевых клинических KPI <span class="text-[11px] text-slate-400">(Key Performance Indicators — ключевые показатели эффективности)</span></td>
+                                <td class="py-3 px-3"><span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-neonAmber/15 text-neonAmber">Средний (надстройка)</span></td>
+                                <td class="py-3 px-3">Фокус на доказательной медицине, скрининге и контроле хронических состояний</td>
+                                <td class="py-3 px-3">«Работа по галочкам», вытеснение нестимулируемых услуг (multi-tasking problem)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Эмпирические кейсы из Street & Gutacker (Глава 3) -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-4 pt-4 border-t border-neonBorder">
+                    <div class="bg-neonBg border border-neonBorder rounded-xl p-3.5">
+                        <div class="text-xs font-bold text-neonCyan mb-1">Кейс QOF <span class="text-[11px] text-slate-400 font-normal">(Quality and Outcomes Framework — система оценки качества ПМСП)</span> в Англии (£700 млн/год) <span class="font-normal text-slate-400">(Э. Стрит и Н. Гутакер, Глава 3)</span></div>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Внедрение Quality and Outcomes Framework в ПМСП <span class="text-[11px] text-slate-400">(первичная медико-санитарная помощь)</span> (до 25% дохода врачей общей практики) вызвало быстрый рост регистрируемых показателей по диабету и астме, но породило риск «туннельного зрения» и исключения сложных пациентов из знаменателя расчёта.
+                        </p>
+                    </div>
+                    <div class="bg-neonBg border border-neonBorder rounded-xl p-3.5">
+                        <div class="text-xs font-bold text-neonAmber mb-1">Отмена QOF в Шотландии (2016 г.)</div>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Шотландия отказалась от P4P-схемы <span class="text-[11px] text-slate-400">(Pay-for-Performance — оплата за результат)</span> QOF в пользу доверительных профессиональных кластеров качества из-за высокой бюрократической нагрузки. Итог: резкое падение документальной фиксации показателей при сохранении базовой клинической помощи.
+                        </p>
+                    </div>
+                    <div class="bg-neonBg border border-neonBorder rounded-xl p-3.5">
+                        <div class="text-xs font-bold text-neonEmerald mb-1">Штрафы за повторные госпитализации (США / HRG)</div>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Чтобы больницы при оплате по DRG <span class="text-[11px] text-slate-400">(Diagnosis-Related Groups)</span> / HRG <span class="text-[11px] text-slate-400">(Healthcare Resource Groups)</span> не выписывали пациентов недолеченными, программа HRRP <span class="text-[11px] text-slate-400">(Hospital Readmissions Reduction Program — программа снижения повторных госпитализаций США)</span> в США ввела штрафы за 30-дневную повторную госпитализацию. Это снизило повторные поступления, но потребовало контроля смертности вне стационара.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Разбор индуцированного спроса поставщиком (SID) + График 3 -->
+            <div class="bg-neonCard border border-neonBorder rounded-2xl p-5 sm:p-6 shadow-lg">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-5">
+                    <div class="lg:col-span-5 space-y-3">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-neonCoral">Поведенческая экономика врача</span>
+                        <h3 class="text-lg sm:text-xl font-bold text-white">
+                            Индуцированный спрос поставщиком (Supplier-Induced Demand, SID) <span class="text-xs font-normal text-slate-400">(Ф. Масгроув, Глава 4)</span>
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            SID <span class="text-[11px] text-slate-400">(Supplier-Induced Demand — спрос, стимулированный поставщиком)</span> возникает, когда врач использует информационное превосходство, чтобы убедить пациента потребить больше услуг, чем выбрал бы полностью информированный пациент, с целью поддержания своего целевого дохода (target income hypothesis).
+                        </p>
+                        <div class="bg-neonCoral/10 border border-neonCoral/35 rounded-xl p-3.5">
+                            <div class="text-xs font-bold text-neonCoral mb-1">Методологическая строгость (Ловушка идентификации)</div>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Если в регионе выросло число врачей на 10 000 населения и одновременно выросло число операций, это <span class="text-white font-semibold">ещё не доказывает SID</span>! Необходимо построить контрфактический сценарий и исключить: (1) закрытие ранее неудовлетворённой потребности (очередей), (2) снижение неценовых издержек доступа (времени ожидания и дороги) и (3) изменение структуры заболеваемости (case mix <span class="text-[11px] text-slate-400">(клинический профиль и тяжесть состава пациентов)</span>).
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Интерактивный график 3 -->
+                    <div class="lg:col-span-7 flex flex-col justify-between bg-neonBg border border-neonBorder rounded-xl p-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <span class="text-xs font-bold text-white">Интерактивная модель 3: Реакция объёма услуг на снижение тарифа</span>
+                            <div class="flex flex-wrap gap-1.5">
+                                <button type="button" onclick="updateChart3('classic')" id="c3-btn-classic" class="c3-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-neonBlue text-white transition">
+                                    Классический рынок
+                                </button>
+                                <button type="button" onclick="updateChart3('sid')" id="c3-btn-sid" class="c3-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition">
+                                    Модель SID (Целевой доход)
+                                </button>
+                                <button type="button" onclick="updateChart3('audit')" id="c3-btn-audit" class="c3-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition">
+                                    Смешанный контракт + Аудит
+                                </button>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="chart3Canvas"></canvas>
+                        </div>
+                        <p id="c3-caption" class="text-xs text-slate-300 mt-3 pt-2.5 border-t border-neonBorder">
+                            <span class="font-bold text-neonBlue">Классический рынок:</span> При росте числа врачей или снижении тарифа на 20% предложение сдвигается вправо, цена падает, а прирост объёма определяется исключительно ценовой эластичностью информированного спроса без разрыва с клинической нормой.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- ВКЛАДКА 5: ТАРИФЫ, КОНТРАКТЫ И ВЫВОДЫ -->
+        <!-- ===================================================================== -->
+        <section id="tab5" class="tab-panel space-y-6">
+            <!-- Разграничение трёх категорий: Цена, Тариф, Экономическая стоимость -->
+            <div class="bg-neonCard border border-neonBorder rounded-2xl p-5 sm:p-6 shadow-lg">
+                <span class="text-xs font-semibold uppercase tracking-wider text-neonCyan">Ценообразование в здравоохранении</span>
+                <h2 class="text-xl font-bold text-white mt-1 mb-4">
+                    Три фундаментальные категории стоимости: цена, тариф и экономическая стоимость <span class="text-xs font-normal text-slate-400">(Ф. Масгроув, Глава 5)</span>
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                    <div class="bg-neonBg border border-neonEmerald/40 rounded-xl p-4">
+                        <div class="text-xs font-mono font-bold text-neonEmerald mb-1">1. ЦЕНА ДЛЯ ПАЦИЕНТА (User Price)</div>
+                        <div class="text-lg font-bold text-white mb-2">0 ₸ или размер соплатежа</div>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Сумма, которую пациент платит непосредственно в точке получения помощи. Определяет финансовую доступность (equity) и барьер входа. Введение даже небольших пользовательских сборов (user fees) оказывает регрессивный эффект: отсекает бедных с высокой клинической потребностью при минимальной фискальной выгоде для бюджета.
+                        </p>
+                    </div>
+                    <div class="bg-neonBg border border-neonBlue/40 rounded-xl p-4">
+                        <div class="text-xs font-mono font-bold text-neonBlue mb-1">2. ТАРИФ ПЛАТЕЛЬЩИКА (Reimbursement Tariff)</div>
+                        <div class="text-lg font-bold text-white mb-2">Усреднённая ставка закупки</div>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Нормативная цена, по которой фонд (ФСМС <span class="text-[11px] text-slate-400">(Фонд социального медицинского страхования)</span> / ГОБМП <span class="text-[11px] text-slate-400">(Гарантированный объём бесплатной медицинской помощи)</span> / ОСМС <span class="text-[11px] text-slate-400">(Обязательное социальное медицинское страхование)</span>) или страховщик возмещает расходы клинике (подушевой норматив или ставка КЗГ <span class="text-[11px] text-slate-400">(клинико-затратная группа)</span> / DRG <span class="text-[11px] text-slate-400">(Diagnosis-Related Groups)</span>). Тариф является главным инструментом передачи финансового риска и формирования производственных стимулов клиники.
+                        </p>
+                    </div>
+                    <div class="bg-neonBg border border-neonAmber/40 rounded-xl p-4">
+                        <div class="text-xs font-mono font-bold text-neonAmber mb-1">3. ЭКОНОМИЧЕСКАЯ СТОИМОСТЬ (Economic Cost)</div>
+                        <div class="text-lg font-bold text-white mb-2">Реальная себестоимость (ΔC <span class="text-xs font-normal text-slate-400">(прирост экономических издержек)</span>)</div>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Альтернативная стоимость всех затраченных ресурсов (труд врачей, медикаменты, амортизация оборудования, накладные расходы) с поправкой на загрузку мощностей. Если тариф плательщика хронически ниже экономической стоимости, клиника уходит в убыток, ухудшает качество или перекладывает расходы на неформальные платежи.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Сравнительный анализ контрактов (кейс поликлиники на 50 000 прикреплённых) -->
+            <div class="bg-neonCard border border-neonBorder rounded-2xl p-5 sm:p-6 shadow-lg">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-neonEmerald">Интерактивная модель 4 • Кейс поликлиники ПМСП <span class="text-[11px] text-slate-400 font-normal lowercase">(первичная медико-санитарная помощь)</span> (50 000 прикреплённого населения)</span>
+                        <h3 class="text-lg sm:text-xl font-bold text-white">Сравнение трёх моделей контрактирования при разной эпиднагрузке</h3>
+                        <p class="text-xs text-slate-400 mt-0.5">Анализ выручки, себестоимости, финансового результата клиники и клинической ценности (предотвращённые госпитализации)</p>
+                    </div>
+                    <!-- Переключатель нагрузки заболеваемости -->
+                    <div class="flex flex-wrap items-center gap-2 bg-neonBg p-1.5 rounded-xl border border-neonBorder">
+                        <span class="text-xs text-slate-400 px-2">Эпидемиологический риск:</span>
+                        <button type="button" onclick="updateChart4('low')" id="c4-btn-low" class="c4-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition">Низкий (−15%)</button>
+                        <button type="button" onclick="updateChart4('base')" id="c4-btn-base" class="c4-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-neonEmerald text-neonBg transition">Базовый (100%)</button>
+                        <button type="button" onclick="updateChart4('high')" id="c4-btn-high" class="c4-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition">Высокий (+25% вспышка)</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <div class="lg:col-span-7 chart-container">
+                        <canvas id="chart4Canvas"></canvas>
+                    </div>
+                    <div class="lg:col-span-5 space-y-3 bg-neonBg border border-neonBorder rounded-xl p-4">
+                        <div class="text-xs font-bold uppercase tracking-wider text-neonEmerald">Финансовый и клинический профиль (<span id="c4-scenario-name" class="text-white">Базовый сценарий</span>)</div>
+                        <div class="space-y-2 text-xs">
+                            <div class="p-2.5 rounded-lg bg-neonCard border border-neonBorder flex justify-between items-center">
+                                <div>
+                                    <div class="font-bold text-neonCoral">1. Чистый Fee-for-service <span class="text-[11px] text-slate-400 font-normal">(FFS — за услугу)</span></div>
+                                    <div class="text-[11px] text-slate-400">Высокий риск гипердиагностики, слабая профилактика</div>
+                                </div>
+                                <div class="text-right font-mono">
+                                    <div id="c4-ffs-profit" class="font-bold text-white">+45 млн ₸</div>
+                                    <div id="c4-ffs-qaly" class="text-[11px] text-neonCoral">Индекс ценности: 62/100</div>
+                                </div>
+                            </div>
+                            <div class="p-2.5 rounded-lg bg-neonCard border border-neonBorder flex justify-between items-center">
+                                <div>
+                                    <div class="font-bold text-neonAmber">2. Чистый Capitation (Подушевой)</div>
+                                    <div class="text-[11px] text-slate-400">Жёсткий бюджет, риск недооказания и очередей</div>
+                                </div>
+                                <div class="text-right font-mono">
+                                    <div id="c4-cap-profit" class="font-bold text-white">+20 млн ₸</div>
+                                    <div id="c4-cap-qaly" class="text-[11px] text-neonAmber">Индекс ценности: 74/100</div>
+                                </div>
+                            </div>
+                            <div class="p-2.5 rounded-lg bg-neonCard border border-neonEmerald/40 flex justify-between items-center">
+                                <div>
+                                    <div class="font-bold text-neonEmerald">3. Смешанный контракт (Оптимум)</div>
+                                    <div class="text-[11px] text-slate-400">База (70%) + Вакцинация FFS <span class="text-[10px] text-slate-500">(за услугу)</span> (15%) + P4P <span class="text-[10px] text-slate-500">(за результат)</span> АД <span class="text-[10px] text-slate-500">(артериальное давление)</span> (15%)</div>
+                                </div>
+                                <div class="text-right font-mono">
+                                    <div id="c4-mix-profit" class="font-bold text-neonEmerald">+38 млн ₸</div>
+                                    <div id="c4-mix-qaly" class="text-[11px] text-neonEmerald">Индекс ценности: 91/100</div>
+                                </div>
+                            </div>
+                        </div>
+                        <p id="c4-insight" class="text-xs text-slate-300 leading-relaxed pt-2 border-t border-neonBorder">
+                            В базовом сценарии смешанный контракт обеспечивает устойчивую маржу поликлиники (+38 млн ₸) при наивысшем клиническом результате (91/100) за счёт целевого поощрения вакцинации и контроля артериальной гипертензии. Переключите нагрузку на «Высокий (+25%)», чтобы увидеть стресс-тест.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Управленческие выводы (5 принципов) и 4 вопроса для семинара MBA -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <div class="lg:col-span-7 bg-neonCard border border-neonBorder rounded-2xl p-5 sm:p-6 shadow-lg">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-neonBlue">Управленческий синтез и выводы</span>
+                    <h3 class="text-lg font-bold text-white mt-1 mb-3">5 принципов проектирования стимулов и контрактов <span class="text-xs font-normal text-slate-400">(Ф. Масгроув, Глава 5)</span></h3>
+                    <ol class="space-y-2.5 text-xs sm:text-sm text-slate-300">
+                        <li class="flex gap-2.5">
+                            <span class="font-mono font-bold text-neonBlue">01.</span>
+                            <span><strong class="text-white">Не существует идеального моно-метода оплаты:</strong> любой чистый механизм (FFS <span class="text-[11px] text-slate-400">(Fee-for-Service — за услугу)</span> или Capitation <span class="text-[11px] text-slate-400">(подушевой)</span>) смещает стимулы в крайность; оптимум всегда строится на смешанных контрактах с риск-коррекцией.</span>
+                        </li>
+                        <li class="flex gap-2.5">
+                            <span class="font-mono font-bold text-neonEmerald">02.</span>
+                            <span><strong class="text-white">Разделяйте цену пациента и тариф поставщика:</strong> защищайте уязвимых пациентов нулевым барьером в точке входа (особенно на базовые лекарства — главный драйвер 56% OOP <span class="text-[11px] text-slate-400">(Out-of-Pocket — прямые платежи из кармана)</span> по WHO 2025), сохраняя жёсткое бюджетирование для поставщиков.</span>
+                        </li>
+                        <li class="flex gap-2.5">
+                            <span class="font-mono font-bold text-neonCyan">03.</span>
+                            <span><strong class="text-white">Соплатежи должны быть привязаны к ценности (VBID <span class="text-[11px] text-slate-400">(Value-Based Insurance Design — страхование на основе ценности)</span>):</strong> плоские соплатежи разрушают приверженность хронических больных; освобождайте от оплаты профилактику и базовую терапию.</span>
+                        </li>
+                        <li class="flex gap-2.5">
+                            <span class="font-mono font-bold text-neonAmber">04.</span>
+                            <span><strong class="text-white">Измеряйте качество с поправкой на тяжесть (case mix <span class="text-[11px] text-slate-400">(структура и тяжесть состава пациентов)</span>):</strong> публикация исходов и штрафы P4P <span class="text-[11px] text-slate-400">(Pay-for-Performance — оплата за результат)</span> без риск-коррекции толкают клиники к отказу от тяжёлых и социально уязвимых пациентов.</span>
+                        </li>
+                        <li class="flex gap-2.5">
+                            <span class="font-mono font-bold text-neonCoral">05.</span>
+                            <span><strong class="text-white">Соизмеряйте рыночный сбой с ценой администрирования:</strong> контроль индуцированного спроса и аудит качества должны опираться на умную аналитику больших данных, а не на тотальную бюрократию.</span>
+                        </li>
+                    </ol>
+                </div>
+
+                <div class="lg:col-span-5 bg-neonCard border border-neonBorder rounded-2xl p-5 sm:p-6 shadow-lg flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-neonAmber">Дискуссионный клуб MBA</span>
+                        <h3 class="text-lg font-bold text-white mt-1 mb-3">4 вопроса для разбора на семинаре</h3>
+                        <div class="space-y-2.5 text-xs text-slate-300">
+                            <div class="p-3 rounded-xl bg-neonBg border border-neonBorder">
+                                <span class="font-bold text-neonCyan">Вопрос 1:</span> Как реформировать амбулаторное лекарственное обеспечение (АЛО <span class="text-[11px] text-slate-400">(амбулаторное лекарственное обеспечение)</span>) в Казахстане с учётом вывода отчёта WHO 2025 о том, что 60,3% прямых расходов беднейшего квинтиля Q1 <span class="text-[11px] text-slate-400">(нижние 20% населения по доходу)</span> приходится на медикаменты?
+                            </div>
+                            <div class="p-3 rounded-xl bg-neonBg border border-neonBorder">
+                                <span class="font-bold text-neonEmerald">Вопрос 2:</span> Какие 3 клинических индикатора вы включили бы в P4P-компонент <span class="text-[11px] text-slate-400">(Pay-for-Performance — оплата за результат)</span> контракта поликлиники ПМСП <span class="text-[11px] text-slate-400">(первичная медико-санитарная помощь)</span> на 50 000 человек, чтобы избежать эффекта «работы по галочкам»?
+                            </div>
+                            <div class="p-3 rounded-xl bg-neonBg border border-neonBorder">
+                                <span class="font-bold text-neonAmber">Вопрос 3:</span> В каких медицинских услугах в частном секторе Алматы и Астаны наиболее высок риск индуцированного спроса поставщиком (SID <span class="text-[11px] text-slate-400">(Supplier-Induced Demand)</span>) и как страховая компания может его верифицировать?
+                            </div>
+                            <div class="p-3 rounded-xl bg-neonBg border border-neonBorder">
+                                <span class="font-bold text-neonCoral">Вопрос 4:</span> Почему прямое копирование шотландской модели отмены P4P <span class="text-[11px] text-slate-400">(Pay-for-Performance)</span> (2016 г.) в системах со слабой профессиональной саморегуляцией может привести к падению качества?
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- ВКЛАДКА 6: СЛОВАРЬ АББРЕВИАТУР И ТЕРМИНОВ -->
+        <!-- ===================================================================== -->
+        <section id="tab6" class="tab-panel space-y-6">
+            <div class="bg-neonCard border border-neonBorder rounded-2xl p-5 sm:p-6 shadow-lg">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-neonCyan">Справочный аппарат модуля</span>
+                        <h2 class="text-xl font-bold text-white mt-1">
+                            Словарь аббревиатур, индикаторов и экономических обозначений <span class="text-xs font-normal text-slate-400">(32 ключевых термина лекции)</span>
+                        </h2>
+                        <p class="text-xs text-slate-400 mt-1">
+                            Полная расшифровка всех английских, русских и формульных сокращений из разделов 1–5
+                        </p>
+                    </div>
+
+                    <!-- Поиск по словарю -->
+                    <div class="w-full lg:w-80">
+                        <input
+                            type="text"
+                            id="glossary-search"
+                            oninput="renderGlossary()"
+                            placeholder="Поиск: OOP, QALY, DRG, ФСМС, ΔE..."
+                            class="w-full px-3.5 py-2 rounded-xl bg-neonBg border border-neonBorder text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-neonBlue transition"
+                        />
+                    </div>
+                </div>
+
+                <!-- Фильтр по категориям -->
+                <div class="flex flex-wrap items-center gap-2 bg-neonBg p-2 rounded-xl border border-neonBorder mb-5">
+                    <span class="text-xs text-slate-400 px-2">Категория:</span>
+                    <button type="button" onclick="setGlossaryCat('all')" id="gcat-all" class="gcat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-neonBlue text-white transition">Все (32)</button>
+                    <button type="button" onclick="setGlossaryCat('payment')" id="gcat-payment" class="gcat-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition">Оплата и контракты</button>
+                    <button type="button" onclick="setGlossaryCat('uhc')" id="gcat-uhc" class="gcat-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition">UHC и финансовая защита</button>
+                    <button type="button" onclick="setGlossaryCat('insurance')" id="gcat-insurance" class="gcat-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition">Страхование и аналитика</button>
+                    <button type="button" onclick="setGlossaryCat('kz')" id="gcat-kz" class="gcat-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition">Система РК и клиника</button>
+                </div>
+
+                <!-- Карточки словаря -->
+                <div id="glossary-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                    <!-- Заполняется скриптом -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Компактный справочный блок академических источников мелким шрифтом над футером -->
+        <section aria-label="Академические источники модуля" class="bg-neonCard/60 border border-neonBorder/80 rounded-xl p-3 sm:p-4 text-[11px] text-slate-400">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-300">Академическая база и источники модуля</span>
+                <span class="text-[10px] text-slate-500">Материалы курса MBA «Экономика здравоохранения»</span>
+            </div>
+            <ul class="grid grid-cols-1 md:grid-cols-2 gap-1.5 text-[11px] text-slate-400 leading-snug">
+                <li class="bg-neonBg/60 border border-neonBorder/60 rounded-lg px-2.5 py-1.5">
+                    <span class="font-semibold text-slate-300">Arrow K. J. (1963).</span> Uncertainty and the Welfare Economics of Medical Care. <em>American Economic Review</em>, 53(5), 941–973.
+                </li>
+                <li class="bg-neonBg/60 border border-neonBorder/60 rounded-lg px-2.5 py-1.5">
+                    <span class="font-semibold text-slate-300">Musgrave P. (2004).</span> <em>Health Economics in Development</em>. World Bank Publications (Главы 2–5).
+                </li>
+                <li class="bg-neonBg/60 border border-neonBorder/60 rounded-lg px-2.5 py-1.5">
+                    <span class="font-semibold text-slate-300">Street A., &amp; Gutacker N. (2023).</span> <em>Health Economics</em>. Cambridge University Press (Разделы 2.2, Глава 3).
+                </li>
+                <li class="bg-neonBg/60 border border-neonBorder/60 rounded-lg px-2.5 py-1.5">
+                    <span class="font-semibold text-slate-300">WHO &amp; World Bank (2025).</span> <em>Tracking Universal Health Coverage: 2025 Global Monitoring Report</em> (SDG 3.8.1 &amp; SDG 3.8.2).
+                </li>
+            </ul>
+        </section>
+
+    </main>
+
+    <!-- Лаконичный подвал -->
+    <footer class="border-t border-neonBorder bg-neonCard/60 py-4 mt-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs sm:text-sm font-medium tracking-wide text-slate-400">
+            Graduate School of Business | AlmaU | 2026
+        </div>
+    </footer>
+
+    <!-- Логика интерактивности и графиков Chart.js -->
+    <script>
+        // =========================================================================
+        // 1. УПРАВЛЕНИЕ ВКЛАДКАМИ И КОРРЕКТНАЯ ПЕРЕРИСОВКА ГРАФИКОВ
+        // =========================================================================
+        let chart1Instance = null;
+        let chart2Instance = null;
+        let chart3Instance = null;
+        let chart4Instance = null;
+
+        function switchTab(tabId) {
+            // Скрываем все панели
+            document.querySelectorAll('.tab-panel').forEach(panel => {
+                panel.classList.remove('active');
+            });
+            // Показываем целевую панель
+            const targetPanel = document.getElementById(tabId);
+            if (targetPanel) {
+                targetPanel.classList.add('active');
+            }
+
+            // Обновляем стили кнопок навигации
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active', 'border-neonBlue', 'bg-neonBlue/15', 'text-white', 'shadow-[0_0_15px_rgba(59,130,246,0.2)]');
+                btn.classList.add('border-neonBorder', 'bg-neonBg/60', 'text-slate-400');
+            });
+            const activeBtn = document.getElementById('btn-' + tabId);
+            if (activeBtn) {
+                activeBtn.classList.remove('border-neonBorder', 'bg-neonBg/60', 'text-slate-400');
+                activeBtn.classList.add('active', 'border-neonBlue', 'bg-neonBlue/15', 'text-white', 'shadow-[0_0_15px_rgba(59,130,246,0.2)]');
+            }
+
+            // Инициализация или безопасный resize + update графиков при открытии вкладки
+            requestAnimationFrame(() => {
+                setTimeout(() => {
+                    if (tabId === 'tab2') {
+                        if (!chart1Instance) {
+                            initChart1();
+                        } else {
+                            chart1Instance.resize();
+                            chart1Instance.update();
+                        }
+                    } else if (tabId === 'tab3') {
+                        if (!chart2Instance) {
+                            initChart2();
+                        } else {
+                            chart2Instance.resize();
+                            chart2Instance.update();
+                        }
+                    } else if (tabId === 'tab4') {
+                        if (!chart3Instance) {
+                            initChart3();
+                        } else {
+                            chart3Instance.resize();
+                            chart3Instance.update();
+                        }
+                    } else if (tabId === 'tab5') {
+                        if (!chart4Instance) {
+                            initChart4();
+                        } else {
+                            chart4Instance.resize();
+                            chart4Instance.update();
+                        }
+                    } else if (tabId === 'tab6') {
+                        renderGlossary();
+                    }
+                }, 40);
+            });
+        }
+
+        // =========================================================================
+        // 2. ВКЛАДКА 1: ИНТЕРАКТИВНЫЕ КАРТОЧКИ 5 РЫНОЧНЫХ СБОЕВ
+        // =========================================================================
+        const failureDetails = [
+            {
+                badge: 'Разбор сбоя 01',
+                color: '#e11d48',
+                title: 'Неопределённость и асимметрия информации',
+                desc: 'Кеннет Эрроу (1963) показал, что неопределённость заболеваемости и эффективности лечения является центральной чертой медицины. Пациент не может протестировать хирургическую операцию до покупки, а врач выступает одновременно диагностом и поставщиком. Для снижения асимметрии применяются лицензирование врачей, клинические руководства (протоколы) и независимые инспекции качества (например, Care Quality Commission в Англии) с публикацией показателей смертности.',
+                example: 'В кардиохирургии Англии публикация стандартизованной по риску смертности отдельных хирургов повысила прозрачность, но потребовала жёсткой корректировки на тяжесть пациентов, чтобы врачи не отказывались оперировать тяжёлых больных.',
+                govFailure: 'Наличие рыночного сбоя не означает, что любое государственное вмешательство улучшит ситуацию. Избыточная бюрократизация стандартов, формальная отчётность «для галочки» и высокие транзакционные издержки аудита могут подавлять клиническую гибкость и вытеснять реальную заботу о пациенте.'
+            },
+            {
+                badge: 'Разбор сбоя 02',
+                color: '#dc2626',
+                title: 'Страховой риск: неблагоприятный отбор и моральный риск',
+                desc: 'На свободном страховом рынке страховщики стремятся отбирать молодых и здоровых клиентов («снятие сливок»), а граждане с хроническими болезнями сталкиваются с заградительными тарифами. В то же время застрахованные пациенты склонны к избыточному потреблению услуг при нулевой цене (моральный риск). Решение: обязательный социальный пулинг рисков (единый фонд), риск-выравнивание выплат и дизайн соплатежей VBID.',
+                example: 'В системах социального медстрахования (Нидерланды, Германия, Казахстан) применяется единый базовый пакет без отказа по состоянию здоровья в сочетании с формулами риск-коррекции по возрасту, полу и хроническим диагнозам.',
+                govFailure: 'Если государство устанавливает фиксированные страховые взносы и обязывает принимать всех, но не внедряет точную формулу риск-коррекции, страховщики или поликлиники всё равно будут скрыто избегать тяжёлых пациентов (создавая им неудобные очереди).'
+            },
+            {
+                badge: 'Разбор сбоя 03',
+                color: '#ea580c',
+                title: 'Внешние эффекты и общественные блага',
+                desc: 'Когда человек вакцинируется или лечит туберкулёз, выигрывает не только он, но и всё общество за счёт прерывания цепочки заражения (положительная экстерналия). Напротив, курение и загрязнение воздуха создают отрицательные внешние эффекты. Рынок недооценивает общественную выгоду профилактики, поэтому государство финансирует иммунизацию и эпиднадзор напрямую из бюджета.',
+                example: 'Национальные календари прививок и программы эпидемиологического надзора финансируются на 100% за счёт общих налогов с нулевым барьером доступа для граждан.',
+                govFailure: 'Негибкое бюджетное планирование и слабые государственные закупки вакцин могут привести к дефициту препаратов или недоверию населения при плохой коммуникационной кампании.'
+            },
+            {
+                badge: 'Разбор сбоя 04',
+                color: '#d97706',
+                title: 'Рыночная власть и индуцированный спрос (SID)',
+                desc: 'Больницы требуют огромных капитальных вложений в оборудование и кадры, поэтому в большинстве городов формируются локальные монополии или олигополии (Street & Gutacker, Таблица 1). Кроме того, при оплате за каждую услугу (Fee-for-service) врачи могут стимулировать избыточные обследования и операции при падении тарифов.',
+                example: 'Для сдерживания монопольной ренты стационаров применяется эталонная конкуренция (yardstick competition): плательщик устанавливает единый тариф по диагностически связанным группам (DRG/HRG) на основе средних затрат по отрасли.',
+                govFailure: 'Если регулятор устанавливает тарифы DRG ниже реальной экономической себестоимости, больницы начинают «утяжелять» диагнозы в отчётах (upcoding), выписывать пациентов недолеченными или требовать неформальные доплаты.'
+            },
+            {
+                badge: 'Разбор сбоя 05',
+                color: '#be123c',
+                title: 'Бедность и риск катастрофических расходов',
+                desc: 'Здоровье является базовой потребностью, а тяжелая болезнь способна разорить семью (катастрофические и обедняющие прямые расходы OOP). На нерегулируемом рынке медицинские ресурсы распределяются по платёжеспособности, а не по тяжести заболевания. Преодоление сбоя требует солидарного финансирования через налоги и взносы, субсидирования уязвимых групп и защиты от платы в точке получения помощи.',
+                example: 'По данным отчёта WHO / World Bank (2025), 2,1 млрд человек в мире несут финансовое бремя от расходов на медицину, причём в беднейшем квинтиле 60,3% всех прямых расходов уходит на покупку лекарств.',
+                govFailure: 'Декларация «всеобщей бесплатной медицины» без достаточного бюджетного наполнения приводит к скрытому дефициту, длительным очередям и вытеснению бедных пациентов в дорогой платный сектор.'
+            }
+        ];
+
+        function selectFailure(index) {
+            const item = failureDetails[index];
+            if (!item) return;
+
+            // Обновляем подсветку карточек
+            for (let i = 0; i < 5; i++) {
+                const card = document.getElementById('fcard-' + i);
+                if (i === index) {
+                    card.style.borderColor = item.color;
+                    card.style.borderWidth = '2px';
+                    card.style.boxShadow = `0 0 22px ${item.color}40`;
+                } else {
+                    card.style.borderColor = '#2a2f3a';
+                    card.style.borderWidth = '1px';
+                    card.style.boxShadow = 'none';
+                }
+            }
+
+            // Обновляем содержимое блока деталей
+            const badge = document.getElementById('fd-badge');
+            badge.textContent = item.badge;
+            badge.style.backgroundColor = item.color + '30';
+            badge.style.color = '#ffffff';
+
+            document.getElementById('fd-title').textContent = item.title;
+            document.getElementById('fd-desc').textContent = item.desc;
+            document.getElementById('fd-example').textContent = item.example;
+            document.getElementById('fd-gov-failure').textContent = item.govFailure;
+        }
+
+        // Общие настройки Chart.js для тёмной темы Neon Grey
+        Chart.defaults.color = '#94a3b8';
+        Chart.defaults.font.family = "'Inter', sans-serif";
+
+        // =========================================================================
+        // 3. ГРАФИК 1 (ВКЛАДКА 2): МОРАЛЬНЫЙ РИСК И VBID
+        // =========================================================================
+        const c1Scenarios = {
+            0: {
+                classicHigh: 100,
+                classicLow: 100,
+                vbidHigh: 100,
+                vbidLow: 100,
+                saving: '0 млн ₸',
+                insight: 'При нулевом соплатеже (0%) обеспечен максимальный охват базовой терапией (100%), но наблюдается максимальный моральный риск в сегменте малоценных услуг (100% от потенциала избыточных назначений). Попробуйте повысить ставку до 25% или 50%.'
+            },
+            10: {
+                classicHigh: 93,
+                classicLow: 82,
+                vbidHigh: 100,
+                vbidLow: 82,
+                saving: '140 млн ₸',
+                insight: 'Небольшой соплатёж 10% уже снижает приверженность хронических больных на 7 п.п. (до 93%). VBID удерживает 0% на жизненно важные лекарства (охват 100%), отсекая только 18% малоценных процедур.'
+            },
+            25: {
+                classicHigh: 78,
+                classicLow: 58,
+                vbidHigh: 100,
+                vbidLow: 58,
+                saving: '380 млн ₸',
+                insight: 'Классический соплатёж 25% сокращает избыточные назначения на 42%, но ценой падения охвата базовой терапией до 78% (рост будущих госпитализаций по инфарктам и инсультам). VBID сохраняет 100% охвата ценной помощи!'
+            },
+            50: {
+                classicHigh: 56,
+                classicLow: 32,
+                vbidHigh: 100,
+                vbidLow: 32,
+                saving: '620 млн ₸',
+                insight: 'Жёсткий соплатёж 50% разрушает финансовую защиту: почти половина (44%) пациентов отказывается от необходимой терапии. При VBID высокая ставка применяется только к малоценным услугам, экономя 620 млн ₸ без ущерба для здоровья.'
+            }
+        };
+
+        function initChart1() {
+            const ctx = document.getElementById('chart1Canvas').getContext('2d');
+            chart1Instance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: [
+                        'Высокоценная терапия (Диабет, ГБ)',
+                        'Малоценные процедуры (Избыточный спрос)'
+                    ],
+                    datasets: [
+                        {
+                            label: 'Классический единый соплатёж (%)',
+                            data: [100, 100],
+                            backgroundColor: ['rgba(255, 77, 109, 0.8)', 'rgba(245, 158, 11, 0.8)'],
+                            borderColor: ['#ff4d6d', '#f59e0b'],
+                            borderWidth: 1.5,
+                            borderRadius: 8
+                        },
+                        {
+                            label: 'Дизайн VBID (0% на ценное / ставка на лишнее)',
+                            data: [100, 100],
+                            backgroundColor: ['rgba(16, 185, 129, 0.85)', 'rgba(6, 182, 212, 0.85)'],
+                            borderColor: ['#10b981', '#06b6d4'],
+                            borderWidth: 1.5,
+                            borderRadius: 8
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: { color: '#e2e8f0', usePointStyle: true, padding: 16 }
+                        },
+                        tooltip: {
+                            backgroundColor: '#1a1d24',
+                            borderColor: '#2a2f3a',
+                            borderWidth: 1,
+                            titleColor: '#ffffff',
+                            bodyColor: '#cbd5e1',
+                            callbacks: {
+                                label: function(context) {
+                                    return context.dataset.label + ': ' + context.parsed.y + '% от базового объёма';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 115,
+                            grid: { color: 'rgba(255, 255, 255, 0.06)' },
+                            ticks: {
+                                color: '#94a3b8',
+                                callback: value => value + '%'
+                            },
+                            title: {
+                                display: true,
+                                text: 'Объём потребления услуг (% от уровня без барьеров)',
+                                color: '#94a3b8'
+                            }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: '#e2e8f0', font: { weight: '600' } }
+                        }
+                    }
+                }
+            });
+        }
+
+        function updateChart1(rate) {
+            const data = c1Scenarios[rate];
+            if (!data) return;
+
+            // Обновляем кнопки
+            document.querySelectorAll('.c1-btn').forEach(btn => {
+                btn.classList.remove('bg-neonBlue', 'text-white');
+                btn.classList.add('text-slate-400');
+            });
+            const activeBtn = document.getElementById('c1-btn-' + rate);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-slate-400');
+                activeBtn.classList.add('bg-neonBlue', 'text-white');
+            }
+
+            // Обновляем текст метрик
+            document.getElementById('c1-rate-label').textContent = rate + '%';
+            document.getElementById('c1-classic-high').textContent = data.classicHigh + '%';
+            document.getElementById('c1-vbid-high').textContent = data.vbidHigh + '%';
+            document.getElementById('c1-classic-low').textContent = data.classicLow + '%';
+            document.getElementById('c1-net-saving').textContent = data.saving;
+            document.getElementById('c1-insight').textContent = data.insight;
+
+            // Обновляем данные графика
+            if (chart1Instance) {
+                chart1Instance.data.datasets[0].data = [data.classicHigh, data.classicLow];
+                chart1Instance.data.datasets[1].data = [data.vbidHigh, data.vbidLow];
+                chart1Instance.update();
+            }
+        }
+
+        // =========================================================================
+        // 4. ГРАФИК 2 (ВКЛАДКА 3): WHO / WORLD BANK UHC REPORT 2025
+        // =========================================================================
+        function initChart2() {
+            const ctx = document.getElementById('chart2Canvas').getContext('2d');
+            chart2Instance = new Chart(ctx, {
+                type: 'line',
+                data: getChart2Config('trend').data,
+                options: getChart2Config('trend').options
+            });
+        }
+
+        function getChart2Config(mode) {
+            if (mode === 'trend') {
+                return {
+                    type: 'line',
+                    data: {
+                        labels: ['2000', '2005', '2010', '2015', '2019', '2022/23', '2030 (Прогноз)'],
+                        datasets: [
+                            {
+                                label: 'Индекс охвата услугами UHC SCI (SDG 3.8.1, баллы)',
+                                data: [54, 58, 63, 68, 70, 71, 74],
+                                borderColor: '#10b981',
+                                backgroundColor: 'rgba(16, 185, 129, 0.15)',
+                                tension: 0.3,
+                                fill: true,
+                                pointRadius: 5,
+                                borderWidth: 2.5
+                            },
+                            {
+                                label: 'Доля населения с финансовым бременем (SDG 3.8.2, %)',
+                                data: [34, 32, 30, 28, 27, 26, 24],
+                                borderColor: '#ff4d6d',
+                                backgroundColor: 'rgba(255, 77, 109, 0.12)',
+                                tension: 0.3,
+                                fill: true,
+                                pointRadius: 5,
+                                borderWidth: 2.5
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { position: 'top', labels: { color: '#e2e8f0', usePointStyle: true } },
+                            tooltip: {
+                                backgroundColor: '#1a1d24',
+                                borderColor: '#2a2f3a',
+                                borderWidth: 1
+                            }
+                        },
+                        scales: {
+                            y: {
+                                min: 15,
+                                max: 85,
+                                grid: { color: 'rgba(255, 255, 255, 0.06)' },
+                                ticks: { color: '#94a3b8' }
+                            },
+                            x: {
+                                grid: { color: 'rgba(255, 255, 255, 0.04)' },
+                                ticks: { color: '#e2e8f0' }
+                            }
+                        }
+                    }
+                };
+            } else if (mode === 'quintiles') {
+                return {
+                    type: 'bar',
+                    data: {
+                        labels: ['Q1 (Беднейшие 20%)', 'Q2', 'Q3', 'Q4', 'Q5 (Богатейшие 20%)'],
+                        datasets: [
+                            {
+                                label: '2000 год (% домохозяйств с финансовым бременем)',
+                                data: [64, 41, 29, 21, 15],
+                                backgroundColor: 'rgba(59, 130, 246, 0.75)',
+                                borderColor: '#3b82f6',
+                                borderWidth: 1.5,
+                                borderRadius: 6
+                            },
+                            {
+                                label: '2022 год (% домохозяйств с финансовым бременем)',
+                                data: [76, 26, 15, 9, 4],
+                                backgroundColor: 'rgba(255, 77, 109, 0.85)',
+                                borderColor: '#ff4d6d',
+                                borderWidth: 1.5,
+                                borderRadius: 6
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { position: 'top', labels: { color: '#e2e8f0', usePointStyle: true } },
+                            tooltip: {
+                                backgroundColor: '#1a1d24',
+                                borderColor: '#2a2f3a',
+                                borderWidth: 1
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                max: 90,
+                                grid: { color: 'rgba(255, 255, 255, 0.06)' },
+                                ticks: { color: '#94a3b8', callback: v => v + '%' }
+                            },
+                            x: {
+                                grid: { display: false },
+                                ticks: { color: '#e2e8f0' }
+                            }
+                        }
+                    }
+                };
+            } else {
+                return {
+                    type: 'bar',
+                    data: {
+                        labels: ['В среднем по миру (Все квинтили)', 'Беднейший квинтиль (Q1)'],
+                        datasets: [
+                            {
+                                label: 'Амбулаторные лекарства (%)',
+                                data: [56.0, 60.3],
+                                backgroundColor: 'rgba(245, 158, 11, 0.85)',
+                                borderRadius: 6
+                            },
+                            {
+                                label: 'Амбулаторные приёмы и диагностика (%)',
+                                data: [27.0, 25.2],
+                                backgroundColor: 'rgba(6, 182, 212, 0.85)',
+                                borderRadius: 6
+                            },
+                            {
+                                label: 'Стационарная помощь (%)',
+                                data: [17.0, 14.5],
+                                backgroundColor: 'rgba(255, 77, 109, 0.85)',
+                                borderRadius: 6
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        indexAxis: 'y',
+                        plugins: {
+                            legend: { position: 'top', labels: { color: '#e2e8f0', usePointStyle: true } },
+                            tooltip: {
+                                backgroundColor: '#1a1d24',
+                                borderColor: '#2a2f3a',
+                                borderWidth: 1
+                            }
+                        },
+                        scales: {
+                            x: {
+                                stacked: true,
+                                max: 100,
+                                grid: { color: 'rgba(255, 255, 255, 0.06)' },
+                                ticks: { color: '#94a3b8', callback: v => v + '%' }
+                            },
+                            y: {
+                                stacked: true,
+                                grid: { display: false },
+                                ticks: { color: '#e2e8f0', font: { weight: '600' } }
+                            }
+                        }
+                    }
+                };
+            }
+        }
+
+        function updateChart2(mode) {
+            document.querySelectorAll('.c2-btn').forEach(btn => {
+                btn.classList.remove('bg-neonEmerald', 'text-neonBg');
+                btn.classList.add('text-slate-400');
+            });
+            const activeBtn = document.getElementById('c2-btn-' + mode);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-slate-400');
+                activeBtn.classList.add('bg-neonEmerald', 'text-neonBg');
+            }
+
+            const titleEl = document.getElementById('c2-panel-title');
+            const textEl = document.getElementById('c2-panel-text');
+            const highEl = document.getElementById('c2-panel-highlight');
+
+            if (mode === 'trend') {
+                titleEl.textContent = 'Траектория 2000–2030: прогресс в услугах при стагнации финансовой защиты';
+                textEl.innerHTML = 'С 2000 по 2023 год индекс охвата услугами UHC SCI <span class="text-[11px] text-slate-400">(Service Coverage Index — индекс охвата базовыми медуслугами)</span> вырос на 17 пунктов (с 54 до 71), однако доля населения, сталкивающегося с финансовым бременем при оплате медицины (SDG 3.8.2 <span class="text-[11px] text-slate-400">(индикатор финансовой защиты ЦУР)</span>), снижалась крайне медленно — с 34% в 2000 г. до 26% в 2022 г. При сохранении текущих темпов к 2030 году индекс SCI достигнет лишь 74 баллов.';
+                highEl.innerHTML = '<span class="font-bold text-neonCoral">Ключевой парадокс:</span> Расширение доступа к диагностике и лечению без включения амбулаторных лекарств в пакет страхования перекладывает счета на карман пациента.';
+            } else if (mode === 'quintiles') {
+                titleEl.textContent = 'Поляризация неравенства: рост финансового бремени в беднейшем квинтиле Q1';
+                textEl.innerHTML = 'Согласно отчёту WHO / World Bank 2025, в средних и богатых слоях населения (Q2–Q5 <span class="text-[11px] text-slate-400">(квинтили с 2-го по 5-й по уровню дохода)</span>) доля домохозяйств с финансовым бременем существенно снизилась. Однако в беднейшем квинтиле Q1 <span class="text-[11px] text-slate-400">(нижние 20% по доходу)</span> доля пострадавших выросла с 64% в 2000 г. до 76% в 2022 г.';
+                highEl.innerHTML = '<span class="font-bold text-neonAmber">Причина по методологии SPL <span class="text-[11px] text-slate-400 font-normal">(Societal Poverty Line — черта общественной бедности)</span>:</span> Рост черты общественной бедности вместе с развитием экономики и отсутствие целевого освобождения бедняков от соплатежей за лекарства.';
+            } else {
+                titleEl.textContent = 'Структура прямых расходов (OOP): доминирование лекарств (56%–60,3%)';
+                textEl.innerHTML = 'Вопреки стереотипу о том, что семьи разоряются только из-за редких дорогих операций, главная причина обедняющих расходов — регулярная покупка амбулаторных лекарств при хронических заболеваниях (56% в среднем и 60,3% в беднейшем квинтиле Q1 <span class="text-[11px] text-slate-400">(нижние 20% населения по доходу)</span>).';
+                highEl.innerHTML = '<span class="font-bold text-neonEmerald">Управленческий вывод:</span> Включение базовых лекарств для лечения гипертонии, диабета и астмы в гарантированный пакет даёт максимальный эффект финансовой защиты.';
+            }
+
+            if (chart2Instance) {
+                chart2Instance.destroy();
+            }
+            const ctx = document.getElementById('chart2Canvas').getContext('2d');
+            const cfg = getChart2Config(mode);
+            chart2Instance = new Chart(ctx, {
+                type: cfg.type,
+                data: cfg.data,
+                options: cfg.options
+            });
+        }
+
+        // =========================================================================
+        // 5. ВКЛАДКА 4: ФИЛЬТР ТАБЛИЦЫ ОПЛАТЫ И ГРАФИК 3 (SID)
+        // =========================================================================
+        function filterPaymentTable(riskLevel) {
+            document.querySelectorAll('.pt-btn').forEach(btn => {
+                btn.classList.remove('bg-neonBlue', 'text-white');
+                btn.classList.add('text-slate-400');
+            });
+            const activeBtn = document.getElementById('pt-' + riskLevel);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-slate-400');
+                activeBtn.classList.add('bg-neonBlue', 'text-white');
+            }
+
+            const rows = document.querySelectorAll('#payment-table tbody tr');
+            rows.forEach(row => {
+                if (riskLevel === 'all' || row.getAttribute('data-risk') === riskLevel) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+
+        const c3DataSets = {
+            classic: {
+                clinical: [100, 102, 104, 105, 106],
+                actual: [100, 103, 106, 108, 110],
+                caption: '<span class="font-bold text-neonBlue">Классический рынок:</span> При снижении тарифа или росте конкуренции объём услуг растёт умеренно (с 100 до 110 ед.) за счёт ценовой эластичности информированных пациентов. Разрыв с клинической потребностью минимален.'
+            },
+            sid: {
+                clinical: [100, 102, 104, 105, 106],
+                actual: [100, 114, 129, 145, 162],
+                caption: '<span class="font-bold text-neonCoral">Модель SID (Целевой доход):</span> Когда плательщик урезает тарифы на 20–30% в системе Fee-for-service, врачи компенсируют потерю дохода назначением дополнительных диагностических тестов и повторных визитов (рост до 162 ед. при клинической норме 106 ед.).'
+            },
+            audit: {
+                clinical: [100, 102, 104, 105, 106],
+                actual: [100, 104, 107, 109, 111],
+                caption: '<span class="font-bold text-neonEmerald">Смешанный контракт + Клинический аудит:</span> Переход на подушевую базу с предварительной авторизацией дорогостоящих процедур и статистическим мониторингом отклонений возвращает объём назначений в клинически обоснованный коридор.'
+            }
+        };
+
+        function initChart3() {
+            const ctx = document.getElementById('chart3Canvas').getContext('2d');
+            chart3Instance = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Базовый тариф (100%)', 'Тариф −5%', 'Тариф −10%', 'Тариф −15%', 'Тариф −20%'],
+                    datasets: [
+                        {
+                            label: 'Клинически обоснованная потребность (Контрфактический сценарий)',
+                            data: c3DataSets.classic.clinical,
+                            borderColor: '#10b981',
+                            borderDash: [6, 6],
+                            backgroundColor: 'transparent',
+                            tension: 0.25,
+                            pointRadius: 4,
+                            borderWidth: 2
+                        },
+                        {
+                            label: 'Фактический объём назначенных услуг (Индекс)',
+                            data: c3DataSets.classic.actual,
+                            borderColor: '#3b82f6',
+                            backgroundColor: 'rgba(59, 130, 246, 0.16)',
+                            fill: true,
+                            tension: 0.3,
+                            pointRadius: 5,
+                            borderWidth: 2.5
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'top', labels: { color: '#e2e8f0', usePointStyle: true } },
+                        tooltip: {
+                            backgroundColor: '#1a1d24',
+                            borderColor: '#2a2f3a',
+                            borderWidth: 1
+                        }
+                    },
+                    scales: {
+                        y: {
+                            min: 90,
+                            max: 175,
+                            grid: { color: 'rgba(255, 255, 255, 0.06)' },
+                            ticks: { color: '#94a3b8' },
+                            title: { display: true, text: 'Индекс объёма услуг (база = 100)', color: '#94a3b8' }
+                        },
+                        x: {
+                            grid: { color: 'rgba(255, 255, 255, 0.04)' },
+                            ticks: { color: '#e2e8f0' }
+                        }
+                    }
+                }
+            });
+        }
+
+        function updateChart3(mode) {
+            document.querySelectorAll('.c3-btn').forEach(btn => {
+                btn.classList.remove('bg-neonBlue', 'text-white');
+                btn.classList.add('text-slate-400');
+            });
+            const activeBtn = document.getElementById('c3-btn-' + mode);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-slate-400');
+                activeBtn.classList.add('bg-neonBlue', 'text-white');
+            }
+
+            const ds = c3DataSets[mode];
+            if (!ds) return;
+            document.getElementById('c3-caption').innerHTML = ds.caption;
+
+            if (chart3Instance) {
+                chart3Instance.data.datasets[0].data = ds.clinical;
+                chart3Instance.data.datasets[1].data = ds.actual;
+                chart3Instance.data.datasets[1].borderColor = mode === 'sid' ? '#ff4d6d' : (mode === 'audit' ? '#06b6d4' : '#3b82f6');
+                chart3Instance.data.datasets[1].backgroundColor = mode === 'sid' ? 'rgba(255, 77, 109, 0.16)' : (mode === 'audit' ? 'rgba(6, 182, 212, 0.16)' : 'rgba(59, 130, 246, 0.16)');
+                chart3Instance.update();
+            }
+        }
+
+        // =========================================================================
+        // 6. ГРАФИК 4 (ВКЛАДКА 5): КЕЙС ПОЛИКЛИНИКИ НА 50 000 ПРИКРЕПЛЁННЫХ
+        // =========================================================================
+        const c4Scenarios = {
+            low: {
+                name: 'Низкий риск (−15% обращаемости)',
+                revenue: [460, 500, 505],
+                cost: [425, 430, 445],
+                ffsProfit: '+35 млн ₸',
+                ffsQaly: 'Индекс ценности: 60/100',
+                capProfit: '+70 млн ₸',
+                capQaly: 'Индекс ценности: 72/100',
+                mixProfit: '+60 млн ₸',
+                mixQaly: 'Индекс ценности: 90/100',
+                insight: 'При низком эпидемиологическом риске чистый Capitation приносит клинике сверхприбыль (+70 млн ₸), но стимулирует пассивность. Смешанный контракт удерживает фокус на плановой вакцинации и скрининге.'
+            },
+            base: {
+                name: 'Базовый сценарий (100% нагрузка)',
+                revenue: [540, 500, 528],
+                cost: [495, 480, 490],
+                ffsProfit: '+45 млн ₸',
+                ffsQaly: 'Индекс ценности: 62/100',
+                capProfit: '+20 млн ₸',
+                capQaly: 'Индекс ценности: 74/100',
+                mixProfit: '+38 млн ₸',
+                mixQaly: 'Индекс ценности: 91/100',
+                insight: 'В базовом сценарии смешанный контракт обеспечивает устойчивую маржу поликлиники (+38 млн ₸) при наивысшем клиническом результате (91/100) за счёт целевого поощрения вакцинации и контроля артериальной гипертензии.'
+            },
+            high: {
+                name: 'Высокий риск (+25% вспышка ОРВИ/осложнений)',
+                revenue: [675, 500, 565],
+                cost: [615, 575, 550],
+                ffsProfit: '+60 млн ₸',
+                ffsQaly: 'Индекс ценности: 58/100',
+                capProfit: '−75 млн ₸ (Убыток!)',
+                capQaly: 'Индекс ценности: 65/100',
+                mixProfit: '+15 млн ₸',
+                mixQaly: 'Индекс ценности: 88/100',
+                insight: 'Стресс-тест: при вспышке заболеваемости чистый Capitation загоняет поликлинику в глубокий убыток (−75 млн ₸), провоцируя сброс пациентов в стационары. Смешанный контракт с FFS-компонентом на вакцинацию и риск-коррекцией сохраняет безубыточность (+15 млн ₸).'
+            }
+        };
+
+        function initChart4() {
+            const ctx = document.getElementById('chart4Canvas').getContext('2d');
+            chart4Instance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: [
+                        '1. Чистый Fee-for-service',
+                        '2. Чистый Capitation',
+                        '3. Смешанный контракт (База + FFS + P4P)'
+                    ],
+                    datasets: [
+                        {
+                            label: 'Выручка поликлиники (млн ₸)',
+                            data: c4Scenarios.base.revenue,
+                            backgroundColor: 'rgba(16, 185, 129, 0.82)',
+                            borderColor: '#10b981',
+                            borderWidth: 1.5,
+                            borderRadius: 8
+                        },
+                        {
+                            label: 'Экономическая себестоимость (млн ₸)',
+                            data: c4Scenarios.base.cost,
+                            backgroundColor: 'rgba(59, 130, 246, 0.82)',
+                            borderColor: '#3b82f6',
+                            borderWidth: 1.5,
+                            borderRadius: 8
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'top', labels: { color: '#e2e8f0', usePointStyle: true } },
+                        tooltip: {
+                            backgroundColor: '#1a1d24',
+                            borderColor: '#2a2f3a',
+                            borderWidth: 1,
+                            callbacks: {
+                                label: function(context) {
+                                    return context.dataset.label + ': ' + context.parsed.y + ' млн ₸';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 750,
+                            grid: { color: 'rgba(255, 255, 255, 0.06)' },
+                            ticks: { color: '#94a3b8', callback: v => v + ' млн ₸' }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: '#e2e8f0', font: { weight: '600' } }
+                        }
+                    }
+                }
+            });
+        }
+
+        function updateChart4(scenario) {
+            document.querySelectorAll('.c4-btn').forEach(btn => {
+                btn.classList.remove('bg-neonEmerald', 'text-neonBg');
+                btn.classList.add('text-slate-400');
+            });
+            const activeBtn = document.getElementById('c4-btn-' + scenario);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-slate-400');
+                activeBtn.classList.add('bg-neonEmerald', 'text-neonBg');
+            }
+
+            const data = c4Scenarios[scenario];
+            if (!data) return;
+
+            document.getElementById('c4-scenario-name').textContent = data.name;
+            document.getElementById('c4-ffs-profit').textContent = data.ffsProfit;
+            document.getElementById('c4-ffs-qaly').textContent = data.ffsQaly;
+            document.getElementById('c4-cap-profit').textContent = data.capProfit;
+            document.getElementById('c4-cap-qaly').textContent = data.capQaly;
+            document.getElementById('c4-mix-profit').textContent = data.mixProfit;
+            document.getElementById('c4-mix-qaly').textContent = data.mixQaly;
+            document.getElementById('c4-insight').textContent = data.insight;
+
+            // Подсветка убытка красным при стресс-сценарии
+            const capProfitEl = document.getElementById('c4-cap-profit');
+            if (scenario === 'high') {
+                capProfitEl.classList.remove('text-white');
+                capProfitEl.classList.add('text-neonCoral');
+            } else {
+                capProfitEl.classList.remove('text-neonCoral');
+                capProfitEl.classList.add('text-white');
+            }
+
+            if (chart4Instance) {
+                chart4Instance.data.datasets[0].data = data.revenue;
+                chart4Instance.data.datasets[1].data = data.cost;
+                chart4Instance.update();
+            }
+        }
+
+        // Гарантированный адаптивный ресайз активного графика при изменении размера окна
+        window.addEventListener('resize', () => {
+            if (chart1Instance && document.getElementById('tab2').classList.contains('active')) {
+                chart1Instance.resize();
+            }
+            if (chart2Instance && document.getElementById('tab3').classList.contains('active')) {
+                chart2Instance.resize();
+            }
+            if (chart3Instance && document.getElementById('tab4').classList.contains('active')) {
+                chart3Instance.resize();
+            }
+            if (chart4Instance && document.getElementById('tab5').classList.contains('active')) {
+                chart4Instance.resize();
+            }
+        });
+
+        // =========================================================================
+        // 7. СЛОВАРЬ АББРЕВИАТУР И ТЕРМИНОВ (ВКЛАДКА 6)
+        // =========================================================================
+        const glossaryItems = [
+            { abbr: 'UHC', cat: 'uhc', catLabel: 'UHC и фин. защита', full: 'Universal Health Coverage — Всеобщий охват услугами здравоохранения', desc: 'Принцип, при котором все люди получают необходимые качественные медицинские услуги без финансовых трудностей при их оплате.' },
+            { abbr: 'SCI (SDG 3.8.1)', cat: 'uhc', catLabel: 'UHC и фин. защита', full: 'Service Coverage Index — Индекс охвата базовыми услугами (ЦУР 3.8.1)', desc: 'Сводный индикатор ООН/ВОЗ (от 0 до 100 баллов), измеряющий доступность репродуктивного здоровья, борьбы с инфекциями, НИЗ и базового потенциала систем.' },
+            { abbr: 'SDG 3.8.2', cat: 'uhc', catLabel: 'UHC и фин. защита', full: 'Sustainable Development Goal Indicator 3.8.2 — Индикатор финансовой защиты', desc: 'Доля населения с большими или обедняющими расходами на здоровье из кармана (>40% дискреционного бюджета сверх черты SPL по методологии 2025 г.).' },
+            { abbr: 'OOP', cat: 'uhc', catLabel: 'UHC и фин. защита', full: 'Out-of-Pocket Payments — Прямые платежи из кармана пациента', desc: 'Все официальные и неформальные расходы домохозяйств на лекарства, приёмы и диагностику в момент получения помощи, не возмещаемые страховкой.' },
+            { abbr: 'SPL', cat: 'uhc', catLabel: 'UHC и фин. защита', full: 'Societal Poverty Line — Черта общественной бедности', desc: 'Динамический порог бедности Всемирного банка, учитывающий уровень развития страны; используется с 2025 г. для расчёта дискреционного бюджета в SDG 3.8.2.' },
+            { abbr: 'Q1–Q5', cat: 'uhc', catLabel: 'UHC и фин. защита', full: 'Income Quintiles 1 to 5 — Квинтили распределения доходов', desc: 'Деление населения на 5 равных групп по уровню благосостояния: от Q1 (беднейшие 20% населения) до Q5 (богатейшие 20%).' },
+            { abbr: 'WHO', cat: 'uhc', catLabel: 'UHC и фин. защита', full: 'World Health Organization — Всемирная организация здравоохранения (ВОЗ)', desc: 'Специализированное учреждение ООН, публикующее совместно со Всемирным банком глобальные отчёты мониторинга UHC.' },
+            { abbr: 'FFS', cat: 'payment', catLabel: 'Оплата и контракты', full: 'Fee-for-Service — Гонорарная оплата за каждую оказанную услугу', desc: 'Ретроспективный метод оплаты клиники по прейскуранту за каждый визит, анализ или процедуру; стимулирует объём, но создаёт риск SID.' },
+            { abbr: 'Capitation', cat: 'payment', catLabel: 'Оплата и контракты', full: 'Подушевое финансирование (оплата за прикреплённого)', desc: 'Фиксированная сумма за каждого прикреплённого жителя в год; поощряет профилактику, но без риск-коррекции вызывает отбор удобных пациентов.' },
+            { abbr: 'DRG / HRG', cat: 'payment', catLabel: 'Оплата и контракты', full: 'Diagnosis-Related Groups / Healthcare Resource Groups', desc: 'Клинико-статистические группы пролеченных случаев в стационаре с фиксированным тарифом за законченный эпизод госпитализации.' },
+            { abbr: 'КЗГ', cat: 'payment', catLabel: 'Оплата и контракты', full: 'Клинико-затратные группы', desc: 'Адаптированный аналог DRG, применяемый для оплаты стационарной помощи по пролеченным случаям с учётом тяжести и сложности лечения.' },
+            { abbr: 'Per diem', cat: 'payment', catLabel: 'Оплата и контракты', full: 'Оплата за койко-день в стационаре', desc: 'Возмещение расходов больницы за каждый день пребывания пациента; стимулирует удлинение сроков госпитализации.' },
+            { abbr: 'P4P', cat: 'payment', catLabel: 'Оплата и контракты', full: 'Pay-for-Performance — Оплата за результат / качество', desc: 'Финансовые бонусы или штрафы поставщикам за достижение целевых клинических показателей (контроль АД, скрининг, охват вакцинацией).' },
+            { abbr: 'QOF', cat: 'payment', catLabel: 'Оплата и контракты', full: 'Quality and Outcomes Framework — Система оценки качества ПМСП (Великобритания)', desc: 'Крупнейшая программа P4P в первичном звене NHS Англии, связывающая до четверти дохода врачей общей практики с выполнением клинических индикаторов.' },
+            { abbr: 'HRRP', cat: 'payment', catLabel: 'Оплата и контракты', full: 'Hospital Readmissions Reduction Program — Программа снижения повторных госпитализаций', desc: 'Механизм финансового штрафования больниц (США) за избыточные повторные госпитализации пациентов в течение 30 дней после выписки.' },
+            { abbr: 'KPI', cat: 'payment', catLabel: 'Оплата и контракты', full: 'Key Performance Indicators — Ключевые показатели эффективности', desc: 'Измеримые клинические и организационные индикаторы, привязанные к стимулирующей части контракта медицинской организации.' },
+            { abbr: 'SID', cat: 'insurance', catLabel: 'Страхование и аналитика', full: 'Supplier-Induced Demand — Спрос, индуцированный поставщиком', desc: 'Ситуация, когда врач использует асимметрию информации и назначает пациенту больше процедур, чем выбрал бы полностью информированный пациент.' },
+            { abbr: 'VBID', cat: 'insurance', catLabel: 'Страхование и аналитика', full: 'Value-Based Insurance Design — Ценностно-ориентированное страхование', desc: 'Дизайн соплатежей, при котором жизненно важные лекарства и профилактика имеют нулевой барьер (0 ₸), а малоценные услуги — высокий соплатёж.' },
+            { abbr: 'QALY', cat: 'insurance', catLabel: 'Страхование и аналитика', full: 'Quality-Adjusted Life Year — Год жизни с поправкой на качество', desc: 'Универсальная метрика ценности в экономике здравоохранения: 1 год жизни в идеальном здоровье = 1.0 QALY.' },
+            { abbr: 'ΔE', cat: 'insurance', catLabel: 'Страхование и аналитика', full: 'Incremental Effectiveness — Прирост клинической эффективности', desc: 'Разница в клиническом результате или здоровье (например, в QALY или снижении летальности) между новым вмешательством и базовой практикой.' },
+            { abbr: 'ΔC', cat: 'insurance', catLabel: 'Страхование и аналитика', full: 'Incremental Cost — Прирост экономических издержек', desc: 'Разница в полной экономической себестоимости ресурсов между сравниваемыми медицинскими технологиями или режимами лечения.' },
+            { abbr: 'CQC', cat: 'insurance', catLabel: 'Страхование и аналитика', full: 'Care Quality Commission — Комиссия по качеству медицинской помощи (Англия)', desc: 'Независимый государственный регулятор и инспекция в Англии, контролирующий безопасность и качество клиник и домов престарелых.' },
+            { abbr: 'GP', cat: 'insurance', catLabel: 'Страхование и аналитика', full: 'General Practitioner — Врач общей практики (семейный врач)', desc: 'Ключевое звено первичной помощи в модели NHS, выполняющее роль «привратника» (gatekeeper) при направлении к узким специалистам.' },
+            { abbr: 'Case mix', cat: 'insurance', catLabel: 'Страхование и аналитика', full: 'Структура и тяжесть состава пациентов клиники', desc: 'Показатель клинической сложности и коморбидности контингента, необходимый для справедливой риск-коррекции тарифов и показателей смертности.' },
+            { abbr: 'ГОБМП', cat: 'kz', catLabel: 'Система РК и клиника', full: 'Гарантированный объём бесплатной медицинской помощи', desc: 'Базовый пакет медицинских услуг в Республике Казахстан, финансируемый за счёт средств республиканского бюджета для всех граждан.' },
+            { abbr: 'ОСМС', cat: 'kz', catLabel: 'Система РК и клиника', full: 'Обязательное социальное медицинское страхование', desc: 'Система солидарной финансовой защиты в РК, обеспечивающая застрахованным гражданам расширенный пакет консультаций, диагностики и стационара.' },
+            { abbr: 'ФСМС', cat: 'kz', catLabel: 'Система РК и клиника', full: 'Фонд социального медицинского страхования', desc: 'Единый стратегический закупщик медицинских услуг в рамках ГОБМП и ОСМС в Республике Казахстан.' },
+            { abbr: 'ПМСП', cat: 'kz', catLabel: 'Система РК и клиника', full: 'Первичная медико-санитарная помощь', desc: 'Первый уровень контакта населения с системой здравоохранения (поликлиники, центры семейного здоровья, врачебные амбулатории).' },
+            { abbr: 'АЛО', cat: 'kz', catLabel: 'Система РК и клиника', full: 'Амбулаторное лекарственное обеспечение', desc: 'Программа бесплатного или льготного обеспечения лекарственными средствами пациентов на амбулаторном уровне при хронических заболеваниях.' },
+            { abbr: 'АД / ГБ', cat: 'kz', catLabel: 'Система РК и клиника', full: 'Артериальное давление / Гипертоническая болезнь', desc: 'Ключевой управляемый фактор сердечно-сосудистого риска, используемый в индикаторах качества P4P для оценки работы поликлиник.' },
+            { abbr: 'ХОБЛ', cat: 'kz', catLabel: 'Система РК и клиника', full: 'Хроническая обструктивная болезнь лёгких', desc: 'Прогрессирующее заболевание дыхательных путей, тесно связанное с курением и загрязнением воздуха; пример высоких отсроченных медзатрат.' },
+            { abbr: 'ОРВИ', cat: 'kz', catLabel: 'Система РК и клиника', full: 'Острая респираторная вирусная инфекция', desc: 'Массовые сезонные инфекции, создающие пиковую нагрузку на первичное звено и используемые в стресс-тестах устойчивости контрактов.' }
+        ];
+
+        let currentGlossaryCat = 'all';
+
+        function setGlossaryCat(cat) {
+            currentGlossaryCat = cat;
+            document.querySelectorAll('.gcat-btn').forEach(btn => {
+                btn.classList.remove('bg-neonBlue', 'text-white');
+                btn.classList.add('text-slate-400');
+            });
+            const active = document.getElementById('gcat-' + cat);
+            if (active) {
+                active.classList.remove('text-slate-400');
+                active.classList.add('bg-neonBlue', 'text-white');
+            }
+            renderGlossary();
+        }
+
+        function renderGlossary() {
+            const grid = document.getElementById('glossary-grid');
+            if (!grid) return;
+            const query = (document.getElementById('glossary-search')?.value || '').trim().toLowerCase();
+
+            const filtered = glossaryItems.filter(item => {
+                const matchCat = currentGlossaryCat === 'all' || item.cat === currentGlossaryCat;
+                const matchText = !query ||
+                    item.abbr.toLowerCase().includes(query) ||
+                    item.full.toLowerCase().includes(query) ||
+                    item.desc.toLowerCase().includes(query);
+                return matchCat && matchText;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-8 text-xs sm:text-sm text-slate-400 bg-neonBg border border-neonBorder rounded-xl">По вашему запросу термины не найдены. Попробуйте изменить фильтр или поисковый запрос.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(item => `
+                <div class="bg-neonBg border border-neonBorder hover:border-neonBlue/50 rounded-xl p-4 flex flex-col justify-between transition-colors">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <span class="text-sm font-mono font-bold text-neonCyan">${item.abbr}</span>
+                            <span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-neonCard border border-neonBorder text-slate-400">${item.catLabel}</span>
+                        </div>
+                        <div class="text-xs font-semibold text-white mb-2 leading-snug">${item.full}</div>
+                        <p class="text-[11px] sm:text-xs text-slate-300 leading-relaxed">${item.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderGlossary();
+        });
+    </script>
+</body>
+</html>
