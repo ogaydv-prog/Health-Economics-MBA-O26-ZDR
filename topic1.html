@@ -104,7 +104,7 @@
             width: 100%;
         }
 
-        /* Оригинальные пропорции каждой картинки + аккуратная рамка строго по контуру без обрезки углов */
+        /* Светло-голубая рамка 3px в тон внутренней рамке карточек */
         .module-card {
             display: inline-flex;
             align-items: center;
@@ -112,11 +112,11 @@
             flex: 0 0 auto;
             text-decoration: none;
             background: #ffffff;
-            border: 2px solid #b58963;
+            border: 3px solid #7fb3e8;
             border-radius: 13px;
             padding: 0;
             line-height: 0;
-            box-shadow: 0 5px 14px rgba(139, 94, 52, 0.14);
+            box-shadow: 0 5px 14px rgba(74, 144, 217, 0.14);
             cursor: pointer;
             transition:
                 transform 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275),
@@ -124,21 +124,20 @@
                 box-shadow 0.28s ease;
         }
 
-        /* Единая чуть уменьшенная высота — ширина оригинальная у каждой карточки, углы повторены 1-в-1 */
         .module-card img {
             display: block;
             height: clamp(220px, 21vw, 295px);
             width: auto;
-            border-radius: 11px;
+            border-radius: 10px;
             transition: filter 0.28s ease;
         }
 
         .module-card:hover {
             transform: translateY(-8px) scale(1.045);
-            border-color: #9c6b3f;
+            border-color: #4a90d9;
             box-shadow:
-                0 16px 30px rgba(139, 94, 52, 0.28),
-                0 0 0 3.5px rgba(181, 137, 99, 0.32);
+                0 16px 30px rgba(74, 144, 217, 0.28),
+                0 0 0 3.5px rgba(127, 179, 232, 0.35);
             z-index: 5;
         }
 
