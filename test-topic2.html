@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Тест карточек — Тема 2 | Graduate School of Business AlmaU 2026</title>
+    <title>Тест карточек — Тема 1 (Египет) | Graduate School of Business AlmaU 2026</title>
     <style>
         * {
             box-sizing: border-box;
@@ -23,10 +23,10 @@
             position: relative;
         }
 
-        /* ==================== ШАПКА: ЛОГОТИП СЛЕВА, ТЕМА В ЦЕНТРЕ, НАЗАД СПРАВА ==================== */
+        /* ==================== ШАПКА ==================== */
         .header-container {
             width: 100%;
-            max-width: 1280px;
+            max-width: 1320px;
             display: grid;
             grid-template-columns: 160px 1fr 160px;
             align-items: center;
@@ -97,11 +97,11 @@
             box-shadow: 0 4px 12px rgba(0, 51, 141, 0.22);
         }
 
-        /* ==================== 6 КАРТОЧЕК В ОДИН РЯД ПО ЦЕНТРУ ==================== */
+        /* ==================== 7 ЕГИПЕТСКИХ КАРТОЧЕК В ОДИН РЯД ==================== */
         .cards-stage {
             flex: 1;
             width: 100%;
-            max-width: 1360px;
+            max-width: 1400px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -113,10 +113,11 @@
             flex-wrap: nowrap;
             justify-content: center;
             align-items: center;
-            gap: clamp(12px, 1.3vw, 18px);
+            gap: clamp(10px, 1.1vw, 16px);
             width: 100%;
         }
 
+        /* Рамка строго по контуру картинки, без сжатия */
         .module-card {
             display: inline-flex;
             align-items: center;
@@ -141,7 +142,7 @@
 
         .module-card img {
             display: block;
-            height: clamp(203.5px, 19.25vw, 269.5px);
+            height: clamp(190px, 17.5vw, 250px);
             width: auto;
             max-width: 100%;
             border-radius: 10.5px;
@@ -173,7 +174,7 @@
             letter-spacing: 0.3px;
         }
 
-        /* ==================== СМАРТФОН И ПЛАНШЕТ: СЕТКА 2x3 ==================== */
+        /* ==================== МОБИЛЬНЫЙ ЭКРАН ==================== */
         @media (max-width: 960px) {
             body {
                 padding: 14px 16px 10px;
@@ -207,8 +208,13 @@
                 gap: 14px;
             }
 
+            .cards-row .module-card:last-child {
+                grid-column: 1 / -1;
+                justify-self: center;
+            }
+
             .module-card img {
-                height: clamp(181.5px, 46.2vw, 231px);
+                height: clamp(175px, 44vw, 220px);
                 width: auto;
             }
         }
@@ -220,8 +226,8 @@
         <img src="gsb.png" alt="Graduate School of Business AlmaU" class="gsb-header-logo">
 
         <div class="header-title-block">
-            <h1>Тема 2. Экономические механизмы функционирования системы здравоохранения и healthcare-рынков</h1>
-            <p class="topic-subtitle">Информация, страхование, стимулы и оплата (тест карточек cards-v1)</p>
+            <h1>Тема 1. Современные подходы к экономике здравоохранения и healthcare systems</h1>
+            <p class="topic-subtitle">Ограниченность ресурсов, альтернативная стоимость, эффективность и справедливость (тест cards-v1)</p>
         </div>
 
         <a href="index.html" class="back-btn" title="Вернуться на главную страницу">← Назад</a>
@@ -229,28 +235,32 @@
 
     <main class="cards-stage">
         <div class="cards-row">
-            <a href="#" class="module-card" title="Лекция 2">
-                <img src="cards-v1/pic-lecture2.png" alt="Лекция 2">
+            <a href="#" class="module-card" title="Пре-модуль">
+                <img src="cards-v1/pic-pre-module.png" alt="Пре-модуль">
+            </a>
+
+            <a href="#" class="module-card" title="Лекция 1">
+                <img src="cards-v1/pic-lecture1.png" alt="Лекция 1">
+            </a>
+
+            <a href="#" class="module-card" title="Симулятор: Функция производства здоровья">
+                <img src="cards-v1/pic-sim-hpf.png" alt="Симулятор: Функция производства здоровья">
+            </a>
+
+            <a href="#" class="module-card" title="Симулятор: Эффективность и справедливость">
+                <img src="cards-v1/pic-sim-ef-eq.png" alt="Симулятор: Эффективность и справедливость">
+            </a>
+
+            <a href="#" class="module-card" title="Симулятор: Архитектура финансирования">
+                <img src="cards-v1/pic-sim-af.png" alt="Симулятор: Архитектура финансирования">
+            </a>
+
+            <a href="#" class="module-card" title="Отчёт ВОЗ 2023">
+                <img src="cards-v1/pic-who.png" alt="Отчёт ВОЗ 2023">
             </a>
 
             <a href="#" class="module-card" title="Материалы для чтения">
-                <img src="cards-v1/pic-reading2.png" alt="Материалы для чтения">
-            </a>
-
-            <a href="#" class="module-card" title="Симулятор: Куб всеобщего охвата (UHC)">
-                <img src="cards-v1/pic-sim-uhc.png" alt="Симулятор: Куб всеобщего охвата (UHC)">
-            </a>
-
-            <a href="#" class="module-card" title="Симулятор: Индуцированный спрос (SID)">
-                <img src="cards-v1/pic-sim-sid.png" alt="Симулятор: Индуцированный спрос (SID)">
-            </a>
-
-            <a href="#" class="module-card" title="Симулятор: Контракты и механизмы оплаты">
-                <img src="cards-v1/pic-sim-contract.png" alt="Симулятор: Контракты и механизмы оплаты">
-            </a>
-
-            <a href="#" class="module-card" title="Симулятор: Кривая Лоренца и справедливость">
-                <img src="cards-v1/pic-lorenz.png" alt="Симулятор: Кривая Лоренца и справедливость">
+                <img src="cards-v1/pic-reading1.png" alt="Материалы для чтения">
             </a>
         </div>
     </main>
