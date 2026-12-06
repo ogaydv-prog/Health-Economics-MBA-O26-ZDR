@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Тест карточек — Тема 2</title>
+    <title>Тест карточек — Тема 2 | Graduate School of Business AlmaU 2026</title>
     <style>
         * {
             box-sizing: border-box;
@@ -20,8 +20,10 @@
             align-items: center;
             min-height: 100vh;
             padding: 18px 40px 14px;
+            position: relative;
         }
 
+        /* ==================== ШАПКА: ЛОГОТИП СЛЕВА, ТЕМА В ЦЕНТРЕ, НАЗАД СПРАВА ==================== */
         .header-container {
             width: 100%;
             max-width: 1280px;
@@ -34,12 +36,16 @@
         .gsb-header-logo {
             height: 64px;
             width: auto;
+            max-width: 160px;
             object-fit: contain;
+            display: block;
             justify-self: start;
         }
 
         .header-title-block {
             justify-self: center;
+            width: fit-content;
+            max-width: 100%;
             text-align: center;
             padding-bottom: 12px;
             border-bottom: 1.5px solid #c3d1e6;
@@ -49,16 +55,27 @@
             font-size: clamp(19px, 1.65vw, 23px);
             font-weight: 700;
             color: #00338D;
+            line-height: 1.3;
+            letter-spacing: 0.3px;
+            display: inline-block;
+            transform: scaleY(1.1);
+            transform-origin: center bottom;
             margin-bottom: 6px;
         }
 
         .topic-subtitle {
             font-size: clamp(13px, 1.05vw, 15px);
+            font-weight: 400;
             color: #00338D;
+            line-height: 1.35;
+            letter-spacing: 0.2px;
         }
 
         .back-btn {
             justify-self: end;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
             padding: 6px 12px;
             border-radius: 8px;
             border: 1.5px solid #00338D;
@@ -67,8 +84,20 @@
             text-decoration: none;
             font-size: 12px;
             font-weight: 700;
+            letter-spacing: 0.2px;
+            white-space: nowrap;
+            transition: all 0.22s ease;
+            box-shadow: 0 2px 6px rgba(0, 51, 141, 0.08);
         }
 
+        .back-btn:hover {
+            background: #00338D;
+            color: #ffffff;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 51, 141, 0.22);
+        }
+
+        /* ==================== 6 КАРТОЧЕК В ОДИН РЯД ПО ЦЕНТРУ ==================== */
         .cards-stage {
             flex: 1;
             width: 100%;
@@ -99,10 +128,15 @@
             background: #ffffff;
             border: 1.5px solid #cbd5e1;
             border-radius: 12px;
+            padding: 0;
             overflow: hidden;
             line-height: 0;
             box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
-            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+            cursor: pointer;
+            transition:
+                transform 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+                border-color 0.25s ease,
+                box-shadow 0.28s ease;
         }
 
         .module-card img {
@@ -110,20 +144,73 @@
             height: clamp(203.5px, 19.25vw, 269.5px);
             width: auto;
             max-width: 100%;
+            border-radius: 10.5px;
+            transition: filter 0.28s ease;
         }
 
         .module-card:hover {
-            transform: translateY(-6px);
+            transform: translateY(-6px) scale(1.035);
             border-color: #94a3b8;
-            box-shadow: 0 12px 24px rgba(15, 23, 42, 0.15);
+            box-shadow:
+                0 12px 24px rgba(15, 23, 42, 0.15),
+                0 0 0 3px rgba(148, 163, 184, 0.22);
+            z-index: 5;
         }
 
+        .module-card:hover img {
+            filter: brightness(1.02) contrast(1.02);
+        }
+
+        /* ==================== ПОДВАЛ ==================== */
         footer {
             font-size: 11.5px;
             color: #b8c0cc;
             padding-top: 8px;
+            padding-bottom: 4px;
             text-align: center;
+            line-height: 1.35;
             width: 100%;
+            letter-spacing: 0.3px;
+        }
+
+        /* ==================== СМАРТФОН И ПЛАНШЕТ: СЕТКА 2x3 ==================== */
+        @media (max-width: 960px) {
+            body {
+                padding: 14px 16px 10px;
+            }
+
+            .header-container {
+                grid-template-columns: 1fr;
+                justify-items: center;
+                text-align: center;
+                gap: 10px;
+            }
+
+            .gsb-header-logo {
+                justify-self: center;
+                height: 54px;
+            }
+
+            h1 {
+                transform: none;
+            }
+
+            .back-btn {
+                justify-self: center;
+            }
+
+            .cards-row {
+                display: grid;
+                grid-template-columns: repeat(2, auto);
+                justify-content: center;
+                justify-items: center;
+                gap: 14px;
+            }
+
+            .module-card img {
+                height: clamp(181.5px, 46.2vw, 231px);
+                width: auto;
+            }
         }
     </style>
 </head>
@@ -133,21 +220,38 @@
         <img src="gsb.png" alt="Graduate School of Business AlmaU" class="gsb-header-logo">
 
         <div class="header-title-block">
-            <h1>Тест карточек: Тема 2. Экономические механизмы</h1>
-            <p class="topic-subtitle">Сравнение набора иллюстраций из папки cards-v1</p>
+            <h1>Тема 2. Экономические механизмы функционирования системы здравоохранения и healthcare-рынков</h1>
+            <p class="topic-subtitle">Информация, страхование, стимулы и оплата (тест карточек cards-v1)</p>
         </div>
 
-        <a href="topic2.html" class="back-btn">← К Теме 2</a>
+        <a href="index.html" class="back-btn" title="Вернуться на главную страницу">← Назад</a>
     </header>
 
     <main class="cards-stage">
         <div class="cards-row">
-            <a href="#" class="module-card"><img src="cards-v1/pic-lecture2.png" alt="Лекция 2"></a>
-            <a href="#" class="module-card"><img src="cards-v1/pic-reading2.png" alt="Материалы для чтения"></a>
-            <a href="#" class="module-card"><img src="cards-v1/pic-sim-uhc.png" alt="Симулятор UHC"></a>
-            <a href="#" class="module-card"><img src="cards-v1/pic-sim-sid.png" alt="Симулятор SID"></a>
-            <a href="#" class="module-card"><img src="cards-v1/pic-sim-contract.png" alt="Симулятор контрактов"></a>
-            <a href="#" class="module-card"><img src="cards-v1/pic-lorenz.png" alt="Кривая Лоренца"></a>
+            <a href="#" class="module-card" title="Лекция 2">
+                <img src="cards-v1/pic-lecture2.png" alt="Лекция 2">
+            </a>
+
+            <a href="#" class="module-card" title="Материалы для чтения">
+                <img src="cards-v1/pic-reading2.png" alt="Материалы для чтения">
+            </a>
+
+            <a href="#" class="module-card" title="Симулятор: Куб всеобщего охвата (UHC)">
+                <img src="cards-v1/pic-sim-uhc.png" alt="Симулятор: Куб всеобщего охвата (UHC)">
+            </a>
+
+            <a href="#" class="module-card" title="Симулятор: Индуцированный спрос (SID)">
+                <img src="cards-v1/pic-sim-sid.png" alt="Симулятор: Индуцированный спрос (SID)">
+            </a>
+
+            <a href="#" class="module-card" title="Симулятор: Контракты и механизмы оплаты">
+                <img src="cards-v1/pic-sim-contract.png" alt="Симулятор: Контракты и механизмы оплаты">
+            </a>
+
+            <a href="#" class="module-card" title="Симулятор: Кривая Лоренца и справедливость">
+                <img src="cards-v1/pic-lorenz.png" alt="Симулятор: Кривая Лоренца и справедливость">
+            </a>
         </div>
     </main>
 
