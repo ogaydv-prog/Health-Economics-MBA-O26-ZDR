@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тема 2. Экономические механизмы функционирования системы здравоохранения и healthcare-рынков | Graduate School of Business AlmaU 2026</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #333333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 18px 56px 14px;
+            position: relative;
+        }
+
+        /* ==================== ШАПКА: ЛОГОТИП СЛЕВА, ТЕМА В ЦЕНТРЕ, НАЗАД СПРАВА ==================== */
+        .header-container {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 160px 1fr 160px;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .gsb-header-logo {
+            height: 68px;
+            width: auto;
+            max-width: 160px;
+            object-fit: contain;
+            display: block;
+            justify-self: start;
+        }
+
+        /* Блок заголовка по ширине самого текста, линия строго равна ширине текста */
+        .header-title-block {
+            justify-self: center;
+            width: fit-content;
+            max-width: 100%;
+            text-align: center;
+            padding-bottom: 12px;
+            border-bottom: 1.5px solid #c3d1e6;
+        }
+
+        h1 {
+            font-size: clamp(19px, 1.7vw, 24px);
+            font-weight: 700;
+            color: #00338D;
+            line-height: 1.3;
+            letter-spacing: 0.3px;
+            display: inline-block;
+            transform: scaleY(1.12);
+            transform-origin: center bottom;
+            margin-bottom: 6px;
+        }
+
+        .topic-subtitle {
+            font-size: clamp(13px, 1.05vw, 15px);
+            font-weight: 400;
+            color: #00338D;
+            line-height: 1.35;
+            letter-spacing: 0.2px;
+        }
+
+        .back-btn {
+            justify-self: end;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 12px;
+            border-radius: 8px;
+            border: 1.5px solid #00338D;
+            background: #f5f8ff;
+            color: #00338D;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+            white-space: nowrap;
+            transition: all 0.22s ease;
+            box-shadow: 0 2px 6px rgba(0, 51, 141, 0.08);
+        }
+
+        .back-btn:hover {
+            background: #00338D;
+            color: #ffffff;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 51, 141, 0.22);
+        }
+
+        /* ==================== 6 ОДИНАКОВЫХ ИДЕАЛЬНЫХ КАРТОЧЕК В ОДИН РЯД ПО ЦЕНТРУ ==================== */
+        .cards-stage {
+            flex: 1;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 0;
+        }
+
+        .cards-row {
+            display: flex;
+            flex-wrap: nowrap;
+            justify-content: center;
+            align-items: center;
+            gap: clamp(14px, 1.5vw, 24px);
+            width: 100%;
+        }
+
+        /* Строго одинаковые пропорции и тонкая серая рамка для всех 6 карточек */
+        .module-card {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 auto;
+            height: clamp(230px, 22vw, 310px);
+            aspect-ratio: 3 / 4;
+            text-decoration: none;
+            background: #ffffff;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 0;
+            overflow: hidden;
+            line-height: 0;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.07);
+            cursor: pointer;
+            transition:
+                transform 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+                border-color 0.25s ease,
+                box-shadow 0.28s ease;
+        }
+
+        .module-card img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 10.5px;
+            transition: filter 0.28s ease;
+        }
+
+        .module-card:hover {
+            transform: translateY(-8px) scale(1.045);
+            border-color: #94a3b8;
+            box-shadow:
+                0 16px 30px rgba(15, 23, 42, 0.16),
+                0 0 0 3px rgba(148, 163, 184, 0.25);
+            z-index: 5;
+        }
+
+        .module-card:hover img {
+            filter: brightness(1.02) contrast(1.02);
+        }
+
+        /* ==================== ПОДВАЛ ==================== */
+        footer {
+            font-size: 11.5px;
+            color: #b8c0cc;
+            padding-top: 8px;
+            padding-bottom: 4px;
+            text-align: center;
+            line-height: 1.35;
+            width: 100%;
+            letter-spacing: 0.3px;
+        }
+
+        /* ==================== ПОЛНОЭКРАННЫЙ ПРОСМОТРЩИК ==================== */
+        .course-viewer {
+            position: fixed;
+            inset: 0;
+            background: #ffffff;
+            z-index: 9999;
+            display: none;
+        }
+
+        .course-viewer.open {
+            display: block;
+        }
+
+        .viewer-back-btn {
+            position: fixed;
+            top: 12px;
+            right: 16px;
+            padding: 7px 13px;
+            border-radius: 8px;
+            border: 1.5px solid #00338D;
+            background: rgba(255, 255, 255, 0.94);
+            color: #00338D;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            z-index: 10000;
+            box-shadow: 0 4px 12px rgba(0, 51, 141, 0.16);
+            transition: all 0.2s ease;
+        }
+
+        .viewer-back-btn:hover {
+            background: #00338D;
+            color: #ffffff;
+        }
+
+        .viewer-frame {
+            width: 100%;
+            height: 100vh;
+            border: none;
+            display: block;
+            background: #ffffff;
+        }
+
+        /* ==================== СМАРТФОН: ЛОГОТИП ПО ЦЕНТРУ, 2 КАРТОЧКИ В РЯД (СЕТКА 2x3) ==================== */
+        @media (max-width: 960px) {
+            body {
+                padding: 14px 16px 10px;
+            }
+
+            .header-container {
+                grid-template-columns: 1fr;
+                justify-items: center;
+                text-align: center;
+                gap: 10px;
+            }
+
+            .gsb-header-logo {
+                justify-self: center;
+                height: 54px;
+            }
+
+            h1 {
+                transform: none;
+            }
+
+            .back-btn {
+                justify-self: center;
+            }
+
+            .cards-row {
+                display: grid;
+                grid-template-columns: repeat(2, auto);
+                justify-content: center;
+                justify-items: center;
+                gap: 14px;
+            }
+
+            .module-card {
+                height: clamp(195px, 52vw, 245px);
+                aspect-ratio: 3 / 4;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header-container">
+        <img src="gsb.png" alt="Graduate School of Business AlmaU" class="gsb-header-logo">
+
+        <div class="header-title-block">
+            <h1>Тема 2. Экономические механизмы функционирования системы здравоохранения и healthcare-рынков</h1>
+            <p class="topic-subtitle">Информация, страхование, стимулы и оплата</p>
+        </div>
+
+        <a href="index.html" class="back-btn" title="Вернуться на главную страницу">← Назад</a>
+    </header>
+
+    <main class="cards-stage">
+        <div class="cards-row">
+            <a href="lecture2-pro.html" class="module-card" title="Лекция 2" onclick="openModule(event, this)">
+                <img src="pic-lecture2.png" alt="Лекция 2">
+            </a>
+
+            <a href="lecture2-2.html" class="module-card" title="Материалы для чтения" onclick="openModule(event, this)">
+                <img src="pic-reading2.png" alt="Материалы для чтения">
+            </a>
+
+            <a href="sim-cube2.html" class="module-card" title="Симулятор: Куб всеобщего охвата (UHC)" onclick="openModule(event, this)">
+                <img src="pic-sim-uhc.png" alt="Симулятор: Куб всеобщего охвата (UHC)">
+            </a>
+
+            <a href="sim-sid2-3.html" class="module-card" title="Симулятор: Индуцированный спрос (SID)" onclick="openModule(event, this)">
+                <img src="pic-sim-sid.png" alt="Симулятор: Индуцированный спрос (SID)">
+            </a>
+
+            <a href="sim-contract2.html" class="module-card" title="Симулятор: Контракты и механизмы оплаты" onclick="openModule(event, this)">
+                <img src="pic-sim-contract.png" alt="Симулятор: Контракты и механизмы оплаты">
+            </a>
+
+            <a href="sim-lorenz.html" class="module-card" title="Симулятор: Кривая Лоренца и справедливость" onclick="openModule(event, this)">
+                <img src="pic-lorenz.png" alt="Симулятор: Кривая Лоренца и справедливость">
+            </a>
+        </div>
+    </main>
+
+    <footer>
+        <p>Graduate School of Business | MBA-O26-ZDR | AlmaU 2026</p>
+    </footer>
+
+    <div id="courseViewer" class="course-viewer" aria-hidden="true">
+        <button type="button" class="viewer-back-btn" onclick="closeModule()" title="Вернуться к Теме 2">← К Теме 2</button>
+        <iframe id="viewerFrame" class="viewer-frame" src="about:blank" title="Учебный модуль"></iframe>
+    </div>
+
+    <script>
+        /**
+         * Открывает выбранный HTML-модуль во встроенном полноэкранном просмотрщике.
+         */
+        function openModule(e, link) {
+            e.preventDefault();
+            const url = link.getAttribute('href');
+            if (!url || url === '#') return;
+
+            const viewer = document.getElementById('courseViewer');
+            document.getElementById('viewerFrame').src = url;
+            viewer.classList.add('open');
+            viewer.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+        }
+
+        /**
+         * Закрывает полноэкранный просмотрщик и возвращает пользователя на экран Темы 2.
+         */
+        function closeModule() {
+            const viewer = document.getElementById('courseViewer');
+            viewer.classList.remove('open');
+            viewer.setAttribute('aria-hidden', 'true');
+            document.getElementById('viewerFrame').src = 'about:blank';
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModule();
+            }
+        });
+    </script>
+
+</body>
+</html>
