@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест карточек — Тема 2</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #333333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 18px 40px 14px;
+        }
+
+        .header-container {
+            width: 100%;
+            max-width: 1280px;
+            display: grid;
+            grid-template-columns: 160px 1fr 160px;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .gsb-header-logo {
+            height: 64px;
+            width: auto;
+            object-fit: contain;
+            justify-self: start;
+        }
+
+        .header-title-block {
+            justify-self: center;
+            text-align: center;
+            padding-bottom: 12px;
+            border-bottom: 1.5px solid #c3d1e6;
+        }
+
+        h1 {
+            font-size: clamp(19px, 1.65vw, 23px);
+            font-weight: 700;
+            color: #00338D;
+            margin-bottom: 6px;
+        }
+
+        .topic-subtitle {
+            font-size: clamp(13px, 1.05vw, 15px);
+            color: #00338D;
+        }
+
+        .back-btn {
+            justify-self: end;
+            padding: 6px 12px;
+            border-radius: 8px;
+            border: 1.5px solid #00338D;
+            background: #f5f8ff;
+            color: #00338D;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .cards-stage {
+            flex: 1;
+            width: 100%;
+            max-width: 1360px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px 0;
+        }
+
+        .cards-row {
+            display: flex;
+            flex-wrap: nowrap;
+            justify-content: center;
+            align-items: center;
+            gap: clamp(12px, 1.3vw, 18px);
+            width: 100%;
+        }
+
+        .module-card {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 1 auto;
+            width: fit-content;
+            height: auto;
+            text-decoration: none;
+            background: #ffffff;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            overflow: hidden;
+            line-height: 0;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .module-card img {
+            display: block;
+            height: clamp(203.5px, 19.25vw, 269.5px);
+            width: auto;
+            max-width: 100%;
+        }
+
+        .module-card:hover {
+            transform: translateY(-6px);
+            border-color: #94a3b8;
+            box-shadow: 0 12px 24px rgba(15, 23, 42, 0.15);
+        }
+
+        footer {
+            font-size: 11.5px;
+            color: #b8c0cc;
+            padding-top: 8px;
+            text-align: center;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header-container">
+        <img src="gsb.png" alt="Graduate School of Business AlmaU" class="gsb-header-logo">
+
+        <div class="header-title-block">
+            <h1>Тест карточек: Тема 2. Экономические механизмы</h1>
+            <p class="topic-subtitle">Сравнение набора иллюстраций из папки cards-v1</p>
+        </div>
+
+        <a href="topic2.html" class="back-btn">← К Теме 2</a>
+    </header>
+
+    <main class="cards-stage">
+        <div class="cards-row">
+            <a href="#" class="module-card"><img src="cards-v1/pic-lecture2.png" alt="Лекция 2"></a>
+            <a href="#" class="module-card"><img src="cards-v1/pic-reading2.png" alt="Материалы для чтения"></a>
+            <a href="#" class="module-card"><img src="cards-v1/pic-sim-uhc.png" alt="Симулятор UHC"></a>
+            <a href="#" class="module-card"><img src="cards-v1/pic-sim-sid.png" alt="Симулятор SID"></a>
+            <a href="#" class="module-card"><img src="cards-v1/pic-sim-contract.png" alt="Симулятор контрактов"></a>
+            <a href="#" class="module-card"><img src="cards-v1/pic-lorenz.png" alt="Кривая Лоренца"></a>
+        </div>
+    </main>
+
+    <footer>
+        <p>Graduate School of Business | MBA-O26-ZDR | AlmaU 2026</p>
+    </footer>
+
+</body>
+</html>
