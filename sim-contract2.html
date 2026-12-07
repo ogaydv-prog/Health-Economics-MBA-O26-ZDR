@@ -170,27 +170,12 @@
         <!-- Left: Logo + Title & Subtitle -->
         <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5">
           <!-- AlmaU GSB Logo -->
-          <div class="shrink-0 flex items-center gap-3 bg-black border border-base-border rounded-xl px-3.5 py-2.5 w-fit">
+          <div class="shrink-0 flex items-center bg-base-inset/70 border border-base-border rounded-xl px-3.5 py-2.5 w-fit">
             <img
-              src="gsb.logo.jpg"
-              alt="AlmaU GSB"
+              src="gsb.logo.png"
+              alt="AlmaU Graduate School of Business"
               class="h-11 sm:h-12 w-auto object-contain select-none"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
             />
-            <div style="display: none;" class="items-center gap-2.5">
-              <svg class="h-11 w-9 text-white shrink-0" viewBox="0 0 80 96" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M6 6H74V52C74 73 40 90 40 90C40 90 6 73 6 52V6Z" stroke="currentColor" stroke-width="4"/>
-                <text x="40" y="25" text-anchor="middle" fill="currentColor" font-family="Georgia, serif" font-size="13" font-weight="bold" letter-spacing="1">ALMAU</text>
-                <path d="M20 42C27 39 35 41 40 45C45 41 53 39 60 42V55C53 52 45 54 40 58C35 54 27 52 20 55V42Z" stroke="currentColor" stroke-width="2.5"/>
-                <circle cx="40" cy="64" r="7" stroke="currentColor" stroke-width="2.5"/>
-                <text x="40" y="81" text-anchor="middle" fill="currentColor" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" letter-spacing="2">G•S•B</text>
-              </svg>
-              <div class="leading-tight text-white font-semibold text-xs sm:text-sm tracking-tight">
-                <div>Graduate</div>
-                <div>School of</div>
-                <div>Business</div>
-              </div>
-            </div>
           </div>
 
           <!-- Title & Course Subtitle -->
@@ -293,9 +278,9 @@
           <!-- 3 & 4: Primary Visit Tariff & Follow-up Share -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div class="bg-base-inset border border-base-border rounded-xl p-3.5">
-              <div class="flex justify-between items-baseline mb-1">
+              <div class="flex justify-between items-baseline mb-1 gap-1">
                 <label id="lbl-primary" for="sl-primary" class="text-xs font-medium text-gray-200">3. Первичный приём врача</label>
-                <span id="val-primary" class="tabular-nums text-xs font-bold text-neon-blue">12 000 ₸</span>
+                <span id="val-primary" class="tabular-nums text-xs font-bold text-neon-blue shrink-0">12 000 ₸</span>
               </div>
               <div class="dial-wrapper">
                 <div class="dial-ticks" data-ticks="10"></div>
@@ -308,9 +293,9 @@
             </div>
 
             <div class="bg-base-inset border border-base-border rounded-xl p-3.5">
-              <div class="flex justify-between items-baseline mb-1">
-                <label id="lbl-followup" for="sl-followup" class="text-xs font-medium text-gray-200">4. Повторный приём (%)</label>
-                <span id="val-followup" class="tabular-nums text-xs font-bold text-neon-blue">65%</span>
+              <div class="flex justify-between items-baseline mb-1 gap-1">
+                <label id="lbl-followup" for="sl-followup" class="text-xs font-medium text-gray-200">4. Повторный приём (% от первич.)</label>
+                <span id="val-followup" class="tabular-nums text-xs font-bold text-neon-blue shrink-0">65%</span>
               </div>
               <div class="dial-wrapper">
                 <div class="dial-ticks" data-ticks="10"></div>
@@ -323,12 +308,12 @@
             </div>
           </div>
 
-          <!-- 5 & 6: Diagnostics & Annual Visits per Enrollee (Always prominent!) -->
+          <!-- 5 & 6: Diagnostics & Annual Visits per Enrollee -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div class="bg-base-inset border border-base-border rounded-xl p-3.5">
-              <div class="flex justify-between items-baseline mb-1">
-                <label id="lbl-diag" for="sl-diag" class="text-xs font-medium text-gray-200">5. Средняя диагностика</label>
-                <span id="val-diag" class="tabular-nums text-xs font-bold text-neon-blue">6 500 ₸</span>
+              <div class="flex justify-between items-baseline mb-1 gap-1">
+                <label id="lbl-diag" for="sl-diag" class="text-xs font-medium text-gray-200">5. Средняя диагностика и анализы</label>
+                <span id="val-diag" class="tabular-nums text-xs font-bold text-neon-blue shrink-0">6 500 ₸</span>
               </div>
               <div class="dial-wrapper">
                 <div class="dial-ticks" data-ticks="10"></div>
@@ -341,9 +326,9 @@
             </div>
 
             <div class="bg-base-inset border border-neon-amber/30 rounded-xl p-3.5">
-              <div class="flex justify-between items-baseline mb-1">
-                <label id="lbl-visits" for="sl-visits" class="text-xs font-medium text-gray-200">6. Визитов на чел. в год</label>
-                <span id="val-visits" class="tabular-nums text-xs font-bold text-neon-amber">4.2</span>
+              <div class="flex justify-between items-baseline mb-1 gap-1">
+                <label id="lbl-visits" for="sl-visits" class="text-xs font-medium text-gray-200">6. Визитов на прикреплённого в год</label>
+                <span id="val-visits" class="tabular-nums text-xs font-bold text-neon-amber shrink-0">4.2</span>
               </div>
               <div class="dial-wrapper">
                 <div class="dial-ticks" data-ticks="12"></div>
@@ -393,9 +378,9 @@
           <!-- 9 & 10: KPI Bonus Pool & Data Quality / Risk Adjustment -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div class="bg-base-inset border border-base-border rounded-xl p-3.5">
-              <div class="flex justify-between items-baseline mb-1">
-                <label id="lbl-kpi" for="sl-kpi" class="text-xs font-medium text-gray-200">9. Надбавка за KPI (%)</label>
-                <span id="val-kpi" class="tabular-nums text-xs font-bold text-neon-green">15%</span>
+              <div class="flex justify-between items-baseline mb-1 gap-1">
+                <label id="lbl-kpi" for="sl-kpi" class="text-xs font-medium text-gray-200">9. Надбавка за профилактику и KPI (%)</label>
+                <span id="val-kpi" class="tabular-nums text-xs font-bold text-neon-green shrink-0">15%</span>
               </div>
               <div class="dial-wrapper">
                 <div class="dial-ticks" data-ticks="7"></div>
@@ -408,9 +393,9 @@
             </div>
 
             <div class="bg-base-inset border border-base-border rounded-xl p-3.5">
-              <div class="flex justify-between items-baseline mb-1">
-                <label id="lbl-riskadj" for="sl-riskadj" class="text-xs font-medium text-gray-200">10. Качество данных / риск-корр.</label>
-                <span id="val-riskadj" class="tabular-nums text-xs font-bold text-neon-blue">55%</span>
+              <div class="flex justify-between items-baseline mb-1 gap-1">
+                <label id="lbl-riskadj" for="sl-riskadj" class="text-xs font-medium text-gray-200">10. Качество данных и риск-корр.</label>
+                <span id="val-riskadj" class="tabular-nums text-xs font-bold text-neon-blue shrink-0">55%</span>
               </div>
               <div class="dial-wrapper">
                 <div class="dial-ticks" data-ticks="9"></div>
@@ -591,7 +576,7 @@
     // Fixed conversion parity: 1 GBP = 595 KZT
     const KZT_PER_GBP = 595;
 
-    // Native clean slider bounds & steps per currency (no ugly decimals!)
+    // Native clean slider bounds & steps per currency
     const CURRENCY_CONFIG = {
       KZT: {
         symbol: '₸',
@@ -803,7 +788,23 @@
     function snapToStep(val, min, max, step) {
       const clamped = Math.max(min, Math.min(max, val));
       const steps = Math.round((clamped - min) / step);
-      return min + steps * step;
+      return Number((min + steps * step).toFixed(4));
+    }
+
+    function updateDialFills() {
+      document.querySelectorAll('input[type="range"].radio-dial').forEach(el => {
+        const min = parseFloat(el.min);
+        const max = parseFloat(el.max);
+        const val = parseFloat(el.value);
+        const pct = max > min ? ((val - min) / (max - min)) * 100 : 0;
+
+        let activeColor = '#3b82f6';
+        if (el.classList.contains('green-dial')) activeColor = '#10b981';
+        else if (el.classList.contains('coral-dial')) activeColor = '#ef4444';
+        else if (el.classList.contains('amber-dial')) activeColor = '#f59e0b';
+
+        el.style.background = `linear-gradient(90deg, ${activeColor} ${pct}%, #0e1015 ${pct}%)`;
+      });
     }
 
     function renderTicks() {
@@ -874,6 +875,7 @@
       document.getElementById('sl-kpi').value = state.kpiPct;
       document.getElementById('sl-riskadj').value = state.riskAdjPct;
       configureCurrencySliders();
+      updateDialFills();
     }
 
     function updateToggleStyles() {
@@ -1005,6 +1007,7 @@
 
       updateToggleStyles();
       configureCurrencySliders();
+      updateDialFills();
       recalculate();
     }
 
@@ -1024,7 +1027,7 @@
       recalculate();
     }
 
-    // Health Economics Simulation Engine (evaluated directly in active currency with exact 595 parity)
+    // Health Economics Simulation Engine
     function computeModel() {
       const t = I18N[state.lang];
       const N = state.pop;
@@ -1033,28 +1036,23 @@
       const kpiRate = state.kpiPct / 100;
       const riskAdj = state.riskAdjPct / 100;
 
-      // Exact currency unit converter from KZT anchor constants so 1 GBP = 595 KZT parity holds strictly
       const toCurr = kztVal => (state.currency === 'KZT' ? kztVal : kztVal / KZT_PER_GBP);
 
-      // Effective demand adjusted for chronic burden and patient OOP barrier
       const chronicFactor = 0.82 + chronicShare * 0.65;
       const oopBarrierFactor = 1 - oopShare * 0.25;
       const adjVisitsPerPerson = state.visitsPerYear * chronicFactor * oopBarrierFactor;
 
-      // Physical doctor capacity ceiling in FFS: 6.2 visits per enrollee per year
       const maxAnnualVisitsCapacity = N * 6.2;
 
-      // Visit pricing: 35% primary, 65% follow-up + diagnostics attached to 55% of episodes
       const followUpPrice = state.primary * (state.followupPct / 100);
       const avgConsultPrice = 0.35 * state.primary + 0.65 * followUpPrice;
       const avgDiagPerVisit = state.diag * 0.55;
       const avgEpisodeCheck = avgConsultPrice + avgDiagPerVisit;
 
-      // Operating costs of the medical center (scaled cleanly with currency parity)
       const fixedCost = N * toCurr(18500);
       const varCostPerVisit = avgEpisodeCheck * 0.55;
 
-      // 1. FEE-FOR-SERVICE (with 6.2 visits/yr physical capacity ceiling)
+      // 1. FEE-FOR-SERVICE
       const ffsRequestedVisits = N * adjVisitsPerPerson * 1.15;
       const ffsBilledVisits = Math.min(ffsRequestedVisits, maxAnnualVisitsCapacity);
       const ffsCapacityPct = Math.round((ffsRequestedVisits / maxAnnualVisitsCapacity) * 100);
@@ -1086,7 +1084,7 @@
       const capHospRed = +(9.0 + capPrevention * 0.14).toFixed(1);
       const capSkimming = Math.max(12, Math.min(90, Math.round(68 - riskAdj * 46 + (chronicShare - 0.24) * 34)));
 
-      // 3. MIXED CONTRACT (70% Capitation + Prevention/Diagnostics Fee + KPI & Risk Bonus)
+      // 3. MIXED CONTRACT
       const mixVisits = Math.min(N * adjVisitsPerPerson * 0.94, maxAnnualVisitsCapacity);
       const mixCapacityPct = Math.round((mixVisits / maxAnnualVisitsCapacity) * 100);
       const mixBaseRev = N * state.cap * 0.70;
@@ -1187,6 +1185,8 @@
       document.getElementById('val-cap').textContent = formatMoney(state.cap);
       document.getElementById('val-kpi').textContent = `${state.kpiPct}%`;
       document.getElementById('val-riskadj').textContent = `${state.riskAdjPct}%`;
+
+      updateDialFills();
 
       const res = computeModel();
       const active = res[state.activeContract];
