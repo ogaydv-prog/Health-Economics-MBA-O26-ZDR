@@ -78,36 +78,39 @@
 </head>
 <body class="min-h-screen flex flex-col antialiased">
 
-    <!-- ШАПКА С ЛОГОТИПОМ ALMAU GSB -->
+    <!-- ШАПКА С ОРИГИНАЛЬНЫМ ЛОГОТИПОМ ALMAU GSB И РАЗНЕСЁННЫМИ КНОПКАМИ -->
     <header class="border-b border-borderBase bg-bgCard sticky top-0 z-30">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-            <div class="flex items-center gap-3.5">
-                <img src="gsb.logo_3.jpg" alt="AlmaU Graduate School of Business" class="h-10 w-auto object-contain rounded bg-black px-1.5 py-0.5 border border-borderBase">
-                <div class="h-7 w-px bg-borderBase hidden sm:block"></div>
-                <div class="flex flex-wrap items-center gap-2.5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+            <div class="flex items-center gap-3.5 min-w-0">
+                <img src="gsb.logo.png" alt="AlmaU Graduate School of Business" class="h-12 sm:h-14 w-auto object-contain mix-blend-screen select-none shrink-0">
+                <div class="h-7 w-px bg-borderBase hidden sm:block shrink-0"></div>
+                <div class="flex flex-wrap items-center gap-2 min-w-0">
                     <h1 id="ui-title" class="text-base sm:text-lg font-bold text-white tracking-tight">
                         Симулятор архитектуры пакета UHC
                     </h1>
-                    <span class="px-2.5 py-0.5 text-xs font-mono font-bold rounded-md bg-accentBlue/15 text-accentBlue border border-accentBlue/30">
+                    <span class="px-2.5 py-0.5 text-xs font-mono font-bold rounded-md bg-accentBlue/15 text-accentBlue border border-accentBlue/30 shrink-0">
                         MBA O26-ZDR
                     </span>
                 </div>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2.5">
-                <button type="button" onclick="toggleInfoModal()" id="ui-btn-info" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-bgSub border border-borderBase text-slate-300 hover:text-white hover:border-slate-500 transition">
+            <div class="flex flex-wrap sm:flex-nowrap items-center justify-end gap-2.5 shrink-0">
+                <a href="index.html" id="btn-back-topic" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-bgSub border border-borderBase text-slate-200 hover:text-white hover:border-accentBlue transition whitespace-nowrap shrink-0">
+                    ← На главную тему
+                </a>
+                <button type="button" onclick="toggleInfoModal()" id="ui-btn-info" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-bgSub border border-borderBase text-slate-300 hover:text-white hover:border-slate-500 transition whitespace-nowrap shrink-0">
                     Справка и методика
                 </button>
-                <div class="flex items-center bg-bgSub border border-borderBase rounded-lg p-0.5 text-xs font-mono">
-                    <button type="button" onclick="setLang('ru')" id="lang-ru" class="px-3 py-1 rounded-md font-bold bg-accentBlue text-white transition">RU</button>
-                    <button type="button" onclick="setLang('en')" id="lang-en" class="px-3 py-1 rounded-md text-slate-400 hover:text-white transition">EN</button>
+                <div class="flex items-center bg-bgSub border border-borderBase rounded-lg p-0.5 text-xs font-mono shrink-0">
+                    <button type="button" onclick="setLang('ru')" id="lang-ru" class="px-3 py-1 rounded-md font-bold bg-accentBlue text-white transition whitespace-nowrap">RU</button>
+                    <button type="button" onclick="setLang('en')" id="lang-en" class="px-3 py-1 rounded-md text-slate-400 hover:text-white transition whitespace-nowrap">EN</button>
                 </div>
             </div>
         </div>
     </header>
 
     <!-- МОДАЛЬНОЕ ОКНО СПРАВКИ -->
-    <div id="info-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="info-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target === this) toggleInfoModal()">
         <div class="bg-bgCard border border-borderBase rounded-2xl max-w-2xl w-full p-6 space-y-4 shadow-2xl">
             <div class="flex items-center justify-between border-b border-borderBase pb-3">
                 <h3 id="ui-modal-title" class="text-base font-bold text-white">Методика расчёта и официальные источники</h3>
@@ -248,7 +251,7 @@
                             <span id="lbl-pkg" class="font-mono font-semibold text-accentGreen">Базовый + АЛО</span>
                         </div>
 
-                        <label class="flex items-start gap-2.5 p-2.5 rounded-lg bg-bgSub border border-borderBase cursor-pointer hover:border-slate-500 transition">
+                        <label id="pkg-card-core" class="flex items-start gap-2.5 p-2.5 rounded-lg bg-bgSub border border-borderBase cursor-pointer hover:border-slate-500 transition">
                             <input type="radio" name="pkg-depth" value="core" class="mt-0.5 accent-accentGreen" onchange="recalculate()">
                             <div class="text-xs">
                                 <div id="ui-pkg-a-t" class="font-semibold text-white">А. Базовое ядро ПМСП и экстренной помощи</div>
@@ -256,7 +259,7 @@
                             </div>
                         </label>
 
-                        <label class="flex items-start gap-2.5 p-2.5 rounded-lg bg-bgSub border border-accentBlue/50 cursor-pointer hover:border-accentBlue transition">
+                        <label id="pkg-card-standard" class="flex items-start gap-2.5 p-2.5 rounded-lg bg-bgSub border border-accentBlue/50 cursor-pointer hover:border-accentBlue transition">
                             <input type="radio" name="pkg-depth" value="standard" checked class="mt-0.5 accent-accentBlue" onchange="recalculate()">
                             <div class="text-xs">
                                 <div id="ui-pkg-b-t" class="font-semibold text-white">Б. Текущий пакет + амбулаторные лекарства (АЛО)</div>
@@ -264,7 +267,7 @@
                             </div>
                         </label>
 
-                        <label class="flex items-start gap-2.5 p-2.5 rounded-lg bg-bgSub border border-borderBase cursor-pointer hover:border-slate-500 transition">
+                        <label id="pkg-card-open" class="flex items-start gap-2.5 p-2.5 rounded-lg bg-bgSub border border-borderBase cursor-pointer hover:border-slate-500 transition">
                             <input type="radio" name="pkg-depth" value="open" class="mt-0.5 accent-accentRed" onchange="recalculate()">
                             <div class="text-xs">
                                 <div id="ui-pkg-c-t" class="font-semibold text-white">В. Безлимитный пакет (высокотехнологичная помощь без квот)</div>
@@ -401,7 +404,7 @@
             </div>
         </div>
 
-        <!-- ПРАКТИЧЕСКОЕ ЗАДАНИЕ ДЛЯ ГРУППЫ MBA O26-ZDR (ПРОПИСАНО СРАЗУ В HTML + ОБНОВЛЯЕТСЯ ПРИ СМЕНЕ ЯЗЫКА) -->
+        <!-- ПРАКТИЧЕСКОЕ ЗАДАНИЕ ДЛЯ ГРУППЫ MBA O26-ZDR -->
         <div class="bg-bgCard border border-borderBase rounded-xl p-5 space-y-3">
             <div id="ui-task-hdr" class="text-xs font-bold uppercase tracking-wider text-white border-b border-borderBase pb-2">
                 Практическое задание для группы MBA O26-ZDR
@@ -450,8 +453,14 @@
         const i18n = {
             ru: {
                 title: 'Симулятор архитектуры пакета UHC',
+                btnBackTopic: '← На главную тему',
                 btnInfo: 'Справка и методика',
                 modalTitle: 'Методика расчёта и официальные источники',
+                modalBody: `
+                    <p><strong class="text-white">1. Бюджет МЗ РК (2025–2027 гг.):</strong> По данным Гражданского бюджета МЗ РК (корр. 8), общий бюджет министерства составляет <strong>2 549,2 млрд ₸</strong> (2025 г.), <strong>2 639,1 млрд ₸</strong> (2026 г.) и <strong>2 646,4 млрд ₸</strong> (2027 г.). На оказание медпомощи в 2025 г. направлено 2 284,7 млрд ₸ (прогр. 002 ФСМС — 2 265,0 млрд ₸ и прогр. 067 ГОБМП — 19,7 млрд ₸) плюс взносы работников и работодателей в ФСМС (~200 млрд ₸).</p>
+                    <p><strong class="text-white">2. Численность населения:</strong> 20 646 000 чел. (БНС АСПиР РК, ~5,56 млн домохозяйств). Расчётный курс: 495 ₸/$.</p>
+                    <p><strong class="text-white">3. Методология:</strong> Построено на базе <em>Disease Control Priorities 4, Vol. 1 (World Bank, 2025)</em> и трёхмерного куба охвата ВОЗ (UHC Cube).</p>
+                `,
                 presetsLbl: 'Готовые конфигурации системы:',
                 preset1: '1. Текущая модель (2025)',
                 preset2: '2. Поэтапное расширение (приоритет ПМСП)',
@@ -533,8 +542,14 @@
             },
             en: {
                 title: 'UHC Benefit Package Architecture Simulator',
+                btnBackTopic: '← Back to Topic',
                 btnInfo: 'Methodology & Sources',
                 modalTitle: 'Calculation Methodology & Official Sources',
+                modalBody: `
+                    <p><strong class="text-white">1. MoH RK Budget (2025–2027):</strong> According to the Citizen Budget of the Ministry of Health of Kazakhstan (rev. 8), the total ministry budget is <strong>2,549.2B ₸</strong> (2025), <strong>2,639.1B ₸</strong> (2026), and <strong>2,646.4B ₸</strong> (2027). Direct healthcare delivery in 2025 accounts for 2,284.7B ₸ (Program 002 SHIF — 2,265.0B ₸ and Program 067 GOBMP — 19.7B ₸) plus employee/employer SHIF contributions (~200B ₸).</p>
+                    <p><strong class="text-white">2. Population Baseline:</strong> 20,646,000 people (Bureau of National Statistics RK, ~5.56M households). Exchange rate: 495 ₸/$.</p>
+                    <p><strong class="text-white">3. Methodology:</strong> Built upon <em>Disease Control Priorities 4, Vol. 1 (World Bank, 2025)</em> and the WHO Three-Dimensional UHC Coverage Cube.</p>
+                `,
                 presetsLbl: 'System Configurations:',
                 preset1: '1. Current Baseline (2025)',
                 preset2: '2. Phased Expansion (PHC Priority)',
@@ -643,16 +658,18 @@
             ['ru', 'en'].forEach(l => {
                 const btn = document.getElementById('lang-' + l);
                 if (l === lang) {
-                    btn.className = 'px-3 py-1 rounded-md font-bold bg-accentBlue text-white transition';
+                    btn.className = 'px-3 py-1 rounded-md font-bold bg-accentBlue text-white transition whitespace-nowrap';
                 } else {
-                    btn.className = 'px-3 py-1 rounded-md text-slate-400 hover:text-white transition';
+                    btn.className = 'px-3 py-1 rounded-md text-slate-400 hover:text-white transition whitespace-nowrap';
                 }
             });
 
             const t = i18n[lang];
             document.getElementById('ui-title').textContent = t.title;
+            document.getElementById('btn-back-topic').textContent = t.btnBackTopic;
             document.getElementById('ui-btn-info').textContent = t.btnInfo;
             document.getElementById('ui-modal-title').textContent = t.modalTitle;
+            document.getElementById('ui-modal-body').innerHTML = t.modalBody;
             document.getElementById('ui-presets-lbl').textContent = t.presetsLbl;
             document.getElementById('ui-preset-1').textContent = t.preset1;
             document.getElementById('ui-preset-2').textContent = t.preset2;
@@ -746,7 +763,7 @@
                         }
                     },
                     scales: {
-                        y: { beginAtZero: true, max: 5000, grid: { color: 'rgba(255,255,255,0.06)' } },
+                        y: { beginAtZero: true, max: 6500, grid: { color: 'rgba(255,255,255,0.06)' } },
                         x: { grid: { display: false }, ticks: { color: '#e2e8f0', font: { weight: '600' } } }
                     }
                 }
@@ -788,7 +805,7 @@
                     },
                     scales: {
                         x: { stacked: true, grid: { display: false }, ticks: { color: '#e2e8f0', font: { weight: '600' } } },
-                        y: { stacked: true, max: 550, grid: { color: 'rgba(255,255,255,0.06)' } }
+                        y: { stacked: true, max: 650, grid: { color: 'rgba(255,255,255,0.06)' } }
                     }
                 }
             });
@@ -840,6 +857,18 @@
             let pkgType = 'standard';
             document.getElementsByName('pkg-depth').forEach(r => {
                 if (r.checked) pkgType = r.value;
+            });
+
+            ['core', 'standard', 'open'].forEach(type => {
+                const card = document.getElementById('pkg-card-' + type);
+                if (!card) return;
+                if (type === pkgType) {
+                    card.classList.remove('border-borderBase');
+                    card.classList.add('border-accentBlue/60');
+                } else {
+                    card.classList.remove('border-accentBlue/60');
+                    card.classList.add('border-borderBase');
+                }
             });
 
             document.getElementById('lbl-pop').textContent = pop + '%';
@@ -951,6 +980,8 @@
             }
 
             if (budgetChart) {
+                const maxVal = Math.max(totalRevenue, totalCost);
+                budgetChart.options.scales.y.max = Math.ceil((maxVal * 1.15) / 500) * 500;
                 budgetChart.data.datasets[0].data = [totalRevenue, totalCost];
                 budgetChart.data.datasets[0].backgroundColor[0] = fiscalGap >= 0 ? 'rgba(16, 185, 129, 0.85)' : 'rgba(245, 158, 11, 0.85)';
                 budgetChart.update();
