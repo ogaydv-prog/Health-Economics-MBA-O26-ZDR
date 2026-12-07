@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Кривая Лоренца, неравенство и бедность | Microeconomics Dashboard</title>
+    <title>Кривая Лоренца, неравенство и бедность | Экономика здравоохранения</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg-main: #121417;
@@ -35,7 +35,7 @@
         }
 
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             background: radial-gradient(circle at 15% 0%, #1d222b 0%, var(--bg-main) 55%);
             color: var(--text-primary);
             min-height: 100vh;
@@ -76,22 +76,24 @@
         .brand {
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 16px;
         }
 
-        .brand-badge {
-            width: 44px;
-            height: 44px;
+        .logo-box {
+            display: flex;
+            align-items: center;
+            background: var(--bg-panel);
+            border: 1px solid var(--border-subtle);
             border-radius: 12px;
-            background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(251, 113, 133, 0.2));
-            border: 1px solid var(--neon-blue);
-            box-shadow: 0 0 18px var(--neon-blue-glow);
-            display: grid;
-            place-items: center;
-            font-family: 'JetBrains Mono', monospace;
-            font-weight: 800;
-            font-size: 16px;
-            color: var(--neon-blue);
+            padding: 8px 14px;
+            flex-shrink: 0;
+        }
+
+        .logo-box img {
+            height: 44px;
+            width: auto;
+            object-fit: contain;
+            display: block;
         }
 
         .brand h1 {
@@ -99,12 +101,25 @@
             font-weight: 800;
             letter-spacing: -0.02em;
             color: var(--text-primary);
+            line-height: 1.25;
         }
 
-        .brand p {
-            font-size: 12px;
-            color: var(--text-secondary);
-            margin-top: 2px;
+        .brand-sub {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--neon-blue);
+            margin-top: 3px;
+        }
+
+        .brand-sub-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--neon-blue);
+            display: inline-block;
         }
 
         .lang-switch {
@@ -112,20 +127,26 @@
             background: var(--bg-panel);
             border: 1px solid var(--border-subtle);
             border-radius: 10px;
-            padding: 3px;
+            padding: 4px;
+            gap: 4px;
         }
 
         .lang-btn {
             border: none;
             background: transparent;
             color: var(--text-secondary);
-            font-family: 'JetBrains Mono', monospace;
+            font-family: 'Inter', sans-serif;
             font-size: 12px;
             font-weight: 700;
-            padding: 6px 12px;
+            letter-spacing: 0.04em;
+            padding: 6px 14px;
             border-radius: 7px;
             cursor: pointer;
             transition: all 0.2s ease;
+        }
+
+        .lang-btn:hover {
+            color: var(--text-primary);
         }
 
         .lang-btn.active {
@@ -143,40 +164,41 @@
             background: linear-gradient(125deg, rgba(56, 189, 248, 0.08), rgba(251, 113, 133, 0.05) 45%, var(--bg-surface));
             border: 1px solid var(--border-subtle);
             border-radius: 16px;
-            padding: 18px 22px;
+            padding: 20px 24px;
             margin-bottom: 18px;
             box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
         }
 
         .eyebrow {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 11px;
+            font-family: 'Inter', sans-serif;
+            font-size: 12px;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.12em;
+            letter-spacing: 0.08em;
             color: var(--neon-blue);
-            margin-bottom: 4px;
+            margin-bottom: 6px;
         }
 
         .hero-box h2 {
-            font-size: clamp(19px, 2.3vw, 25px);
+            font-size: clamp(20px, 2.3vw, 25px);
             font-weight: 800;
-            margin-bottom: 6px;
+            letter-spacing: -0.015em;
+            margin-bottom: 8px;
         }
 
         .hero-box p {
             color: var(--text-secondary);
-            font-size: 13.5px;
-            max-width: 1040px;
+            font-size: 14px;
+            line-height: 1.6;
+            max-width: 1080px;
         }
 
         .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
         .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 
-        /* Более компактная панель слайдеров слева и расширенная зона графиков справа */
         .sim-grid {
             display: grid;
-            grid-template-columns: 330px minmax(0, 1fr);
+            grid-template-columns: 340px minmax(0, 1fr);
             gap: 16px;
             align-items: start;
         }
@@ -185,12 +207,12 @@
             background: var(--bg-surface);
             border: 1px solid var(--border-subtle);
             border-radius: 16px;
-            padding: 16px 18px;
+            padding: 18px 20px;
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
         }
 
         .card h3 {
-            font-size: 15px;
+            font-size: 15.5px;
             font-weight: 700;
             margin-bottom: 8px;
             color: var(--text-primary);
@@ -202,7 +224,7 @@
         }
 
         .card p {
-            font-size: 12.5px;
+            font-size: 13px;
             color: var(--text-secondary);
         }
 
@@ -210,10 +232,11 @@
             background: var(--bg-panel);
             border-left: 4px solid var(--neon-blue);
             border-radius: 0 12px 12px 0;
-            padding: 11px 14px;
+            padding: 12px 14px;
             margin-top: 10px;
             font-size: 12.5px;
             color: var(--text-secondary);
+            line-height: 1.55;
         }
 
         .callout.red { border-left-color: var(--neon-red); }
@@ -224,7 +247,7 @@
         .callout strong {
             color: var(--text-primary);
             display: block;
-            margin-bottom: 2px;
+            margin-bottom: 3px;
             font-size: 11.5px;
             text-transform: uppercase;
             letter-spacing: 0.05em;
@@ -259,7 +282,8 @@
             border: none;
             background: transparent;
             color: var(--text-secondary);
-            font-size: 11px;
+            font-family: 'Inter', sans-serif;
+            font-size: 11.5px;
             font-weight: 700;
             padding: 7px 8px;
             border-radius: 7px;
@@ -292,7 +316,7 @@
             border-color: var(--neon-blue);
         }
 
-        /* Компактные радио-слайдеры */
+        /* Слайдеры */
         .vintage-control {
             background: #15181d;
             border: 1px solid #2e3440;
@@ -307,7 +331,7 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 5px;
-            font-size: 11px;
+            font-size: 11.5px;
             font-weight: 700;
             gap: 6px;
         }
@@ -428,7 +452,8 @@
             color: var(--text-primary);
             padding: 8px 9px;
             border-radius: 8px;
-            font-size: 11px;
+            font-family: 'Inter', sans-serif;
+            font-size: 11.5px;
             font-weight: 600;
             text-align: left;
             cursor: pointer;
@@ -470,13 +495,14 @@
             font-weight: 800;
         }
 
-        /* Более широкое и компактное заполнение блоков графиков */
         .svg-box {
             background: #14171c;
             border: 1px solid var(--border-subtle);
             border-radius: 14px;
-            padding: 10px 12px;
+            padding: 12px 14px;
             position: relative;
+            display: flex;
+            flex-direction: column;
         }
 
         .svg-box svg {
@@ -500,9 +526,11 @@
         }
 
         .data-table th {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 10.5px;
+            font-family: 'Inter', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
             text-transform: uppercase;
+            letter-spacing: 0.04em;
             color: var(--text-secondary);
             background: var(--bg-panel);
         }
@@ -518,28 +546,30 @@
             background: var(--bg-panel);
             border: 1px solid var(--border-subtle);
             border-radius: 11px;
-            padding: 10px;
+            padding: 11px 10px;
             text-align: center;
         }
 
         .chain-node strong {
             display: block;
-            font-size: 12px;
+            font-size: 12.5px;
             color: var(--neon-blue);
-            margin-bottom: 3px;
+            margin-bottom: 4px;
         }
 
         .chain-node span {
-            font-size: 11px;
+            font-size: 11.5px;
             color: var(--text-secondary);
+            line-height: 1.4;
+            display: block;
         }
 
         .badge {
             display: inline-block;
-            padding: 2px 7px;
+            padding: 2px 8px;
             border-radius: 6px;
             font-family: 'JetBrains Mono', monospace;
-            font-size: 10px;
+            font-size: 10.5px;
             font-weight: 700;
         }
 
@@ -564,9 +594,10 @@
         footer {
             border-top: 1px solid var(--border-subtle);
             background: rgba(18, 20, 23, 0.85);
-            padding: 15px 20px;
+            padding: 16px 20px;
             text-align: center;
-            font-size: 12px;
+            font-size: 12.5px;
+            font-weight: 500;
             color: var(--text-secondary);
         }
 
@@ -587,13 +618,18 @@
     <div class="container">
         <div class="topbar">
             <div class="brand">
-                <div class="brand-badge">LC</div>
+                <div class="logo-box">
+                    <img src="gsb.logo.png" alt="AlmaU Graduate School of Business">
+                </div>
                 <div>
                     <h1 data-i18n="mainTitle">Кривая Лоренца, измерение неравенства и бедности</h1>
-                    <p data-i18n="mainSub">Микроэкономика • Интерактивная песочница Лоренца–Джини и методология анализа распределения доходов • AlmaU</p>
+                    <div class="brand-sub">
+                        <span class="brand-sub-dot"></span>
+                        <span data-i18n="mainSub">Экономика здравоохранения • MBA-O26-ZDR</span>
+                    </div>
                 </div>
             </div>
-            <div class="lang-switch">
+            <div class="lang-switch" role="group" aria-label="Language">
                 <button class="lang-btn active" id="btnRu" onclick="setLang('ru')">РУС</button>
                 <button class="lang-btn" id="btnEn" onclick="setLang('en')">ENG</button>
             </div>
@@ -604,20 +640,21 @@
 <main class="container">
 
     <div class="hero-box">
-        <div class="eyebrow" data-i18n="t1Eye">Позитивный анализ и измерители • Модуль 01</div>
+        <div class="eyebrow" data-i18n="t1Eye">Позитивный анализ и измерители</div>
         <h2 data-i18n="t1Title">Как читать данные о неравенстве, бедности и кривой Лоренца</h2>
-        <p data-i18n="t1Lead">Тема связывает позитивный анализ распределения доходов с фундаментальным компромиссом экономической политики — справедливость против эффективности (equity vs. efficiency). Ключевое правило: отличать саму экономическую концепцию от конкретного статистического измерителя.</p>
+        <p data-i18n="t1Lead">Тема связывает позитивный анализ распределения доходов с моделью капитала здоровья Гроссмана и выбором политики здравоохранения — справедливость против эффективности (equity vs. efficiency). Ключевое правило: отличать саму экономическую концепцию от конкретного статистического измерителя.</p>
     </div>
 
+    <!-- GROSSMAN HEALTH CAPITAL & INEQUALITY CHAIN -->
     <div class="card" style="margin-bottom: 18px;">
         <h3>
-            <span data-i18n="archTitle">Архитектура анализа распределения доходов</span>
-            <span class="badge badge-blue">EQUITY vs EFFICIENCY</span>
+            <span data-i18n="archTitle">От неравенства доходов к капиталу здоровья (модель Гроссмана)</span>
+            <span class="badge badge-violet">GROSSMAN HEALTH INDEX</span>
         </h3>
         <div class="chain-flow" id="archFlow"></div>
-        <div class="callout" style="margin-top: 12px;">
-            <strong data-i18n="coreIdeaTitle">Главная мысль</strong>
-            <span data-i18n="coreIdeaText">Неравенство — это характеристика всего распределения доходов (измеряется квинтилями, кривой Лоренца и коэффициентом Джини). Бедность — это положение домохозяйства относительно выбранного порога. Эти понятия связаны, но не тождественны.</span>
+        <div class="callout violet" style="margin-top: 12px;">
+            <strong data-i18n="coreIdeaTitle">Механизм Гроссмана и индекс здоровья</strong>
+            <span data-i18n="coreIdeaText">В модели Майкла Гроссмана здоровье — это запас капитала (индекс здоровья H_t), который формируется инвестициями (профилактика, питание, медицина) и обесценивается с возрастом. Высокое неравенство (прогиб кривой Лоренца и высокий Джини) лишает нижние квинтили Q1–Q2 ресурсов для инвестиций в здоровье и ускоряет износ их индекса здоровья.</span>
         </div>
     </div>
 
@@ -625,7 +662,7 @@
     <div class="sim-grid" style="margin-bottom: 18px;">
         <div class="card">
             <h3>
-                <span data-i18n="lorenzCtrlTitle">Песочница кривой Лоренца и Джини</span>
+                <span data-i18n="lorenzCtrlTitle">Модель кривой Лоренца и Джини</span>
                 <span class="badge badge-red">LORENZ &amp; GINI</span>
             </h3>
             <p style="margin-bottom: 9px;" data-i18n="lorenzCtrlDesc">Выберите страну (24 экономики), настройте квинтили Q1–Q4 или параметрическую кривую.</p>
@@ -636,7 +673,7 @@
             </div>
 
             <div id="panelQuintile">
-                <div style="font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-secondary); margin-bottom: 5px;" data-i18n="lblPreset">
+                <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-secondary); margin-bottom: 5px;" data-i18n="lblPreset">
                     Выберите страну (24 экономики, World Bank):
                 </div>
                 <select id="countrySelect" class="country-select" onchange="loadCountryPreset(this.value)"></select>
@@ -698,7 +735,7 @@
                     </div>
                 </div>
 
-                <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-secondary);" data-i18n="lorenzPresetsTitle">
+                <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-secondary);" data-i18n="lorenzPresetsTitle">
                     Эталонные профили:
                 </div>
                 <div class="preset-grid">
@@ -760,23 +797,23 @@
 
             <div class="grid-2">
                 <div class="svg-box">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 8px;">
-                        <span style="font-size: 12px; font-weight: 700; color: var(--neon-red);" data-i18n="lorenzChartTitle">Кривая Лоренца (накопленные доли)</span>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 8px;">
+                        <span style="font-size: 12.5px; font-weight: 700; color: var(--neon-red);" data-i18n="lorenzChartTitle">Кривая Лоренца (накопленные доли)</span>
                         <span class="badge badge-red" id="chartGiniBadge">GINI: 0.292</span>
                     </div>
-                    <svg id="svgLorenz" viewBox="0 0 500 295"></svg>
+                    <!-- Квадратный viewBox 460x460: шаг 20% по X (72px) равен шагу 20% по Y (72px) -->
+                    <svg id="svgLorenz" viewBox="0 0 460 460"></svg>
                 </div>
 
                 <div class="svg-box">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 8px;">
-                        <span style="font-size: 12px; font-weight: 700; color: var(--neon-amber);" data-i18n="quintileChartTitle">Доля совокупного дохода по квинтилям (%)</span>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 8px;">
+                        <span style="font-size: 12.5px; font-weight: 700; color: var(--neon-amber);" data-i18n="quintileChartTitle">Доля совокупного дохода по квинтилям (%)</span>
                         <span class="badge badge-emerald" id="convexStatusBadge">ВЫПУКЛАЯ (OK)</span>
                     </div>
-                    <svg id="svgQuintiles" viewBox="0 0 500 295"></svg>
+                    <svg id="svgQuintiles" viewBox="0 0 460 460"></svg>
                 </div>
             </div>
 
-            <!-- Компактный блок быстрых выводов прямо под графиками, чтобы не оставалось пустоты -->
             <div class="grid-2" style="gap: 12px;">
                 <div class="callout" style="margin-top: 0;">
                     <strong data-i18n="quickReadLeft">Как читать кривую Лоренца</strong>
@@ -821,16 +858,16 @@
         <div class="card">
             <h3>
                 <span data-i18n="mobilityTitle">Экономическая мобильность и Great Gatsby Curve</span>
-                <span class="badge badge-violet">MOBILITY</span>
+                <span class="badge badge-violet">MOBILITY &amp; HEALTH</span>
             </h3>
-            <p style="margin-bottom: 8px;" data-i18n="mobilityText1">Статический снимок распределения (кривая Лоренца за один год) не показывает перемещения людей между доходными группами во времени и между поколениями (intergenerational mobility). Временная бедность требует страхования и стабилизации дохода, тогда как хроническая — инвестиций в человеческий капитал, здравоохранение, качественное образование, childcare и инфраструктуру.</p>
+            <p style="margin-bottom: 8px;" data-i18n="mobilityText1">Статический снимок распределения (кривая Лоренца за один год) не показывает перемещения людей между доходными группами во времени и между поколениями (intergenerational mobility). Временная бедность требует страхования и стабилизации дохода, тогда как хроническая — инвестиций в капитал здоровья Гроссмана, профилактику, качественное образование и доступную медицину.</p>
             <div class="callout violet">
                 <strong data-i18n="gatsbyTitle">Кривая Великого Гэтсби (Great Gatsby Curve)</strong>
-                <span data-i18n="gatsbyText">Международные исследования фиксируют отрицательную связь между текущим уровнем неравенства и межпоколенческой мобильностью. Это эмпирическая корреляция, а не автоматическое доказательство причинности, но она смещает фокус дискуссии от равенства результатов к равенству возможностей.</span>
+                <span data-i18n="gatsbyText">Международные исследования фиксируют отрицательную связь между текущим уровнем неравенства и межпоколенческой мобильностью. Низкий стартовый запас здоровья в бедных семьях закрепляет передачу бедности между поколениями.</span>
             </div>
             <div class="callout amber" style="margin-top: 10px;">
                 <strong data-i18n="ladderTitle">Лестница измерения благосостояния</strong>
-                <span data-i18n="ladderText">Денежный доход до налогов → Ресурсы после налогов и трансфертов → Фактическое потребление → Многомерная депривация (multidimensional deprivation).</span>
+                <span data-i18n="ladderText">Денежный доход до налогов → Ресурсы после налогов и трансфертов → Потребление за вычетом катастрофических расходов на лечение (OOP) → Многомерная депривация.</span>
             </div>
         </div>
     </div>
@@ -846,7 +883,7 @@
 </main>
 
 <footer data-i18n="footerText">
-    Almaty Management University (AlmaU) • 2026 • Курс «Микроэкономика»
+    Высшая школа бизнеса AlmaU (Graduate School of Business) • 2026 • Курс «Экономика здравоохранения»
 </footer>
 
 <script>
@@ -886,14 +923,14 @@ const GLOBAL_DATABASE = [
 const I18N = {
     ru: {
         mainTitle: 'Кривая Лоренца, измерение неравенства и бедности',
-        mainSub: 'Микроэкономика • Интерактивная песочница Лоренца–Джини и методология анализа распределения доходов • AlmaU',
-        t1Eye: 'Позитивный анализ и измерители • Модуль 01',
+        mainSub: 'Экономика здравоохранения • MBA-O26-ZDR',
+        t1Eye: 'Позитивный анализ и измерители',
         t1Title: 'Как читать данные о неравенстве, бедности и кривой Лоренца',
-        t1Lead: 'Тема связывает позитивный анализ распределения доходов с фундаментальным компромиссом экономической политики — справедливость против эффективности (equity vs. efficiency). Ключевое правило: отличать саму экономическую концепцию от конкретного статистического измерителя.',
-        archTitle: 'Архитектура анализа распределения доходов',
-        coreIdeaTitle: 'Главная мысль',
-        coreIdeaText: 'Неравенство — это характеристика всего распределения доходов (измеряется квинтилями, кривой Лоренца и коэффициентом Джини). Бедность — это положение домохозяйства относительно выбранного порога. Эти понятия связаны, но не тождественны.',
-        lorenzCtrlTitle: 'Песочница кривой Лоренца и Джини',
+        t1Lead: 'Тема связывает позитивный анализ распределения доходов с моделью капитала здоровья Гроссмана и выбором политики здравоохранения — справедливость против эффективности (equity vs. efficiency). Ключевое правило: отличать саму экономическую концепцию от конкретного статистического измерителя.',
+        archTitle: 'От неравенства доходов к капиталу здоровья (модель Гроссмана)',
+        coreIdeaTitle: 'Механизм Гроссмана и индекс здоровья',
+        coreIdeaText: 'В модели Майкла Гроссмана здоровье — это запас капитала (индекс здоровья H_t), который формируется инвестициями (профилактика, питание, медицина) и обесценивается с возрастом. Высокое неравенство (прогиб кривой Лоренца и высокий Джини) лишает нижние квинтили Q1–Q2 ресурсов для инвестиций в здоровье и ускоряет износ их индекса здоровья.',
+        lorenzCtrlTitle: 'Модель кривой Лоренца и Джини',
         lorenzCtrlDesc: 'Выберите страну (24 экономики), настройте квинтили Q1–Q4 или параметрическую кривую.',
         modeQuintile: 'Квинтили и 24 страны',
         modeParam: 'Параметрическая модель',
@@ -931,24 +968,24 @@ const I18N = {
         povTypesTitle: 'Три типа черты бедности (Poverty Line)',
         hardMeasTitle: '4 причины, почему измерение бедности и неравенства трудно',
         mobilityTitle: 'Экономическая мобильность и Great Gatsby Curve',
-        mobilityText1: 'Статический снимок распределения (кривая Лоренца за один год) не показывает перемещения людей между доходными группами во времени и между поколениями (intergenerational mobility). Временная бедность требует страхования и стабилизации дохода, тогда как хроническая — инвестиций в человеческий капитал, здравоохранение, качественное образование, childcare и инфраструктуру.',
+        mobilityText1: 'Статический снимок распределения (кривая Лоренца за один год) не показывает перемещения людей между доходными группами во времени и между поколениями (intergenerational mobility). Временная бедность требует страхования и стабилизации дохода, тогда как хроническая — инвестиций в капитал здоровья Гроссмана, профилактику, качественное образование и доступную медицину.',
         gatsbyTitle: 'Кривая Великого Гэтсби (Great Gatsby Curve)',
-        gatsbyText: 'Международные исследования фиксируют отрицательную связь между текущим уровнем неравенства и межпоколенческой мобильностью. Это эмпирическая корреляция, а не автоматическое доказательство причинности, но она смещает фокус дискуссии от равенства результатов к равенству возможностей.',
+        gatsbyText: 'Международные исследования фиксируют отрицательную связь между текущим уровнем неравенства и межпоколенческой мобильностью. Низкий стартовый запас здоровья в бедных семьях закрепляет передачу бедности между поколениями.',
         ladderTitle: 'Лестница измерения благосостояния',
-        ladderText: 'Денежный доход до налогов → Ресурсы после налогов и трансфертов → Фактическое потребление → Многомерная депривация (multidimensional deprivation).',
+        ladderText: 'Денежный доход до налогов → Ресурсы после налогов и трансфертов → Потребление за вычетом катастрофических расходов на лечение (OOP) → Многомерная депривация.',
         trapsTitle: 'Методологические заметки: как правильно читать кривую Лоренца и индекс Джини',
-        footerText: 'Almaty Management University (AlmaU) • 2026 • Курс «Микроэкономика»'
+        footerText: 'Высшая школа бизнеса AlmaU (Graduate School of Business) • 2026 • Курс «Экономика здравоохранения»'
     },
     en: {
         mainTitle: 'Lorenz Curve, Inequality, and Poverty Measurement',
-        mainSub: 'Microeconomics • Interactive Lorenz–Gini Sandbox & Income Distribution Methodology • AlmaU',
-        t1Eye: 'Positive Analysis & Measurement • Module 01',
+        mainSub: 'Health Economics • MBA-O26-ZDR',
+        t1Eye: 'Positive Analysis & Measurement',
         t1Title: 'How to Read Data on Inequality, Poverty, and the Lorenz Curve',
-        t1Lead: 'This topic connects positive analysis of the income distribution with the core policy trade-off: equity versus efficiency. A fundamental rule is to separate the economic concept from the specific statistical measure.',
-        archTitle: 'Analytical Architecture of Income Distribution',
-        coreIdeaTitle: 'Core Idea',
-        coreIdeaText: 'Inequality describes the entire distribution of income (measured via quintiles, the Lorenz curve, and the Gini coefficient). Poverty describes a household’s position relative to a chosen threshold. They are related but not identical.',
-        lorenzCtrlTitle: 'Lorenz Curve & Gini Sandbox',
+        t1Lead: 'This topic connects positive analysis of income distribution with Grossman’s health capital model and healthcare policy design — equity versus efficiency. A fundamental rule is to separate the economic concept from the specific statistical measure.',
+        archTitle: 'From Income Inequality to Health Capital (Grossman Model)',
+        coreIdeaTitle: 'Grossman Mechanism & Health Index',
+        coreIdeaText: 'In Michael Grossman’s model, health is a durable capital stock (Health Index H_t) built through investments (prevention, nutrition, medical care) that depreciates with age. High inequality (deep Lorenz curve sag and high Gini) deprives bottom quintiles Q1–Q2 of resources to invest in health and accelerates depreciation.',
+        lorenzCtrlTitle: 'Lorenz Curve & Gini Model',
         lorenzCtrlDesc: 'Select an economy (24 countries), tune quintiles Q1–Q4, or use the parametric curve.',
         modeQuintile: 'Quintiles & 24 Countries',
         modeParam: 'Parametric Model',
@@ -986,31 +1023,31 @@ const I18N = {
         povTypesTitle: 'Three Types of Poverty Lines',
         hardMeasTitle: '4 Reasons Why Measuring Inequality and Poverty Is Difficult',
         mobilityTitle: 'Economic Mobility & the Great Gatsby Curve',
-        mobilityText1: 'A static snapshot (a single-year Lorenz curve) does not reveal movement across income groups over time or across generations (intergenerational mobility). Temporary poverty calls for insurance and income stabilization, whereas persistent poverty calls for human capital, health, quality education, childcare, and infrastructure.',
+        mobilityText1: 'A static snapshot (a single-year Lorenz curve) does not reveal movement across income groups over time or across generations (intergenerational mobility). Temporary poverty calls for insurance and income stabilization, whereas persistent poverty calls for Grossman health capital investments, prevention, quality education, and accessible healthcare.',
         gatsbyTitle: 'The Great Gatsby Curve',
-        gatsbyText: 'Cross-country research frequently finds a negative correlation between current inequality and intergenerational mobility. It is a correlation rather than automatic proof of causation, yet it shifts the debate from equality of outcomes toward equality of opportunity.',
+        gatsbyText: 'Cross-country research finds a negative correlation between current inequality and intergenerational mobility. Low initial health stock in poor families reinforces the intergenerational transmission of poverty.',
         ladderTitle: 'Welfare Measurement Ladder',
-        ladderText: 'Pretax cash income → Post-tax & transfer resources → Actual consumption → Multidimensional deprivation.',
+        ladderText: 'Pretax cash income → Post-tax & transfer resources → Consumption net of catastrophic out-of-pocket medical spending (OOP) → Multidimensional deprivation.',
         trapsTitle: 'Methodological Notes: How to Interpret the Lorenz Curve & Gini Index',
-        footerText: 'Almaty Management University (AlmaU) • 2026 • Microeconomics Course'
+        footerText: 'Graduate School of Business AlmaU • 2026 • Health Economics Course'
     }
 };
 
 const DATA = {
     arch: {
         ru: [
-            ['1. Измерение', 'Квинтили, кривая Лоренца, Джини'],
-            ['2. Пороги бедности', 'Абсолютная, относительная, ППС'],
-            ['3. Уровень жизни', 'Потребление, трансферты, налоги'],
-            ['4. Мобильность', 'Жизненный цикл и поколения'],
-            ['5. Политика', 'Справедливость vs. стимулы']
+            ['1. Неравенство доходов', 'Квинтили Q1–Q5, кривая Лоренца, индекс Джини'],
+            ['2. Инвестиции в здоровье (I_t)', 'Доступность профилактики, питания и медуслуг'],
+            ['3. Индекс здоровья (H_t)', 'Запас капитала здоровья Гроссмана и темп износа δ_t'],
+            ['4. Здоровое время и труд', 'Снижение дней болезни, рост продуктивности и дохода'],
+            ['5. Обратная связь и политика', 'Финансирование медицины разрывает круг бедности']
         ],
         en: [
-            ['1. Measurement', 'Quintiles, Lorenz curve, Gini'],
-            ['2. Poverty Lines', 'Absolute, relative, PPP'],
-            ['3. Living Standards', 'Consumption, transfers, taxes'],
-            ['4. Mobility', 'Life cycle & generations'],
-            ['5. Policy', 'Equity vs. work incentives']
+            ['1. Income Inequality', 'Quintiles Q1–Q5, Lorenz curve, Gini coefficient'],
+            ['2. Health Investment (I_t)', 'Affordability of prevention, nutrition & medical care'],
+            ['3. Health Index (H_t)', 'Grossman health capital stock & depreciation rate δ_t'],
+            ['4. Healthy Time & Labor', 'Fewer sick days, higher productivity & earnings'],
+            ['5. Policy Feedback Loop', 'Healthcare financing breaks the poverty-illness trap']
         ]
     },
     ineqMeasures: {
@@ -1018,51 +1055,51 @@ const DATA = {
             ['Квинтили', 'Доли дохода по 20% населения', 'Интуитивность', 'Не показывает распределение внутри групп'],
             ['Коэффициент Джини', 'Общую концентрацию (0–1)', 'Одно число для сравнения', 'Одинаковый Gini может скрывать разную форму кривой'],
             ['Top 1% / Top 10%', 'Концентрацию наверху', 'Хорошо фиксирует сверхдоходы', 'Не описывает нижнюю часть распределения'],
-            ['Consumption inequality', 'Различия в потреблении', 'Ближе к реальному уровню жизни', 'Сложнее измерять в обследованиях']
+            ['Потребление и OOP', 'Реальные расходы без медрасходов', 'Ближе к уровню жизни и здоровью', 'Сложнее измерять в обследованиях']
         ],
         en: [
             ['Quintiles', 'Income shares by population fifth', 'Intuitive', 'Hides within-group distribution'],
             ['Gini Coefficient', 'Overall concentration (0–1)', 'Single comparable statistic', 'Same Gini can mask different curve shapes'],
             ['Top 1% / Top 10%', 'Top-end concentration', 'Captures super-rich dynamics', 'Says little about the bottom tail'],
-            ['Consumption inequality', 'Differences in actual spending', 'Closer to living standards', 'Harder to measure in surveys']
+            ['Consumption & OOP', 'Spending net of medical shocks', 'Closer to living & health standards', 'Harder to measure in surveys']
         ]
     },
     povTypes: {
         ru: [
-            ['Абсолютная черта (Absolute)', 'Фиксирует минимальный реальный объём ресурсов (потребительскую корзину), необходимый для базового выживания, скорректированный на инфляцию.'],
+            ['Абсолютная черта (Absolute)', 'Фиксирует минимальный реальный объём ресурсов (потребительскую корзину и базовую медицину), необходимый для выживания и сохранения индекса здоровья.'],
             ['Относительная черта (Relative)', 'Связывает бедность с типичным уровнем жизни в данном обществе (например, 50% или 60% от медианного дохода).'],
-            ['Административная черта (Administrative)', 'Устанавливается государством для определения права семьи на конкретную программу социальной поддержки (например, черта АСП в РК).']
+            ['Административная черта (Administrative)', 'Устанавливается государством для определения права семьи на социальную поддержку и льготное медобслуживание (например, черта АСП в РК).']
         ],
         en: [
-            ['Absolute Poverty Line', 'Fixes a minimum real standard of resources (basic consumption basket) adjusted over time for inflation.'],
+            ['Absolute Poverty Line', 'Fixes a minimum real standard of resources (basic consumption basket & essential care) needed to preserve survival and baseline health stock.'],
             ['Relative Poverty Line', 'Links poverty to typical living standards in a given society (e.g., 50% or 60% of median income).'],
-            ['Administrative Threshold', 'Set by law or regulation to determine household eligibility for a specific social assistance program (e.g., TSA in Kazakhstan).']
+            ['Administrative Threshold', 'Set by law to determine household eligibility for targeted social assistance and subsidized healthcare (e.g., TSA in Kazakhstan).']
         ]
     },
     hardMeas: {
         ru: [
-            ['1. Неденежные трансферты и налоговые кредиты', 'Учёт только денежного дохода до налогов игнорирует продовольственную, жилищную, медицинскую помощь и возвратные налоговые кредиты.'],
-            ['2. Жизненный цикл (Life Cycle)', 'Низкий годовой доход студента или пенсионера не означает хроническую бедность: доход предсказуемо меняется с возрастом.'],
-            ['3. Временный vs. постоянный доход', 'Временный провал дохода сглаживается сбережениями и кредитом; постоянный доход и потребление точнее отражают благосостояние.'],
+            ['1. Неденежные трансферты и пакеты ГОБМП/ОСМС', 'Учёт только денежного дохода до налогов игнорирует гарантированную медицинскую, жилищную и продовольственную помощь.'],
+            ['2. Жизненный цикл и износ капитала здоровья', 'Низкий годовой доход студента или пенсионера означает разный запас здоровья H_t и разные потребности в медицинских расходах.'],
+            ['3. Шоки здоровья и катастрофические расходы (OOP)', 'Тяжёлая болезнь одновременно снижает трудовой доход и вынуждает тратить сбережения на лечение, толкая семью за черту бедности.'],
             ['4. Размер и состав домохозяйства', 'Одинаковый доход означает разный уровень жизни для одинокого человека и семьи из пяти человек; нужны шкалы эквивалентности.']
         ],
         en: [
-            ['1. In-Kind Transfers & Tax Credits', 'Measuring only pretax cash income misses food, housing, and medical aid as well as refundable tax credits.'],
-            ['2. The Economic Life Cycle', 'A low annual income for a student or retiree does not imply lifelong deprivation; income follows a predictable age profile.'],
-            ['3. Transitory vs. Permanent Income', 'Temporary shocks can be smoothed via saving and borrowing; permanent income and consumption better reflect living standards.'],
+            ['1. In-Kind Transfers & Health Benefit Packages', 'Measuring only pretax cash income misses subsidized healthcare, housing, and food assistance.'],
+            ['2. Life Cycle & Health Capital Depreciation', 'A low annual income for a student versus a retiree masks sharply different health stocks H_t and medical care needs.'],
+            ['3. Health Shocks & Catastrophic OOP Spending', 'Severe illness simultaneously cuts labor earnings and forces out-of-pocket medical spending, pushing families into poverty.'],
             ['4. Household Size & Equivalence', 'The same household income yields different living standards for one person versus a family of five; equivalence scales are needed.']
         ]
     },
     traps: {
         ru: [
-            ['1. Пересечение кривых Лоренца', 'Две страны могут иметь одинаковый индекс Джини, но разные формы кривой Лоренца: в одной беднее нижний квинтиль, в другой сильнее концентрация в Top 1%. Всегда смотрите на оба графика вместе.'],
-            ['2. Gini снизился, но бедность выросла', 'Экономический спад может сильнее ударить по высоким доходам, сжав распределение (ниже Gini), но опустив часть семей ниже абсолютной черты бедности. Джини не измеряет уровень жизни.'],
-            ['3. До налогов vs. после налогов (Market vs. Disposable)', 'Прогрессивные налоги и адресные трансферты сдвигают кривую Лоренца влево-вверх к линии 45°, снижая коэффициент Джини. Официальные данные разных стран могут считать доход до или после налогов.']
+            ['1. Пересечение кривых Лоренца и градиент здоровья', 'Две страны могут иметь одинаковый индекс Джини, но разные формы кривой Лоренца: в одной беднее нижний квинтиль Q1, что сильнее бьёт по средней продолжительности жизни (кривая Престона).'],
+            ['2. Gini снизился, но бедность и заболеваемость выросли', 'Экономический спад может сильнее ударить по высоким доходам (ниже Gini), но опустить часть семей ниже порога базового питания и профилактики. Джини не измеряет уровень жизни.'],
+            ['3. До налогов vs. после налогов и трансфертов', 'Прогрессивные налоги, адресные выплаты и всеобщий охват здравоохранением сдвигают кривую Лоренца влево-вверх к линии 45°, снижая реальное неравенство благосостояния.']
         ],
         en: [
-            ['1. Intersecting Lorenz Curves', 'Two countries can share the exact same Gini index yet have crossing Lorenz curves: one may have a poorer bottom quintile while the other has a richer top 1%. Always inspect both charts together.'],
-            ['2. Gini Falls While Poverty Rises', 'A recession can hit top incomes harder, compressing the distribution (lower Gini) while pushing families below an absolute poverty line. Gini does not measure living standards.'],
-            ['3. Market vs. Disposable Income', 'Progressive taxes and targeted transfers shift the Lorenz curve up toward the 45° line, reducing the Gini coefficient. Cross-country datasets differ on whether income is measured pre- or post-tax.']
+            ['1. Intersecting Lorenz Curves & Health Gradient', 'Two countries can share the same Gini index yet have crossing Lorenz curves: a poorer bottom quintile Q1 produces steeper losses in life expectancy (Preston curve).'],
+            ['2. Gini Falls While Poverty & Morbidity Rise', 'A recession can hit top incomes harder (lower Gini) while pushing families below thresholds for nutrition and preventive care. Gini does not measure living standards.'],
+            ['3. Market vs. Post-Tax & Transfer Income', 'Progressive taxes, targeted transfers, and universal health coverage shift the Lorenz curve up toward the 45° line, lowering effective welfare inequality.']
         ]
     }
 };
@@ -1113,6 +1150,7 @@ function setLang(lang) {
     currentLang = lang;
     $('btnRu').classList.toggle('active', lang === 'ru');
     $('btnEn').classList.toggle('active', lang === 'en');
+    document.documentElement.lang = lang;
 
     document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.dataset.i18n;
@@ -1229,23 +1267,27 @@ function updateDashboard() {
 function drawLorenzSvg(cumPop, cumInc, gini) {
     const svgL = $('svgLorenz');
     const L = currentLang === 'ru';
-    // Расширенная рабочая область внутри viewBox 500x295
-    const gx = p => 56 + p * 422;
-    const gy = y => 248 - y * 212;
+    // Строго квадратная область построения 360x360 (каждый шаг 20% = 72x72 px)
+    const originX = 68;
+    const originY = 396;
+    const size = 360;
+    const gx = p => originX + p * size;
+    const gy = y => originY - y * size;
 
     let html = `
-        <line x1="56" y1="248" x2="482" y2="248" stroke="#64748b" stroke-width="1.5"/>
-        <line x1="56" y1="30" x2="56" y2="248" stroke="#64748b" stroke-width="1.5"/>
-        <text x="267" y="284" fill="#94a3b8" font-size="11" text-anchor="middle">${L ? 'Накопленная доля населения (%)' : 'Cumulative Population Share (%)'}</text>
-        <text x="15" y="139" fill="#94a3b8" font-size="11" transform="rotate(-90 15 139)" text-anchor="middle">${L ? 'Накопленная доля дохода (%)' : 'Cumulative Income Share (%)'}</text>
+        <line x1="${originX}" y1="${originY}" x2="${originX + size + 10}" y2="${originY}" stroke="#64748b" stroke-width="1.5"/>
+        <line x1="${originX}" y1="${originY - size - 10}" x2="${originX}" y2="${originY}" stroke="#64748b" stroke-width="1.5"/>
+        <text x="${originX + size / 2}" y="444" fill="#94a3b8" font-size="11.5" font-weight="600" text-anchor="middle">${L ? 'Накопленная доля населения (%)' : 'Cumulative Population Share (%)'}</text>
+        <text x="18" y="${originY - size / 2}" fill="#94a3b8" font-size="11.5" font-weight="600" transform="rotate(-90 18 ${originY - size / 2})" text-anchor="middle">${L ? 'Накопленная доля дохода (%)' : 'Cumulative Income Share (%)'}</text>
+        <text x="${originX - 8}" y="${originY + 14}" fill="#64748b" font-size="10" text-anchor="end">0%</text>
     `;
 
     [0.2, 0.4, 0.6, 0.8, 1.0].forEach(v => {
         html += `
-            <line x1="56" y1="${gy(v)}" x2="478" y2="${gy(v)}" stroke="#222730" stroke-width="1"/>
-            <line x1="${gx(v)}" y1="36" x2="${gx(v)}" y2="248" stroke="#222730" stroke-width="1"/>
-            <text x="${gx(v)}" y="264" fill="#94a3b8" font-size="10" text-anchor="middle">${Math.round(v * 100)}%</text>
-            <text x="50" y="${gy(v) + 4}" fill="#94a3b8" font-size="10" text-anchor="end">${Math.round(v * 100)}%</text>
+            <line x1="${originX}" y1="${gy(v)}" x2="${originX + size}" y2="${gy(v)}" stroke="#262c38" stroke-width="1"/>
+            <line x1="${gx(v)}" y1="${originY - size}" x2="${gx(v)}" y2="${originY}" stroke="#262c38" stroke-width="1"/>
+            <text x="${gx(v)}" y="${originY + 17}" fill="#94a3b8" font-size="10.5" text-anchor="middle">${Math.round(v * 100)}%</text>
+            <text x="${originX - 8}" y="${gy(v) + 4}" fill="#94a3b8" font-size="10.5" text-anchor="end">${Math.round(v * 100)}%</text>
         `;
     });
 
@@ -1263,25 +1305,26 @@ function drawLorenzSvg(cumPop, cumInc, gini) {
     ].join(' ');
     html += `<polygon points="${areaAPts}" fill="rgba(251, 113, 133, 0.22)"/>`;
 
+    // Диагональ ровно под 45° благодаря одинаковому масштабу X и Y
     html += `
         <line x1="${gx(0)}" y1="${gy(0)}" x2="${gx(1)}" y2="${gy(1)}" stroke="#34d399" stroke-width="2.2" stroke-dasharray="6,4"/>
-        <text x="${gx(0.49)}" y="${gy(0.58)}" fill="#34d399" font-size="10.5" font-weight="bold" transform="rotate(-27 ${gx(0.49)} ${gy(0.58)})">${L ? 'Линия равенства (45°)' : 'Line of Equality (45°)'}</text>
+        <text x="${gx(0.48)}" y="${gy(0.53)}" fill="#34d399" font-size="11" font-weight="bold" transform="rotate(-45 ${gx(0.48)} ${gy(0.53)})">${L ? 'Линия равенства (45°)' : 'Line of Equality (45°)'}</text>
     `;
 
     const curvePts = cumPop.map((p, i) => `${gx(p)},${gy(cumInc[i])}`).join(' ');
     html += `<polyline points="${curvePts}" fill="none" stroke="#fb7185" stroke-width="3.5" stroke-linejoin="round"/>`;
 
     cumPop.forEach((p, i) => {
-        html += `<circle cx="${gx(p)}" cy="${gy(cumInc[i])}" r="4.8" fill="#38bdf8" stroke="#121417" stroke-width="1.6"/>`;
+        html += `<circle cx="${gx(p)}" cy="${gy(cumInc[i])}" r="5" fill="#38bdf8" stroke="#121417" stroke-width="1.6"/>`;
         if (i > 0 && i < 5) {
-            html += `<text x="${gx(p) + 5}" y="${gy(cumInc[i]) + 13}" fill="#cbd5e1" font-size="9.5" font-family="JetBrains Mono, monospace">${(cumInc[i]*100).toFixed(1)}%</text>`;
+            html += `<text x="${gx(p) + 7}" y="${gy(cumInc[i]) + 15}" fill="#cbd5e1" font-size="10" font-family="JetBrains Mono, monospace">${(cumInc[i]*100).toFixed(1)}%</text>`;
         }
     });
 
     if (gini > 0.04) {
-        html += `<text x="${gx(0.58)}" y="${gy(0.42)}" fill="#fb7185" font-size="13" font-weight="bold">A</text>`;
+        html += `<text x="${gx(0.57)}" y="${gy(0.44)}" fill="#fb7185" font-size="14" font-weight="bold">A</text>`;
     }
-    html += `<text x="${gx(0.84)}" y="${gy(0.14)}" fill="#38bdf8" font-size="13" font-weight="bold">B (AUC)</text>`;
+    html += `<text x="${gx(0.84)}" y="${gy(0.12)}" fill="#38bdf8" font-size="13.5" font-weight="bold">B (AUC)</text>`;
 
     svgL.innerHTML = html;
 }
@@ -1295,38 +1338,50 @@ function drawQuintileBarsSvg(qShares) {
     const colors = ['#fb7185', '#fbbf24', '#38bdf8', '#34d399', '#a78bfa'];
     const maxScale = Math.max(70, Math.ceil(Math.max(...qShares) / 10) * 10);
 
-    const gy = val => 248 - (val / maxScale) * 208;
+    const originX = 52;
+    const originY = 396;
+    const height = 360;
+    const width = 382;
+    const gy = val => originY - (val / maxScale) * height;
     const eqLineY = gy(20);
 
     let html = `
-        <line x1="48" y1="248" x2="482" y2="248" stroke="#64748b" stroke-width="1.5"/>
-        <line x1="48" y1="30" x2="48" y2="248" stroke="#64748b" stroke-width="1.5"/>
-        <line x1="48" y1="${eqLineY}" x2="478" y2="${eqLineY}" stroke="#34d399" stroke-dasharray="4,4" stroke-width="1.4"/>
-        <text x="475" y="${eqLineY - 5}" fill="#34d399" font-size="10" font-weight="bold" text-anchor="end">${L ? 'Линия равенства = 20%' : 'Equal Share = 20%'}</text>
+        <line x1="${originX}" y1="${originY}" x2="${originX + width}" y2="${originY}" stroke="#64748b" stroke-width="1.5"/>
+        <line x1="${originX}" y1="${originY - height - 10}" x2="${originX}" y2="${originY}" stroke="#64748b" stroke-width="1.5"/>
+        <text x="${originX + width / 2}" y="444" fill="#94a3b8" font-size="11.5" font-weight="600" text-anchor="middle">${L ? 'Доходные квинтили населения (по 20%)' : 'Population Income Quintiles (20% each)'}</text>
+        <text x="16" y="${originY - height / 2}" fill="#94a3b8" font-size="11.5" font-weight="600" transform="rotate(-90 16 ${originY - height / 2})" text-anchor="middle">${L ? 'Доля совокупного дохода (%)' : 'Share of Total Income (%)'}</text>
     `;
 
-    [20, 40, 60].forEach(v => {
+    [10, 20, 30, 40, 50, 60].forEach(v => {
         if (v <= maxScale) {
-            html += `<text x="42" y="${gy(v) + 4}" fill="#64748b" font-size="9.5" text-anchor="end">${v}%</text>`;
+            html += `
+                <line x1="${originX}" y1="${gy(v)}" x2="${originX + width - 6}" y2="${gy(v)}" stroke="#262c38" stroke-width="1"/>
+                <text x="${originX - 8}" y="${gy(v) + 4}" fill="#94a3b8" font-size="10.5" text-anchor="end">${v}%</text>
+            `;
         }
     });
 
-    qShares.forEach((val, idx) => {
-        const bw = 58;
-        const bx = 68 + idx * 82;
-        const bh = Math.max(3, (val / maxScale) * 208);
-        const by = 248 - bh;
+    html += `
+        <line x1="${originX}" y1="${eqLineY}" x2="${originX + width - 6}" y2="${eqLineY}" stroke="#34d399" stroke-dasharray="5,4" stroke-width="1.6"/>
+        <rect x="${originX + width - 166}" y="${eqLineY - 21}" width="158" height="17" rx="4" fill="#14171c" fill-opacity="0.88"/>
+        <text x="${originX + width - 10}" y="${eqLineY - 9}" fill="#34d399" font-size="10.5" font-weight="bold" text-anchor="end">${L ? 'Линия равенства = 20%' : 'Equal Share = 20%'}</text>
+    `;
 
-        // Если вершина столбца или подпись рядом с линией 20%, сдвигаем подпись так, чтобы она не пересекала пунктир
-        let labelY = by - 6;
-        if (Math.abs(labelY - eqLineY) < 11) {
-            labelY = val >= 20 ? eqLineY - 12 : eqLineY + 13;
+    qShares.forEach((val, idx) => {
+        const bw = 54;
+        const bx = originX + 18 + idx * 72;
+        const bh = Math.max(4, (val / maxScale) * height);
+        const by = originY - bh;
+
+        let labelY = by - 7;
+        if (Math.abs(labelY - eqLineY) < 14) {
+            labelY = val >= 20 ? eqLineY - 14 : eqLineY + 15;
         }
 
         html += `
             <rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="6" fill="${colors[idx]}" fill-opacity="0.88"/>
-            <text x="${bx + bw / 2}" y="${labelY}" fill="#f1f5f9" font-size="11" font-weight="bold" font-family="JetBrains Mono, monospace" text-anchor="middle">${val.toFixed(1)}%</text>
-            <text x="${bx + bw / 2}" y="266" fill="#94a3b8" font-size="10" text-anchor="middle">${labels[idx]}</text>
+            <text x="${bx + bw / 2}" y="${labelY}" fill="#f1f5f9" font-size="11.5" font-weight="bold" font-family="JetBrains Mono, monospace" text-anchor="middle">${val.toFixed(1)}%</text>
+            <text x="${bx + bw / 2}" y="${originY + 18}" fill="#94a3b8" font-size="10.5" text-anchor="middle">${labels[idx]}</text>
         `;
     });
 
@@ -1343,6 +1398,7 @@ $('ineqSlider').addEventListener('input', () => {
 });
 
 initCountryDropdown();
+loadCountryPreset($('countrySelect').value);
 setLang('ru');
 </script>
 </body>
