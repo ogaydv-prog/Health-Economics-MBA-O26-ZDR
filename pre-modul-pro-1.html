@@ -413,10 +413,10 @@
 
       <div class="p-4 bg-[#141d2e] rounded-xl border border-slate-700/80 text-xs text-slate-300 leading-relaxed" data-i18n="s4_comment">
         <strong class="text-sky-400 block mb-1">Почему в здравоохранении нельзя приравнивать потребность к спросу (формула воронки):</strong>
-- <strong>Потребность (Need)</strong> — все люди в популяции, объективно нуждающиеся в лечении (<em>Население × Распространённость</em>).<br>
-- <strong>Распознанная потребность</strong> — только те, кто знает о своём диагнозе благодаря скринингу и первичной диагностике.<br>
-- <strong>Платёжеспособный спрос (Demand)</strong> — пациенты, дошедшие до врача с учётом охвата страховкой (ОСМС) и барьера соплатежа из собственного кармана.<br>
-- <strong>Полученная помощь</strong> — фактический объём услуг, ограниченный пропускной способностью клиник и врачей. Если спрос превышает мощность поставщиков, возникает <em>дефицит мощностей (очередь)</em>, и простое расширение страхового пакета без инвестиций в врачей и койки лишь удлинит лист ожидания.
+• <strong>Потребность (Need)</strong> — все люди в популяции, объективно нуждающиеся в лечении (<em>Население × Распространённость</em>).<br>
+• <strong>Распознанная потребность</strong> — только те, кто знает о своём диагнозе благодаря скринингу и первичной диагностике.<br>
+• <strong>Платёжеспособный спрос (Demand)</strong> — пациенты, дошедшие до врача с учётом охвата страховкой (ОСМС) и барьера соплатежа из собственного кармана.<br>
+• <strong>Полученная помощь</strong> — фактический объём услуг, ограниченный пропускной способностью клиник и врачей. Если спрос превышает мощность поставщиков, возникает <em>дефицит мощностей (очередь)</em>, и простое расширение страхового пакета без инвестиций в врачей и койки лишь удлинит лист ожидания.
       </div>
     </div>
   </section>
@@ -565,7 +565,7 @@
           <div id="hf-sliders-container" class="space-y-2.5 flex-1"></div>
         </div>
 
-        <!-- Правая колонка: SVG Sankey с безопасными полями и пропорциональным масштабом -->
+        <!-- Правая колонка: SVG Sankey без горизонтального скролла и пустых полей -->
         <div class="lg:col-span-8 bg-[#070d17] border border-slate-800 rounded-2xl p-3.5 flex flex-col justify-between">
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs pb-1.5 border-b border-slate-800/80">
             <span id="hf-sankey-title" class="font-bold text-slate-200">Движение средств: Налоги РБ (КГД) → Бюджет МЗ РК → Бюджетные программы</span>
@@ -578,8 +578,8 @@
             <div class="text-right" data-i18n="hf_col3">3. Бюджетные программы</div>
           </div>
 
-          <div class="w-full flex-1 flex items-center justify-center overflow-x-auto py-1">
-            <svg id="healthSankeySvg" class="w-full min-w-[780px] h-[490px] lg:h-[520px] select-none block" viewBox="0 0 1240 530" preserveAspectRatio="xMidYMid meet"></svg>
+          <div class="w-full flex-1 flex items-center justify-center py-1">
+            <svg id="healthSankeySvg" class="w-full h-[500px] lg:h-[530px] select-none block" viewBox="0 0 1060 520" preserveAspectRatio="xMidYMid meet"></svg>
           </div>
         </div>
       </div>
@@ -1570,23 +1570,22 @@
     const safeTotal = Math.max(total, 0.001);
     const scaleFactor = baseTotal > 0 ? total / baseTotal : 1;
 
-    // Уменьшено на ~10% по вертикали и сдвинуто внутрь по горизонтали, чтобы края и боковые подписи не упирались
-    const svgW = 1240;
-    const svgH = 530;
-    const padTop = 34;
-    const padBottom = 34;
+    const svgW = 1060;
+    const svgH = 520;
+    const padTop = 18;
+    const padBottom = 18;
     const usableH = svgH - padTop - padBottom;
     const nodeW = 20;
-    const col1X = 255;
-    const col2X = 560;
-    const col3X = 835;
+    const col1X = 185;
+    const col2X = 485;
+    const col3X = 765;
 
     // Stage 1: Sources
     const gap1 = 12;
     const availH1 = usableH - gap1 * (srcResults.length - 1);
     let y1 = padTop;
     const s1Nodes = srcResults.map(s => {
-      const h = Math.max(22, (s.val / safeTotal) * availH1);
+      const h = Math.max(26, (s.val / safeTotal) * availH1);
       const n = { ...s, x: col1X - nodeW, y: y1, w: nodeW, h, outOffset: 0 };
       y1 += h + gap1;
       return n;
@@ -1604,7 +1603,7 @@
       });
     });
 
-    const gap2 = d.pools.length > 1 ? 26 : 0;
+    const gap2 = d.pools.length > 1 ? 24 : 0;
     const availH2 = usableH - gap2 * (d.pools.length - 1);
     let y2 = padTop;
     const s2Nodes = d.pools.map(p => {
@@ -1625,11 +1624,11 @@
     }));
     const progSum = progItems.reduce((a, p) => a + p.val, 0) || 1;
 
-    const gap3 = 14;
+    const gap3 = 11;
     const availH3 = usableH - gap3 * (progItems.length - 1);
     let y3 = padTop;
     const s3Nodes = progItems.map(pr => {
-      const h = Math.max(24, (pr.val / progSum) * availH3);
+      const h = Math.max(28, (pr.val / progSum) * availH3);
       const n = { ...pr, share: pr.val / progSum, x: col3X, y: y3, w: nodeW, h, inOffset: 0 };
       y3 += h + gap3;
       return n;
@@ -1752,8 +1751,8 @@
     s2Nodes.forEach(n => {
       const sh = ((n.val / safeTotal) * 100).toFixed(1);
       const rawMidY = n.y + n.h / 2;
-      const midY = Math.max(26, Math.min(svgH - 26, rawMidY));
-      const boxW = 248;
+      const midY = Math.max(24, Math.min(svgH - 24, rawMidY));
+      const boxW = 246;
       const boxX = n.x + n.w / 2 - boxW / 2;
       nodes += `<g onmouseenter="hfHighlightNode(event, '${n.id}', '${escAttr(n.name[currentLang])}', '${fmtHealthMoney(n.val, d)}', '${sh}%', 'Контур', '${n.color}', '${escAttr(n.desc[currentLang])}', '${escAttr(n.legal[currentLang])}')"
         onmousemove="hfMoveTooltip(event)" onmouseleave="hfResetHighlight()">
@@ -1764,24 +1763,24 @@
       </g>`;
     });
 
-    // Render Stage 3 Nodes (с переносом длинных названий в 2 строки, чтобы не обрезались справа)
+    // Render Stage 3 Nodes
     s3Nodes.forEach(n => {
       const sh = (n.share * 100).toFixed(1);
       const midY = n.y + n.h / 2;
-      const lines = wrapSvgLabel(n.name[currentLang], 32);
       const textStartX = n.x + n.w + 10;
+      const lines = n.h >= 40 ? wrapSvgLabel(n.name[currentLang], 34) : [n.name[currentLang]];
 
       let labelSvg = '';
       if (lines.length === 1) {
         labelSvg = `
-          <text x="${textStartX}" y="${midY - 3}" text-anchor="start" fill="#f1f5f9" font-size="11" font-weight="700">${lines[0]}</text>
+          <text x="${textStartX}" y="${midY - 2}" text-anchor="start" fill="#f1f5f9" font-size="11" font-weight="700">${lines[0]}</text>
           <text x="${textStartX}" y="${midY + 11}" text-anchor="start" fill="#94a3b8" font-size="10" class="mono-font">${fmtHealthMoney(n.val, d)} (${sh}%)</text>
         `;
       } else {
         labelSvg = `
-          <text x="${textStartX}" y="${midY - 8}" text-anchor="start" fill="#f1f5f9" font-size="10.5" font-weight="700">${lines[0]}</text>
-          <text x="${textStartX}" y="${midY + 4}" text-anchor="start" fill="#f1f5f9" font-size="10.5" font-weight="700">${lines[1]}</text>
-          <text x="${textStartX}" y="${midY + 16}" text-anchor="start" fill="#94a3b8" font-size="10" class="mono-font">${fmtHealthMoney(n.val, d)} (${sh}%)</text>
+          <text x="${textStartX}" y="${midY - 8}" text-anchor="start" fill="#f1f5f9" font-size="11" font-weight="700">${lines[0]}</text>
+          <text x="${textStartX}" y="${midY + 5}" text-anchor="start" fill="#f1f5f9" font-size="11" font-weight="700">${lines[1]}</text>
+          <text x="${textStartX}" y="${midY + 18}" text-anchor="start" fill="#94a3b8" font-size="10" class="mono-font">${fmtHealthMoney(n.val, d)} (${sh}%)</text>
         `;
       }
 
