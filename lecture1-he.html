@@ -75,18 +75,14 @@
     gap: 14px;
   }
 
-  .brand-logo {
-    width: 46px;
+  .brand-logo-img {
     height: 46px;
-    border-radius: 11px;
-    background: linear-gradient(145deg, #162238 0%, #0b111e 100%);
-    border: 1px solid var(--border-neon-strong);
-    box-shadow: 0 0 16px rgba(56, 189, 248, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    width: auto;
+    max-width: 190px;
+    object-fit: contain;
+    display: block;
     flex-shrink: 0;
-    padding: 4px;
+    border-radius: 6px;
   }
 
   .brand-title h1 {
@@ -105,17 +101,6 @@
     display: flex;
     align-items: center;
     gap: 12px;
-  }
-
-  .meta-pill {
-    font-size: 12px;
-    font-weight: 600;
-    color: #e2e8f0;
-    background: rgba(30, 41, 59, 0.75);
-    border: 1px solid var(--border-neon-strong);
-    padding: 6px 13px;
-    border-radius: 20px;
-    letter-spacing: 0.2px;
   }
 
   /* Language Toggle */
@@ -820,31 +805,13 @@
 <header class="top-header">
   <div class="header-inner">
     <div class="brand-block">
-      <div class="brand-logo" title="AlmaU Graduate School of Business">
-        <svg viewBox="0 0 48 48" width="36" height="36" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="gsbShieldGrad" x1="6" y1="4" x2="42" y2="44" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#38bdf8"/>
-              <stop offset="55%" stop-color="#5c9ce6"/>
-              <stop offset="100%" stop-color="#3ecf8e"/>
-            </linearGradient>
-          </defs>
-          <path d="M24 3L41 10.5V23.5C41 34.2 33.7 41.8 24 45C14.3 41.8 7 34.2 7 23.5V10.5L24 3Z"
-                fill="rgba(56, 189, 248, 0.1)" stroke="url(#gsbShieldGrad)" stroke-width="2.2"/>
-          <rect x="14.5" y="26" width="4" height="9" rx="1.2" fill="#5c9ce6"/>
-          <rect x="21.5" y="21" width="4" height="14" rx="1.2" fill="#38bdf8"/>
-          <rect x="28.5" y="15" width="4" height="20" rx="1.2" fill="#3ecf8e"/>
-          <path d="M14 21.5L22.5 15.5L32.5 10.5" stroke="#f5a623" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="32.5" cy="10.5" r="2.3" fill="#f5a623"/>
-        </svg>
-      </div>
+      <img src="jsb.logo.png" alt="GSB AlmaU Logo" class="brand-logo-img">
       <div class="brand-title">
         <h1 id="hdr-title">Экономика в здравоохранении и healthcare-систем — Интерактивный дашборд</h1>
-        <p id="hdr-sub">Курс MBA · Лекция 1: Современные подходы, эффективность, справедливость и UHC (ВОУЗ)</p>
+        <p id="hdr-sub">Курс MBA · Лекция 1: Современные подходы, эффективность, справедливость и UHC (ВОУЗ — всеобщий охват услугами здравоохранения)</p>
       </div>
     </div>
     <div class="header-controls">
-      <span class="meta-pill" id="hdr-meta">AlmaU · Высшая школа бизнеса</span>
       <div class="lang-switch" role="group" aria-label="Language switch">
         <button class="lang-btn active" id="btn-ru" onclick="setLang('ru')">RU</button>
         <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
@@ -942,9 +909,6 @@ function setLang(lang) {
   document.getElementById('hdr-sub').textContent = lang === 'ru'
     ? 'Курс MBA · Лекция 1: Современные подходы, эффективность, справедливость и UHC (ВОУЗ — всеобщий охват услугами здравоохранения)'
     : 'MBA Course · Lecture 1: Modern Approaches, Efficiency, Equity & UHC (Universal Health Coverage)';
-  document.getElementById('hdr-meta').textContent = lang === 'ru'
-    ? 'AlmaU · Высшая школа бизнеса'
-    : 'AlmaU · Graduate School of Business';
 
   renderTabs();
   renderAllContent();
@@ -1090,7 +1054,7 @@ function getTab1Data(ru) {
     {
       step: '4. Результат для здоровья (Outcomes)',
       title: 'Снижение смертности, QALY и DALY',
-      detail: 'Реальное изменение состояния пациента: выживаемость, контроль артериального давления, прирост QALY (годов жизни с поправкой на качество) и снижение DALY (годов жизни, скорректированных по нетрудоспособности).',
+      detail: 'Реальное изменение состояния пациента: выживаемость, контроль артериального давления, прирост QALY (годов жизни с поправкой на качество) и снижение DALY (годов жизни, скорр. по нетрудоспособности).',
       breakRisk: 'Точка сбоя 4: Низкое качество помощи (дефекты лечения) обнуляет эффект от формального охвата услугами.'
     },
     {
@@ -1288,6 +1252,7 @@ function renderTab1() {
           <div class="card-title">${ru ? 'Причинная цепочка создания ценности: от ресурсов к общественной ценности' : 'Causal Value Creation Chain: From Inputs to Societal Value'}</div>
           <div class="card-subtitle">${ru ? 'Нажмите на любой этап цепочки, чтобы увидеть точку потенциального разрыва эффективности' : 'Click any stage in the chain to inspect potential efficiency breakdown points'}</div>
         </div>
+        <span class="fig-badge emerald">${ru ? 'Рис. 2 · Цепочка ценности' : 'Fig. 2 · Value Chain'}</span>
       </div>
 
       <div class="flow-nodes" id="t1-chain-nodes">
@@ -1339,7 +1304,6 @@ function updateTab2() {
   const ptC = { x: 74, y: 43 };
   const ptD = { x: 48, y: 43 };
 
-  // Dynamic transition arrow along the PPF curve from B (x=48) to curX (appears when curX > 48, disappears when back at B)
   let shiftArrowSvg = '';
   if (curX > 48) {
     const endX = Math.min(curX, 85);
@@ -1386,13 +1350,11 @@ function updateTab2() {
         ${ru ? 'Специализированная стационарная помощь (Y)' : 'Specialized Inpatient Care (Y)'}
       </text>
 
-      <!-- Base PPF Curve -->
       <path d="${pathD}" fill="none" stroke="#5c9ce6" stroke-width="3"/>
       <text x="${sx(83)}" y="${sy(ppfY(83)) - 10}" fill="#5c9ce6" font-size="10.5" font-weight="700">
         ${ru ? 'КПВ (PPF)' : 'PPF'}
       </text>
 
-      <!-- Dynamic Yellow Arrow B -> C -->
       ${shiftArrowSvg}
 
       ${state.ppfShowD ? `
@@ -1429,7 +1391,7 @@ function updateTab2() {
     ? `Альтернативная стоимость: ${mrt.toFixed(2)} ед. Y за 1 ед. X`
     : `Opportunity Cost: ${mrt.toFixed(2)} units of Y per X`;
 
-  // Grossman Health Capital H(t) — accurate 1-year step calculation
+  // Grossman Health Capital H(t)
   const invFactor = state.grossmanInv / 100;
   const depFactor = state.grossmanDep / 100;
   let hPoints = [];
@@ -1697,37 +1659,31 @@ function updateTab3() {
       <line x1="${sx(70)-4}" y1="${sy(62)-4}" x2="${sx(58)+6}" y2="${sy(78)+6}"
             stroke="#3ecf8e" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrowGreen4)"/>
 
-      <!-- 1. Current Model (70, 62) -->
       <circle cx="${sx(70)}" cy="${sy(62)}" r="6" fill="#94a3b8" stroke="#fff" stroke-width="1.5"/>
       <text x="${sx(70)+8}" y="${sy(62)+14}" fill="#e2e8f0" font-size="9.8" font-weight="700">
         ${ru ? 'Текущая модель (70; 62)' : 'Current Model (70; 62)'}
       </text>
 
-      <!-- 2. Process Improvement (58, 78) -->
       <circle cx="${sx(58)}" cy="${sy(78)}" r="6" fill="#3ecf8e" stroke="#fff" stroke-width="1.5"/>
       <text x="${sx(58)-6}" y="${sy(78)-10}" text-anchor="middle" fill="#3ecf8e" font-size="9.8" font-weight="700">
         ${ru ? 'Улучшение процесса (58; 78)' : 'Process Improvement (58; 78)'}
       </text>
 
-      <!-- 3. New Technology (88, 91) -->
       <circle cx="${sx(88)}" cy="${sy(91)}" r="6" fill="#5c9ce6" stroke="#fff" stroke-width="1.5"/>
       <text x="${sx(88)-8}" y="${sy(91)+15}" text-anchor="middle" fill="#5c9ce6" font-size="9.8" font-weight="700">
         ${ru ? 'Новая технология (88; 91)' : 'New Technology (88; 91)'}
       </text>
 
-      <!-- 4. Cost Cutting without Quality Control (46, 48) -->
       <circle cx="${sx(46)}" cy="${sy(48)}" r="6" fill="#e05a68" stroke="#fff" stroke-width="1.5"/>
       <text x="${sx(46)+4}" y="${sy(48)+16}" text-anchor="middle" fill="#e05a68" font-size="9.8" font-weight="700">
         ${ru ? 'Урезание затрат без качества (46; 48)' : 'Quality-Blind Cuts (46; 48)'}
       </text>
 
-      <!-- 5. Excess Activity (94, 66) -->
       <circle cx="${sx(94)}" cy="${sy(66)}" r="6" fill="#f5a623" stroke="#fff" stroke-width="1.5"/>
       <text x="${sx(94)+6}" y="${sy(66)-10}" text-anchor="end" fill="#f5a623" font-size="9.8" font-weight="700">
         ${ru ? 'Избыточная активность (94; 66)' : 'Excess Activity (94; 66)'}
       </text>
 
-      <!-- Interactive Simulated Clinic Position -->
       <circle cx="${sx(simX)}" cy="${sy(simY)}" r="7.5" fill="#38bdf8" stroke="#080c14" stroke-width="2"/>
       <text x="${sx(simX)+10}" y="${sy(simY)+4}" fill="#38bdf8" font-size="9.8" font-weight="800">
         ${ru ? `Клиника (${simX.toFixed(0)}; ${simY.toFixed(0)})` : `Clinic (${simX.toFixed(0)}; ${simY.toFixed(0)})`}
@@ -1928,7 +1884,6 @@ function updateTab4() {
   const sx = q => 55 + (q / 105) * 405;
   const sy = p => 260 - (p / 115) * 225;
 
-  // Strictly parallel D1 line: P = (100 + shift) - Q
   const d1StartX = shift;
   const d1StartY = 100;
   const d1EndX = Math.min(105, 100 + shift);
@@ -2413,7 +2368,6 @@ function updateTab6() {
 
   const bWins = icerB < icerA && icerB <= state.htaLambda;
 
-  // Accurate Cost-Effectiveness Plane (X: ΔE in QALY up to 60; Y: ΔC = 120M KZT)
   const sx = e => 145 + (Math.min(62, e) / 62) * 305;
   const sy = c => 195 - (Math.min(150, c) / 150) * 155;
 
@@ -2443,20 +2397,17 @@ function updateTab6() {
       <line x1="55" y1="195" x2="465" y2="195" stroke="#94a3b8" stroke-width="1.5"/>
       <line x1="145" y1="258" x2="145" y2="24" stroke="#94a3b8" stroke-width="1.5"/>
 
-      <!-- Threshold Ray lambda -->
       <line x1="145" y1="195" x2="${sx(maxRayE).toFixed(1)}" y2="${sy(maxRayC).toFixed(1)}"
             stroke="#f5a623" stroke-width="2.2" stroke-dasharray="5,3"/>
       <text x="${Math.min(455, sx(maxRayE) - 4)}" y="${Math.max(42, sy(maxRayC) - 7)}" text-anchor="end" fill="#f5a623" font-size="10" font-weight="700">
         λ = ${state.htaLambda.toFixed(1)} ${ru ? 'млн ₸ / QALY' : 'M KZT / QALY'}
       </text>
 
-      <!-- Option A (ΔC = 120M, ΔE = qalyA) -->
       <circle cx="${ptAx.toFixed(1)}" cy="${ptAy.toFixed(1)}" r="6.5" fill="#a78bfa" stroke="#fff" stroke-width="1.5"/>
       <text x="${ptAx.toFixed(1)}" y="${(ptAy - 11).toFixed(1)}" text-anchor="middle" fill="#a78bfa" font-size="9.8" font-weight="700">
         ${ru ? `А (+${qalyA.toFixed(1)} QALY)` : `A (+${qalyA.toFixed(1)} QALY)`}
       </text>
 
-      <!-- Option B (ΔC = 120M, ΔE = qalyB) -->
       <circle cx="${ptBx.toFixed(1)}" cy="${ptBy.toFixed(1)}" r="7" fill="#3ecf8e" stroke="#fff" stroke-width="1.5"/>
       <text x="${ptBx.toFixed(1)}" y="${(ptBy + 18).toFixed(1)}" text-anchor="middle" fill="#3ecf8e" font-size="9.8" font-weight="700">
         ${ru ? `Б (+${qalyB.toFixed(1)} QALY)` : `B (+${qalyB.toFixed(1)} QALY)`}
@@ -2711,7 +2662,6 @@ function updateTab7() {
     </div>
   `;
 
-  // Preston Curve update
   const leAtSpend = s => Math.min(85.5, 56 + 7.2 * Math.log(Math.max(80, s) / 80));
   const curLE = leAtSpend(state.prestonSpend);
   const px = s => 58 + (s / 8500) * 400;
@@ -2737,13 +2687,13 @@ function updateTab7() {
       <path d="${prestonPath}" fill="none" stroke="#38bdf8" stroke-width="2.8"/>
 
       <circle cx="${px(380)}" cy="${py(67.5)}" r="4.5" fill="#94a3b8"/>
-      <text x="${px(380)+7}" y="${py(67.5)+3}" fill="#94a3b8" font-size="9.5">Таджикистан / Кыргызстан</text>
+      <text x="${px(380)+7}" y="${py(67.5)+3}" fill="#94a3b8" font-size="9.5">${ru ? 'Таджикистан / Кыргызстан' : 'Tajikistan / Kyrgyzstan'}</text>
 
       <circle cx="${px(1150)}" cy="${py(74.4)}" r="5" fill="#3ecf8e"/>
-      <text x="${px(1150)+8}" y="${py(74.4)-4}" fill="#3ecf8e" font-size="10" font-weight="700">Казахстан</text>
+      <text x="${px(1150)+8}" y="${py(74.4)-4}" fill="#3ecf8e" font-size="10" font-weight="700">${ru ? 'Казахстан' : 'Kazakhstan'}</text>
 
       <circle cx="${px(5400)}" cy="${py(84.2)}" r="4.5" fill="#a78bfa"/>
-      <text x="${px(5400)-8}" y="${py(84.2)-7}" text-anchor="end" fill="#a78bfa" font-size="9.5">Япония / ЕС</text>
+      <text x="${px(5400)-8}" y="${py(84.2)-7}" text-anchor="end" fill="#a78bfa" font-size="9.5">${ru ? 'Япония / ЕС' : 'Japan / EU'}</text>
 
       <line x1="${px(state.prestonSpend)}" y1="245" x2="${px(state.prestonSpend)}" y2="${py(curLE)}" stroke="#f5a623" stroke-width="1.2" stroke-dasharray="2,2"/>
       <circle cx="${px(state.prestonSpend)}" cy="${py(curLE)}" r="7.5" fill="#f5a623" stroke="#080c14" stroke-width="2"/>
