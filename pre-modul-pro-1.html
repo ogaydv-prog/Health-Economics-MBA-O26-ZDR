@@ -76,7 +76,7 @@
       transform: scale(1.1);
     }
 
-    /* Логотип Almaty GSB без белой прямоугольной подложки */
+    /* Логотип Almaty GSB */
     .gsb-logo-pad {
       background: transparent;
       border: none;
@@ -86,12 +86,6 @@
       align-items: center;
       justify-content: center;
       box-shadow: none;
-      cursor: pointer;
-      transition: opacity 0.15s ease, transform 0.15s ease;
-    }
-    .gsb-logo-pad:hover {
-      transform: translateY(-1px);
-      opacity: 0.92;
     }
     .gsb-logo-pad img {
       max-height: 64px;
@@ -134,21 +128,8 @@
   <!-- Header -->
   <header class="bg-[#0f172a] border border-slate-800 rounded-2xl p-5 shadow-2xl flex flex-col lg:flex-row justify-between items-start lg:items-center gap-5">
     <div class="flex flex-col sm:flex-row items-start sm:items-center gap-5">
-      <div class="gsb-logo-pad shrink-0" onclick="document.getElementById('gsbLogoInput').click()" title="Нажмите, чтобы прикрепить логотип Almaty GSB (Graduate School of Business)">
-        <img id="gsbLogoImg" src="gsb-logo.png" alt="Almaty GSB — Graduate School of Business" onload="onLogoLoad()" onerror="onLogoError()">
-        <div id="gsbLogoPlaceholder" class="flex items-center gap-3 text-slate-100 select-none">
-          <svg class="w-10 h-11 shrink-0" viewBox="0 0 40 44" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M4 4H36V21C36 31.2 28.8 37.5 20 41C11.2 37.5 4 31.2 4 21V4Z" fill="#0F294A" stroke="#C59B27" stroke-width="2.2"/>
-            <path d="M10 12H30M20 12V33M12 21H28" stroke="#C59B27" stroke-width="1.8" stroke-linecap="round"/>
-            <circle cx="20" cy="21" r="4" fill="#FFFFFF"/>
-          </svg>
-          <div class="leading-tight text-left">
-            <div class="text-sm font-black tracking-wide text-white">ALMATY GSB</div>
-            <div class="text-[11px] font-bold text-slate-300">Graduate School of Business</div>
-            <div id="logo-upload-hint" class="text-[10px] text-sky-400 font-semibold mt-0.5">+ Нажмите, чтобы вставить герб</div>
-          </div>
-        </div>
-        <input type="file" id="gsbLogoInput" accept="image/*" class="hidden" onchange="handleLogoUpload(event)">
+      <div class="gsb-logo-pad shrink-0">
+        <img id="gsbLogoImg" src="gsb.logo.png" alt="Almaty GSB — Graduate School of Business">
       </div>
 
       <div>
@@ -413,10 +394,10 @@
 
       <div class="p-4 bg-[#141d2e] rounded-xl border border-slate-700/80 text-xs text-slate-300 leading-relaxed" data-i18n="s4_comment">
         <strong class="text-sky-400 block mb-1">Почему в здравоохранении нельзя приравнивать потребность к спросу (формула воронки):</strong>
-• <strong>Потребность (Need)</strong> — все люди в популяции, объективно нуждающиеся в лечении (<em>Население × Распространённость</em>).<br>
-• <strong>Распознанная потребность</strong> — только те, кто знает о своём диагнозе благодаря скринингу и первичной диагностике.<br>
-• <strong>Платёжеспособный спрос (Demand)</strong> — пациенты, дошедшие до врача с учётом охвата страховкой (ОСМС) и барьера соплатежа из собственного кармана.<br>
-• <strong>Полученная помощь</strong> — фактический объём услуг, ограниченный пропускной способностью клиник и врачей. Если спрос превышает мощность поставщиков, возникает <em>дефицит мощностей (очередь)</em>, и простое расширение страхового пакета без инвестиций в врачей и койки лишь удлинит лист ожидания.
+- <strong>Потребность (Need)</strong> — все люди в популяции, объективно нуждающиеся в лечении (<em>Население × Распространённость</em>).<br>
+- <strong>Распознанная потребность</strong> — только те, кто знает о своём диагнозе благодаря скринингу и первичной диагностике.<br>
+- <strong>Платёжеспособный спрос (Demand)</strong> — пациенты, дошедшие до врача с учётом охвата страховкой (ОСМС) и барьера соплатежа из собственного кармана.<br>
+- <strong>Полученная помощь</strong> — фактический объём услуг, ограниченный пропускной способностью клиник и врачей. Если спрос превышает мощность поставщиков, возникает <em>дефицит мощностей (очередь)</em>, и простое расширение страхового пакета без инвестиций в врачей и койки лишь удлинит лист ожидания.
       </div>
     </div>
   </section>
@@ -680,7 +661,6 @@
       badge_premodule: 'MBA Премодуль',
       badge_group: 'Группа: MBA O26 ZDR',
       main_title: 'Экономика здравоохранения',
-      logo_hint: '+ Нажмите, чтобы вставить герб',
       tab_1: '1. Старт',
       tab_2: '2. Экономическая оптика',
       tab_3: '3. Дефицит и PPF',
@@ -781,7 +761,6 @@
       badge_premodule: 'MBA Pre-Module',
       badge_group: 'Cohort: MBA O26 ZDR',
       main_title: 'Health Economics',
-      logo_hint: '+ Click to attach GSB crest',
       tab_1: '1. Start',
       tab_2: '2. Economic Lens',
       tab_3: '3. Scarcity & PPF',
@@ -1852,30 +1831,6 @@
     tt.style.top = `${Math.max(10, top)}px`;
   }
 
-  const LOGO_KEY = 'almau_gsb_prem_logo_v1';
-  function initLogo() {
-    const saved = localStorage.getItem(LOGO_KEY);
-    if (saved) document.getElementById('gsbLogoImg').src = saved;
-  }
-  function onLogoLoad() {
-    document.getElementById('gsbLogoImg').style.display = 'block';
-    document.getElementById('gsbLogoPlaceholder').style.display = 'none';
-  }
-  function onLogoError() {
-    document.getElementById('gsbLogoImg').style.display = 'none';
-    document.getElementById('gsbLogoPlaceholder').style.display = 'flex';
-  }
-  function handleLogoUpload(e) {
-    const file = e.target.files && e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = function(ev) {
-      localStorage.setItem(LOGO_KEY, ev.target.result);
-      document.getElementById('gsbLogoImg').src = ev.target.result;
-    };
-    reader.readAsDataURL(file);
-  }
-
   function setLang(lang) {
     currentLang = lang;
     document.documentElement.lang = lang;
@@ -1891,9 +1846,6 @@
       const key = el.getAttribute('data-i18n');
       if (i18n[lang][key]) el.innerHTML = i18n[lang][key];
     });
-
-    const hint = document.getElementById('logo-upload-hint');
-    if (hint) hint.textContent = i18n[lang].logo_hint;
 
     renderActorCard();
     updateChoiceSim();
@@ -2232,7 +2184,6 @@
     }
   }
 
-  initLogo();
   initHealthRates();
 </script>
 </body>
