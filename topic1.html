@@ -265,7 +265,7 @@
                 align-items: flex-start;
             }
 
-            /* Карточки на всю ширину экрана в 2 ровные колонки */
+            /* Все карточки одинаковой ширины и высоты в 2 ровные колонки */
             .cards-row {
                 display: grid;
                 grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -276,18 +276,21 @@
             }
 
             .module-card {
+                display: block;
                 width: 100%;
+                aspect-ratio: 221 / 293;
                 border-radius: 14px;
                 overflow: hidden;
             }
 
             .module-card img {
                 width: 100%;
-                height: auto;
+                height: 100%;
+                object-fit: fill;
                 border-radius: 11px;
             }
 
-            /* 7-я карточка ровно по центру и такого же размера, как остальные */
+            /* 7-я карточка ровно по центру и строго такого же размера, как остальные */
             .cards-row .module-card:last-child {
                 grid-column: 1 / -1;
                 width: calc(50% - 6px);
