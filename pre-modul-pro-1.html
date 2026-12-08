@@ -267,8 +267,19 @@
         <div class="lg:col-span-5 space-y-3.5">
           <h3 class="text-sm font-bold text-white uppercase" data-i18n="s3_sim_hdr">Симулятор: Бюджет, Технологии и Потери</h3>
 
+          <div class="p-2.5 bg-[#070d17] rounded-lg border border-slate-800 mono-font text-[11px] text-slate-300 space-y-1">
+            <div class="flex justify-between items-center">
+              <span class="text-slate-400" data-i18n="s3_f_pot">Граница (100%):</span>
+              <span class="text-sky-400 font-bold">X<sub>max</sub> = B·k<sub>проф</sub>, &nbsp; Y<sub>max</sub> = B·k<sub>леч</sub>·√(1 − s²)</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-slate-400" data-i18n="s3_f_act">Факт (режим):</span>
+              <span class="text-amber-400 font-bold">X = E · X<sub>pot</sub>, &nbsp; Y = E · Y<sub>pot</sub></span>
+            </div>
+          </div>
+
           <div>
-            <div class="flex justify-between text-xs text-slate-300 mb-1"><span data-i18n="s3_sl_b">Ресурсный бюджет системы</span><strong id="lbl-ppf-B" class="text-[#0052ff] mono-font">100 ед.</strong></div>
+            <div class="flex justify-between text-xs text-slate-300 mb-1"><span data-i18n="s3_sl_b">Ресурсный бюджет системы (B)</span><strong id="lbl-ppf-B" class="text-[#0052ff] mono-font">100 ед.</strong></div>
             <input type="range" id="slider-ppf-B" min="60" max="140" value="100" class="vintage-slider w-full" oninput="updatePPFSim()">
           </div>
 
@@ -284,34 +295,34 @@
           </div>
 
           <div>
-            <div class="flex justify-between text-xs text-slate-300 mb-1"><span data-i18n="s3_sl_s">Доля фокуса на профилактике</span><strong id="lbl-ppf-S" class="text-emerald-300 mono-font">45%</strong></div>
+            <div class="flex justify-between text-xs text-slate-300 mb-1"><span data-i18n="s3_sl_s">Доля фокуса на профилактике (s)</span><strong id="lbl-ppf-S" class="text-emerald-300 mono-font">45%</strong></div>
             <input type="range" id="slider-ppf-S" min="5" max="95" value="45" class="vintage-slider w-full" oninput="updatePPFSim()">
           </div>
 
           <div>
-            <div class="flex justify-between text-xs text-slate-300 mb-1"><span data-i18n="s3_sl_eff">Операционная эффективность</span><strong id="lbl-ppf-E" class="text-amber-400 mono-font">85%</strong></div>
+            <div class="flex justify-between text-xs text-slate-300 mb-1"><span data-i18n="s3_sl_eff">Операционная эффективность (E)</span><strong id="lbl-ppf-E" class="text-amber-400 mono-font">85%</strong></div>
             <input type="range" id="slider-ppf-E" min="65" max="100" value="85" class="vintage-slider w-full" oninput="updatePPFSim()">
           </div>
 
           <div class="grid grid-cols-3 gap-2 text-center text-xs">
             <div class="p-2.5 bg-[#141d2e] rounded-lg border border-slate-700">
-              <span class="text-[10px] text-slate-400 block" data-i18n="s3_box_x">Профилактика</span>
+              <span class="text-[10px] text-slate-400 block" data-i18n="s3_box_x">Профилактика (X)</span>
               <strong id="ppf-out-x" class="text-[#00c853] mono-font text-sm">38.3</strong>
             </div>
             <div class="p-2.5 bg-[#141d2e] rounded-lg border border-slate-700">
-              <span class="text-[10px] text-slate-400 block" data-i18n="s3_box_y">Лечение</span>
+              <span class="text-[10px] text-slate-400 block" data-i18n="s3_box_y">Лечение (Y)</span>
               <strong id="ppf-out-y" class="text-[#0052ff] mono-font text-sm">75.9</strong>
             </div>
             <div class="p-2.5 bg-[#141d2e] rounded-lg border border-slate-700">
               <span class="text-[10px] text-slate-400 block" id="ppf-box3-lbl">Резерв (до 100%)</span>
-              <strong id="ppf-out-mrt" class="text-[#ff1744] mono-font text-sm">0.0</strong>
+              <strong id="ppf-out-mrt" class="text-[#ff1744] mono-font text-sm">+6.8 / +13.4</strong>
             </div>
           </div>
 
           <div id="ppf-regime-box" class="p-3 bg-amber-500/10 border border-amber-500/40 rounded-xl text-xs text-amber-200 leading-relaxed"></div>
         </div>
 
-        <div class="lg:col-span-7 h-[390px]">
+        <div class="lg:col-span-7 h-[410px]">
           <canvas id="ppfChartCanvas"></canvas>
         </div>
       </div>
@@ -320,14 +331,14 @@
         <strong class="text-sky-400 block text-sm">Подробный разбор модели PPF для руководителя здравоохранения:</strong>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="bg-[#0f172a]/80 border border-slate-800 rounded-lg p-3 space-y-1.5">
-            <strong class="text-amber-400 block">1. Почему фактическая точка часто сидит ВНУТРИ области (ниже 100%):</strong>
+            <strong class="text-amber-400 block">1. Почему фактическая точка часто сидит ВНУТРИ области (E &lt; 100%):</strong>
             <p>• <strong>Недозагрузка мощностей (техническая неэффективность):</strong> дорогое диагностическое оборудование (КТ/МРТ) работает в одну смену вместо двух, операционные простаивают по пятницам, а врачи тратят до 40% времени на дублирующую отчётность.</p>
             <p>• <strong>Неоптимальное распределение (аллокативная неэффективность):</strong> пациенты с лёгкими хроническими состояниями госпитализируются в дорогой круглосуточный стационар вместо амбулаторного ведения в ПМСП, либо назначаются избыточные обследования.</p>
-            <p class="text-emerald-300"><strong>Вывод:</strong> пока точка внутри (<em>белый пунктирный вектор к границе</em>), рост профилактики и лечения достигается наведением порядка в процессах — <strong>без увеличения бюджета</strong>.</p>
+            <p class="text-emerald-300"><strong>Вывод:</strong> пока точка внутри (<em>белая пунктирная стрелка к границе</em>), рост профилактики и лечения достигается наведением порядка в процессах — <strong>без увеличения бюджета</strong>.</p>
           </div>
           <div class="bg-[#0f172a]/80 border border-slate-800 rounded-lg p-3 space-y-1.5">
             <strong class="text-sky-400 block">2. Как сдвинуть границу наружу (относительно серого пунктира):</strong>
-            <p>• <strong>Серый пунктир на графике:</strong> это исходная (базовая) граница при стартовом бюджете и базовых технологиях — она служит точкой отсчёта, чтобы видеть эффект реформ и инвестиций.</p>
+            <p>• <strong>Серый пунктир на графике:</strong> это исходная (базовая) граница при стартовом бюджете <code>B = 100</code> и базовых технологиях — она служит точкой отсчёта, чтобы видеть эффект реформ и инвестиций.</p>
             <p>• <strong>Технологии профилактики:</strong> цифровой скрининг, телемедицина, мобильные бригады и предиктивная аналитика вытягивают границу <em>вправо</em> и снижают альтернативную стоимость профилактики.</p>
             <p>• <strong>Технологии лечения:</strong> малоинвазивная хирургия, таргетная терапия и протоколы ускоренной реабилитации (Fast-Track) вытягивают границу <em>вверх</em>, повышая отдачу стационарной койки.</p>
           </div>
@@ -713,14 +724,16 @@
       s3_sub: 'Граница производственных возможностей (PPF) показывает максимум достижимых результатов при данных ресурсах, технологиях профилактики, технологиях лечения и уровне операционной эффективности.',
       s3_reset: '↺ На границу (100% эффективности)',
       s3_sim_hdr: 'Симулятор: Бюджет, Технологии и Потери',
-      s3_sl_b: 'Ресурсный бюджет системы',
+      s3_f_pot: 'Граница (100%):',
+      s3_f_act: 'Факт (режим):',
+      s3_sl_b: 'Ресурсный бюджет системы (B)',
       s3_sl_tx: 'Технологии профилактики',
       s3_sl_ty: 'Технологии лечения',
-      s3_sl_s: 'Доля фокуса на профилактике',
-      s3_sl_eff: 'Операционная эффективность',
-      s3_box_x: 'Профилактика',
-      s3_box_y: 'Лечение',
-      s3_comment: '<strong class="text-sky-400 block text-sm">Подробный разбор модели PPF для руководителя здравоохранения:</strong><div class="grid grid-cols-1 md:grid-cols-2 gap-4"><div class="bg-[#0f172a]/80 border border-slate-800 rounded-lg p-3 space-y-1.5"><strong class="text-amber-400 block">1. Почему фактическая точка часто сидит ВНУТРИ области (ниже 100%):</strong><p>• <strong>Недозагрузка мощностей (техническая неэффективность):</strong> дорогое диагностическое оборудование (КТ/МРТ) работает в одну смену вместо двух, операционные простаивают по пятницам, а врачи тратят до 40% времени на дублирующую отчётность.</p><p>• <strong>Неоптимальное распределение (аллокативная неэффективность):</strong> пациенты с лёгкими хроническими состояниями госпитализируются в дорогой круглосуточный стационар вместо амбулаторного ведения в ПМСП, либо назначаются избыточные обследования.</p><p class="text-emerald-300"><strong>Вывод:</strong> пока точка внутри (<em>белый пунктирный вектор к границе</em>), рост профилактики и лечения достигается наведением порядка в процессах — <strong>без увеличения бюджета</strong>.</p></div><div class="bg-[#0f172a]/80 border border-slate-800 rounded-lg p-3 space-y-1.5"><strong class="text-sky-400 block">2. Как сдвинуть границу наружу (относительно серого пунктира):</strong><p>• <strong>Серый пунктир на графике:</strong> это исходная (базовая) граница при стартовом бюджете и базовых технологиях — она служит точкой отсчёта, чтобы видеть эффект реформ и инвестиций.</p><p>• <strong>Технологии профилактики:</strong> цифровой скрининг, телемедицина, мобильные бригады и предиктивная аналитика вытягивают границу <em>вправо</em> и снижают альтернативную стоимость профилактики.</p><p>• <strong>Технологии лечения:</strong> малоинвазивная хирургия, таргетная терапия и протоколы ускоренной реабилитации (Fast-Track) вытягивают границу <em>вверх</em>, повышая отдачу стационарной койки.</p></div></div>',
+      s3_sl_s: 'Доля фокуса на профилактике (s)',
+      s3_sl_eff: 'Операционная эффективность (E)',
+      s3_box_x: 'Профилактика (X)',
+      s3_box_y: 'Лечение (Y)',
+      s3_comment: '<strong class="text-sky-400 block text-sm">Подробный разбор модели PPF для руководителя здравоохранения:</strong><div class="grid grid-cols-1 md:grid-cols-2 gap-4"><div class="bg-[#0f172a]/80 border border-slate-800 rounded-lg p-3 space-y-1.5"><strong class="text-amber-400 block">1. Почему фактическая точка часто сидит ВНУТРИ области (E &lt; 100%):</strong><p>• <strong>Недозагрузка мощностей (техническая неэффективность):</strong> дорогое диагностическое оборудование (КТ/МРТ) работает в одну смену вместо двух, операционные простаивают по пятницам, а врачи тратят до 40% времени на дублирующую отчётность.</p><p>• <strong>Неоптимальное распределение (аллокативная неэффективность):</strong> пациенты с лёгкими хроническими состояниями госпитализируются в дорогой круглосуточный стационар вместо амбулаторного ведения в ПМСП, либо назначаются избыточные обследования.</p><p class="text-emerald-300"><strong>Вывод:</strong> пока точка внутри (<em>белая пунктирная стрелка к границе</em>), рост профилактики и лечения достигается наведением порядка в процессах — <strong>без увеличения бюджета</strong>.</p></div><div class="bg-[#0f172a]/80 border border-slate-800 rounded-lg p-3 space-y-1.5"><strong class="text-sky-400 block">2. Как сдвинуть границу наружу (относительно серого пунктира):</strong><p>• <strong>Серый пунктир на графике:</strong> это исходная (базовая) граница при стартовом бюджете <code>B = 100</code> и базовых технологиях — она служит точкой отсчёта, чтобы видеть эффект реформ и инвестиций.</p><p>• <strong>Технологии профилактики:</strong> цифровой скрининг, телемедицина, мобильные бригады и предиктивная аналитика вытягивают границу <em>вправо</em> и снижают альтернативную стоимость профилактики.</p><p>• <strong>Технологии лечения:</strong> малоинвазивная хирургия, таргетная терапия и протоколы ускоренной реабилитации (Fast-Track) вытягивают границу <em>вверх</em>, повышая отдачу стационарной койки.</p></div></div>',
       s4_title: 'Потребность ≠ Спрос ≠ Полученная помощь',
       s4_sub: 'Между объективным состоянием здоровья и фактически оказанной услугой стоят диагностика, страховое покрытие, соплатёж пациента и пропускная способность клиник.',
       s4_sl_hdr: 'Параметры воронки доступа',
@@ -816,14 +829,16 @@
       s3_sub: 'The Production Possibilities Frontier (PPF) shows maximum attainable outcomes given resources, prevention technology, treatment technology, and operational efficiency.',
       s3_reset: '↺ Move to Frontier (100% efficiency)',
       s3_sim_hdr: 'Simulator: Budget, Technologies & Waste',
-      s3_sl_b: 'System Resource Budget',
+      s3_f_pot: 'Frontier (100%):',
+      s3_f_act: 'Actual (regime):',
+      s3_sl_b: 'System Resource Budget (B)',
       s3_sl_tx: 'Prevention Technology',
       s3_sl_ty: 'Treatment Technology',
-      s3_sl_s: 'Focus Share on Prevention',
-      s3_sl_eff: 'Operational Efficiency',
-      s3_box_x: 'Prevention',
-      s3_box_y: 'Treatment',
-      s3_comment: '<strong class="text-sky-400 block text-sm">Detailed PPF Guide for Healthcare Executives:</strong><div class="grid grid-cols-1 md:grid-cols-2 gap-4"><div class="bg-[#0f172a]/80 border border-slate-800 rounded-lg p-3 space-y-1.5"><strong class="text-amber-400 block">1. Why the Actual Point Often Sits INSIDE the Area (below 100%):</strong><p>• <strong>Capacity Underutilization (Technical Inefficiency):</strong> expensive diagnostic scanners (CT/MRI) run one shift instead of two, operating rooms sit idle on Fridays, and clinicians spend up to 40% of time on duplicate paperwork.</p><p>• <strong>Misallocation (Allocative Inefficiency):</strong> uncomplicated chronic patients are admitted to costly inpatient beds instead of primary care management, or duplicate tests are ordered.</p><p class="text-emerald-300"><strong>Takeaway:</strong> while inside the frontier (<em>white dashed vector to boundary</em>), both prevention and treatment can expand through process improvement — <strong>without increasing budget</strong>.</p></div><div class="bg-[#0f172a]/80 border border-slate-800 rounded-lg p-3 space-y-1.5"><strong class="text-sky-400 block">2. How to Shift the Frontier Outward (relative to the gray dashed line):</strong><p>• <strong>Gray Dashed Curve:</strong> represents the baseline frontier at the starting budget and initial technologies — serving as a reference anchor to measure reform gains.</p><p>• <strong>Prevention Technology:</strong> digital screening, telemedicine, mobile units, and predictive analytics pull the frontier <em>rightward</em> and lower the opportunity cost of prevention.</p><p>• <strong>Treatment Technology:</strong> minimally invasive surgery, targeted therapies, and Fast-Track recovery protocols pull the frontier <em>upward</em>, raising inpatient bed productivity.</p></div></div>',
+      s3_sl_s: 'Focus Share on Prevention (s)',
+      s3_sl_eff: 'Operational Efficiency (E)',
+      s3_box_x: 'Prevention (X)',
+      s3_box_y: 'Treatment (Y)',
+      s3_comment: '<strong class="text-sky-400 block text-sm">Detailed PPF Guide for Healthcare Executives:</strong><div class="grid grid-cols-1 md:grid-cols-2 gap-4"><div class="bg-[#0f172a]/80 border border-slate-800 rounded-lg p-3 space-y-1.5"><strong class="text-amber-400 block">1. Why the Actual Point Often Sits INSIDE the Area (E &lt; 100%):</strong><p>• <strong>Capacity Underutilization (Technical Inefficiency):</strong> expensive diagnostic scanners (CT/MRI) run one shift instead of two, operating rooms sit idle on Fridays, and clinicians spend up to 40% of time on duplicate paperwork.</p><p>• <strong>Misallocation (Allocative Inefficiency):</strong> uncomplicated chronic patients are admitted to costly inpatient beds instead of primary care management, or duplicate tests are ordered.</p><p class="text-emerald-300"><strong>Takeaway:</strong> while inside the frontier (<em>white dashed arrow to boundary</em>), both prevention and treatment can expand through process improvement — <strong>without increasing budget</strong>.</p></div><div class="bg-[#0f172a]/80 border border-slate-800 rounded-lg p-3 space-y-1.5"><strong class="text-sky-400 block">2. How to Shift the Frontier Outward (relative to the gray dashed line):</strong><p>• <strong>Gray Dashed Curve:</strong> represents the baseline frontier at starting budget <code>B = 100</code> and initial technologies — serving as a reference anchor to measure reform gains.</p><p>• <strong>Prevention Technology:</strong> digital screening, telemedicine, mobile units, and predictive analytics pull the frontier <em>rightward</em> and lower the opportunity cost of prevention.</p><p>• <strong>Treatment Technology:</strong> minimally invasive surgery, targeted therapies, and Fast-Track recovery protocols pull the frontier <em>upward</em>, raising inpatient bed productivity.</p></div></div>',
       s4_title: 'Need ≠ Demand ≠ Care Delivered',
       s4_sub: 'Between objective health status and actual care received stand diagnosis, insurance coverage, patient co-payments, and clinic throughput capacity.',
       s4_sl_hdr: 'Access Funnel Parameters',
@@ -1973,11 +1988,86 @@
 
   /* ==================== TAB 3: PPF + EFFICIENCY ==================== */
   let ppfChart = null;
+  let ppfState = { X_act: 38.3, Y_act: 75.9, X_pot: 45.0, Y_pot: 89.3, E: 0.85, dX: 6.8, dY: 13.4, MRT: 4.8 };
+
+  const ppfArrowPlugin = {
+    id: 'ppfArrowPlugin',
+    afterDatasetsDraw(chart) {
+      const { ctx, scales: { x, y } } = chart;
+      if (!x || !y) return;
+
+      const drawArrowHead = (fromX, fromY, toX, toY, color, size = 10) => {
+        const dx = toX - fromX;
+        const dy = toY - fromY;
+        const len = Math.hypot(dx, dy);
+        if (len < 12) return;
+        const angle = Math.atan2(dy, dx);
+        ctx.save();
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(toX, toY);
+        ctx.lineTo(toX - size * Math.cos(angle - Math.PI / 6), toY - size * Math.sin(angle - Math.PI / 6));
+        ctx.lineTo(toX - size * Math.cos(angle + Math.PI / 6), toY - size * Math.sin(angle + Math.PI / 6));
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      };
+
+      if (ppfState.E < 0.999) {
+        const px1 = x.getPixelForValue(ppfState.X_act);
+        const py1 = y.getPixelForValue(ppfState.Y_act);
+        const px2 = x.getPixelForValue(ppfState.X_pot);
+        const py2 = y.getPixelForValue(ppfState.Y_pot);
+        drawArrowHead(px1, py1, px2, py2, '#ffffff', 11);
+
+        const midX = (px1 + px2) / 2;
+        const midY = (py1 + py2) / 2;
+        const lbl = `+${ppfState.dX.toFixed(1)} / +${ppfState.dY.toFixed(1)}`;
+        ctx.save();
+        ctx.font = 'bold 11px "JetBrains Mono", monospace';
+        const tw = ctx.measureText(lbl).width;
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect(midX + 8, midY - 12, tw + 12, 20, 5);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#fde047';
+        ctx.fillText(lbl, midX + 14, midY + 2);
+        ctx.restore();
+      } else if (ppfState.MRT > 0.05) {
+        const x1 = ppfState.X_pot;
+        const y1 = ppfState.Y_pot;
+        const x2 = x1 + 5;
+        const y2 = y1 - ppfState.MRT;
+        const px1 = x.getPixelForValue(x1);
+        const py1 = y.getPixelForValue(y1);
+        const px2 = x.getPixelForValue(x2);
+        const py2 = y.getPixelForValue(y2);
+
+        ctx.save();
+        ctx.strokeStyle = '#ff1744';
+        ctx.lineWidth = 2.2;
+        ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        ctx.moveTo(px1, py1);
+        ctx.lineTo(px2, py1);
+        ctx.lineTo(px2, py2);
+        ctx.stroke();
+        ctx.restore();
+
+        drawArrowHead(px2, py1, px2, py2, '#ff1744', 9);
+      }
+    }
+  };
+
   function initPPFChart() {
     if (ppfChart) { updatePPFSim(); return; }
     const ctx = document.getElementById('ppfChartCanvas').getContext('2d');
     ppfChart = new Chart(ctx, {
       type: 'line',
+      plugins: [ppfArrowPlugin],
       data: {
         datasets: [
           {
@@ -2001,10 +2091,10 @@
             tension: 0
           },
           {
-            label: 'Резерв эффективности',
+            label: 'Резерв эффективности (вектор)',
             data: [],
             borderColor: '#ffffff',
-            borderWidth: 1.8,
+            borderWidth: 2,
             borderDash: [4, 4],
             pointRadius: 0,
             showLine: true
@@ -2078,6 +2168,8 @@
     const Y2 = Ky * Math.sqrt(Math.max(0, 1 - s2 * s2));
     const MRT = Y_pot - Y2;
 
+    ppfState = { X_act, Y_act, X_pot, Y_pot, E, dX, dY, MRT };
+
     document.getElementById('ppf-out-x').innerText = X_act.toFixed(1);
     document.getElementById('ppf-out-y').innerText = Y_act.toFixed(1);
 
@@ -2093,8 +2185,8 @@
       regimeBox.className = 'p-3 bg-amber-500/10 border border-amber-500/40 rounded-xl text-xs text-amber-200 leading-relaxed';
       const lossPct = Math.round((1 - E) * 100);
       regimeBox.innerHTML = currentLang === 'ru'
-        ? `<strong>Режим внутри области PPF (эффективность ${Math.round(E * 100)}%):</strong> система теряет ${lossPct}% потенциала из-за недозагрузки мощностей и неоптимальной маршрутизации. До выхода на кривую можно добавить <strong>+${dX.toFixed(1)} ед. профилактики и +${dY.toFixed(1)} ед. лечения одновременно</strong> без сокращения других программ (нулевая альтернативная стоимость).`
-        : `<strong>Inside PPF Regime (${Math.round(E * 100)}% efficiency):</strong> the health system loses ${lossPct}% of potential due to idle capacity and misallocation. Moving onto the frontier unlocks <strong>+${dX.toFixed(1)} prevention & +${dY.toFixed(1)} treatment units simultaneously</strong> with zero opportunity cost.`;
+        ? `<strong>Режим внутри области PPF (эффективность ${Math.round(E * 100)}%):</strong> система теряет ${lossPct}% потенциала из-за недозагрузки мощностей и неоптимальной маршрутизации. По белой стрелке к границе можно добавить <strong>+${dX.toFixed(1)} ед. профилактики и +${dY.toFixed(1)} ед. лечения одновременно</strong> без сокращения других программ (нулевая альтернативная стоимость).`
+        : `<strong>Inside PPF Regime (${Math.round(E * 100)}% efficiency):</strong> the health system loses ${lossPct}% of potential due to idle capacity and misallocation. Following the white arrow onto the frontier unlocks <strong>+${dX.toFixed(1)} prevention & +${dY.toFixed(1)} treatment units simultaneously</strong> with zero opportunity cost.`;
     } else {
       box3Lbl.innerText = currentLang === 'ru' ? 'Цена +5 ед. проф.' : 'Cost of +5 Prev.';
       box3Val.innerText = `−${MRT.toFixed(1)}`;
@@ -2109,7 +2201,7 @@
     if (!ppfChart) return;
     ppfChart.data.datasets[0].label = currentLang === 'ru' ? 'Текущая граница PPF (100%)' : 'Current PPF Frontier (100%)';
     ppfChart.data.datasets[1].label = currentLang === 'ru' ? 'Исходная граница (база)' : 'Baseline Frontier (Start)';
-    ppfChart.data.datasets[2].label = currentLang === 'ru' ? 'Резерв эффективности' : 'Efficiency Slack';
+    ppfChart.data.datasets[2].label = currentLang === 'ru' ? 'Резерв эффективности (вектор)' : 'Efficiency Slack (Vector)';
     ppfChart.data.datasets[3].label = currentLang === 'ru' ? 'Потенциал на границе' : 'Frontier Potential';
     ppfChart.data.datasets[4].label = currentLang === 'ru' ? 'Фактический режим' : 'Actual Operating Point';
     ppfChart.options.scales.x.title.text = currentLang === 'ru' ? 'Профилактика (ед.)' : 'Prevention (units)';
