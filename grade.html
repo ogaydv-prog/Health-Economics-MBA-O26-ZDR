@@ -478,12 +478,7 @@
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col space-y-2"></div>
 
     <footer class="bg-slate-950 border-t border-slate-900 py-6 text-center text-xs text-slate-500">
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-            <p>© 2026–2027 Высшая школа бизнеса ALMAU. Группа MBA-О26-ЗДР.</p>
-            <a href="index.html" class="px-3 py-1 bg-slate-900 hover:bg-slate-800 text-indigo-400 border border-slate-800 rounded-lg text-[11px] font-semibold transition-colors">
-                <i class="fa-solid fa-house mr-1"></i>На главную (index.html)
-            </a>
-        </div>
+        <p>© 2026–2027 Высшая школа бизнеса ALMAU. Группа MBA-О26-ЗДР.</p>
     </footer>
 
     <script>
@@ -1135,10 +1130,15 @@
         }
 
         function openAuthModal() {
-            if (isTeacherMode) { isTeacherMode = false; updateViewMode(); return; }
-            const modal = document.getElementById('auth-modal');
-            modal.classList.remove('hidden');
-            setTimeout(() => { modal.classList.remove('opacity-0'); modal.querySelector('div').classList.remove('scale-95'); document.getElementById('auth-password').focus(); }, 10);
+            if (isTeacherMode) {
+                isTeacherMode = false;
+                updateViewMode();
+                return;
+            }
+            // Вход без пароля (для демонстрации)
+            isTeacherMode = true;
+            updateViewMode();
+            showToast('Панель преподавателя ALMAU открыта.', 'success');
         }
 
         function closeAuthModal() {
