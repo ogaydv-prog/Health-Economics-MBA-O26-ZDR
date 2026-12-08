@@ -256,10 +256,10 @@
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div>
           <h2 class="text-xl font-bold text-white" data-i18n="s3_title">Дефицит, выбор, технологии и неэффективность (PPF)</h2>
-          <p class="text-xs text-slate-400 mt-1" data-i18n="s3_sub">Граница производственных возможностей (PPF) показывает максимум достижимых результатов при данных ресурсах, технологиях профилактики (T_x), технологиях лечения (T_y) и уровне организационной эффективности (E).</p>
+          <p class="text-xs text-slate-400 mt-1" data-i18n="s3_sub">Граница производственных возможностей (PPF) показывает максимум достижимых результатов при данных ресурсах, технологиях профилактики, технологиях лечения и уровне операционной эффективности.</p>
         </div>
         <button onclick="resetPPFSim()" class="px-3 py-1.5 rounded-xl bg-[#141d2e] hover:bg-slate-800 text-slate-200 border border-slate-700 text-xs font-bold transition-all cursor-pointer shrink-0 self-start" data-i18n="s3_reset">
-          ↺ На границу (E = 100%)
+          ↺ На границу (100% эффективности)
         </button>
       </div>
 
@@ -268,17 +268,17 @@
           <h3 class="text-sm font-bold text-white uppercase" data-i18n="s3_sim_hdr">Симулятор: Бюджет, Технологии и Потери</h3>
 
           <div>
-            <div class="flex justify-between text-xs text-slate-300 mb-1"><span data-i18n="s3_sl_b">Ресурсный бюджет системы (B)</span><strong id="lbl-ppf-B" class="text-[#0052ff] mono-font">100 ед.</strong></div>
+            <div class="flex justify-between text-xs text-slate-300 mb-1"><span data-i18n="s3_sl_b">Ресурсный бюджет системы</span><strong id="lbl-ppf-B" class="text-[#0052ff] mono-font">100 ед.</strong></div>
             <input type="range" id="slider-ppf-B" min="60" max="140" value="100" class="vintage-slider w-full" oninput="updatePPFSim()">
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <div class="flex justify-between text-xs text-slate-300 mb-1"><span data-i18n="s3_sl_tx">Техн. профилактики (T_x)</span><strong id="lbl-ppf-Tx" class="text-[#00c853] mono-font">1.00</strong></div>
+              <div class="flex justify-between text-xs text-slate-300 mb-1"><span data-i18n="s3_sl_tx">Технологии профилактики</span><strong id="lbl-ppf-Tx" class="text-[#00c853] mono-font">1.00</strong></div>
               <input type="range" id="slider-ppf-Tx" min="0.8" max="1.35" step="0.05" value="1.00" class="vintage-slider w-full" oninput="updatePPFSim()">
             </div>
             <div>
-              <div class="flex justify-between text-xs text-slate-300 mb-1"><span data-i18n="s3_sl_ty">Техн. лечения (T_y)</span><strong id="lbl-ppf-Ty" class="text-sky-400 mono-font">1.00</strong></div>
+              <div class="flex justify-between text-xs text-slate-300 mb-1"><span data-i18n="s3_sl_ty">Технологии лечения</span><strong id="lbl-ppf-Ty" class="text-sky-400 mono-font">1.00</strong></div>
               <input type="range" id="slider-ppf-Ty" min="0.8" max="1.35" step="0.05" value="1.00" class="vintage-slider w-full" oninput="updatePPFSim()">
             </div>
           </div>
@@ -289,21 +289,21 @@
           </div>
 
           <div>
-            <div class="flex justify-between text-xs text-slate-300 mb-1"><span data-i18n="s3_sl_eff">Операционная эффективность (E)</span><strong id="lbl-ppf-E" class="text-amber-400 mono-font">85%</strong></div>
+            <div class="flex justify-between text-xs text-slate-300 mb-1"><span data-i18n="s3_sl_eff">Операционная эффективность</span><strong id="lbl-ppf-E" class="text-amber-400 mono-font">85%</strong></div>
             <input type="range" id="slider-ppf-E" min="65" max="100" value="85" class="vintage-slider w-full" oninput="updatePPFSim()">
           </div>
 
           <div class="grid grid-cols-3 gap-2 text-center text-xs">
             <div class="p-2.5 bg-[#141d2e] rounded-lg border border-slate-700">
-              <span class="text-[10px] text-slate-400 block" data-i18n="s3_box_x">Профилактика (X)</span>
+              <span class="text-[10px] text-slate-400 block" data-i18n="s3_box_x">Профилактика</span>
               <strong id="ppf-out-x" class="text-[#00c853] mono-font text-sm">38.3</strong>
             </div>
             <div class="p-2.5 bg-[#141d2e] rounded-lg border border-slate-700">
-              <span class="text-[10px] text-slate-400 block" data-i18n="s3_box_y">Лечение (Y)</span>
+              <span class="text-[10px] text-slate-400 block" data-i18n="s3_box_y">Лечение</span>
               <strong id="ppf-out-y" class="text-[#0052ff] mono-font text-sm">75.9</strong>
             </div>
             <div class="p-2.5 bg-[#141d2e] rounded-lg border border-slate-700">
-              <span class="text-[10px] text-slate-400 block" id="ppf-box3-lbl">+5 ед. проф.</span>
+              <span class="text-[10px] text-slate-400 block" id="ppf-box3-lbl">Резерв (до 100%)</span>
               <strong id="ppf-out-mrt" class="text-[#ff1744] mono-font text-sm">0.0</strong>
             </div>
           </div>
@@ -320,16 +320,16 @@
         <strong class="text-sky-400 block text-sm">Подробный разбор модели PPF для руководителя здравоохранения:</strong>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="bg-[#0f172a]/80 border border-slate-800 rounded-lg p-3 space-y-1.5">
-            <strong class="text-amber-400 block">1. Почему фактическая точка часто сидит ВНУТРИ области (E &lt; 100%):</strong>
+            <strong class="text-amber-400 block">1. Почему фактическая точка часто сидит ВНУТРИ области (ниже 100%):</strong>
             <p>• <strong>Недозагрузка мощностей (техническая неэффективность):</strong> дорогое диагностическое оборудование (КТ/МРТ) работает в одну смену вместо двух, операционные простаивают по пятницам, а врачи тратят до 40% времени на дублирующую отчётность.</p>
             <p>• <strong>Неоптимальное распределение (аллокативная неэффективность):</strong> пациенты с лёгкими хроническими состояниями госпитализируются в дорогой круглосуточный стационар вместо амбулаторного ведения в ПМСП, либо назначаются избыточные обследования.</p>
-            <p class="text-emerald-300"><strong>Вывод:</strong> пока точка внутри (<em>белый пунктирный вектор к границе</em>), рост профилактики и лечения достигается наведением порядка в процессах — <strong>без роста бюджета B</strong>.</p>
+            <p class="text-emerald-300"><strong>Вывод:</strong> пока точка внутри (<em>белый пунктирный вектор к границе</em>), рост профилактики и лечения достигается наведением порядка в процессах — <strong>без увеличения бюджета</strong>.</p>
           </div>
           <div class="bg-[#0f172a]/80 border border-slate-800 rounded-lg p-3 space-y-1.5">
-            <strong class="text-sky-400 block">2. Как сдвинуть саму границу наружу (B, T_x и T_y):</strong>
-            <p>• <strong>Рост ресурсного бюджета (B):</strong> равномерно расширяет возможности системы по обеим осям, но требует дополнительных налогов или взносов ОСМС.</p>
-            <p>• <strong>Технологии профилактики (T_x &gt; 1.0):</strong> цифровой скрининг, телемедицина, мобильные бригады и предиктивная аналитика вытягивают границу <em>вправо</em> и снижают альтернативную стоимость профилактики.</p>
-            <p>• <strong>Технологии лечения (T_y &gt; 1.0):</strong> малоинвазивная хирургия, таргетная терапия и протоколы ускоренной реабилитации (Fast-Track) вытягивают границу <em>вверх</em>, повышая отдачу стационарной койки.</p>
+            <strong class="text-sky-400 block">2. Как сдвинуть границу наружу (относительно серого пунктира):</strong>
+            <p>• <strong>Серый пунктир на графике:</strong> это исходная (базовая) граница при стартовом бюджете и базовых технологиях — она служит точкой отсчёта, чтобы видеть эффект реформ и инвестиций.</p>
+            <p>• <strong>Технологии профилактики:</strong> цифровой скрининг, телемедицина, мобильные бригады и предиктивная аналитика вытягивают границу <em>вправо</em> и снижают альтернативную стоимость профилактики.</p>
+            <p>• <strong>Технологии лечения:</strong> малоинвазивная хирургия, таргетная терапия и протоколы ускоренной реабилитации (Fast-Track) вытягивают границу <em>вверх</em>, повышая отдачу стационарной койки.</p>
           </div>
         </div>
       </div>
@@ -385,8 +385,11 @@
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch pt-1">
-            <div class="flex flex-col items-center justify-center bg-[#141d2e] p-3.5 rounded-xl border border-slate-700/60">
+            <div class="flex flex-col items-center justify-between bg-[#141d2e] p-3.5 rounded-xl border border-slate-700/60">
               <svg id="gaugeSvg" viewBox="0 0 220 142" class="w-full max-h-[145px]"></svg>
+              <p class="text-[10.5px] text-slate-400 text-center leading-snug mt-1 pt-2 border-t border-slate-700/70" data-i18n="s4_gauge_note">
+                <strong>Охват потребности</strong> = доля всех больных региона, получивших помощь. <strong>100% спроса</strong> означает, что среди обратившихся со страховкой и деньгами очереди нет, но часть больных отсеялась раньше (на этапе диагностики или оплаты).
+              </p>
             </div>
             <div class="flex flex-col justify-between gap-2.5 text-xs">
               <div class="p-3 bg-[#141d2e] rounded-lg border border-slate-700">
@@ -415,6 +418,7 @@
         <p>• <strong>2. Распознанная потребность (янтарный столбец):</strong> доля больных, которым уже поставлен диагноз благодаря скринингам и диагностике в ПМСП. Разница между 1-м и 2-м столбцом — <em>скрытая заболеваемость</em>.</p>
         <p>• <strong>3. Платёжеспособный спрос (синий столбец):</strong> диагностированные пациенты, имеющие страховой статус (ОСМС/ГОБМП) и способные оплатить соплатёж (<em>Out-of-Pocket</em>). Снижение соплатежа поднимает синий столбец.</p>
         <p>• <strong>4. Полученная помощь (зелёный столбец) и «потолок мощности»:</strong> равна <em>min(Спрос, Мощность клиник)</em>. Если <strong>Спрос &gt; Мощности</strong>, снижение соплатежа сначала увеличивает <em>очередь</em>, а зелёный столбец и «Охват» начнут расти только после расширения мощностей клиник.</p>
+        <p>• <strong>5. Охват потребности vs Удовлетворение спроса:</strong> <em>охват потребности</em> (Помощь / Потребность) показывает реальную долю всех больных региона, получивших лечение, а <em>удовлетворение спроса</em> (Помощь / Спрос) — долю обратившихся платёжеспособных пациентов, принятых без очереди. Значение <strong>100% спроса</strong> при охвате ниже 100% означает, что клиники успевают принять всех дошедших до них пациентов, но значительная часть больных отсеялась раньше на этапах выявления, страховки или соплатежа.</p>
       </div>
     </div>
   </section>
@@ -706,17 +710,17 @@
       s2_opt_prefix: 'Оптимальный выбор:',
       s2_comment: '<strong class="text-sky-400 block">Как читать график оптимума домохозяйства (Модель Гроссмана в миниатюре):</strong><p>• <strong>Синяя прямая (бюджетное ограничение):</strong> показывает все комбинации медицинской помощи (<em>m</em>) и остальных благ семьи (<em>x</em> — питание, жильё, образование), которые семья может оплатить при доходе <em>Y</em>. Точка пересечения с осью X равна <em>Y / P<sub>m</sub></em>.</p><p>• <strong>Зелёная кривая (кривая безразличия):</strong> отражает одинаковый уровень благополучия. Чем выше предпочтение здоровья (<em>α</em>), тем сильнее семья готова жертвовать текущим потреблением ради лечения.</p><p>• <strong>Управленческий вывод:</strong> при высокой цене «из кармана» (<em>P<sub>m</sub></em>, например, дорогие лекарства без возмещения АЛО) бюджетная линия становится крутой — бедные домохозяйства вынуждены сокращать лечение, даже если субъективно высоко ценят здоровье. Страхование (ОСМС/ГОБМП) снижает <em>P<sub>m</sub></em> в момент болезни и разворачивает бюджетную линию вправо.</p>',
       s3_title: 'Дефицит, выбор, технологии и неэффективность (PPF)',
-      s3_sub: 'Граница производственных возможностей (PPF) показывает максимум достижимых результатов при данных ресурсах, технологиях профилактики (T_x), технологиях лечения (T_y) и уровне организационной эффективности (E).',
-      s3_reset: '↺ На границу (E = 100%)',
+      s3_sub: 'Граница производственных возможностей (PPF) показывает максимум достижимых результатов при данных ресурсах, технологиях профилактики, технологиях лечения и уровне операционной эффективности.',
+      s3_reset: '↺ На границу (100% эффективности)',
       s3_sim_hdr: 'Симулятор: Бюджет, Технологии и Потери',
-      s3_sl_b: 'Ресурсный бюджет системы (B)',
-      s3_sl_tx: 'Техн. профилактики (T_x)',
-      s3_sl_ty: 'Техн. лечения (T_y)',
+      s3_sl_b: 'Ресурсный бюджет системы',
+      s3_sl_tx: 'Технологии профилактики',
+      s3_sl_ty: 'Технологии лечения',
       s3_sl_s: 'Доля фокуса на профилактике',
-      s3_sl_eff: 'Операционная эффективность (E)',
-      s3_box_x: 'Профилактика (X)',
-      s3_box_y: 'Лечение (Y)',
-      s3_comment: '<strong class="text-sky-400 block text-sm">Подробный разбор модели PPF для руководителя здравоохранения:</strong><div class="grid grid-cols-1 md:grid-cols-2 gap-4"><div class="bg-[#0f172a]/80 border border-slate-800 rounded-lg p-3 space-y-1.5"><strong class="text-amber-400 block">1. Почему фактическая точка часто сидит ВНУТРИ области (E &lt; 100%):</strong><p>• <strong>Недозагрузка мощностей (техническая неэффективность):</strong> дорогое диагностическое оборудование (КТ/МРТ) работает в одну смену вместо двух, операционные простаивают по пятницам, а врачи тратят до 40% времени на дублирующую отчётность.</p><p>• <strong>Неоптимальное распределение (аллокативная неэффективность):</strong> пациенты с лёгкими хроническими состояниями госпитализируются в дорогой круглосуточный стационар вместо амбулаторного ведения в ПМСП, либо назначаются избыточные обследования.</p><p class="text-emerald-300"><strong>Вывод:</strong> пока точка внутри (<em>белый пунктирный вектор к границе</em>), рост профилактики и лечения достигается наведением порядка в процессах — <strong>без роста бюджета B</strong>.</p></div><div class="bg-[#0f172a]/80 border border-slate-800 rounded-lg p-3 space-y-1.5"><strong class="text-sky-400 block">2. Как сдвинуть саму границу наружу (B, T_x и T_y):</strong><p>• <strong>Рост ресурсного бюджета (B):</strong> равномерно расширяет возможности системы по обеим осям, но требует дополнительных налогов или взносов ОСМС.</p><p>• <strong>Технологии профилактики (T_x &gt; 1.0):</strong> цифровой скрининг, телемедицина, мобильные бригады и предиктивная аналитика вытягивают границу <em>вправо</em> и снижают альтернативную стоимость профилактики.</p><p>• <strong>Технологии лечения (T_y &gt; 1.0):</strong> малоинвазивная хирургия, таргетная терапия и протоколы ускоренной реабилитации (Fast-Track) вытягивают границу <em>вверх</em>, повышая отдачу стационарной койки.</p></div></div>',
+      s3_sl_eff: 'Операционная эффективность',
+      s3_box_x: 'Профилактика',
+      s3_box_y: 'Лечение',
+      s3_comment: '<strong class="text-sky-400 block text-sm">Подробный разбор модели PPF для руководителя здравоохранения:</strong><div class="grid grid-cols-1 md:grid-cols-2 gap-4"><div class="bg-[#0f172a]/80 border border-slate-800 rounded-lg p-3 space-y-1.5"><strong class="text-amber-400 block">1. Почему фактическая точка часто сидит ВНУТРИ области (ниже 100%):</strong><p>• <strong>Недозагрузка мощностей (техническая неэффективность):</strong> дорогое диагностическое оборудование (КТ/МРТ) работает в одну смену вместо двух, операционные простаивают по пятницам, а врачи тратят до 40% времени на дублирующую отчётность.</p><p>• <strong>Неоптимальное распределение (аллокативная неэффективность):</strong> пациенты с лёгкими хроническими состояниями госпитализируются в дорогой круглосуточный стационар вместо амбулаторного ведения в ПМСП, либо назначаются избыточные обследования.</p><p class="text-emerald-300"><strong>Вывод:</strong> пока точка внутри (<em>белый пунктирный вектор к границе</em>), рост профилактики и лечения достигается наведением порядка в процессах — <strong>без увеличения бюджета</strong>.</p></div><div class="bg-[#0f172a]/80 border border-slate-800 rounded-lg p-3 space-y-1.5"><strong class="text-sky-400 block">2. Как сдвинуть границу наружу (относительно серого пунктира):</strong><p>• <strong>Серый пунктир на графике:</strong> это исходная (базовая) граница при стартовом бюджете и базовых технологиях — она служит точкой отсчёта, чтобы видеть эффект реформ и инвестиций.</p><p>• <strong>Технологии профилактики:</strong> цифровой скрининг, телемедицина, мобильные бригады и предиктивная аналитика вытягивают границу <em>вправо</em> и снижают альтернативную стоимость профилактики.</p><p>• <strong>Технологии лечения:</strong> малоинвазивная хирургия, таргетная терапия и протоколы ускоренной реабилитации (Fast-Track) вытягивают границу <em>вверх</em>, повышая отдачу стационарной койки.</p></div></div>',
       s4_title: 'Потребность ≠ Спрос ≠ Полученная помощь',
       s4_sub: 'Между объективным состоянием здоровья и фактически оказанной услугой стоят диагностика, страховое покрытие, соплатёж пациента и пропускная способность клиник.',
       s4_sl_hdr: 'Параметры воронки доступа',
@@ -726,9 +730,10 @@
       s4_sl_cov: 'Страховое покрытие (ОСМС/ГОБМП)',
       s4_sl_copay: 'Соплатёж пациента (из кармана)',
       s4_sl_cap: 'Мощность поставщиков (клиник)',
+      s4_gauge_note: '<strong>Охват потребности</strong> = доля всех больных региона, получивших помощь. <strong>100% спроса</strong> означает, что среди обратившихся со страховкой и деньгами очереди нет, но часть больных отсеялась раньше (на этапе диагностики или оплаты).',
       s4_unmet_lbl: 'Неудовлетворённая потребность:',
       s4_gap_lbl: 'Дефицит мощностей (очередь):',
-      s4_comment: '<strong class="text-sky-400 block">Расшифровка 4 этапов воронки и пороговых эффектов:</strong><p>• <strong>1. Потребность (красный столбец):</strong> все жители региона с заболеванием (<em>Население × Распространённость</em>), включая тех, кто ещё не обследовался и не знает о болезни.</p><p>• <strong>2. Распознанная потребность (янтарный столбец):</strong> доля больных, которым уже поставлен диагноз благодаря скринингам и диагностике в ПМСП. Разница между 1-м и 2-м столбцом — <em>скрытая заболеваемость</em>.</p><p>• <strong>3. Платёжеспособный спрос (синий столбец):</strong> диагностированные пациенты, имеющие страховой статус (ОСМС/ГОБМП) и способные оплатить соплатёж (<em>Out-of-Pocket</em>). Снижение соплатежа поднимает синий столбец.</p><p>• <strong>4. Полученная помощь (зелёный столбец) и «потолок мощности»:</strong> равна <em>min(Спрос, Мощность клиник)</em>. Если <strong>Спрос &gt; Мощности</strong>, снижение соплатежа сначала увеличивает <em>очередь</em>, а зелёный столбец и «Охват» начнут расти только после расширения мощностей клиник.</p>',
+      s4_comment: '<strong class="text-sky-400 block">Расшифровка 4 этапов воронки и пороговых эффектов:</strong><p>• <strong>1. Потребность (красный столбец):</strong> все жители региона с заболеванием (<em>Население × Распространённость</em>), включая тех, кто ещё не обследовался и не знает о болезни.</p><p>• <strong>2. Распознанная потребность (янтарный столбец):</strong> доля больных, которым уже поставлен диагноз благодаря скринингам и диагностике в ПМСП. Разница между 1-м и 2-м столбцом — <em>скрытая заболеваемость</em>.</p><p>• <strong>3. Платёжеспособный спрос (синий столбец):</strong> диагностированные пациенты, имеющие страховой статус (ОСМС/ГОБМП) и способные оплатить соплатёж (<em>Out-of-Pocket</em>). Снижение соплатежа поднимает синий столбец.</p><p>• <strong>4. Полученная помощь (зелёный столбец) и «потолок мощности»:</strong> равна <em>min(Спрос, Мощность клиник)</em>. Если <strong>Спрос &gt; Мощности</strong>, снижение соплатежа сначала увеличивает <em>очередь</em>, а зелёный столбец и «Охват» начнут расти только после расширения мощностей клиник.</p><p>• <strong>5. Охват потребности vs Удовлетворение спроса:</strong> <em>охват потребности</em> (Помощь / Потребность) показывает реальную долю всех больных региона, получивших лечение, а <em>удовлетворение спроса</em> (Помощь / Спрос) — долю обратившихся платёжеспособных пациентов, принятых без очереди. Значение <strong>100% спроса</strong> при охвате ниже 100% означает, что клиники успевают принять всех дошедших до них пациентов, но значительная часть больных отсеялась раньше на этапах выявления, страховки или соплатежа.</p>',
       s5_title: 'Почему обычной рыночной модели недостаточно',
       s5_sub: 'Спрос, предложение, цена и контракт работают в институциональной среде с систематическими провалами рынка (теорема Кеннета Эрроу, 1963).',
       s5_p1_t: 'Пациент',
@@ -808,17 +813,17 @@
       s2_opt_prefix: 'Optimal Choice:',
       s2_comment: '<strong class="text-sky-400 block">How to Read the Household Optimum Chart (Grossman Model in Miniature):</strong><p>• <strong>Blue Line (Budget Constraint):</strong> shows all combinations of medical care (<em>m</em>) and other household goods (<em>x</em> — food, housing, education) affordable at income <em>Y</em>. The X-axis intercept equals <em>Y / P<sub>m</sub></em>.</p><p>• <strong>Green Curve (Indifference Curve):</strong> represents constant well-being. Higher health preference (<em>α</em>) makes the household willing to sacrifice more current consumption for care.</p><p>• <strong>Executive Takeaway:</strong> high out-of-pocket prices (<em>P<sub>m</sub></em>, such as unsubsidized outpatient drugs) steepen the budget line and force lower-income families to cut back on care. Insurance (SHIF/GOBMP) lowers <em>P<sub>m</sub></em> at the point of illness and pivots the budget line outward.</p>',
       s3_title: 'Scarcity, Choice, Technology & Inefficiency (PPF)',
-      s3_sub: 'The Production Possibilities Frontier (PPF) shows maximum attainable outcomes given resources, prevention technology (T_x), treatment technology (T_y), and operational efficiency (E).',
-      s3_reset: '↺ Move to Frontier (E = 100%)',
+      s3_sub: 'The Production Possibilities Frontier (PPF) shows maximum attainable outcomes given resources, prevention technology, treatment technology, and operational efficiency.',
+      s3_reset: '↺ Move to Frontier (100% efficiency)',
       s3_sim_hdr: 'Simulator: Budget, Technologies & Waste',
-      s3_sl_b: 'System Resource Budget (B)',
-      s3_sl_tx: 'Prevention Tech (T_x)',
-      s3_sl_ty: 'Treatment Tech (T_y)',
+      s3_sl_b: 'System Resource Budget',
+      s3_sl_tx: 'Prevention Technology',
+      s3_sl_ty: 'Treatment Technology',
       s3_sl_s: 'Focus Share on Prevention',
-      s3_sl_eff: 'Operational Efficiency (E)',
-      s3_box_x: 'Prevention (X)',
-      s3_box_y: 'Treatment (Y)',
-      s3_comment: '<strong class="text-sky-400 block text-sm">Detailed PPF Guide for Healthcare Executives:</strong><div class="grid grid-cols-1 md:grid-cols-2 gap-4"><div class="bg-[#0f172a]/80 border border-slate-800 rounded-lg p-3 space-y-1.5"><strong class="text-amber-400 block">1. Why the Actual Point Often Sits INSIDE the Area (E &lt; 100%):</strong><p>• <strong>Capacity Underutilization (Technical Inefficiency):</strong> expensive diagnostic scanners (CT/MRI) run one shift instead of two, operating rooms sit idle on Fridays, and clinicians spend up to 40% of time on duplicate paperwork.</p><p>• <strong>Misallocation (Allocative Inefficiency):</strong> uncomplicated chronic patients are admitted to costly inpatient beds instead of primary care management, or duplicate tests are ordered.</p><p class="text-emerald-300"><strong>Takeaway:</strong> while inside the frontier (<em>white dashed vector to boundary</em>), both prevention and treatment can expand through process improvement — <strong>without increasing budget B</strong>.</p></div><div class="bg-[#0f172a]/80 border border-slate-800 rounded-lg p-3 space-y-1.5"><strong class="text-sky-400 block">2. How to Shift the Frontier Outward (B, T_x &amp; T_y):</strong><p>• <strong>Resource Budget Expansion (B):</strong> shifts capabilities outward along both axes, but requires higher taxes or SHIF payroll contributions.</p><p>• <strong>Prevention Technology (T_x &gt; 1.0):</strong> digital screening, telemedicine, mobile units, and predictive analytics pull the frontier <em>rightward</em> and lower the opportunity cost of prevention.</p><p>• <strong>Treatment Technology (T_y &gt; 1.0):</strong> minimally invasive surgery, targeted therapies, and Fast-Track recovery protocols pull the frontier <em>upward</em>, raising inpatient bed productivity.</p></div></div>',
+      s3_sl_eff: 'Operational Efficiency',
+      s3_box_x: 'Prevention',
+      s3_box_y: 'Treatment',
+      s3_comment: '<strong class="text-sky-400 block text-sm">Detailed PPF Guide for Healthcare Executives:</strong><div class="grid grid-cols-1 md:grid-cols-2 gap-4"><div class="bg-[#0f172a]/80 border border-slate-800 rounded-lg p-3 space-y-1.5"><strong class="text-amber-400 block">1. Why the Actual Point Often Sits INSIDE the Area (below 100%):</strong><p>• <strong>Capacity Underutilization (Technical Inefficiency):</strong> expensive diagnostic scanners (CT/MRI) run one shift instead of two, operating rooms sit idle on Fridays, and clinicians spend up to 40% of time on duplicate paperwork.</p><p>• <strong>Misallocation (Allocative Inefficiency):</strong> uncomplicated chronic patients are admitted to costly inpatient beds instead of primary care management, or duplicate tests are ordered.</p><p class="text-emerald-300"><strong>Takeaway:</strong> while inside the frontier (<em>white dashed vector to boundary</em>), both prevention and treatment can expand through process improvement — <strong>without increasing budget</strong>.</p></div><div class="bg-[#0f172a]/80 border border-slate-800 rounded-lg p-3 space-y-1.5"><strong class="text-sky-400 block">2. How to Shift the Frontier Outward (relative to the gray dashed line):</strong><p>• <strong>Gray Dashed Curve:</strong> represents the baseline frontier at the starting budget and initial technologies — serving as a reference anchor to measure reform gains.</p><p>• <strong>Prevention Technology:</strong> digital screening, telemedicine, mobile units, and predictive analytics pull the frontier <em>rightward</em> and lower the opportunity cost of prevention.</p><p>• <strong>Treatment Technology:</strong> minimally invasive surgery, targeted therapies, and Fast-Track recovery protocols pull the frontier <em>upward</em>, raising inpatient bed productivity.</p></div></div>',
       s4_title: 'Need ≠ Demand ≠ Care Delivered',
       s4_sub: 'Between objective health status and actual care received stand diagnosis, insurance coverage, patient co-payments, and clinic throughput capacity.',
       s4_sl_hdr: 'Access Funnel Parameters',
@@ -828,9 +833,10 @@
       s4_sl_cov: 'Insurance Coverage (SHIF/GOBMP)',
       s4_sl_copay: 'Patient Co-payment (Out-of-Pocket)',
       s4_sl_cap: 'Provider Capacity (Clinics)',
+      s4_gauge_note: '<strong>Need Met</strong> = share of all regional patients receiving care. <strong>100% of demand served</strong> means zero queue among insured patients able to pay, while remaining patients dropped out earlier at diagnosis or co-payment barriers.',
       s4_unmet_lbl: 'Unmet Clinical Need:',
       s4_gap_lbl: 'Capacity Shortfall (Queue):',
-      s4_comment: '<strong class="text-sky-400 block">Breakdown of the 4 Funnel Stages &amp; Threshold Effects:</strong><p>• <strong>1. Clinical Need (Red Bar):</strong> all regional residents living with the condition (<em>Population × Prevalence</em>), including those not yet screened or aware of their illness.</p><p>• <strong>2. Recognized Need (Amber Bar):</strong> share of patients formally diagnosed through primary care screening and diagnostics. The gap between bars 1 and 2 represents <em>hidden morbidity</em>.</p><p>• <strong>3. Effective Demand (Blue Bar):</strong> diagnosed patients holding insurance coverage (SHIF/GOBMP) and able to afford the out-of-pocket co-payment. Lowering co-payments raises the blue bar.</p><p>• <strong>4. Care Delivered (Green Bar) &amp; Capacity Ceiling:</strong> equals <em>min(Demand, Provider Capacity)</em>. When <strong>Demand &gt; Capacity</strong>, cutting co-payments initially lengthens the <em>waiting list</em>; the green bar and coverage gauge only rise once clinic capacity expands.</p>',
+      s4_comment: '<strong class="text-sky-400 block">Breakdown of the 4 Funnel Stages &amp; Threshold Effects:</strong><p>• <strong>1. Clinical Need (Red Bar):</strong> all regional residents living with the condition (<em>Population × Prevalence</em>), including those not yet screened or aware of their illness.</p><p>• <strong>2. Recognized Need (Amber Bar):</strong> share of patients formally diagnosed through primary care screening and diagnostics. The gap between bars 1 and 2 represents <em>hidden morbidity</em>.</p><p>• <strong>3. Effective Demand (Blue Bar):</strong> diagnosed patients holding insurance coverage (SHIF/GOBMP) and able to afford the out-of-pocket co-payment. Lowering co-payments raises the blue bar.</p><p>• <strong>4. Care Delivered (Green Bar) &amp; Capacity Ceiling:</strong> equals <em>min(Demand, Provider Capacity)</em>. When <strong>Demand &gt; Capacity</strong>, cutting co-payments initially lengthens the <em>waiting list</em>; the green bar and coverage gauge only rise once clinic capacity expands.</p><p>• <strong>5. Need Met vs. Demand Served:</strong> <em>Need Met</em> (Delivered / Need) tracks the share of all regional patients treated, whereas <em>Demand Served</em> (Delivered / Demand) tracks the share of care-seeking patients served without a queue. Reaching <strong>100% of demand served</strong> while Need Met stays below 100% means clinics have no waiting list for those who reach them, yet many patients drop out earlier due to low diagnosis, lack of coverage, or co-payment barriers.</p>',
       s5_title: 'Why Standard Market Models Fall Short',
       s5_sub: 'Demand, supply, price, and contracting operate within an institutional environment marked by systematic market failures (Kenneth Arrow, 1963).',
       s5_p1_t: 'Patient',
@@ -1975,7 +1981,7 @@
       data: {
         datasets: [
           {
-            label: 'Текущая граница PPF (E = 100%)',
+            label: 'Текущая граница PPF (100%)',
             data: [],
             borderColor: '#0052ff',
             borderWidth: 2.5,
@@ -1985,7 +1991,7 @@
             tension: 0
           },
           {
-            label: 'Базовая граница (T = 1.0)',
+            label: 'Исходная граница (база)',
             data: [],
             borderColor: '#64748b',
             borderWidth: 1.5,
@@ -2028,8 +2034,8 @@
         maintainAspectRatio: false,
         animation: false,
         scales: {
-          x: { type: 'linear', position: 'bottom', min: 0, max: 200, title: { display: true, text: 'Профилактика (X, ед.)', color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.06)' }, ticks: { color: '#94a3b8' } },
-          y: { min: 0, max: 200, title: { display: true, text: 'Лечение (Y, ед.)', color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.06)' }, ticks: { color: '#94a3b8' } }
+          x: { type: 'linear', position: 'bottom', min: 0, max: 200, title: { display: true, text: 'Профилактика (ед.)', color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.06)' }, ticks: { color: '#94a3b8' } },
+          y: { min: 0, max: 200, title: { display: true, text: 'Лечение (ед.)', color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.06)' }, ticks: { color: '#94a3b8' } }
         },
         plugins: { legend: { labels: { color: '#e2e8f0', font: { size: 11 } } } }
       }
@@ -2080,34 +2086,34 @@
     const regimeBox = document.getElementById('ppf-regime-box');
 
     if (E < 0.999) {
-      box3Lbl.innerText = currentLang === 'ru' ? 'Резерв (E → 100%)' : 'Slack (E → 100%)';
+      box3Lbl.innerText = currentLang === 'ru' ? 'Резерв (до 100%)' : 'Slack (to 100%)';
       box3Val.innerText = `+${dX.toFixed(1)} / +${dY.toFixed(1)}`;
       box3Val.className = 'text-amber-400 mono-font text-sm';
 
       regimeBox.className = 'p-3 bg-amber-500/10 border border-amber-500/40 rounded-xl text-xs text-amber-200 leading-relaxed';
       const lossPct = Math.round((1 - E) * 100);
       regimeBox.innerHTML = currentLang === 'ru'
-        ? `<strong>Режим внутри области PPF (E = ${Math.round(E * 100)}%):</strong> система теряет ${lossPct}% потенциала из-за недозагрузки мощностей и неоптимальной маршрутизации. До выхода на кривую (E = 100%) можно добавить <strong>+${dX.toFixed(1)} ед. профилактики и +${dY.toFixed(1)} ед. лечения одновременно</strong> без сокращения других программ (нулевая альтернативная стоимость).`
-        : `<strong>Inside PPF Regime (E = ${Math.round(E * 100)}%):</strong> the health system loses ${lossPct}% of potential due to idle capacity and misallocation. Moving onto the frontier (E = 100%) unlocks <strong>+${dX.toFixed(1)} prevention & +${dY.toFixed(1)} treatment units simultaneously</strong> with zero opportunity cost.`;
+        ? `<strong>Режим внутри области PPF (эффективность ${Math.round(E * 100)}%):</strong> система теряет ${lossPct}% потенциала из-за недозагрузки мощностей и неоптимальной маршрутизации. До выхода на кривую можно добавить <strong>+${dX.toFixed(1)} ед. профилактики и +${dY.toFixed(1)} ед. лечения одновременно</strong> без сокращения других программ (нулевая альтернативная стоимость).`
+        : `<strong>Inside PPF Regime (${Math.round(E * 100)}% efficiency):</strong> the health system loses ${lossPct}% of potential due to idle capacity and misallocation. Moving onto the frontier unlocks <strong>+${dX.toFixed(1)} prevention & +${dY.toFixed(1)} treatment units simultaneously</strong> with zero opportunity cost.`;
     } else {
-      box3Lbl.innerText = currentLang === 'ru' ? '+5 ед. проф. (MRT)' : '+5 Prev. (MRT)';
+      box3Lbl.innerText = currentLang === 'ru' ? 'Цена +5 ед. проф.' : 'Cost of +5 Prev.';
       box3Val.innerText = `−${MRT.toFixed(1)}`;
       box3Val.className = 'text-[#ff1744] mono-font text-sm';
 
       regimeBox.className = 'p-3 bg-[#0052ff]/15 border border-[#0052ff]/40 rounded-xl text-xs text-sky-200 leading-relaxed';
       regimeBox.innerHTML = currentLang === 'ru'
-        ? `<strong>Режим на границе PPF (E = 100%):</strong> все ресурсы задействованы эффективно. Вступает в силу закон альтернативной стоимости: добавление <strong>+5.0 ед. профилактики</strong> в этой точке неизбежно вытесняет <strong>${MRT.toFixed(1)} ед. лечебных мощностей</strong>.`
-        : `<strong>On-Frontier Regime (E = 100%):</strong> all resources are fully utilized. Hard opportunity cost applies: adding <strong>+5.0 units of prevention</strong> here inevitably displaces <strong>${MRT.toFixed(1)} units of treatment capacity</strong>.`;
+        ? `<strong>Режим на границе PPF (эффективность 100%):</strong> все ресурсы задействованы эффективно. Вступает в силу закон альтернативной стоимости: добавление <strong>+5.0 ед. профилактики</strong> в этой точке неизбежно вытесняет <strong>${MRT.toFixed(1)} ед. лечебных мощностей</strong>.`
+        : `<strong>On-Frontier Regime (100% efficiency):</strong> all resources are fully utilized. Hard opportunity cost applies: adding <strong>+5.0 units of prevention</strong> here inevitably displaces <strong>${MRT.toFixed(1)} units of treatment capacity</strong>.`;
     }
 
     if (!ppfChart) return;
-    ppfChart.data.datasets[0].label = currentLang === 'ru' ? 'Текущая граница PPF (E = 100%)' : 'Current PPF Frontier (E = 100%)';
-    ppfChart.data.datasets[1].label = currentLang === 'ru' ? 'Базовая граница (T = 1.0)' : 'Baseline Frontier (T = 1.0)';
+    ppfChart.data.datasets[0].label = currentLang === 'ru' ? 'Текущая граница PPF (100%)' : 'Current PPF Frontier (100%)';
+    ppfChart.data.datasets[1].label = currentLang === 'ru' ? 'Исходная граница (база)' : 'Baseline Frontier (Start)';
     ppfChart.data.datasets[2].label = currentLang === 'ru' ? 'Резерв эффективности' : 'Efficiency Slack';
     ppfChart.data.datasets[3].label = currentLang === 'ru' ? 'Потенциал на границе' : 'Frontier Potential';
     ppfChart.data.datasets[4].label = currentLang === 'ru' ? 'Фактический режим' : 'Actual Operating Point';
-    ppfChart.options.scales.x.title.text = currentLang === 'ru' ? 'Профилактика (X, ед.)' : 'Prevention (X, units)';
-    ppfChart.options.scales.y.title.text = currentLang === 'ru' ? 'Лечение (Y, ед.)' : 'Treatment (Y, units)';
+    ppfChart.options.scales.x.title.text = currentLang === 'ru' ? 'Профилактика (ед.)' : 'Prevention (units)';
+    ppfChart.options.scales.y.title.text = currentLang === 'ru' ? 'Лечение (ед.)' : 'Treatment (units)';
 
     const ppfData = [];
     const basePpfData = [];
