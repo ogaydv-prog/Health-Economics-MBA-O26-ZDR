@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Симулятор 1: Экономическая эффективность медицинской организации — AlmaU GSB</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b0f19;
+            color: #f8fafc;
+        }
+        .font-mono-num {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Винтажные прямоугольные ползунки (студийные фейдеры с полосочкой) */
+        input[type=range].vintage-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            background: transparent;
+            height: 26px;
+            cursor: pointer;
+        }
+        input[type=range].vintage-slider:focus {
+            outline: none;
+        }
+        input[type=range].vintage-slider::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 8px;
+            background: #0f172a;
+            border-radius: 3px;
+            border: 1px solid #334155;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.7);
+        }
+        input[type=range].vintage-slider::-moz-range-track {
+            width: 100%;
+            height: 8px;
+            background: #0f172a;
+            border-radius: 3px;
+            border: 1px solid #334155;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.7);
+        }
+
+        /* Прямоугольный бегунок с вертикальной полоской */
+        input[type=range].vintage-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 24px;
+            border-radius: 3px;
+            margin-top: -9px;
+            border: 1px solid #94a3b8;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.75), inset 0 1px 0 rgba(255,255,255,0.25);
+            transition: transform 0.1s ease;
+        }
+        input[type=range].vintage-slider::-webkit-slider-thumb:hover {
+            transform: scaleY(1.08);
+        }
+        input[type=range].vintage-slider::-moz-range-thumb {
+            width: 16px;
+            height: 24px;
+            border-radius: 3px;
+            border: 1px solid #94a3b8;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.75), inset 0 1px 0 rgba(255,255,255,0.25);
+            transition: transform 0.1s ease;
+        }
+        input[type=range].vintage-slider::-moz-range-thumb:hover {
+            transform: scaleY(1.08);
+        }
+
+        /* Зелёная полосочка (Блок 1) */
+        .slider-green::-webkit-slider-thumb {
+            background: linear-gradient(90deg, #1e293b 0%, #1e293b 36%, #10b981 37%, #10b981 63%, #1e293b 64%, #1e293b 100%);
+            border-color: #34d399;
+        }
+        .slider-green::-moz-range-thumb {
+            background: linear-gradient(90deg, #1e293b 0%, #1e293b 36%, #10b981 37%, #10b981 63%, #1e293b 64%, #1e293b 100%);
+            border-color: #34d399;
+        }
+
+        /* Красная полосочка (Блок 2) */
+        .slider-red::-webkit-slider-thumb {
+            background: linear-gradient(90deg, #1e293b 0%, #1e293b 36%, #ef4444 37%, #ef4444 63%, #1e293b 64%, #1e293b 100%);
+            border-color: #f87171;
+        }
+        .slider-red::-moz-range-thumb {
+            background: linear-gradient(90deg, #1e293b 0%, #1e293b 36%, #ef4444 37%, #ef4444 63%, #1e293b 64%, #1e293b 100%);
+            border-color: #f87171;
+        }
+
+        /* Жёлтая полосочка (Блок 3) */
+        .slider-amber::-webkit-slider-thumb {
+            background: linear-gradient(90deg, #1e293b 0%, #1e293b 36%, #f59e0b 37%, #f59e0b 63%, #1e293b 64%, #1e293b 100%);
+            border-color: #fbbf24;
+        }
+        .slider-amber::-moz-range-thumb {
+            background: linear-gradient(90deg, #1e293b 0%, #1e293b 36%, #f59e0b 37%, #f59e0b 63%, #1e293b 64%, #1e293b 100%);
+            border-color: #fbbf24;
+        }
+
+        .card-neon {
+            background-color: #111827;
+            border: 1px solid #334155;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+        }
+        .white-chart-panel {
+            background-color: #ffffff;
+            color: #0f172a;
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+        }
+
+        /* 3D Flip-карточки для индикаторов */
+        .flip-card {
+            perspective: 1000px;
+            min-height: 248px;
+            cursor: pointer;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            min-height: 248px;
+            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1rem;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+            background-color: #0f172a;
+            border: 1px solid #475569;
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-emerald-500 selection:text-white pb-14">
+
+    <!-- ВЕРХНЯЯ ПАНЕЛЬ С КНОПКОЙ ВОЗВРАТА И ЛОГОТИПОМ ALMAU GSB -->
+    <header class="border-b border-slate-800 bg-[#0d1322] sticky top-0 z-30 backdrop-blur-md bg-opacity-95">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+                <!-- Оригинальный логотип из репозитория gsb.logo.jpg с резервным SVG-щитом -->
+                <div class="bg-black px-3 py-2 rounded-xl border border-slate-700 shrink-0 shadow-md flex items-center">
+                    <img src="gsb.logo.jpg" alt="AlmaU Graduate School of Business" class="h-12 w-auto object-contain"
+                         onerror="this.style.display='none'; document.getElementById('fallbackLogo').style.display='flex';">
+                    <div id="fallbackLogo" style="display:none;" class="items-center gap-3">
+                        <svg width="42" height="50" viewBox="0 0 100 118" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8 6H92V64C92 91 50 112 50 112C50 112 8 91 8 64V6Z" fill="#000000" stroke="#FFFFFF" stroke-width="4.5"/>
+                            <path d="M14 12H86V62C86 85 50 104 50 104C50 104 14 85 14 62V12Z" stroke="#FFFFFF" stroke-width="1.5"/>
+                            <text x="50" y="29" fill="#FFFFFF" font-family="Georgia, serif" font-weight="bold" font-size="16.5" text-anchor="middle" letter-spacing="1.2">ALMAU</text>
+                            <line x1="16" y1="34" x2="84" y2="34" stroke="#FFFFFF" stroke-width="1.5"/>
+                            <path d="M24 41C33 38 43 40 50 45C57 40 67 38 76 41V55C67 52 57 54 50 59C43 54 33 52 24 55V41Z" stroke="#FFFFFF" stroke-width="2.2" fill="none"/>
+                            <line x1="50" y1="45" x2="50" y2="59" stroke="#FFFFFF" stroke-width="2"/>
+                            <path d="M50 58C52 54 57 53 59 56C56 58 52 58 50 58Z" fill="#FFFFFF"/>
+                            <path d="M50 61C41 59 35 66 36 75C37 84 44 89 50 87C56 89 63 84 64 75C65 66 59 59 50 61Z" stroke="#FFFFFF" stroke-width="2.5" fill="none"/>
+                            <path d="M50 67C46 67 44 71 45 75C46 79 51 80 54 77C56 74 55 70 51 70C49 70 48 72 49 74" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+                            <text x="50" y="99" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="700" font-size="11.5" text-anchor="middle" letter-spacing="1.5">G·S·B</text>
+                        </svg>
+                        <div class="leading-tight text-white font-semibold text-xs tracking-tight">
+                            <div>Graduate</div>
+                            <div>School of</div>
+                            <div>Business</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <a href="lecture-3.html" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-semibold rounded-full bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-600 transition">
+                            <span>&larr;</span> К Теме 3
+                        </a>
+                        <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Экономика здравоохранения</span>
+                    </div>
+                    <h1 class="text-lg sm:text-2xl font-extrabold text-white mt-1.5 tracking-tight">
+                        Симулятор 1: Экономическая эффективность медицинской организации
+                    </h1>
+                    <p class="text-xs text-slate-400 mt-0.5 leading-relaxed">
+                        <strong>DRG</strong> (Diagnosis-Related Groups — клинико-затратные группы, КЗГ) &bull; <strong>P4P</strong> (Pay-for-Performance — оплата за качество) &bull; <strong>CEA</strong> (Cost-Effectiveness Analysis — анализ «затраты — эффективность»)
+                    </p>
+                </div>
+            </div>
+
+            <!-- Быстрые пресеты сценариев -->
+            <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto justify-start lg:justify-end">
+                <button onclick="applyPreset('base')" class="px-3 py-2 text-xs font-semibold rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition">
+                    Базовая клиника (ОСМС)
+                </button>
+                <button onclick="applyPreset('capex')" class="px-3 py-2 text-xs font-semibold rounded-xl bg-cyan-950/70 hover:bg-cyan-900/70 text-cyan-300 border border-cyan-700/70 transition">
+                    Инвестиции в МРТ/КТ
+                </button>
+                <button onclick="applyPreset('yardstick')" class="px-3 py-2 text-xs font-semibold rounded-xl bg-emerald-950/70 hover:bg-emerald-900/70 text-emerald-300 border border-emerald-700/70 transition">
+                    Жесткий тариф КЗГ + P4P
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 space-y-6">
+
+        <!-- ОСНОВНАЯ СЕТКА: ПАНЕЛЬ УПРАВЛЕНИЯ (СЛЕВА) + СПИДОМЕТРЫ И KPI (СПРАВА) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+            <!-- ЛЕВАЯ КОЛОНКА: ИНТЕРАКТИВНЫЕ ВИНТАЖНЫЕ ПОЛЗУНКИ -->
+            <section class="lg:col-span-5 card-neon rounded-2xl p-5 sm:p-6 space-y-5">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                    <div>
+                        <h2 class="text-base font-bold text-white flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                            Параметры модели клиники
+                        </h2>
+                        <p class="text-xs text-slate-400 mt-0.5">Двигайте фейдеры — все индикаторы и графики обновятся сразу</p>
+                    </div>
+                    <!-- Переключатель налогового режима КПН РК -->
+                    <div class="flex items-center gap-1.5 bg-slate-900 p-1 rounded-xl border border-slate-700">
+                        <button id="tax0Btn" onclick="setTaxRate(0)" class="px-2.5 py-1 text-xs font-bold rounded-lg bg-emerald-600 text-white transition">КПН 0% (Льгота)</button>
+                        <button id="tax20Btn" onclick="setTaxRate(0.20)" class="px-2.5 py-1 text-xs font-bold rounded-lg text-slate-400 hover:text-white transition">КПН 20%</button>
+                    </div>
+                </div>
+
+                <!-- Блок 1: Оплата и стимулы (ЗЕЛЁНЫЙ) -->
+                <div class="space-y-3.5">
+                    <div class="text-xs font-bold uppercase tracking-wider text-emerald-400">1. Оплата и стимулы (Выручка)</div>
+
+                    <div>
+                        <div class="flex justify-between text-xs mb-1">
+                            <label for="qSlider" class="text-slate-300 font-medium">Поток пролеченных случаев в год (Q)</label>
+                            <span id="qVal" class="font-mono-num font-bold text-emerald-400">6 000 сл.</span>
+                        </div>
+                        <input id="qSlider" class="vintage-slider slider-green" type="range" min="2000" max="15000" step="250" value="6000" oninput="recalculate()">
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-xs mb-1">
+                            <label for="tariffSlider" class="text-slate-300 font-medium">Базовый тариф DRG / КЗГ за 1 случай (P)</label>
+                            <span id="tariffVal" class="font-mono-num font-bold text-emerald-400">350 тыс. ₸</span>
+                        </div>
+                        <input id="tariffSlider" class="vintage-slider slider-green" type="range" min="150" max="800" step="10" value="350" oninput="recalculate()">
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-xs mb-1">
+                            <label for="p4pSlider" class="text-slate-300 font-medium">Бонус Pay-for-Performance (P4P) за качество</label>
+                            <span id="p4pVal" class="font-mono-num font-bold text-emerald-400">+8.0%</span>
+                        </div>
+                        <input id="p4pSlider" class="vintage-slider slider-green" type="range" min="0" max="20" step="0.5" value="8" oninput="recalculate()">
+                    </div>
+                </div>
+
+                <!-- Блок 2: Операционные издержки и капитал (КРАСНЫЙ) -->
+                <div class="space-y-3.5 pt-3 border-t border-slate-800">
+                    <div class="text-xs font-bold uppercase tracking-wider text-red-400">2. Операционные издержки и капитал (IC)</div>
+
+                    <div>
+                        <div class="flex justify-between text-xs mb-1">
+                            <label for="vcSlider" class="text-slate-300 font-medium">Переменные затраты на 1 случай (лекарства, расходники)</label>
+                            <span id="vcVal" class="font-mono-num font-bold text-red-400">160 тыс. ₸</span>
+                        </div>
+                        <input id="vcSlider" class="vintage-slider slider-red" type="range" min="50" max="450" step="5" value="160" oninput="recalculate()">
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-xs mb-1">
+                            <label for="fcSlider" class="text-slate-300 font-medium">Постоянные расходы (ФОТ, ЖКХ, без амортизации)</label>
+                            <span id="fcVal" class="font-mono-num font-bold text-red-400">620 млн ₸/год</span>
+                        </div>
+                        <input id="fcSlider" class="vintage-slider slider-red" type="range" min="200" max="1500" step="20" value="620" oninput="recalculate()">
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-xs mb-1">
+                            <label for="icSlider" class="text-slate-300 font-medium">Инвестированный капитал (койки + медоборудование)</label>
+                            <span id="icVal" class="font-mono-num font-bold text-red-400">1 400 млн ₸</span>
+                        </div>
+                        <input id="icSlider" class="vintage-slider slider-red" type="range" min="500" max="4000" step="50" value="1400" oninput="recalculate()">
+                    </div>
+                </div>
+
+                <!-- Блок 3: Мощность коек и клинический эффект CEA (ЖЁЛТЫЙ) -->
+                <div class="space-y-3.5 pt-3 border-t border-slate-800">
+                    <div class="text-xs font-bold uppercase tracking-wider text-amber-400">3. Мощность коек и ценность QALY</div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <label for="bedsSlider" class="text-slate-300 font-medium">Активные койки</label>
+                                <span id="bedsVal" class="font-mono-num font-bold text-amber-400">110 шт.</span>
+                            </div>
+                            <input id="bedsSlider" class="vintage-slider slider-amber" type="range" min="30" max="250" step="5" value="110" oninput="recalculate()">
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <label for="alosSlider" class="text-slate-300 font-medium">Длительность (ALOS)</label>
+                                <span id="alosVal" class="font-mono-num font-bold text-amber-400">6.0 дн.</span>
+                            </div>
+                            <input id="alosSlider" class="vintage-slider slider-amber" type="range" min="3" max="14" step="0.5" value="6.0" oninput="recalculate()">
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-xs mb-1">
+                            <label for="qalySlider" class="text-slate-300 font-medium">Прирост QALY (лет качественной жизни) на 100 случаев</label>
+                            <span id="qalyVal" class="font-mono-num font-bold text-amber-400">5.5 QALY</span>
+                        </div>
+                        <input id="qalySlider" class="vintage-slider slider-amber" type="range" min="1" max="15" step="0.5" value="5.5" oninput="recalculate()">
+                    </div>
+                </div>
+            </section>
+
+            <!-- ПРАВАЯ КОЛОНКА: ПЕРЕВОРАЧИВАЕМЫЕ СПИДОМЕТРЫ И КЛЮЧЕВЫЕ ПОКАЗАТЕЛИ -->
+            <section class="lg:col-span-7 space-y-6">
+
+                <!-- 3 ПЕРЕВОРАЧИВАЕМЫХ АНАЛОГОВЫХ ПРИБОРА (FLIP GAUGES) -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <!-- Карточка 1: Операционная рентабельность (EBITDA Margin) -->
+                    <div class="flip-card" onclick="this.classList.toggle('flipped')" title="Нажмите, чтобы перевернуть карточку">
+                        <div class="flip-card-inner">
+                            <!-- Лицевая сторона -->
+                            <div class="flip-card-front card-neon p-4 flex flex-col items-center justify-between text-center">
+                                <div class="w-full flex items-center justify-between text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+                                    <span>Рентабельность EBITDA</span>
+                                    <span class="px-1.5 py-0.5 rounded bg-slate-800 text-emerald-400 border border-slate-700 flex items-center gap-1" title="Перевернуть карточку">↻ Инфо</span>
+                                </div>
+                                <svg viewBox="0 0 200 120" class="w-44 h-28 mt-1">
+                                    <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#1e293b" stroke-width="16" stroke-linecap="round"/>
+                                    <path d="M 20 100 A 80 80 0 0 1 65 34" fill="none" stroke="#ef4444" stroke-width="16" stroke-linecap="round"/>
+                                    <path d="M 65 34 A 80 80 0 0 1 135 34" fill="none" stroke="#f59e0b" stroke-width="16"/>
+                                    <path d="M 135 34 A 80 80 0 0 1 180 100" fill="none" stroke="#10b981" stroke-width="16" stroke-linecap="round"/>
+                                    <g id="needleEbitda" transform="rotate(0 100 100)">
+                                        <polygon points="97,100 100,26 103,100" fill="#f8fafc"/>
+                                        <circle cx="100" cy="100" r="7" fill="#10b981" stroke="#0f172a" stroke-width="2"/>
+                                    </g>
+                                </svg>
+                                <div id="ebitdaMarginOut" class="font-mono-num text-2xl font-extrabold text-emerald-400 -mt-2">30.2%</div>
+                                <div id="ebitdaAbsOut" class="text-xs text-slate-400 mt-1">EBITDA: 684.0 млн ₸</div>
+                            </div>
+                            <!-- Обратная сторона -->
+                            <div class="flip-card-back p-4 flex flex-col justify-between text-left">
+                                <div>
+                                    <div class="flex items-center justify-between border-b border-slate-800 pb-1.5 mb-2">
+                                        <span class="text-xs font-extrabold text-emerald-400">Что такое EBITDA?</span>
+                                        <span class="text-[11px] text-slate-400">↻ Назад</span>
+                                    </div>
+                                    <p class="text-[11px] text-cyan-300 font-semibold leading-snug mb-1.5">
+                                        Earnings Before Interest, Taxes, Depreciation and Amortization
+                                    </p>
+                                    <p class="text-[11px] text-slate-300 leading-relaxed">
+                                        Операционная прибыль клиники <strong>до вычета процентов, налогов и амортизации</strong> медоборудования и зданий. Показывает чистый денежный поток от лечебной деятельности.
+                                    </p>
+                                </div>
+                                <div class="text-[10px] font-mono-num text-emerald-300 bg-slate-900 p-1.5 rounded border border-slate-800">
+                                    EBITDA Margin = EBITDA / Выручка
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Карточка 2: ROIC (Рентабельность инвестированного капитала) -->
+                    <div class="flip-card" onclick="this.classList.toggle('flipped')" title="Нажмите, чтобы перевернуть карточку">
+                        <div class="flip-card-inner">
+                            <!-- Лицевая сторона -->
+                            <div class="flip-card-front card-neon p-4 flex flex-col items-center justify-between text-center">
+                                <div class="w-full flex items-center justify-between text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+                                    <span>ROIC (NOPAT / IC)</span>
+                                    <span class="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-400 border border-slate-700 flex items-center gap-1" title="Перевернуть карточку">↻ Инфо</span>
+                                </div>
+                                <svg viewBox="0 0 200 120" class="w-44 h-28 mt-1">
+                                    <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#1e293b" stroke-width="16" stroke-linecap="round"/>
+                                    <path d="M 20 100 A 80 80 0 0 1 70 30" fill="none" stroke="#ef4444" stroke-width="16" stroke-linecap="round"/>
+                                    <path d="M 70 30 A 80 80 0 0 1 130 30" fill="none" stroke="#06b6d4" stroke-width="16"/>
+                                    <path d="M 130 30 A 80 80 0 0 1 180 100" fill="none" stroke="#10b981" stroke-width="16" stroke-linecap="round"/>
+                                    <g id="needleRoic" transform="rotate(0 100 100)">
+                                        <polygon points="97,100 100,26 103,100" fill="#f8fafc"/>
+                                        <circle cx="100" cy="100" r="7" fill="#06b6d4" stroke="#0f172a" stroke-width="2"/>
+                                    </g>
+                                </svg>
+                                <div id="roicOut" class="font-mono-num text-2xl font-extrabold text-cyan-400 -mt-2">38.9%</div>
+                                <div id="nopatOut" class="text-xs text-slate-400 mt-1">NOPAT: 544.0 млн ₸</div>
+                            </div>
+                            <!-- Обратная сторона -->
+                            <div class="flip-card-back p-4 flex flex-col justify-between text-left">
+                                <div>
+                                    <div class="flex items-center justify-between border-b border-slate-800 pb-1.5 mb-1.5">
+                                        <span class="text-xs font-extrabold text-cyan-400">ROIC, NOPAT и IC</span>
+                                        <span class="text-[11px] text-slate-400">↻ Назад</span>
+                                    </div>
+                                    <ul class="text-[10.5px] text-slate-300 space-y-1.5 leading-snug">
+                                        <li><strong class="text-cyan-300">ROIC</strong> (<em>Return on Invested Capital</em>) — рентабельность вложенного капитала (эффективность инвестиций).</li>
+                                        <li><strong class="text-emerald-300">NOPAT</strong> (<em>Net Operating Profit After Tax</em>) — чистая операционная прибыль после уплаты КПН.</li>
+                                        <li><strong class="text-amber-300">IC</strong> (<em>Invested Capital</em>) — инвестированный капитал (здания, койки, МРТ/КТ).</li>
+                                    </ul>
+                                </div>
+                                <div class="text-[10px] font-mono-num text-cyan-300 bg-slate-900 p-1.5 rounded border border-slate-800">
+                                    ROIC = (NOPAT / IC) × 100%
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Карточка 3: Фондоотдача и Загрузка коек -->
+                    <div class="flip-card" onclick="this.classList.toggle('flipped')" title="Нажмите, чтобы перевернуть карточку">
+                        <div class="flip-card-inner">
+                            <!-- Лицевая сторона -->
+                            <div class="flip-card-front card-neon p-4 flex flex-col items-center justify-between text-center">
+                                <div class="w-full flex items-center justify-between text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+                                    <span>Фондоотдача (Выручка/IC)</span>
+                                    <span class="px-1.5 py-0.5 rounded bg-slate-800 text-amber-400 border border-slate-700 flex items-center gap-1" title="Перевернуть карточку">↻ Инфо</span>
+                                </div>
+                                <svg viewBox="0 0 200 120" class="w-44 h-28 mt-1">
+                                    <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#1e293b" stroke-width="16" stroke-linecap="round"/>
+                                    <path d="M 20 100 A 80 80 0 0 1 75 27" fill="none" stroke="#f59e0b" stroke-width="16" stroke-linecap="round"/>
+                                    <path d="M 75 27 A 80 80 0 0 1 140 38" fill="none" stroke="#06b6d4" stroke-width="16"/>
+                                    <path d="M 140 38 A 80 80 0 0 1 180 100" fill="none" stroke="#10b981" stroke-width="16" stroke-linecap="round"/>
+                                    <g id="needleCap" transform="rotate(0 100 100)">
+                                        <polygon points="97,100 100,26 103,100" fill="#f8fafc"/>
+                                        <circle cx="100" cy="100" r="7" fill="#f59e0b" stroke="#0f172a" stroke-width="2"/>
+                                    </g>
+                                </svg>
+                                <div id="capTurnoverOut" class="font-mono-num text-2xl font-extrabold text-amber-400 -mt-2">1.62x</div>
+                                <div id="bedOccOut" class="text-xs text-slate-400 mt-1">Загрузка коек: 89.7%</div>
+                            </div>
+                            <!-- Обратная сторона -->
+                            <div class="flip-card-back p-4 flex flex-col justify-between text-left">
+                                <div>
+                                    <div class="flex items-center justify-between border-b border-slate-800 pb-1.5 mb-2">
+                                        <span class="text-xs font-extrabold text-amber-400">Фондоотдача и IC</span>
+                                        <span class="text-[11px] text-slate-400">↻ Назад</span>
+                                    </div>
+                                    <p class="text-[11px] text-amber-300 font-semibold leading-snug mb-1.5">
+                                        Fixed Asset &amp; Capital Turnover (Revenue / IC)
+                                    </p>
+                                    <p class="text-[11px] text-slate-300 leading-relaxed">
+                                        Показывает, сколько тенге годовой выручки генерирует каждый 1 тенге, вложенный в <strong>IC (Invested Capital)</strong> — коечный фонд и тяжёлую медтехнику.
+                                    </p>
+                                </div>
+                                <div class="text-[10px] font-mono-num text-amber-300 bg-slate-900 p-1.5 rounded border border-slate-800">
+                                    Фондоотдача = Выручка / IC
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ДЕТАЛИЗИРОВАННЫЕ КАРТОЧКИ ФИНАНСОВ, ФОНДООТДАЧИ И CEA (ACER / ICER) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Карточка 1: Выручка, EBIT и Структура затрат -->
+                    <div class="card-neon rounded-2xl p-5 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Операционный отчет клиники</span>
+                            <span id="ebitMarginBadge" class="px-2 py-0.5 text-xs font-mono-num font-bold rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">EBIT Margin: 24.0%</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3 pt-1">
+                            <div class="bg-slate-900/90 p-3 rounded-xl border border-slate-800">
+                                <div class="text-xs text-slate-400">Общая выручка</div>
+                                <div id="revOut" class="font-mono-num text-lg font-bold text-white mt-0.5">2 268.0 млн ₸</div>
+                                <div id="p4pRevOut" class="text-[11px] text-emerald-400 mt-0.5">в т.ч. P4P: +168.0 млн</div>
+                            </div>
+                            <div class="bg-slate-900/90 p-3 rounded-xl border border-slate-800">
+                                <div class="text-xs text-slate-400">EBIT (после аморт. 10% от IC)</div>
+                                <div id="ebitOut" class="font-mono-num text-lg font-bold text-white mt-0.5">544.0 млн ₸</div>
+                                <div id="depOut" class="text-[11px] text-slate-400 mt-0.5">Амортизация: 140.0 млн</div>
+                            </div>
+                        </div>
+                        <div class="text-xs text-slate-300 flex justify-between pt-1 border-t border-slate-800">
+                            <span>Полная себестоимость 1 случая:</span>
+                            <span id="unitCostOut" class="font-mono-num font-bold text-cyan-300">286.7 тыс. ₸</span>
+                        </div>
+                    </div>
+
+                    <!-- Карточка 2: Фондоотдача коек и оценка CEA (ACER / ICER) -->
+                    <div class="card-neon rounded-2xl p-5 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Койки, оборудование и CEA</span>
+                            <span id="icerStatusBadge" class="px-2 py-0.5 text-xs font-bold rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Ниже порога WTP (Эффективно)</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3 pt-1">
+                            <div class="bg-slate-900/90 p-3 rounded-xl border border-slate-800">
+                                <div class="text-xs text-slate-400">Выручка на 1 койку/год</div>
+                                <div id="revPerBedOut" class="font-mono-num text-lg font-bold text-white mt-0.5">20.6 млн ₸</div>
+                                <div id="bedAlertOut" class="text-[11px] text-amber-400 mt-0.5">Оборот койки: 54.5 сл./год</div>
+                            </div>
+                            <div class="bg-slate-900/90 p-3 rounded-xl border border-slate-800">
+                                <div class="text-xs text-slate-400">ACER / ICER (Затраты / QALY)</div>
+                                <div id="icerOut" class="font-mono-num text-lg font-bold text-amber-300 mt-0.5">5 212 тыс. ₸</div>
+                                <div class="text-[11px] text-slate-400 mt-0.5">Порог WTP: 9 000 тыс. ₸</div>
+                            </div>
+                        </div>
+                        <div class="text-xs text-slate-300 flex justify-between pt-1 border-t border-slate-800">
+                            <span>Суммарный прирост здоровья:</span>
+                            <span id="totalQalyOut" class="font-mono-num font-bold text-emerald-400">+330.0 QALY / год</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ПРЕДУПРЕЖДЕНИЕ О МОЩНОСТИ КОЕК (ЕСЛИ ЗАГРУЗКА > 100%) -->
+                <div id="capacityWarning" class="hidden rounded-xl bg-amber-950/70 border border-amber-500/50 p-3.5 text-xs text-amber-200 flex items-start gap-3">
+                    <span class="text-amber-400 font-bold text-base leading-none">!</span>
+                    <div>
+                        <span class="font-bold">Ограничение пропускной способности коечного фонда:</span> при текущем потоке пациентов и средней длительности госпитализации (ALOS) требуемая загрузка коек превышает 100%. Чтобы принять этот поток без отказа в помощи, необходимо либо сократить ALOS (внедрение fast-track хирургии / дневного стационара), либо увеличить коечный фонд.
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- БЕЛЫЕ АНАЛИТИЧЕСКИЕ ПАНЕЛИ ДЛЯ ЧЕТКОЙ ВИЗУАЛИЗАЦИИ ГРАФИКОВ -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- График 1: Каскад формирования прибыли -->
+            <div class="white-chart-panel rounded-2xl p-5 sm:p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h3 class="text-base font-extrabold text-slate-900">1. Каскад формирования прибыли и NOPAT (₸ млн)</h3>
+                        <p class="text-xs text-slate-500">Автоматически перестраивается при движении ползунков выручки, затрат и капитала</p>
+                    </div>
+                    <span class="px-2.5 py-1 text-xs font-bold rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 self-start flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Live-связь с ползунками
+                    </span>
+                </div>
+                <div class="relative h-72 w-full">
+                    <canvas id="waterfallChart"></canvas>
+                </div>
+            </div>
+
+            <!-- График 2: Эталонная конкуренция DRG и оценка CEA -->
+            <div class="white-chart-panel rounded-2xl p-5 sm:p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                    <div>
+                        <h3 class="text-base font-extrabold text-slate-900">2. Эталонная конкуренция DRG и порог CEA</h3>
+                        <p class="text-xs text-slate-500"><strong>DRG</strong> — фиксированный тариф за случай (КЗГ); <strong>CEA</strong> — сопоставление затрат и QALY</p>
+                    </div>
+                    <span class="px-2.5 py-1 text-xs font-bold rounded-lg bg-cyan-50 text-cyan-800 border border-cyan-200 self-start flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-cyan-500 animate-pulse"></span> Live-связь с ползунками
+                    </span>
+                </div>
+                <div class="relative h-64 w-full">
+                    <canvas id="benchmarkChart"></canvas>
+                </div>
+                <!-- Живая шкала ACER / ICER относительно порога WTP -->
+                <div class="mt-3 pt-2.5 border-t border-slate-200 flex items-center justify-between text-xs">
+                    <span class="font-semibold text-slate-700">Текущий ACER / ICER (цена 1 QALY): <strong id="chartIcerLabel" class="font-mono-num text-slate-900">5 212 тыс. ₸</strong></span>
+                    <span class="text-slate-500">Порог WTP: <strong class="font-mono-num text-emerald-700">9 000 тыс. ₸</strong></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- СВЯЗЬ ТЕОРИИ С ФИНАНСАМИ КЛИНИКИ -->
+        <details class="card-neon rounded-2xl p-5 sm:p-6 group" open>
+            <summary class="cursor-pointer list-none flex items-center justify-between font-bold text-sm sm:text-base text-white">
+                <span class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
+                    Связь теории с финансами клиники
+                </span>
+                <span class="text-xs text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+            </summary>
+            <div class="mt-4 pt-4 border-t border-slate-800 grid grid-cols-1 md:grid-cols-3 gap-5 text-xs text-slate-300 leading-relaxed">
+                <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800">
+                    <div class="font-bold text-emerald-400 mb-1.5">1. Эталонная конкуренция (Yardstick) и Pay-for-Performance</div>
+                    <p>При оплате по фиксированному национальному тарифу <strong>DRG</strong> (клинико-затратные группы, КЗГ) клиника является «ценополучателем». Единственный способ повысить операционную маржу — снижать внутреннюю себестоимость случая (оптимизация длительности госпитализации ALOS и закупок), не ухудшая качество, за которое начисляется надбавка <strong>Pay-for-Performance (P4P)</strong>.</p>
+                </div>
+                <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800">
+                    <div class="font-bold text-cyan-400 mb-1.5">2. Операционная рентабельность, ROIC и фондоотдача</div>
+                    <p><strong>EBITDA</strong> показывает денежный операционный поток до амортизации оборудования; <strong>ROIC = NOPAT / IC</strong> отражает отдачу на вложенный в стационар и тяжелую технику (МРТ/КТ) капитал; <strong>Фондоотдача = Выручка / IC</strong> и оборот коечного фонда измеряют интенсивность использования основных фондов.</p>
+                </div>
+                <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800">
+                    <div class="font-bold text-amber-400 mb-1.5">3. Оценка затратной эффективности CEA и порог 1–3 ВВП на душу</div>
+                    <p>Коэффициент <strong>ACER / ICER = ΔC / ΔE</strong> соотносит затраты на лечение с приростом лет качественной жизни (<strong>QALY</strong>) относительно нулевой альтернативы. Согласно теории экономики здравоохранения и рекомендациям ВОЗ, технология признаётся общественно эффективной, если её коэффициент не превышает порог готовности платить (<strong>WTP</strong>), измеряемый в кратности <strong>1–3 ВВП на душу населения</strong> страны (в РК ~14 тыс. $ × 3 ≈ 20 млн ₸; в модели принят консервативный порог 9 млн ₸/QALY).</p>
+                </div>
+            </div>
+        </details>
+
+        <!-- ПРАКТИЧЕСКИЙ КЕЙС ИЗ КАЗАХСТАНСКОЙ ПРАКТИКИ ДЛЯ СЛУШАТЕЛЕЙ MBA -->
+        <section class="card-neon rounded-2xl p-5 sm:p-6 border-emerald-500/30">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">Практический кейс РК • MBA</span>
+                        <span class="text-xs text-slate-400">г. Алматы • Частный многопрофильный стационар</span>
+                    </div>
+                    <h2 class="text-base sm:text-lg font-extrabold text-white mt-1.5">
+                        Кейс: Модернизация диагностического центра и работа по тарифам КЗГ (ОСМС)
+                    </h2>
+                </div>
+                <button onclick="applyCaseKZ()" class="px-4 py-2 text-xs font-bold rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 transition shrink-0 shadow-md">
+                    Загрузить параметры кейса в симулятор
+                </button>
+            </div>
+
+            <div class="mt-4 grid grid-cols-1 lg:grid-cols-12 gap-6 text-xs text-slate-300 leading-relaxed">
+                <div class="lg:col-span-6 space-y-2.5 bg-slate-900/70 p-4 rounded-xl border border-slate-800">
+                    <div class="font-bold text-white text-sm">Ситуация:</div>
+                    <p>
+                        Частная многопрофильная клиника в г. Алматы (100 коек, КПН 0% по ст. 290 НК РК) выполняет <strong>6 500 госпитализаций в год</strong> в рамках ГОБМП и ОСМС по среднему тарифу КЗГ <strong>380 тыс. ₸</strong> с надбавкой за качество (индикаторы отсутствия повторных госпитализаций) <strong>+6%</strong>. Текущие переменные затраты — <strong>175 тыс. ₸</strong> на случай, постоянные расходы — <strong>680 млн ₸/год</strong>, инвестированный капитал (IC) — <strong>1 600 млн ₸</strong>, средняя длительность пребывания (ALOS) — <strong>6.0 дней</strong>.
+                    </p>
+                    <p>
+                        Правление клиники рассматривает покупку ангиографа и МРТ 3 Тесла за <strong>1 200 млн ₸</strong> (IC вырастет до <strong>2 800 млн ₸</strong>). Это позволит увеличить поток до <strong>8 000 случаев</strong>, поднять средний тариф сложных случаев до <strong>450 тыс. ₸</strong> и повысить клинический результат с <strong>5.5</strong> до <strong>8.5 QALY</strong> на 100 пациентов, но постоянные расходы вырастут до <strong>840 млн ₸/год</strong>.
+                    </p>
+                </div>
+
+                <div class="lg:col-span-6 space-y-2.5 bg-slate-900/70 p-4 rounded-xl border border-slate-800">
+                    <div class="font-bold text-amber-400 text-sm">Три управленческих вопроса для обсуждения в группе:</div>
+                    <ol class="list-decimal list-inside space-y-2 text-slate-200">
+                        <li>
+                            <strong>Конфликт EBITDA и ROIC:</strong> Как изменятся абсолютная EBITDA и показатель <strong>ROIC</strong> после покупки оборудования за 1 200 млн ₸? Почему при росте выручки и EBITDA рентабельность капитала (ROIC) и фондоотдача могут снизиться и какой минимальный поток пациентов (Q) нужен для восстановления ROIC &gt; 20%?
+                        </li>
+                        <li>
+                            <strong>Узкое место коечного фонда:</strong> Хватит ли текущих 100 коек для обслуживания 8 000 пациентов при ALOS = 6.0 дней? До какого уровня нужно сократить длительность госпитализации (ALOS) за счёт fast-track протоколов, чтобы избежать перегрузки стационара?
+                        </li>
+                        <li>
+                            <strong>Общественная ценность (ICER) vs интересы собственника:</strong> Укладывается ли модернизация в порог затратной эффективности (ACER / ICER &lt; 9 000 тыс. ₸ / QALY) и как изменится финансовая модель клиники, если государство отменит льготу по КПН (переход с 0% на 20%)?
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Глобальная ставка КПН (0% льгота для медорганизаций РК по ст. 290 НК РК или 20% стандарт)
+        let corporateTaxRate = 0;
+
+        // Экземпляры графиков Chart.js
+        let waterfallChart = null;
+        let benchmarkChart = null;
+
+        // Форматирование чисел
+        function fmtNum(val, decimals = 1) {
+            return val.toLocaleString('ru-RU', {
+                minimumFractionDigits: decimals,
+                maximumFractionDigits: decimals
+            });
+        }
+
+        // Переключение ставки КПН
+        function setTaxRate(rate) {
+            corporateTaxRate = rate;
+            const btn0 = document.getElementById('tax0Btn');
+            const btn20 = document.getElementById('tax20Btn');
+            if (rate === 0) {
+                btn0.className = 'px-2.5 py-1 text-xs font-bold rounded-lg bg-emerald-600 text-white transition';
+                btn20.className = 'px-2.5 py-1 text-xs font-bold rounded-lg text-slate-400 hover:text-white transition';
+            } else {
+                btn20.className = 'px-2.5 py-1 text-xs font-bold rounded-lg bg-cyan-600 text-white transition';
+                btn0.className = 'px-2.5 py-1 text-xs font-bold rounded-lg text-slate-400 hover:text-white transition';
+            }
+            recalculate();
+        }
+
+        // Пресеты сценариев
+        function applyPreset(type) {
+            if (type === 'base') {
+                document.getElementById('qSlider').value = 6000;
+                document.getElementById('tariffSlider').value = 350;
+                document.getElementById('p4pSlider').value = 8;
+                document.getElementById('vcSlider').value = 160;
+                document.getElementById('fcSlider').value = 620;
+                document.getElementById('icSlider').value = 1400;
+                document.getElementById('bedsSlider').value = 110;
+                document.getElementById('alosSlider').value = 6.0;
+                document.getElementById('qalySlider').value = 5.5;
+            } else if (type === 'capex') {
+                document.getElementById('qSlider').value = 7500;
+                document.getElementById('tariffSlider').value = 440;
+                document.getElementById('p4pSlider').value = 12;
+                document.getElementById('vcSlider').value = 190;
+                document.getElementById('fcSlider').value = 780;
+                document.getElementById('icSlider').value = 2900;
+                document.getElementById('bedsSlider').value = 120;
+                document.getElementById('alosSlider').value = 5.0;
+                document.getElementById('qalySlider').value = 9.0;
+            } else if (type === 'yardstick') {
+                document.getElementById('qSlider').value = 5500;
+                document.getElementById('tariffSlider').value = 280;
+                document.getElementById('p4pSlider').value = 2.5;
+                document.getElementById('vcSlider').value = 155;
+                document.getElementById('fcSlider').value = 580;
+                document.getElementById('icSlider').value = 1350;
+                document.getElementById('bedsSlider').value = 100;
+                document.getElementById('alosSlider').value = 6.5;
+                document.getElementById('qalySlider').value = 4.0;
+            }
+            recalculate();
+        }
+
+        // Загрузка параметров казахстанского кейса (Алматы)
+        function applyCaseKZ() {
+            setTaxRate(0);
+            document.getElementById('qSlider').value = 6500;
+            document.getElementById('tariffSlider').value = 380;
+            document.getElementById('p4pSlider').value = 6.0;
+            document.getElementById('vcSlider').value = 175;
+            document.getElementById('fcSlider').value = 680;
+            document.getElementById('icSlider').value = 1600;
+            document.getElementById('bedsSlider').value = 100;
+            document.getElementById('alosSlider').value = 6.0;
+            document.getElementById('qalySlider').value = 5.5;
+            recalculate();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Расчет угла поворота стрелки спидометра (-85 до +85 градусов)
+        function setGaugeAngle(elementId, value, minVal, maxVal) {
+            const clamped = Math.max(minVal, Math.min(maxVal, value));
+            const ratio = (clamped - minVal) / (maxVal - minVal);
+            const angle = -85 + ratio * 170;
+            const el = document.getElementById(elementId);
+            if (el) {
+                el.setAttribute('transform', `rotate(${angle.toFixed(1)} 100 100)`);
+            }
+        }
+
+        // Главный пересчет модели
+        function recalculate() {
+            const Q = parseFloat(document.getElementById('qSlider').value); // случаев
+            const tariffK = parseFloat(document.getElementById('tariffSlider').value); // тыс. ₸
+            const p4pPct = parseFloat(document.getElementById('p4pSlider').value) / 100;
+            const vcK = parseFloat(document.getElementById('vcSlider').value); // тыс. ₸
+            const fcM = parseFloat(document.getElementById('fcSlider').value); // млн ₸
+            const icM = parseFloat(document.getElementById('icSlider').value); // млн ₸
+            const beds = parseFloat(document.getElementById('bedsSlider').value); // шт.
+            const alos = parseFloat(document.getElementById('alosSlider').value); // дней
+            const qalyPer100 = parseFloat(document.getElementById('qalySlider').value); // QALY на 100 сл.
+
+            // Обновление подписей слайдеров
+            document.getElementById('qVal').textContent = `${Q.toLocaleString('ru-RU')} сл.`;
+            document.getElementById('tariffVal').textContent = `${tariffK} тыс. ₸`;
+            document.getElementById('p4pVal').textContent = `+${(p4pPct * 100).toFixed(1)}%`;
+            document.getElementById('vcVal').textContent = `${vcK} тыс. ₸`;
+            document.getElementById('fcVal').textContent = `${fcM.toLocaleString('ru-RU')} млн ₸/год`;
+            document.getElementById('icVal').textContent = `${icM.toLocaleString('ru-RU')} млн ₸`;
+            document.getElementById('bedsVal').textContent = `${beds} шт.`;
+            document.getElementById('alosVal').textContent = `${alos.toFixed(1)} дн.`;
+            document.getElementById('qalyVal').textContent = `${qalyPer100.toFixed(1)} QALY`;
+
+            // Финансовые расчеты (в млн ₸)
+            const baseRevM = (Q * tariffK) / 1000;
+            const p4pRevM = baseRevM * p4pPct;
+            const totalRevM = baseRevM + p4pRevM;
+            const totalVcM = (Q * vcK) / 1000;
+            const ebitdaM = totalRevM - totalVcM - fcM;
+            const depM = icM * 0.10; // Амортизация 10% в год от IC
+            const ebitM = ebitdaM - depM;
+            const nopatM = ebitM > 0 ? ebitM * (1 - corporateTaxRate) : ebitM;
+
+            // Относительные показатели
+            const ebitdaMargin = totalRevM > 0 ? (ebitdaM / totalRevM) * 100 : 0;
+            const ebitMargin = totalRevM > 0 ? (ebitM / totalRevM) * 100 : 0;
+            const roic = icM > 0 ? (nopatM / icM) * 100 : 0;
+
+            // Фондоотдача и коечный фонд
+            const capTurnover = icM > 0 ? totalRevM / icM : 0;
+            const bedDaysRequired = Q * alos;
+            const bedDaysAvailable = beds * 365;
+            const bedOccupancy = (bedDaysRequired / bedDaysAvailable) * 100;
+            const revPerBedM = totalRevM / beds;
+            const bedTurnover = Q / beds;
+
+            // Себестоимость случая и CEA / ACER / ICER (тыс. ₸)
+            const totalCostM = totalVcM + fcM + depM;
+            const unitCostK = (totalCostM * 1000) / Q;
+            const effectiveTariffK = tariffK * (1 + p4pPct);
+            const totalQaly = (Q / 100) * qalyPer100;
+            const icerK = totalQaly > 0 ? (totalCostM * 1000) / totalQaly : 0;
+            const wtpThresholdK = 9000; // Порог готовности платить (9 млн ₸ / QALY)
+
+            // Обновление DOM-элементов
+            document.getElementById('ebitdaMarginOut').textContent = `${fmtNum(ebitdaMargin, 1)}%`;
+            document.getElementById('ebitdaMarginOut').className = `font-mono-num text-2xl font-extrabold -mt-2 ${ebitdaMargin >= 15 ? 'text-emerald-400' : ebitdaMargin >= 0 ? 'text-amber-400' : 'text-red-400'}`;
+            document.getElementById('ebitdaAbsOut').textContent = `EBITDA: ${fmtNum(ebitdaM, 1)} млн ₸`;
+
+            document.getElementById('roicOut').textContent = `${fmtNum(roic, 1)}%`;
+            document.getElementById('roicOut').className = `font-mono-num text-2xl font-extrabold -mt-2 ${roic >= 12 ? 'text-cyan-400' : roic >= 0 ? 'text-amber-400' : 'text-red-400'}`;
+            document.getElementById('nopatOut').textContent = `NOPAT: ${fmtNum(nopatM, 1)} млн ₸`;
+
+            document.getElementById('capTurnoverOut').textContent = `${fmtNum(capTurnover, 2)}x`;
+            document.getElementById('bedOccOut').textContent = `Загрузка коек: ${fmtNum(bedOccupancy, 1)}%`;
+            document.getElementById('bedOccOut').className = `text-xs mt-1 ${bedOccupancy > 100 ? 'text-amber-400 font-bold' : 'text-slate-400'}`;
+
+            // Предупреждение по койкам
+            const capWarn = document.getElementById('capacityWarning');
+            if (bedOccupancy > 100) {
+                capWarn.classList.remove('hidden');
+            } else {
+                capWarn.classList.add('hidden');
+            }
+
+            // Карточка отчета
+            document.getElementById('ebitMarginBadge').textContent = `EBIT Margin: ${fmtNum(ebitMargin, 1)}%`;
+            document.getElementById('revOut').textContent = `${fmtNum(totalRevM, 1)} млн ₸`;
+            document.getElementById('p4pRevOut').textContent = `в т.ч. P4P: +${fmtNum(p4pRevM, 1)} млн`;
+            document.getElementById('ebitOut').textContent = `${fmtNum(ebitM, 1)} млн ₸`;
+            document.getElementById('depOut').textContent = `Амортизация: ${fmtNum(depM, 1)} млн`;
+            document.getElementById('unitCostOut').textContent = `${fmtNum(unitCostK, 1)} тыс. ₸`;
+
+            // Карточка коек и ACER / ICER
+            document.getElementById('revPerBedOut').textContent = `${fmtNum(revPerBedM, 1)} млн ₸`;
+            document.getElementById('bedAlertOut').textContent = `Оборот койки: ${fmtNum(bedTurnover, 1)} сл./год`;
+            document.getElementById('icerOut').textContent = `${Math.round(icerK).toLocaleString('ru-RU')} тыс. ₸`;
+            document.getElementById('chartIcerLabel').textContent = `${Math.round(icerK).toLocaleString('ru-RU')} тыс. ₸`;
+            document.getElementById('totalQalyOut').textContent = `+${fmtNum(totalQaly, 1)} QALY / год`;
+
+            const icerBadge = document.getElementById('icerStatusBadge');
+            if (icerK <= wtpThresholdK) {
+                icerBadge.textContent = 'Ниже порога WTP (Эффективно)';
+                icerBadge.className = 'px-2 py-0.5 text-xs font-bold rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+            } else {
+                icerBadge.textContent = 'Выше порога WTP (Дорого)';
+                icerBadge.className = 'px-2 py-0.5 text-xs font-bold rounded bg-amber-500/15 text-amber-300 border border-amber-500/30';
+            }
+
+            // Обновление стрелок спидометров
+            setGaugeAngle('needleEbitda', ebitdaMargin, -10, 45);
+            setGaugeAngle('needleRoic', roic, -10, 45);
+            setGaugeAngle('needleCap', capTurnover, 0.3, 2.5);
+
+            // Обновление графиков
+            updateCharts({
+                baseRevM,
+                p4pRevM,
+                totalVcM,
+                fcM,
+                ebitdaM,
+                depM,
+                ebitM,
+                nopatM,
+                tariffK,
+                effectiveTariffK,
+                unitCostK,
+                vcK
+            });
+        }
+
+        function barRange(a, b) {
+            return [Math.min(a, b), Math.max(a, b)];
+        }
+
+        function updateCharts(d) {
+            // 1. График каскада прибыли (Waterfall / Bridge)
+            const ctx1 = document.getElementById('waterfallChart').getContext('2d');
+            const labels1 = [
+                'База DRG',
+                'Бонус P4P',
+                'Перем. затр.',
+                'Пост. затр.',
+                'EBITDA',
+                'Амортизация',
+                'EBIT',
+                'NOPAT'
+            ];
+
+            const totalRev = d.baseRevM + d.p4pRevM;
+            const afterVc = totalRev - d.totalVcM;
+
+            const step1 = barRange(0, d.baseRevM);
+            const step2 = barRange(d.baseRevM, totalRev);
+            const step3 = barRange(afterVc, totalRev);
+            const step4 = barRange(d.ebitdaM, afterVc);
+            const step5 = barRange(0, d.ebitdaM);
+            const step6 = barRange(d.ebitM, d.ebitdaM);
+            const step7 = barRange(0, d.ebitM);
+            const step8 = barRange(0, d.nopatM);
+
+            const waterfallData = [step1, step2, step3, step4, step5, step6, step7, step8];
+            const waterfallDeltas = [
+                d.baseRevM,
+                d.p4pRevM,
+                -d.totalVcM,
+                -d.fcM,
+                d.ebitdaM,
+                -d.depM,
+                d.ebitM,
+                d.nopatM
+            ];
+            const waterfallColors = [
+                '#0284c7',
+                '#10b981',
+                '#ef4444',
+                '#f87171',
+                d.ebitdaM >= 0 ? '#0d9488' : '#dc2626',
+                '#f59e0b',
+                d.ebitM >= 0 ? '#2563eb' : '#dc2626',
+                d.nopatM >= 0 ? '#059669' : '#dc2626'
+            ];
+
+            if (waterfallChart) {
+                waterfallChart.data.datasets[0].data = waterfallData;
+                waterfallChart.data.datasets[0].backgroundColor = waterfallColors;
+                waterfallChart.data.datasets[0].customDeltas = waterfallDeltas;
+                waterfallChart.update();
+            } else {
+                waterfallChart = new Chart(ctx1, {
+                    type: 'bar',
+                    data: {
+                        labels: labels1,
+                        datasets: [{
+                            label: 'Млн ₸',
+                            data: waterfallData,
+                            customDeltas: waterfallDeltas,
+                            backgroundColor: waterfallColors,
+                            borderRadius: 6,
+                            borderSkipped: false
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        animation: { duration: 250 },
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(ctx) {
+                                        const val = ctx.dataset.customDeltas[ctx.dataIndex];
+                                        const sign = val > 0 && (ctx.dataIndex === 1) ? '+' : '';
+                                        return `${ctx.label}: ${sign}${fmtNum(val, 1)} млн ₸`;
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                grid: { color: '#e2e8f0' },
+                                ticks: { color: '#334155', font: { family: 'JetBrains Mono', size: 11 } },
+                                title: { display: true, text: 'Млн тенге (₸)', color: '#475569', font: { size: 11, weight: 'bold' } }
+                            },
+                            x: {
+                                grid: { display: false },
+                                ticks: { color: '#1e293b', font: { size: 11, weight: '600' } }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // 2. График эталонной конкуренции DRG и себестоимости
+            const ctx2 = document.getElementById('benchmarkChart').getContext('2d');
+            const labels2 = [
+                'Базовый тариф DRG',
+                'Тариф с P4P бонусом',
+                'Полная себестоимость сл.',
+                'Перем. затраты на сл.'
+            ];
+            const values2 = [
+                d.tariffK,
+                d.effectiveTariffK,
+                d.unitCostK,
+                d.vcK
+            ];
+            const colors2 = [
+                '#3b82f6',
+                '#10b981',
+                d.unitCostK <= d.effectiveTariffK ? '#06b6d4' : '#ef4444',
+                '#94a3b8'
+            ];
+
+            if (benchmarkChart) {
+                benchmarkChart.data.datasets[0].data = values2;
+                benchmarkChart.data.datasets[0].backgroundColor = colors2;
+                benchmarkChart.update();
+            } else {
+                benchmarkChart = new Chart(ctx2, {
+                    type: 'bar',
+                    data: {
+                        labels: labels2,
+                        datasets: [{
+                            label: 'Тыс. ₸ на 1 случай',
+                            data: values2,
+                            backgroundColor: colors2,
+                            borderRadius: 8,
+                            barThickness: 34
+                        }]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        animation: { duration: 250 },
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(ctx) {
+                                        return `${fmtNum(ctx.raw, 1)} тыс. ₸ за пролеченный случай`;
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            x: {
+                                beginAtZero: true,
+                                grid: { color: '#e2e8f0' },
+                                ticks: { color: '#334155', font: { family: 'JetBrains Mono', size: 11 } },
+                                title: { display: true, text: 'Тыс. тенге (₸) на 1 пролеченный случай', color: '#475569', font: { size: 11, weight: 'bold' } }
+                            },
+                            y: {
+                                grid: { display: false },
+                                ticks: { color: '#1e293b', font: { size: 11, weight: '600' } }
+                            }
+                        }
+                    }
+                });
+            }
+        }
+
+        // Инициализация сразу после построения DOM
+        document.addEventListener('DOMContentLoaded', recalculate);
+    </script>
+</body>
+</html>

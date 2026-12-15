@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Симулятор 2: Финансовая устойчивость и CVP-анализ МО — AlmaU GSB</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        html, body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b0f19;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+        .font-mono-num {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Винтажные прямоугольные слайдеры с цветными рисками */
+        input[type=range].vintage-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            background: transparent;
+            height: 24px;
+            cursor: pointer;
+        }
+        input[type=range].vintage-slider:focus {
+            outline: none;
+        }
+        input[type=range].vintage-slider::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 7px;
+            background: #0f172a;
+            border-radius: 3px;
+            border: 1px solid #334155;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.7);
+        }
+        input[type=range].vintage-slider::-moz-range-track {
+            width: 100%;
+            height: 7px;
+            background: #0f172a;
+            border-radius: 3px;
+            border: 1px solid #334155;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.7);
+        }
+        input[type=range].vintage-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 15px;
+            height: 22px;
+            border-radius: 3px;
+            margin-top: -8px;
+            border: 1px solid #94a3b8;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.75), inset 0 1px 0 rgba(255,255,255,0.25);
+            transition: transform 0.1s ease;
+        }
+        input[type=range].vintage-slider::-webkit-slider-thumb:hover {
+            transform: scaleY(1.08);
+        }
+        input[type=range].vintage-slider::-moz-range-thumb {
+            width: 15px;
+            height: 22px;
+            border-radius: 3px;
+            border: 1px solid #94a3b8;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.75), inset 0 1px 0 rgba(255,255,255,0.25);
+        }
+
+        /* Зелёная полосочка */
+        .slider-green::-webkit-slider-thumb {
+            background: linear-gradient(90deg, #1e293b 0%, #1e293b 36%, #10b981 37%, #10b981 63%, #1e293b 64%, #1e293b 100%);
+            border-color: #34d399;
+        }
+        .slider-green::-moz-range-thumb {
+            background: linear-gradient(90deg, #1e293b 0%, #1e293b 36%, #10b981 37%, #10b981 63%, #1e293b 64%, #1e293b 100%);
+            border-color: #34d399;
+        }
+
+        /* Красная полосочка */
+        .slider-red::-webkit-slider-thumb {
+            background: linear-gradient(90deg, #1e293b 0%, #1e293b 36%, #ef4444 37%, #ef4444 63%, #1e293b 64%, #1e293b 100%);
+            border-color: #f87171;
+        }
+        .slider-red::-moz-range-thumb {
+            background: linear-gradient(90deg, #1e293b 0%, #1e293b 36%, #ef4444 37%, #ef4444 63%, #1e293b 64%, #1e293b 100%);
+            border-color: #f87171;
+        }
+
+        /* Жёлтая полосочка */
+        .slider-amber::-webkit-slider-thumb {
+            background: linear-gradient(90deg, #1e293b 0%, #1e293b 36%, #f59e0b 37%, #f59e0b 63%, #1e293b 64%, #1e293b 100%);
+            border-color: #fbbf24;
+        }
+        .slider-amber::-moz-range-thumb {
+            background: linear-gradient(90deg, #1e293b 0%, #1e293b 36%, #f59e0b 37%, #f59e0b 63%, #1e293b 64%, #1e293b 100%);
+            border-color: #fbbf24;
+        }
+
+        .card-neon {
+            background-color: #111827;
+            border: 1px solid #334155;
+            box-shadow: 0 8px 20px -5px rgba(0, 0, 0, 0.45);
+        }
+        .white-chart-panel {
+            background-color: #ffffff;
+            color: #0f172a;
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 8px 20px -5px rgba(0, 0, 0, 0.35);
+        }
+        .preset-btn.active {
+            background-color: #059669;
+            color: #ffffff;
+            border-color: #34d399;
+            box-shadow: 0 0 12px rgba(16, 185, 129, 0.35);
+        }
+        .tab-btn.active {
+            background-color: #1e293b;
+            color: #38bdf8;
+            border-bottom: 2px solid #38bdf8;
+        }
+
+        /* 3D Flip-карточки */
+        .flip-card {
+            perspective: 1000px;
+            height: 164px;
+            cursor: pointer;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 0.875rem;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+            background-color: #0f172a;
+            border: 1px solid #475569;
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-emerald-500 selection:text-white pb-14">
+
+    <!-- ШАПКА С ЛОГОТИПОМ ALMAU GSB -->
+    <header class="border-b border-slate-800 bg-[#0d1322] sticky top-0 z-30 backdrop-blur-md bg-opacity-95">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3">
+            <div class="flex items-center gap-3.5">
+                <div class="bg-black px-2.5 py-1.5 rounded-xl border border-slate-700 shrink-0 shadow-md flex items-center">
+                    <img src="gsb.logo.jpg" alt="AlmaU Graduate School of Business" class="h-11 w-auto object-contain">
+                </div>
+
+                <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="px-2.5 py-0.5 text-[11px] font-semibold rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Экономика здравоохранения</span>
+                    </div>
+                    <h1 class="text-base sm:text-xl font-extrabold text-white mt-0.5 tracking-tight">
+                        Симулятор 2: Финансовая устойчивость и CVP-анализ МО
+                    </h1>
+                    <p class="text-[11px] text-slate-400 leading-snug">
+                        <strong>CVP</strong> (Cost — Volume — Profit — анализ «Затраты — Объём — Прибыль») &bull; Ограничение мощности коек &bull; Ликвидность при расчётах с ФСМС
+                    </p>
+                </div>
+            </div>
+
+            <!-- Переключатели управленческих пресетов -->
+            <div class="grid grid-cols-2 gap-1.5 w-full lg:w-auto shrink-0">
+                <button id="btn-base" onclick="applyPreset('base')" class="preset-btn active px-3 py-1.5 text-[11px] font-semibold rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition text-center">
+                    Базовая клиника (ОСМС)
+                </button>
+                <button id="btn-crisis" onclick="applyPreset('crisis')" class="preset-btn px-3 py-1.5 text-[11px] font-semibold rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition text-center">
+                    Секвестр тарифа и рост тяжести
+                </button>
+                <button id="btn-cashgap" onclick="applyPreset('cashgap')" class="preset-btn px-3 py-1.5 text-[11px] font-semibold rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition text-center">
+                    Кассовый разрыв (Задержка ОСМС)
+                </button>
+                <button id="btn-highdol" onclick="applyPreset('highdol')" class="preset-btn px-3 py-1.5 text-[11px] font-semibold rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition text-center">
+                    Агрессивный рост (Высокий DOL)
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 mt-4 space-y-4">
+
+        <!-- ВЕРХНЯЯ ПАНЕЛЬ ПРИБОРОВ И KPI -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch">
+
+            <!-- 3 индикатора (7 колонок) -->
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <!-- Прибор 1: Запас прочности (MoS) -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')" title="Нажмите, чтобы перевернуть карточку">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front card-neon p-3 flex flex-col items-center justify-between text-center">
+                            <div class="w-full flex items-center justify-between text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                                <span>Запас прочности (MoS)</span>
+                                <span class="px-1.5 py-0.5 rounded bg-slate-800 text-emerald-400 border border-slate-700">↻ Инфо</span>
+                            </div>
+                            <svg viewBox="0 0 200 112" class="w-32 h-16">
+                                <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#1e293b" stroke-width="16" stroke-linecap="round"/>
+                                <path d="M 20 100 A 80 80 0 0 1 68 32" fill="none" stroke="#ef4444" stroke-width="16" stroke-linecap="round"/>
+                                <path d="M 68 32 A 80 80 0 0 1 132 32" fill="none" stroke="#f59e0b" stroke-width="16"/>
+                                <path d="M 132 32 A 80 80 0 0 1 180 100" fill="none" stroke="#10b981" stroke-width="16" stroke-linecap="round"/>
+                                <g id="needleMos" transform="rotate(0 100 100)">
+                                    <polygon points="97,100 100,24 103,100" fill="#f8fafc"/>
+                                    <circle cx="100" cy="100" r="7" fill="#10b981" stroke="#0f172a" stroke-width="2"/>
+                                </g>
+                            </svg>
+                            <div>
+                                <div id="mosOut" class="font-mono-num text-xl font-extrabold text-emerald-400 leading-none">+28.6%</div>
+                                <div id="mosCasesOut" class="text-[11px] text-slate-400 mt-1">Запас: +686 случаев</div>
+                            </div>
+                        </div>
+                        <div class="flip-card-back p-3 flex flex-col justify-between text-left">
+                            <div>
+                                <div class="flex items-center justify-between border-b border-slate-800 pb-1 mb-1">
+                                    <span class="text-[11px] font-extrabold text-emerald-400">Margin of Safety (MoS)</span>
+                                    <span class="text-[10px] text-slate-400">↻ Назад</span>
+                                </div>
+                                <p class="text-[10px] text-slate-300 leading-snug">
+                                    Показывает, на сколько % может упасть поток пациентов (Q) до точки безубыточности (Q₀).
+                                </p>
+                            </div>
+                            <div class="text-[9.5px] font-mono-num text-emerald-300 bg-slate-900 px-1.5 py-1 rounded border border-slate-800">
+                                MoS = ((Q − Q₀) / Q) × 100%
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Прибор 2: Текущая ликвидность -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')" title="Нажмите, чтобы перевернуть карточку">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front card-neon p-3 flex flex-col items-center justify-between text-center">
+                            <div class="w-full flex items-center justify-between text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                                <span>Текущая ликвидность</span>
+                                <span class="px-1.5 py-0.5 rounded bg-slate-800 text-sky-400 border border-slate-700">↻ Инфо</span>
+                            </div>
+                            <svg viewBox="0 0 200 112" class="w-32 h-16">
+                                <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#1e293b" stroke-width="16" stroke-linecap="round"/>
+                                <path d="M 20 100 A 80 80 0 0 1 75 27" fill="none" stroke="#ef4444" stroke-width="16" stroke-linecap="round"/>
+                                <path d="M 75 27 A 80 80 0 0 1 135 34" fill="none" stroke="#f59e0b" stroke-width="16"/>
+                                <path d="M 135 34 A 80 80 0 0 1 180 100" fill="none" stroke="#38bdf8" stroke-width="16" stroke-linecap="round"/>
+                                <g id="needleCr" transform="rotate(0 100 100)">
+                                    <polygon points="97,100 100,24 103,100" fill="#f8fafc"/>
+                                    <circle cx="100" cy="100" r="7" fill="#38bdf8" stroke="#0f172a" stroke-width="2"/>
+                                </g>
+                            </svg>
+                            <div>
+                                <div id="crOut" class="font-mono-num text-xl font-extrabold text-sky-400 leading-none">3.73x</div>
+                                <div id="cashRatioOut" class="text-[11px] text-slate-400 mt-1">Абс. ликвидность: 0.55x</div>
+                            </div>
+                        </div>
+                        <div class="flip-card-back p-3 flex flex-col justify-between text-left">
+                            <div>
+                                <div class="flex items-center justify-between border-b border-slate-800 pb-1 mb-1">
+                                    <span class="text-[11px] font-extrabold text-sky-400">Current &amp; Cash Ratio</span>
+                                    <span class="text-[10px] text-slate-400">↻ Назад</span>
+                                </div>
+                                <p class="text-[10px] text-slate-300 leading-snug">
+                                    <strong>CR</strong> = (Деньги + Дебиторка ФСМС) / Долги. <strong>Cash Ratio</strong> — мгновенное покрытие живыми деньгами.
+                                </p>
+                            </div>
+                            <div class="text-[9.5px] font-mono-num text-sky-300 bg-slate-900 px-1.5 py-1 rounded border border-slate-800">
+                                CR = (Cash + AR) / Short Debt
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Прибор 3: Break-Even Point -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')" title="Нажмите, чтобы перевернуть карточку">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front card-neon p-3 flex flex-col justify-between text-left">
+                            <div class="w-full flex items-center justify-between text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                                <span>Безубыточность</span>
+                                <span class="px-1.5 py-0.5 rounded bg-slate-800 text-amber-400 border border-slate-700">↻ Инфо</span>
+                            </div>
+                            <div>
+                                <span id="bepStatusBadge" class="inline-block px-2 py-0.5 text-[10px] font-bold rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                                    Выше Q₀ (Зона прибыли)
+                                </span>
+                                <div id="q0Out" class="font-mono-num text-xl font-extrabold text-white leading-tight mt-1">1 714 сл.</div>
+                                <div class="text-[11px] text-slate-400">Порог BEP: <span id="bepRevOut" class="font-mono-num font-bold text-sky-300">42.86 млн ₸</span></div>
+                            </div>
+                            <div class="text-[11px] text-slate-400 pt-1 border-t border-slate-800 flex justify-between">
+                                <span>Загрузка коек:</span>
+                                <span id="capUtilOut" class="font-mono-num font-bold text-slate-200">85.7%</span>
+                            </div>
+                        </div>
+                        <div class="flip-card-back p-3 flex flex-col justify-between text-left">
+                            <div>
+                                <div class="flex items-center justify-between border-b border-slate-800 pb-1 mb-1">
+                                    <span class="text-[11px] font-extrabold text-amber-400">Break-Even Point</span>
+                                    <span class="text-[10px] text-slate-400">↻ Назад</span>
+                                </div>
+                                <p class="text-[10px] text-slate-300 leading-snug">
+                                    Минимальный объём случаев в месяц (Q₀), при котором выручка покрывает постоянные и переменные затраты (EBIT = 0).
+                                </p>
+                            </div>
+                            <div class="text-[9.5px] font-mono-num text-amber-300 bg-slate-900 px-1.5 py-1 rounded border border-slate-800">
+                                Q₀ = F / (p − v)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 KPI-карточки в сетке 2x2 (5 колонок) -->
+            <div class="lg:col-span-5 grid grid-cols-2 gap-2.5">
+                <div class="card-neon rounded-xl px-3.5 py-2.5 flex flex-col justify-center">
+                    <div class="text-[11px] font-semibold text-slate-400">Марж. доход (CM)</div>
+                    <div id="cmOut" class="font-mono-num text-base sm:text-lg font-extrabold text-white leading-tight mt-0.5">14 000 ₸</div>
+                    <div id="cmrOut" class="text-[11px] text-sky-400 font-mono-num">CMR: 56.0%</div>
+                </div>
+
+                <div class="card-neon rounded-xl px-3.5 py-2.5 flex flex-col justify-center">
+                    <div class="text-[11px] font-semibold text-slate-400">Опер. прибыль (EBIT)</div>
+                    <div id="ebitOut" class="font-mono-num text-base sm:text-lg font-extrabold text-emerald-400 leading-tight mt-0.5">+9.60 млн ₸</div>
+                    <div id="revOut" class="text-[11px] text-slate-400 font-mono-num">Выручка: 60.0 млн</div>
+                </div>
+
+                <div class="card-neon rounded-xl px-3.5 py-2.5 flex flex-col justify-center">
+                    <div class="text-[11px] font-semibold text-slate-400">Опер. рычаг (DOL)</div>
+                    <div id="dolOut" class="font-mono-num text-base sm:text-lg font-extrabold text-amber-400 leading-tight mt-0.5">3.50x</div>
+                    <div id="dolHintOut" class="text-[11px] text-slate-400">-1% потока = -3.5% EBIT</div>
+                </div>
+
+                <div class="card-neon rounded-xl px-3.5 py-2.5 flex flex-col justify-center">
+                    <div class="text-[11px] font-semibold text-slate-400">Денежный баланс / Разрыв</div>
+                    <div id="cashGapOut" class="font-mono-num text-base sm:text-lg font-extrabold text-emerald-400 leading-tight mt-0.5">+11.1 млн ₸</div>
+                    <div id="arOut" class="text-[11px] text-slate-400 font-mono-num">Дебиторка: 70.0 млн</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ОСНОВНОЙ РАБОЧИЙ ЭКРАН: СЛАЙДЕРЫ СЛЕВА И КРУПНЫЙ ГРАФИК РОВНО НАПРОТИВ СПРАВА -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+
+            <!-- ЛЕВАЯ КОЛОНКА: ПУЛЬТ УПРАВЛЕНИЯ (5 колонок) -->
+            <section class="lg:col-span-5 card-neon rounded-2xl p-4 sm:p-5 flex flex-col justify-between space-y-3.5">
+                <div class="border-b border-slate-800 pb-2.5">
+                    <h2 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                        Пульт управления параметрами МО
+                    </h2>
+                </div>
+
+                <!-- Блок 1: Операционные параметры CVP -->
+                <div class="space-y-3">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-sky-400">1. Модель CVP: Объём, Тариф и Затраты</div>
+
+                    <div>
+                        <div class="flex justify-between text-xs mb-0.5">
+                            <label for="qSlider" class="text-slate-300 font-medium">Плановый объём случаев в месяц (Q)</label>
+                            <span id="qVal" class="font-mono-num font-bold text-emerald-400">2 400 сл.</span>
+                        </div>
+                        <input id="qSlider" class="vintage-slider slider-green" type="range" min="500" max="4000" step="50" value="2400" oninput="recalculate()">
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-xs mb-0.5">
+                            <label for="pSlider" class="text-slate-300 font-medium">Средний тариф / оплата за случай (p)</label>
+                            <span id="pVal" class="font-mono-num font-bold text-emerald-400">25 000 ₸</span>
+                        </div>
+                        <input id="pSlider" class="vintage-slider slider-green" type="range" min="10000" max="60000" step="500" value="25000" oninput="recalculate()">
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-xs mb-0.5">
+                            <label for="vSlider" class="text-slate-300 font-medium">Переменные затраты на случай (v: лекарства, расходники)</label>
+                            <span id="vVal" class="font-mono-num font-bold text-red-400">11 000 ₸</span>
+                        </div>
+                        <input id="vSlider" class="vintage-slider slider-red" type="range" min="4000" max="35000" step="500" value="11000" oninput="recalculate()">
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-xs mb-0.5">
+                            <label for="fSlider" class="text-slate-300 font-medium">Постоянные затраты в месяц (F: оклады, аренда, аморт.)</label>
+                            <span id="fVal" class="font-mono-num font-bold text-red-400">24.0 млн ₸</span>
+                        </div>
+                        <input id="fSlider" class="vintage-slider slider-red" type="range" min="10" max="60" step="0.5" value="24" oninput="recalculate()">
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-xs mb-0.5">
+                            <label for="qmaxSlider" class="text-slate-300 font-medium">Макс. пропускная способность мощностей (Qmax)</label>
+                            <span id="qmaxVal" class="font-mono-num font-bold text-amber-400">2 800 сл.</span>
+                        </div>
+                        <input id="qmaxSlider" class="vintage-slider slider-amber" type="range" min="1000" max="4000" step="50" value="2800" oninput="recalculate()">
+                    </div>
+                </div>
+
+                <!-- Блок 2: Ликвидность и расчеты с Фондом ОСМС -->
+                <div class="space-y-3 pt-2.5 border-t border-slate-800">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">2. Ликвидность и платёжная дисциплина (DSO)</div>
+
+                    <div>
+                        <div class="flex justify-between text-xs mb-0.5">
+                            <label for="dsoSlider" class="text-slate-300 font-medium">Задержка оплаты от Фонда / Страховщика (DSO)</label>
+                            <span id="dsoVal" class="font-mono-num font-bold text-amber-400">35 дней</span>
+                        </div>
+                        <input id="dsoSlider" class="vintage-slider slider-amber" type="range" min="10" max="120" step="5" value="35" oninput="recalculate()">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3.5">
+                        <div>
+                            <div class="flex justify-between text-xs mb-0.5">
+                                <label for="cashSlider" class="text-slate-300 font-medium">Денежный остаток</label>
+                                <span id="cashVal" class="font-mono-num font-bold text-emerald-400">12.0 млн ₸</span>
+                            </div>
+                            <input id="cashSlider" class="vintage-slider slider-green" type="range" min="1" max="50" step="0.5" value="12" oninput="recalculate()">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs mb-0.5">
+                                <label for="liabSlider" class="text-slate-300 font-medium">Краткосроч. долги</label>
+                                <span id="liabVal" class="font-mono-num font-bold text-red-400">22.0 млн ₸</span>
+                            </div>
+                            <input id="liabSlider" class="vintage-slider slider-red" type="range" min="5" max="60" step="0.5" value="22" oninput="recalculate()">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ПРАВАЯ КОЛОНКА: КРУПНЫЙ ГРАФИК CVP С ПОТОЛКОМ МОЩНОСТИ (7 колонок) -->
+            <section class="lg:col-span-7 white-chart-panel rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                    <div>
+                        <h3 class="text-base font-extrabold text-slate-900">График безубыточности CVP (Cost — Volume — Profit)</h3>
+                        <p class="text-xs text-slate-500">Горизонтальные полки после Qmax отражают физический потолок коек и лимитов финансирования</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold shrink-0">
+                        <span class="px-2 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200">Зона убытков (&lt; Q₀)</span>
+                        <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">Зона прибыли (&gt; Q₀)</span>
+                    </div>
+                </div>
+
+                <div class="relative flex-1 min-h-[385px] w-full">
+                    <canvas id="cvpChart"></canvas>
+                </div>
+
+                <div class="mt-2.5 pt-2.5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+                    <div>
+                        <span class="font-bold text-slate-800">Ориентиры на графике:</span>
+                        <span class="ml-2 inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-600 inline-block"></span> Точка Q₀ (<span id="legendQ0" class="font-mono-num font-bold">1 714</span>)</span>
+                        <span class="ml-3 inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-blue-600 inline-block"></span> План Q (<span id="legendQ" class="font-mono-num font-bold">2 400</span>)</span>
+                        <span class="ml-3 inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span> Мощность Qmax (<span id="legendQmax" class="font-mono-num font-bold">2 800</span>)</span>
+                    </div>
+                    <div class="font-mono-num text-[11px] text-slate-500">Единицы: млн тенге (₸) / случаи</div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ДИНАМИЧЕСКИЕ ПРЕДУПРЕЖДЕНИЯ ПОД ГРАФИКОМ -->
+        <div id="alertContainer" class="space-y-2.5">
+            <!-- Алерт 1: Q > Qmax -->
+            <div id="alertOverCap" class="hidden rounded-2xl bg-amber-950/85 border border-amber-500/80 p-3.5 text-xs text-amber-100 flex items-start gap-3 shadow-md">
+                <div class="w-6 h-6 rounded-lg bg-amber-500 text-slate-950 font-extrabold flex items-center justify-center shrink-0 text-sm">!</div>
+                <div>
+                    <div class="font-extrabold text-amber-300 uppercase tracking-wide">Достигнут потолок мощности коек (Q &gt; Qmax)</div>
+                    <p class="mt-0.5 leading-relaxed">
+                        Плановый поток (<span id="alertPlanQText" class="font-mono-num font-bold">0</span> сл.) превышает физическую пропускную способность стационара (<span id="alertCapLimitText" class="font-mono-num font-bold">0</span> сл.). Реально может быть пролечено не более <span id="alertFactQText" class="font-mono-num font-bold underline">0</span> случаев — выручка упирается в горизонтальный потолок, недополученная выручка составляет <span id="alertLostRevText" class="font-mono-num font-bold text-amber-300">0</span> млн ₸/мес.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Алерт 2: Q0 > Qmax -->
+            <div id="alertCapacity" class="hidden rounded-2xl bg-red-950/85 border border-red-500 p-3.5 text-xs text-red-100 flex items-start gap-3 shadow-md">
+                <div class="w-6 h-6 rounded-lg bg-red-600 text-white font-extrabold flex items-center justify-center shrink-0 text-sm">!</div>
+                <div>
+                    <div class="font-extrabold text-red-300 uppercase tracking-wide">Критическое ограничение мощности: Точка безубыточности (Q₀) превышает предел коек (Qmax)</div>
+                    <p class="mt-0.5 leading-relaxed">
+                        При текущем тарифе и затратах для выхода в ноль клинике требуется <span id="alertQ0Text" class="font-mono-num font-bold underline">0</span> случаев в месяц, однако физический предел стационара и кабинетов составляет <span id="alertQmaxText" class="font-mono-num font-bold underline">0</span> случаев. <strong>Простое увеличение потока пациентов здесь невозможно</strong> — необходим пересмотр тарифа (p), снижение переменных затрат (v) или сокращение постоянных издержек (F).
+                    </p>
+                </div>
+            </div>
+
+            <!-- Алерт 3: Прибыльная клиника с кассовым разрывом -->
+            <div id="alertCashParadox" class="hidden rounded-2xl bg-amber-950/85 border border-amber-500 p-3.5 text-xs text-amber-100 flex items-start gap-3 shadow-md">
+                <div class="w-6 h-6 rounded-lg bg-amber-500 text-slate-950 font-extrabold flex items-center justify-center shrink-0 text-sm">₸</div>
+                <div>
+                    <div class="font-extrabold text-amber-300 uppercase tracking-wide">Ловушка прибыльной неликвидности: Бухгалтерская прибыль есть, а живых денег на зарплату не хватает</div>
+                    <p class="mt-0.5 leading-relaxed">
+                        По методу начисления клиника работает в плюс (<span id="alertEbitText" class="font-mono-num font-bold">0</span> млн ₸/мес), но из-за задержки оплаты от плательщика (<span id="alertDsoText" class="font-mono-num font-bold">0</span> дн.) выручка заморожена в дебиторской задолженности — образуется <strong>кассовый разрыв (<span id="alertGapText" class="font-mono-num font-bold text-rose-300">0</span> млн ₸)</strong>.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ЧТО ТАКОЕ CVP-АНАЛИЗ И ПОЧЕМУ В ЗДРАВООХРАНЕНИИ ОН РАБОТАЕТ ИНАЧЕ -->
+        <section class="card-neon rounded-2xl p-5 sm:p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+                <div>
+                    <h2 class="text-base sm:text-lg font-extrabold text-white">
+                        Что такое CVP-анализ и почему в здравоохранении он работает иначе?
+                    </h2>
+                    <p class="text-xs text-slate-400 mt-0.5">Сравнение традиционного производственного CVP с реальностью медицинских организаций (модели Семашко и Бисмарка)</p>
+                </div>
+                <div class="flex flex-wrap gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800">
+                    <button id="tabBtn1" onclick="switchTab(1)" class="tab-btn active px-3 py-1.5 text-xs font-bold rounded-lg transition">1. Термины и формулы</button>
+                    <button id="tabBtn2" onclick="switchTab(2)" class="tab-btn px-3 py-1.5 text-xs font-bold rounded-lg text-slate-400 hover:text-white transition">2. Классика vs Медицина</button>
+                    <button id="tabBtn3" onclick="switchTab(3)" class="tab-btn px-3 py-1.5 text-xs font-bold rounded-lg text-slate-400 hover:text-white transition">3. Семашко vs Бисмарк (РК)</button>
+                </div>
+            </div>
+
+            <!-- Вкладка 1 -->
+            <div id="tabContent1" class="mt-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs text-slate-300 leading-relaxed">
+                <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800">
+                    <div class="font-bold text-sky-400 text-sm mb-1">CVP Analysis</div>
+                    <div class="text-[11px] text-slate-400 mb-1.5">Cost — Volume — Profit</div>
+                    <p><strong>Анализ «Затраты — Объём — Прибыль»</strong> — метод финансового моделирования, показывающий, как меняется прибыль клиники при колебаниях потока пациентов (Q), тарифов (p), переменных (v) и постоянных затрат (F).</p>
+                </div>
+                <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800">
+                    <div class="font-bold text-emerald-400 text-sm mb-1">CM и CMR</div>
+                    <div class="text-[11px] text-slate-400 mb-1">Contribution Margin / Ratio</div>
+                    <p class="font-mono-num text-white bg-slate-950 px-2 py-1 rounded my-1 border border-slate-800">CM = p − v | CMR = CM / p</p>
+                    <p><strong>Маржинальный доход (вклад на покрытие)</strong> — сумма, которую приносит каждый пролеченный случай на покрытие постоянных расходов клиники (ФОТ, аренды) и формирование прибыли.</p>
+                </div>
+                <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800">
+                    <div class="font-bold text-rose-400 text-sm mb-1">Margin of Safety (MoS)</div>
+                    <div class="text-[11px] text-slate-400 mb-1">Запас финансовой прочности</div>
+                    <p class="font-mono-num text-white bg-slate-950 px-2 py-1 rounded my-1 border border-slate-800">MoS = (Q − Q₀) / Q</p>
+                    <p>Показывает буфер безопасности клиники: на сколько процентов может сократиться поток пациентов или госзаказ, прежде чем организация уйдёт в операционный убыток.</p>
+                </div>
+                <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800">
+                    <div class="font-bold text-amber-400 text-sm mb-1">DOL</div>
+                    <div class="text-[11px] text-slate-400 mb-1">Degree of Operating Leverage</div>
+                    <p class="font-mono-num text-white bg-slate-950 px-2 py-1 rounded my-1 border border-slate-800">DOL = (Q × CM) / EBIT</p>
+                    <p><strong>Сила операционного рычага</strong> — коэффициент чувствительности прибыли: показывает, на сколько процентов изменится операционная прибыль (EBIT) при изменении потока пациентов на 1%.</p>
+                </div>
+            </div>
+
+            <!-- Вкладка 2 -->
+            <div id="tabContent2" class="hidden mt-5 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-300 leading-relaxed">
+                <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800 space-y-2">
+                    <div class="font-bold text-amber-400 text-sm">1. Негибкость мощностей (Qmax) и высокий рычаг (DOL)</div>
+                    <p>В обычном бизнесе при падении спроса можно быстро сократить выпуск, а при росте — докупить сырьё. В больнице <strong>65–80% затрат постоянны</strong> (штат врачей, круглосуточные посты, содержание коек), поэтому падение потока бьёт по прибыли с множителем <strong>DOL = 3x–6x</strong>. С другой стороны, расширить поток выше <strong>Qmax</strong> (числа коек и операционных) без капитальных инвестиций физически невозможно.</p>
+                </div>
+                <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800 space-y-2">
+                    <div class="font-bold text-rose-400 text-sm">2. Запрет на коммерческую «накрутку» и риск роста тяжести</div>
+                    <p>В торговле для достижения точки безубыточности менеджер стимулирует продажи. В медицине искусственное увеличение объёма Q за счёт ненужных госпитализаций неэтично и наказывается штрафами ФСМС при экспертизе качества. Кроме того, в периоды эпидемий или кризисов утяжеляется профиль пациентов (case-mix), что резко повышает переменные затраты <strong>v</strong> (медикаменты) при фиксированном тарифе <strong>p</strong>.</p>
+                </div>
+            </div>
+
+            <!-- Вкладка 3 -->
+            <div id="tabContent3" class="hidden mt-5 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-300 leading-relaxed">
+                <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800 space-y-2">
+                    <div class="font-bold text-sky-400 text-sm">Как работает CVP в системе Семашко (Сметное финансирование)</div>
+                    <p>В чистой бюджетной модели <strong>Семашко</strong> государственная больница финансируется по смете на содержание коек и штата, независимо от числа пролеченных случаев. Здесь классический CVP как инструмент поиска прибыли не работает: выручка фиксирована сверху, а рост числа пациентов лишь увеличивает расход медикаментов без роста бюджета (стимул экономить ресурсы и держать пустые койки).</p>
+                </div>
+                <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800 space-y-2">
+                    <div class="font-bold text-emerald-400 text-sm">Как CVP адаптируется под гибридную модель Казахстана (ОСМС / Бисмарк)</div>
+                    <p>Современная система РК сочетает <strong>наследие Семашко</strong> (типовые штатные нормативы и крупные здания, создающие высокий постоянный расход <strong>F</strong>) с <strong>принципами страховой модели Бисмарка (ОСМС)</strong>, где клиника получает оплату за пролеченный случай (КЗГ) или по КПН (комплексному подушевому нормативу). В этих условиях CVP становится главным инструментом выживания: клиника обязана считать точку Q₀ и контролировать разрыв между признанной выручкой и реальными сроками оплаты от ФСМС (<strong>DSO</strong>).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ПРАКТИЧЕСКИЙ КЕЙС ИЗ КАЗАХСТАНСКОЙ ПРАКТИКИ ДЛЯ СЛУШАТЕЛЕЙ MBA -->
+        <section class="card-neon rounded-2xl p-5 sm:p-6 border-sky-500/30">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">Практический кейс РК • MBA</span>
+                        <span class="text-xs text-slate-400">г. Астана • Городская больница на праве хозяйственного ведения (ПХВ)</span>
+                    </div>
+                    <h2 class="text-base sm:text-lg font-extrabold text-white mt-1.5">
+                        Кейс: Ловушка кассового разрыва и высокий операционный рычаг при работе с ФСМС
+                    </h2>
+                </div>
+                <button onclick="applyCaseKZ2()" class="px-4 py-2 text-xs font-bold rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 transition shrink-0 shadow-md">
+                    Загрузить параметры кейса в симулятор
+                </button>
+            </div>
+
+            <div class="mt-4 grid grid-cols-1 lg:grid-cols-12 gap-6 text-xs text-slate-300 leading-relaxed">
+                <div class="lg:col-span-6 space-y-2.5 bg-slate-900/70 p-4 rounded-xl border border-slate-800">
+                    <div class="font-bold text-white text-sm">Ситуация:</div>
+                    <p>
+                        Городская многопрофильная больница на ПХВ (наследие инфраструктуры Семашко, работающая в системе ОСМС/Бисмарк) выполняет <strong>2 500 госпитализаций в месяц</strong> при физической мощности стационара <strong>Qmax = 2 850 случаев</strong>. Средний тариф КЗГ составляет <strong>28 000 ₸</strong> (условный нормированный эквивалент для учебного расчёта), переменные расходы на медикаменты и питание — <strong>12 000 ₸</strong> на случай.
+                    </p>
+                    <p>
+                        Из-за обязательных штатных нормативов и содержания крупного больничного комплекса постоянные расходы составляют <strong>32.0 млн ₸/мес</strong>. В конце квартала из-за сверки актов и задержки финансирования ФСМС срок оплаты (<strong>DSO</strong>) вырос с 30 до <strong>70 дней</strong> при остатке денег на счёте <strong>5.0 млн ₸</strong> и текущих долгах перед поставщиками лекарств <strong>26.0 млн ₸</strong>.
+                    </p>
+                </div>
+
+                <div class="lg:col-span-6 space-y-2.5 bg-slate-900/70 p-4 rounded-xl border border-slate-800">
+                    <div class="font-bold text-sky-400 text-sm">Три управленческих вопроса для обсуждения в группе:</div>
+                    <ol class="list-decimal list-inside space-y-2 text-slate-200">
+                        <li>
+                            <strong>Эффект операционного рычага (DOL):</strong> Какова точка безубыточности (Q₀) и запас прочности (MoS) больницы? На сколько процентов рухнет операционная прибыль (EBIT), если поток плановых пациентов снизится всего на 10% (до 2 250 случаев)?
+                        </li>
+                        <li>
+                            <strong>Парадокс прибыльной неликвидности:</strong> Почему при положительной прибыли по бухгалтерскому отчёту у директора больницы возникает кассовый разрыв и нечем платить зарплату персоналу? Какой максимальный срок оплаты DSO может выдержать больница без привлечения овердрафта?
+                        </li>
+                        <li>
+                            <strong>Конфликт моделей Семашко и Бисмарка:</strong> Как руководству больницы снизить точку безубыточности Q₀, если законодательство ограничивает сокращение штата врачей (постоянные затраты F), а тарифы КЗГ (p) утверждаются Министерством здравоохранения?
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        let cvpChart = null;
+        let chartMarkers = {
+            maxAxisQ: 4000,
+            Q: 2400,
+            Qmax: 2800,
+            Q0: 1714,
+            p: 25000
+        };
+
+        function fmtNum(val, decimals = 1) {
+            return val.toLocaleString('ru-RU', {
+                minimumFractionDigits: decimals,
+                maximumFractionDigits: decimals
+            });
+        }
+
+        function switchTab(idx) {
+            for (let i = 1; i <= 3; i++) {
+                const btn = document.getElementById(`tabBtn${i}`);
+                const content = document.getElementById(`tabContent${i}`);
+                if (i === idx) {
+                    btn.classList.add('active');
+                    btn.classList.remove('text-slate-400');
+                    content.classList.remove('hidden');
+                } else {
+                    btn.classList.remove('active');
+                    btn.classList.add('text-slate-400');
+                    content.classList.add('hidden');
+                }
+            }
+        }
+
+        function applyPreset(name) {
+            document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+            const activeBtn = document.getElementById(`btn-${name}`);
+            if (activeBtn) activeBtn.classList.add('active');
+
+            if (name === 'base') {
+                document.getElementById('qSlider').value = 2400;
+                document.getElementById('pSlider').value = 25000;
+                document.getElementById('vSlider').value = 11000;
+                document.getElementById('fSlider').value = 24.0;
+                document.getElementById('qmaxSlider').value = 2800;
+                document.getElementById('dsoSlider').value = 30;
+                document.getElementById('cashSlider').value = 14.0;
+                document.getElementById('liabSlider').value = 20.0;
+            } else if (name === 'crisis') {
+                document.getElementById('qSlider').value = 2200;
+                document.getElementById('pSlider').value = 20500;
+                document.getElementById('vSlider').value = 13500;
+                document.getElementById('fSlider').value = 24.0;
+                document.getElementById('qmaxSlider').value = 2600;
+                document.getElementById('dsoSlider').value = 35;
+                document.getElementById('cashSlider').value = 16.0;
+                document.getElementById('liabSlider').value = 22.0;
+            } else if (name === 'cashgap') {
+                document.getElementById('qSlider').value = 2500;
+                document.getElementById('pSlider').value = 27000;
+                document.getElementById('vSlider').value = 11000;
+                document.getElementById('fSlider').value = 25.0;
+                document.getElementById('qmaxSlider').value = 2900;
+                document.getElementById('dsoSlider').value = 75;
+                document.getElementById('cashSlider').value = 4.0;
+                document.getElementById('liabSlider').value = 28.0;
+            } else if (name === 'highdol') {
+                document.getElementById('qSlider').value = 2550;
+                document.getElementById('pSlider').value = 32000;
+                document.getElementById('vSlider').value = 12000;
+                document.getElementById('fSlider').value = 42.0;
+                document.getElementById('qmaxSlider').value = 3000;
+                document.getElementById('dsoSlider').value = 35;
+                document.getElementById('cashSlider').value = 15.0;
+                document.getElementById('liabSlider').value = 25.0;
+            }
+            recalculate();
+        }
+
+        function applyCaseKZ2() {
+            document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('qSlider').value = 2500;
+            document.getElementById('pSlider').value = 28000;
+            document.getElementById('vSlider').value = 12000;
+            document.getElementById('fSlider').value = 32.0;
+            document.getElementById('qmaxSlider').value = 2850;
+            document.getElementById('dsoSlider').value = 70;
+            document.getElementById('cashSlider').value = 5.0;
+            document.getElementById('liabSlider').value = 26.0;
+            recalculate();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function setNeedle(id, val, min, max) {
+            const clamped = Math.max(min, Math.min(max, val));
+            const ratio = (clamped - min) / (max - min);
+            const deg = -85 + ratio * 170;
+            const el = document.getElementById(id);
+            if (el) el.setAttribute('transform', `rotate(${deg.toFixed(1)} 100 100)`);
+        }
+
+        function recalculate() {
+            const Q = parseFloat(document.getElementById('qSlider').value);
+            const p = parseFloat(document.getElementById('pSlider').value);
+            const v = parseFloat(document.getElementById('vSlider').value);
+            const F_mln = parseFloat(document.getElementById('fSlider').value);
+            const Qmax = parseFloat(document.getElementById('qmaxSlider').value);
+            const DSO = parseFloat(document.getElementById('dsoSlider').value);
+            const Cash_mln = parseFloat(document.getElementById('cashSlider').value);
+            const Liab_mln = parseFloat(document.getElementById('liabSlider').value);
+
+            document.getElementById('qVal').textContent = `${Q.toLocaleString('ru-RU')} сл.`;
+            document.getElementById('pVal').textContent = `${p.toLocaleString('ru-RU')} ₸`;
+            document.getElementById('vVal').textContent = `${v.toLocaleString('ru-RU')} ₸`;
+            document.getElementById('fVal').textContent = `${fmtNum(F_mln, 1)} млн ₸`;
+            document.getElementById('qmaxVal').textContent = `${Qmax.toLocaleString('ru-RU')} сл.`;
+            document.getElementById('dsoVal').textContent = `${DSO} дней`;
+            document.getElementById('cashVal').textContent = `${fmtNum(Cash_mln, 1)} млн ₸`;
+            document.getElementById('liabVal').textContent = `${fmtNum(Liab_mln, 1)} млн ₸`;
+
+            // Реальный пролеченный объём ограничен мощностью Qmax
+            const Qreal = Math.min(Q, Qmax);
+            const F = F_mln * 1_000_000;
+            const CM = p - v;
+            const CMR = p > 0 ? (CM / p) * 100 : 0;
+
+            const TR_mln = (Qreal * p) / 1_000_000;
+            const VC_mln = (Qreal * v) / 1_000_000;
+            const TC_mln = F_mln + VC_mln;
+            const EBIT_mln = TR_mln - TC_mln;
+            const TotalCM_mln = (Qreal * CM) / 1_000_000;
+
+            // Алерт при превышении мощности Q > Qmax
+            const alertOverCap = document.getElementById('alertOverCap');
+            if (Q > Qmax) {
+                const lostRev_mln = ((Q - Qmax) * p) / 1_000_000;
+                alertOverCap.classList.remove('hidden');
+                document.getElementById('alertPlanQText').textContent = Q.toLocaleString('ru-RU');
+                document.getElementById('alertCapLimitText').textContent = Qmax.toLocaleString('ru-RU');
+                document.getElementById('alertFactQText').textContent = Qreal.toLocaleString('ru-RU');
+                document.getElementById('alertLostRevText').textContent = fmtNum(lostRev_mln, 1);
+            } else {
+                alertOverCap.classList.add('hidden');
+            }
+
+            let Q0 = Infinity;
+            let BEP_rev_mln = Infinity;
+            if (CM > 0) {
+                Q0 = Math.ceil(F / CM);
+                BEP_rev_mln = F_mln / (CM / p);
+            }
+
+            let MoS_pct = -100;
+            let MoS_cases = -Qreal;
+            if (isFinite(Q0) && Qreal > 0) {
+                MoS_pct = ((Qreal - Q0) / Qreal) * 100;
+                MoS_cases = Qreal - Q0;
+            }
+
+            let DOL_text = '∞ (Убыток)';
+            let DOL_hint = 'EBIT ≤ 0 (зона убытков)';
+            if (EBIT_mln > 0.05) {
+                const dol = TotalCM_mln / EBIT_mln;
+                DOL_text = `${fmtNum(dol, 2)}x`;
+                DOL_hint = `-1% потока = -${fmtNum(dol, 1)}% EBIT`;
+            }
+
+            const AR_mln = (TR_mln / 30) * DSO;
+            const cashInflow_mln = TR_mln * Math.min(1, 30 / DSO);
+            const cashOutflow_mln = (F_mln * 0.85) + VC_mln;
+            const projectedCash_mln = Cash_mln + cashInflow_mln - cashOutflow_mln;
+
+            const currentRatio = Liab_mln > 0 ? (Cash_mln + AR_mln) / Liab_mln : 0;
+            const cashRatio = Liab_mln > 0 ? Cash_mln / Liab_mln : 0;
+            const capUtil = (Q / Qmax) * 100;
+
+            document.getElementById('cmOut').textContent = `${CM.toLocaleString('ru-RU')} ₸`;
+            document.getElementById('cmOut').className = `font-mono-num text-base sm:text-lg font-extrabold leading-tight mt-0.5 ${CM > 0 ? 'text-white' : 'text-rose-400'}`;
+            document.getElementById('cmrOut').textContent = `CMR: ${fmtNum(CMR, 1)}%`;
+
+            document.getElementById('ebitOut').textContent = `${EBIT_mln >= 0 ? '+' : ''}${fmtNum(EBIT_mln, 2)} млн ₸`;
+            document.getElementById('ebitOut').className = `font-mono-num text-base sm:text-lg font-extrabold leading-tight mt-0.5 ${EBIT_mln >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+            document.getElementById('revOut').textContent = `Выручка: ${fmtNum(TR_mln, 1)} млн`;
+
+            document.getElementById('dolOut').textContent = DOL_text;
+            document.getElementById('dolHintOut').textContent = DOL_hint;
+
+            document.getElementById('cashGapOut').textContent = `${projectedCash_mln >= 0 ? '+' : ''}${fmtNum(projectedCash_mln, 1)} млн ₸`;
+            document.getElementById('cashGapOut').className = `font-mono-num text-base sm:text-lg font-extrabold leading-tight mt-0.5 ${projectedCash_mln >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+            document.getElementById('arOut').textContent = `Дебиторка: ${fmtNum(AR_mln, 1)} млн`;
+
+            if (isFinite(Q0)) {
+                document.getElementById('q0Out').textContent = `${Q0.toLocaleString('ru-RU')} сл.`;
+                document.getElementById('bepRevOut').textContent = `${fmtNum(BEP_rev_mln, 2)} млн ₸`;
+                document.getElementById('legendQ0').textContent = Q0.toLocaleString('ru-RU');
+            } else {
+                document.getElementById('q0Out').textContent = 'Недостижима';
+                document.getElementById('bepRevOut').textContent = 'CM ≤ 0';
+                document.getElementById('legendQ0').textContent = '∞';
+            }
+            document.getElementById('legendQ').textContent = Q.toLocaleString('ru-RU');
+            document.getElementById('legendQmax').textContent = Qmax.toLocaleString('ru-RU');
+
+            document.getElementById('capUtilOut').textContent = `${fmtNum(capUtil, 1)}%`;
+            document.getElementById('capUtilOut').className = `font-mono-num font-bold ${capUtil > 100 ? 'text-amber-400' : 'text-slate-200'}`;
+
+            const bepBadge = document.getElementById('bepStatusBadge');
+            const alertCap = document.getElementById('alertCapacity');
+            if (!isFinite(Q0) || Q0 > Qmax) {
+                bepBadge.textContent = 'Дефицит (Q₀ > Qmax)';
+                bepBadge.className = 'inline-block px-2 py-0.5 text-[10px] font-bold rounded bg-red-500/20 text-red-300 border border-red-500/40';
+                alertCap.classList.remove('hidden');
+                document.getElementById('alertQ0Text').textContent = isFinite(Q0) ? `${Q0.toLocaleString('ru-RU')} сл.` : '∞';
+                document.getElementById('alertQmaxText').textContent = `${Qmax.toLocaleString('ru-RU')} сл.`;
+            } else if (Qreal < Q0) {
+                bepBadge.textContent = 'Ниже Q₀ (Зона убытков)';
+                bepBadge.className = 'inline-block px-2 py-0.5 text-[10px] font-bold rounded bg-amber-500/20 text-amber-300 border border-amber-500/40';
+                alertCap.classList.add('hidden');
+            } else {
+                bepBadge.textContent = 'Выше Q₀ (Зона прибыли)';
+                bepBadge.className = 'inline-block px-2 py-0.5 text-[10px] font-bold rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+                alertCap.classList.add('hidden');
+            }
+
+            const alertCash = document.getElementById('alertCashParadox');
+            if (projectedCash_mln < 0) {
+                alertCash.classList.remove('hidden');
+                document.getElementById('alertEbitText').textContent = `${EBIT_mln >= 0 ? '+' : ''}${fmtNum(EBIT_mln, 2)}`;
+                document.getElementById('alertDsoText').textContent = DSO;
+                document.getElementById('alertGapText').textContent = `${fmtNum(projectedCash_mln, 1)}`;
+            } else {
+                alertCash.classList.add('hidden');
+            }
+
+            const mosDisp = isFinite(MoS_pct) ? Math.max(-100, MoS_pct) : -100;
+            document.getElementById('mosOut').textContent = `${mosDisp >= 0 ? '+' : ''}${fmtNum(mosDisp, 1)}%`;
+            document.getElementById('mosOut').className = `font-mono-num text-xl font-extrabold leading-none ${mosDisp >= 20 ? 'text-emerald-400' : mosDisp >= 0 ? 'text-amber-400' : 'text-rose-400'}`;
+            document.getElementById('mosCasesOut').textContent = isFinite(MoS_cases)
+                ? `Запас: ${MoS_cases >= 0 ? '+' : ''}${MoS_cases.toLocaleString('ru-RU')} сл.`
+                : 'Отрицательная маржа';
+            setNeedle('needleMos', mosDisp, -30, 50);
+
+            document.getElementById('crOut').textContent = `${fmtNum(currentRatio, 2)}x`;
+            document.getElementById('crOut').className = `font-mono-num text-xl font-extrabold leading-none ${currentRatio >= 1.5 ? 'text-sky-400' : currentRatio >= 1.0 ? 'text-amber-400' : 'text-rose-400'}`;
+            document.getElementById('cashRatioOut').textContent = `Абс. ликвидность: ${fmtNum(cashRatio, 2)}x`;
+            setNeedle('needleCr', currentRatio, 0.3, 3.0);
+
+            updateCvpChart(Q, p, v, F_mln, Qmax, Q0);
+        }
+
+        const cvpOverlayPlugin = {
+            id: 'cvpOverlayPlugin',
+            beforeDatasetsDraw(chart) {
+                const { ctx, chartArea, scales: { x } } = chart;
+                if (!chartArea) return;
+
+                const { maxAxisQ, Q0, Qmax } = chartMarkers;
+                ctx.save();
+                const xStart = x.getPixelForValue(0);
+                const xEnd = x.getPixelForValue(maxAxisQ);
+                const xCap = x.getPixelForValue(Math.min(Qmax, maxAxisQ));
+
+                if (isFinite(Q0) && Q0 > 0) {
+                    const xBep = Math.max(xStart, Math.min(xEnd, x.getPixelForValue(Q0)));
+                    ctx.fillStyle = 'rgba(244, 63, 94, 0.08)';
+                    ctx.fillRect(xStart, chartArea.top, xBep - xStart, chartArea.bottom - chartArea.top);
+
+                    if (xBep < xCap) {
+                        ctx.fillStyle = 'rgba(16, 185, 129, 0.09)';
+                        ctx.fillRect(xBep, chartArea.top, xCap - xBep, chartArea.bottom - chartArea.top);
+                    }
+                } else {
+                    ctx.fillStyle = 'rgba(244, 63, 94, 0.10)';
+                    ctx.fillRect(xStart, chartArea.top, xEnd - xStart, chartArea.bottom - chartArea.top);
+                }
+
+                // Лёгкая штриховка зоны за потолком мощности Qmax
+                if (xCap < xEnd) {
+                    ctx.fillStyle = 'rgba(245, 158, 11, 0.07)';
+                    ctx.fillRect(xCap, chartArea.top, xEnd - xCap, chartArea.bottom - chartArea.top);
+                }
+                ctx.restore();
+            },
+            afterDatasetsDraw(chart) {
+                const { ctx, chartArea, scales: { x, y } } = chart;
+                if (!chartArea) return;
+
+                const { maxAxisQ, Q, Qmax, Q0, p } = chartMarkers;
+                ctx.save();
+
+                function drawVerticalMarker(qPos, color, labelText, dashed = true, yOffset = 14) {
+                    if (qPos < 0 || qPos > maxAxisQ) return;
+                    const px = x.getPixelForValue(qPos);
+                    ctx.beginPath();
+                    ctx.strokeStyle = color;
+                    ctx.lineWidth = 2;
+                    if (dashed) ctx.setLineDash([5, 4]);
+                    else ctx.setLineDash([]);
+                    ctx.moveTo(px, chartArea.top);
+                    ctx.lineTo(px, chartArea.bottom);
+                    ctx.stroke();
+
+                    ctx.fillStyle = color;
+                    ctx.font = 'bold 11px Inter, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(labelText, px, chartArea.top + yOffset);
+                }
+
+                if (isFinite(Q0) && Q0 <= maxAxisQ) {
+                    drawVerticalMarker(Q0, '#e11d48', `Q₀=${Q0}`, true, 14);
+                }
+                drawVerticalMarker(Q, '#2563eb', `План Q=${Q}`, false, 28);
+                drawVerticalMarker(Qmax, '#d97706', `Qmax=${Qmax}`, true, 14);
+
+                if (isFinite(Q0) && Q0 <= maxAxisQ && Q0 <= Qmax) {
+                    const bepX = x.getPixelForValue(Q0);
+                    const bepY = y.getPixelForValue((Q0 * p) / 1_000_000);
+                    ctx.beginPath();
+                    ctx.arc(bepX, bepY, 6, 0, Math.PI * 2);
+                    ctx.fillStyle = '#e11d48';
+                    ctx.fill();
+                    ctx.lineWidth = 2;
+                    ctx.strokeStyle = '#ffffff';
+                    ctx.stroke();
+                }
+
+                ctx.restore();
+            }
+        };
+
+        function updateCvpChart(Q, p, v, F_mln, Qmax, Q0) {
+            const maxAxisQ = 4000;
+            chartMarkers = { maxAxisQ, Q, Qmax, Q0, p };
+
+            const rawX = [0, 400, 800, 1200, 1600, 2000, 2400, 2800, 3200, 3600, 4000, Qmax];
+            const pointsX = Array.from(new Set(rawX)).sort((a, b) => a - b);
+
+            // Реальные линии с горизонтальным плато после Qmax
+            const trCapped = pointsX.map(qVal => ({ x: qVal, y: (Math.min(qVal, Qmax) * p) / 1_000_000 }));
+            const tcCapped = pointsX.map(qVal => ({ x: qVal, y: F_mln + (Math.min(qVal, Qmax) * v) / 1_000_000 }));
+
+            // Теоретическое продолжение без ограничения мощности (тонкий пунктир после Qmax)
+            const trUnconstrained = pointsX.filter(qVal => qVal >= Qmax).map(qVal => ({ x: qVal, y: (qVal * p) / 1_000_000 }));
+            const tcUnconstrained = pointsX.filter(qVal => qVal >= Qmax).map(qVal => ({ x: qVal, y: F_mln + (qVal * v) / 1_000_000 }));
+
+            const fcPoints = pointsX.map(qVal => ({ x: qVal, y: F_mln }));
+
+            if (cvpChart) {
+                cvpChart.data.datasets[0].data = trCapped;
+                cvpChart.data.datasets[1].data = tcCapped;
+                cvpChart.data.datasets[2].data = fcPoints;
+                cvpChart.data.datasets[3].data = trUnconstrained;
+                cvpChart.data.datasets[4].data = tcUnconstrained;
+                cvpChart.update('none');
+                return;
+            }
+
+            const ctx = document.getElementById('cvpChart').getContext('2d');
+            cvpChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    datasets: [
+                        {
+                            label: 'Выручка (TR, с учётом Qmax)',
+                            data: trCapped,
+                            borderColor: '#059669',
+                            backgroundColor: '#059669',
+                            borderWidth: 3,
+                            pointRadius: 0,
+                            tension: 0
+                        },
+                        {
+                            label: 'Совокупные затраты (TC)',
+                            data: tcCapped,
+                            borderColor: '#e11d48',
+                            backgroundColor: '#e11d48',
+                            borderWidth: 3,
+                            pointRadius: 0,
+                            tension: 0
+                        },
+                        {
+                            label: 'Постоянные затраты (F)',
+                            data: fcPoints,
+                            borderColor: '#64748b',
+                            backgroundColor: '#64748b',
+                            borderWidth: 2,
+                            borderDash: [6, 6],
+                            pointRadius: 0,
+                            tension: 0
+                        },
+                        {
+                            label: 'TR без лимита мощности',
+                            data: trUnconstrained,
+                            borderColor: 'rgba(5, 150, 105, 0.35)',
+                            borderWidth: 1.5,
+                            borderDash: [4, 4],
+                            pointRadius: 0,
+                            tension: 0
+                        },
+                        {
+                            label: 'TC без лимита мощности',
+                            data: tcUnconstrained,
+                            borderColor: 'rgba(225, 29, 72, 0.35)',
+                            borderWidth: 1.5,
+                            borderDash: [4, 4],
+                            pointRadius: 0,
+                            tension: 0
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    animation: false,
+                    interaction: {
+                        mode: 'index',
+                        intersect: false
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                color: '#1e293b',
+                                font: { family: 'Inter', size: 11.5, weight: '600' },
+                                usePointStyle: true,
+                                filter: (item) => item.datasetIndex < 3
+                            }
+                        },
+                        tooltip: {
+                            filter: (item) => item.datasetIndex < 3,
+                            callbacks: {
+                                title: (items) => `Объём: ${Number(items[0].parsed.x).toLocaleString('ru-RU')} случаев`,
+                                label: (ctx) => `${ctx.dataset.label}: ${fmtNum(ctx.parsed.y, 2)} млн ₸`
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            type: 'linear',
+                            min: 0,
+                            max: maxAxisQ,
+                            grid: { color: '#e2e8f0' },
+                            ticks: {
+                                color: '#334155',
+                                font: { family: 'JetBrains Mono', size: 11 },
+                                callback: (val) => val.toLocaleString('ru-RU')
+                            },
+                            title: {
+                                display: true,
+                                text: 'Объём пролеченных случаев в месяц (Q)',
+                                color: '#334155',
+                                font: { size: 11, weight: 'bold' }
+                            }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: '#e2e8f0' },
+                            ticks: {
+                                color: '#334155',
+                                font: { family: 'JetBrains Mono', size: 11 }
+                            },
+                            title: {
+                                display: true,
+                                text: 'Млн тенге (₸)',
+                                color: '#334155',
+                                font: { size: 11, weight: 'bold' }
+                            }
+                        }
+                    }
+                },
+                plugins: [cvpOverlayPlugin]
+            });
+        }
+
+        window.onload = function() {
+            recalculate();
+        };
+    </script>
+</body>
+</html>

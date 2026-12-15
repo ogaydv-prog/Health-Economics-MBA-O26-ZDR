@@ -1,0 +1,1745 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лекция: Финансовая устойчивость и экономическая эффективность МО — AlmaU GSB</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        html, body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b0f19;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+        .font-mono-num {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .card-neon {
+            background-color: #111827;
+            border: 1px solid #334155;
+            box-shadow: 0 8px 20px -5px rgba(0, 0, 0, 0.45);
+        }
+        .white-panel {
+            background-color: #ffffff;
+            color: #0f172a;
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 8px 20px -5px rgba(0, 0, 0, 0.35);
+        }
+        .nav-pill {
+            transition: all 0.18s ease;
+            white-space: nowrap;
+        }
+        .nav-pill.active {
+            background-color: #059669;
+            color: #ffffff;
+            border-color: #34d399;
+            box-shadow: 0 0 12px rgba(16, 185, 129, 0.35);
+        }
+        .subtab-btn.active {
+            background-color: #1e293b;
+            color: #38bdf8;
+            border-bottom: 2px solid #38bdf8;
+        }
+        /* Винтажные слайдеры */
+        input[type=range].vintage-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            background: transparent;
+            height: 22px;
+            cursor: pointer;
+        }
+        input[type=range].vintage-slider:focus { outline: none; }
+        input[type=range].vintage-slider::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 7px;
+            background: #0f172a;
+            border-radius: 3px;
+            border: 1px solid #334155;
+        }
+        input[type=range].vintage-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 14px;
+            height: 20px;
+            border-radius: 3px;
+            margin-top: -7px;
+            background: linear-gradient(90deg, #1e293b 0%, #1e293b 36%, #10b981 37%, #10b981 63%, #1e293b 64%, #1e293b 100%);
+            border: 1px solid #34d399;
+        }
+        .slider-amber::-webkit-slider-thumb {
+            background: linear-gradient(90deg, #1e293b 0%, #1e293b 36%, #f59e0b 37%, #f59e0b 63%, #1e293b 64%, #1e293b 100%);
+            border-color: #fbbf24;
+        }
+        .slider-red::-webkit-slider-thumb {
+            background: linear-gradient(90deg, #1e293b 0%, #1e293b 36%, #ef4444 37%, #ef4444 63%, #1e293b 64%, #1e293b 100%);
+            border-color: #f87171;
+        }
+        /* Скроллбар для навигации */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-emerald-500 selection:text-white pb-16">
+
+    <!-- ВЕРХНЯЯ ШАПКА + ПЕРЕКЛЮЧАТЕЛЬ ЯЗЫКОВ RU / EN -->
+    <header class="border-b border-slate-800 bg-[#0d1322] sticky top-0 z-40 backdrop-blur-md bg-opacity-95">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3">
+            <div class="flex items-center gap-3.5">
+                <div class="bg-black px-2.5 py-1.5 rounded-xl border border-slate-700 shrink-0 shadow-md flex items-center">
+                    <img src="gsb.logo.jpg" alt="AlmaU Graduate School of Business" class="h-11 w-auto object-contain">
+                </div>
+                <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span id="badgeCourse" class="px-2.5 py-0.5 text-[11px] font-semibold rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Экономика здравоохранения • Лекционный дашборд</span>
+                    </div>
+                    <h1 id="mainTitle" class="text-base sm:text-xl font-extrabold text-white mt-0.5 tracking-tight">
+                        Финансовая устойчивость и экономическая эффективность healthcare-организаций
+                    </h1>
+                    <p id="mainSubtitle" class="text-[11px] text-slate-400">
+                        Финансирование, финансовая защита населения, ценность на единицу затрат, ликвидность и CVP-анализ
+                    </p>
+                </div>
+            </div>
+
+            <!-- Переключатель языка RU / EN -->
+            <div class="flex items-center gap-2 shrink-0 self-end lg:self-center">
+                <div class="bg-slate-900 p-1 rounded-xl border border-slate-700 flex items-center gap-1">
+                    <button id="langRuBtn" onclick="setLang('ru')" class="px-3 py-1.5 text-xs font-extrabold rounded-lg bg-emerald-600 text-white transition">RU</button>
+                    <button id="langEnBtn" onclick="setLang('en')" class="px-3 py-1.5 text-xs font-extrabold rounded-lg text-slate-400 hover:text-white transition">EN</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- НАВИГАЦИЯ ПО 10 РАЗДЕЛАМ ЛЕКЦИИ + ВЫВОДЫ -->
+        <div class="border-t border-slate-800/80 bg-[#0a0e17]">
+            <div id="navContainer" class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                <!-- Заполняется из JS -->
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 mt-5 space-y-6">
+
+        <!-- КЛЮЧЕВАЯ ИДЕЯ ЛЕКЦИИ (БАННЕР-ОРИЕНТИР) -->
+        <section class="card-neon rounded-2xl p-4 sm:p-5 border-l-4 border-l-emerald-500 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div class="space-y-1">
+                <div id="coreIdeaLabel" class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Ключевая идея лекции</div>
+                <p id="coreIdeaText" class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                    Финансово устойчивая healthcare-организация не просто показывает бухгалтерскую прибыль. Она формирует достаточную маржу, сохраняет ликвидность при задержках оплаты, финансирует качество и обновление активов, а также использует ресурсы так, чтобы дополнительный результат превышал упущенную альтернативу.
+                </p>
+            </div>
+            <div id="lectureScopeBox" class="bg-slate-900/90 border border-slate-800 rounded-xl p-3 text-[11px] text-slate-400 shrink-0 md:max-w-xs">
+                <span class="font-bold text-slate-200 block mb-0.5">Границы темы:</span>
+                Способы оплаты рассматриваются как источник дохода, дебиторской задолженности и риска денежного потока (без дублирования поведенческих стимулов и морального риска).
+            </div>
+        </section>
+
+        <!-- ==================== РАЗДЕЛ 1: ДВА УРОВНЯ АНАЛИЗА ==================== -->
+        <section id="sec-1" class="lecture-section space-y-5">
+            <div class="card-neon rounded-2xl p-5 sm:p-6 space-y-5">
+                <div>
+                    <span class="text-xs font-bold text-sky-400 uppercase tracking-wider" data-i18n="s1_tag">Раздел 1</span>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-white mt-0.5" data-i18n="s1_title">Финансовая устойчивость: два уровня анализа</h2>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed" data-i18n="s1_desc">
+                        Термин «финансовая устойчивость» используют на двух взаимосвязанных уровнях. На уровне системы он означает способность мобилизовать предсказуемые ресурсы, объединять риски и финансировать обещанный пакет услуг. На уровне организации — способность выполнять клинические обязательства, вовремя платить персоналу и поставщикам, обновлять оборудование и сохранять качество при изменении объёма, тарифа и сроков оплаты.
+                    </p>
+                </div>
+
+                <!-- СХЕМА РИСУНКА 1: СИСТЕМНЫЙ И ОРГАНИЗАЦИОННЫЙ УРОВНИ -->
+                <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-4 sm:p-6 space-y-5">
+                    <!-- Уровень 1: Система -->
+                    <div>
+                        <div class="text-xs font-extrabold uppercase tracking-wider text-sky-400 mb-3 flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
+                            <span data-i18n="s1_sys_lvl">Уровень системы: финансовая устойчивость пула и защита населения</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 items-stretch">
+                            <div class="bg-sky-950/50 border border-sky-500/40 rounded-xl p-3.5 text-center flex flex-col justify-center">
+                                <div class="font-bold text-sky-200 text-xs sm:text-sm" data-i18n="s1_b1_t">Источники средств</div>
+                                <div class="text-[11px] text-sky-300/80 mt-1" data-i18n="s1_b1_d">налоги, взносы, бюджеты</div>
+                            </div>
+                            <div class="bg-sky-950/50 border border-sky-500/40 rounded-xl p-3.5 text-center flex flex-col justify-center relative">
+                                <div class="font-bold text-sky-200 text-xs sm:text-sm" data-i18n="s1_b2_t">Объединение средств</div>
+                                <div class="text-[11px] text-sky-300/80 mt-1" data-i18n="s1_b2_d">и финансовых рисков (Pooling)</div>
+                            </div>
+                            <div class="bg-sky-950/50 border border-sky-500/40 rounded-xl p-3.5 text-center flex flex-col justify-center">
+                                <div class="font-bold text-sky-200 text-xs sm:text-sm" data-i18n="s1_b3_t">Бюджеты и договоры</div>
+                                <div class="text-[11px] text-sky-300/80 mt-1" data-i18n="s1_b3_d">на медицинскую помощь</div>
+                            </div>
+                            <div class="bg-emerald-950/50 border border-emerald-500/50 rounded-xl p-3.5 text-center flex flex-col justify-center">
+                                <div class="font-bold text-emerald-300 text-xs sm:text-sm" data-i18n="s1_b4_t">Финансовая защита</div>
+                                <div class="text-[11px] text-emerald-200/80 mt-1" data-i18n="s1_b4_d">доступность без барьеров OOP</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Связующие стрелки перехода -->
+                    <div class="flex items-center justify-center gap-8 text-slate-500 text-xs font-mono-num">
+                        <span>⬇ Тарифы и объёмы</span>
+                        <span>⬇ Обязательства и стандарты</span>
+                    </div>
+
+                    <!-- Уровень 2: Организация -->
+                    <div>
+                        <div class="text-xs font-extrabold uppercase tracking-wider text-amber-400 mb-3 flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                            <span data-i18n="s1_org_lvl">Уровень healthcare-организации: способность покрывать затраты и обязательства</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-stretch">
+                            <div class="bg-amber-950/40 border border-amber-500/40 rounded-xl p-3.5 text-center flex flex-col justify-center">
+                                <div class="font-bold text-amber-200 text-xs sm:text-sm" data-i18n="s1_o1_t">Доходы организации</div>
+                                <div class="text-[11px] text-amber-200/80 mt-1" data-i18n="s1_o1_d">тарифы, гранты, платные услуги</div>
+                            </div>
+                            <div class="bg-amber-950/40 border border-amber-500/40 rounded-xl p-3.5 text-center flex flex-col justify-center">
+                                <div class="font-bold text-amber-200 text-xs sm:text-sm" data-i18n="s1_o2_t">Затраты и мощность</div>
+                                <div class="text-[11px] text-amber-200/80 mt-1" data-i18n="s1_o2_d">персонал, лекарства, койки и активы</div>
+                            </div>
+                            <div class="bg-rose-950/45 border border-rose-500/45 rounded-xl p-3.5 text-center flex flex-col justify-center">
+                                <div class="font-bold text-rose-200 text-xs sm:text-sm" data-i18n="s1_o3_t">Результат и денежный поток</div>
+                                <div class="text-[11px] text-rose-200/80 mt-1" data-i18n="s1_o3_d">маржа, ликвидность, CVP</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center text-xs text-slate-400 pt-2 border-t border-slate-800/80 font-medium" data-i18n="s1_note">
+                        Прибыльность не равна ликвидности: доход может быть признан в отчёте, но ещё не получен живыми деньгами.
+                    </div>
+                </div>
+
+                <!-- 1.1 ЧЕТЫРЕ УСЛОВИЯ УСТОЙЧИВОСТИ -->
+                <div>
+                    <h3 class="text-sm sm:text-base font-bold text-white mb-3" data-i18n="s1_1_title">1.1. Четыре условия устойчивости healthcare-организации</h3>
+                    <div class="overflow-x-auto rounded-xl border border-slate-800">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-slate-900 text-slate-300 uppercase text-[11px]">
+                                <tr>
+                                    <th class="px-4 py-3 font-bold" data-i18n="th_cond">Условие</th>
+                                    <th class="px-4 py-3 font-bold" data-i18n="th_meaning">Экономический смысл</th>
+                                    <th class="px-4 py-3 font-bold" data-i18n="th_risk">Типичный риск</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbl-s1" class="divide-y divide-slate-800 bg-slate-950/60 text-slate-300">
+                                <!-- Заполняется JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Блок: Не путать три разных результата -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 pt-2">
+                    <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4">
+                        <div class="text-xs font-extrabold text-sky-400 uppercase" data-i18n="s1_d1_t">1. Экономичность (Economy)</div>
+                        <p class="text-xs text-slate-300 mt-1.5 leading-relaxed" data-i18n="s1_d1_d">Показывает, сколько ресурсов потреблено (затраты на закупки, содержание коек). Сама по себе экономия не гарантирует качества.</p>
+                    </div>
+                    <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4">
+                        <div class="text-xs font-extrabold text-emerald-400 uppercase" data-i18n="s1_d2_t">2. Эффективность (Efficiency)</div>
+                        <p class="text-xs text-slate-300 mt-1.5 leading-relaxed" data-i18n="s1_d2_d">Показывает, какой клинический или ценностный результат получен на единицу затраченных ресурсов.</p>
+                    </div>
+                    <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4">
+                        <div class="text-xs font-extrabold text-amber-400 uppercase" data-i18n="s1_d3_t">3. Финансовая устойчивость</div>
+                        <p class="text-xs text-slate-300 mt-1.5 leading-relaxed" data-i18n="s1_d3_d">Способность продолжать работу и выполнять обязательства во времени. Срезание затрат ради краткосрочной маржи разрушает устойчивость через осложнения и износ активов.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== РАЗДЕЛ 2: ОТ FISCAL SPACE К ДЕНЕЖНОМУ ПОТОКУ ==================== -->
+        <section id="sec-2" class="lecture-section space-y-5">
+            <div class="card-neon rounded-2xl p-5 sm:p-6 space-y-5">
+                <div>
+                    <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider" data-i18n="s2_tag">Раздел 2</span>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-white mt-0.5" data-i18n="s2_title">Финансирование: от fiscal space к денежному потоку организации</h2>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed" data-i18n="s2_desc">
+                        Для финансового менеджера критически важно проследить всю цепочку движения средств: макроэкономический источник определяет бюджет пула; бюджет и пакет услуг определяют договоры и тарифы; договоры превращаются в начисленную выручку; и только после фактической оплаты выручка становится денежным потоком.
+                    </p>
+                </div>
+
+                <!-- Таблица 4 функций финансирования -->
+                <div class="overflow-x-auto rounded-xl border border-slate-800">
+                    <table class="w-full text-left text-xs">
+                        <thead class="bg-slate-900 text-slate-300 uppercase text-[11px]">
+                            <tr>
+                                <th class="px-4 py-3 font-bold" data-i18n="th_func">Функция системы</th>
+                                <th class="px-4 py-3 font-bold" data-i18n="th_fquest">Ключевой финансовый вопрос</th>
+                                <th class="px-4 py-3 font-bold" data-i18n="th_fcons">Последствие для организации</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbl-s2-func" class="divide-y divide-slate-800 bg-slate-950/60 text-slate-300"></tbody>
+                    </table>
+                </div>
+
+                <!-- Неявное нормирование -->
+                <div class="rounded-xl bg-amber-950/40 border border-amber-500/40 p-4 text-xs text-amber-100 leading-relaxed" data-i18n="s2_rationing">
+                    <strong>Риск разрыва между пакетом и бюджетом:</strong> Само по себе утверждение и расчёт стоимости пакета услуг не создают новых денег. Если стоимость государственных гарантий превышает реальный финансовый конверт, возникает <strong>неявное нормирование</strong>: очереди, дефицит лекарств, перенос расходов на пациентов и рост задолженности перед поставщиками.
+                </div>
+
+                <!-- 2.1 Fiscal space, health budget space и бюджет организации -->
+                <div>
+                    <h3 class="text-sm sm:text-base font-bold text-white mb-3" data-i18n="s2_1_title">2.1. Fiscal space, health budget space и организационный бюджет</h3>
+                    <div class="overflow-x-auto rounded-xl border border-slate-800">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-slate-900 text-slate-300 uppercase text-[11px]">
+                                <tr>
+                                    <th class="px-4 py-3 font-bold" data-i18n="th_term">Понятие</th>
+                                    <th class="px-4 py-3 font-bold" data-i18n="th_def">Определение</th>
+                                    <th class="px-4 py-3 font-bold" data-i18n="th_err">Типичная ошибка интерпретации</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbl-s2-space" class="divide-y divide-slate-800 bg-slate-950/60 text-slate-300"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 2.2 Costing не равен бюджету и не равен тарифу -->
+                <div>
+                    <h3 class="text-sm sm:text-base font-bold text-white mb-3" data-i18n="s2_2_title">2.2. Costing не равен бюджету и не равен тарифу</h3>
+                    <div class="overflow-x-auto rounded-xl border border-slate-800">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-slate-900 text-slate-300 uppercase text-[11px]">
+                                <tr>
+                                    <th class="px-4 py-3 font-bold" data-i18n="th_calc">Вид расчёта</th>
+                                    <th class="px-4 py-3 font-bold" data-i18n="th_unit">Единица измерения</th>
+                                    <th class="px-4 py-3 font-bold" data-i18n="th_cquest">Главный управленческий вопрос</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbl-s2-costing" class="divide-y divide-slate-800 bg-slate-950/60 text-slate-300"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Согласованные допущения -->
+                <div class="rounded-xl bg-sky-950/40 border border-sky-500/40 p-4 text-xs text-sky-100 leading-relaxed" data-i18n="s2_assumptions">
+                    <strong>Правило согласованных допущений:</strong> Costing, бюджетирование и закупка услуг должны опираться на единые допущения. Если пакет рассчитан на полный набор ресурсов, а тариф покрывает только часть затрат, дефицит неизбежно переносится на клинику, пациента или качество помощи. Если же бюджет выделен, но у организации нет кадров и мощности, деньги не превращаются в оказанные услуги.
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== РАЗДЕЛ 3: ФИНАНСОВАЯ ЗАЩИТА И СИМУЛЯТОР ЛЕКАРСТВ В OOP ==================== -->
+        <section id="sec-3" class="lecture-section space-y-5">
+            <div class="card-neon rounded-2xl p-5 sm:p-6 space-y-5">
+                <div>
+                    <span class="text-xs font-bold text-rose-400 uppercase tracking-wider" data-i18n="s3_tag">Раздел 3</span>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-white mt-0.5" data-i18n="s3_title">Финансовая защита населения и обновлённый индикатор SDG 3.8.2</h2>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed" data-i18n="s3_desc">
+                        Финансовая защита — это отсутствие финансовых барьеров к необходимой медицинской помощи и защита домохозяйств от финансовых трудностей из-за прямых платежей из кармана (OOP — Out-of-Pocket). Согласно обновлённой методологии SDG 3.8.2 (2025), финансовые трудности фиксируются, когда прямые расходы на здоровье превышают <strong>40% дискреционного бюджета домохозяйства</strong> (бюджета после вычета базовых потребностей).
+                    </p>
+                </div>
+
+                <!-- Таблица показателей финансовой защиты -->
+                <div class="overflow-x-auto rounded-xl border border-slate-800">
+                    <table class="w-full text-left text-xs">
+                        <thead class="bg-slate-900 text-slate-300 uppercase text-[11px]">
+                            <tr>
+                                <th class="px-4 py-3 font-bold" data-i18n="th_ind">Показатель</th>
+                                <th class="px-4 py-3 font-bold" data-i18n="th_cont">Содержание</th>
+                                <th class="px-4 py-3 font-bold" data-i18n="th_mgmt">Управленческое значение для МО</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbl-s3-oop" class="divide-y divide-slate-800 bg-slate-950/60 text-slate-300"></tbody>
+                    </table>
+                </div>
+
+                <!-- Глобальные цифры UHC + Интерактивный симулятор лекарств в OOP (Рисунок 3) -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                    <!-- Левая колонка: Глобальный прогресс UHC + Интерактивный симулятор доли лекарств -->
+                    <div class="lg:col-span-5 bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="text-xs font-extrabold uppercase tracking-wider text-sky-400" data-i18n="s3_uhc_t">Глобальные ориентиры UHC (прогноз к 2030 г.)</div>
+                            <div class="grid grid-cols-2 gap-2.5 mt-2.5">
+                                <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                                    <div class="text-[11px] text-slate-400" data-i18n="s3_sci_l">Индекс охвата (SCI)</div>
+                                    <div class="font-mono-num text-lg font-extrabold text-sky-400 mt-0.5">54 → 71 → 74</div>
+                                    <div class="text-[10px] text-slate-400">2000 → 2023 → 2030 (4,6 млрд без полного охвата)</div>
+                                </div>
+                                <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                                    <div class="text-[11px] text-slate-400" data-i18n="s3_hard_l">Финансовые трудности</div>
+                                    <div class="font-mono-num text-lg font-extrabold text-rose-400 mt-0.5">34% → 26% → 24%</div>
+                                    <div class="text-[10px] text-slate-400">2000 → 2022 → 2030 (~2,1 млрд чел.)</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Интерактивный симулятор лекарственного обеспечения -->
+                        <div class="pt-3 border-t border-slate-800 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-extrabold text-amber-400 uppercase" data-i18n="s3_sim_t">Симулятор: Лекарства в OOP</span>
+                                <span class="px-2 py-0.5 text-[10px] font-mono-num rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">Рисунок 3</span>
+                            </div>
+                            <p class="text-[11px] text-slate-300 leading-relaxed" data-i18n="s3_sim_d">
+                                Лекарства формируют <strong>более половины всех прямых расходов (56,3% — 60,3%)</strong>. Проверьте, как политика клиники и пула снижает нагрузку на пациента:
+                            </p>
+
+                            <div>
+                                <div class="flex justify-between text-xs mb-0.5">
+                                    <span class="text-slate-300" data-i18n="s3_sl1">Покрытие амбулаторных лекарств и генериков:</span>
+                                    <span id="medCoverVal" class="font-mono-num font-bold text-emerald-400">0%</span>
+                                </div>
+                                <input id="medCoverSlider" class="vintage-slider" type="range" min="0" max="50" step="5" value="0" oninput="updateMedChart()">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs mb-0.5">
+                                    <span class="text-slate-300" data-i18n="s3_sl2">Устранение дефицита (stock-out) в стационаре:</span>
+                                    <span id="stockoutVal" class="font-mono-num font-bold text-amber-400">0%</span>
+                                </div>
+                                <input id="stockoutSlider" class="vintage-slider slider-amber" type="range" min="0" max="30" step="5" value="0" oninput="updateMedChart()">
+                            </div>
+
+                            <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 flex items-center justify-between text-xs">
+                                <span class="text-slate-400" data-i18n="s3_res_l">Доля лекарств в OOP (нижний квинтиль):</span>
+                                <span id="medBottomQuintileOut" class="font-mono-num text-base font-extrabold text-rose-400">60.3%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Правая колонка: График Рисунка 3 на белом фоне -->
+                    <div class="lg:col-span-7 white-panel rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+                        <div class="mb-2">
+                            <h3 class="text-base font-extrabold text-slate-900" data-i18n="s3_chart_t">Лекарства формируют более половины прямых расходов на здоровье</h3>
+                            <p class="text-xs text-slate-500" data-i18n="s3_chart_sub">Медианная доля расходов на лекарства в структуре OOP (%) по группам плательщиков</p>
+                        </div>
+                        <div class="relative flex-1 min-h-[290px] w-full">
+                            <canvas id="medOopChart"></canvas>
+                        </div>
+                        <div class="mt-2 pt-2 border-t border-slate-200 text-[11px] text-slate-600 flex flex-wrap justify-between gap-2">
+                            <span>Пунктирная линия — порог 50% от всех прямых платежей пациента</span>
+                            <span class="font-mono-num font-bold text-slate-800">База: 56,3% (все) | 60,3% (беднейшие)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5 задач организации по финансовой защите -->
+                <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-4">
+                    <h4 class="text-xs font-extrabold text-emerald-400 uppercase tracking-wider mb-2.5" data-i18n="s3_tasks_t">3.2. Финансовая защита как операционная задача организации</h4>
+                    <div id="list-s3-tasks" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs text-slate-300"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== РАЗДЕЛ 4: ЭКОНОМИЧЕСКАЯ ЭФФЕКТИВНОСТЬ И ИНТЕРАКТИВНАЯ ПЛОСКОСТЬ CE ==================== -->
+        <section id="sec-4" class="lecture-section space-y-5">
+            <div class="card-neon rounded-2xl p-5 sm:p-6 space-y-5">
+                <div>
+                    <span class="text-xs font-bold text-sky-400 uppercase tracking-wider" data-i18n="s4_tag">Раздел 4</span>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-white mt-0.5" data-i18n="s4_title">Экономическая эффективность и Value for Money</h2>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed" data-i18n="s4_desc">
+                        Экономическая эффективность означает получение максимально ценного результата из ограниченных ресурсов с учётом <strong>альтернативных издержек (opportunity cost)</strong>: ресурс, направленный на одну программу, нельзя одновременно использовать для другой. Выгода нового вмешательства должна превышать ценность результата, от которого система отказывается.
+                    </p>
+                </div>
+
+                <!-- 4.1 Четыре вида эффективности -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5" id="grid-s4-types"></div>
+
+                <!-- 4.2 Интерактивная Плоскость экономической эффективности (Рисунок 4) + ICER / NMB -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch pt-2">
+                    <!-- Левая панель управления ICER / NMB -->
+                    <div class="lg:col-span-5 bg-slate-900/95 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col justify-between space-y-3.5">
+                        <div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-extrabold text-sky-400 uppercase">4.2. Симулятор ICER и NMB</span>
+                                <span class="px-2 py-0.5 text-[10px] font-mono-num rounded bg-sky-500/15 text-sky-300 border border-sky-500/30">Рисунок 4</span>
+                            </div>
+                            <div class="mt-2 bg-slate-950 p-2.5 rounded-xl border border-slate-800 font-mono-num text-xs text-slate-200 space-y-1">
+                                <div><span class="text-sky-400 font-bold">ICER</span> = (C₁ − C₀) / (E₁ − E₀) = ΔC / ΔE</div>
+                                <div><span class="text-emerald-400 font-bold">NMB</span> = λ × (E₁ − E₀) − (C₁ − C₀)</div>
+                            </div>
+                            <p class="text-[11px] text-slate-400 mt-2 leading-relaxed">
+                                <strong>ICER</strong> — дополнительные затраты на 1 дополнительный QALY (год качественной жизни). <strong>NMB</strong> — чистая денежная выгода при пороге готовности платить <strong>λ</strong>. При <strong>NMB &gt; 0</strong> технология создаёт больше ценности, чем вытесняет.
+                            </p>
+                        </div>
+
+                        <div class="space-y-2.5">
+                            <div>
+                                <div class="flex justify-between text-xs mb-0.5">
+                                    <span class="text-slate-300">Дополнительный эффект (ΔE, QALY):</span>
+                                    <span id="deVal" class="font-mono-num font-bold text-emerald-400">+0.45 QALY</span>
+                                </div>
+                                <input id="deSlider" class="vintage-slider" type="range" min="-0.80" max="0.90" step="0.05" value="0.45" oninput="updateCePlane()">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs mb-0.5">
+                                    <span class="text-slate-300">Дополнительные затраты (ΔC, млн ₸):</span>
+                                    <span id="dcVal" class="font-mono-num font-bold text-amber-400">+0.30 млн ₸</span>
+                                </div>
+                                <input id="dcSlider" class="vintage-slider slider-amber" type="range" min="-0.80" max="0.90" step="0.05" value="0.30" oninput="updateCePlane()">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs mb-0.5">
+                                    <span class="text-slate-300">Порог бюджета (λ, млн ₸ / QALY):</span>
+                                    <span id="lambdaVal" class="font-mono-num font-bold text-purple-400">0.80 млн ₸</span>
+                                </div>
+                                <input id="lambdaSlider" class="vintage-slider" type="range" min="0.20" max="1.50" step="0.05" value="0.80" oninput="updateCePlane()">
+                            </div>
+                        </div>
+
+                        <!-- Карточка вердикта -->
+                        <div id="ceVerdictBox" class="bg-slate-950 border border-emerald-500/40 rounded-xl p-3 space-y-1.5">
+                            <div class="flex justify-between items-center text-xs">
+                                <span class="text-slate-400">Расчётный ICER:</span>
+                                <span id="icerOut" class="font-mono-num font-extrabold text-white">0.67 млн ₸ / QALY</span>
+                            </div>
+                            <div class="flex justify-between items-center text-xs">
+                                <span class="text-slate-400">Чистая выгода (NMB):</span>
+                                <span id="nmbOut" class="font-mono-num font-extrabold text-emerald-400">+0.06 млн ₸ (NMB &gt; 0)</span>
+                            </div>
+                            <div id="quadrantVerdictText" class="text-[11px] font-semibold text-emerald-300 pt-1 border-t border-slate-800">
+                                Компромисс (СВ квадрант): выше эффект и затраты, но ниже порога λ → экономически эффективно.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Правая панель: Плоскость экономической эффективности -->
+                    <div class="lg:col-span-7 white-panel rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                            <div>
+                                <h3 class="text-base font-extrabold text-slate-900">Плоскость экономической эффективности (Cost-Effectiveness Plane)</h3>
+                                <p class="text-xs text-slate-500">Двигайте ползунки ΔE, ΔC и порог λ слева — точка технологии переместится по квадрантам</p>
+                            </div>
+                        </div>
+                        <div class="relative flex-1 min-h-[340px] w-full">
+                            <canvas id="cePlaneChart"></canvas>
+                        </div>
+                        <div class="mt-2 pt-2 border-t border-slate-200 grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-[10.5px]">
+                            <div class="bg-rose-50 text-rose-800 px-2 py-1 rounded border border-rose-200"><strong>СЗ (ΔE&lt;0, ΔC&gt;0):</strong> Доминирует текущая (хуже и дороже)</div>
+                            <div class="bg-amber-50 text-amber-800 px-2 py-1 rounded border border-amber-200"><strong>СВ (ΔE&gt;0, ΔC&gt;0):</strong> Компромисс: сверяем ICER с порогом λ</div>
+                            <div class="bg-sky-50 text-sky-800 px-2 py-1 rounded border border-sky-200"><strong>ЮЗ (ΔE&lt;0, ΔC&lt;0):</strong> Компромисс: ниже эффект и затраты</div>
+                            <div class="bg-emerald-50 text-emerald-800 px-2 py-1 rounded border border-emerald-200"><strong>ЮВ (ΔE&gt;0, ΔC&lt;0):</strong> Доминирует новая (лучше и дешевле)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Подвкладки 4.3 и 4.4 -->
+                <div class="pt-2">
+                    <div class="flex flex-wrap gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800 w-fit mb-4">
+                        <button id="s4SubBtn1" onclick="switchS4Sub(1)" class="subtab-btn active px-3.5 py-1.5 text-xs font-bold rounded-lg transition">4.3. Cost-effectiveness, Budget Impact и Affordability</button>
+                        <button id="s4SubBtn2" onclick="switchS4Sub(2)" class="subtab-btn px-3.5 py-1.5 text-xs font-bold rounded-lg text-slate-400 hover:text-white transition">4.4. Организационная система показателей эффективности</button>
+                    </div>
+
+                    <div id="s4Sub1" class="overflow-x-auto rounded-xl border border-slate-800">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-slate-900 text-slate-300 uppercase text-[11px]">
+                                <tr>
+                                    <th class="px-4 py-3 font-bold">Критерий оценки</th>
+                                    <th class="px-4 py-3 font-bold">Главный вопрос</th>
+                                    <th class="px-4 py-3 font-bold">Почему недостаточен отдельно</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbl-s4-bia" class="divide-y divide-slate-800 bg-slate-950/60 text-slate-300"></tbody>
+                        </table>
+                    </div>
+
+                    <div id="s4Sub2" class="hidden overflow-x-auto rounded-xl border border-slate-800">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-slate-900 text-slate-300 uppercase text-[11px]">
+                                <tr>
+                                    <th class="px-4 py-3 font-bold">Область</th>
+                                    <th class="px-4 py-3 font-bold">Ключевые показатели</th>
+                                    <th class="px-4 py-3 font-bold">Управленческое предупреждение</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbl-s4-org" class="divide-y divide-slate-800 bg-slate-950/60 text-slate-300"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== РАЗДЕЛ 5: ФИНАНСОВАЯ МОДЕЛЬ (ДОХОДЫ, ЗАТРАТЫ, ПРИБЫЛЬНОСТЬ) ==================== -->
+        <section id="sec-5" class="lecture-section space-y-5">
+            <div class="card-neon rounded-2xl p-5 sm:p-6 space-y-6">
+                <div>
+                    <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">Раздел 5</span>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-white mt-0.5">Финансовая модель healthcare-организации: доходы, затраты и прибыльность</h2>
+                </div>
+
+                <!-- 5.1 Доходы -->
+                <div>
+                    <h3 class="text-sm sm:text-base font-bold text-sky-400 mb-3">5.1. Качество и структура доходов организации</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3" id="grid-s5-rev"></div>
+                </div>
+
+                <!-- 5.2 Затраты + ДВА ГРАФИКА (Классика vs Медицина) -->
+                <div class="space-y-4 pt-2 border-t border-slate-800">
+                    <div>
+                        <h3 class="text-sm sm:text-base font-bold text-emerald-400">5.2. Поведение затрат: классическая модель vs специфика здравоохранения</h3>
+                        <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                            В базовом управленческом учёте затраты делят на строго линейные постоянные и переменные. В реальной медицинской организации <strong>большинство расходов смешанные и ступенчатые</strong> (открытие новой смены, поста, покупка аппарата), а физическая мощность ограничена числом коек и операционных.
+                        </p>
+                    </div>
+
+                    <!-- Два графика поведения затрат рядом -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                        <div class="white-panel rounded-2xl p-4">
+                            <div class="text-xs font-extrabold text-slate-900">График А: Классическая линейная модель затрат</div>
+                            <div class="text-[11px] text-slate-500 mb-2">Допущение: постоянные затраты F неизменны, переменные v×Q строго линейны</div>
+                            <div class="h-56 w-full">
+                                <canvas id="costClassicChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="white-panel rounded-2xl p-4">
+                            <div class="text-xs font-extrabold text-slate-900">График Б: Реальная модель затрат в медицине</div>
+                            <div class="text-[11px] text-slate-500 mb-2">Ступенчатый скачок F (новая смена/пост), перегрузки и потолок мощности коек</div>
+                            <div class="h-56 w-full">
+                                <canvas id="costMedChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Таблица 5 типов затрат -->
+                    <div class="overflow-x-auto rounded-xl border border-slate-800">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-slate-900 text-slate-300 uppercase text-[11px]">
+                                <tr>
+                                    <th class="px-4 py-3 font-bold">Тип затрат</th>
+                                    <th class="px-4 py-3 font-bold">Примеры в клинике</th>
+                                    <th class="px-4 py-3 font-bold">Поведение при изменении объёма</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbl-s5-cost" class="divide-y divide-slate-800 bg-slate-950/60 text-slate-300"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 5.3 Прибыльность и устойчивость -->
+                <div class="space-y-3 pt-2 border-t border-slate-800">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <h3 class="text-sm sm:text-base font-bold text-rose-400">5.3. Прибыльность и устойчивость</h3>
+                        <div class="bg-slate-950 border border-slate-800 px-3 py-1.5 rounded-xl font-mono-num text-xs text-slate-200">
+                            Operating margin = (Operating revenue − Operating expense) / Operating revenue × 100%
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Положительная операционная маржа необходима для резерва и инвестиций, но не достаточна: прибыль может создаваться за счёт накопления дебиторки, отсрочки ремонта или работы на полностью изношенном оборудовании.
+                    </p>
+                    <div class="overflow-x-auto rounded-xl border border-slate-800">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-slate-900 text-slate-300 uppercase text-[11px]">
+                                <tr>
+                                    <th class="px-4 py-3 font-bold">Показатель</th>
+                                    <th class="px-4 py-3 font-bold">Формула или логика</th>
+                                    <th class="px-4 py-3 font-bold">Управленческая интерпретация</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbl-s5-prof" class="divide-y divide-slate-800 bg-slate-950/60 text-slate-300"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== РАЗДЕЛ 6: ЛИКВИДНОСТЬ И УПРАВЛЕНИЕ ДЕНЕЖНЫМ ЦИКЛОМ ==================== -->
+        <section id="sec-6" class="lecture-section space-y-5">
+            <div class="card-neon rounded-2xl p-5 sm:p-6 space-y-5">
+                <div>
+                    <span class="text-xs font-bold text-sky-400 uppercase tracking-wider">Раздел 6</span>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-white mt-0.5">Ликвидность и управление денежным циклом</h2>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
+                        Ликвидность измеряет время и доступность живых денег для погашения краткосрочных обязательств. В здравоохранении разрыв неизбежен, когда зарплата, лекарства и коммунальные услуги оплачиваются сейчас, а фонд или страховщик перечисляет средства через 30–120 дней после проверки реестров.
+                    </p>
+                </div>
+
+                <!-- Формулы ликвидности -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 font-mono-num text-xs">
+                    <div class="bg-slate-950 border border-slate-800 p-3.5 rounded-xl">
+                        <div class="text-sky-400 font-bold">Current ratio = CA / CL</div>
+                        <div class="text-[11px] text-slate-400 font-sans mt-1">Оборотные активы / Краткосрочные обязательства</div>
+                    </div>
+                    <div class="bg-slate-950 border border-slate-800 p-3.5 rounded-xl">
+                        <div class="text-emerald-400 font-bold">Quick ratio = (Cash + STI + AR) / CL</div>
+                        <div class="text-[11px] text-slate-400 font-sans mt-1">Денежные средства + краткоср. вложения + дебиторка / CL</div>
+                    </div>
+                    <div class="bg-slate-950 border border-slate-800 p-3.5 rounded-xl">
+                        <div class="text-amber-400 font-bold">Days cash = (Cash + STI) / (Cash OpEx / 365)</div>
+                        <div class="text-[11px] text-slate-400 font-sans mt-1">На сколько дней денежных расходов хватит резерва</div>
+                    </div>
+                </div>
+
+                <!-- 6.1 Интерактивный график Рисунка 5: Прибыль не гарантирует деньги -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                    <div class="lg:col-span-5 bg-slate-900/95 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col justify-between space-y-3.5">
+                        <div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-extrabold text-rose-400 uppercase">6.1. Прибыль не гарантирует деньги</span>
+                                <span class="px-2 py-0.5 text-[10px] font-mono-num rounded bg-rose-500/15 text-rose-300 border border-rose-500/30">Рисунок 5</span>
+                            </div>
+                            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                                Пример из лекции: амбулаторный центр имеет положительную прибыль при годовой выручке <strong>420 млн ₸</strong> и базовом денежном резерве <strong>45 млн ₸</strong> (при оплате за 30 дней). Посмотрите, как рост срока оплаты страховщиком (<strong>DSO</strong>) «съедает» резерв и загоняет центр в кассовый разрыв:
+                            </p>
+                        </div>
+
+                        <div class="space-y-3">
+                            <div>
+                                <div class="flex justify-between text-xs mb-0.5">
+                                    <span class="text-slate-300">Средний срок оплаты страховщиком (DSO):</span>
+                                    <span id="liqDsoVal" class="font-mono-num font-bold text-amber-400">90 дней</span>
+                                </div>
+                                <input id="liqDsoSlider" class="vintage-slider slider-amber" type="range" min="15" max="120" step="5" value="90" oninput="updateLiqChart()">
+                            </div>
+
+                            <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 space-y-1.5 text-xs">
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Заморожено в доп. дебиторке (сверх 30 дн.):</span>
+                                    <span id="extraArOut" class="font-mono-num font-bold text-amber-300">+69.0 млн ₸</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Доступный денежный резерв:</span>
+                                    <span id="liqReserveOut" class="font-mono-num font-extrabold text-rose-400">-24.0 млн ₸ (Дефицит)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="text-[11px] text-slate-400 bg-slate-950/70 p-2.5 rounded-lg border border-slate-800">
+                            Критическая точка перехода в минус наступает уже при задержке оплаты свыше <strong>~69 дней</strong>, хотя бухгалтерская прибыль остаётся положительной.
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 white-panel rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+                        <div class="mb-2">
+                            <h3 class="text-base font-extrabold text-slate-900">Прибыльный центр может потерять ликвидность из-за задержки платежей</h3>
+                            <p class="text-xs text-slate-500">Зависимость доступного денежного резерва (млн ₸) от среднего срока оплаты страховщиком (дней)</p>
+                        </div>
+                        <div class="relative flex-1 min-h-[280px] w-full">
+                            <canvas id="liqReserveChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Таблица показателей ликвидности -->
+                <div class="overflow-x-auto rounded-xl border border-slate-800">
+                    <table class="w-full text-left text-xs">
+                        <thead class="bg-slate-900 text-slate-300 uppercase text-[11px]">
+                            <tr>
+                                <th class="px-4 py-3 font-bold">Показатель</th>
+                                <th class="px-4 py-3 font-bold">Что измеряет</th>
+                                <th class="px-4 py-3 font-bold">Риск неверного вывода</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbl-s6-liq" class="divide-y divide-slate-800 bg-slate-950/60 text-slate-300"></tbody>
+                    </table>
+                </div>
+
+                <!-- 6.2 Политика ликвидности -->
+                <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4 space-y-2.5">
+                    <h3 class="text-sm font-extrabold text-emerald-400 uppercase tracking-wider">6.2. Шесть инструментов политики ликвидности МО</h3>
+                    <div id="grid-s6-policy" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs text-slate-300"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== РАЗДЕЛ 7: CVP-АНАЛИЗ, СТРЕСС-ТЕСТ И МНОГОПРОДУКТОВЫЙ CVP ==================== -->
+        <section id="sec-7" class="lecture-section space-y-5">
+            <div class="card-neon rounded-2xl p-5 sm:p-6 space-y-5">
+                <div>
+                    <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">Раздел 7</span>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-white mt-0.5">CVP-анализ: объём, затраты, стресс-тест и многопродуктовый расчёт</h2>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
+                        CVP-анализ связывает объём услуг ($Q$), тариф ($P$), переменные ($V$) и постоянные затраты ($F$) с операционной прибылью. Ниже приведён базовый лекционный образец амбулаторного центра (тариф 15 000 ₸, $V = 6\,000$ ₸, $F = 180$ млн ₸/год, факт $28\,000$ визитов).
+                    </p>
+                </div>
+
+                <!-- Формулы CVP -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 font-mono-num text-xs text-center">
+                    <div class="bg-slate-950 border border-slate-800 p-2.5 rounded-xl"><span class="text-rose-400 font-bold block">Q_BE</span>F / (P − V)</div>
+                    <div class="bg-slate-950 border border-slate-800 p-2.5 rounded-xl"><span class="text-sky-400 font-bold block">R_BE</span>F / ((P − V)/P)</div>
+                    <div class="bg-slate-950 border border-slate-800 p-2.5 rounded-xl"><span class="text-amber-400 font-bold block">Q_target</span>(F + Π*) / (P − V)</div>
+                    <div class="bg-slate-950 border border-slate-800 p-2.5 rounded-xl"><span class="text-emerald-400 font-bold block">CMu</span>P − V</div>
+                    <div class="bg-slate-950 border border-slate-800 p-2.5 rounded-xl"><span class="text-purple-400 font-bold block">MoS</span>Q_act − Q_BE</div>
+                    <div class="bg-slate-950 border border-slate-800 p-2.5 rounded-xl"><span class="text-pink-400 font-bold block">DOL</span>Q(P−V) / (Q(P−V)−F)</div>
+                </div>
+
+                <!-- 7.1 и 7.2: График CVP + Интерактивный стресс-тест (Рисунки 6 и 7) -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                    <!-- Левый график: Базовый CVP амбулаторного центра (Рисунок 6) -->
+                    <div class="lg:col-span-6 white-panel rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+                        <div class="mb-2">
+                            <h3 class="text-sm sm:text-base font-extrabold text-slate-900">7.1. Образец: CVP-модель амбулаторного центра</h3>
+                            <p class="text-xs text-slate-500">Точка безубыточности Q_BE = 20 000 визитов (300 млн ₸); факт = 28 000 визитов (прибыль +72 млн ₸, DOL = 3,5)</p>
+                        </div>
+                        <div class="relative flex-1 min-h-[280px] w-full">
+                            <canvas id="ambCvpChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Правый график: Стресс-тест чувствительности (Рисунок 7) -->
+                    <div class="lg:col-span-6 white-panel rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+                        <div class="mb-2">
+                            <h3 class="text-sm sm:text-base font-extrabold text-slate-900">7.2. Стресс-тест финансового результата (млн ₸)</h3>
+                            <p class="text-xs text-slate-500">Влияние шоков тарифа, объёма и переменных затрат на операционную прибыль (база +72,0 млн ₸)</p>
+                        </div>
+                        <div class="relative flex-1 min-h-[280px] w-full">
+                            <canvas id="stressTestChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 7.3 Многопродуктовый CVP (Service Mix) — интерактивный калькулятор -->
+                <div class="bg-slate-900/95 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <h3 class="text-sm sm:text-base font-extrabold text-amber-400">7.3. Многопродуктовый CVP (Service Mix): почему рост занятости может снижать прибыль</h3>
+                            <p class="text-xs text-slate-300 mt-0.5">
+                                Клиника оказывает услуги с разной маржинальностью. Сдвиг структуры (service mix) в пользу низкомаржинальных услуг увеличивает загрузку врачей и выручку, но повышает средневзвешенную точку безубыточности и ухудшает прибыль. Попробуйте изменить долю высокомаржинальных диагностических услуг при постоянных затратах <strong>F = 180 млн ₸</strong>:
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+                        <div class="lg:col-span-5 space-y-2 bg-slate-950 p-3.5 rounded-xl border border-slate-800">
+                            <div class="flex justify-between text-xs">
+                                <span class="text-slate-300">Доля высокомаржинальных услуг (CMu = 18 000 ₸):</span>
+                                <span id="mixHighVal" class="font-mono-num font-bold text-emerald-400">30%</span>
+                            </div>
+                            <input id="mixSlider" class="vintage-slider" type="range" min="10" max="70" step="5" value="30" oninput="updateMultiCvp()">
+                            <div class="flex justify-between text-[11px] text-slate-400">
+                                <span>Базовые приёмы (CMu = 5 000 ₸): <strong id="mixLowVal" class="text-slate-200">70%</strong></span>
+                                <span>Общий объём: <strong>28 000 сл.</strong></span>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-7 grid grid-cols-3 gap-3 text-center">
+                            <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                                <div class="text-[11px] text-slate-400">Средневзвешенный CMu</div>
+                                <div id="weightedCmuOut" class="font-mono-num text-base sm:text-lg font-extrabold text-sky-400 mt-0.5">8 900 ₸</div>
+                            </div>
+                            <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                                <div class="text-[11px] text-slate-400">Точка безубыточности Q_BE</div>
+                                <div id="multiQbeOut" class="font-mono-num text-base sm:text-lg font-extrabold text-amber-400 mt-0.5">20 225 сл.</div>
+                            </div>
+                            <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                                <div class="text-[11px] text-slate-400">Операционная прибыль</div>
+                                <div id="multiProfitOut" class="font-mono-num text-base sm:text-lg font-extrabold text-emerald-400 mt-0.5">+69.2 млн ₸</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 7.4 Ограничения CVP в healthcare -->
+                <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-4">
+                    <h4 class="text-xs font-extrabold text-rose-400 uppercase tracking-wider mb-2">7.4. Шесть ограничений классического CVP в здравоохранении</h4>
+                    <div id="grid-s7-limits" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs text-slate-300"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== РАЗДЕЛ 8: ИНТЕГРИРОВАННЫЙ КЕЙС «БАЛАНС» ==================== -->
+        <section id="sec-8" class="lecture-section space-y-5">
+            <div class="card-neon rounded-2xl p-5 sm:p-6 space-y-5 border-sky-500/30">
+                <div>
+                    <span class="text-xs font-bold text-sky-400 uppercase tracking-wider">Раздел 8 • Интегрированный кейс</span>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-white mt-0.5">Медицинский центр «Баланс»: прибыльный, но финансово уязвимый</h2>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
+                        Центр оказывает <strong>28 000 амбулаторных услуг в год</strong> (выручка <strong>420 млн ₸</strong>, бухгалтерская прибыль <strong>72 млн ₸</strong>, операционная маржа <strong>17,1%</strong>). Однако <strong>70% выручки</strong> зависит от одного плательщика, средний срок оплаты достиг 90+ дней, денежный резерв — <strong>45 млн ₸</strong> (деньги 35 млн + краткосрочные вложения 10 млн), дебиторская задолженность — <strong>120 млн ₸</strong>, запасы — <strong>25 млн ₸</strong>, текущие обязательства — <strong>110 млн ₸</strong>.
+                    </p>
+                </div>
+
+                <!-- Таблица расчётов кейса -->
+                <div class="overflow-x-auto rounded-xl border border-slate-800">
+                    <table class="w-full text-left text-xs">
+                        <thead class="bg-slate-900 text-slate-300 uppercase text-[11px]">
+                            <tr>
+                                <th class="px-4 py-3 font-bold">Расчётный показатель</th>
+                                <th class="px-4 py-3 font-bold">Значение</th>
+                                <th class="px-4 py-3 font-bold">Управленческий вывод</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbl-s8-case" class="divide-y divide-slate-800 bg-slate-950/60 text-slate-300"></tbody>
+                    </table>
+                </div>
+
+                <!-- 8.1 Диагноз + 8.2 Приоритетные решения -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                    <div class="lg:col-span-5 bg-rose-950/35 border border-rose-500/40 rounded-2xl p-4 space-y-2 text-xs text-rose-100 leading-relaxed">
+                        <div class="font-extrabold text-rose-300 text-sm uppercase">8.1. Финансовый диагноз</div>
+                        <p>
+                            Центр операционно прибыльный, но финансово уязвимый. Проблема не в объёме пациентов, а в <strong>несоответствии сроков поступления денег срокам обязательных выплат</strong>.
+                        </p>
+                        <p>
+                            Коэффициент <strong>Current ratio = 1,73</strong> создаёт ложное спокойствие, так как большая часть оборотных активов заморожена в медленно оплачиваемой дебиторке (120 млн ₸). Наращивание объёма без изменения условий оплаты ухудшит ликвидность: расходы на персонал и материалы вырастут сразу, а деньги придут через 3,5 месяца.
+                        </p>
+                    </div>
+
+                    <div class="lg:col-span-7 bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-2 text-xs text-slate-300">
+                        <div class="font-extrabold text-emerald-400 text-sm uppercase">8.2. Пять приоритетных управленческих решений</div>
+                        <ol class="list-decimal list-inside space-y-1.5 leading-relaxed">
+                            <li><strong>Сократить DSO:</strong> устранить причины отказов, автоматизировать проверку счетов, ввести график сверок и жёсткие договорные сроки оплаты.</li>
+                            <li><strong>Установить минимальный операционный резерв:</strong> привязать его к волатильности платежей и критичности услуг, а не к формальному коэффициенту.</li>
+                            <li><strong>Провести service-line CVP:</strong> выявить услуги с отрицательным CMu и определить причину (низкий тариф, дорогие закупки или неэффективный процесс).</li>
+                            <li><strong>Выделить социально значимые убыточные услуги:</strong> обосновать явную субсидию вместо скрытого перекрёстного субсидирования дефицита.</li>
+                            <li><strong>Связать финансы с качеством:</strong> отслеживать повторные обращения, осложнения, ожидание и доступность лекарств.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- 8.3 Вопросы для обсуждения в аудитории -->
+                <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 text-xs text-slate-300">
+                    <div class="font-bold text-sky-400 uppercase mb-2">8.3. Вопросы для дискуссии в группе</div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                        <div class="bg-slate-900/80 p-3 rounded-lg border border-slate-800">1. Стоит ли центру наращивать объём, если каждый визит прибыльный по CVP, но оплата поступает через 90–104 дня?</div>
+                        <div class="bg-slate-900/80 p-3 rounded-lg border border-slate-800">2. Какой риск опаснее: снижение тарифа на 10%, падение объёма на 15% или удлинение DSO на 60 дней?</div>
+                        <div class="bg-slate-900/80 p-3 rounded-lg border border-slate-800">3. Какая часть денежного резерва должна быть неприкосновенной для текущих капитальных проектов?</div>
+                        <div class="bg-slate-900/80 p-3 rounded-lg border border-slate-800">4. Какие индикаторы качества нужно вшить в KPI, чтобы оптимизация затрат не ударила по пациенту?</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== РАЗДЕЛ 9: ФИНАНСОВАЯ УСТОЙЧИВОСТЬ В КРИЗИС ==================== -->
+        <section id="sec-9" class="lecture-section space-y-5">
+            <div class="card-neon rounded-2xl p-5 sm:p-6 space-y-4">
+                <div>
+                    <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">Раздел 9</span>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-white mt-0.5">Финансовая устойчивость в условиях экономического кризиса</h2>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
+                        Экономические кризисы наносят здравоохранению <strong>двойной удар</strong>: доходы населения падают и потребность в публичной финансовой защите растёт, в то время как государственные бюджеты сжимаются. Рациональная политика требует контрциклической поддержки, защиты уязвимых групп и устранения технической неэффективности.
+                    </p>
+                </div>
+
+                <div class="overflow-x-auto rounded-xl border border-slate-800">
+                    <table class="w-full text-left text-xs">
+                        <thead class="bg-slate-900 text-slate-300 uppercase text-[11px]">
+                            <tr>
+                                <th class="px-4 py-3 font-bold">Тип шока</th>
+                                <th class="px-4 py-3 font-bold">Ранний индикатор</th>
+                                <th class="px-4 py-3 font-bold">Антикризисный ответ организации</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbl-s9-crisis" class="divide-y divide-slate-800 bg-slate-950/60 text-slate-300"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== РАЗДЕЛ 10 И ВЫВОДЫ: УПРАВЛЕНЧЕСКАЯ ПАНЕЛЬ И ИТОГИ ==================== -->
+        <section id="sec-10" class="lecture-section space-y-5">
+            <div class="card-neon rounded-2xl p-5 sm:p-6 space-y-5">
+                <div>
+                    <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">Раздел 10 • Итоговая панель и выводы</span>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-white mt-0.5">Итоговая управленческая панель руководителя МО</h2>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-1 leading-relaxed">
+                        Ни один показатель не подтверждает устойчивость в одиночку. Сбалансированная панель одновременно контролирует финансовую защиту, экономическую ценность, операционную модель, прибыльность, ликвидность и долгосрочную устойчивость.
+                    </p>
+                </div>
+
+                <!-- Таблица 6 измерений -->
+                <div class="overflow-x-auto rounded-xl border border-slate-800">
+                    <table class="w-full text-left text-xs">
+                        <thead class="bg-slate-900 text-slate-300 uppercase text-[11px]">
+                            <tr>
+                                <th class="px-4 py-3 font-bold">Измерение</th>
+                                <th class="px-4 py-3 font-bold">Минимальный набор показателей</th>
+                                <th class="px-4 py-3 font-bold">Частота контроля</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbl-s10-dash" class="divide-y divide-slate-800 bg-slate-950/60 text-slate-300"></tbody>
+                    </table>
+                </div>
+
+                <!-- Финальный принцип: 5 вопросов -->
+                <div class="rounded-2xl bg-gradient-to-r from-emerald-950/60 via-slate-900 to-sky-950/60 border border-emerald-500/40 p-4 sm:p-5">
+                    <div class="text-xs font-extrabold text-emerald-400 uppercase tracking-wider mb-2">Финальный принцип устойчивости</div>
+                    <p class="text-xs sm:text-sm text-slate-100 leading-relaxed">
+                        Устойчивая healthcare-организация одновременно отвечает «да» на пять вопросов:
+                        <strong>1)</strong> услуги создают клиническую и общественную ценность;
+                        <strong>2)</strong> тариф и финансирование покрывают экономически обоснованные затраты;
+                        <strong>3)</strong> маржа достаточна для резервов и обновления активов;
+                        <strong>4)</strong> денежные средства поступают вовремя;
+                        <strong>5)</strong> финансовая оптимизация не ухудшает доступность, качество и защиту пациента.
+                    </p>
+                </div>
+
+                <!-- Ключевые выводы лекции (без библиографических ссылок) -->
+                <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3">
+                    <h3 class="text-sm sm:text-base font-extrabold text-white">Ключевые выводы лекции</h3>
+                    <div id="grid-conclusions" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-slate-300"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        let currentLang = 'ru';
+        let activeSection = 'all';
+
+        let medOopChart = null;
+        let cePlaneChart = null;
+        let costClassicChart = null;
+        let costMedChart = null;
+        let liqReserveChart = null;
+        let ambCvpChart = null;
+        let stressTestChart = null;
+
+        const navItems = {
+            ru: [
+                { id: 'all', label: 'Вся лекция (1–10)' },
+                { id: 'sec-1', label: '1. Два уровня' },
+                { id: 'sec-2', label: '2. Fiscal Space' },
+                { id: 'sec-3', label: '3. Фин. защита & OOP' },
+                { id: 'sec-4', label: '4. Эффективность & ICER' },
+                { id: 'sec-5', label: '5. Доходы и Затраты' },
+                { id: 'sec-6', label: '6. Ликвидность' },
+                { id: 'sec-7', label: '7. CVP и Стресс-тест' },
+                { id: 'sec-8', label: '8. Кейс «Баланс»' },
+                { id: 'sec-9', label: '9. Кризис' },
+                { id: 'sec-10', label: '10. Панель и Выводы' }
+            ],
+            en: [
+                { id: 'all', label: 'Full Lecture (1–10)' },
+                { id: 'sec-1', label: '1. Two Levels' },
+                { id: 'sec-2', label: '2. Fiscal Space' },
+                { id: 'sec-3', label: '3. Financial Protection' },
+                { id: 'sec-4', label: '4. Efficiency & ICER' },
+                { id: 'sec-5', label: '5. Revenue & Costs' },
+                { id: 'sec-6', label: '6. Liquidity' },
+                { id: 'sec-7', label: '7. CVP & Stress Test' },
+                { id: 'sec-8', label: '8. Case "Balance"' },
+                { id: 'sec-9', label: '9. Crisis' },
+                { id: 'sec-10', label: '10. Dashboard & Takeaways' }
+            ]
+        };
+
+        const i18nStatic = {
+            ru: {
+                badgeCourse: 'Экономика здравоохранения • Лекционный дашборд',
+                mainTitle: 'Финансовая устойчивость и экономическая эффективность healthcare-организаций',
+                mainSubtitle: 'Финансирование, финансовая защита населения, ценность на единицу затрат, ликвидность и CVP-анализ',
+                coreIdeaLabel: 'Ключевая идея лекции',
+                coreIdeaText: 'Финансово устойчивая healthcare-организация не просто показывает бухгалтерскую прибыль. Она формирует достаточную маржу, сохраняет ликвидность при задержках оплаты, финансирует качество и обновление активов, а также использует ресурсы так, чтобы дополнительный результат превышал упущенную альтернативу.',
+                s1_tag: 'Раздел 1',
+                s1_title: 'Финансовая устойчивость: два уровня анализа',
+                s1_desc: 'Термин «финансовая устойчивость» используют на двух взаимосвязанных уровнях. На уровне системы он означает способность мобилизовать предсказуемые ресурсы, объединять риски и финансировать обещанный пакет услуг. На уровне организации — способность выполнять клинические обязательства, вовремя платить персоналу и поставщикам, обновлять оборудование и сохранять качество при изменении объёма, тарифа и сроков оплаты.',
+                s1_sys_lvl: 'Уровень системы: финансовая устойчивость пула и защита населения',
+                s1_org_lvl: 'Уровень healthcare-организации: способность покрывать затраты и обязательства',
+                s1_note: 'Прибыльность не равна ликвидности: доход может быть признан в отчёте, но ещё не получен живыми деньгами.',
+                s1_1_title: '1.1. Четыре условия устойчивости healthcare-организации',
+                s2_tag: 'Раздел 2',
+                s2_title: 'Финансирование: от fiscal space к денежному потоку организации',
+                s2_desc: 'Для финансового менеджера критически важно проследить всю цепочку движения средств: макроэкономический источник определяет бюджет пула; бюджет и пакет услуг определяют договоры и тарифы; договоры превращаются в начисленную выручку; и только после фактической оплаты выручка становится денежным потоком.',
+                s2_1_title: '2.1. Fiscal space, health budget space и организационный бюджет',
+                s2_2_title: '2.2. Costing не равен бюджету и не равен тарифу',
+                s3_tag: 'Раздел 3',
+                s3_title: 'Финансовая защита населения и обновлённый индикатор SDG 3.8.2',
+                s3_desc: 'Финансовая защита — это отсутствие финансовых барьеров к необходимой медицинской помощи и защита домохозяйств от финансовых трудностей из-за прямых платежей из кармана (OOP — Out-of-Pocket). Согласно обновлённой методологии SDG 3.8.2, финансовые трудности фиксируются, когда прямые расходы на здоровье превышают 40% дискреционного бюджета домохозяйства (бюджета после вычета базовых потребностей).',
+                s4_tag: 'Раздел 4',
+                s4_title: 'Экономическая эффективность и Value for Money'
+            },
+            en: {
+                badgeCourse: 'Health Economics • Interactive Lecture Dashboard',
+                mainTitle: 'Financial Sustainability and Economic Efficiency of Healthcare Organizations',
+                mainSubtitle: 'Health financing, financial protection, value for money, liquidity management, and CVP analysis',
+                coreIdeaLabel: 'Core Thesis of the Lecture',
+                coreIdeaText: 'A financially sustainable healthcare organization does not merely report accounting profit. It generates sufficient operating margin, maintains liquidity despite payment delays, funds quality and capital renewal, and allocates resources so that incremental outcomes exceed opportunity costs.',
+                s1_tag: 'Section 1',
+                s1_title: 'Financial Sustainability: Two Levels of Analysis',
+                s1_desc: 'Financial sustainability operates on two interconnected levels. At the health system level, it means mobilizing sufficient, predictable resources, pooling risks, and funding the promised benefits package. At the organization level, it means meeting clinical commitments, paying staff and suppliers on time, renewing assets, and maintaining quality despite shifts in volume, tariffs, and payment delays.',
+                s1_sys_lvl: 'System Level: Pool Sustainability and Population Financial Protection',
+                s1_org_lvl: 'Healthcare Organization Level: Covering Costs and Obligations',
+                s1_note: 'Profitability does not equal liquidity: revenue may be recognized on an accrual basis before cash is actually collected.',
+                s1_1_title: '1.1. Four Conditions for Healthcare Organization Sustainability',
+                s2_tag: 'Section 2',
+                s2_title: 'Health Financing: From Fiscal Space to Organizational Cash Flow',
+                s2_desc: 'Financial managers must trace the full chain of funds: macro revenue sources shape the pooled budget; the budget and benefits package determine contracts and tariffs; contracts generate accrued revenue; and only upon actual payment does revenue become cash flow.',
+                s2_1_title: '2.1. Fiscal Space, Health Budget Space, and Organizational Budget',
+                s2_2_title: '2.2. Costing Does Not Equal Budget or Tariff',
+                s3_tag: 'Section 3',
+                s3_title: 'Financial Protection and Updated SDG Indicator 3.8.2',
+                s3_desc: 'Financial protection means the absence of financial barriers to needed care and protection from financial hardship caused by out-of-pocket (OOP) payments. Under the updated SDG 3.8.2 methodology, financial hardship occurs when positive OOP spending exceeds 40% of a household’s discretionary budget (after basic needs).',
+                s4_tag: 'Section 4',
+                s4_title: 'Economic Efficiency and Value for Money'
+            }
+        };
+
+        function populateTables() {
+            // Section 1 table
+            const s1Rows = [
+                ['Достаточность доходов', 'Тарифы и поступления покрывают экономически обоснованные затраты при реалистичном объёме.', 'Тариф ниже себестоимости; необеспеченный пакет услуг.'],
+                ['Положительная операционная маржа', 'Текущая деятельность создаёт ресурс для резервов, инвестиций и обслуживания долга.', 'Формальная безубыточность за счёт отсрочки ремонта или дефицита кадров.'],
+                ['Ликвидность', 'Денежных средств и ликвидных активов достаточно для своевременного погашения обязательств.', 'Высокая дебиторская задолженность при бумажной бухгалтерской прибыли.'],
+                ['Адаптивность', 'Организация выдерживает шоки объёма, цен, зарплат, закупок и сроков оплаты.', 'Критическая зависимость от одного плательщика или одной маржинальной услуги.']
+            ];
+            document.getElementById('tbl-s1').innerHTML = s1Rows.map(r => `
+                <tr class="hover:bg-slate-900/60">
+                    <td class="px-4 py-2.5 font-bold text-white">${r[0]}</td>
+                    <td class="px-4 py-2.5">${r[1]}</td>
+                    <td class="px-4 py-2.5 text-rose-300">${r[2]}</td>
+                </tr>`).join('');
+
+            // Section 2 tables
+            const s2Func = [
+                ['Revenue raising (Мобилизация)', 'Сколько средств поступит из налогов, взносов, трансфертов и целевых поступлений?', 'Размер финансового конверта, рост или заморозка тарифов, риск секвестра.'],
+                ['Pooling (Объединение рисков)', 'Насколько средства и риски объединены между группами населения и программами?', 'Стабильность плательщика, единообразие правил, риск кассовых разрывов фонда.'],
+                ['Budget appropriation (Бюджетирование)', 'Превращён ли приоритетный пакет в реальную бюджетную программу?', 'Наличие лимитов, объёмов, графика финансирования и источников покрытия.'],
+                ['Contracting & payment (Закупка и оплата)', 'Как оказанная и признанная услуга превращается в реальную оплату?', 'Уровень тарифа, условия подтверждения, удержания, отказы в оплате, срок DSO.']
+            ];
+            document.getElementById('tbl-s2-func').innerHTML = s2Func.map(r => `
+                <tr class="hover:bg-slate-900/60">
+                    <td class="px-4 py-2.5 font-bold text-sky-300">${r[0]}</td>
+                    <td class="px-4 py-2.5">${r[1]}</td>
+                    <td class="px-4 py-2.5 text-amber-200">${r[2]}</td>
+                </tr>`).join('');
+
+            const s2Space = [
+                ['Fiscal space', 'Макроэкономическая способность государства увеличить расходы без угрозы долговой устойчивости.', 'Считать, что рост медицинской потребности автоматически создаёт бюджет.'],
+                ['Health budget space', 'Реально доступные дополнительные ресурсы для здравоохранения с учётом приоритетов и способности освоить средства.', 'Приравнивать теоретический дефицит финансирования к одобренным ассигнованиям.'],
+                ['Бюджет организации', 'План доходов, расходов, инвестиций и денежных потоков конкретного поставщика.', 'Планировать по начисленной выручке, игнорируя сроки оплаты и отказанные счета.']
+            ];
+            document.getElementById('tbl-s2-space').innerHTML = s2Space.map(r => `
+                <tr class="hover:bg-slate-900/60">
+                    <td class="px-4 py-2.5 font-bold text-emerald-300">${r[0]}</td>
+                    <td class="px-4 py-2.5">${r[1]}</td>
+                    <td class="px-4 py-2.5 text-rose-300">${r[2]}</td>
+                </tr>`).join('');
+
+            const s2Costing = [
+                ['Экономическая стоимость', 'Услуга, пациент, QALY', 'Каковы альтернативные издержки (opportunity cost) использованных ресурсов?'],
+                ['Финансовая стоимость пакета', 'Программа, население, год', 'Сколько денежных средств потребуется для планового охвата населения?'],
+                ['Бюджет', 'Организация или программа', 'Какие расходы разрешены и реально профинансированы в периоде?'],
+                ['Тариф', 'Случай, визит, койко-день', 'Сколько плательщик признаёт и перечисляет поставщику за единицу помощи?'],
+                ['Фактическая себестоимость', 'Услуга, отделение, случай', 'Сколько ресурсов организация реально потребила при оказании помощи?']
+            ];
+            document.getElementById('tbl-s2-costing').innerHTML = s2Costing.map(r => `
+                <tr class="hover:bg-slate-900/60">
+                    <td class="px-4 py-2.5 font-bold text-white">${r[0]}</td>
+                    <td class="px-4 py-2.5 font-mono-num text-sky-300">${r[1]}</td>
+                    <td class="px-4 py-2.5">${r[2]}</td>
+                </tr>`).join('');
+
+            // Section 3 table & tasks
+            const s3Oop = [
+                ['OOP (Прямые платежи)', 'Платёж пациента в момент получения услуги или лекарства без последующего возмещения.', 'Высокий OOP сигнализирует о неполном пакете, дефиците лекарств или слабых закупках.'],
+                ['Обедняющие OOP', 'Расходы, которые толкают человека за черту бедности или ещё сильнее обедняют бедного.', 'Требуются нулевая сооплата и адресная публичная субсидия для уязвимых групп.'],
+                ['Крупные OOP (>40%)', 'Прямые расходы превышают 40% дискреционного бюджета домохозяйства.', 'Даже небедные семьи уязвимы перед дорогостоящей стационарной помощью и лекарствами.'],
+                ['Отказ от помощи', 'Потребность существует, но услуга не получена из-за цены, расстояния или очередей.', 'Низкий OOP не доказывает финансовую защиту, если люди просто не доходят до врача.']
+            ];
+            document.getElementById('tbl-s3-oop').innerHTML = s3Oop.map(r => `
+                <tr class="hover:bg-slate-900/60">
+                    <td class="px-4 py-2.5 font-bold text-rose-300">${r[0]}</td>
+                    <td class="px-4 py-2.5">${r[1]}</td>
+                    <td class="px-4 py-2.5">${r[2]}</td>
+                </tr>`).join('');
+
+            const s3Tasks = [
+                'Не переносить недофинансированные затраты на пациента через неформальные платежи и покупку расходников.',
+                'Контролировать stock-out: страховка не защищает пациента, если лекарства нет в больнице и его покупают в аптеке.',
+                'Измерять не только OOP, но и отказ от помощи, ожидание, отменённые процедуры и неполученные лекарства.',
+                'Внедрять клинические протоколы, формуляры генериков/биосимиляров и рациональные закупки без потери качества.',
+                'Отделять финансовую доступность от «бесплатности»: нулевой ценник не даёт доступа при очередях и дефиците мощности.'
+            ];
+            document.getElementById('list-s3-tasks').innerHTML = s3Tasks.map((t, idx) => `
+                <div class="bg-slate-950 p-3 rounded-lg border border-slate-800 flex items-start gap-2.5">
+                    <span class="w-5 h-5 rounded-md bg-emerald-500/20 text-emerald-300 font-bold flex items-center justify-center shrink-0">${idx+1}</span>
+                    <span>${t}</span>
+                </div>`).join('');
+
+            // Section 4 cards & tables
+            const s4Types = [
+                ['Техническая', 'Можно ли получить тот же результат с меньшими ресурсами или больший результат с теми же?', 'Затраты на случай с поправкой на case-mix; загрузка операционной.', 'text-sky-400'],
+                ['Аллокативная', 'Правильно ли распределены ресурсы между услугами и группами пациентов?', 'Перенос бюджета из низкоценных процедур в более cost-effective программы.', 'text-emerald-400'],
+                ['Эффективность масштаба', 'Соответствует ли размер организации или отделения реальному объёму спроса?', 'Средняя себестоимость при разной загрузке; дублирование оборудования.', 'text-amber-400'],
+                ['Динамическая', 'Способна ли организация инвестировать в технологии и процессы для будущего результата?', 'Возврат на цифровизацию, профилактику, безопасность и обучение.', 'text-purple-400']
+            ];
+            document.getElementById('grid-s4-types').innerHTML = s4Types.map(t => `
+                <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4 flex flex-col justify-between space-y-2">
+                    <div>
+                        <div class="font-extrabold text-sm ${t[3]}">${t[0]}</div>
+                        <p class="text-xs text-slate-200 mt-1.5 leading-relaxed">${t[1]}</p>
+                    </div>
+                    <div class="text-[11px] text-slate-400 pt-2 border-t border-slate-800"><strong>Пример:</strong> ${t[2]}</div>
+                </div>`).join('');
+
+            const s4Bia = [
+                ['Cost-effectiveness', 'Стоит ли дополнительный эффект дополнительных затрат?', 'Экономически эффективная программа может оказаться слишком дорогой для бюджета.'],
+                ['Budget impact', 'Как изменятся денежные расходы бюджета по годам?', 'Малый бюджетный эффект не означает высокую клиническую ценность.'],
+                ['Affordability', 'Можно ли профинансировать программу без разрушения других обязательств?', 'Доступность зависит от финансового конверта, а не только от величины ICER.'],
+                ['Feasibility', 'Есть ли персонал, мощность, данные, закупки и логистика?', 'Выделенные деньги без операционной способности не превращаются в лечение.'],
+                ['Equity & protection', 'Кто получает результат и кто несёт финансовый риск?', 'Средний ICER может скрывать ухудшение положения бедных и уязвимых групп.']
+            ];
+            document.getElementById('tbl-s4-bia').innerHTML = s4Bia.map(r => `
+                <tr class="hover:bg-slate-900/60">
+                    <td class="px-4 py-2.5 font-bold text-sky-300">${r[0]}</td>
+                    <td class="px-4 py-2.5">${r[1]}</td>
+                    <td class="px-4 py-2.5 text-amber-200">${r[2]}</td>
+                </tr>`).join('');
+
+            const s4Org = [
+                ['Затраты', 'Себестоимость случая; стоимость койко-дня; лекарства на случай; админ. расходы.', 'Сравнивать только после корректировки на тяжесть (case-mix) и качество.'],
+                ['Мощность', 'Загрузка коек; занятость операционных; визиты на FTE; простой оборудования.', 'Предельная загрузка (95–100%) лишает клинику готовности к пикам спроса.'],
+                ['Процесс', 'Средняя длительность пребывания (ALOS); время цикла; отмены; повторные тесты.', 'Сокращение койко-дня безопасно только при контроле повторных госпитализаций.'],
+                ['Результат', 'Смертность и осложнения с поправкой на риск; PROMs; QALY; удовлетворённость.', 'Один показатель исхода не отражает всю клиническую ценность помощи.'],
+                ['Финансы', 'Операционная маржа; cash flow; DSO; days cash; долговая нагрузка; инвестиции.', 'Высокая маржа не заменяет индикаторы качества и доступности для населения.']
+            ];
+            document.getElementById('tbl-s4-org').innerHTML = s4Org.map(r => `
+                <tr class="hover:bg-slate-900/60">
+                    <td class="px-4 py-2.5 font-bold text-emerald-300">${r[0]}</td>
+                    <td class="px-4 py-2.5">${r[1]}</td>
+                    <td class="px-4 py-2.5 text-rose-300">${r[2]}</td>
+                </tr>`).join('');
+
+            // Section 5 cards & tables
+            const s5Rev = [
+                ['Концентрация плательщиков', 'Какая доля выручки зависит от одного крупнейшего фонда, бюджета или страховщика?'],
+                ['Тарифная адекватность', 'Покрывает ли тариф прямые, накладные, капитальные и нормативные затраты?'],
+                ['Волатильность объёма', 'Как меняется выручка при эпидемии, сезонности, конкуренции или спаде обращаемости?'],
+                ['Срок признания и оплаты', 'Через сколько дней оказанная и заактированная услуга становится живыми деньгами?'],
+                ['Риск отказа и удержаний', 'Какая доля счетов отклоняется при экспертизе качества или оплачивается частично?'],
+                ['Индексация тарифов', 'Соответствует ли рост тарифа инфляции зарплат, лекарств, энергии и сервиса?']
+            ];
+            document.getElementById('grid-s5-rev').innerHTML = s5Rev.map(r => `
+                <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3.5">
+                    <div class="font-bold text-xs text-sky-300">${r[0]}</div>
+                    <p class="text-xs text-slate-300 mt-1">${r[1]}</p>
+                </div>`).join('');
+
+            const s5Cost = [
+                ['Постоянные', 'Аренда, базовый штат, МИС, охрана, амортизация.', 'Не меняются пропорционально объёму внутри релевантного диапазона мощности.'],
+                ['Переменные', 'Лекарства, одноразовые расходники, реагенты, оплата за отдельную процедуру.', 'Изменяются приблизительно пропорционально объёму пролеченных случаев.'],
+                ['Смешанные', 'Электроэнергия, техобслуживание, стимулирующая часть ФОТ, транспорт.', 'Содержат постоянную базовую часть и переменную компоненту.'],
+                ['Ступенчатые', 'Дополнительная смена, новый аппарат, бригада, открытие отделения.', 'Скачкообразно возрастают при прохождении порога пропускной способности.'],
+                ['Неявные и общие', 'Управление, ИТ, стерилизация, инфраструктура, стоимость капитала.', 'Требуют экономически обоснованного распределения между отделениями.']
+            ];
+            document.getElementById('tbl-s5-cost').innerHTML = s5Cost.map(r => `
+                <tr class="hover:bg-slate-900/60">
+                    <td class="px-4 py-2.5 font-bold text-white">${r[0]}</td>
+                    <td class="px-4 py-2.5">${r[1]}</td>
+                    <td class="px-4 py-2.5 text-amber-200">${r[2]}</td>
+                </tr>`).join('');
+
+            const s5Prof = [
+                ['Operating margin', 'Операционный результат / Операционные доходы', 'Запас рентабельности от основной медицинской деятельности.'],
+                ['Total margin', 'Изменение чистых активов / Совокупные доходы', 'Итоговый результат с учётом грантов, субсидий и неоперационных статей.'],
+                ['Debt service coverage', 'Денежный поток для долга / Платежи по долгу', 'Способность организации вовремя платить проценты и тело кредита.'],
+                ['Capital renewal', 'Инвестиции в основные средства / Амортизация', 'Достаточность обновления активов; значение устойчиво ниже 1,0 сигнализирует о проедании базы.'],
+                ['Payer concentration', 'Выручка крупнейшего плательщика / Вся выручка', 'Уязвимость к одностороннему изменению договора, тарифа или задержке оплаты.']
+            ];
+            document.getElementById('tbl-s5-prof').innerHTML = s5Prof.map(r => `
+                <tr class="hover:bg-slate-900/60">
+                    <td class="px-4 py-2.5 font-bold text-rose-300">${r[0]}</td>
+                    <td class="px-4 py-2.5 font-mono-num text-slate-200">${r[1]}</td>
+                    <td class="px-4 py-2.5">${r[2]}</td>
+                </tr>`).join('');
+
+            // Section 6 table & policy
+            const s6Liq = [
+                ['Current ratio', 'Покрытие краткосрочных обязательств всеми оборотными активами.', 'Запасы и просроченная дебиторка могут быть неликвидными.'],
+                ['Quick ratio', 'Покрытие деньгами, краткосрочными вложениями и дебиторкой.', 'Высокий коэффициент не спасает, если страховщик платит через 90–120 дней.'],
+                ['Cash ratio', 'Немедленное покрытие живыми деньгами и эквивалентами.', 'Чрезмерно высокий уровень может означать недоинвестирование в развитие.'],
+                ['Days cash on hand', 'Сколько дней операционных денежных расходов покрывает резерв.', 'Норматив зависит от волатильности платежей и доступа к кредитной линии.'],
+                ['DSO (Receivable days)', 'Средний срок превращения начисленной выручки в живые деньги.', 'Среднее значение скрывает старые, спорные и безнадёжные счета.'],
+                ['Inventory days', 'На сколько дней потребления рассчитан запас медикаментов.', 'Слишком низкий запас грозит остановкой помощи; высокий замораживает кэш.']
+            ];
+            document.getElementById('tbl-s6-liq').innerHTML = s6Liq.map(r => `
+                <tr class="hover:bg-slate-900/60">
+                    <td class="px-4 py-2.5 font-bold text-sky-300">${r[0]}</td>
+                    <td class="px-4 py-2.5">${r[1]}</td>
+                    <td class="px-4 py-2.5 text-amber-200">${r[2]}</td>
+                </tr>`).join('');
+
+            const s6Policy = [
+                'Еженедельный скользящий прогноз денежных потоков (rolling cash-flow forecast) минимум на 13 недель по 3 сценариям.',
+                'Реестр дебиторской задолженности в разрезе плательщика, возраста долга, причины удержания и вероятности взыскания.',
+                'Жёсткое разделение операционного резерва, резерва на ЧС и средств капитальных проектов.',
+                'Договорные лимиты на сроки проверки счетов и претензионная работа с отказами до закрытия отчётного периода.',
+                'Использование кредитной линии только как буфера кассовых разрывов, а не для покрытия структурного дефицита.',
+                'Управление запасами критических медикаментов по клиническому риску остановки помощи, а не только по цене хранения.'
+            ];
+            document.getElementById('grid-s6-policy').innerHTML = s6Policy.map((p, idx) => `
+                <div class="bg-slate-950 p-3 rounded-lg border border-slate-800 flex items-start gap-2">
+                    <span class="text-emerald-400 font-bold">${idx+1}.</span>
+                    <span>${p}</span>
+                </div>`).join('');
+
+            // Section 7 limits
+            const s7Limits = [
+                'Средний тариф скрывает различия в тяжести случаев (case-mix), осложнениях, отменах и условиях плательщиков.',
+                'Переменные затраты не всегда линейны: оптовые скидки, сверхурочные переработки и дефицит кадров ломают прямую.',
+                'Постоянные затраты становятся ступенчатыми при достижении порога пропускной способности коек или смен.',
+                'Объём услуг нельзя наращивать за счёт клинически ненужных назначений; CVP не заменяет оценку качества.',
+                'Бухгалтерская точка безубыточности ничего не говорит о сроках поступления живых денег на счёт.',
+                'Регулируемый тариф может быть ниже полной экономической стоимости — дефицит требует явной субсидии.'
+            ];
+            document.getElementById('grid-s7-limits').innerHTML = s7Limits.map((l, idx) => `
+                <div class="bg-slate-950 p-3 rounded-lg border border-slate-800 flex items-start gap-2">
+                    <span class="text-rose-400 font-bold">${idx+1}.</span>
+                    <span>${l}</span>
+                </div>`).join('');
+
+            // Section 8 case table
+            const s8Case = [
+                ['Current ratio = (35 + 10 + 120 + 25) / 110', '1,73', 'Формально приемлемое покрытие обязательств, создающее иллюзию безопасности.'],
+                ['Quick ratio = (35 + 10 + 120) / 110', '1,50', 'Критически зависит от реальной скорости погашения дебиторской задолженности.'],
+                ['Cash ratio = (35 + 10) / 110', '0,41', 'Немедленного денежного покрытия недостаточно для текущих обязательств.'],
+                ['DSO = 120 / (420 / 365)', '≈ 104 дня', 'Плательщик фактически кредитуется за счёт оборотного капитала медцентра.'],
+                ['Days cash = 45 / (280 / 365)', '≈ 59 дней', 'Денежный резерв почти вдвое короче среднего цикла ожидания оплаты (104 дн.).'],
+                ['CVP Margin of Safety', '28,6%', 'Операционный объём устойчив, но тарифный и кассовый риски остаются высокими.']
+            ];
+            document.getElementById('tbl-s8-case').innerHTML = s8Case.map(r => `
+                <tr class="hover:bg-slate-900/60">
+                    <td class="px-4 py-2.5 font-mono-num text-slate-200">${r[0]}</td>
+                    <td class="px-4 py-2.5 font-mono-num font-extrabold text-amber-300">${r[1]}</td>
+                    <td class="px-4 py-2.5">${r[2]}</td>
+                </tr>`).join('');
+
+            // Section 9 crisis table
+            const s9Crisis = [
+                ['Сокращение бюджета или тарифа', 'Уведомление плательщика; снижение coverage ratio; рост отказов по счетам.', 'Стресс-тест CVP и cash flow; приоритизация услуг по ценности; переговоры о пересмотре обязательств.'],
+                ['Инфляция лекарств и зарплат', 'Снижение CMu; рост закупочных цен; отток персонала и вакансии.', 'Пересмотр формуляров и контрактов; переход на генерики; индексация тарифа без скрытого снижения качества.'],
+                ['Падение объёма пациентов', 'Снижение загрузки и маржи; рост постоянных затрат на единицу.', 'Гибкое управление мощностью; сохранение ключевых врачей; оптимизация ступенчатых затрат.'],
+                ['Задержка платежей пула/ФСМС', 'Рост DSO и кредиторской задолженности; быстрое таяние резерва.', '13-недельный cash forecast; лимиты закупок; резервная кредитная линия; претензионная работа.'],
+                ['Рост клинической нагрузки', 'Очереди, переработки, дефицит критических запасов.', 'Отдельное кризисное финансирование; управление потоком пациентов; защита неснижаемых запасов.']
+            ];
+            document.getElementById('tbl-s9-crisis').innerHTML = s9Crisis.map(r => `
+                <tr class="hover:bg-slate-900/60">
+                    <td class="px-4 py-2.5 font-bold text-amber-300">${r[0]}</td>
+                    <td class="px-4 py-2.5">${r[1]}</td>
+                    <td class="px-4 py-2.5 text-emerald-200">${r[2]}</td>
+                </tr>`).join('');
+
+            // Section 10 dashboard & conclusions
+            const s10Dash = [
+                ['Финансовая защита', 'OOP; доля пациентов, отказавшихся от помощи; stock-out; доля самостоятельной покупки лекарств.', 'Месяц / Квартал'],
+                ['Экономическая эффективность', 'Себестоимость случая с поправкой на риск; клинические исходы; повторные госпитализации; QALY.', 'Квартал / Год'],
+                ['Операционная модель', 'Объём помощи; загрузка коек/операционных; длительность пребывания; производительность; отмены.', 'Неделя / Месяц'],
+                ['Прибыльность', 'Выручка; CMu; operating margin; маржа по клиническим линиям (service-line); capital renewal.', 'Месяц'],
+                ['Ликвидность', 'Cash balance; 13-week cash forecast; DSO; возраст дебиторки; days cash; текущие долги.', 'День / Неделя'],
+                ['Долгосрочная устойчивость', 'Концентрация плательщиков; стресс-сценарии тарифа и объёма; резервы; долг; износ активов.', 'Квартал']
+            ];
+            document.getElementById('tbl-s10-dash').innerHTML = s10Dash.map(r => `
+                <tr class="hover:bg-slate-900/60">
+                    <td class="px-4 py-2.5 font-bold text-emerald-300">${r[0]}</td>
+                    <td class="px-4 py-2.5">${r[1]}</td>
+                    <td class="px-4 py-2.5 font-mono-num text-sky-300">${r[2]}</td>
+                </tr>`).join('');
+
+            const conclusions = [
+                'Финансовая устойчивость системы и организации неразрывны: дефицит пула передаётся поставщику, а кассовый разрыв клиники бьёт по пациенту и качеству.',
+                'Предоплата и объединение рисков — фундамент финансовой защиты; прямые платежи (OOP) наиболее разрушительны для бедных и при покупке лекарств.',
+                'Cost-effectiveness оценивает ценность относительно альтернативы, но управленческое решение требует учёта budget impact, affordability, feasibility и equity.',
+                'Прибыльность, ликвидность и экономическая эффективность измеряют разные свойства: положительная бухгалтерская маржа не гарантирует платёжеспособность.',
+                'CVP даёт ясную модель безубыточности, но в медицине обязан учитывать service mix, ступенчатые затраты, case-mix, мощность коек и качество.',
+                'Главный интегрированный риск healthcare-организации — сочетание регулируемого тарифа, высокой доли постоянных затрат, концентрации плательщика и длинного цикла оплаты.'
+            ];
+            document.getElementById('grid-conclusions').innerHTML = conclusions.map((c, idx) => `
+                <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800 flex items-start gap-2.5">
+                    <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold flex items-center justify-center shrink-0">${idx+1}</span>
+                    <span class="leading-relaxed">${c}</span>
+                </div>`).join('');
+        }
+
+        function renderNav() {
+            const container = document.getElementById('navContainer');
+            const items = navItems[currentLang];
+            container.innerHTML = items.map(item => `
+                <button onclick="selectSection('${item.id}')" id="nav-${item.id}"
+                    class="nav-pill ${activeSection === item.id ? 'active' : 'bg-slate-900 text-slate-300 hover:text-white border-slate-700'} px-3 py-1.5 text-xs font-semibold rounded-lg border">
+                    ${item.label}
+                </button>`).join('');
+        }
+
+        function selectSection(id) {
+            activeSection = id;
+            renderNav();
+            const sections = document.querySelectorAll('.lecture-section');
+            sections.forEach(sec => {
+                if (id === 'all' || sec.id === id) {
+                    sec.classList.remove('hidden');
+                } else {
+                    sec.classList.add('hidden');
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function setLang(lang) {
+            currentLang = lang;
+            document.getElementById('langRuBtn').className = lang === 'ru'
+                ? 'px-3 py-1.5 text-xs font-extrabold rounded-lg bg-emerald-600 text-white transition'
+                : 'px-3 py-1.5 text-xs font-extrabold rounded-lg text-slate-400 hover:text-white transition';
+            document.getElementById('langEnBtn').className = lang === 'en'
+                ? 'px-3 py-1.5 text-xs font-extrabold rounded-lg bg-emerald-600 text-white transition'
+                : 'px-3 py-1.5 text-xs font-extrabold rounded-lg text-slate-400 hover:text-white transition';
+
+            const dict = i18nStatic[lang];
+            Object.keys(dict).forEach(key => {
+                const el = document.getElementById(key) || document.querySelector(`[data-i18n="${key}"]`);
+                if (el) el.textContent = dict[key];
+            });
+            renderNav();
+        }
+
+        function switchS4Sub(idx) {
+            document.getElementById('s4SubBtn1').classList.toggle('active', idx === 1);
+            document.getElementById('s4SubBtn1').classList.toggle('text-slate-400', idx !== 1);
+            document.getElementById('s4SubBtn2').classList.toggle('active', idx === 2);
+            document.getElementById('s4SubBtn2').classList.toggle('text-slate-400', idx !== 2);
+            document.getElementById('s4Sub1').classList.toggle('hidden', idx !== 1);
+            document.getElementById('s4Sub2').classList.toggle('hidden', idx !== 2);
+        }
+
+        // ==================== ГРАФИК РИСУНКА 3: ЛЕКАРСТВА В OOP ====================
+        function updateMedChart() {
+            const cover = parseFloat(document.getElementById('medCoverSlider').value);
+            const stock = parseFloat(document.getElementById('stockoutSlider').value);
+            document.getElementById('medCoverVal').textContent = `-${cover}%`;
+            document.getElementById('stockoutVal').textContent = `-${stock}%`;
+
+            const factor = Math.max(0.35, 1 - (cover * 0.006 + stock * 0.005));
+            const baseVals = [56.3, 60.3, 55.4, 56.3, 59.6];
+            const newVals = baseVals.map(v => +(v * factor).toFixed(1));
+
+            document.getElementById('medBottomQuintileOut').textContent = `${newVals[1]}%`;
+            document.getElementById('medBottomQuintileOut').className = `font-mono-num text-base font-extrabold ${newVals[1] < 50 ? 'text-emerald-400' : 'text-rose-400'}`;
+
+            if (medOopChart) {
+                medOopChart.data.datasets[0].data = newVals;
+                medOopChart.update('none');
+                return;
+            }
+
+            const ctx = document.getElementById('medOopChart').getContext('2d');
+            medOopChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Все плательщики', 'Нижний квинтиль', 'Верхний квинтиль', 'С фин. трудностями', 'С обедняющими OOP'],
+                    datasets: [{
+                        label: 'Доля лекарств в OOP (%)',
+                        data: newVals,
+                        backgroundColor: ['#3b82f6', '#dc2626', '#16a34a', '#f97316', '#b45309'],
+                        borderRadius: 6,
+                        barPercentage: 0.58
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    animation: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: { label: (c) => `Доля лекарств в OOP: ${c.parsed.y}%` }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 70,
+                            grid: { color: '#e2e8f0' },
+                            title: { display: true, text: 'Лекарства в расходах OOP, %', color: '#334155', font: { size: 11, weight: 'bold' } }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: '#1e293b', font: { size: 11, weight: '600' } }
+                        }
+                    }
+                },
+                plugins: [{
+                    id: 'fiftyLine',
+                    afterDatasetsDraw(chart) {
+                        const { ctx, chartArea, scales: { y } } = chart;
+                        const y50 = y.getPixelForValue(50);
+                        ctx.save();
+                        ctx.beginPath();
+                        ctx.strokeStyle = '#475569';
+                        ctx.lineWidth = 1.5;
+                        ctx.setLineDash([5, 5]);
+                        ctx.moveTo(chartArea.left, y50);
+                        ctx.lineTo(chartArea.right, y50);
+                        ctx.stroke();
+                        ctx.restore();
+                    }
+                }]
+            });
+        }
+
+        // ==================== ГРАФИК РИСУНКА 4: ПЛОСКОСТЬ ЭКОНОМИЧЕСКОЙ ЭФФЕКТИВНОСТИ ====================
+        function updateCePlane() {
+            const dE = parseFloat(document.getElementById('deSlider').value);
+            const dC = parseFloat(document.getElementById('dcSlider').value);
+            const lambda = parseFloat(document.getElementById('lambdaSlider').value);
+
+            document.getElementById('deVal').textContent = `${dE >= 0 ? '+' : ''}${dE.toFixed(2)} QALY`;
+            document.getElementById('dcVal').textContent = `${dC >= 0 ? '+' : ''}${dC.toFixed(2)} млн ₸`;
+            document.getElementById('lambdaVal').textContent = `${lambda.toFixed(2)} млн ₸`;
+
+            const nmb = lambda * dE - dC;
+            const icer = Math.abs(dE) > 0.001 ? dC / dE : Infinity;
+
+            document.getElementById('icerOut').textContent = isFinite(icer)
+                ? `${icer.toFixed(2)} млн ₸ / QALY`
+                : '∞ (ΔE = 0)';
+            document.getElementById('nmbOut').textContent = `${nmb >= 0 ? '+' : ''}${nmb.toFixed(2)} млн ₸ (${nmb >= 0 ? 'NMB ≥ 0' : 'NMB < 0'})`;
+            document.getElementById('nmbOut').className = `font-mono-num font-extrabold ${nmb >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+
+            const verdictEl = document.getElementById('quadrantVerdictText');
+            const boxEl = document.getElementById('ceVerdictBox');
+            if (dE > 0 && dC <= 0) {
+                verdictEl.textContent = 'ЮВ квадрант: Доминирует новая альтернатива (эффект выше, затраты ниже) → безусловно принимать.';
+                verdictEl.className = 'text-[11px] font-semibold text-emerald-300 pt-1 border-t border-slate-800';
+                boxEl.className = 'bg-slate-950 border border-emerald-500/50 rounded-xl p-3 space-y-1.5';
+            } else if (dE <= 0 && dC > 0) {
+                verdictEl.textContent = 'СЗ квадрант: Доминирует текущая практика (эффект ниже, затраты выше) → отклонить.';
+                verdictEl.className = 'text-[11px] font-semibold text-rose-300 pt-1 border-t border-slate-800';
+                boxEl.className = 'bg-slate-950 border border-rose-500/50 rounded-xl p-3 space-y-1.5';
+            } else if (dE > 0 && dC > 0) {
+                if (icer <= lambda) {
+                    verdictEl.textContent = `СВ квадрант (Компромисс): ICER (${icer.toFixed(2)}) ≤ порога λ (${lambda.toFixed(2)}) → экономически эффективно.`;
+                    verdictEl.className = 'text-[11px] font-semibold text-emerald-300 pt-1 border-t border-slate-800';
+                    boxEl.className = 'bg-slate-950 border border-emerald-500/40 rounded-xl p-3 space-y-1.5';
+                } else {
+                    verdictEl.textContent = `СВ квадрант (Компромисс): ICER (${icer.toFixed(2)}) > порога λ (${lambda.toFixed(2)}) → вытесняет больше ценности, чем создаёт.`;
+                    verdictEl.className = 'text-[11px] font-semibold text-amber-300 pt-1 border-t border-slate-800';
+                    boxEl.className = 'bg-slate-950 border border-amber-500/40 rounded-xl p-3 space-y-1.5';
+                }
+            } else {
+                verdictEl.textContent = 'ЮЗ квадрант (Компромисс): меньше затрат, но ниже клинический эффект — требует этической и бюджетной оценки.';
+                verdictEl.className = 'text-[11px] font-semibold text-sky-300 pt-1 border-t border-slate-800';
+                boxEl.className = 'bg-slate-950 border border-sky-500/40 rounded-xl p-3 space-y-1.5';
+            }
+
+            const thresholdLine = [
+                { x: -1, y: -1 * lambda },
+                { x: 0, y: 0 },
+                { x: 1, y: 1 * lambda }
+            ];
+
+            if (cePlaneChart) {
+                cePlaneChart.data.datasets[0].data = [{ x: dE, y: dC }];
+                cePlaneChart.data.datasets[1].data = thresholdLine;
+                cePlaneChart.update('none');
+                return;
+            }
+
+            const ctx = document.getElementById('cePlaneChart').getContext('2d');
+            cePlaneChart = new Chart(ctx, {
+                type: 'scatter',
+                data: {
+                    datasets: [
+                        {
+                            label: 'Новая альтернатива (ΔE, ΔC)',
+                            data: [{ x: dE, y: dC }],
+                            backgroundColor: '#059669',
+                            borderColor: '#ffffff',
+                            borderWidth: 2.5,
+                            pointRadius: 9
+                        },
+                        {
+                            type: 'line',
+                            label: 'Порог эффективности λ',
+                            data: thresholdLine,
+                            borderColor: '#7c3aed',
+                            borderWidth: 2,
+                            borderDash: [6, 5],
+                            pointRadius: 0
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    animation: false,
+                    plugins: {
+                        legend: { position: 'top', labels: { color: '#1e293b', font: { size: 11, weight: '600' } } }
+                    },
+                    scales: {
+                        x: {
+                            min: -1, max: 1,
+                            grid: { color: (ctx) => ctx.tick.value === 0 ? '#0f172a' : '#e2e8f0', lineWidth: (ctx) => ctx.tick.value === 0 ? 2 : 1 },
+                            title: { display: true, text: 'Дополнительный эффект, ΔE (QALY)', color: '#1e293b', font: { size: 11, weight: 'bold' } }
+                        },
+                        y: {
+                            min: -1, max: 1,
+                            grid: { color: (ctx) => ctx.tick.value === 0 ? '#0f172a' : '#e2e8f0', lineWidth: (ctx) => ctx.tick.value === 0 ? 2 : 1 },
+                            title: { display: true, text: 'Дополнительные затраты, ΔC (млн ₸)', color: '#1e293b', font: { size: 11, weight: 'bold' } }
+                        }
+                    }
+                }
+            });
+        }
+
+        // ==================== РАЗДЕЛ 5: ДВА ГРАФИКА ЗАТРАТ ====================
+        function initCostCharts() {
+            const xVals = [0, 500, 1000, 1500, 2000, 2500, 3000];
+            costClassicChart = new Chart(document.getElementById('costClassicChart').getContext('2d'), {
+                type: 'line',
+                data: {
+                    labels: xVals,
+                    datasets: [
+                        { label: 'Совокупные затраты (TC)', data: xVals.map(q => 20 + q * 0.01), borderColor: '#dc2626', borderWidth: 2.5, pointRadius: 0 },
+                        { label: 'Постоянные затраты (F)', data: xVals.map(() => 20), borderColor: '#64748b', borderDash: [5, 5], borderWidth: 2, pointRadius: 0 }
+                    ]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false, animation: false,
+                    plugins: { legend: { labels: { font: { size: 10.5 } } } },
+                    scales: {
+                        y: { beginAtZero: true, max: 75, title: { display: true, text: 'млн ₸', font: { size: 10 } } },
+                        x: { title: { display: true, text: 'Объём услуг (Q)', font: { size: 10 } } }
+                    }
+                }
+            });
+
+            // Ступенчатые постоянные + перегрузка мощности
+            const medF = [20, 20, 20, 32, 32, 44, 44];
+            const medTC = xVals.map((q, idx) => medF[idx] + q * 0.01 + (q > 2400 ? (q - 2400) * 0.012 : 0));
+            costMedChart = new Chart(document.getElementById('costMedChart').getContext('2d'), {
+                type: 'line',
+                data: {
+                    labels: xVals,
+                    datasets: [
+                        { label: 'Реальные затраты МО (TC)', data: medTC, borderColor: '#dc2626', borderWidth: 2.5, pointRadius: 2 },
+                        { label: 'Ступенчатые постоянные (F)', data: medF, borderColor: '#d97706', stepped: true, borderWidth: 2, pointRadius: 0 }
+                    ]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false, animation: false,
+                    plugins: { legend: { labels: { font: { size: 10.5 } } } },
+                    scales: {
+                        y: { beginAtZero: true, max: 75, title: { display: true, text: 'млн ₸', font: { size: 10 } } },
+                        x: { title: { display: true, text: 'Объём (пороги смен 1000 / 2000 сл.)', font: { size: 10 } } }
+                    }
+                }
+            });
+        }
+
+        // ==================== РАЗДЕЛ 6: ПРИБЫЛЬ НЕ ГАРАНТИРУЕТ ДЕНЬГИ (РИСУНОК 5) ====================
+        function updateLiqChart() {
+            const dso = parseFloat(document.getElementById('liqDsoSlider').value);
+            document.getElementById('liqDsoVal').textContent = `${dso} дней`;
+
+            // Годовая выручка 420 млн -> 1.1507 млн/день; базовый резерв 45 млн при 30 днях
+            const extraDays = Math.max(0, dso - 30);
+            const extraAr = (420 / 365) * extraDays;
+            const reserve = 45 - extraAr;
+
+            document.getElementById('extraArOut').textContent = `+${extraAr.toFixed(1)} млн ₸`;
+            document.getElementById('liqReserveOut').textContent = `${reserve >= 0 ? '+' : ''}${reserve.toFixed(1)} млн ₸ ${reserve < 0 ? '(Кассовый разрыв)' : ''}`;
+            document.getElementById('liqReserveOut').className = `font-mono-num font-extrabold ${reserve >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+
+            const daysAxis = [15, 30, 45, 60, 75, 90, 105, 120];
+            const resCurve = daysAxis.map(d => +(45 - (420 / 365) * Math.max(0, d - 30)).toFixed(1));
+
+            if (liqReserveChart) {
+                liqReserveChart.data.datasets[1].data = [{ x: dso, y: +reserve.toFixed(1) }];
+                liqReserveChart.update('none');
+                return;
+            }
+
+            const ctx = document.getElementById('liqReserveChart').getContext('2d');
+            liqReserveChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    datasets: [
+                        {
+                            label: 'Денежный резерв (млн ₸)',
+                            data: daysAxis.map((d, i) => ({ x: d, y: resCurve[i] })),
+                            borderColor: '#b91c1c',
+                            backgroundColor: 'rgba(220, 38, 38, 0.12)',
+                            fill: { target: { value: 0 }, below: 'rgba(220, 38, 38, 0.18)', above: 'rgba(16, 185, 129, 0.08)' },
+                            borderWidth: 3,
+                            pointRadius: 4
+                        },
+                        {
+                            type: 'scatter',
+                            label: 'Текущий сценарий DSO',
+                            data: [{ x: dso, y: +reserve.toFixed(1) }],
+                            backgroundColor: '#2563eb',
+                            borderColor: '#ffffff',
+                            borderWidth: 2,
+                            pointRadius: 8
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false, animation: false,
+                    scales: {
+                        x: { type: 'linear', min: 15, max: 120, title: { display: true, text: 'Средний срок оплаты страховщиком, дней', font: { size: 11, weight: 'bold' } } },
+                        y: {
+                            grid: { color: (c) => c.tick.value === 0 ? '#0f172a' : '#e2e8f0', lineWidth: (c) => c.tick.value === 0 ? 2 : 1 },
+                            title: { display: true, text: 'Доступный денежный резерв, млн ₸', font: { size: 11, weight: 'bold' } }
+                        }
+                    }
+                }
+            });
+        }
+
+        // ==================== РАЗДЕЛ 7: ГРАФИКИ CVP И СТРЕСС-ТЕСТА ====================
+        function initSection7Charts() {
+            const qGrid = [0, 5000, 10000, 15000, 20000, 25000, 30000, 35000, 40000];
+            ambCvpChart = new Chart(document.getElementById('ambCvpChart').getContext('2d'), {
+                type: 'line',
+                data: {
+                    labels: qGrid.map(v => v.toLocaleString('ru-RU')),
+                    datasets: [
+                        { label: 'Выручка (TR)', data: qGrid.map(q => (q * 15000) / 1e6), borderColor: '#2563eb', borderWidth: 3, pointRadius: 0 },
+                        { label: 'Совокупные затраты (TC)', data: qGrid.map(q => 180 + (q * 6000) / 1e6), borderColor: '#dc2626', borderWidth: 3, pointRadius: 0 }
+                    ]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false, animation: false,
+                    scales: {
+                        y: { beginAtZero: true, title: { display: true, text: 'млн ₸', font: { size: 10.5 } } },
+                        x: { title: { display: true, text: 'Объём, визитов в год (BEP = 20 000)', font: { size: 10.5 } } }
+                    }
+                }
+            });
+
+            stressTestChart = new Chart(document.getElementById('stressTestChart').getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels: ['База', 'Тариф −10%', 'Объём −15%', 'Перем. +20%', 'Тариф −10% и Объём −15%'],
+                    datasets: [{
+                        label: 'Операционный результат (млн ₸)',
+                        data: [72.0, 30.0, 34.2, 38.4, -1.5],
+                        backgroundColor: ['#15803d', '#16a34a', '#16a34a', '#16a34a', '#dc2626'],
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false, animation: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: {
+                            grid: { color: (c) => c.tick.value === 0 ? '#0f172a' : '#e2e8f0', lineWidth: (c) => c.tick.value === 0 ? 2 : 1 },
+                            title: { display: true, text: 'Операционный результат, млн ₸', font: { size: 10.5 } }
+                        },
+                        x: { ticks: { font: { size: 10, weight: '600' } } }
+                    }
+                }
+            });
+        }
+
+        function updateMultiCvp() {
+            const highShare = parseFloat(document.getElementById('mixSlider').value) / 100;
+            const lowShare = 1 - highShare;
+            document.getElementById('mixHighVal').textContent = `${Math.round(highShare * 100)}%`;
+            document.getElementById('mixLowVal').textContent = `${Math.round(lowShare * 100)}%`;
+
+            const weightedCmu = highShare * 18000 + lowShare * 5000;
+            const qBe = Math.ceil(180_000_000 / weightedCmu);
+            const profitMln = (28000 * weightedCmu - 180_000_000) / 1_000_000;
+
+            document.getElementById('weightedCmuOut').textContent = `${Math.round(weightedCmu).toLocaleString('ru-RU')} ₸`;
+            document.getElementById('multiQbeOut').textContent = `${qBe.toLocaleString('ru-RU')} сл.`;
+            document.getElementById('multiProfitOut').textContent = `${profitMln >= 0 ? '+' : ''}${profitMln.toFixed(1)} млн ₸`;
+            document.getElementById('multiProfitOut').className = `font-mono-num text-base sm:text-lg font-extrabold mt-0.5 ${profitMln >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+        }
+
+        window.onload = function() {
+            renderNav();
+            populateTables();
+            updateMedChart();
+            updateCePlane();
+            initCostCharts();
+            updateLiqChart();
+            initSection7Charts();
+            updateMultiCvp();
+        };
+    </script>
+</body>
+</html>

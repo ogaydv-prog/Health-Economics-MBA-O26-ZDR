@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Экономика стационара РК: Финансирование и расходы больниц г. Алматы | AlmaU</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-canvas: #12151c;
+            --bg-panel: #191e28;
+            --bg-card: #1f2532;
+            --border-slate: #2e3646;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-canvas);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(14, 165, 233, 0.05) 0%, transparent 45%),
+                radial-gradient(circle at 85% 85%, rgba(16, 185, 129, 0.05) 0%, transparent 45%);
+        }
+
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .neon-panel {
+            background: linear-gradient(165deg, #1b202b 0%, #151922 100%);
+            border: 1px solid var(--border-slate);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+
+        .neon-card {
+            background: linear-gradient(180deg, #212734 0%, #1a1f2a 100%);
+            border: 1px solid #30394b;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .neon-card:hover {
+            border-color: #495772;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), 0 0 12px rgba(148, 163, 184, 0.08);
+        }
+
+        .tuner-housing {
+            background: #0e1117;
+            border: 1px solid #2a3241;
+            border-radius: 8px;
+            padding: 7px 10px;
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.85), 0 1px 0 rgba(255, 255, 255, 0.04);
+            position: relative;
+        }
+
+        .tuner-scale-ticks {
+            display: flex;
+            justify-content: space-between;
+            padding: 0 4px 3px 4px;
+            opacity: 0.45;
+            pointer-events: none;
+        }
+
+        .tuner-scale-ticks span {
+            width: 1px;
+            height: 4px;
+            background: #94a3b8;
+            display: inline-block;
+        }
+
+        .tuner-scale-ticks span.major {
+            height: 6px;
+            background: #cbd5e1;
+        }
+
+        .tuner-track-wrapper {
+            position: relative;
+            height: 18px;
+            display: flex;
+            align-items: center;
+        }
+
+        .tuner-groove {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: #171c26;
+            border-radius: 999px;
+            border: 1px solid #262e3d;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.9);
+            overflow: hidden;
+        }
+
+        .tuner-fill {
+            height: 100%;
+            border-radius: 999px;
+            transition: width 0.06s linear;
+        }
+
+        input[type="range"].radio-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 18px;
+            background: transparent;
+            position: relative;
+            z-index: 5;
+            cursor: pointer;
+            margin: 0;
+        }
+
+        input[type="range"].radio-slider:focus {
+            outline: none;
+        }
+
+        input[type="range"].radio-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 18px;
+            border-radius: 4px;
+            background: linear-gradient(180deg, #f8fafc 0%, #cbd5e1 48%, #94a3b8 52%, #e2e8f0 100%);
+            border: 1.5px solid #0f172a;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.85), 0 0 8px var(--knob-glow, rgba(56, 189, 248, 0.6));
+            cursor: grab;
+            transition: transform 0.1s ease;
+        }
+
+        input[type="range"].radio-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.12);
+        }
+
+        input[type="range"].radio-slider::-webkit-slider-thumb:active {
+            cursor: grabbing;
+            transform: scale(1.05);
+        }
+
+        input[type="range"].radio-slider::-moz-range-thumb {
+            width: 16px;
+            height: 18px;
+            border-radius: 4px;
+            background: linear-gradient(180deg, #f8fafc 0%, #cbd5e1 48%, #94a3b8 52%, #e2e8f0 100%);
+            border: 1.5px solid #0f172a;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.85), 0 0 8px var(--knob-glow, rgba(56, 189, 248, 0.6));
+            cursor: grab;
+        }
+
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #12151c;
+        }
+
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #2e3646;
+            border-radius: 3px;
+        }
+
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+
+        .sankey-ribbon {
+            transition: fill-opacity 0.2s ease, opacity 0.2s ease;
+            cursor: pointer;
+        }
+
+        .sankey-node-rect {
+            transition: filter 0.2s ease, opacity 0.2s ease;
+            cursor: pointer;
+        }
+
+        .sankey-node-rect:hover {
+            filter: brightness(1.18) drop-shadow(0 0 8px rgba(255, 255, 255, 0.22));
+        }
+
+        #floatingTooltip {
+            pointer-events: none;
+            transition: opacity 0.14s ease, transform 0.14s ease;
+            backdrop-filter: blur(12px);
+            background: rgba(18, 22, 31, 0.96);
+            border: 1px solid #3f4b61;
+            box-shadow: 0 16px 38px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.05);
+        }
+
+        #sliderPanel {
+            scrollbar-gutter: stable;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <!-- Верхняя панель управления -->
+    <header class="border-b border-[#2a3242] bg-[#151922]/95 sticky top-0 z-30 backdrop-blur-md">
+        <div class="max-w-[1680px] mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Заголовок -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500/20 to-sky-500/20 border border-emerald-400/35 flex items-center justify-center shadow-inner">
+                    <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-100">
+                            Экономика стационара РК: Финансирование и расходы больниц г. Алматы
+                        </h1>
+                        <span class="hidden md:inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-800 text-emerald-400 border border-slate-700">
+                            КГП на ПХВ • Отчётность 2025
+                        </span>
+                    </div>
+                    <p id="hospitalSubBanner" class="text-xs text-slate-400">
+                        КГП на ПХВ «Центральная городская клиническая больница» УОЗ г. Алматы • Отчёт за 12 месяцев 2025 года
+                    </p>
+                </div>
+            </div>
+
+            <!-- Вкладки 3 больниц + Сценарии + Сброс -->
+            <div class="flex flex-wrap items-center gap-2">
+                <!-- 3 вкладки реальных стационаров Алматы -->
+                <div class="inline-flex p-1 rounded-xl bg-[#0e1117] border border-[#2c3545]">
+                    <button id="tabCgkb" onclick="selectHospital('cgkb')"
+                        class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
+                        1. ЦГКБ (12 мес. 2025)
+                    </button>
+                    <button id="tabCdnmp" onclick="selectHospital('cdnmp')"
+                        class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all text-slate-400 hover:text-slate-200 border border-transparent">
+                        2. ЦДНМП (12 мес. 2025)
+                    </button>
+                    <button id="tabGbsnp" onclick="selectHospital('gbsnp')"
+                        class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all text-slate-400 hover:text-slate-200 border border-transparent">
+                        3. ГБСНП (6 мес. 2025)
+                    </button>
+                </div>
+
+                <!-- Сценарии стресс-теста -->
+                <div class="inline-flex p-1 rounded-xl bg-[#0e1117] border border-[#2c3545]">
+                    <button id="presetFact" onclick="applyScenario('fact')"
+                        class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-sky-500/20 text-sky-300 border border-sky-400/40">
+                        Факт отчёта
+                    </button>
+                    <button id="presetFot" onclick="applyScenario('fot')"
+                        class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-400 hover:text-slate-200 border border-transparent">
+                        ФОТ +15%
+                    </button>
+                    <button id="presetMed" onclick="applyScenario('med')"
+                        class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-400 hover:text-slate-200 border border-transparent">
+                        Медикаменты +20%
+                    </button>
+                    <button id="presetPaid" onclick="applyScenario('paid')"
+                        class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-400 hover:text-slate-200 border border-transparent">
+                        Платные +30%
+                    </button>
+                </div>
+
+                <!-- Кнопка сброса -->
+                <button onclick="applyScenario('fact')"
+                    class="px-3 py-1.5 rounded-xl bg-[#222836] hover:bg-[#2c3446] text-slate-200 border border-[#364156] text-xs font-semibold transition-all flex items-center gap-1.5 shadow-sm active:scale-95">
+                    <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                    </svg>
+                    <span>Сброс</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основное 2-колоночное рабочее поле -->
+    <main class="flex-1 max-w-[1680px] w-full mx-auto p-3 sm:p-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+        <!-- ЛЕВАЯ ПАНЕЛЬ: Слайдеры доходов и статей расходов -->
+        <aside id="sliderPanel" class="lg:col-span-4 xl:col-span-3 neon-panel rounded-2xl p-3.5 sm:p-4 flex flex-col gap-3.5 lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain custom-scroll">
+
+            <!-- Паспорт больницы из официального отчёта -->
+            <div class="rounded-xl bg-[#12161f] border border-[#2a3344] px-3 py-2 flex flex-col gap-1 text-[11px]">
+                <div class="flex items-center justify-between">
+                    <span class="text-slate-400">Отчётный период:</span>
+                    <span id="periodBadge" class="font-bold text-sky-400 mono">12 месяцев 2025 г.</span>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="text-slate-400">Мощность / штат:</span>
+                    <span id="capacityBadge" class="font-bold text-slate-200 mono">Многопрофильный стационар</span>
+                </div>
+            </div>
+
+            <!-- Группа 1: Источники финансирования (Доходы) -->
+            <div>
+                <div class="flex items-center justify-between mb-2">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#10b981]"></span>
+                        <h2 class="text-xs font-extrabold uppercase tracking-wider text-emerald-300">
+                            Источники доходов (млн ₸)
+                        </h2>
+                    </div>
+                    <span id="incomeTotalBadge" class="text-[11px] font-bold mono text-emerald-300 bg-emerald-500/10 border border-emerald-400/25 px-2 py-0.5 rounded-md">
+                        11 818.3 млн
+                    </span>
+                </div>
+                <div id="incomeSlidersContainer" class="flex flex-col gap-2"></div>
+            </div>
+
+            <div class="border-t border-[#2b3445]"></div>
+
+            <!-- Группа 2: Статьи расходов (Экономическая классификация) -->
+            <div>
+                <div class="flex items-center justify-between mb-2">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_8px_#fbbf24]"></span>
+                        <h2 class="text-xs font-extrabold uppercase tracking-wider text-amber-300">
+                            Статьи расходов (млн ₸)
+                        </h2>
+                    </div>
+                    <span id="expenseTotalBadge" class="text-[11px] font-bold mono text-amber-300 bg-amber-500/10 border border-amber-400/25 px-2 py-0.5 rounded-md">
+                        11 818.3 млн
+                    </span>
+                </div>
+                <div id="expenseSlidersContainer" class="flex flex-col gap-2"></div>
+            </div>
+        </aside>
+
+        <!-- ПРАВАЯ ПАНЕЛЬ: 4 KPI + 3-ступенчатая диаграмма Sankey + Источник PDF -->
+        <section id="resultsPanel" class="lg:col-span-8 xl:col-span-9 flex flex-col gap-4">
+
+            <!-- Верхняя полоса из 4 KPI-карточек -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+                <!-- KPI 1: Всего поступлений -->
+                <div class="neon-card rounded-2xl p-3.5">
+                    <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
+                        <span>Всего поступлений</span>
+                        <span id="kpiIncDelta" class="px-1.5 py-0.5 rounded bg-sky-500/10 text-sky-400 mono text-[10px] font-bold">0.0%</span>
+                    </div>
+                    <div id="kpiIncValue" class="text-xl sm:text-2xl font-extrabold text-white mono tracking-tight">11 818.28 млн ₸</div>
+                    <div id="kpiIncSub" class="text-[11px] text-slate-400 mt-1 mono">Факт отчёта: 11 818.28 млн ₸</div>
+                </div>
+
+                <!-- KPI 2: Всего расходов -->
+                <div class="neon-card rounded-2xl p-3.5">
+                    <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
+                        <span>Всего расходов</span>
+                        <span id="kpiExpDelta" class="px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-300 mono text-[10px] font-bold">0.0%</span>
+                    </div>
+                    <div id="kpiExpValue" class="text-xl sm:text-2xl font-extrabold text-slate-100 mono tracking-tight">11 818.28 млн ₸</div>
+                    <div id="kpiExpSub" class="text-[11px] text-slate-400 mt-1 mono">Факт отчёта: 11 818.28 млн ₸</div>
+                </div>
+
+                <!-- KPI 3: Финансовый результат (Профицит / Дефицит) -->
+                <div id="kpiBalCard" class="neon-card rounded-2xl p-3.5">
+                    <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
+                        <span>Сальдо бюджета (Дох − Расх)</span>
+                        <span id="kpiBalBadge" class="px-1.5 py-0.5 rounded mono text-[10px] font-bold bg-sky-500/15 text-sky-400">БАЛАНС</span>
+                    </div>
+                    <div id="kpiBalValue" class="text-xl sm:text-2xl font-extrabold mono tracking-tight text-sky-400">0.00 млн ₸</div>
+                    <div id="kpiBalSub" class="text-[11px] text-slate-400 mt-1 mono">Доля ФСМС в доходах: 87.2%</div>
+                </div>
+
+                <!-- KPI 4: Доля ФОТ и медикаментов -->
+                <div class="neon-card rounded-2xl p-3.5">
+                    <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
+                        <span>Защищённые статьи (ФОТ + Лекарства)</span>
+                        <span id="kpiProtectedBadge" class="px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 mono text-[10px] font-bold">ФОТ 39.8%</span>
+                    </div>
+                    <div id="kpiProtectedValue" class="text-xl sm:text-2xl font-extrabold text-emerald-400 mono tracking-tight">58.8% (6 949.5)</div>
+                    <div id="kpiProtectedSub" class="text-[11px] text-slate-400 mt-1 mono">Платные услуги: 12.5% доходов</div>
+                </div>
+            </div>
+
+            <!-- Карточка с Sankey-диаграммой -->
+            <div class="neon-panel rounded-2xl p-4 sm:p-5 flex flex-col">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-[#2a3344]">
+                    <div>
+                        <h3 id="sankeyMainHeading" class="text-sm sm:text-base font-bold text-slate-100">
+                            Движение финансовых потоков стационара: от источников финансирования до статей затрат
+                        </h3>
+                        <p class="text-xs text-slate-400">
+                            Наведите курсор на любой источник дохода, финансовый контур, статью расходов или поток для просмотра суммы в млн ₸ и доли в бюджете
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 text-[11px] text-slate-400">
+                        <span class="inline-flex items-center gap-1.5">
+                            <span class="w-2.5 h-2.5 rounded-sm bg-emerald-400"></span>
+                            <span>1. Источники доходов</span>
+                        </span>
+                        <span class="inline-flex items-center gap-1.5">
+                            <span class="w-2.5 h-2.5 rounded-sm bg-sky-400"></span>
+                            <span>2. Контуры бюджета КГП</span>
+                        </span>
+                        <span class="inline-flex items-center gap-1.5">
+                            <span class="w-2.5 h-2.5 rounded-sm bg-amber-400"></span>
+                            <span>3. Статьи расходов</span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Единый контейнер горизонтального скролла для заголовков и SVG -->
+                <div class="w-full overflow-x-auto custom-scroll pb-1">
+                    <div class="min-w-[820px]">
+                        <div class="grid grid-cols-3 text-[11px] font-extrabold uppercase tracking-wider text-slate-400 px-2 mb-1">
+                            <div id="colTitle1" class="text-left">Источники финансирования</div>
+                            <div id="colTitle2" class="text-center">Финансовые контуры стационара</div>
+                            <div id="colTitle3" class="text-right">Статьи расходов и сальдо</div>
+                        </div>
+                        <svg id="sankeySvg" class="w-full h-[610px] select-none" viewBox="0 0 1180 610" preserveAspectRatio="xMidYMid meet"></svg>
+                    </div>
+                </div>
+
+                <!-- Методология и точная ссылка на официальный PDF-отчёт -->
+                <div class="mt-3 pt-3 border-t border-[#2a3344] grid grid-cols-1 xl:grid-cols-12 gap-3 text-xs text-slate-300">
+                    <div class="xl:col-span-7 bg-[#12161f] border border-[#283244] rounded-xl p-3 space-y-1.5">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-bold border border-emerald-400/30 text-[10.5px]">
+                                БАЛАНС КГП НА ПХВ • МОДЕЛЬ ЭКОНОМИКИ СТАЦИОНАРА
+                            </span>
+                            <span class="mono text-[11px] text-sky-400">Доходы + Дефицит = Расходы + Профицит</span>
+                        </div>
+                        <p class="text-[11.5px] text-slate-300 leading-relaxed">
+                            <strong>1. Бухгалтерская точность:</strong> Все базовые значения взяты напрямую из официальных <em>Отчётов о доходах и расходах</em> соответствующих КГП на ПХВ Управления общественного здравоохранения г. Алматы за 2025 год без искусственного достраивания клинических отделений.
+                        </p>
+                        <p class="text-[11.5px] text-slate-400 leading-relaxed">
+                            <strong>2. Экономический смысл стресс-теста:</strong> В системе оплаты по КЗГ (клинико-затратным группам) тариф ФСМС фиксирован на год. При росте ФОТ или удорожании медикаментов без пересмотра тарифа ФСМС у стационара возникает <strong>кассовый дефицит</strong> (кредиторская задолженность перед поставщиками), который можно компенсировать только за счёт платных услуг или трансферта местного бюджета.
+                        </p>
+                    </div>
+                    <div class="xl:col-span-5 bg-[#12161f] border border-[#283244] rounded-xl p-3 flex flex-col justify-between space-y-1.5">
+                        <div class="text-[11px] font-bold text-slate-200 uppercase tracking-wider">
+                            Официальный документ-источник текущей вкладки
+                        </div>
+                        <div id="officialSourceBox" class="text-[11px] text-slate-400 space-y-1 leading-snug"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Всплывающая подсказка -->
+    <div id="floatingTooltip" class="fixed z-50 hidden max-w-sm rounded-xl p-3.5 text-xs text-slate-200">
+        <div class="flex items-center justify-between gap-2 mb-1.5 pb-1.5 border-b border-slate-700/80">
+            <div class="flex items-center gap-2">
+                <span id="ttColorDot" class="w-3 h-3 rounded-full shrink-0"></span>
+                <span id="ttTitle" class="font-bold text-sm text-white"></span>
+            </div>
+            <span id="ttRateBadge" class="mono font-bold px-2 py-0.5 rounded bg-slate-800 text-sky-300 border border-slate-700"></span>
+        </div>
+        <div id="ttMetrics" class="grid grid-cols-2 gap-2 my-2 bg-[#0e121a] p-2 rounded-lg border border-slate-800 mono text-[11px]"></div>
+        <p id="ttDesc" class="text-slate-300 leading-relaxed text-[11.5px]"></p>
+        <div id="ttLegal" class="mt-2 pt-1.5 border-t border-slate-800 text-[10.5px] text-slate-400 italic"></div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. ВЕРИФИЦИРОВАННЫЕ ДАННЫЕ ПО 3 БОЛЬНИЦАМ Г. АЛМАТЫ (ОТЧЁТЫ ЗА 2025 Г.)
+        // =========================================================================
+        const HOSPITALS = {
+            cgkb: {
+                id: 'cgkb',
+                shortTitle: 'ЦГКБ г. Алматы',
+                fullTitle: 'КГП на ПХВ «Центральная городская клиническая больница» УОЗ г. Алматы • Отчёт за 12 месяцев 2025 года',
+                periodLabel: '12 месяцев 2025 г. (факт)',
+                capacityLabel: 'Крупный многопрофильный стационар',
+                sourceHtml: `
+                    <p>• <strong>Документ:</strong> Отчёт о доходах и расходах КГП на ПХВ «ЦГКБ» за 12 месяцев 2025 года (официальный портал <code>almaty-cgkb.kz</code>).</p>
+                    <p>• <strong>Итого доходов:</strong> 11 818,28 млн ₸ (в т.ч. ФСМС: 10 308,77 млн ₸; платные услуги и возмещение: 1 474,59 млн ₸; местный бюджет: 34,92 млн ₸).</p>
+                    <p>• <strong>Ключевые расходы:</strong> ФОТ и налоги с ФОТ — 4 707,61 млн ₸ (39,8%); медикаменты, питание, коммуналка и прочие операционные расходы — 7 110,67 млн ₸.</p>
+                `,
+                incomes: [
+                    {
+                        id: 'incFsmsCgkb',
+                        color: '#10b981',
+                        min: 5000, max: 15000, step: 10, baseline: 10308.77,
+                        isFsms: true,
+                        isPaid: false,
+                        midAlloc: { midGobmpOsms: 1.0, midPaidLocal: 0.0 },
+                        name: 'Финансирование НАО «ФСМС» (ГОБМП + ОСМС)',
+                        shortName: 'НАО «ФСМС» (ГОБМП + ОСМС)',
+                        desc: 'Средства Фонда социального медицинского страхования за пролеченные случаи по клинико-затратным группам (КЗГ) и консультативно-диагностические услуги: кассовое поступление 7 781,31 млн ₸ плюс погашение дебиторской задолженности ФСМС за 2025 год.',
+                        legal: 'Отчёт о доходах и расходах ЦГКБ за 12 мес. 2025 г.'
+                    },
+                    {
+                        id: 'incPaidCgkb',
+                        color: '#38bdf8',
+                        min: 0, max: 3500, step: 10, baseline: 1474.59,
+                        isFsms: false,
+                        isPaid: true,
+                        midAlloc: { midGobmpOsms: 0.0, midPaidLocal: 1.0 },
+                        name: 'Платные медицинские услуги и прочие доходы',
+                        shortName: 'Платные услуги и прочие',
+                        desc: 'Поступления от оказания платных стационарных и амбулаторных услуг сверх ГОБМП/ОСМС (1 429,25 млн ₸) и прочие операционные возмещения (45,33 млн ₸).',
+                        legal: 'Отчёт ЦГКБ за 2025 г. • Внебюджетная деятельность'
+                    },
+                    {
+                        id: 'incLocalCgkb',
+                        color: '#a855f7',
+                        min: 0, max: 1500, step: 5, baseline: 34.92,
+                        isFsms: false,
+                        isPaid: false,
+                        midAlloc: { midGobmpOsms: 0.0, midPaidLocal: 1.0 },
+                        name: 'Целевые средства местного бюджета (УОЗ)',
+                        shortName: 'Местный бюджет (УОЗ)',
+                        desc: 'Трансферты из местного бюджета города Алматы на отдельные программы общественного здравоохранения и материально-техническое обеспечение.',
+                        legal: 'УОЗ г. Алматы • Бюджет г. Алматы 2025 г.'
+                    }
+                ],
+                expenses: [
+                    {
+                        id: 'expFotCgkb',
+                        color: '#f59e0b',
+                        min: 2500, max: 7500, step: 10, baseline: 4707.61,
+                        isFot: true,
+                        isMed: false,
+                        name: 'Фонд оплаты труда и налоги с ФОТ',
+                        shortName: 'ФОТ и соцналоги (39.8%)',
+                        desc: 'Заработная плата медицинского, административного и вспомогательного персонала (кассово 4 178,24 млн ₸; начислено 4 268,53 млн ₸), а также социальный налог, соцотчисления, ОСМС и ОППВ за счёт работодателя (529,37 млн ₸).',
+                        legal: 'Отчёт ЦГКБ за 2025 г. • Статья «Оплата труда и налоги»'
+                    },
+                    {
+                        id: 'expMedCgkb',
+                        color: '#0ea5e9',
+                        min: 1000, max: 5000, step: 10, baseline: 2241.90,
+                        isFot: false,
+                        isMed: true,
+                        name: 'Медикаменты, ИМН и расходные материалы',
+                        shortName: 'Медикаменты и ИМН',
+                        desc: 'Закуп лекарственных средств, перевязочных материалов, шприцев, систем и расходников через Единого дистрибьютора ТОО «СК-Фармация» и открытые конкурсы.',
+                        legal: 'Отчёт ЦГКБ за 2025 г. • Закупки ТОО «СК-Фармация»'
+                    },
+                    {
+                        id: 'expOpsCgkb',
+                        color: '#fb923c',
+                        min: 1500, max: 7000, step: 10, baseline: 4868.77,
+                        isFot: false,
+                        isMed: false,
+                        name: 'Питание, коммуналка, оборудование и хозрасходы',
+                        shortName: 'Коммуналка, питание, ремонт',
+                        desc: 'Лечебное питание пациентов, коммунальные услуги (тепло, электроэнергия, водоснабжение), техническое обслуживание медтехники, текущий ремонт корпусов и прочие операционные расходы стационара.',
+                        legal: 'Отчёт ЦГКБ за 2025 г. • Операционные затраты'
+                    }
+                ]
+            },
+
+            cdnmp: {
+                id: 'cdnmp',
+                shortTitle: 'ЦДНМП г. Алматы',
+                fullTitle: 'КГП на ПХВ «Центр детской неотложной медицинской помощи» УОЗ г. Алматы • Отчёт за 12 месяцев 2025 года',
+                periodLabel: '12 месяцев 2025 г. (факт)',
+                capacityLabel: '320 коек • 985.75 штатных ед.',
+                sourceHtml: `
+                    <p>• <strong>Документ:</strong> Отчёт о доходах и расходах и пояснительная записка КГП на ПХВ «ЦДНМП» за 12 месяцев 2025 года (<code>dgkb1.kz</code>).</p>
+                    <p>• <strong>Итого поступлений:</strong> 4 969,46 млн ₸ (ФСМС — 4 691,27 млн ₸ или 94,4%; местный бюджет — 267,05 млн ₸; платные и прочие — 11,13 млн ₸).</p>
+                    <p>• <strong>Итого расходов:</strong> 4 979,75 млн ₸ (ФОТ — 2 929,72 млн ₸; медикаменты — 781,50 млн ₸; питание — 297,01 млн ₸; коммуналка — 222,89 млн ₸; оборудование и прочие — 748,63 млн ₸).</p>
+                `,
+                incomes: [
+                    {
+                        id: 'incFsmsCdnmp',
+                        color: '#10b981',
+                        min: 2500, max: 7500, step: 5, baseline: 4691.27,
+                        isFsms: true,
+                        isPaid: false,
+                        midAlloc: { midGobmpOsms: 1.0, midPaidLocal: 0.0 },
+                        name: 'Средства НАО «ФСМС» (ГОБМП + ОСМС)',
+                        shortName: 'НАО «ФСМС» (94.4%)',
+                        desc: 'Основной источник финансирования экстренной детской хирургии, травматологии, нейрохирургии и реанимации (4 691,27 млн ₸ за 12 месяцев 2025 года).',
+                        legal: 'Пояснительная записка ЦДНМП за 12 мес. 2025 г.'
+                    },
+                    {
+                        id: 'incLocalCdnmp',
+                        color: '#a855f7',
+                        min: 0, max: 1000, step: 5, baseline: 267.05,
+                        isFsms: false,
+                        isPaid: false,
+                        midAlloc: { midGobmpOsms: 0.0, midPaidLocal: 1.0 },
+                        name: 'Местный бюджет (УОЗ г. Алматы)',
+                        shortName: 'Местный бюджет (УОЗ)',
+                        desc: 'Целевое финансирование из бюджета города Алматы (267,05 млн ₸) на оснащение, капитальные расходы и региональные программы детского здравоохранения.',
+                        legal: 'Отчёт ЦДНМП за 2025 г. • Местный бюджет'
+                    },
+                    {
+                        id: 'incPaidCdnmp',
+                        color: '#38bdf8',
+                        min: 0, max: 400, step: 1, baseline: 11.13,
+                        isFsms: false,
+                        isPaid: true,
+                        midAlloc: { midGobmpOsms: 0.0, midPaidLocal: 1.0 },
+                        name: 'Платные услуги и прочие поступления',
+                        shortName: 'Платные и прочие (0.2%)',
+                        desc: 'Платные медицинские услуги (10,34 млн ₸) и прочие внебюджетные поступления (0,79 млн ₸). Низкая доля обусловлена экстренным детским профилем клиники (помощь детям в РК оказывается бесплатно).',
+                        legal: 'Отчёт ЦДНМП за 2025 г. • Платные услуги'
+                    }
+                ],
+                expenses: [
+                    {
+                        id: 'expFotCdnmp',
+                        color: '#f59e0b',
+                        min: 1800, max: 4500, step: 5, baseline: 2929.72,
+                        isFot: true,
+                        isMed: false,
+                        name: 'Фонд оплаты труда (985.75 штатных ед.)',
+                        shortName: 'ФОТ и премии (58.8%)',
+                        desc: 'Заработная плата 985,75 штатных единиц (фактически занято 824,25 ставок) с налогами и отчислениями: 2 929,72 млн ₸, включая дифференцированную доплату (28,35 млн ₸) и премии сотрудникам (243,10 млн ₸).',
+                        legal: 'Пояснительная записка ЦДНМП за 12 мес. 2025 г.'
+                    },
+                    {
+                        id: 'expMedCdnmp',
+                        color: '#0ea5e9',
+                        min: 400, max: 1600, step: 5, baseline: 781.50,
+                        isFot: false,
+                        isMed: true,
+                        name: 'Медикаменты и изделия медназначения',
+                        shortName: 'Медикаменты и ИМН (15.7%)',
+                        desc: 'Фактические расходы на лекарственные средства, наркозно-дыхательные расходники, шовный материал и ИМН (781,50 млн ₸).',
+                        legal: 'Отчёт ЦДНМП за 2025 г. • Медикаменты и ИМН'
+                    },
+                    {
+                        id: 'expFoodCdnmp',
+                        color: '#14b8a6',
+                        min: 150, max: 600, step: 2, baseline: 297.01,
+                        isFot: false,
+                        isMed: false,
+                        name: 'Лечебное питание пациентов',
+                        shortName: 'Питание пациентов (6.0%)',
+                        desc: 'Обеспечение лечебным и детским питанием пациентов круглосуточного стационара (297,01 млн ₸ по начислению).',
+                        legal: 'Отчёт ЦДНМП за 2025 г. • Статья «Питание»'
+                    },
+                    {
+                        id: 'expUtilCdnmp',
+                        color: '#818cf8',
+                        min: 100, max: 500, step: 2, baseline: 222.89,
+                        isFot: false,
+                        isMed: false,
+                        name: 'Коммунальные услуги и связь',
+                        shortName: 'Коммуналка и связь (4.5%)',
+                        desc: 'Оплата теплоснабжения, электроэнергии, водоснабжения (221,92 млн ₸) и услуг связи (0,97 млн ₸).',
+                        legal: 'Отчёт ЦДНМП за 2025 г. • Коммунальные расходы'
+                    },
+                    {
+                        id: 'expOtherCdnmp',
+                        color: '#fb923c',
+                        min: 300, max: 1400, step: 5, baseline: 748.63,
+                        isFot: false,
+                        isMed: false,
+                        name: 'Медоборудование, ремонт, охрана и прочие услуги',
+                        shortName: 'Оборудование и прочие (15.0%)',
+                        desc: 'Приобретение медицинского оборудования и инвентаря (17,84 млн ₸), текущий ремонт, дезинфекция, утилизация медотходов, охрана, налоги и прочие хозрасходы (730,79 млн ₸).',
+                        legal: 'Отчёт ЦДНМП за 2025 г. • Прочие операционные расходы'
+                    }
+                ]
+            },
+
+            gbsnp: {
+                id: 'gbsnp',
+                shortTitle: 'ГБСНП (ГКБ №2) Алматы',
+                fullTitle: 'КГП на ПХВ «Городская больница скорой неотложной помощи» (ГКБ №2) • Отчёт за 1 полугодие (6 мес.) 2025 г.',
+                periodLabel: '1 полугодие 2025 г. (6 мес., факт)',
+                capacityLabel: 'Экстренный ургентный стационар',
+                sourceHtml: `
+                    <p>• <strong>Документ:</strong> Официальный отчёт о доходах и расходах КГП на ПХВ «ГБСНП» за 1 полугодие (6 месяцев) 2025 года (<code>gkb2-almaty.kz</code>).</p>
+                    <p>• <strong>Итого поступлений (6 мес.):</strong> 3 477,53 млн ₸ (ФСМС — 3 143,77 млн ₸; платные услуги — 324,09 млн ₸; местный бюджет — 9,66 млн ₸).</p>
+                    <p>• <strong>Детализация расходов (6 мес.):</strong> медикаменты и ИМН — 752,74 млн ₸; медоборудование — 106,45 млн ₸; питание — 55,96 млн ₸; хозтовары — 46,99 млн ₸; ФОТ, налоги и услуги — 2 515,39 млн ₸.</p>
+                `,
+                incomes: [
+                    {
+                        id: 'incFsmsGbsnp',
+                        color: '#10b981',
+                        min: 1500, max: 5500, step: 5, baseline: 3143.77,
+                        isFsms: true,
+                        isPaid: false,
+                        midAlloc: { midGobmpOsms: 1.0, midPaidLocal: 0.0 },
+                        name: 'Средства НАО «ФСМС» (6 мес. 2025)',
+                        shortName: 'НАО «ФСМС» (90.4%)',
+                        desc: 'Оплата экстренной и плановой стационарной помощи (инсультный центр, политравма, ургентная хирургия, кардиология) по договору с НАО «ФСМС» за 1 полугодие 2025 года (3 143,77 млн ₸).',
+                        legal: 'Отчёт ГБСНП за 1 полугодие 2025 г.'
+                    },
+                    {
+                        id: 'incPaidGbsnp',
+                        color: '#38bdf8',
+                        min: 0, max: 1000, step: 5, baseline: 324.09,
+                        isFsms: false,
+                        isPaid: true,
+                        midAlloc: { midGobmpOsms: 0.0, midPaidLocal: 1.0 },
+                        name: 'Платные медицинские услуги (6 мес. 2025)',
+                        shortName: 'Платные услуги (9.3%)',
+                        desc: 'Поступления от платных диагностических (КТ/МРТ), консультативных и стационарных услуг за 1 полугодие 2025 года (324,09 млн ₸).',
+                        legal: 'Отчёт ГБСНП за 1 полугодие 2025 г. • Платные услуги'
+                    },
+                    {
+                        id: 'incLocalGbsnp',
+                        color: '#a855f7',
+                        min: 0, max: 400, step: 1, baseline: 9.66,
+                        isFsms: false,
+                        isPaid: false,
+                        midAlloc: { midGobmpOsms: 0.0, midPaidLocal: 1.0 },
+                        name: 'Местный бюджет (УОЗ г. Алматы)',
+                        shortName: 'Местный бюджет (0.3%)',
+                        desc: 'Целевые средства местного бюджета города Алматы за 1 полугодие 2025 года (9,66 млн ₸).',
+                        legal: 'Отчёт ГБСНП за 1 полугодие 2025 г. • Местный бюджет'
+                    }
+                ],
+                expenses: [
+                    {
+                        id: 'expFotGbsnp',
+                        color: '#f59e0b',
+                        min: 1200, max: 4000, step: 5, baseline: 2515.39,
+                        isFot: true,
+                        isMed: false,
+                        name: 'ФОТ, налоги с ФОТ, коммуналка и услуги',
+                        shortName: 'ФОТ, налоги и услуги (72.3%)',
+                        desc: 'Фонд оплаты труда врачей, среднего и младшего медперсонала экстренных служб с отчислениями, а также коммунальные и прочие услуги за 6 месяцев 2025 года (2 515,39 млн ₸).',
+                        legal: 'Отчёт ГБСНП за 1 полугодие 2025 г.'
+                    },
+                    {
+                        id: 'expMedGbsnp',
+                        color: '#0ea5e9',
+                        min: 300, max: 1500, step: 5, baseline: 752.74,
+                        isFot: false,
+                        isMed: true,
+                        name: 'Медикаменты и изделия медназначения',
+                        shortName: 'Медикаменты и ИМН (21.6%)',
+                        desc: 'Повышенная медикаментозная нагрузка ургентного стационара (тромболитики, антибиотики, расходники для рентгенэндоваскулярных операций и реанимации — 752,74 млн ₸ за полугодие).',
+                        legal: 'Отчёт ГБСНП за 1 полугодие 2025 г. • Медикаменты'
+                    },
+                    {
+                        id: 'expEquipGbsnp',
+                        color: '#818cf8',
+                        min: 0, max: 400, step: 2, baseline: 106.45,
+                        isFot: false,
+                        isMed: false,
+                        name: 'Приобретение медицинского оборудования',
+                        shortName: 'Медоборудование (3.1%)',
+                        desc: 'Капитальные вложения в приобретение медицинской техники и аппаратуры (106,45 млн ₸ за 1 полугодие 2025 г.).',
+                        legal: 'Отчёт ГБСНП за 1 полугодие 2025 г. • Оборудование'
+                    },
+                    {
+                        id: 'expFoodGbsnp',
+                        color: '#14b8a6',
+                        min: 20, max: 200, step: 1, baseline: 55.96,
+                        isFot: false,
+                        isMed: false,
+                        name: 'Питание пациентов стационара',
+                        shortName: 'Питание пациентов (1.6%)',
+                        desc: 'Расходы на лечебное питание пациентов круглосуточных отделений (55,96 млн ₸ за 6 месяцев 2025 г.).',
+                        legal: 'Отчёт ГБСНП за 1 полугодие 2025 г. • Питание'
+                    },
+                    {
+                        id: 'expHozGbsnp',
+                        color: '#fb923c',
+                        min: 10, max: 200, step: 1, baseline: 46.99,
+                        isFot: false,
+                        isMed: false,
+                        name: 'Хозяйственные товары и инвентарь',
+                        shortName: 'Хозтовары и инвентарь (1.4%)',
+                        desc: 'Закупка мягкого инвентаря, дезинфицирующих средств и хозяйственных товаров (46,99 млн ₸ за 6 месяцев 2025 г.).',
+                        legal: 'Отчёт ГБСНП за 1 полугодие 2025 г. • Хозтовары'
+                    }
+                ]
+            }
+        };
+
+        const MID_CHANNELS = [
+            {
+                id: 'midGobmpOsms',
+                color: '#10b981',
+                name: 'Государственный заказ ФСМС (ГОБМП + ОСМС)',
+                shortName: 'Госзаказ ФСМС (ГОБМП / ОСМС)',
+                desc: 'Целевой пул средств, поступающих по договорам с НАО «ФСМС» за пролеченные случаи (КЗГ) и амбулаторно-диагностические услуги. Расходуется строго по плану финансово-хозяйственной деятельности (ПФХД) на зарплату, медикаменты, питание и содержание больницы.',
+                legal: 'Кодекс РК «О здоровье народа и системе здравоохранения»'
+            },
+            {
+                id: 'midPaidLocal',
+                color: '#38bdf8',
+                name: 'Внебюджетный фонд (платные услуги) и целевой бюджет УОЗ',
+                shortName: 'Платные услуги и бюджет УОЗ',
+                desc: 'Доходы от платной медицинской деятельности и целевые трансферты акимата г. Алматы. Формируют финансовый резерв стационара для дооснащения оборудованием, стимулирующих надбавок персоналу и покрытия кассовых разрывов.',
+                legal: 'Закон РК «О государственном имуществе» (режим КГП на ПХВ)'
+            }
+        ];
+
+        // =========================================================================
+        // 2. СОСТОЯНИЕ ПРИЛОЖЕНИЯ И УПРАВЛЕНИЕ ВКЛАДКАМИ
+        // =========================================================================
+        let activeHospitalId = 'cgkb';
+        let incomeValues = {};
+        let expenseValues = {};
+
+        function selectHospital(hospId) {
+            activeHospitalId = hospId;
+
+            const tabMap = {
+                cgkb: document.getElementById('tabCgkb'),
+                cdnmp: document.getElementById('tabCdnmp'),
+                gbsnp: document.getElementById('tabGbsnp')
+            };
+            const activeCls = 'px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all bg-emerald-500/20 text-emerald-300 border border-emerald-400/40';
+            const inactiveCls = 'px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all text-slate-400 hover:text-slate-200 border border-transparent';
+
+            Object.keys(tabMap).forEach(k => {
+                if (tabMap[k]) tabMap[k].className = (k === hospId) ? activeCls : inactiveCls;
+            });
+
+            const h = HOSPITALS[hospId];
+            document.getElementById('hospitalSubBanner').textContent = h.fullTitle;
+            document.getElementById('periodBadge').textContent = h.periodLabel;
+            document.getElementById('capacityBadge').textContent = h.capacityLabel;
+            document.getElementById('officialSourceBox').innerHTML = h.sourceHtml;
+
+            applyScenario('fact');
+        }
+
+        function applyScenario(scenarioKey) {
+            const btns = {
+                fact: document.getElementById('presetFact'),
+                fot: document.getElementById('presetFot'),
+                med: document.getElementById('presetMed'),
+                paid: document.getElementById('presetPaid')
+            };
+            const actCls = 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-sky-500/20 text-sky-300 border border-sky-400/40';
+            const inactCls = 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-400 hover:text-slate-200 border border-transparent';
+
+            Object.keys(btns).forEach(k => {
+                if (btns[k]) btns[k].className = (k === scenarioKey) ? actCls : inactCls;
+            });
+
+            const h = HOSPITALS[activeHospitalId];
+            incomeValues = {};
+            expenseValues = {};
+
+            h.incomes.forEach(item => {
+                let val = item.baseline;
+                if (scenarioKey === 'paid' && item.isPaid) {
+                    val = Math.min(item.max, +(item.baseline * 1.30).toFixed(2));
+                }
+                incomeValues[item.id] = val;
+            });
+
+            h.expenses.forEach(item => {
+                let val = item.baseline;
+                if (scenarioKey === 'fot' && item.isFot) {
+                    val = Math.min(item.max, +(item.baseline * 1.15).toFixed(2));
+                }
+                if (scenarioKey === 'med' && item.isMed) {
+                    val = Math.min(item.max, +(item.baseline * 1.20).toFixed(2));
+                }
+                expenseValues[item.id] = val;
+            });
+
+            renderSliders();
+            updateSimulation();
+            syncPanelHeights();
+        }
+
+        // =========================================================================
+        // 3. ОТРИСОВКА СЛАЙДЕРОВ ДОХОДОВ И РАСХОДОВ
+        // =========================================================================
+        function createSliderCard(item, val, kind) {
+            const pct = Math.max(0, Math.min(100, ((val - item.min) / (item.max - item.min)) * 100));
+            const card = document.createElement('div');
+            card.className = 'neon-card rounded-xl p-2.5 transition-all';
+            card.innerHTML = `
+                <div class="flex items-start justify-between gap-2 mb-1.5">
+                    <div class="flex items-center gap-1.5 min-w-0">
+                        <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${item.color}; box-shadow: 0 0 8px ${item.color};"></span>
+                        <span class="text-xs font-bold text-slate-100 truncate" title="${item.name}">
+                            ${item.name}
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <span id="badge-${item.id}" class="mono text-[11px] font-extrabold px-1.5 py-0.5 rounded bg-[#0e1117] border border-[#2d3648]" style="color:${item.color};">
+                            ${val.toFixed(1)} млн
+                        </span>
+                        <button type="button"
+                            class="w-5 h-5 rounded-full bg-[#12161f] hover:bg-slate-700 border border-[#343f54] text-slate-300 hover:text-white text-[11px] font-bold flex items-center justify-center transition-colors"
+                            onmouseenter="showItemTooltip(event, '${item.id}', '${kind}')"
+                            onmousemove="moveTooltip(event)"
+                            onmouseleave="hideTooltip()"
+                            onclick="showItemTooltip(event, '${item.id}', '${kind}')"
+                            aria-label="Справка">
+                            i
+                        </button>
+                    </div>
+                </div>
+
+                <div class="tuner-housing">
+                    <div class="tuner-scale-ticks">
+                        <span class="major"></span><span></span><span></span><span></span>
+                        <span class="major"></span><span></span><span></span><span></span>
+                        <span class="major"></span><span></span><span></span><span></span>
+                        <span class="major"></span>
+                    </div>
+                    <div class="tuner-track-wrapper">
+                        <div class="tuner-groove">
+                            <div id="fill-${item.id}" class="tuner-fill" style="width:${pct}%; background: linear-gradient(90deg, ${item.color}99, ${item.color}); box-shadow: 0 0 10px ${item.color};"></div>
+                        </div>
+                        <input type="range"
+                            class="radio-slider"
+                            style="--knob-glow: ${item.color}99;"
+                            min="${item.min}"
+                            max="${item.max}"
+                            step="${item.step}"
+                            value="${val}"
+                            oninput="onSliderChange('${item.id}', this.value, '${kind}')">
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between mt-1 text-[10.5px] text-slate-400 mono">
+                    <span id="subLeft-${item.id}">Факт: ${item.baseline.toFixed(2)} млн ₸</span>
+                    <span id="subRight-${item.id}">0.0%</span>
+                </div>
+            `;
+            return card;
+        }
+
+        function renderSliders() {
+            const h = HOSPITALS[activeHospitalId];
+            const incC = document.getElementById('incomeSlidersContainer');
+            const expC = document.getElementById('expenseSlidersContainer');
+            incC.innerHTML = '';
+            expC.innerHTML = '';
+
+            h.incomes.forEach(item => {
+                incC.appendChild(createSliderCard(item, incomeValues[item.id], 'income'));
+            });
+
+            h.expenses.forEach(item => {
+                expC.appendChild(createSliderCard(item, expenseValues[item.id], 'expense'));
+            });
+        }
+
+        function onSliderChange(id, rawVal, kind) {
+            const val = parseFloat(rawVal);
+            const h = HOSPITALS[activeHospitalId];
+            const list = kind === 'income' ? h.incomes : h.expenses;
+            const item = list.find(x => x.id === id);
+            if (!item) return;
+
+            if (kind === 'income') incomeValues[id] = val;
+            else expenseValues[id] = val;
+
+            const pct = Math.max(0, Math.min(100, ((val - item.min) / (item.max - item.min)) * 100));
+            const fillEl = document.getElementById(`fill-${id}`);
+            const badgeEl = document.getElementById(`badge-${id}`);
+            if (fillEl) fillEl.style.width = `${pct}%`;
+            if (badgeEl) badgeEl.textContent = `${val.toFixed(1)} млн`;
+
+            updateSimulation();
+        }
+
+        // =========================================================================
+        // 4. РАСЧЁТ БАЛАНСА СТАЦИОНАРА И ОТРИСОВКА 3-СТУПЕНЧАТОЙ SANKEY-ДИАГРАММЫ
+        // =========================================================================
+        function formatMln(val) {
+            return `${val.toLocaleString('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} млн ₸`;
+        }
+
+        function updateSimulation() {
+            const h = HOSPITALS[activeHospitalId];
+
+            const baseInc = h.incomes.reduce((a, b) => a + b.baseline, 0);
+            const baseExp = h.expenses.reduce((a, b) => a + b.baseline, 0);
+
+            const incItems = h.incomes.map(item => ({ ...item, val: incomeValues[item.id] }));
+            const expItems = h.expenses.map(item => ({ ...item, val: expenseValues[item.id] }));
+
+            const totalInc = incItems.reduce((a, b) => a + b.val, 0);
+            const totalExp = expItems.reduce((a, b) => a + b.val, 0);
+            const netBalance = totalInc - totalExp; // > 0 профицит, < 0 дефицит (кредиторская задолженность)
+
+            // Обновляем подписи долей на слайдерах
+            incItems.forEach(item => {
+                const share = totalInc > 0 ? (item.val / totalInc) * 100 : 0;
+                const sr = document.getElementById(`subRight-${item.id}`);
+                if (sr) sr.textContent = `${share.toFixed(1)}% доходов`;
+            });
+
+            expItems.forEach(item => {
+                const share = totalExp > 0 ? (item.val / totalExp) * 100 : 0;
+                const sr = document.getElementById(`subRight-${item.id}`);
+                if (sr) sr.textContent = `${share.toFixed(1)}% расходов`;
+            });
+
+            document.getElementById('incomeTotalBadge').textContent = `${totalInc.toFixed(1)} млн`;
+            document.getElementById('expenseTotalBadge').textContent = `${totalExp.toFixed(1)} млн`;
+
+            // KPI 1: Поступления
+            const incDeltaPct = baseInc > 0 ? ((totalInc - baseInc) / baseInc) * 100 : 0;
+            const incSign = incDeltaPct >= 0 ? '+' : '';
+            document.getElementById('kpiIncDelta').textContent = `${incSign}${incDeltaPct.toFixed(1)}%`;
+            document.getElementById('kpiIncValue').textContent = formatMln(totalInc);
+            document.getElementById('kpiIncSub').textContent = `Факт отчёта: ${formatMln(baseInc)}`;
+
+            // KPI 2: Расходы
+            const expDeltaPct = baseExp > 0 ? ((totalExp - baseExp) / baseExp) * 100 : 0;
+            const expSign = expDeltaPct >= 0 ? '+' : '';
+            document.getElementById('kpiExpDelta').textContent = `${expSign}${expDeltaPct.toFixed(1)}%`;
+            document.getElementById('kpiExpValue').textContent = formatMln(totalExp);
+            document.getElementById('kpiExpSub').textContent = `Факт отчёта: ${formatMln(baseExp)}`;
+
+            // KPI 3: Сальдо (Профицит / Дефицит)
+            const balCard = document.getElementById('kpiBalCard');
+            const balVal = document.getElementById('kpiBalValue');
+            const balBadge = document.getElementById('kpiBalBadge');
+            const fsmsVal = incItems.filter(x => x.isFsms).reduce((a, b) => a + b.val, 0);
+            const fsmsShare = totalInc > 0 ? (fsmsVal / totalInc) * 100 : 0;
+
+            if (netBalance < -15) {
+                balCard.style.borderColor = 'rgba(244, 63, 94, 0.65)';
+                balVal.className = 'text-xl sm:text-2xl font-extrabold mono tracking-tight text-rose-400';
+                balVal.textContent = formatMln(netBalance);
+                balBadge.textContent = 'ДЕФИЦИТ БЮДЖЕТА';
+                balBadge.className = 'px-1.5 py-0.5 rounded mono text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40';
+            } else if (netBalance > 15) {
+                balCard.style.borderColor = 'rgba(16, 185, 129, 0.55)';
+                balVal.className = 'text-xl sm:text-2xl font-extrabold mono tracking-tight text-emerald-400';
+                balVal.textContent = `+${formatMln(netBalance)}`;
+                balBadge.textContent = 'ПРОФИЦИТ / РЕЗЕРВ';
+                balBadge.className = 'px-1.5 py-0.5 rounded mono text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+            } else {
+                balCard.style.borderColor = '';
+                balVal.className = 'text-xl sm:text-2xl font-extrabold mono tracking-tight text-sky-400';
+                balVal.textContent = `${netBalance >= 0 ? '+' : ''}${formatMln(netBalance)}`;
+                balBadge.textContent = 'СБАЛАНСИРОВАН';
+                balBadge.className = 'px-1.5 py-0.5 rounded mono text-[10px] font-bold bg-sky-500/15 text-sky-400';
+            }
+            document.getElementById('kpiBalSub').textContent = `Доля ФСМС в доходах: ${fsmsShare.toFixed(1)}%`;
+
+            // KPI 4: Защищённые статьи (ФОТ + Медикаменты)
+            const fotVal = expItems.filter(x => x.isFot).reduce((a, b) => a + b.val, 0);
+            const medVal = expItems.filter(x => x.isMed).reduce((a, b) => a + b.val, 0);
+            const paidVal = incItems.filter(x => x.isPaid).reduce((a, b) => a + b.val, 0);
+            const fotShare = totalExp > 0 ? (fotVal / totalExp) * 100 : 0;
+            const protShare = totalExp > 0 ? ((fotVal + medVal) / totalExp) * 100 : 0;
+            const paidShare = totalInc > 0 ? (paidVal / totalInc) * 100 : 0;
+
+            document.getElementById('kpiProtectedBadge').textContent = `ФОТ ${fotShare.toFixed(1)}%`;
+            document.getElementById('kpiProtectedValue').textContent = `${protShare.toFixed(1)}% (${(fotVal + medVal).toFixed(0)})`;
+            document.getElementById('kpiProtectedSub').textContent = `Платные услуги: ${paidShare.toFixed(1)}% доходов`;
+
+            // Балансировка узлов для Sankey
+            const stage1Nodes = [...incItems];
+            const stage3Nodes = [...expItems];
+
+            if (netBalance < -1.0) {
+                stage1Nodes.push({
+                    id: 'incDeficitBridge',
+                    color: '#f43f5e',
+                    val: Math.abs(netBalance),
+                    midAlloc: { midGobmpOsms: 0.0, midPaidLocal: 1.0 },
+                    name: 'Кассовый дефицит (кредиторская задолженность)',
+                    shortName: '⚠️ ДЕФИЦИТ БЮДЖЕТА',
+                    desc: 'Непокрытое превышение текущих расходов стационара над поступлениями от ФСМС, местного бюджета и платных услуг. Формирует просроченную кредиторскую задолженность перед поставщиками медикаментов и коммунальных услуг.',
+                    legal: 'Финансовый риск КГП на ПХВ при неизменных тарифах КЗГ'
+                });
+            } else if (netBalance > 1.0) {
+                stage3Nodes.push({
+                    id: 'expSurplusReserve',
+                    color: '#10b981',
+                    val: netBalance,
+                    name: 'Профицит / остаток на счёте и развитие',
+                    shortName: 'Профицит / резерв развития',
+                    desc: 'Превышение доходов стационара над текущими расходами. Направляется на обновление медицинского оборудования, стимулирующие выплаты персоналу и переходящий остаток денежных средств.',
+                    legal: 'План финансово-хозяйственной деятельности (ПФХД)'
+                });
+            }
+
+            const balancedVolume = Math.max(totalInc, totalExp, 1);
+            drawSankey(stage1Nodes, stage3Nodes, balancedVolume);
+        }
+
+        function drawSankey(srcItems, dstItems, totalVol) {
+            const svg = document.getElementById('sankeySvg');
+            const H = 610;
+            const padTop = 22;
+            const padBottom = 22;
+            const usableH = H - padTop - padBottom;
+
+            const col1X = 205;
+            const nodeW = 22;
+            const col2X = 579;
+            const col3X = 953;
+
+            // Стадия 1: Источники доходов
+            const gap1 = 18;
+            const availH1 = usableH - gap1 * (srcItems.length - 1);
+            let y1 = padTop;
+            const stage1 = srcItems.map(s => {
+                const h = Math.max(24, (s.val / totalVol) * availH1);
+                const n = { ...s, x: col1X - nodeW, y: y1, w: nodeW, h, outOffset: 0 };
+                y1 += h + gap1;
+                return n;
+            });
+            const scale1 = usableH / Math.max(1, y1 - gap1 - padTop);
+            let curY1 = padTop;
+            stage1.forEach(n => {
+                n.y = curY1;
+                n.h *= scale1;
+                curY1 += n.h + gap1 * scale1;
+            });
+
+            // Стадия 2: Финансовые контуры стационара
+            const midTotals = {};
+            MID_CHANNELS.forEach(m => midTotals[m.id] = 0);
+            stage1.forEach(s => {
+                MID_CHANNELS.forEach(m => {
+                    midTotals[m.id] += s.val * (s.midAlloc[m.id] || 0);
+                });
+            });
+
+            const gap2 = 34;
+            const availH2 = usableH - gap2 * (MID_CHANNELS.length - 1);
+            let y2 = padTop;
+            const stage2 = MID_CHANNELS.map(m => {
+                const val = midTotals[m.id];
+                const h = Math.max(48, (val / totalVol) * availH2);
+                const n = { ...m, val, x: col2X, y: y2, w: nodeW, h, inOffset: 0, outOffset: 0 };
+                y2 += h + gap2;
+                return n;
+            });
+            const scale2 = usableH / Math.max(1, y2 - gap2 - padTop);
+            let curY2 = padTop;
+            stage2.forEach(n => {
+                n.y = curY2;
+                n.h *= scale2;
+                curY2 += n.h + gap2 * scale2;
+            });
+
+            // Стадия 3: Статьи расходов
+            const gap3 = 16;
+            const availH3 = usableH - gap3 * (dstItems.length - 1);
+            let y3 = padTop;
+            const stage3 = dstItems.map(d => {
+                const h = Math.max(24, (d.val / totalVol) * availH3);
+                const n = { ...d, x: col3X, y: y3, w: nodeW, h, inOffset: 0 };
+                y3 += h + gap3;
+                return n;
+            });
+            const scale3 = usableH / Math.max(1, y3 - gap3 - padTop);
+            let curY3 = padTop;
+            stage3.forEach(n => {
+                n.y = curY3;
+                n.h *= scale3;
+                curY3 += n.h + gap3 * scale3;
+            });
+
+            let defsHtml = `<defs>`;
+            let ribbonsHtml = `<g id="ribbonsLayer">`;
+            let nodesHtml = `<g id="nodesLayer">`;
+            let linkIdx = 0;
+
+            // Потоки Стадия 1 -> Стадия 2
+            stage1.forEach(sNode => {
+                MID_CHANNELS.forEach(m => {
+                    const share = sNode.midAlloc[m.id] || 0;
+                    if (share <= 0) return;
+
+                    const tNode = stage2.find(n => n.id === m.id);
+                    const flowVal = sNode.val * share;
+                    const sThick = share * sNode.h;
+                    const tThick = tNode.val > 0 ? (flowVal / tNode.val) * tNode.h : 0;
+
+                    const sy0 = sNode.y + sNode.outOffset;
+                    const sy1 = sy0 + sThick;
+                    sNode.outOffset += sThick;
+
+                    const ty0 = tNode.y + tNode.inOffset;
+                    const ty1 = ty0 + tThick;
+                    tNode.inOffset += tThick;
+
+                    const gradId = `grad12n${linkIdx++}`;
+                    defsHtml += `
+                        <linearGradient id="${gradId}" gradientUnits="userSpaceOnUse" x1="${sNode.x + sNode.w}" y1="0" x2="${tNode.x}" y2="0">
+                            <stop offset="0%" stop-color="${sNode.color}" stop-opacity="0.62"/>
+                            <stop offset="100%" stop-color="${tNode.color}" stop-opacity="0.48"/>
+                        </linearGradient>
+                    `;
+
+                    const pathD = buildRibbonPath(sNode.x + sNode.w, sy0, sy1, tNode.x, ty0, ty1);
+                    const sharePct = ((flowVal / totalVol) * 100).toFixed(1);
+
+                    ribbonsHtml += `
+                        <path d="${pathD}"
+                            fill="url(#${gradId})"
+                            class="sankey-ribbon"
+                            data-source="${sNode.id}"
+                            data-target="${tNode.id}"
+                            onmouseenter="highlightRibbon(event, this, '${escapeAttr(sNode.name)} → ${escapeAttr(tNode.name)}', ${flowVal}, '${sharePct}%', '${sNode.color}', '${escapeAttr(sNode.desc)}', '${escapeAttr(sNode.legal)}')"
+                            onmousemove="moveTooltip(event)"
+                            onmouseleave="resetHighlight()">
+                        </path>
+                    `;
+                });
+            });
+
+            // Потоки Стадия 2 -> Стадия 3 (пропорциональная маршрутизация из 2 контуров бюджета в статьи расходов)
+            const mGobmp = stage2.find(n => n.id === 'midGobmpOsms');
+            const mPaid = stage2.find(n => n.id === 'midPaidLocal');
+
+            stage3.forEach(dNode => {
+                const shareOfExp = totalVol > 0 ? dNode.val / totalVol : 0;
+                const fromGobmp = mGobmp.val * shareOfExp;
+                const fromPaid = mPaid.val * shareOfExp;
+
+                [
+                    { src: mGobmp, val: fromGobmp },
+                    { src: mPaid, val: fromPaid }
+                ].forEach(pair => {
+                    if (pair.val <= 0.01) return;
+                    const sThick = pair.src.val > 0 ? (pair.val / pair.src.val) * pair.src.h : 0;
+                    const tThick = dNode.val > 0 ? (pair.val / dNode.val) * dNode.h : 0;
+
+                    const sy0 = pair.src.y + pair.src.outOffset;
+                    const sy1 = sy0 + sThick;
+                    pair.src.outOffset += sThick;
+
+                    const ty0 = dNode.y + dNode.inOffset;
+                    const ty1 = ty0 + tThick;
+                    dNode.inOffset += tThick;
+
+                    const gradId = `grad23n${linkIdx++}`;
+                    defsHtml += `
+                        <linearGradient id="${gradId}" gradientUnits="userSpaceOnUse" x1="${pair.src.x + pair.src.w}" y1="0" x2="${dNode.x}" y2="0">
+                            <stop offset="0%" stop-color="${pair.src.color}" stop-opacity="0.50"/>
+                            <stop offset="100%" stop-color="${dNode.color}" stop-opacity="0.58"/>
+                        </linearGradient>
+                    `;
+
+                    const pathD = buildRibbonPath(pair.src.x + pair.src.w, sy0, sy1, dNode.x, ty0, ty1);
+                    const sharePct = ((pair.val / totalVol) * 100).toFixed(1);
+
+                    ribbonsHtml += `
+                        <path d="${pathD}"
+                            fill="url(#${gradId})"
+                            class="sankey-ribbon"
+                            data-source="${pair.src.id}"
+                            data-target="${dNode.id}"
+                            onmouseenter="highlightRibbon(event, this, '${escapeAttr(pair.src.name)} → ${escapeAttr(dNode.name)}', ${pair.val}, '${sharePct}%', '${dNode.color}', '${escapeAttr(dNode.desc)}', '${escapeAttr(dNode.legal)}')"
+                            onmousemove="moveTooltip(event)"
+                            onmouseleave="resetHighlight()">
+                        </path>
+                    `;
+                });
+            });
+
+            defsHtml += `</defs>`;
+            ribbonsHtml += `</g>`;
+
+            // Отрисовка узлов Стадии 1
+            stage1.forEach(n => {
+                const sharePct = ((n.val / totalVol) * 100).toFixed(1);
+                const midY = n.y + n.h / 2;
+                const isDef = n.id === 'incDeficitBridge';
+
+                nodesHtml += `
+                    <g class="sankey-node-group"
+                        onmouseenter="highlightNode(event, '${n.id}', '${escapeAttr(n.name)}', ${n.val}, '${sharePct}%', '${sharePct}%', '${n.color}', '${escapeAttr(n.desc)}', '${escapeAttr(n.legal)}')"
+                        onmousemove="moveTooltip(event)"
+                        onmouseleave="resetHighlight()">
+                        <rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="4"
+                            fill="${n.color}" stroke="${isDef ? '#fda4af' : '#0f172a'}" stroke-width="${isDef ? '1.8' : '1.2'}" class="sankey-node-rect"/>
+                        <text x="${n.x - 10}" y="${midY - 3}" text-anchor="end" fill="${isDef ? '#fda4af' : '#f1f5f9'}" font-size="11.5" font-weight="700">
+                            ${n.shortName}
+                        </text>
+                        <text x="${n.x - 10}" y="${midY + 11}" text-anchor="end" fill="${isDef ? '#fb7185' : '#94a3b8'}" font-size="10.5" class="mono">
+                            ${n.val.toFixed(1)} млн ₸ (${sharePct}%)
+                        </text>
+                    </g>
+                `;
+            });
+
+            // Отрисовка узлов Стадии 2
+            stage2.forEach(n => {
+                const sharePct = ((n.val / totalVol) * 100).toFixed(1);
+                const midY = Math.max(26, Math.min(H - 26, n.y + n.h / 2));
+
+                nodesHtml += `
+                    <g class="sankey-node-group"
+                        onmouseenter="highlightNode(event, '${n.id}', '${escapeAttr(n.name)}', ${n.val}, '${sharePct}%', 'Контур', '${n.color}', '${escapeAttr(n.desc)}', '${escapeAttr(n.legal)}')"
+                        onmousemove="moveTooltip(event)"
+                        onmouseleave="resetHighlight()">
+                        <rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="5"
+                            fill="${n.color}" stroke="#0f172a" stroke-width="1.5" class="sankey-node-rect"/>
+                        <rect x="${n.x - 104}" y="${midY - 21}" width="230" height="42" rx="8"
+                            fill="#121620" fill-opacity="0.93" stroke="${n.color}" stroke-opacity="0.70" stroke-width="1.2"/>
+                        <text x="${n.x + 11}" y="${midY - 4}" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">
+                            ${n.shortName}
+                        </text>
+                        <text x="${n.x + 11}" y="${midY + 12}" text-anchor="middle" fill="${n.color}" font-size="10.5" font-weight="700" class="mono">
+                            ${n.val.toFixed(1)} млн ₸ • ${sharePct}%
+                        </text>
+                    </g>
+                `;
+            });
+
+            // Отрисовка узлов Стадии 3
+            stage3.forEach(n => {
+                const sharePct = ((n.val / totalVol) * 100).toFixed(1);
+                const midY = n.y + n.h / 2;
+
+                nodesHtml += `
+                    <g class="sankey-node-group"
+                        onmouseenter="highlightNode(event, '${n.id}', '${escapeAttr(n.name)}', ${n.val}, '${sharePct}%', '${sharePct}%', '${n.color}', '${escapeAttr(n.desc)}', '${escapeAttr(n.legal)}')"
+                        onmousemove="moveTooltip(event)"
+                        onmouseleave="resetHighlight()">
+                        <rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="4"
+                            fill="${n.color}" stroke="#0f172a" stroke-width="1.2" class="sankey-node-rect"/>
+                        <text x="${n.x + n.w + 10}" y="${midY - 3}" text-anchor="start" fill="#f1f5f9" font-size="11.5" font-weight="700">
+                            ${n.shortName}
+                        </text>
+                        <text x="${n.x + n.w + 10}" y="${midY + 11}" text-anchor="start" fill="#94a3b8" font-size="10.5" class="mono">
+                            ${n.val.toFixed(1)} млн ₸ (${sharePct}%)
+                        </text>
+                    </g>
+                `;
+            });
+
+            nodesHtml += `</g>`;
+            svg.innerHTML = defsHtml + ribbonsHtml + nodesHtml;
+        }
+
+        function buildRibbonPath(x0, y0Top, y0Bot, x1, y1Top, y1Bot) {
+            const xi = x0 + (x1 - x0) * 0.5;
+            return `
+                M ${x0} ${y0Top}
+                C ${xi} ${y0Top}, ${xi} ${y1Top}, ${x1} ${y1Top}
+                L ${x1} ${y1Bot}
+                C ${xi} ${y1Bot}, ${xi} ${y0Bot}, ${x0} ${y0Bot}
+                Z
+            `;
+        }
+
+        function escapeAttr(str) {
+            return String(str).replace(/'/g, "\\'").replace(/"/g, '&quot;');
+        }
+
+        // =========================================================================
+        // 5. ИНТЕРАКТИВНАЯ ПОДСВЕТКА И ВСПЛЫВАЮЩАЯ ПОДСКАЗКА
+        // =========================================================================
+        function highlightNode(e, nodeId, title, mlnVal, share, badge, color, desc, legal) {
+            document.querySelectorAll('.sankey-ribbon').forEach(r => {
+                const isConnected = r.dataset.source === nodeId || r.dataset.target === nodeId;
+                r.style.opacity = isConnected ? '1' : '0.16';
+            });
+            showTooltipContent(e, title, mlnVal, share, badge, color, desc, legal);
+        }
+
+        function highlightRibbon(e, el, title, mlnVal, share, color, desc, legal) {
+            document.querySelectorAll('.sankey-ribbon').forEach(r => {
+                r.style.opacity = (r === el) ? '1' : '0.18';
+            });
+            showTooltipContent(e, title, mlnVal, share, share, color, desc, legal);
+        }
+
+        function resetHighlight() {
+            document.querySelectorAll('.sankey-ribbon').forEach(r => {
+                r.style.opacity = '1';
+            });
+            hideTooltip();
+        }
+
+        function showItemTooltip(e, id, kind) {
+            const h = HOSPITALS[activeHospitalId];
+            const list = kind === 'income' ? h.incomes : h.expenses;
+            const item = list.find(x => x.id === id);
+            if (!item) return;
+
+            const total = list.reduce((a, b) => a + (kind === 'income' ? incomeValues[b.id] : expenseValues[b.id]), 0);
+            const val = kind === 'income' ? incomeValues[id] : expenseValues[id];
+            const share = total > 0 ? ((val / total) * 100).toFixed(1) + '%' : '0.0%';
+
+            showTooltipContent(e, item.name, val, share, share, item.color, item.desc, item.legal);
+        }
+
+        function showTooltipContent(e, title, mlnVal, share, badge, color, desc, legal) {
+            const tt = document.getElementById('floatingTooltip');
+            const h = HOSPITALS[activeHospitalId];
+
+            document.getElementById('ttColorDot').style.backgroundColor = color;
+            document.getElementById('ttColorDot').style.boxShadow = `0 0 8px ${color}`;
+            document.getElementById('ttTitle').textContent = title;
+            document.getElementById('ttRateBadge').textContent = badge;
+
+            document.getElementById('ttMetrics').innerHTML = `
+                <div>
+                    <div class="text-slate-500 text-[10px]">Сумма потока</div>
+                    <div class="text-white font-bold">${formatMln(mlnVal)}</div>
+                </div>
+                <div>
+                    <div class="text-slate-500 text-[10px]">Доля в бюджете</div>
+                    <div class="font-bold" style="color:${color}">${share}</div>
+                </div>
+                <div>
+                    <div class="text-slate-500 text-[10px]">Стационар</div>
+                    <div class="text-slate-200 font-bold">${h.shortTitle}</div>
+                </div>
+                <div>
+                    <div class="text-slate-500 text-[10px]">Период отчёта</div>
+                    <div class="text-sky-300 font-bold">${h.periodLabel}</div>
+                </div>
+            `;
+
+            document.getElementById('ttDesc').textContent = desc;
+            document.getElementById('ttLegal').textContent = legal;
+
+            tt.classList.remove('hidden');
+            moveTooltip(e);
+        }
+
+        function moveTooltip(e) {
+            const tt = document.getElementById('floatingTooltip');
+            if (tt.classList.contains('hidden')) return;
+
+            const offset = 16;
+            const ttRect = tt.getBoundingClientRect();
+            let left = e.clientX + offset;
+            let top = e.clientY + offset;
+
+            if (left + ttRect.width > window.innerWidth - 12) left = e.clientX - ttRect.width - offset;
+            if (top + ttRect.height > window.innerHeight - 12) top = e.clientY - ttRect.height - offset;
+
+            tt.style.left = `${Math.max(10, left)}px`;
+            tt.style.top = `${Math.max(10, top)}px`;
+        }
+
+        function hideTooltip() {
+            document.getElementById('floatingTooltip').classList.add('hidden');
+        }
+
+        // =========================================================================
+        // 6. СИНХРОНИЗАЦИЯ ВЫСОТЫ ПАНЕЛЕЙ И ЗАПУСК
+        // =========================================================================
+        let panelSyncFrame = null;
+        function syncPanelHeights() {
+            if (panelSyncFrame !== null) cancelAnimationFrame(panelSyncFrame);
+            panelSyncFrame = requestAnimationFrame(() => {
+                panelSyncFrame = null;
+                const sliderPanel = document.getElementById('sliderPanel');
+                const resultsPanel = document.getElementById('resultsPanel');
+                if (!sliderPanel || !resultsPanel) return;
+
+                if (window.innerWidth >= 1024) {
+                    const targetHeight = Math.ceil(resultsPanel.getBoundingClientRect().height);
+                    sliderPanel.style.height = `${targetHeight}px`;
+                    sliderPanel.style.maxHeight = 'none';
+                } else {
+                    sliderPanel.style.height = '';
+                    sliderPanel.style.maxHeight = '';
+                    sliderPanel.scrollTop = 0;
+                }
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            selectHospital('cgkb');
+
+            window.addEventListener('load', syncPanelHeights, { once: true });
+            window.addEventListener('resize', syncPanelHeights);
+            if ('ResizeObserver' in window) {
+                const resultsPanel = document.getElementById('resultsPanel');
+                if (resultsPanel) new ResizeObserver(syncPanelHeights).observe(resultsPanel);
+            }
+        });
+    </script>
+</body>
+</html>
