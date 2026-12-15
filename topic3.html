@@ -19,33 +19,32 @@
             flex-direction: column;
             align-items: center;
             min-height: 100vh;
-            padding: 16px 36px 14px;
+            padding: 18px 40px 14px;
             position: relative;
         }
 
-        /* ==================== ШАПКА: ЛОГОТИП ПО ЦЕНТРУ СВЕРХУ, НАЗАД СПРАВА ==================== */
+        /* ==================== ШАПКА КАК В ТЕме 2: ЛОГОТИП СЛЕВА, ТЕМА В ЦЕНТРЕ, НАЗАД СПРАВА ==================== */
         .header-container {
             width: 100%;
-            max-width: 1360px;
-            display: flex;
-            flex-direction: column;
+            max-width: 1320px;
+            display: grid;
+            grid-template-columns: 160px 1fr 160px;
             align-items: center;
-            text-align: center;
-            position: relative;
-            gap: 10px;
+            gap: 16px;
         }
 
         .gsb-header-logo {
-            height: 62px;
+            height: 64px;
             width: auto;
-            max-width: 190px;
+            max-width: 160px;
             object-fit: contain;
             display: block;
-            margin: 0 auto;
+            justify-self: start;
         }
 
         /* Блок заголовка по ширине самого текста, линия строго равна ширине текста */
         .header-title-block {
+            justify-self: center;
             width: fit-content;
             max-width: 100%;
             text-align: center;
@@ -74,13 +73,11 @@
         }
 
         .back-btn {
-            position: absolute;
-            top: 14px;
-            right: 0;
+            justify-self: end;
             display: inline-flex;
             align-items: center;
             gap: 5px;
-            padding: 6px 13px;
+            padding: 6px 12px;
             border-radius: 8px;
             border: 1.5px solid #00338D;
             background: #f5f8ff;
@@ -121,7 +118,7 @@
             width: 100%;
         }
 
-        /* Рамка строго по размеру самой картинки, без сжатия и без зазоров */
+        /* Плотная посадка рамки строго по контуру самой карточки без белого зазора */
         .module-card {
             display: inline-flex;
             align-items: center;
@@ -131,12 +128,12 @@
             height: auto;
             text-decoration: none;
             background: #ffffff;
-            border: 1.5px solid #cbd5e1;
-            border-radius: 12px;
+            border: 1.5px solid #94a3b8;
+            border-radius: 14px;
             padding: 0;
             overflow: hidden;
             line-height: 0;
-            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.09);
             cursor: pointer;
             transition:
                 transform 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275),
@@ -144,26 +141,28 @@
                 box-shadow 0.28s ease;
         }
 
-        /* Увеличено на 10% относительно Темы 2 (было 203.5px / 19.25vw / 269.5px) */
+        /* Лёгкий масштаб 1.032 срезает белые поля PNG по краям, чтобы рамка ложилась впритык */
         .module-card img {
             display: block;
             height: clamp(224px, 21.18vw, 296.5px);
             width: auto;
             max-width: 100%;
-            border-radius: 10.5px;
-            transition: filter 0.28s ease;
+            transform: scale(1.032);
+            transform-origin: center center;
+            transition: transform 0.28s ease, filter 0.28s ease;
         }
 
         .module-card:hover {
             transform: translateY(-6px) scale(1.035);
-            border-color: #94a3b8;
+            border-color: #00338D;
             box-shadow:
-                0 12px 24px rgba(15, 23, 42, 0.15),
-                0 0 0 3px rgba(148, 163, 184, 0.22);
+                0 12px 24px rgba(0, 51, 141, 0.18),
+                0 0 0 3px rgba(0, 51, 141, 0.16);
             z-index: 5;
         }
 
         .module-card:hover img {
+            transform: scale(1.045);
             filter: brightness(1.02) contrast(1.02);
         }
 
@@ -229,6 +228,10 @@
             }
 
             .header-container {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
                 gap: 10px;
             }
 
@@ -237,11 +240,11 @@
                 order: 1;
                 height: 54px;
                 max-width: 180px;
+                margin: 0 auto;
             }
 
             /* 2. Кнопка «← Назад» сразу под гербом по центру */
             .back-btn {
-                position: static;
                 order: 2;
                 padding: 7px 18px;
                 font-size: 13px;
@@ -291,7 +294,7 @@
                 width: 100%;
                 height: auto;
                 max-width: 100%;
-                border-radius: 10px;
+                transform: scale(1.032);
             }
 
             .module-card:hover {
