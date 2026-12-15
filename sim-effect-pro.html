@@ -148,96 +148,64 @@
         }
     </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-emerald-500 selection:text-white pb-14">
+<body class="min-h-screen antialiased selection:bg-emerald-500 selection:text-white pb-12">
 
-    <!-- ВЕРХНЯЯ ПАНЕЛЬ С КНОПКОЙ ВОЗВРАТА И ЛОГОТИПОМ ALMAU GSB -->
+    <!-- КОМПАКТНАЯ ВЕРХНЯЯ ПАНЕЛЬ С ЛОГОТИПОМ ALMAU GSB И ПРЕСЕТАМИ -->
     <header class="border-b border-slate-800 bg-[#0d1322] sticky top-0 z-30 backdrop-blur-md bg-opacity-95">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
-            <div class="flex items-center gap-4">
-                <!-- Оригинальный логотип из репозитория gsb.logo.jpg с резервным SVG-щитом -->
-                <div class="bg-black px-3 py-2 rounded-xl border border-slate-700 shrink-0 shadow-md flex items-center">
-                    <img src="gsb.logo.jpg" alt="AlmaU Graduate School of Business" class="h-12 w-auto object-contain"
-                         onerror="this.style.display='none'; document.getElementById('fallbackLogo').style.display='flex';">
-                    <div id="fallbackLogo" style="display:none;" class="items-center gap-3">
-                        <svg width="42" height="50" viewBox="0 0 100 118" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M8 6H92V64C92 91 50 112 50 112C50 112 8 91 8 64V6Z" fill="#000000" stroke="#FFFFFF" stroke-width="4.5"/>
-                            <path d="M14 12H86V62C86 85 50 104 50 104C50 104 14 85 14 62V12Z" stroke="#FFFFFF" stroke-width="1.5"/>
-                            <text x="50" y="29" fill="#FFFFFF" font-family="Georgia, serif" font-weight="bold" font-size="16.5" text-anchor="middle" letter-spacing="1.2">ALMAU</text>
-                            <line x1="16" y1="34" x2="84" y2="34" stroke="#FFFFFF" stroke-width="1.5"/>
-                            <path d="M24 41C33 38 43 40 50 45C57 40 67 38 76 41V55C67 52 57 54 50 59C43 54 33 52 24 55V41Z" stroke="#FFFFFF" stroke-width="2.2" fill="none"/>
-                            <line x1="50" y1="45" x2="50" y2="59" stroke="#FFFFFF" stroke-width="2"/>
-                            <path d="M50 58C52 54 57 53 59 56C56 58 52 58 50 58Z" fill="#FFFFFF"/>
-                            <path d="M50 61C41 59 35 66 36 75C37 84 44 89 50 87C56 89 63 84 64 75C65 66 59 59 50 61Z" stroke="#FFFFFF" stroke-width="2.5" fill="none"/>
-                            <path d="M50 67C46 67 44 71 45 75C46 79 51 80 54 77C56 74 55 70 51 70C49 70 48 72 49 74" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" fill="none"/>
-                            <text x="50" y="99" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="700" font-size="11.5" text-anchor="middle" letter-spacing="1.5">G·S·B</text>
-                        </svg>
-                        <div class="leading-tight text-white font-semibold text-xs tracking-tight">
-                            <div>Graduate</div>
-                            <div>School of</div>
-                            <div>Business</div>
-                        </div>
-                    </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-2.5">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="bg-black px-2.5 py-1.5 rounded-lg border border-slate-700 shrink-0 shadow-md flex items-center">
+                    <img src="gsb.logo.png" alt="AlmaU Graduate School of Business" class="h-9 w-auto object-contain">
                 </div>
 
-                <div>
-                    <div class="flex flex-wrap items-center gap-2">
-                        <a href="lecture-3.html" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-semibold rounded-full bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-600 transition">
-                            <span>&larr;</span> К Теме 3
-                        </a>
-                        <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Экономика здравоохранения</span>
-                    </div>
-                    <h1 class="text-lg sm:text-2xl font-extrabold text-white mt-1.5 tracking-tight">
-                        Симулятор 1: Экономическая эффективность медицинской организации
-                    </h1>
-                    <p class="text-xs text-slate-400 mt-0.5 leading-relaxed">
-                        <strong>DRG</strong> (Diagnosis-Related Groups — клинико-затратные группы, КЗГ) &bull; <strong>P4P</strong> (Pay-for-Performance — оплата за качество) &bull; <strong>CEA</strong> (Cost-Effectiveness Analysis — анализ «затраты — эффективность»)
-                    </p>
-                </div>
+                <h1 class="text-sm sm:text-lg font-extrabold text-white tracking-tight truncate">
+                    Симулятор 1: Экономическая эффективность медицинской организации
+                </h1>
             </div>
 
             <!-- Быстрые пресеты сценариев -->
-            <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto justify-start lg:justify-end">
-                <button onclick="applyPreset('base')" class="px-3 py-2 text-xs font-semibold rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition">
+            <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto justify-start lg:justify-end shrink-0">
+                <button onclick="applyPreset('base')" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition">
                     Базовая клиника (ОСМС)
                 </button>
-                <button onclick="applyPreset('capex')" class="px-3 py-2 text-xs font-semibold rounded-xl bg-cyan-950/70 hover:bg-cyan-900/70 text-cyan-300 border border-cyan-700/70 transition">
+                <button onclick="applyPreset('capex')" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-cyan-950/70 hover:bg-cyan-900/70 text-cyan-300 border border-cyan-700/70 transition">
                     Инвестиции в МРТ/КТ
                 </button>
-                <button onclick="applyPreset('yardstick')" class="px-3 py-2 text-xs font-semibold rounded-xl bg-emerald-950/70 hover:bg-emerald-900/70 text-emerald-300 border border-emerald-700/70 transition">
+                <button onclick="applyPreset('yardstick')" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-emerald-950/70 hover:bg-emerald-900/70 text-emerald-300 border border-emerald-700/70 transition">
                     Жесткий тариф КЗГ + P4P
                 </button>
             </div>
         </div>
     </header>
 
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 space-y-6">
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-3.5 space-y-5">
 
         <!-- ОСНОВНАЯ СЕТКА: ПАНЕЛЬ УПРАВЛЕНИЯ (СЛЕВА) + СПИДОМЕТРЫ И KPI (СПРАВА) -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
             <!-- ЛЕВАЯ КОЛОНКА: ИНТЕРАКТИВНЫЕ ВИНТАЖНЫЕ ПОЛЗУНКИ -->
-            <section class="lg:col-span-5 card-neon rounded-2xl p-5 sm:p-6 space-y-5">
-                <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+            <section class="lg:col-span-5 card-neon rounded-2xl p-4 sm:p-5 space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
                     <div>
-                        <h2 class="text-base font-bold text-white flex items-center gap-2">
+                        <h2 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
                             <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
                             Параметры модели клиники
                         </h2>
-                        <p class="text-xs text-slate-400 mt-0.5">Двигайте фейдеры — все индикаторы и графики обновятся сразу</p>
+                        <p class="text-[11px] text-slate-400 mt-0.5">Двигайте фейдеры — все индикаторы и графики обновятся сразу</p>
                     </div>
                     <!-- Переключатель налогового режима КПН РК -->
-                    <div class="flex items-center gap-1.5 bg-slate-900 p-1 rounded-xl border border-slate-700">
-                        <button id="tax0Btn" onclick="setTaxRate(0)" class="px-2.5 py-1 text-xs font-bold rounded-lg bg-emerald-600 text-white transition">КПН 0% (Льгота)</button>
-                        <button id="tax20Btn" onclick="setTaxRate(0.20)" class="px-2.5 py-1 text-xs font-bold rounded-lg text-slate-400 hover:text-white transition">КПН 20%</button>
+                    <div class="flex items-center gap-1 bg-slate-900 p-1 rounded-xl border border-slate-700 shrink-0">
+                        <button id="tax0Btn" onclick="setTaxRate(0)" class="px-2 py-1 text-[11px] font-bold rounded-lg bg-emerald-600 text-white transition">КПН 0% (Льгота)</button>
+                        <button id="tax20Btn" onclick="setTaxRate(0.20)" class="px-2 py-1 text-[11px] font-bold rounded-lg text-slate-400 hover:text-white transition">КПН 20%</button>
                     </div>
                 </div>
 
                 <!-- Блок 1: Оплата и стимулы (ЗЕЛЁНЫЙ) -->
-                <div class="space-y-3.5">
-                    <div class="text-xs font-bold uppercase tracking-wider text-emerald-400">1. Оплата и стимулы (Выручка)</div>
+                <div class="space-y-2.5">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">1. Оплата и стимулы (Выручка)</div>
 
                     <div>
-                        <div class="flex justify-between text-xs mb-1">
+                        <div class="flex justify-between text-xs mb-0.5">
                             <label for="qSlider" class="text-slate-300 font-medium">Поток пролеченных случаев в год (Q)</label>
                             <span id="qVal" class="font-mono-num font-bold text-emerald-400">6 000 сл.</span>
                         </div>
@@ -245,7 +213,7 @@
                     </div>
 
                     <div>
-                        <div class="flex justify-between text-xs mb-1">
+                        <div class="flex justify-between text-xs mb-0.5">
                             <label for="tariffSlider" class="text-slate-300 font-medium">Базовый тариф DRG / КЗГ за 1 случай (P)</label>
                             <span id="tariffVal" class="font-mono-num font-bold text-emerald-400">350 тыс. ₸</span>
                         </div>
@@ -253,7 +221,7 @@
                     </div>
 
                     <div>
-                        <div class="flex justify-between text-xs mb-1">
+                        <div class="flex justify-between text-xs mb-0.5">
                             <label for="p4pSlider" class="text-slate-300 font-medium">Бонус Pay-for-Performance (P4P) за качество</label>
                             <span id="p4pVal" class="font-mono-num font-bold text-emerald-400">+8.0%</span>
                         </div>
@@ -262,11 +230,11 @@
                 </div>
 
                 <!-- Блок 2: Операционные издержки и капитал (КРАСНЫЙ) -->
-                <div class="space-y-3.5 pt-3 border-t border-slate-800">
-                    <div class="text-xs font-bold uppercase tracking-wider text-red-400">2. Операционные издержки и капитал (IC)</div>
+                <div class="space-y-2.5 pt-2.5 border-t border-slate-800">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-red-400">2. Операционные издержки и капитал (IC)</div>
 
                     <div>
-                        <div class="flex justify-between text-xs mb-1">
+                        <div class="flex justify-between text-xs mb-0.5">
                             <label for="vcSlider" class="text-slate-300 font-medium">Переменные затраты на 1 случай (лекарства, расходники)</label>
                             <span id="vcVal" class="font-mono-num font-bold text-red-400">160 тыс. ₸</span>
                         </div>
@@ -274,7 +242,7 @@
                     </div>
 
                     <div>
-                        <div class="flex justify-between text-xs mb-1">
+                        <div class="flex justify-between text-xs mb-0.5">
                             <label for="fcSlider" class="text-slate-300 font-medium">Постоянные расходы (ФОТ, ЖКХ, без амортизации)</label>
                             <span id="fcVal" class="font-mono-num font-bold text-red-400">620 млн ₸/год</span>
                         </div>
@@ -282,7 +250,7 @@
                     </div>
 
                     <div>
-                        <div class="flex justify-between text-xs mb-1">
+                        <div class="flex justify-between text-xs mb-0.5">
                             <label for="icSlider" class="text-slate-300 font-medium">Инвестированный капитал (койки + медоборудование)</label>
                             <span id="icVal" class="font-mono-num font-bold text-red-400">1 400 млн ₸</span>
                         </div>
@@ -291,19 +259,19 @@
                 </div>
 
                 <!-- Блок 3: Мощность коек и клинический эффект CEA (ЖЁЛТЫЙ) -->
-                <div class="space-y-3.5 pt-3 border-t border-slate-800">
-                    <div class="text-xs font-bold uppercase tracking-wider text-amber-400">3. Мощность коек и ценность QALY</div>
+                <div class="space-y-2.5 pt-2.5 border-t border-slate-800">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-amber-400">3. Мощность коек и ценность QALY</div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
-                            <div class="flex justify-between text-xs mb-1">
+                            <div class="flex justify-between text-xs mb-0.5">
                                 <label for="bedsSlider" class="text-slate-300 font-medium">Активные койки</label>
                                 <span id="bedsVal" class="font-mono-num font-bold text-amber-400">110 шт.</span>
                             </div>
                             <input id="bedsSlider" class="vintage-slider slider-amber" type="range" min="30" max="250" step="5" value="110" oninput="recalculate()">
                         </div>
                         <div>
-                            <div class="flex justify-between text-xs mb-1">
+                            <div class="flex justify-between text-xs mb-0.5">
                                 <label for="alosSlider" class="text-slate-300 font-medium">Длительность (ALOS)</label>
                                 <span id="alosVal" class="font-mono-num font-bold text-amber-400">6.0 дн.</span>
                             </div>
@@ -312,7 +280,7 @@
                     </div>
 
                     <div>
-                        <div class="flex justify-between text-xs mb-1">
+                        <div class="flex justify-between text-xs mb-0.5">
                             <label for="qalySlider" class="text-slate-300 font-medium">Прирост QALY (лет качественной жизни) на 100 случаев</label>
                             <span id="qalyVal" class="font-mono-num font-bold text-amber-400">5.5 QALY</span>
                         </div>
@@ -322,7 +290,7 @@
             </section>
 
             <!-- ПРАВАЯ КОЛОНКА: ПЕРЕВОРАЧИВАЕМЫЕ СПИДОМЕТРЫ И КЛЮЧЕВЫЕ ПОКАЗАТЕЛИ -->
-            <section class="lg:col-span-7 space-y-6">
+            <section class="lg:col-span-7 space-y-5">
 
                 <!-- 3 ПЕРЕВОРАЧИВАЕМЫХ АНАЛОГОВЫХ ПРИБОРА (FLIP GAUGES) -->
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -649,11 +617,11 @@
             const btn0 = document.getElementById('tax0Btn');
             const btn20 = document.getElementById('tax20Btn');
             if (rate === 0) {
-                btn0.className = 'px-2.5 py-1 text-xs font-bold rounded-lg bg-emerald-600 text-white transition';
-                btn20.className = 'px-2.5 py-1 text-xs font-bold rounded-lg text-slate-400 hover:text-white transition';
+                btn0.className = 'px-2 py-1 text-[11px] font-bold rounded-lg bg-emerald-600 text-white transition';
+                btn20.className = 'px-2 py-1 text-[11px] font-bold rounded-lg text-slate-400 hover:text-white transition';
             } else {
-                btn20.className = 'px-2.5 py-1 text-xs font-bold rounded-lg bg-cyan-600 text-white transition';
-                btn0.className = 'px-2.5 py-1 text-xs font-bold rounded-lg text-slate-400 hover:text-white transition';
+                btn20.className = 'px-2 py-1 text-[11px] font-bold rounded-lg bg-cyan-600 text-white transition';
+                btn0.className = 'px-2 py-1 text-[11px] font-bold rounded-lg text-slate-400 hover:text-white transition';
             }
             recalculate();
         }
