@@ -458,7 +458,7 @@
     display: block;
   }
 
-  /* УПРАВЛЕНЧЕСКИЙ ВЕРДИКТ (СВЯЗЬ С ГЛАВОЙ 16 WB И ТЕМОЙ 3) */
+  /* УПРАВЛЕНЧЕСКИЙ ВЕРДИКТ */
   .verdict-box {
     background: #131a2a;
     border: 1.5px solid var(--neon-grey);
@@ -515,10 +515,10 @@
   <!-- ШАПКА -->
   <header class="top-header">
     <div class="brand-left">
-      <img src="gsb.logo.jpg" alt="AlmaU Graduate School of Business" class="gsb-logo-img">
+      <img src="gsb.logo.png" alt="AlmaU Graduate School of Business" class="gsb-logo-img">
       <div class="title-block">
         <h1 data-i18n="title">Стресс-тест финансирования клиники РК: Тариф ГОБМП/ОСМС vs. Экономика клиники</h1>
-        <p data-i18n="subtitle">Тема 3: Финансовая устойчивость, разрыв «Costing-to-Budget» (World Bank, Ch. 16), CVP-анализ и ограничение общих ресурсов</p>
+        <p data-i18n="subtitle">Разрыв «Costing-to-Budget», CVP-анализ и ограничение общих ресурсов</p>
       </div>
     </div>
     <div class="header-controls">
@@ -602,7 +602,7 @@
           <span class="slider-title" data-i18n="s4Title">4. Объем услуг и нагрузка на персонал/койки</span>
           <span class="slider-value" id="valVolume">100%</span>
         </div>
-        <div class="slider-hint" data-i18n="s4Hint">Расширение пакета услуг относительно базовой пропускной способности медсестер и коечного фонда (World Bank, p. 303).</div>
+        <div class="slider-hint" data-i18n="s4Hint">Расширение пакета услуг относительно базовой пропускной способности медсестер и коечного фонда.</div>
         <div class="vintage-tuner">
           <div class="tuner-scale"><span>70%</span><span>90%</span><span>110%</span><span>130%</span><span>150%</span></div>
           <input type="range" class="vintage-slider" id="slVolume" min="70" max="150" step="2" value="100">
@@ -615,7 +615,7 @@
           <span class="slider-title" data-i18n="s5Title">5. Доля платных услуг и ДМС в потоке</span>
           <span class="slider-value" id="valPaidShare">20%</span>
         </div>
-        <div class="slider-hint" data-i18n="s5Hint">Переключение мощностей на коммерческих пациентов (маржа +35%) для перекрытия дефицита госзаказа.</div>
+        <div class="slider-hint" data-i18n="s5Hint">Переключение мощностей на коммерческих пациентов для перекрытия дефицита госзаказа.</div>
         <div class="vintage-tuner">
           <div class="tuner-scale"><span>0%</span><span>15%</span><span>30%</span><span>45%</span><span>60%</span></div>
           <input type="range" class="vintage-slider" id="slPaidShare" min="0" max="60" step="1" value="20">
@@ -699,7 +699,7 @@
   </div>
 
   <div class="footer-note">
-    AlmaU Graduate School of Business | Экономика здравоохранения (MBA) | Моделирование на основе методологии World Bank (DCP4, Ch. 16) и модели финансирования ГОБМП/ОСМС РК
+    AlmaU Graduate School of Business | Экономика здравоохранения (MBA) | Моделирование финансирования ГОБМП/ОСМС РК
   </div>
 </div>
 
@@ -707,17 +707,17 @@
   const clinicProfiles = {
     hospital: {
       nameRu: "Городская многопрофильная больница",
-      baseCases: 4200,         // пролеченных случаев / мес
-      normUnitCost: 92000,     // нормативная себестоимость случая, ₸
-      fixedCostMln: 145,       // постоянные расходы (здание, базовый штат, коммуналка), млн ₸
-      varShare: 0.62,          // доля переменных затрат в себестоимости
-      gobmpShare: 0.45,        // доля ГОБМП в госзаказе
-      osmsShare: 0.55,         // доля ОСМС в госзаказе
-      paidMarkup: 1.38         // коэффициент цены платной услуги к нормативной себестоимости
+      baseCases: 4200,
+      normUnitCost: 92000,
+      fixedCostMln: 145,
+      varShare: 0.62,
+      gobmpShare: 0.45,
+      osmsShare: 0.55,
+      paidMarkup: 1.38
     },
     polyclinic: {
       nameRu: "Поликлиника ПМСП (КПН)",
-      baseCases: 28000,        // посещений / прикрепленных услуг в мес
+      baseCases: 28000,
       normUnitCost: 7800,
       fixedCostMln: 98,
       varShare: 0.55,
@@ -743,7 +743,7 @@
   const i18n = {
     ru: {
       title: "Стресс-тест финансирования клиники РК: Тариф ГОБМП/ОСМС vs. Экономика клиники",
-      subtitle: "Тема 3: Финансовая устойчивость, разрыв «Costing-to-Budget» (World Bank, Ch. 16), CVP-анализ и ограничение общих ресурсов",
+      subtitle: "Разрыв «Costing-to-Budget», CVP-анализ и ограничение общих ресурсов",
       clinicLabel: "Профиль медорганизации:",
       clinicHospital: "Городская многопрофильная больница",
       clinicPoly: "Поликлиника ПМСП (КПН)",
@@ -782,7 +782,7 @@
     },
     kz: {
       title: "ҚР клиникасын қаржыландырудың стресс-тесті: ТМККК/МӘМС тарифі vs. Клиника экономикасы",
-      subtitle: "3-тақырып: Қаржылық тұрақтылық, «Costing-to-Budget» алшақтығы (World Bank, Ch. 16), CVP-талдау және ортақ ресурстар шектеуі",
+      subtitle: "«Costing-to-Budget» алшақтығы, CVP-талдау және ортақ ресурстар шектеуі",
       clinicLabel: "Медициналық ұйым профилі:",
       clinicHospital: "Қалалық көпбейінді аурухана",
       clinicPoly: "МСАК емханасы (КПН)",
@@ -821,7 +821,7 @@
     },
     en: {
       title: "Kazakhstan Clinic Financing Stress-Test: GOBMP/OSMS Tariff vs. Clinic Economics",
-      subtitle: "Topic 3: Financial Sustainability, Costing-to-Budget Gap (World Bank, Ch. 16), CVP Analysis & Shared Resource Constraints",
+      subtitle: "Costing-to-Budget Gap, CVP Analysis & Shared Resource Constraints",
       clinicLabel: "Provider Profile:",
       clinicHospital: "City Multidisciplinary Hospital",
       clinicPoly: "PHC Polyclinic (Capitation)",
@@ -839,7 +839,7 @@
       s3Title: "3. Medical Inflation & Payroll Growth",
       s3Hint: "Annual cost escalation in imported consumables, pharmaceuticals, and clinical salaries.",
       s4Title: "4. Service Volume & Multivalent Resource Load",
-      s4Hint: "Package volume expansion relative to baseline nursing and general bed capacity (World Bank, p. 303).",
+      s4Hint: "Package volume expansion relative to baseline nursing and general bed capacity.",
       s5Title: "5. Private Out-of-Pocket & VHI Share",
       s5Hint: "Shifting capacity toward private fee-for-service patients to cross-subsidize public tariff deficits.",
       kpi1Label: "Operating Result (EBITDA / mo)",
@@ -933,7 +933,6 @@
     const clamped = Math.max(min, Math.min(max, value));
     const ratio = (clamped - min) / (max - min);
     const angleDeg = -180 + ratio * 180;
-    const angleRad = (angleDeg * Math.PI) / 180;
 
     function polarToCartesian(centerX, centerY, radius, deg) {
       const rad = (deg * Math.PI) / 180;
@@ -957,7 +956,6 @@
       arcsHtml += `<path d="${arcPath(sDeg, eDeg, r)}" fill="none" stroke="${z.color}" stroke-width="14" stroke-linecap="butt" />`;
     });
 
-    // Тики шкалы
     let ticksHtml = '';
     for (let i = 0; i <= 10; i++) {
       const tDeg = -180 + i * 18;
@@ -998,11 +996,9 @@
     const publicCases = totalCases * (1 - paidShare);
     const paidCases = totalCases * paidShare;
 
-    // 1. Нормативный и фактический костинг (млн ₸)
     const baseVarUnitCost = prof.normUnitCost * prof.varShare;
     const actualVarUnitCost = baseVarUnitCost * (1 + medInf * 0.85);
 
-    // Эффект перегрузки многовалентных ресурсов (>110% мощности резко растут сверхурочные и дефекты)
     const overloadRatio = Math.max(0, volumeMult - 1.10);
     const congestionPenaltyMln = overloadRatio > 0 ? Math.pow(overloadRatio * 10, 1.55) * 4.2 : 0;
     const shifDefectRate = overloadRatio > 0 ? Math.min(0.18, overloadRatio * 0.35) : 0.02;
@@ -1011,7 +1007,6 @@
     const variableCostsMln = (totalCases * actualVarUnitCost) / 1e6;
     const totalActualCostsMln = fixedCostsMln + variableCostsMln + congestionPenaltyMln;
 
-    // 2. Выручка: ГОБМП + ОСМС (с учетом тарифа, бюджетного потолка и штрафов за дефекты) + Платные
     const normativePublicPackageMln = (publicCases * prof.normUnitCost) / 1e6;
     const billedPublicMln = normativePublicPackageMln * tariffCov;
     const actualPublicRevMln = billedPublicMln * budgetAlign * (1 - shifDefectRate);
@@ -1023,12 +1018,10 @@
     const ebitdaMln = totalRevenueMln - totalActualCostsMln;
     const marginPct = totalRevenueMln > 0 ? (ebitdaMln / totalRevenueMln) * 100 : 0;
 
-    // Разрыв между фактическими затратами на госзаказ и реальной оплатой ФСМС
     const publicShareOfTotal = 1 - paidShare;
     const actualPublicCostMln = totalActualCostsMln * publicShareOfTotal;
     const publicFundingGapMln = actualPublicRevMln - actualPublicCostMln;
 
-    // 3. CVP: Точка безубыточности в % от базовой мощности
     const avgRevPerCase = totalCases > 0 ? (totalRevenueMln * 1e6) / totalCases : 0;
     const avgVarCostPerCase = totalCases > 0 ? ((variableCostsMln + congestionPenaltyMln) * 1e6) / totalCases : 0;
     const contribMarginPerCase = avgRevPerCase - avgVarCostPerCase;
@@ -1038,11 +1031,9 @@
       bepPct = Math.round((bepCases / prof.baseCases) * 100);
     }
 
-    // 4. Финансовая защита пациентов (чем выше OOP/платные и чем сильнее дефицит бесплатного пакета, тем ниже защита)
     const oopRevenueShare = totalRevenueMln > 0 ? actualPaidRevMln / totalRevenueMln : 0;
     const protectionScore = Math.max(15, Math.min(98, Math.round(100 - oopRevenueShare * 95 - Math.max(0, (1 - budgetAlign) * 40))));
 
-    // Обновление KPI
     const profitEl = document.getElementById('kpiProfit');
     profitEl.textContent = `${ebitdaMln >= 0 ? '+' : ''}${ebitdaMln.toFixed(1)} млн ₸`;
     profitEl.style.color = ebitdaMln >= 0 ? '#34d399' : '#f87171';
@@ -1070,6 +1061,7 @@
     } else {
       bepEl.textContent = `${bepPct}% мощности`;
       const safetyMargin = Math.round(volumeMult * 100 - bepPct);
+      bepEl.textContent = `${bepPct}% мощности`;
       bepEl.style.color = safetyMargin >= 10 ? '#34d399' : (safetyMargin >= 0 ? '#fbbf24' : '#f87171');
       bepSub.textContent = `Запас прочности: ${safetyMargin >= 0 ? '+' : ''}${safetyMargin}%`;
       bepSub.className = `kpi-sub ${safetyMargin >= 10 ? 'status-good' : (safetyMargin >= 0 ? 'status-warn' : 'status-bad')}`;
@@ -1084,7 +1076,6 @@
       : `Доля OOP в выручке: ${Math.round(oopRevenueShare * 100)}% (Рост платной нагрузки)`;
     protSub.className = `kpi-sub ${protectionScore >= 70 ? 'status-good' : (protectionScore >= 50 ? 'status-warn' : 'status-bad')}`;
 
-    // Спидометры
     const costCoverageRatio = totalActualCostsMln > 0 ? totalRevenueMln / totalActualCostsMln : 0;
     drawAnalogGauge(
       'gaugeFinance',
@@ -1113,11 +1104,9 @@
       `${resourceLoadPct}%`
     );
 
-    // Графики
     drawCvpChart(fixedCostsMln, avgRevPerCase, avgVarCostPerCase, prof.baseCases, volumeMult, bepPct);
-    drawBridgeChart(normativePublicPackageMln, billedPublicMln, actualPublicRevMln, totalRevenueMln, totalActualCostsMln);
+    drawBridgeChart(normativePublicPackageMln, billedPublicMln, actualPaidRevMln, totalRevenueMln, totalActualCostsMln);
 
-    // Управленческий диагноз
     updateVerdict(ebitdaMln, publicFundingGapMln, resourceLoadPct, protectionScore, budgetAlign, tariffCov);
   }
 
@@ -1140,7 +1129,6 @@
     const xOf = (m) => pad.left + (m / maxMult) * plotW;
     const yOf = (val) => pad.top + plotH - (val / maxY) * plotH;
 
-    // Сетка
     ctx.strokeStyle = '#e2e8f0';
     ctx.lineWidth = 1;
     ctx.font = '11px Segoe UI';
@@ -1167,7 +1155,6 @@
       ctx.fillText(`${Math.round(m * 100)}%`, x, H - 12);
     });
 
-    // Постоянные затраты (FC)
     ctx.strokeStyle = '#94a3b8';
     ctx.setLineDash([5, 4]);
     ctx.lineWidth = 2;
@@ -1177,7 +1164,6 @@
     ctx.stroke();
     ctx.setLineDash([]);
 
-    // Полные затраты (TC)
     ctx.strokeStyle = '#dc2626';
     ctx.lineWidth = 2.8;
     ctx.beginPath();
@@ -1185,7 +1171,6 @@
     ctx.lineTo(xOf(maxMult), yOf(maxCost));
     ctx.stroke();
 
-    // Выручка (TR)
     ctx.strokeStyle = '#0284c7';
     ctx.lineWidth = 2.8;
     ctx.beginPath();
@@ -1193,7 +1178,6 @@
     ctx.lineTo(xOf(maxMult), yOf(maxRev));
     ctx.stroke();
 
-    // Текущая рабочая точка клиники
     const curX = xOf(currentVolMult);
     const curRev = (baseCases * currentVolMult * revPerCase) / 1e6;
     const curCost = fixedMln + (baseCases * currentVolMult * varCostPerCase) / 1e6;
@@ -1207,7 +1191,6 @@
     ctx.stroke();
     ctx.setLineDash([]);
 
-    // Точки на графике
     ctx.fillStyle = '#0284c7';
     ctx.beginPath();
     ctx.arc(curX, yOf(curRev), 5, 0, Math.PI * 2);
@@ -1218,7 +1201,6 @@
     ctx.arc(curX, yOf(curCost), 5, 0, Math.PI * 2);
     ctx.fill();
 
-    // Точка безубыточности
     if (bepPct > 0 && bepPct <= 155) {
       const bx = xOf(bepPct / 100);
       const by = yOf((baseCases * (bepPct / 100) * revPerCase) / 1e6);
@@ -1237,7 +1219,7 @@
     }
   }
 
-  function drawBridgeChart(normPkg, billedPub, paidPub, totalRev, totalCost) {
+  function drawBridgeChart(normPkg, billedPub, paidRev, totalRev, totalCost) {
     const canvas = document.getElementById('bridgeCanvas');
     const ctx = canvas.getContext('2d');
     const W = canvas.width, H = canvas.height;
@@ -1246,7 +1228,7 @@
     const bars = [
       { label: 'Норматив\nпакета', val: normPkg, color: '#64748b' },
       { label: 'Тариф\nФСМС', val: billedPub, color: '#38bdf8' },
-      { label: 'Оплата\nпо лимиту', val: paidPub, color: '#0284c7' },
+      { label: 'Платные\n/ ДМС', val: paidRev, color: '#0284c7' },
       { label: 'Итого\nвыручка', val: totalRev, color: '#10b981' },
       { label: 'Факт.\nзатраты', val: totalCost, color: '#ef4444' }
     ];
@@ -1275,12 +1257,16 @@
 
     bars.forEach((b, idx) => {
       const x = pad.left + idx * slotW + (slotW - barW) / 2;
-      const barH = (b.val / maxVal) * plotH;
+      const barH = Math.max(0, (b.val / maxVal) * plotH);
       const y = pad.top + plotH - barH;
 
       ctx.fillStyle = b.color;
       ctx.beginPath();
-      ctx.roundRect(x, y, barW, barH, [5, 5, 0, 0]);
+      if (typeof ctx.roundRect === 'function') {
+        ctx.roundRect(x, y, barW, barH, [5, 5, 0, 0]);
+      } else {
+        ctx.rect(x, y, barW, barH);
+      }
       ctx.fill();
 
       ctx.fillStyle = '#0f172a';
@@ -1304,7 +1290,7 @@
 
     if (ebitda < 0 && loadPct > 115) {
       box.style.borderLeftColor = '#ef4444';
-      title.textContent = 'КРИТИЧЕСКИЙ СЦЕНАРИЙ: Ловушка «необеспеченного расширения пакета» (World Bank, Ch. 16)';
+      title.textContent = 'КРИТИЧЕСКИЙ СЦЕНАРИЙ: Ловушка «необеспеченного расширения пакета»';
       text.textContent = `Клиника работает в убыток (${ebitda.toFixed(1)} млн ₸/мес.) при перегрузке медсестер и коечного фонда (${loadPct}%). Расширение объема услуг ГОБМП/ОСМС без синхронного увеличения бюджета ФСМС и пропускной способности приводит к росту сверхурочных расходов и штрафам за дефекты.`;
     } else if (ebitda < 0) {
       box.style.borderLeftColor = '#ef4444';
