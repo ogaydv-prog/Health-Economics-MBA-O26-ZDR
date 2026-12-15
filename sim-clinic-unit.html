@@ -206,13 +206,9 @@
     <!-- Верхняя панель управления -->
     <header class="border-b border-[#2a3242] bg-[#151922]/95 sticky top-0 z-30 backdrop-blur-md">
         <div class="max-w-[1680px] mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-            <!-- Заголовок -->
+            <!-- Заголовок и логотип -->
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500/20 to-sky-500/20 border border-emerald-400/35 flex items-center justify-center shadow-inner">
-                    <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
-                    </svg>
-                </div>
+                <img src="gsb.logo.png" alt="AlmaU Graduate School of Business" class="h-10 w-auto object-contain rounded-lg bg-black p-1 border border-slate-700 shrink-0">
                 <div>
                     <div class="flex items-center gap-2 flex-wrap">
                         <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-100">
@@ -971,9 +967,8 @@
 
             const totalInc = incItems.reduce((a, b) => a + b.val, 0);
             const totalExp = expItems.reduce((a, b) => a + b.val, 0);
-            const netBalance = totalInc - totalExp; // > 0 профицит, < 0 дефицит (кредиторская задолженность)
+            const netBalance = totalInc - totalExp;
 
-            // Обновляем подписи долей на слайдерах
             incItems.forEach(item => {
                 const share = totalInc > 0 ? (item.val / totalInc) * 100 : 0;
                 const sr = document.getElementById(`subRight-${item.id}`);
@@ -989,21 +984,18 @@
             document.getElementById('incomeTotalBadge').textContent = `${totalInc.toFixed(1)} млн`;
             document.getElementById('expenseTotalBadge').textContent = `${totalExp.toFixed(1)} млн`;
 
-            // KPI 1: Поступления
             const incDeltaPct = baseInc > 0 ? ((totalInc - baseInc) / baseInc) * 100 : 0;
             const incSign = incDeltaPct >= 0 ? '+' : '';
             document.getElementById('kpiIncDelta').textContent = `${incSign}${incDeltaPct.toFixed(1)}%`;
             document.getElementById('kpiIncValue').textContent = formatMln(totalInc);
             document.getElementById('kpiIncSub').textContent = `Факт отчёта: ${formatMln(baseInc)}`;
 
-            // KPI 2: Расходы
             const expDeltaPct = baseExp > 0 ? ((totalExp - baseExp) / baseExp) * 100 : 0;
             const expSign = expDeltaPct >= 0 ? '+' : '';
             document.getElementById('kpiExpDelta').textContent = `${expSign}${expDeltaPct.toFixed(1)}%`;
             document.getElementById('kpiExpValue').textContent = formatMln(totalExp);
             document.getElementById('kpiExpSub').textContent = `Факт отчёта: ${formatMln(baseExp)}`;
 
-            // KPI 3: Сальдо (Профицит / Дефицит)
             const balCard = document.getElementById('kpiBalCard');
             const balVal = document.getElementById('kpiBalValue');
             const balBadge = document.getElementById('kpiBalBadge');
@@ -1031,7 +1023,6 @@
             }
             document.getElementById('kpiBalSub').textContent = `Доля ФСМС в доходах: ${fsmsShare.toFixed(1)}%`;
 
-            // KPI 4: Защищённые статьи (ФОТ + Медикаменты)
             const fotVal = expItems.filter(x => x.isFot).reduce((a, b) => a + b.val, 0);
             const medVal = expItems.filter(x => x.isMed).reduce((a, b) => a + b.val, 0);
             const paidVal = incItems.filter(x => x.isPaid).reduce((a, b) => a + b.val, 0);
@@ -1043,7 +1034,6 @@
             document.getElementById('kpiProtectedValue').textContent = `${protShare.toFixed(1)}% (${(fotVal + medVal).toFixed(0)})`;
             document.getElementById('kpiProtectedSub').textContent = `Платные услуги: ${paidShare.toFixed(1)}% доходов`;
 
-            // Балансировка узлов для Sankey
             const stage1Nodes = [...incItems];
             const stage3Nodes = [...expItems];
 
@@ -1086,7 +1076,6 @@
             const col2X = 579;
             const col3X = 953;
 
-            // Стадия 1: Источники доходов
             const gap1 = 18;
             const availH1 = usableH - gap1 * (srcItems.length - 1);
             let y1 = padTop;
@@ -1104,7 +1093,6 @@
                 curY1 += n.h + gap1 * scale1;
             });
 
-            // Стадия 2: Финансовые контуры стационара
             const midTotals = {};
             MID_CHANNELS.forEach(m => midTotals[m.id] = 0);
             stage1.forEach(s => {
@@ -1131,7 +1119,6 @@
                 curY2 += n.h + gap2 * scale2;
             });
 
-            // Стадия 3: Статьи расходов
             const gap3 = 16;
             const availH3 = usableH - gap3 * (dstItems.length - 1);
             let y3 = padTop;
@@ -1154,7 +1141,6 @@
             let nodesHtml = `<g id="nodesLayer">`;
             let linkIdx = 0;
 
-            // Потоки Стадия 1 -> Стадия 2
             stage1.forEach(sNode => {
                 MID_CHANNELS.forEach(m => {
                     const share = sNode.midAlloc[m.id] || 0;
@@ -1198,7 +1184,6 @@
                 });
             });
 
-            // Потоки Стадия 2 -> Стадия 3 (пропорциональная маршрутизация из 2 контуров бюджета в статьи расходов)
             const mGobmp = stage2.find(n => n.id === 'midGobmpOsms');
             const mPaid = stage2.find(n => n.id === 'midPaidLocal');
 
@@ -1251,7 +1236,6 @@
             defsHtml += `</defs>`;
             ribbonsHtml += `</g>`;
 
-            // Отрисовка узлов Стадии 1
             stage1.forEach(n => {
                 const sharePct = ((n.val / totalVol) * 100).toFixed(1);
                 const midY = n.y + n.h / 2;
@@ -1274,7 +1258,6 @@
                 `;
             });
 
-            // Отрисовка узлов Стадии 2
             stage2.forEach(n => {
                 const sharePct = ((n.val / totalVol) * 100).toFixed(1);
                 const midY = Math.max(26, Math.min(H - 26, n.y + n.h / 2));
@@ -1298,7 +1281,6 @@
                 `;
             });
 
-            // Отрисовка узлов Стадии 3
             stage3.forEach(n => {
                 const sharePct = ((n.val / totalVol) * 100).toFixed(1);
                 const midY = n.y + n.h / 2;
@@ -1336,7 +1318,11 @@
         }
 
         function escapeAttr(str) {
-            return String(str).replace(/'/g, "\\'").replace(/"/g, '&quot;');
+            return String(str)
+                .replace(/\\/g, '\\\\')
+                .replace(/'/g, "\\'")
+                .replace(/"/g, '&quot;')
+                .replace(/\r?\n/g, ' ');
         }
 
         // =========================================================================
