@@ -160,7 +160,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3">
             <div class="flex items-center gap-3.5">
                 <div class="bg-black px-2.5 py-1.5 rounded-xl border border-slate-700 shrink-0 shadow-md flex items-center">
-                    <img src="gsb.logo.jpg" alt="AlmaU Graduate School of Business" class="h-11 w-auto object-contain">
+                    <img src="gsb.logo.png" alt="AlmaU Graduate School of Business" class="h-11 w-auto object-contain">
                 </div>
 
                 <div>
@@ -916,17 +916,26 @@
                     ctx.lineTo(px, chartArea.bottom);
                     ctx.stroke();
 
+                    ctx.font = 'bold 10.5px Inter, sans-serif';
+                    const textW = ctx.measureText(labelText).width;
+                    const boxW = textW + 10;
+                    const boxH = 16;
+                    const clampedX = Math.max(chartArea.left + boxW / 2 + 2, Math.min(chartArea.right - boxW / 2 - 2, px));
+                    const boxY = chartArea.top + yOffset - 11;
+
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+                    ctx.fillRect(clampedX - boxW / 2, boxY, boxW, boxH);
+
                     ctx.fillStyle = color;
-                    ctx.font = 'bold 11px Inter, sans-serif';
                     ctx.textAlign = 'center';
-                    ctx.fillText(labelText, px, chartArea.top + yOffset);
+                    ctx.fillText(labelText, clampedX, chartArea.top + yOffset);
                 }
 
                 if (isFinite(Q0) && Q0 <= maxAxisQ) {
-                    drawVerticalMarker(Q0, '#e11d48', `Q₀=${Q0}`, true, 14);
+                    drawVerticalMarker(Q0, '#e11d48', `Q₀=${Q0}`, true, 15);
                 }
-                drawVerticalMarker(Q, '#2563eb', `План Q=${Q}`, false, 28);
-                drawVerticalMarker(Qmax, '#d97706', `Qmax=${Qmax}`, true, 14);
+                drawVerticalMarker(Q, '#2563eb', `План Q=${Q}`, false, 32);
+                drawVerticalMarker(Qmax, '#d97706', `Qmax=${Qmax}`, true, 49);
 
                 if (isFinite(Q0) && Q0 <= maxAxisQ && Q0 <= Qmax) {
                     const bepX = x.getPixelForValue(Q0);
