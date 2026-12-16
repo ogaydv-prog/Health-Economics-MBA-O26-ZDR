@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="ru" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTA Симулятор: QALY, ICER и WTP | Almaty GSB (MBA O26 ZDR)</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            darkbg: '#070d17',
+            cardbg: '#0f172a',
+            accentblue: '#0052ff',
+            emeraldgreen: '#00c853',
+            crimsonred: '#ff1744',
+            burgundy: '#800020'
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background-color: #070d17;
+      color: #f1f5f9;
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .mono-font { font-family: 'JetBrains Mono', monospace; }
+
+    /* Винтажный металлический слайдер с узкой красной полоской */
+    input[type="range"].vintage-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: #141d2e;
+      height: 8px;
+      border-radius: 4px;
+      outline: none;
+      border: 1px solid #2d3748;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.8);
+    }
+    input[type="range"].vintage-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 24px;
+      border-radius: 2px;
+      background: linear-gradient(
+        to right,
+        #2a2a2a 0%,
+        #a2a2a2 15%,
+        #ffffff 45%,
+        #ff1744 46%,
+        #ff1744 54%,
+        #ffffff 55%,
+        #a2a2a2 85%,
+        #2a2a2a 100%
+      );
+      border: 1px solid #111;
+      cursor: pointer;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.6);
+      transition: transform 0.1s;
+    }
+    input[type="range"].vintage-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+    }
+
+    /* Логотип Almaty GSB без белой подложки */
+    .gsb-logo-pad {
+      background: transparent;
+      border: none;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    .gsb-logo-pad:hover {
+      transform: translateY(-1px);
+      opacity: 0.92;
+    }
+    .gsb-logo-pad img {
+      max-height: 60px;
+      max-width: 260px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+  </style>
+</head>
+<body class="p-3 md:p-6">
+
+<div class="w-full max-w-[1700px] mx-auto space-y-5">
+
+  <!-- Header -->
+  <header class="bg-[#0f172a] border border-slate-800 rounded-2xl p-5 shadow-2xl flex flex-col lg:flex-row justify-between items-start lg:items-center gap-5">
+    <div class="flex flex-col sm:flex-row items-start sm:items-center gap-5">
+      <div class="gsb-logo-pad shrink-0" onclick="document.getElementById('gsbLogoInput').click()" title="Нажмите, чтобы прикрепить логотип Almaty GSB">
+        <img id="gsbLogoImg" src="gsb-logo.png" alt="Almaty GSB — Graduate School of Business" onload="onLogoLoad()" onerror="onLogoError()">
+        <div id="gsbLogoPlaceholder" class="flex items-center gap-3 text-slate-100 select-none">
+          <svg class="w-10 h-11 shrink-0" viewBox="0 0 40 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4H36V21C36 31.2 28.8 37.5 20 41C11.2 37.5 4 31.2 4 21V4Z" fill="#0F294A" stroke="#C59B27" stroke-width="2.2"/>
+            <path d="M10 12H30M20 12V33M12 21H28" stroke="#C59B27" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="20" cy="21" r="4" fill="#FFFFFF"/>
+          </svg>
+          <div class="leading-tight text-left">
+            <div class="text-sm font-black tracking-wide text-white">ALMATY GSB</div>
+            <div class="text-[11px] font-bold text-slate-300">Graduate School of Business</div>
+            <div id="logo-upload-hint" class="text-[10px] text-sky-400 font-semibold mt-0.5">+ Нажмите, чтобы вставить герб</div>
+          </div>
+        </div>
+        <input type="file" id="gsbLogoInput" accept="image/*" class="hidden" onchange="handleLogoUpload(event)">
+      </div>
+
+      <div>
+        <div class="flex flex-wrap items-center gap-2 mb-1.5">
+          <span class="bg-[#800020] text-white text-[11px] font-black px-2.5 py-0.5 rounded tracking-widest uppercase" data-i18n="badge_lecture">MBA Лекция · Тема 4</span>
+          <span class="bg-[#0052ff]/20 border border-[#0052ff]/40 text-sky-300 text-[11px] font-bold px-2.5 py-0.5 rounded tracking-wider uppercase" data-i18n="badge_group">Группа: MBA O26 ZDR</span>
+          <span class="bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11px] font-bold px-2.5 py-0.5 rounded tracking-wider uppercase">HTA · QALY · ICER · BIA</span>
+        </div>
+        <h1 class="text-2xl md:text-3xl font-black text-white" data-i18n="main_title">Оценка технологий здравоохранения (HTA): QALY и ICER</h1>
+      </div>
+    </div>
+
+    <!-- Переключатель языка RU / EN -->
+    <div class="flex items-center gap-1.5 bg-[#070d17] p-1.5 rounded-xl border border-slate-800 self-end lg:self-center">
+      <button onclick="setLang('ru')" id="btn-lang-ru" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-white bg-[#0052ff] transition-all">RU</button>
+      <button onclick="setLang('en')" id="btn-lang-en" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition-all">EN</button>
+    </div>
+  </header>
+
+  <!-- Панель сценарных пресетов для разбора в группе -->
+  <section class="bg-[#0f172a] border border-slate-800 rounded-2xl p-4 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+    <span class="text-xs font-bold uppercase tracking-wider text-slate-400 shrink-0" data-i18n="presets_lbl">Кейсы для разбора:</span>
+    <div class="flex flex-wrap gap-2">
+      <button onclick="applyPreset('cardio')" class="preset-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-[#0052ff] text-white border border-[#0052ff] transition-all" data-i18n="pr_cardio">1. Кардиоскрининг + телемониторинг</button>
+      <button onclick="applyPreset('onco')" class="preset-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-[#141d2e] text-slate-300 border border-slate-700 hover:text-white transition-all" data-i18n="pr_onco">2. Таргетная онкотерапия (2-я линия)</button>
+      <button onclick="applyPreset('ai')" class="preset-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-[#141d2e] text-slate-300 border border-slate-700 hover:text-white transition-all" data-i18n="pr_ai">3. ИИ-сортировка инсультов (экономия коек)</button>
+      <button onclick="applyPreset('orphan')" class="preset-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-[#141d2e] text-slate-300 border border-slate-700 hover:text-white transition-all" data-i18n="pr_orphan">4. Дорогостоящий орфанный препарат</button>
+    </div>
+  </section>
+
+  <!-- Основная рабочая зона -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+    <!-- Левая колонка: Слайдеры параметров -->
+    <div class="lg:col-span-4 space-y-4">
+
+      <!-- Блок 1: Базовая терапия (Стандарт) -->
+      <div class="bg-[#0f172a] border border-slate-800 rounded-2xl p-5 shadow-xl space-y-3.5">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+          <h2 class="text-xs font-bold text-slate-300 uppercase tracking-wider" data-i18n="blk_std_hdr">1. Стандарт лечения (Comparator)</h2>
+          <span class="mono-font text-xs font-bold text-slate-400" id="qaly0-badge">3.10 QALY</span>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs text-slate-300 mb-1">
+            <span data-i18n="sl_c0">Затраты на 1 пациента (C₀)</span>
+            <strong id="lbl-c0" class="mono-font text-white">600 тыс. ₸</strong>
+          </div>
+          <input type="range" id="sl-c0" min="100" max="3000" step="50" value="600" class="vintage-slider w-full" oninput="updateHTA()">
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs text-slate-300 mb-1">
+            <span data-i18n="sl_l0">Ожидаемые годы жизни (L₀)</span>
+            <strong id="lbl-l0" class="mono-font text-sky-400">5.0 лет</strong>
+          </div>
+          <input type="range" id="sl-l0" min="1.0" max="15.0" step="0.2" value="5.0" class="vintage-slider w-full" oninput="updateHTA()">
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs text-slate-300 mb-1">
+            <span data-i18n="sl_u0">Качество жизни / утилитарность (U₀)</span>
+            <strong id="lbl-u0" class="mono-font text-sky-400">0.62</strong>
+          </div>
+          <input type="range" id="sl-u0" min="0.10" max="1.00" step="0.02" value="0.62" class="vintage-slider w-full" oninput="updateHTA()">
+        </div>
+      </div>
+
+      <!-- Блок 2: Новая технология -->
+      <div class="bg-[#0f172a] border border-slate-800 rounded-2xl p-5 shadow-xl space-y-3.5">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+          <h2 class="text-xs font-bold text-[#0052ff] uppercase tracking-wider" data-i18n="blk_new_hdr">2. Новая технология (Intervention)</h2>
+          <span class="mono-font text-xs font-bold text-[#00c853]" id="qaly1-badge">5.30 QALY</span>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs text-slate-300 mb-1">
+            <span data-i18n="sl_c1">Затраты на 1 пациента (C₁)</span>
+            <strong id="lbl-c1" class="mono-font text-[#ff1744]">1 850 тыс. ₸</strong>
+          </div>
+          <input type="range" id="sl-c1" min="100" max="6000" step="50" value="1850" class="vintage-slider w-full" oninput="updateHTA()">
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs text-slate-300 mb-1">
+            <span data-i18n="sl_l1">Ожидаемые годы жизни (L₁)</span>
+            <strong id="lbl-l1" class="mono-font text-[#00c853]">6.8 лет</strong>
+          </div>
+          <input type="range" id="sl-l1" min="1.0" max="15.0" step="0.2" value="6.8" class="vintage-slider w-full" oninput="updateHTA()">
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs text-slate-300 mb-1">
+            <span data-i18n="sl_u1">Качество жизни / утилитарность (U₁)</span>
+            <strong id="lbl-u1" class="mono-font text-[#00c853]">0.78</strong>
+          </div>
+          <input type="range" id="sl-u1" min="0.10" max="1.00" step="0.02" value="0.78" class="vintage-slider w-full" oninput="updateHTA()">
+        </div>
+      </div>
+
+      <!-- Блок 3: Регуляторный порог WTP и когорта -->
+      <div class="bg-[#0f172a] border border-slate-800 rounded-2xl p-5 shadow-xl space-y-3.5">
+        <h2 class="text-xs font-bold text-amber-400 uppercase tracking-wider border-b border-slate-800 pb-2" data-i18n="blk_reg_hdr">3. Регуляторный порог и когорта</h2>
+
+        <div>
+          <div class="flex justify-between text-xs text-slate-300 mb-1">
+            <span data-i18n="sl_wtp">Порог готовности платить (λ / WTP)</span>
+            <strong id="lbl-wtp" class="mono-font text-amber-400">4.50 млн ₸ / QALY</strong>
+          </div>
+          <input type="range" id="sl-wtp" min="1.0" max="15.0" step="0.25" value="4.50" class="vintage-slider w-full" oninput="updateHTA()">
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs text-slate-300 mb-1">
+            <span data-i18n="sl_pop">Целевая когорта пациентов (N)</span>
+            <strong id="lbl-pop" class="mono-font text-white">800 чел.</strong>
+          </div>
+          <input type="range" id="sl-pop" min="100" max="5000" step="100" value="800" class="vintage-slider w-full" oninput="updateHTA()">
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Правая колонка: Метрики HTA, Графики и Управленческий вывод -->
+    <div class="lg:col-span-8 space-y-5">
+
+      <!-- 4 KPI карточки -->
+      <div class="grid grid-cols-2 xl:grid-cols-4 gap-3.5">
+        <div class="bg-[#0f172a] border border-slate-800 rounded-2xl p-4 shadow-xl">
+          <span class="text-[11px] font-bold text-slate-400 uppercase block mb-1" data-i18n="kpi_dqaly">Прирост эффекта (ΔQALY)</span>
+          <strong id="val-dqaly" class="mono-font text-xl md:text-2xl font-black text-[#00c853]">+2.20</strong>
+          <span id="sub-dqaly" class="text-[11px] text-slate-400 block mt-1">3.10 → 5.30 QALY</span>
+        </div>
+
+        <div class="bg-[#0f172a] border border-slate-800 rounded-2xl p-4 shadow-xl">
+          <span class="text-[11px] font-bold text-slate-400 uppercase block mb-1" data-i18n="kpi_dc">Инкрем. затраты (ΔC)</span>
+          <strong id="val-dc" class="mono-font text-xl md:text-2xl font-black text-white">+1 250 тыс. ₸</strong>
+          <span id="sub-dc" class="text-[11px] text-slate-400 block mt-1">на 1 пациента</span>
+        </div>
+
+        <div class="bg-[#0f172a] border border-slate-800 rounded-2xl p-4 shadow-xl">
+          <span class="text-[11px] font-bold text-slate-400 uppercase block mb-1">ICER (ΔC / ΔQALY)</span>
+          <strong id="val-icer" class="mono-font text-xl md:text-2xl font-black text-sky-400">567 тыс. ₸</strong>
+          <span id="sub-icer" class="text-[11px] text-slate-400 block mt-1">за 1 добавленный QALY</span>
+        </div>
+
+        <div class="bg-[#0f172a] border border-slate-800 rounded-2xl p-4 shadow-xl">
+          <span class="text-[11px] font-bold text-slate-400 uppercase block mb-1" data-i18n="kpi_bia">Влияние на бюджет (BIA)</span>
+          <strong id="val-bia" class="mono-font text-xl md:text-2xl font-black text-amber-400">+1 000 млн ₸</strong>
+          <span id="sub-nmb" class="text-[11px] text-slate-400 block mt-1">NMB: +8 668 тыс. ₸</span>
+        </div>
+      </div>
+
+      <!-- Баннер решения формулярной комиссии (HTA Verdict) -->
+      <div id="verdict-box" class="p-4 rounded-2xl border bg-emerald-500/10 border-emerald-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span id="verdict-title" class="text-sm font-black text-[#00c853] block">РЕШЕНИЕ HTA: ЭКОНОМИЧЕСКИ ЭФФЕКТИВНА (ICER ≤ WTP)</span>
+          <p id="verdict-desc" class="text-xs text-slate-200 mt-1">Технология укладывается в порог готовности платить. Чистая денежная выгода (NMB) положительна.</p>
+        </div>
+        <div class="bg-[#070d17]/80 border border-slate-700 rounded-xl px-3.5 py-2 text-right shrink-0">
+          <span class="text-[10px] text-slate-400 uppercase block" data-i18n="lbl_ceiling">Пороговая цена (C₁ max):</span>
+          <strong id="val-ceiling" class="mono-font text-sm font-bold text-white">10 518 тыс. ₸</strong>
+        </div>
+      </div>
+
+      <!-- Два графика рядом -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+        <!-- Плоскость затраты-эффективность -->
+        <div class="xl:col-span-7 bg-[#0f172a] border border-slate-800 rounded-2xl p-5 shadow-xl flex flex-col">
+          <h3 class="text-xs font-bold text-white uppercase tracking-wider mb-3" data-i18n="ch1_title">Плоскость «Затраты — Эффективность» (CE Plane)</h3>
+          <div class="h-[300px] w-full">
+            <canvas id="cePlaneCanvas"></canvas>
+          </div>
+        </div>
+
+        <!-- Сравнение затрат и ценового коридора -->
+        <div class="xl:col-span-5 bg-[#0f172a] border border-slate-800 rounded-2xl p-5 shadow-xl flex flex-col">
+          <h3 class="text-xs font-bold text-white uppercase tracking-wider mb-3" data-i18n="ch2_title">Сравнение затрат и порогового потолка (тыс. ₸)</h3>
+          <div class="h-[300px] w-full">
+            <canvas id="costBarCanvas"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Методический комментарий для MBA -->
+      <div class="bg-[#141d2e] border border-slate-700/80 rounded-2xl p-4 text-xs text-slate-300 leading-relaxed space-y-1.5" data-i18n="hta_comment">
+        <strong class="text-sky-400 block">Управленческая логика HTA (для защиты на формулярной комиссии):</strong>
+        <p>• <strong>QALY = Годы жизни (L) × Утилитарность (U):</strong> объединяет количественный выигрыш (выживаемость) и качество жизни пациента (шкала от 0 — смерть до 1 — полное здоровье).</p>
+        <p>• <strong>ICER = (C₁ − C₀) / (QALY₁ − QALY₀):</strong> цена каждого дополнительного года качественной жизни. Если точка лежит ниже пунктирной линии порога <strong>λ (WTP)</strong>, технология эффективна.</p>
+        <p>• <strong>Переговоры о цене (Risk-Sharing):</strong> если технология клинически полезна (ΔQALY &gt; 0), но её ICER выше порога WTP, регулятор не обязан сразу отказывать — можно рассчитать пороговый потолок <strong>C₁ max = C₀ + λ · ΔQALY</strong> и потребовать от производителя дисконт или соглашение разделения рисков.</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  let currentLang = 'ru';
+  const LOGO_KEY = 'almau_gsb_prem_logo_v1';
+
+  const i18n = {
+    ru: {
+      badge_lecture: 'MBA Лекция · Тема 4',
+      badge_group: 'Группа: MBA O26 ZDR',
+      main_title: 'Оценка технологий здравоохранения (HTA): QALY и ICER',
+      logo_hint: '+ Нажмите, чтобы вставить герб',
+      presets_lbl: 'Кейсы для разбора:',
+      pr_cardio: '1. Кардиоскрининг + телемониторинг',
+      pr_onco: '2. Таргетная онкотерапия (2-я линия)',
+      pr_ai: '3. ИИ-сортировка инсультов (экономия коек)',
+      pr_orphan: '4. Дорогостоящий орфанный препарат',
+      blk_std_hdr: '1. Стандарт лечения (Comparator)',
+      sl_c0: 'Затраты на 1 пациента (C₀)',
+      sl_l0: 'Ожидаемые годы жизни (L₀)',
+      sl_u0: 'Качество жизни / утилитарность (U₀)',
+      blk_new_hdr: '2. Новая технология (Intervention)',
+      sl_c1: 'Затраты на 1 пациента (C₁)',
+      sl_l1: 'Ожидаемые годы жизни (L₁)',
+      sl_u1: 'Качество жизни / утилитарность (U₁)',
+      blk_reg_hdr: '3. Регуляторный порог и когорта',
+      sl_wtp: 'Порог готовности платить (λ / WTP)',
+      sl_pop: 'Целевая когорта пациентов (N)',
+      kpi_dqaly: 'Прирост эффекта (ΔQALY)',
+      kpi_dc: 'Инкрем. затраты (ΔC)',
+      kpi_bia: 'Влияние на бюджет (BIA)',
+      lbl_ceiling: 'Пороговая цена (C₁ max):',
+      ch1_title: 'Плоскость «Затраты — Эффективность» (CE Plane)',
+      ch2_title: 'Сравнение затрат и порогового потолка (тыс. ₸)',
+      hta_comment: '<strong class="text-sky-400 block">Управленческая логика HTA (для защиты на формулярной комиссии):</strong><p>• <strong>QALY = Годы жизни (L) × Утилитарность (U):</strong> объединяет количественный выигрыш (выживаемость) и качество жизни пациента (шкала от 0 — смерть до 1 — полное здоровье).</p><p>• <strong>ICER = (C₁ − C₀) / (QALY₁ − QALY₀):</strong> цена каждого дополнительного года качественной жизни. Если точка лежит ниже пунктирной линии порога <strong>λ (WTP)</strong>, технология эффективна.</p><p>• <strong>Переговоры о цене (Risk-Sharing):</strong> если технология клинически полезна (ΔQALY &gt; 0), но её ICER выше порога WTP, регулятор не обязан сразу отказывать — можно рассчитать пороговый потолок <strong>C₁ max = C₀ + λ · ΔQALY</strong> и потребовать от производителя дисконт или соглашение разделения рисков.</p>'
+    },
+    en: {
+      badge_lecture: 'MBA Lecture · Topic 4',
+      badge_group: 'Cohort: MBA O26 ZDR',
+      main_title: 'Health Technology Assessment (HTA): QALY & ICER',
+      logo_hint: '+ Click to attach GSB crest',
+      presets_lbl: 'Classroom Case Presets:',
+      pr_cardio: '1. Cardio Screening + Telemonitoring',
+      pr_onco: '2. Targeted Oncology Therapy (2nd Line)',
+      pr_ai: '3. AI Stroke Triage (Bed-Day Saving)',
+      pr_orphan: '4. High-Cost Orphan Drug',
+      blk_std_hdr: '1. Standard of Care (Comparator)',
+      sl_c0: 'Cost per Patient (C₀)',
+      sl_l0: 'Life Years Expected (L₀)',
+      sl_u0: 'Quality of Life / Utility (U₀)',
+      blk_new_hdr: '2. New Health Technology (Intervention)',
+      sl_c1: 'Cost per Patient (C₁)',
+      sl_l1: 'Life Years Expected (L₁)',
+      sl_u1: 'Quality of Life / Utility (U₁)',
+      blk_reg_hdr: '3. Regulatory Threshold & Cohort',
+      sl_wtp: 'Willingness-to-Pay Threshold (λ / WTP)',
+      sl_pop: 'Target Patient Cohort (N)',
+      kpi_dqaly: 'Incremental Effect (ΔQALY)',
+      kpi_dc: 'Incremental Cost (ΔC)',
+      kpi_bia: 'Budget Impact (BIA)',
+      lbl_ceiling: 'Ceiling Price (C₁ max):',
+      ch1_title: 'Cost-Effectiveness Plane (CE Plane)',
+      ch2_title: 'Per-Patient Cost vs. WTP Ceiling Price (k ₸)',
+      hta_comment: '<strong class="text-sky-400 block">Executive HTA Logic (for Formulary Committee Defense):</strong><p>• <strong>QALY = Life Years (L) × Utility (U):</strong> combines survival duration with health-related quality of life (0 = death, 1 = full health).</p><p>• <strong>ICER = (C₁ − C₀) / (QALY₁ − QALY₀):</strong> the incremental cost per additional QALY gained. Interventions below the dashed <strong>λ (WTP)</strong> threshold line are cost-effective.</p><p>• <strong>Price Negotiation & Risk-Sharing:</strong> when a therapy is clinically effective (ΔQALY &gt; 0) but exceeds the WTP threshold, payers calculate the maximum justifiable price <strong>C₁ max = C₀ + λ · ΔQALY</strong> to negotiate rebates or Managed Entry Agreements.</p>'
+    }
+  };
+
+  function initLogo() {
+    const saved = localStorage.getItem(LOGO_KEY);
+    if (saved) document.getElementById('gsbLogoImg').src = saved;
+  }
+  function onLogoLoad() {
+    document.getElementById('gsbLogoImg').style.display = 'block';
+    document.getElementById('gsbLogoPlaceholder').style.display = 'none';
+  }
+  function onLogoError() {
+    document.getElementById('gsbLogoImg').style.display = 'none';
+    document.getElementById('gsbLogoPlaceholder').style.display = 'flex';
+  }
+  function handleLogoUpload(e) {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      localStorage.setItem(LOGO_KEY, ev.target.result);
+      document.getElementById('gsbLogoImg').src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function setLang(lang) {
+    currentLang = lang;
+    document.documentElement.lang = lang;
+    document.getElementById('btn-lang-ru').className = lang === 'ru'
+      ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-white bg-[#0052ff] transition-all'
+      : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition-all';
+    document.getElementById('btn-lang-en').className = lang === 'en'
+      ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-white bg-[#0052ff] transition-all'
+      : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition-all';
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (i18n[lang][key]) el.innerHTML = i18n[lang][key];
+    });
+    const hint = document.getElementById('logo-upload-hint');
+    if (hint) hint.textContent = i18n[lang].logo_hint;
+
+    updateHTA();
+  }
+
+  const presets = {
+    cardio: { c0: 600, l0: 5.0, u0: 0.62, c1: 1850, l1: 6.8, u1: 0.78, wtp: 4.5, pop: 800 },
+    onco:   { c0: 1200, l0: 1.8, u0: 0.54, c1: 4200, l1: 2.6, u1: 0.68, wtp: 4.5, pop: 400 },
+    ai:     { c0: 950, l0: 4.2, u0: 0.58, c1: 750, l1: 5.0, u1: 0.74, wtp: 4.5, pop: 1500 },
+    orphan: { c0: 1500, l0: 3.0, u0: 0.45, c1: 5800, l1: 3.5, u1: 0.56, wtp: 4.5, pop: 200 }
+  };
+
+  function applyPreset(key) {
+    const p = presets[key];
+    if (!p) return;
+    document.getElementById('sl-c0').value = p.c0;
+    document.getElementById('sl-l0').value = p.l0;
+    document.getElementById('sl-u0').value = p.u0;
+    document.getElementById('sl-c1').value = p.c1;
+    document.getElementById('sl-l1').value = p.l1;
+    document.getElementById('sl-u1').value = p.u1;
+    document.getElementById('sl-wtp').value = p.wtp;
+    document.getElementById('sl-pop').value = p.pop;
+
+    document.querySelectorAll('.preset-btn').forEach((btn, idx) => {
+      const keys = ['cardio', 'onco', 'ai', 'orphan'];
+      if (keys[idx] === key) {
+        btn.className = 'preset-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-[#0052ff] text-white border border-[#0052ff] transition-all';
+      } else {
+        btn.className = 'preset-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-[#141d2e] text-slate-300 border border-slate-700 hover:text-white transition-all';
+      }
+    });
+    updateHTA();
+  }
+
+  let ceChart = null;
+  let costChart = null;
+
+  function initCharts() {
+    const ctx1 = document.getElementById('cePlaneCanvas').getContext('2d');
+    ceChart = new Chart(ctx1, {
+      type: 'line',
+      data: {
+        datasets: [
+          {
+            label: 'Порог WTP (λ)',
+            data: [],
+            borderColor: '#f59e0b',
+            borderDash: [6, 5],
+            borderWidth: 2,
+            fill: 'start',
+            backgroundColor: 'rgba(0, 200, 83, 0.08)',
+            pointRadius: 0,
+            tension: 0
+          },
+          {
+            label: 'Ось ΔC = 0',
+            data: [],
+            borderColor: 'rgba(148, 163, 184, 0.35)',
+            borderWidth: 1,
+            pointRadius: 0,
+            tension: 0
+          },
+          {
+            label: 'Ось ΔQALY = 0',
+            data: [],
+            borderColor: 'rgba(148, 163, 184, 0.35)',
+            borderWidth: 1,
+            pointRadius: 0,
+            tension: 0
+          },
+          {
+            label: 'Оцениваемая технология',
+            data: [],
+            backgroundColor: '#ff1744',
+            borderColor: '#ffffff',
+            borderWidth: 2.5,
+            pointRadius: 8,
+            showLine: false
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: false,
+        scales: {
+          x: {
+            type: 'linear',
+            min: -3,
+            max: 6,
+            title: { display: true, text: 'Прирост эффективности (ΔQALY)', color: '#94a3b8' },
+            grid: { color: 'rgba(255,255,255,0.06)' },
+            ticks: { color: '#94a3b8' }
+          },
+          y: {
+            min: -3,
+            max: 6,
+            title: { display: true, text: 'Инкрементальные затраты ΔC (млн ₸)', color: '#94a3b8' },
+            grid: { color: 'rgba(255,255,255,0.06)' },
+            ticks: { color: '#94a3b8' }
+          }
+        },
+        plugins: {
+          legend: { labels: { color: '#e2e8f0', font: { size: 11 } } }
+        }
+      }
+    });
+
+    const ctx2 = document.getElementById('costBarCanvas').getContext('2d');
+    costChart = new Chart(ctx2, {
+      type: 'bar',
+      data: {
+        labels: ['Стандарт (C₀)', 'Новая (C₁)', 'Потолок WTP (C₁ max)'],
+        datasets: [{
+          data: [600, 1850, 10518],
+          backgroundColor: ['#64748b', '#0052ff', '#00c853'],
+          borderRadius: 8
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: {
+            beginAtZero: true,
+            grid: { color: 'rgba(255,255,255,0.06)' },
+            ticks: { color: '#94a3b8' }
+          },
+          x: {
+            grid: { display: false },
+            ticks: { color: '#e2e8f0', font: { size: 11 } }
+          }
+        }
+      }
+    });
+  }
+
+  function fmtNum(n, dec = 0) {
+    const loc = currentLang === 'ru' ? 'ru-RU' : 'en-US';
+    return n.toLocaleString(loc, { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  }
+
+  function updateHTA() {
+    const c0 = +document.getElementById('sl-c0').value;
+    const l0 = +document.getElementById('sl-l0').value;
+    const u0 = +document.getElementById('sl-u0').value;
+
+    const c1 = +document.getElementById('sl-c1').value;
+    const l1 = +document.getElementById('sl-l1').value;
+    const u1 = +document.getElementById('sl-u1').value;
+
+    const wtpMln = +document.getElementById('sl-wtp').value; // млн ₸ за QALY
+    const wtpK = wtpMln * 1000; // тыс. ₸ за QALY
+    const pop = +document.getElementById('sl-pop').value;
+
+    const unitK = currentLang === 'ru' ? ' тыс. ₸' : 'k ₸';
+    const unitYr = currentLang === 'ru' ? ' лет' : ' yrs';
+    const unitPpl = currentLang === 'ru' ? ' чел.' : ' pts';
+
+    document.getElementById('lbl-c0').textContent = fmtNum(c0) + unitK;
+    document.getElementById('lbl-l0').textContent = l0.toFixed(1) + unitYr;
+    document.getElementById('lbl-u0').textContent = u0.toFixed(2);
+
+    document.getElementById('lbl-c1').textContent = fmtNum(c1) + unitK;
+    document.getElementById('lbl-l1').textContent = l1.toFixed(1) + unitYr;
+    document.getElementById('lbl-u1').textContent = u1.toFixed(2);
+
+    document.getElementById('lbl-wtp').textContent = currentLang === 'ru'
+      ? `${wtpMln.toFixed(2)} млн ₸ / QALY`
+      : `${wtpMln.toFixed(2)}M ₸ / QALY`;
+    document.getElementById('lbl-pop').textContent = fmtNum(pop) + unitPpl;
+
+    const qaly0 = l0 * u0;
+    const qaly1 = l1 * u1;
+    const dQaly = qaly1 - qaly0;
+    const dC = c1 - c0; // тыс. ₸
+    const dCMln = dC / 1000; // млн ₸
+    const biaMln = (dC * pop) / 1000; // млн ₸
+    const nmbK = wtpK * dQaly - dC; // тыс. ₸
+    const ceilingK = Math.max(0, c0 + wtpK * dQaly);
+
+    document.getElementById('qaly0-badge').textContent = `${qaly0.toFixed(2)} QALY`;
+    document.getElementById('qaly1-badge').textContent = `${qaly1.toFixed(2)} QALY`;
+
+    const dqEl = document.getElementById('val-dqaly');
+    dqEl.textContent = (dQaly >= 0 ? '+' : '') + dQaly.toFixed(2);
+    dqEl.className = `mono-font text-xl md:text-2xl font-black ${dQaly > 0 ? 'text-[#00c853]' : (dQaly < 0 ? 'text-[#ff1744]' : 'text-slate-300')}`;
+    document.getElementById('sub-dqaly').textContent = `${qaly0.toFixed(2)} → ${qaly1.toFixed(2)} QALY`;
+
+    const dcEl = document.getElementById('val-dc');
+    dcEl.textContent = (dC >= 0 ? '+' : '') + fmtNum(dC) + unitK;
+    dcEl.className = `mono-font text-xl md:text-2xl font-black ${dC <= 0 ? 'text-[#00c853]' : 'text-white'}`;
+    document.getElementById('sub-dc').textContent = currentLang === 'ru' ? 'на 1 пациента' : 'per patient';
+
+    const biaEl = document.getElementById('val-bia');
+    biaEl.textContent = (biaMln >= 0 ? '+' : '') + fmtNum(biaMln, 1) + (currentLang === 'ru' ? ' млн ₸' : 'M ₸');
+    biaEl.className = `mono-font text-xl md:text-2xl font-black ${biaMln <= 0 ? 'text-[#00c853]' : 'text-amber-400'}`;
+    document.getElementById('sub-nmb').textContent = `NMB: ${(nmbK >= 0 ? '+' : '') + fmtNum(nmbK)} ${currentLang === 'ru' ? 'тыс. ₸' : 'k ₸'}`;
+    document.getElementById('val-ceiling').textContent = fmtNum(ceilingK) + unitK;
+
+    const icerEl = document.getElementById('val-icer');
+    const subIcer = document.getElementById('sub-icer');
+    const vBox = document.getElementById('verdict-box');
+    const vTitle = document.getElementById('verdict-title');
+    const vDesc = document.getElementById('verdict-desc');
+
+    if (Math.abs(dQaly) < 0.005) {
+      icerEl.textContent = '∞';
+      icerEl.className = 'mono-font text-xl md:text-2xl font-black text-slate-400';
+      subIcer.textContent = currentLang === 'ru' ? 'нулевой прирост QALY' : 'zero QALY gain';
+      vBox.className = 'p-4 rounded-2xl border bg-slate-800/60 border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+      vTitle.className = 'text-sm font-black text-slate-200 block';
+      vTitle.textContent = currentLang === 'ru'
+        ? 'РЕШЕНИЕ HTA: КЛИНИЧЕСКАЯ ЭКВИВАЛЕНТНОСТЬ (ΔQALY ≈ 0)'
+        : 'HTA VERDICT: CLINICAL EQUIVALENCE (ΔQALY ≈ 0)';
+      vDesc.textContent = currentLang === 'ru'
+        ? 'Применяется анализ минимизации затрат (CMA): выбирается вариант с наименьшими затратами.'
+        : 'Cost-Minimization Analysis (CMA) applies: select the lowest-cost option.';
+    } else if (dC <= 0 && dQaly > 0) {
+      const icer = dC / dQaly;
+      icerEl.textContent = fmtNum(icer) + unitK;
+      icerEl.className = 'mono-font text-xl md:text-2xl font-black text-[#00c853]';
+      subIcer.textContent = currentLang === 'ru' ? 'Квадрант IV: Доминирующая' : 'Quadrant IV: Dominant';
+      vBox.className = 'p-4 rounded-2xl border bg-emerald-500/15 border-emerald-500/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+      vTitle.className = 'text-sm font-black text-[#00c853] block';
+      vTitle.textContent = currentLang === 'ru'
+        ? 'РЕШЕНИЕ HTA: ДОМИНИРУЮЩАЯ ТЕХНОЛОГИЯ (COST-SAVING)'
+        : 'HTA VERDICT: DOMINANT TECHNOLOGY (COST-SAVING)';
+      vDesc.textContent = currentLang === 'ru'
+        ? `Технология одновременно повышает здоровье (+${dQaly.toFixed(2)} QALY) и экономит системе ${fmtNum(Math.abs(dC))} тыс. ₸ на каждого пациента. Принимается безусловно.`
+        : `Improves health (+${dQaly.toFixed(2)} QALY) while saving ${fmtNum(Math.abs(dC))}k ₸ per patient. Unconditional adoption.`;
+    } else if (dC > 0 && dQaly < 0) {
+      icerEl.textContent = currentLang === 'ru' ? 'Доминир.' : 'Dominated';
+      icerEl.className = 'mono-font text-xl md:text-2xl font-black text-[#ff1744]';
+      subIcer.textContent = currentLang === 'ru' ? 'Квадрант II: Хуже и дороже' : 'Quadrant II: Worse & Costlier';
+      vBox.className = 'p-4 rounded-2xl border bg-rose-500/15 border-rose-500/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+      vTitle.className = 'text-sm font-black text-[#ff1744] block';
+      vTitle.textContent = currentLang === 'ru'
+        ? 'РЕШЕНИЕ HTA: ДОМИНИРУЕМАЯ ТЕХНОЛОГИЯ — ОТКЛОНИТЬ'
+        : 'HTA VERDICT: DOMINATED TECHNOLOGY — REJECT';
+      vDesc.textContent = currentLang === 'ru'
+        ? 'Новая технология требует больше ресурсов и при этом ухудшает QALY по сравнению со стандартом.'
+        : 'Requires more resources while delivering lower QALY than the comparator.';
+    } else if (dC < 0 && dQaly < 0) {
+      const icer = dC / dQaly;
+      icerEl.textContent = fmtNum(icer) + unitK;
+      icerEl.className = 'mono-font text-xl md:text-2xl font-black text-amber-400';
+      subIcer.textContent = currentLang === 'ru' ? 'Квадрант III: Экономия за счёт QALY' : 'Quadrant III: Saves Cost, Loses QALY';
+      vBox.className = 'p-4 rounded-2xl border bg-amber-500/10 border-amber-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+      vTitle.className = 'text-sm font-black text-amber-400 block';
+      vTitle.textContent = currentLang === 'ru'
+        ? 'РЕШЕНИЕ HTA: КВАДРАНТ III (ЭТИЧЕСКИЙ И РЕГУЛЯТОРНЫЙ КОМПРОМИСС)'
+        : 'HTA VERDICT: QUADRANT III (ETHICAL & REGULATORY TRADE-OFF)';
+      vDesc.textContent = currentLang === 'ru'
+        ? `Экономится ${fmtNum(icer)} тыс. ₸ на каждый потерянный QALY. В клинической практике деинвестирование редко принимается без реинвестирования экономии.`
+        : `Saves ${fmtNum(icer)}k ₸ per QALY forgone. Disinvestment is rarely adopted unless savings are reinvested.`;
+    } else {
+      // Квадрант I: dC > 0, dQALY > 0
+      const icer = dC / dQaly;
+      icerEl.textContent = fmtNum(icer) + unitK;
+      if (icer <= wtpK) {
+        icerEl.className = 'mono-font text-xl md:text-2xl font-black text-[#00c853]';
+        subIcer.textContent = currentLang === 'ru' ? 'Квадрант I: Ниже порога WTP' : 'Quadrant I: Below WTP Threshold';
+        vBox.className = 'p-4 rounded-2xl border bg-emerald-500/10 border-emerald-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+        vTitle.className = 'text-sm font-black text-[#00c853] block';
+        vTitle.textContent = currentLang === 'ru'
+          ? 'РЕШЕНИЕ HTA: ЭКОНОМИЧЕСКИ ЭФФЕКТИВНА (ICER ≤ WTP)'
+          : 'HTA VERDICT: COST-EFFECTIVE (ICER ≤ WTP)';
+        vDesc.textContent = currentLang === 'ru'
+          ? `ICER (${fmtNum(icer)} тыс. ₸) ниже порога ${wtpMln.toFixed(2)} млн ₸/QALY. Рекомендуется к включению при условии устойчивости бюджета (BIA: +${fmtNum(biaMln, 1)} млн ₸).`
+          : `ICER (${fmtNum(icer)}k ₸) is below the ${wtpMln.toFixed(2)}M ₸/QALY threshold. Recommended subject to budget affordability (BIA: +${fmtNum(biaMln, 1)}M ₸).`;
+      } else {
+        const discountPct = ((c1 - ceilingK) / c1) * 100;
+        icerEl.className = 'mono-font text-xl md:text-2xl font-black text-[#ff1744]';
+        subIcer.textContent = currentLang === 'ru' ? 'Квадрант I: Выше порога WTP' : 'Quadrant I: Above WTP Threshold';
+        vBox.className = 'p-4 rounded-2xl border bg-amber-500/15 border-amber-500/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+        vTitle.className = 'text-sm font-black text-amber-300 block';
+        vTitle.textContent = currentLang === 'ru'
+          ? `РЕШЕНИЕ HTA: ПРЕВЫШАЕТ ПОРОГ WTP — НУЖЕН ДИСКОНТ ${discountPct.toFixed(0)}%`
+          : `HTA VERDICT: EXCEEDS WTP — ${discountPct.toFixed(0)}% PRICE DISCOUNT NEEDED`;
+        vDesc.textContent = currentLang === 'ru'
+          ? `При текущей цене C₁ = ${fmtNum(c1)} тыс. ₸ технология неэффективна (ICER = ${fmtNum(icer)} тыс. ₸). Чтобы войти в порог WTP, цену нужно снизить до ${fmtNum(ceilingK)} тыс. ₸.`
+          : `At C₁ = ${fmtNum(c1)}k ₸ the therapy is not cost-effective (ICER = ${fmtNum(icer)}k ₸). Reduce price to ${fmtNum(ceilingK)}k ₸ to meet the WTP threshold.`;
+      }
+    }
+
+    // Обновление графиков
+    if (ceChart && costChart) {
+      const xBound = Math.max(5, Math.ceil(Math.abs(dQaly) + 1.5));
+      const yBound = Math.max(6, Math.ceil(Math.abs(dCMln) + 1.5));
+
+      ceChart.options.scales.x.min = -xBound;
+      ceChart.options.scales.x.max = xBound;
+      ceChart.options.scales.y.min = -yBound;
+      ceChart.options.scales.y.max = yBound;
+
+      ceChart.options.scales.x.title.text = currentLang === 'ru'
+        ? 'Прирост эффективности (ΔQALY)'
+        : 'Incremental Effectiveness (ΔQALY)';
+      ceChart.options.scales.y.title.text = currentLang === 'ru'
+        ? 'Инкрементальные затраты ΔC (млн ₸)'
+        : 'Incremental Cost ΔC (Million ₸)';
+
+      ceChart.data.datasets[0].label = currentLang === 'ru' ? `Порог WTP (${wtpMln.toFixed(1)} млн ₸/QALY)` : `WTP Threshold (${wtpMln.toFixed(1)}M ₸/QALY)`;
+      ceChart.data.datasets[3].label = currentLang === 'ru' ? 'Оцениваемая технология' : 'Evaluated Technology';
+
+      // Линия порога WTP: ΔC = wtpMln * ΔQALY
+      ceChart.data.datasets[0].data = [
+        { x: -xBound, y: -xBound * wtpMln },
+        { x: 0, y: 0 },
+        { x: xBound, y: xBound * wtpMln }
+      ];
+      ceChart.data.datasets[1].data = [{ x: -xBound, y: 0 }, { x: xBound, y: 0 }];
+      ceChart.data.datasets[2].data = [{ x: 0, y: -yBound }, { x: 0, y: yBound }];
+      ceChart.data.datasets[3].data = [{ x: dQaly, y: dCMln }];
+      ceChart.update('none');
+
+      costChart.data.labels = currentLang === 'ru'
+        ? ['Стандарт (C₀)', 'Новая (C₁)', 'Потолок WTP (C₁ max)']
+        : ['Comparator (C₀)', 'Intervention (C₁)', 'WTP Ceiling (C₁ max)'];
+      costChart.data.datasets[0].data = [c0, c1, Math.round(ceilingK)];
+      costChart.update('none');
+    }
+  }
+
+  initLogo();
+  initCharts();
+  updateHTA();
+</script>
+</body>
+</html>

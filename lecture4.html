@@ -1,0 +1,2608 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Лекция 4 | Экономическая оценка медицинских услуг, ресурсов и управленческих решений — AlmaU GSB</title>
+<style>
+  :root {
+    --bg-main: #090d14;
+    --bg-card: #111622;
+    --bg-panel: #171e2e;
+    --bg-inset: #0c1019;
+    --border-neon: #475569;
+    --border-glow: #64748b;
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --accent-blue: #38bdf8;
+    --accent-green: #22c55e;
+    --accent-red: #ef4444;
+    --accent-yellow: #eab308;
+    --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --font-mono: 'Consolas', 'Monaco', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    line-height: 1.55;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Header & Brand Badge */
+  header {
+    background: linear-gradient(180deg, #131926 0%, #0e131e 100%);
+    border-bottom: 1px solid var(--border-neon);
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.55);
+  }
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .brand-logo-box {
+    background: #000000;
+    padding: 6px 10px;
+    border-radius: 12px;
+    border: 1px solid #334155;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 2px 8px rgba(0,0,0,0.6);
+    flex-shrink: 0;
+  }
+
+  .brand-logo-box img {
+    height: 36px;
+    width: auto;
+    display: block;
+    object-fit: contain;
+  }
+
+  .header-title h1 {
+    font-size: 1.12rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    color: var(--text-main);
+  }
+
+  .header-title p {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .header-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .course-pill {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    color: var(--accent-blue);
+  }
+
+  .lang-switch {
+    display: flex;
+    background: var(--bg-main);
+    border: 1px solid var(--border-neon);
+    border-radius: 7px;
+    overflow: hidden;
+  }
+
+  .lang-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    padding: 6px 14px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .lang-btn.active {
+    background: var(--accent-blue);
+    color: #090d14;
+  }
+
+  /* Navigation Grid */
+  .nav-grid {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 6px;
+    padding: 12px 24px;
+    background: #0c1018;
+    border-bottom: 1px solid var(--border-neon);
+  }
+
+  @media (max-width: 1180px) { .nav-grid { grid-template-columns: repeat(5, 1fr); } }
+  @media (max-width: 640px) { .nav-grid { grid-template-columns: repeat(2, 1fr); } }
+
+  .tab-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-neon);
+    color: var(--text-muted);
+    padding: 6px 8px;
+    border-radius: 6px;
+    font-size: 0.73rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.18s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 38px;
+  }
+
+  .tab-btn:hover {
+    border-color: var(--accent-blue);
+    color: var(--text-main);
+    background: #161d2d;
+  }
+
+  .tab-btn.active {
+    background: rgba(56, 189, 248, 0.15);
+    border-color: var(--accent-blue);
+    color: var(--text-main);
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.22);
+  }
+
+  .tab-num {
+    background: var(--bg-panel);
+    color: var(--accent-blue);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    padding: 2px 5px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+
+  .tab-btn.active .tab-num {
+    background: var(--accent-blue);
+    color: #090d14;
+    font-weight: 700;
+  }
+
+  main {
+    flex: 1;
+    padding: 20px 24px;
+    max-width: 1460px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .tab-pane { display: none; animation: fadeIn 0.22s ease; }
+  .tab-pane.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .pane-header {
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-neon);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .pane-header h2 {
+    font-size: 1.32rem;
+    color: var(--accent-blue);
+    letter-spacing: 0.2px;
+  }
+
+  .pane-badge {
+    font-size: 0.74rem;
+    font-family: var(--font-mono);
+    padding: 4px 10px;
+    border-radius: 5px;
+    border: 1px solid var(--border-neon);
+    color: var(--text-muted);
+    background: var(--bg-card);
+  }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; align-items: stretch; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: stretch; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; align-items: stretch; }
+
+  @media (max-width: 980px) {
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-neon);
+    border-radius: 10px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+  }
+
+  .card-top { display: flex; flex-direction: column; }
+
+  .card h3 {
+    font-size: 0.98rem;
+    margin-bottom: 10px;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .card p, .card li {
+    font-size: 0.87rem;
+    color: #cbd5e1;
+  }
+
+  .card ul {
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  /* Info Tooltip Button & Floating Box (Style from Lecture 3) */
+  .info-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid var(--accent-blue);
+    color: var(--accent-blue);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: 0.18s;
+  }
+
+  .info-btn:hover {
+    background: var(--accent-blue);
+    color: #090d14;
+    box-shadow: 0 0 8px rgba(56, 189, 248, 0.6);
+  }
+
+  #floatingTooltip {
+    position: fixed;
+    z-index: 9999;
+    max-width: 330px;
+    background: #0d1320;
+    border: 1px solid var(--accent-blue);
+    border-radius: 8px;
+    padding: 10px 13px;
+    font-size: 0.8rem;
+    line-height: 1.45;
+    color: #f1f5f9;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.85), 0 0 14px rgba(56, 189, 248, 0.25);
+    pointer-events: none;
+    display: none;
+  }
+
+  /* Vintage Tuner Sliders (from Lecture 3) */
+  .tuner-housing {
+    background: linear-gradient(180deg, #161d2c 0%, #101522 100%);
+    border: 1px solid var(--border-neon);
+    border-radius: 8px;
+    padding: 11px 14px;
+    margin: 10px 0;
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.55);
+  }
+
+  .tuner-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.83rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    gap: 8px;
+  }
+
+  .tuner-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .tuner-readout {
+    font-family: var(--font-mono);
+    font-size: 0.86rem;
+    font-weight: 700;
+    background: #080b12;
+    padding: 2px 8px;
+    border-radius: 4px;
+    border: 1px solid #334155;
+  }
+
+  .tuner-track-wrap {
+    position: relative;
+    padding: 4px 0 10px 0;
+  }
+
+  input[type="range"].tuner-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 7px;
+    border-radius: 4px;
+    background: #090d14;
+    border: 1px solid #334155;
+    outline: none;
+    cursor: pointer;
+  }
+
+  input[type="range"].tuner-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 22px;
+    border-radius: 3px;
+    background: linear-gradient(180deg, #f8fafc 0%, #cbd5e1 100%);
+    border: 1px solid var(--accent-blue);
+    box-shadow: 0 0 10px var(--knob-glow, rgba(56, 189, 248, 0.75));
+    cursor: pointer;
+  }
+
+  .tuner-scale-ticks {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 4px;
+    padding: 0 2px;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: #64748b;
+    user-select: none;
+  }
+
+  .tuner-scale-ticks span::before {
+    content: "|";
+    display: block;
+    text-align: center;
+    font-size: 0.6rem;
+    line-height: 0.7;
+    color: #475569;
+  }
+
+  /* Formula & Note Boxes */
+  .formula-box {
+    background: var(--bg-inset);
+    border: 1px solid var(--border-glow);
+    border-left: 4px solid var(--accent-blue);
+    padding: 11px 14px;
+    border-radius: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: var(--text-main);
+    margin: 10px 0;
+  }
+
+  .formula-box.green { border-left-color: var(--accent-green); }
+  .formula-box.yellow { border-left-color: var(--accent-yellow); }
+  .formula-box.red { border-left-color: var(--accent-red); }
+
+  .explain-strip {
+    background: rgba(56, 189, 248, 0.07);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 0.81rem;
+    color: #cbd5e1;
+    margin-top: 10px;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.71rem;
+    font-weight: 700;
+    font-family: var(--font-mono);
+  }
+
+  .tag-blue { background: rgba(56, 189, 248, 0.15); color: var(--accent-blue); border: 1px solid var(--accent-blue); }
+  .tag-green { background: rgba(34, 197, 94, 0.15); color: var(--accent-green); border: 1px solid var(--accent-green); }
+  .tag-yellow { background: rgba(234, 179, 8, 0.15); color: var(--accent-yellow); border: 1px solid var(--accent-yellow); }
+  .tag-red { background: rgba(239, 68, 68, 0.15); color: var(--accent-red); border: 1px solid var(--accent-red); }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 0.83rem;
+  }
+
+  th, td {
+    border: 1px solid var(--border-neon);
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    background: var(--bg-panel);
+    color: var(--accent-blue);
+    font-weight: 700;
+  }
+
+  tr:nth-child(even) td { background: rgba(255, 255, 255, 0.015); }
+
+  .flow-container {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+    margin: 14px 0;
+  }
+
+  @media (max-width: 1000px) { .flow-container { grid-template-columns: repeat(2, 1fr); } }
+
+  .flow-step {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-neon);
+    border-radius: 8px;
+    padding: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .flow-step:hover, .flow-step.selected {
+    border-color: var(--accent-blue);
+    background: rgba(56, 189, 248, 0.12);
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.2);
+  }
+
+  .flow-step-num {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--accent-yellow);
+    margin-bottom: 4px;
+  }
+
+  .flow-step-title {
+    font-weight: 700;
+    font-size: 0.84rem;
+    color: var(--text-main);
+  }
+
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .kpi-box {
+    background: var(--bg-inset);
+    border: 1px solid var(--border-neon);
+    border-radius: 6px;
+    padding: 10px;
+    text-align: center;
+  }
+
+  .kpi-title { font-size: 0.72rem; color: var(--text-muted); margin-bottom: 4px; }
+  .kpi-val { font-family: var(--font-mono); font-size: 1.08rem; font-weight: 700; }
+
+  svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: var(--bg-inset);
+    border: 1px solid var(--border-neon);
+    border-radius: 8px;
+  }
+
+  .btn-action {
+    background: var(--bg-panel);
+    border: 1px solid var(--accent-blue);
+    color: var(--accent-blue);
+    padding: 7px 13px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.18s;
+  }
+
+  .btn-action:hover, .btn-action.active {
+    background: var(--accent-blue);
+    color: #090d14;
+  }
+
+  .matrix-cell {
+    border: 1px solid var(--border-neon);
+    border-radius: 8px;
+    padding: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+    background: var(--bg-panel);
+  }
+
+  .matrix-cell:hover, .matrix-cell.active {
+    border-color: var(--accent-yellow);
+    background: rgba(234, 179, 8, 0.08);
+  }
+
+  .perspective-note {
+    margin-top: 12px;
+    min-height: 72px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .frontier-row { transition: background 0.2s, box-shadow 0.2s; }
+  .frontier-row.frontier-optimal td {
+    background: rgba(34, 197, 94, 0.10) !important;
+    box-shadow: inset 3px 0 0 var(--accent-green);
+  }
+  .frontier-row.frontier-inspected td {
+    outline: 1px solid rgba(56, 189, 248, 0.7);
+    outline-offset: -2px;
+  }
+
+  .lambda-definition {
+    background: linear-gradient(135deg, rgba(56,189,248,0.12), rgba(34,197,94,0.07));
+    border-color: rgba(56,189,248,0.65) !important;
+    box-shadow: 0 0 18px rgba(56,189,248,0.10);
+  }
+  .th-blue { color: var(--accent-blue); }
+  .th-yellow { color: var(--accent-yellow); }
+  .th-green { color: var(--accent-green); }
+
+  .flip-card {
+    min-height: 255px;
+    perspective: 1100px;
+    cursor: pointer;
+    outline: none;
+  }
+  .flip-card-inner {
+    position: relative;
+    width: 100%;
+    min-height: 255px;
+    transform-style: preserve-3d;
+    transition: transform 0.55s ease;
+  }
+  .flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
+  .flip-card:focus { box-shadow: 0 0 0 2px var(--accent-blue); border-radius: 8px; }
+  .flip-card-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    background: var(--bg-card);
+    border: 1px solid var(--border-neon);
+    border-radius: 8px;
+    padding: 16px;
+    overflow: hidden;
+  }
+  .flip-card-back { transform: rotateY(180deg); }
+  .flip-hint { margin-top: 12px; color: var(--accent-blue); font-size: 0.74rem; }
+  .flip-card svg { margin-top: 8px; }
+</style>
+</head>
+<body>
+
+<div id="floatingTooltip"></div>
+
+<header>
+  <div class="header-left">
+    <div class="brand-logo-box">
+      <img id="brandLogo" src="gsb.logo.png" alt="AlmaU GSB Logo">
+    </div>
+    <div class="header-title">
+      <h1 id="mainTitle">Лекция 4. Экономическая оценка медицинских услуг, ресурсов и управленческих решений</h1>
+      <p id="mainSub">CEA, CUA, CBA, ICER, NMB, BIA, дисконтирование и принятие решений при ограниченном бюджете</p>
+    </div>
+  </div>
+  <div class="header-controls">
+    <div class="lang-switch">
+      <button class="lang-btn active" id="btnRu" onclick="setLang('ru')">RU</button>
+      <button class="lang-btn" id="btnEn" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-grid" id="navGrid"></nav>
+
+<main id="mainContent">
+
+  <!-- TAB 1 -->
+  <section class="tab-pane active" id="tab1">
+    <div class="pane-header">
+      <h2 data-ru="1. Суть лекции и базовый словарь аббревиатур" data-en="1. Core Problem & Essential Glossary">1. Суть лекции и базовый словарь аббревиатур</h2>
+      <span class="pane-badge">HTA / CEA / CUA / CBA / BIA</span>
+    </div>
+
+    <div class="card" style="margin-bottom: 16px; border-left: 4px solid var(--accent-yellow);">
+      <h3 data-ru="Центральный управленческий вопрос" data-en="Central Management Question">Центральный управленческий вопрос</h3>
+      <p data-ru="Бюджет здравоохранения всегда ограничен, а медицинских технологий больше, чем средств. Экономическая оценка отвечает на вопрос: какие дополнительные затраты требует новое вмешательство по сравнению с текущей практикой, какой дополнительный результат для здоровья оно даёт и оправдана ли эта цена с точки зрения альтернативных потерь в системе?" data-en="Healthcare budgets are always constrained, and medical technologies outnumber available funds. Economic evaluation answers: what incremental cost does a new intervention require versus current practice, what incremental health gain does it deliver, and is that price justified given opportunity costs in the system?">Бюджет здравоохранения всегда ограничен, а медицинских технологий больше, чем средств. Экономическая оценка отвечает на вопрос: какие дополнительные затраты требует новое вмешательство по сравнению с текущей практикой, какой дополнительный результат для здоровья оно даёт и оправдана ли эта цена с точки зрения альтернативных потерь в системе?</p>
+    </div>
+
+    <div class="grid-4">
+      <div class="card">
+        <div class="card-top">
+          <span class="tag tag-blue">CEA</span>
+          <h3 style="margin-top:8px;" data-ru="Анализ «Затраты — Эффективность»" data-en="Cost-Effectiveness Analysis">Анализ «Затраты — Эффективность»</h3>
+          <p data-ru="Сравнивает затраты в деньгах и результат в одном клиническом показателе (спасённые жизни, мм рт. ст., случаи без рецидива)." data-en="Compares monetary costs against outcomes in a single clinical unit (life-years gained, mmHg reduction, relapse-free cases).">Сравнивает затраты в деньгах и результат в одном клиническом показателе (спасённые жизни, мм рт. ст., случаи без рецидива).</p>
+        </div>
+        <div class="formula-box" style="font-size:0.78rem; margin-top:10px;" data-ru="Пример: 1,5 млн тг на 1 год жизни" data-en="Example: 1.5M KZT per life-year gained">Пример: 1,5 млн тг на 1 год жизни</div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <span class="tag tag-green">CUA</span>
+          <h3 style="margin-top:8px;" data-ru="Анализ «Затраты — Полезность»" data-en="Cost-Utility Analysis">Анализ «Затраты — Полезность»</h3>
+          <p data-ru="Частный вид CEA, где эффект обычно измеряется в QALY, объединяющих продолжительность и качество жизни. DALY averted чаще используется как универсальный исход в обобщённом CEA." data-en="A form of CEA typically measuring outcomes in QALYs, which combine length and quality of life. DALYs averted are more often used as a generic outcome in broader CEA.">Частный вид CEA, где эффект обычно измеряется в QALY, объединяющих продолжительность и качество жизни. DALY averted чаще используется как универсальный исход в обобщённом CEA.</p>
+        </div>
+        <div class="formula-box green" style="font-size:0.78rem; margin-top:10px;" data-ru="Пример: 2,5 млн тг за 1 QALY" data-en="Example: 2.5M KZT per QALY gained">Пример: 2,5 млн тг за 1 QALY</div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <span class="tag tag-yellow">CBA</span>
+          <h3 style="margin-top:8px;" data-ru="Анализ «Затраты — Выгоды»" data-en="Cost-Benefit Analysis">Анализ «Затраты — Выгоды»</h3>
+          <p data-ru="Переводит в деньги и затраты, и медицинские результаты. Показывает чистую общественную выгоду (NPV) и окупаемость." data-en="Monetizes both costs and health outcomes. Measures Net Present Value (NPV) and return on investment.">Переводит в деньги и затраты, и медицинские результаты. Показывает чистую общественную выгоду (NPV) и окупаемость.</p>
+        </div>
+        <div class="formula-box yellow" style="font-size:0.78rem; margin-top:10px;" data-ru="Пример: выгода +180 млн тг" data-en="Example: net benefit +180M KZT">Пример: выгода +180 млн тг</div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <span class="tag tag-red">CMA</span>
+          <h3 style="margin-top:8px;" data-ru="Минимизация затрат" data-en="Cost-Minimization Analysis">Минимизация затрат</h3>
+          <p data-ru="Применяется строго тогда, когда клиническая эффективность и безопасность двух вариантов доказанно одинаковы." data-en="Used strictly when clinical effectiveness and safety of two options are proven identical.">Применяется строго тогда, когда клиническая эффективность и безопасность двух вариантов доказанно одинаковы.</p>
+        </div>
+        <div class="formula-box red" style="font-size:0.78rem; margin-top:10px;" data-ru="Пример: дженерик с биоэквивалентностью" data-en="Example: bioequivalent generic drug">Пример: дженерик с биоэквивалентностью</div>
+      </div>
+    </div>
+
+    <div class="grid-4" style="margin-top:16px;">
+      <div class="card">
+        <div class="card-top">
+          <span class="tag tag-blue">ICER</span>
+          <h3 style="margin-top:8px;" data-ru="Инкрементное отношение затрат и эффективности" data-en="Incremental Cost-Effectiveness Ratio">Инкрементное отношение затрат и эффективности</h3>
+          <p data-ru="Цена каждой дополнительной единицы результата при переходе от базового метода к новому: ΔC / ΔE." data-en="Price of each additional unit of health outcome when switching from comparator to new intervention: ΔC / ΔE.">Цена каждой дополнительной единицы результата при переходе от базового метода к новому: ΔC / ΔE.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <span class="tag tag-green">NMB / INMB</span>
+          <h3 style="margin-top:8px;" data-ru="Чистая монетарная выгода" data-en="Net Monetary Benefit">Чистая монетарная выгода</h3>
+          <p data-ru="<strong>NMB — Net Monetary Benefit</strong>, чистая монетарная выгода отдельной стратегии. <strong>INMB — Incremental Net Monetary Benefit</strong>: буква I означает <em>incremental</em>, то есть добавочную выгоду нового варианта по сравнению с компаратором." data-en="<strong>NMB — Net Monetary Benefit</strong> for one strategy. <strong>INMB — Incremental Net Monetary Benefit</strong>: I means <em>incremental</em>, the additional benefit of the new option versus its comparator."><strong>NMB — Net Monetary Benefit</strong>, чистая монетарная выгода отдельной стратегии. <strong>INMB — Incremental Net Monetary Benefit</strong>: буква I означает <em>incremental</em>, то есть добавочную выгоду нового варианта по сравнению с компаратором.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <span class="tag tag-yellow">BIA</span>
+          <h3 style="margin-top:8px;" data-ru="Анализ влияния на бюджет" data-en="Budget Impact Analysis">Анализ влияния на бюджет</h3>
+          <p data-ru="Показывает реальный денежный расход плательщика по годам при масштабировании технологии на всех пациентов." data-en="Estimates real annual cash outflow for the payer when scaling the technology across eligible patients.">Показывает реальный денежный расход плательщика по годам при масштабировании технологии на всех пациентов.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <span class="tag tag-red">HTA</span>
+          <h3 style="margin-top:8px;" data-ru="Оценка технологий здравоохранения" data-en="Health Technology Assessment">Оценка технологий здравоохранения</h3>
+          <p data-ru="Комплексная экспертиза клинической эффективности, безопасности, экономической целесообразности и бюджетной доступности." data-en="Multidisciplinary evaluation of clinical effectiveness, safety, cost-effectiveness, and budget affordability.">Комплексная экспертиза клинической эффективности, безопасности, экономической целесообразности и бюджетной доступности.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2 -->
+  <section class="tab-pane" id="tab2">
+    <div class="pane-header">
+      <h2 data-ru="2. Последовательность принятия решения (6 этапов)" data-en="2. Decision-Making Sequence (6 Stages)">2. Последовательность принятия решения (6 этапов)</h2>
+      <span class="pane-badge">HTA Workflow</span>
+    </div>
+
+    <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:10px;" data-ru="Нажмите на любой этап схемы, чтобы увидеть ключевой вопрос, выходной документ и типичную ошибку аналитика:" data-en="Click any stage to inspect its key question, deliverable, and common analytical pitfall:">Нажмите на любой этап схемы, чтобы увидеть ключевой вопрос, выходной документ и типичную ошибку аналитика:</p>
+
+    <div class="flow-container" id="flowContainer">
+      <div class="flow-step selected" onclick="selectStep(0)">
+        <div class="flow-step-num">STAGE 01</div>
+        <div class="flow-step-title" data-ru="Постановка задачи" data-en="Problem Framing">Постановка задачи</div>
+      </div>
+      <div class="flow-step" onclick="selectStep(1)">
+        <div class="flow-step-num">STAGE 02</div>
+        <div class="flow-step-title" data-ru="Перспектива и горизонт" data-en="Perspective & Horizon">Перспектива и горизонт</div>
+      </div>
+      <div class="flow-step" onclick="selectStep(2)">
+        <div class="flow-step-num">STAGE 03</div>
+        <div class="flow-step-title" data-ru="Выбор метода (CEA/CUA/CBA)" data-en="Method Selection">Выбор метода (CEA/CUA/CBA)</div>
+      </div>
+      <div class="flow-step" onclick="selectStep(3)">
+        <div class="flow-step-num">STAGE 04</div>
+        <div class="flow-step-title" data-ru="Расчёт ΔC, ΔE и ICER" data-en="Calculate ΔC, ΔE & ICER">Расчёт ΔC, ΔE и ICER</div>
+      </div>
+      <div class="flow-step" onclick="selectStep(4)">
+        <div class="flow-step-num">STAGE 05</div>
+        <div class="flow-step-title" data-ru="Проверка порога λ и BIA" data-en="Threshold λ & BIA Check">Проверка порога λ и BIA</div>
+      </div>
+      <div class="flow-step" onclick="selectStep(5)">
+        <div class="flow-step-num">STAGE 06</div>
+        <div class="flow-step-title" data-ru="Решение и мониторинг" data-en="Decision & Monitoring">Решение и мониторинг</div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:16px;">
+      <div class="card">
+        <div class="card-top">
+          <h3 style="color:var(--accent-blue);" id="stepDetailTitle">Этап 1. Постановка задачи и выбор компаратора</h3>
+          <p id="stepDetailBody" style="margin-top:8px;">Определяется целевая когорта пациентов, новое вмешательство и реальный базовый вариант (компаратор) — то, что применяется в клинической практике прямо сейчас.</p>
+        </div>
+        <div class="formula-box" id="stepDeliverable" style="margin-top:12px; font-size:0.82rem;">Выход этапа: Протокол PICO + обоснование выбора стандартной терапии (SoC).</div>
+      </div>
+      <div class="card" style="border-left: 4px solid var(--accent-red);">
+        <div class="card-top">
+          <h3 style="color:var(--accent-red);" data-ru="Типичная управленческая ошибка на этом этапе" data-en="Typical Management Pitfall">Типичная управленческая ошибка на этом этапе</h3>
+          <p id="stepDetailError" style="margin-top:8px;">Сравнение нового препарата с «отсутствием лечения» (плацебо), когда в реальной больнице пациенты уже получают стандартную терапию. Это искусственно завышает эффект нового метода.</p>
+        </div>
+        <div class="formula-box red" id="stepFix" style="margin-top:12px; font-size:0.82rem;">Как защититься: требовать сравнение с действующим клиническим протоколом РК / ЕАЭС.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3 -->
+  <section class="tab-pane" id="tab3">
+    <div class="pane-header">
+      <h2 data-ru="3. Формулировка задачи и правило компаратора" data-en="3. Problem Framing & Comparator Rule">3. Формулировка задачи и правило компаратора</h2>
+      <span class="pane-badge">PICO + Counterfactual</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="explain-strip" style="margin:0 0 12px; border-left:4px solid var(--accent-blue);" data-ru="<strong>Компаратор простыми словами:</strong> это вариант, с которым честно сравнивают новое решение. Обычно им является то, что пациент действительно получил бы сегодня без новой технологии: действующий стандарт лечения, распространённая практика или наиболее экономичная клинически приемлемая альтернатива." data-en="<strong>Comparator in plain language:</strong> the option used as the honest baseline for the new intervention. It is usually what the patient would actually receive today without the new technology: current standard care, common practice, or the least costly clinically appropriate alternative."><strong>Компаратор простыми словами:</strong> это вариант, с которым честно сравнивают новое решение. Обычно им является то, что пациент действительно получил бы сегодня без новой технологии: действующий стандарт лечения, распространённая практика или наиболее экономичная клинически приемлемая альтернатива.</div>
+        <h3 data-ru="7 обязательных элементов постановки задачи" data-en="7 Mandatory Framing Elements">7 обязательных элементов постановки задачи</h3>
+        <table>
+          <thead>
+            <tr>
+              <th data-ru="Элемент" data-en="Element">Элемент</th>
+              <th data-ru="Содержание" data-en="Content">Содержание</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>1. Популяция (P)</strong></td><td data-ru="Возраст, стадия заболевания, сопутствующие риски, подгруппы" data-en="Age, disease stage, comorbidities, subgroups">Возраст, стадия заболевания, сопутствующие риски, подгруппы</td></tr>
+            <tr><td><strong>2. Вмешательство (I)</strong></td><td data-ru="Схема терапии, дозировка, длительность курса, условия оказания" data-en="Regimen, dosage, duration, care setting">Схема терапии, дозировка, длительность курса, условия оказания</td></tr>
+            <tr><td><strong>3. Компаратор (C)</strong></td><td data-ru="Текущий стандарт помощи или наиболее распространённая альтернатива" data-en="Current standard of care or most widely used alternative">Текущий стандарт помощи или наиболее распространённая альтернатива</td></tr>
+            <tr><td><strong>4. Исходы (O)</strong></td><td data-ru="Клинические конечные точки, QALY/DALY, нежелательные явления" data-en="Clinical endpoints, QALY/DALY, adverse events">Клинические конечные точки, QALY/DALY, нежелательные явления</td></tr>
+            <tr><td><strong>5. Перспектива</strong></td><td data-ru="Чьи затраты считаем: клиника, фонд ФСМС, Минздрав или общество" data-en="Whose costs count: hospital, insurer, MoH, or society">Чьи затраты считаем: клиника, фонд ФСМС, Минздрав или общество</td></tr>
+            <tr><td><strong>6. Горизонт</strong></td><td data-ru="Срок, достаточный для фиксации всех затрат и отдалённых последствий" data-en="Duration long enough to capture all costs and downstream effects">Срок, достаточный для фиксации всех затрат и отдалённых последствий</td></tr>
+            <tr><td><strong>7. Условия внедрения</strong></td><td data-ru="Ограничения по кадрам, оборудованию, маршрутизации и бюджету" data-en="Staffing, equipment, referral pathway, and budget constraints">Ограничения по кадрам, оборудованию, маршрутизации и бюджету</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <h3 style="color:var(--accent-yellow);">
+            <span data-ru="Компаратор и ловушка «ложной базы»" data-en="Comparator & False Baseline Trap">Компаратор и ловушка «ложной базы»</span>
+            <button class="info-btn" data-tip-ru="В HTA компаратором обязана быть реальная текущая практика (Standard of Care), а не плацебо." data-tip-en="In HTA, the comparator must be real-world Standard of Care, not placebo.">i</button>
+          </h3>
+          <p style="margin-bottom:8px;" data-ru="Выберите базовый сценарий для сравнения нового препарата (Цена = 1,40 млн тг; Эффект = 4,60 QALY) и посмотрите, как искажается ICER:" data-en="Select a baseline comparator for the new drug (Cost = 1.40M KZT; Effect = 4.60 QALY) to see how ICER shifts:">Выберите базовый сценарий для сравнения нового препарата (Цена = 1,40 млн тг; Эффект = 4,60 QALY) и посмотрите, как искажается ICER:</p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+            <button class="btn-action active" id="btnCompSoc" onclick="setComparatorMode('soc')" data-ru="Честный компаратор (SoC)" data-en="Valid Comparator (SoC)">Честный компаратор (SoC)</button>
+            <button class="btn-action" id="btnCompPlacebo" onclick="setComparatorMode('placebo')" data-ru="Ложный компаратор (Плацебо)" data-en="Biased Comparator (Placebo)">Ложный компаратор (Плацебо)</button>
+          </div>
+          <div class="formula-box yellow" id="compResultBox">
+            Компаратор: Стандартная терапия (C₀ = 1,00 млн тг; E₀ = 4,40 QALY)<br>
+            ΔC = +0,40 млн тг | ΔE = +0,20 QALY → <strong>ICER = 2,00 млн тг/QALY</strong>
+          </div>
+        </div>
+        <div style="margin-top:12px;">
+          <h3 style="color:var(--accent-blue);" data-ru="Правило взаимоисключающих альтернатив" data-en="Mutually Exclusive Alternatives Rule">Правило взаимоисключающих альтернатив</h3>
+          <p data-ru="Если одному и тому же пациенту можно назначить схему А, Б или В, их нельзя оценивать по отдельности против нулевого варианта. Все альтернативы выстраиваются в единый ряд по возрастанию затрат, и каждая сравнивается со следующей по эффективности." data-en="When a patient can receive regimen A, B, or C, they cannot be evaluated separately against nothing. All options must be ranked by ascending cost and compared incrementally.">Если одному и тому же пациенту можно назначить схему А, Б или В, их нельзя оценивать по отдельности против нулевого варианта. Все альтернативы выстраиваются в единый ряд по возрастанию затрат, и каждая сравнивается со следующей по эффективности.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4 -->
+  <section class="tab-pane" id="tab4">
+    <div class="pane-header">
+      <h2 data-ru="4. Перспектива анализа и структура затрат" data-en="4. Analytical Perspective & Cost Structure">4. Перспектива анализа и структура затрат</h2>
+      <span class="pane-badge">Economic vs Financial Costs</span>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:16px;">
+      <div class="card" style="border-left: 4px solid var(--accent-blue);">
+        <h3 style="color:var(--accent-blue);" data-ru="Экономические затраты (для CEA / CUA / CBA)" data-en="Economic Costs (for CEA / CUA / CBA)">Экономические затраты (для CEA / CUA / CBA)</h3>
+        <p data-ru="Отражают альтернативную стоимость всех ресурсов, задействованных в лечении. Учитывают амортизацию уже купленного оборудования, время врачей, стоимость осложнений в будущем и дисконтирование, даже если живых денежных выплат в текущем году не было." data-en="Reflect the opportunity cost of all resources used. Include depreciation of existing equipment, staff time, future complication costs, and discounting, even if no cash leaves the budget this year.">Отражают альтернативную стоимость всех ресурсов, задействованных в лечении. Учитывают амортизацию уже купленного оборудования, время врачей, стоимость осложнений в будущем и дисконтирование, даже если живых денежных выплат в текущем году не было.</p>
+      </div>
+      <div class="card" style="border-left: 4px solid var(--accent-yellow);">
+        <h3 style="color:var(--accent-yellow);" data-ru="Финансовые / бюджетные расходы (для BIA)" data-en="Financial / Budget Outflows (for BIA)">Финансовые / бюджетные расходы (для BIA)</h3>
+        <p data-ru="Отражают реальный кассовый отток денежных средств конкретного плательщика (Минздрава, фонда ФСМС или клиники) по фактическим закупочным ценам и в конкретные финансовые годы без дисконтирования." data-en="Reflect actual cash outflow from a specific payer's budget (MoH, insurer, hospital) at actual purchase prices in specific fiscal years without discounting.">Отражают реальный кассовый отток денежных средств конкретного плательщика (Минздрава, фонда ФСМС или клиники) по фактическим закупочным ценам и в конкретные финансовые годы без дисконтирования.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:8px;">
+        <h3 style="margin-bottom:0;" data-ru="Интерактивная матрица затрат по перспективе" data-en="Interactive Cost Inclusion Matrix by Perspective">Интерактивная матрица затрат по перспективе</h3>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn-action active" id="perspAll" onclick="highlightPerspective('all')" data-ru="Все перспективы" data-en="All Perspectives">Все перспективы</button>
+          <button class="btn-action" id="perspHosp" onclick="highlightPerspective('hosp')" data-ru="Больница" data-en="Hospital">Больница</button>
+          <button class="btn-action" id="perspPayer" onclick="highlightPerspective('payer')" data-ru="Плательщик (ФСМС)" data-en="Payer (Insurer)">Плательщик (ФСМС)</button>
+          <button class="btn-action" id="perspSoc" onclick="highlightPerspective('soc')" data-ru="Общество" data-en="Societal">Общество</button>
+        </div>
+      </div>
+
+      <table id="costMatrixTable">
+        <thead>
+          <tr>
+            <th data-ru="Категория затрат" data-en="Cost Category">Категория затрат</th>
+            <th data-ru="Примеры" data-en="Examples">Примеры</th>
+            <th class="col-hosp" data-ru="Больница" data-en="Hospital">Больница</th>
+            <th class="col-payer" data-ru="Плательщик (Фонд)" data-en="Payer (Insurer)">Плательщик (Фонд)</th>
+            <th class="col-soc" data-ru="Общество" data-en="Societal">Общество</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong data-ru="1. Прямые медицинские" data-en="1. Direct Medical">1. Прямые медицинские</strong></td>
+            <td data-ru="Лекарства, диагностика, койко-дни, операции, купирование осложнений" data-en="Drugs, diagnostics, bed-days, surgery, adverse event care">Лекарства, диагностика, койко-дни, операции, купирование осложнений</td>
+            <td class="col-hosp"><span class="tag tag-green" data-ru="ДА" data-en="YES">ДА</span></td>
+            <td class="col-payer"><span class="tag tag-green" data-ru="ДА" data-en="YES">ДА</span></td>
+            <td class="col-soc"><span class="tag tag-green" data-ru="ДА" data-en="YES">ДА</span></td>
+          </tr>
+          <tr>
+            <td><strong data-ru="2. Реализация программы" data-en="2. Program Implementation">2. Реализация программы</strong></td>
+            <td data-ru="Обучение персонала, настройка ИТ-систем, логистика и скрининг" data-en="Staff training, IT setup, logistics, screening outreach">Обучение персонала, настройка ИТ-систем, логистика и скрининг</td>
+            <td class="col-hosp"><span class="tag tag-yellow" data-ru="ЧАСТИЧНО" data-en="PARTIAL">ЧАСТИЧНО</span></td>
+            <td class="col-payer"><span class="tag tag-green" data-ru="ДА" data-en="YES">ДА</span></td>
+            <td class="col-soc"><span class="tag tag-green" data-ru="ДА" data-en="YES">ДА</span></td>
+          </tr>
+          <tr>
+            <td><strong data-ru="3. Прямые немедицинские" data-en="3. Direct Non-Medical">3. Прямые немедицинские</strong></td>
+            <td data-ru="Проезд пациента в клинику, проживание сопровождающих, спецпитание" data-en="Patient travel, caregiver lodging, special diet">Проезд пациента в клинику, проживание сопровождающих, спецпитание</td>
+            <td class="col-hosp"><span class="tag tag-red" data-ru="НЕТ" data-en="NO">НЕТ</span></td>
+            <td class="col-payer"><span class="tag tag-red" data-ru="НЕТ" data-en="NO">НЕТ</span></td>
+            <td class="col-soc"><span class="tag tag-green" data-ru="ДА" data-en="YES">ДА</span></td>
+          </tr>
+          <tr>
+            <td><strong data-ru="4. Неформальный уход" data-en="4. Informal Caregiving">4. Неформальный уход</strong></td>
+            <td data-ru="Время родственников, ухаживающих за пациентом дома" data-en="Unpaid caregiving time by family members">Время родственников, ухаживающих за пациентом дома</td>
+            <td class="col-hosp"><span class="tag tag-red" data-ru="НЕТ" data-en="NO">НЕТ</span></td>
+            <td class="col-payer"><span class="tag tag-red" data-en="NO" data-ru="НЕТ">НЕТ</span></td>
+            <td class="col-soc"><span class="tag tag-green" data-ru="ДА" data-en="YES">ДА</span></td>
+          </tr>
+          <tr>
+            <td><strong data-ru="5. Потери продуктивности" data-en="5. Productivity Losses">5. Потери продуктивности</strong></td>
+            <td data-ru="Абсентеизм (больничные), презентеизм, преждевременная смертность" data-en="Absenteeism, presenteeism, premature mortality losses">Абсентеизм (больничные), презентеизм, преждевременная смертность</td>
+            <td class="col-hosp"><span class="tag tag-red" data-ru="НЕТ" data-en="NO">НЕТ</span></td>
+            <td class="col-payer"><span class="tag tag-red" data-ru="НЕТ" data-en="NO">НЕТ</span></td>
+            <td class="col-soc"><span class="tag tag-green" data-ru="ДА" data-en="YES">ДА</span></td>
+          </tr>
+          <tr>
+            <td><strong data-ru="6. Социальные трансферты" data-en="6. Social Transfers">6. Социальные трансферты</strong></td>
+            <td data-ru="Пенсии по инвалидности, денежные пособия (перераспределение в обществе)" data-en="Disability pensions, cash allowances (transfer payments)">Пенсии по инвалидности, денежные пособия (перераспределение в обществе)</td>
+            <td class="col-hosp"><span class="tag tag-red" data-ru="НЕТ" data-en="NO">НЕТ</span></td>
+            <td class="col-payer"><span class="tag tag-yellow" data-ru="ЕСЛИ БЮДЖЕТ" data-en="IF PUBLIC">ЕСЛИ БЮДЖЕТ</span></td>
+            <td class="col-soc"><span class="tag tag-red" data-ru="НЕТ (ТРАНСФЕРТ)" data-en="NO (TRANSFER)">НЕТ (ТРАНСФЕРТ)</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="explain-strip perspective-note" id="perspectiveExplanation" data-ru="<strong>Все перспективы:</strong> таблица показывает, как один и тот же ресурс учитывается разными сторонами. «Частично» означает, что часть расходов несёт сама больница, а часть может финансироваться централизованно фондом, Минздравом или владельцем программы." data-en="<strong>All perspectives:</strong> the table shows how the same resource is counted by different decision makers. 'Partial' means that some implementation costs fall on the hospital while others may be funded centrally by the insurer, Ministry, or programme owner."><strong>Все перспективы:</strong> таблица показывает, как один и тот же ресурс учитывается разными сторонами. «Частично» означает, что часть расходов несёт сама больница, а часть может финансироваться централизованно фондом, Минздравом или владельцем программы.</div>
+    </div>
+  </section>
+
+  <!-- TAB 5 -->
+  <section class="tab-pane" id="tab5">
+    <div class="pane-header">
+      <h2 data-ru="5. Выбор аналитического метода: Ценность vs Доступность" data-en="5. Choosing the Analytical Method: Value vs Affordability">5. Выбор аналитического метода: Ценность vs Доступность</h2>
+      <span class="pane-badge">CEA / CUA / CBA / BIA</span>
+    </div>
+
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th data-ru="Метод" data-en="Method">Метод</th>
+            <th data-ru="Единица затрат" data-en="Cost Unit">Единица затрат</th>
+            <th data-ru="Единица результата" data-en="Outcome Unit">Единица результата</th>
+            <th data-ru="Решающий критерий" data-en="Decision Rule">Решающий критерий</th>
+            <th data-ru="Когда применять" data-en="When to Use">Когда применять</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tag tag-red">CMA</span><br><strong data-ru="Минимизация затрат" data-en="Cost-Minimization">Минимизация затрат</strong></td>
+            <td data-ru="Экономические затраты (деньги)" data-en="Economic costs (money)">Экономические затраты (деньги)</td>
+            <td data-ru="Исходы признаны равными" data-en="Outcomes proven equal">Исходы признаны равными</td>
+            <td><code>C<sub>новая</sub> &lt; C<sub>компаратор</sub></code></td>
+            <td data-ru="Сравнение биоэквивалентных препаратов или идентичных хирургических протоколов." data-en="Comparing bioequivalent drugs or clinically identical protocols.">Сравнение биоэквивалентных препаратов или идентичных хирургических протоколов.</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-blue">CEA</span><br><strong data-ru="Затраты — Эффективность" data-en="Cost-Effectiveness">Затраты — Эффективность</strong></td>
+            <td data-ru="Экономические затраты (деньги)" data-en="Economic costs (money)">Экономические затраты (деньги)</td>
+            <td data-ru="Натуральный клинический показатель (LYG, случай)" data-en="Natural clinical unit (LYG, event averted)">Натуральный клинический показатель (LYG, случай)</td>
+            <td><code>ICER ≤ λ</code></td>
+            <td data-ru="Сравнение технологий в рамках одной нозологии с одним главным клиническим исходом." data-en="Comparing interventions within a single disease area with one primary outcome.">Сравнение технологий в рамках одной нозологии с одним главным клиническим исходом.</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-green">CUA</span><br><strong data-ru="Затраты — Полезность" data-en="Cost-Utility">Затраты — Полезность</strong></td>
+            <td data-ru="Экономические затраты (деньги)" data-en="Economic costs (money)">Экономические затраты (деньги)</td>
+            <td data-ru="QALY (добавленные) или DALY (предотвращённые)" data-en="QALYs gained or DALYs averted">QALY (добавленные) или DALY (предотвращённые)</td>
+            <td><code>ICER ≤ λ</code><br><code>INMB &gt; 0</code></td>
+            <td data-ru="Золотой стандарт HTA для распределения бюджета между разными заболеваниями." data-en="Gold standard for HTA resource allocation across different disease areas.">Золотой стандарт HTA для распределения бюджета между разными заболеваниями.</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-yellow">CBA</span><br><strong data-ru="Затраты — Выгоды" data-en="Cost-Benefit">Затраты — Выгоды</strong></td>
+            <td data-ru="Экономические затраты (деньги)" data-en="Economic costs (money)">Экономические затраты (деньги)</td>
+            <td data-ru="Денежный эквивалент выгод: WTP, предотвращённые расходы и потери производительности" data-en="Monetized benefits: WTP, avoided costs, and productivity losses averted">Денежный эквивалент выгод: WTP, предотвращённые расходы и потери производительности</td>
+            <td><code>NPV &gt; 0</code><br><code>BCR &gt; 1</code></td>
+            <td data-ru="Межотраслевые программы (вакцинация, экология, безопасность дорожного движения)." data-en="Cross-sectoral public programs (vaccination, environment, road safety).">Межотраслевые программы (вакцинация, экология, безопасность дорожного движения).</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-blue">BIA</span><br><strong data-ru="Влияние на бюджет" data-en="Budget Impact">Влияние на бюджет</strong></td>
+            <td data-ru="Финансовые кассовые расходы (по годам)" data-en="Financial cash outflows (annual)">Финансовые кассовые расходы (по годам)</td>
+            <td data-ru="Число охваченных пациентов и сальдо бюджета" data-en="Eligible cohort size & net budget delta">Число охваченных пациентов и сальдо бюджета</td>
+            <td><code>ΔBudget ≤ Limit</code></td>
+            <td data-ru="Обычно дополняет CEA/CUA при принятии решений о финансировании: «Хватит ли средств в конкретные бюджетные годы?»" data-en="Usually complements CEA/CUA in funding decisions by asking whether the payer can afford implementation in specific fiscal years.">Обычно дополняет CEA/CUA при принятии решений о финансировании: «Хватит ли средств в конкретные бюджетные годы?»</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 6 -->
+  <section class="tab-pane" id="tab6">
+    <div class="pane-header">
+      <h2 data-ru="6. Инкрементный принцип и расчёт ICER" data-en="6. Incremental Principle & ICER Calculation">6. Инкрементный принцип и расчёт ICER</h2>
+      <span class="pane-badge">ICER = ΔC / ΔE</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3 data-ru="Формула и экономический смысл" data-en="Formula & Economic Meaning">Формула и экономический смысл</h3>
+        <div class="formula-box">
+          ICER = (C₁ − C₀) / (E₁ − E₀) = ΔC / ΔE
+        </div>
+        <p style="margin-bottom:10px;" data-ru="Где индекс 0 — текущий стандарт (компаратор), а индекс 1 — новая технология. ICER показывает, сколько дополнительных денежных единиц стоит получение одной дополнительной единицы здоровья." data-en="Where index 0 is the current standard (comparator) and index 1 is the new technology. ICER shows the extra cost required to gain one additional unit of health.">Где индекс 0 — текущий стандарт (компаратор), а индекс 1 — новая технология. ICER показывает, сколько дополнительных денежных единиц стоит получение одной дополнительной единицы здоровья.</p>
+        <div class="formula-box red">
+          <strong data-ru="Почему нельзя сравнивать средние C/E:" data-en="Why average C/E ratios mislead:">Почему нельзя сравнивать средние C/E:</strong><br>
+          <span data-ru="Среднее отношение C₁/E₁ смешивает базовый эффект, который пациент получил бы и так, с реальным приростом от новой технологии. Управленец покупает именно прирост (ΔE) за прирост бюджета (ΔC)." data-en="Average C₁/E₁ mixes baseline health already achieved with the true incremental gain. Decision-makers buy the marginal gain (ΔE) for the marginal budget increase (ΔC).">Среднее отношение C₁/E₁ смешивает базовый эффект, который пациент получил бы и так, с реальным приростом от новой технологии. Управленец покупает именно прирост (ΔE) за прирост бюджета (ΔC).</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="color:var(--accent-green);" data-ru="Пошаговый числовой пример" data-en="Step-by-Step Numerical Example">Пошаговый числовой пример</h3>
+        <table>
+          <thead>
+            <tr>
+              <th data-ru="Показатель" data-en="Metric">Показатель</th>
+              <th data-ru="Стандарт (0)" data-en="Standard (0)">Стандарт (0)</th>
+              <th data-ru="Новый метод (1)" data-en="New Method (1)">Новый метод (1)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-ru="Затраты на 1 пациента (C)" data-en="Cost per patient (C)">Затраты на 1 пациента (C)</td>
+              <td>1 200 000 тг</td>
+              <td>1 350 000 тг</td>
+            </tr>
+            <tr>
+              <td data-ru="Результат здоровья (E)" data-en="Health outcome (E)">Результат здоровья (E)</td>
+              <td>4,20 QALY</td>
+              <td>4,26 QALY</td>
+            </tr>
+            <tr>
+              <td data-ru="Среднее отношение (C / E)" data-en="Average ratio (C / E)">Среднее отношение (C / E)</td>
+              <td>285 714 тг/QALY</td>
+              <td>316 901 тг/QALY</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="formula-box green" style="margin-top:12px;">
+          1. ΔC = 1 350 000 − 1 200 000 = +150 000 тг<br>
+          2. ΔE = 4,26 − 4,20 = +0,06 QALY<br>
+          3. ICER = 150 000 / 0,06 = <strong>2 500 000 тг за 1 QALY</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 7 -->
+  <section class="tab-pane" id="tab7">
+    <div class="pane-header">
+      <h2 data-ru="7. Интерактивная плоскость «Затраты — Эффективность»" data-en="7. Interactive Cost-Effectiveness Plane">7. Интерактивная плоскость «Затраты — Эффективность»</h2>
+      <span class="pane-badge">ΔE vs ΔC Quadrants</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <svg id="cePlaneSvg" viewBox="0 0 500 420">
+          <!-- Quadrant backgrounds -->
+          <rect x="250" y="30" width="220" height="180" fill="rgba(234, 179, 8, 0.08)" />
+          <rect x="250" y="210" width="220" height="180" fill="rgba(34, 197, 94, 0.12)" />
+          <rect x="30" y="30" width="220" height="180" fill="rgba(239, 68, 68, 0.12)" />
+          <rect x="30" y="210" width="220" height="180" fill="rgba(56, 189, 248, 0.08)" />
+
+          <!-- Threshold line -->
+          <line id="thresholdLine" x1="120" y1="390" x2="380" y2="30" stroke="#eab308" stroke-width="2" stroke-dasharray="6,4" />
+
+          <!-- Axes -->
+          <line x1="30" y1="210" x2="470" y2="210" stroke="#94a3b8" stroke-width="1.5" />
+          <line x1="250" y1="30" x2="250" y2="390" stroke="#94a3b8" stroke-width="1.5" />
+
+          <!-- Quadrant labels (bilingual via JS) -->
+          <text id="svgQNe1" x="260" y="48" fill="#eab308" font-size="10.5" font-weight="bold">СВ (NE): ΔE &gt; 0, ΔC &gt; 0</text>
+          <text id="svgQNe2" x="260" y="62" fill="#cbd5e1" font-size="9.5">Компромисс: сравнить ICER с λ</text>
+
+          <text id="svgQSe1" x="260" y="366" fill="#22c55e" font-size="10.5" font-weight="bold">ЮВ (SE): ΔE &gt; 0, ΔC &lt; 0</text>
+          <text id="svgQSe2" x="260" y="380" fill="#cbd5e1" font-size="9.5">ДОМИНИРОВАНИЕ: предпочтительно</text>
+
+          <text id="svgQNw1" x="38" y="48" fill="#ef4444" font-size="10.5" font-weight="bold">СЗ (NW): ΔE &lt; 0, ΔC &gt; 0</text>
+          <text id="svgQNw2" x="38" y="62" fill="#cbd5e1" font-size="9.5">ХУЖЕ И ДОРОЖЕ: доминируема</text>
+
+          <text id="svgQSw1" x="38" y="366" fill="#38bdf8" font-size="10.5" font-weight="bold">ЮЗ (SW): ΔE &lt; 0, ΔC &lt; 0</text>
+          <text id="svgQSw2" x="38" y="380" fill="#cbd5e1" font-size="9.5">Дешевле, но потеря здоровья</text>
+
+          <!-- Axis titles -->
+          <text x="435" y="202" fill="#f1f5f9" font-size="11" font-weight="bold">+ΔE</text>
+          <text x="35" y="202" fill="#f1f5f9" font-size="11" font-weight="bold">-ΔE</text>
+          <text x="242" y="42" text-anchor="end" fill="#f1f5f9" font-size="11" font-weight="bold">+ΔC</text>
+          <text x="242" y="388" text-anchor="end" fill="#f1f5f9" font-size="11" font-weight="bold">−ΔC</text>
+
+          <!-- Interactive Point -->
+          <circle id="planePoint" cx="310" cy="150" r="8" fill="#38bdf8" stroke="#ffffff" stroke-width="2" />
+          <text id="planePointLabel" x="322" y="148" fill="#ffffff" font-size="10.5" font-weight="bold">Точка</text>
+        </svg>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <h3>
+            <span data-ru="Пульт управления параметрами технологии" data-en="Technology Parameters Tuner">Пульт управления параметрами технологии</span>
+            <button class="info-btn" data-tip-ru="Двигайте ползунки ΔE, ΔC и порога λ: точка перемещается по 4 квадрантам плоскости, а наклон жёлтой пунктирной линии показывает границу допустимой цены." data-tip-en="Adjust ΔE, ΔC, and λ sliders: the point moves across the 4 quadrants while the dashed line slope reflects the willingness-to-pay threshold.">i</button>
+          </h3>
+
+          <div class="tuner-housing">
+            <div class="tuner-header">
+              <div class="tuner-title-wrap">
+                <span data-ru="Дополнительный эффект (ΔE, QALY)" data-en="Incremental Effect (ΔE, QALY)">Дополнительный эффект (ΔE, QALY)</span>
+                <button class="info-btn" data-tip-ru="Разница в QALY между новым вмешательством и стандартом терапии (E₁ − E₀)." data-tip-en="QALY difference between new intervention and standard of care (E₁ − E₀).">i</button>
+              </div>
+              <span class="tuner-readout" id="valDe" style="color:var(--accent-green);">+0.15 QALY</span>
+            </div>
+            <div class="tuner-track-wrap">
+              <input type="range" class="tuner-slider" id="sliderDe" min="-0.30" max="0.40" step="0.01" value="0.15" style="--knob-glow: rgba(34,197,94,0.8);" oninput="updatePlane()">
+              <div class="tuner-scale-ticks">
+                <span>-0.30</span><span>-0.12</span><span>+0.05</span><span>+0.22</span><span>+0.40</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="tuner-housing">
+            <div class="tuner-header">
+              <div class="tuner-title-wrap">
+                <span data-ru="Дополнительные затраты (ΔC, тыс. тг)" data-en="Incremental Cost (ΔC, k KZT)">Дополнительные затраты (ΔC, тыс. тг)</span>
+                <button class="info-btn" data-tip-ru="Разница в экономических затратах на 1 пациента (C₁ − C₀). Отрицательное значение означает чистую экономию." data-tip-en="Per-patient economic cost difference (C₁ − C₀). Negative values mean net cost savings.">i</button>
+              </div>
+              <span class="tuner-readout" id="valDc" style="color:var(--accent-yellow);">+300 тыс. тг</span>
+            </div>
+            <div class="tuner-track-wrap">
+              <input type="range" class="tuner-slider" id="sliderDc" min="-500" max="800" step="10" value="300" style="--knob-glow: rgba(234,179,8,0.8);" oninput="updatePlane()">
+              <div class="tuner-scale-ticks">
+                <span>-500</span><span>-175</span><span>+150</span><span>+475</span><span>+800</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="tuner-housing">
+            <div class="tuner-header">
+              <div class="tuner-title-wrap">
+                <span data-ru="Порог готовности платить (λ, млн тг)" data-en="Willingness-to-Pay Threshold (λ, M KZT)">Порог готовности платить (λ, млн тг)</span>
+                <button class="info-btn" data-tip-ru="Максимальная сумма, которую система готова заплатить за 1 QALY (определяет угол наклона жёлтого луча)." data-tip-en="Maximum amount the payer is willing to pay per QALY (sets the slope of the dashed threshold ray).">i</button>
+              </div>
+              <span class="tuner-readout" id="valLamPlane" style="color:var(--accent-blue);">3.00 млн тг</span>
+            </div>
+            <div class="tuner-track-wrap">
+              <input type="range" class="tuner-slider" id="sliderLamPlane" min="1.0" max="6.0" step="0.25" value="3.0" style="--knob-glow: rgba(56,189,248,0.8);" oninput="updatePlane()">
+              <div class="tuner-scale-ticks">
+                <span>1.0</span><span>2.25</span><span>3.5</span><span>4.75</span><span>6.0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="formula-box" id="planeVerdictBox">
+          <strong>ICER:</strong> 2 000 000 тг/QALY &le; λ (3 000 000 тг)<br>
+          <strong style="color:var(--accent-green);">Вердикт:</strong> Экономически эффективно (ниже линии порога).
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 8 (FIXED GEOMETRY & INTERACTIVE THRESHOLD SELECTOR) -->
+  <section class="tab-pane" id="tab8">
+    <div class="pane-header">
+      <h2 data-ru="8. Доминирование и эффективная граница (стратегии A–E)" data-en="8. Dominance & Efficiency Frontier (Strategies A–E)">8. Доминирование и эффективная граница (стратегии A–E)</h2>
+      <span class="pane-badge">Strict & Extended Dominance</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-top">
+          <h3>
+            <span data-ru="Геометрия эффективной границы (A → B → E)" data-en="Efficiency Frontier Geometry (A → B → E)">Геометрия эффективной границы (A → B → E)</span>
+            <button class="info-btn" data-tip-ru="Стратегия D лежит выше и левее B (строгое доминирование). Стратегия C лежит выше отрезка B–E (расширенное доминирование: комбинация B и E дешевле C при том же эффекте)." data-tip-en="Strategy D lies above and left of B (strict dominance). Strategy C lies above segment B–E (extended dominance: a mix of B and E delivers the same QALY at lower cost).">i</button>
+          </h3>
+          <svg viewBox="0 0 520 380">
+            <!-- Subtle horizontal grid -->
+            <line x1="65" y1="295" x2="485" y2="295" stroke="#1e293b" stroke-width="1" />
+            <line x1="65" y1="235" x2="485" y2="235" stroke="#1e293b" stroke-width="1" />
+            <line x1="65" y1="160" x2="485" y2="160" stroke="#1e293b" stroke-width="1" />
+            <line x1="65" y1="90" x2="485" y2="90" stroke="#1e293b" stroke-width="1" />
+
+            <!-- Axes -->
+            <line x1="65" y1="335" x2="485" y2="335" stroke="#94a3b8" stroke-width="1.5" />
+            <line x1="65" y1="25" x2="65" y2="335" stroke="#94a3b8" stroke-width="1.5" />
+
+            <!-- Dominated segment B -> C -> E -->
+            <polyline points="215,240 315,148 445,88" fill="none" stroke="#eab308" stroke-width="1.5" stroke-dasharray="5,4" />
+
+            <!-- True Efficiency Frontier A -> B -> E -->
+            <polyline points="110,298 215,240 445,88" fill="none" stroke="#22c55e" stroke-width="3" />
+
+            <!-- Active Strategy Highlight Ring -->
+            <circle id="frontierHighlightRing" cx="215" cy="240" r="14" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="3,2" />
+            <circle id="frontierInspectRing" cx="215" cy="240" r="18" fill="none" stroke="#eab308" stroke-width="1.5" opacity="0.95" />
+
+            <!-- Points with clean non-overlapping labels -->
+            <!-- A: (110, 298) -->
+            <circle id="frontierPointA" cx="110" cy="298" r="6.5" fill="#22c55e" stroke="#090d14" stroke-width="1.5" />
+            <text x="122" y="303" fill="#22c55e" font-size="10.5" font-weight="bold">A (1,00; 4,00)</text>
+
+            <!-- B: (215, 240) -->
+            <circle id="frontierPointB" cx="215" cy="240" r="6.5" fill="#22c55e" stroke="#090d14" stroke-width="1.5" />
+            <text x="227" y="246" fill="#22c55e" font-size="10.5" font-weight="bold">B (1,30; 4,30)</text>
+
+            <!-- D: (195, 165) -> Strictly dominated by B -->
+            <line x1="195" y1="165" x2="215" y2="240" stroke="#ef4444" stroke-width="1" stroke-dasharray="2,2" />
+            <circle id="frontierPointD" cx="195" cy="165" r="6.5" fill="#ef4444" stroke="#090d14" stroke-width="1.5" />
+            <text id="svgLabelD" x="76" y="162" fill="#ef4444" font-size="10" font-weight="bold">D (1,70; 4,25) — строгое дом.</text>
+
+            <!-- C: (315, 148) -> Extendedly dominated by B+E -->
+            <circle id="frontierPointC" cx="315" cy="148" r="6.5" fill="#eab308" stroke="#090d14" stroke-width="1.5" />
+            <text id="svgLabelC" x="235" y="128" fill="#eab308" font-size="10" font-weight="bold">C (1,80; 4,60) — расш. дом.</text>
+
+            <!-- E: (445, 88) -->
+            <circle id="frontierPointE" cx="445" cy="88" r="6.5" fill="#22c55e" stroke="#090d14" stroke-width="1.5" />
+            <text x="355" y="72" fill="#22c55e" font-size="10.5" font-weight="bold">E (2,05; 5,00)</text>
+
+            <!-- Axis titles -->
+            <text id="svgFrontierX" x="355" y="362" fill="#cbd5e1" font-size="10.5">Эффективность (QALY) →</text>
+            <text id="svgFrontierY" x="14" y="42" fill="#cbd5e1" font-size="10.5">Затраты ↑</text>
+          </svg>
+        </div>
+
+        <div class="tuner-housing" style="margin-top:12px; margin-bottom:0;">
+          <div class="tuner-header">
+            <span data-ru="Выберите порог λ для выбора оптимальной стратегии на границе:" data-en="Select threshold λ to pick optimal frontier strategy:">Выберите порог λ для выбора оптимальной стратегии на границе:</span>
+            <span class="tuner-readout" id="frontierLamVal" style="color:var(--accent-blue);">1,05 млн тг</span>
+          </div>
+          <div class="tuner-track-wrap">
+            <input type="range" class="tuner-slider" id="sliderFrontierLam" min="0.50" max="1.60" step="0.05" value="1.05" oninput="updateFrontierChoice()">
+            <div class="tuner-scale-ticks">
+              <span>0.50</span><span>0.80</span><span>1.05</span><span>1.30</span><span>1.60</span>
+            </div>
+          </div>
+          <div id="frontierChoiceText" style="font-size:0.8rem; color:#cbd5e1; margin-top:4px;"></div>
+        </div>
+
+        <div class="tuner-housing" style="margin-top:10px; margin-bottom:0;">
+          <div class="tuner-header">
+            <span data-ru="Разобрать каждую стратегию отдельно:" data-en="Inspect every strategy separately:">Разобрать каждую стратегию отдельно:</span>
+            <span class="tuner-readout" id="frontierInspectVal" style="color:var(--accent-yellow);">B</span>
+          </div>
+          <div class="tuner-track-wrap">
+            <input type="range" class="tuner-slider" id="sliderFrontierInspect" min="0" max="4" step="1" value="1" oninput="updateFrontierInspect()">
+            <div class="tuner-scale-ticks">
+              <span>A</span><span>B</span><span>D</span><span>C</span><span>E</span>
+            </div>
+          </div>
+          <div id="frontierInspectText" style="font-size:0.8rem; color:#cbd5e1; margin-top:4px;"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <h3 data-ru="Алгоритм расчёта эффективной границы" data-en="Efficiency Frontier Calculation Algorithm">Алгоритм расчёта эффективной границы</h3>
+          <table>
+            <thead>
+              <tr>
+                <th data-ru="Стратегия" data-en="Strategy">Стратегия</th>
+                <th data-ru="C (млн тг)" data-en="C (M KZT)">C (млн тг)</th>
+                <th>E (QALY)</th>
+                <th data-ru="Статус / Финальный ICER" data-en="Status / Final ICER">Статус / Финальный ICER</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="frontier-row" id="frontierRowA">
+                <td><strong>A</strong></td>
+                <td>1,00</td>
+                <td>4,00</td>
+                <td><span class="tag tag-green" data-ru="Базовая граница" data-en="Base Frontier">Базовая граница</span></td>
+              </tr>
+              <tr class="frontier-row" id="frontierRowB">
+                <td><strong>B</strong></td>
+                <td>1,30</td>
+                <td>4,30</td>
+                <td><span class="tag tag-green">ICER(B vs A) = 1,00 млн</span></td>
+              </tr>
+              <tr class="frontier-row" id="frontierRowD">
+                <td><strong>D</strong></td>
+                <td>1,70</td>
+                <td>4,25</td>
+                <td><span class="tag tag-red" data-ru="Строго доминируется B" data-en="Strictly Dominated by B">Строго доминируется B</span> <span data-ru="(дороже на 0,40 млн, хуже на 0,05 QALY)" data-en="(+0.40M cost, -0.05 QALY)">(дороже на 0,40 млн, хуже на 0,05 QALY)</span></td>
+              </tr>
+              <tr class="frontier-row" id="frontierRowC">
+                <td><strong>C</strong></td>
+                <td>1,80</td>
+                <td>4,60</td>
+                <td><span class="tag tag-yellow" data-ru="Расширенное доминирование" data-en="Extended Dominance">Расширенное доминирование</span> (ICER = 1,67 &gt; 1,07)</td>
+              </tr>
+              <tr class="frontier-row" id="frontierRowE">
+                <td><strong>E</strong></td>
+                <td>2,05</td>
+                <td>5,00</td>
+                <td><span class="tag tag-green">ICER(E vs B) = 1,07 млн</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="explain-strip" data-ru="<strong>Почему исключается C:</strong> при переходе от B к C каждый дополнительный QALY стоит (1,80 − 1,30)/(4,60 − 4,30) = 1,67 млн тг, тогда как прямой переход от B к E даёт прирост по цене 1,07 млн тг за QALY. Эффективная граница проходит напрямую: <strong>A → B → E</strong>." data-en="<strong>Why C is eliminated:</strong> moving from B to C costs (1.80 − 1.30)/(4.60 − 4.30) = 1.67M KZT per QALY, whereas moving directly from B to E costs only 1.07M KZT per QALY. The true efficiency frontier is <strong>A → B → E</strong>."><strong>Почему исключается C:</strong> при переходе от B к C каждый дополнительный QALY стоит (1,80 − 1,30)/(4,60 − 4,30) = 1,67 млн тг, тогда как прямой переход от B к E даёт прирост по цене 1,07 млн тг за QALY. Эффективная граница проходит напрямую: <strong>A → B → E</strong>.</div>
+        <div class="explain-strip" data-ru="<strong>Почему ползунок λ «прыгает» A → B → E:</strong> он выбирает только оптимальную стратегию на зелёной эффективной границе. D строго доминируется B, а C исключается расширенным доминированием, поэтому ни при каком λ они не становятся оптимальными. Второй ползунок нужен именно для учебного разбора всех пяти точек." data-en="<strong>Why the λ slider jumps A → B → E:</strong> it selects only the optimal option on the green efficiency frontier. D is strictly dominated by B and C is removed by extended dominance, so neither can be optimal at any λ. The second slider is for inspecting all five candidates."><strong>Почему ползунок λ «прыгает» A → B → E:</strong> он выбирает только оптимальную стратегию на зелёной эффективной границе. D строго доминируется B, а C исключается расширенным доминированием, поэтому ни при каком λ они не становятся оптимальными. Второй ползунок нужен именно для учебного разбора всех пяти точек.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 9 -->
+  <section class="tab-pane" id="tab9">
+    <div class="pane-header">
+      <h2 data-ru="9. Порог λ и принцип альтернативной стоимости" data-en="9. Threshold λ & Opportunity Cost Principle">9. Порог λ и принцип альтернативной стоимости</h2>
+      <span class="pane-badge">Opportunity Cost (k)</span>
+    </div>
+
+    <div class="card lambda-definition" style="margin-bottom:16px; border-left:4px solid var(--accent-blue);">
+      <h3 data-ru="Что на самом деле означает порог λ?" data-en="What Does Threshold λ Actually Represent?">Что на самом деле означает порог λ?</h3>
+      <p data-ru="При фиксированном бюджете здравоохранения финансирование новой дорогой технологии означает отказ от финансирования других медицинских программ. Порог λ отражает маржинальную продуктивность системы здравоохранения — сколько здоровья (QALY) теряется в других отделениях при изъятии этой суммы из бюджета. Если ICER > λ, новая технология уничтожает в системе больше здоровья, чем создаёт." data-en="Under a fixed health budget, funding a new expensive intervention displaces other care. Threshold λ reflects the marginal productivity of the health system—how many QALYs are lost elsewhere when funds are reallocated. If ICER > λ, the new technology destroys more health in the system than it generates.">При фиксированном бюджете здравоохранения финансирование новой дорогой технологии означает отказ от финансирования других медицинских программ. Порог λ отражает маржинальную продуктивность системы здравоохранения — сколько здоровья (QALY) теряется в других отделениях при изъятии этой суммы из бюджета. Если ICER > λ, новая технология уничтожает в системе больше здоровья, чем создаёт.</p>
+    </div>
+
+    <div class="card">
+      <h3 data-ru="4 подхода к установлению порога λ в мире" data-en="4 Approaches to Setting Threshold λ">4 подхода к установлению порога λ в мире</h3>
+      <table>
+        <thead>
+          <tr>
+            <th class="th-blue" data-ru="Подход" data-en="Approach">Подход</th>
+            <th class="th-yellow" data-ru="Суть метода" data-en="Core Mechanism">Суть метода</th>
+            <th class="th-green" data-ru="Плюсы и риски" data-en="Pros & Risks">Плюсы и риски</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong data-ru="1. Эмпирическая маржинальная продуктивность (k)" data-en="1. Empirical Marginal Productivity (k)">1. Эмпирическая маржинальная продуктивность (k)</strong></td>
+            <td data-ru="Оценка реального вытесненного здоровья в системе при изменении расходов бюджета (подход NICE / Йоркской школы)." data-en="Empirical estimate of health displaced elsewhere when budgets change (NICE / York approach).">Оценка реального вытесненного здоровья в системе при изменении расходов бюджета (подход NICE / Йоркской школы).</td>
+            <td data-ru="Экономически самый строгий, но требует детальной статистики смертности и расходов по регионам." data-en="Most rigorous economically, but requires granular regional expenditure and mortality data.">Экономически самый строгий, но требует детальной статистики смертности и расходов по регионам.</td>
+          </tr>
+          <tr>
+            <td><strong data-ru="2. Исторические решения HTA" data-en="2. Historical HTA Decisions">2. Исторические решения HTA</strong></td>
+            <td data-ru="Анализ прошлых одобрений и отказов регулятора (например, диапазон £20 000–£30 000 за QALY в Великобритании)." data-en="Revealed preferences from past reimbursement approvals and rejections (e.g., £20k–£30k/QALY in UK).">Анализ прошлых одобрений и отказов регулятора (например, диапазон £20 000–£30 000 за QALY в Великобритании).</td>
+            <td data-ru="Обеспечивает предсказуемость для рынка, но может закреплять завышенные цены прошлых лет." data-en="Provides market predictability, though it may lock in historically inflated price levels.">Обеспечивает предсказуемость для рынка, но может закреплять завышенные цены прошлых лет.</td>
+          </tr>
+          <tr>
+            <td><strong data-ru="3. Эластичность спроса и WTP" data-en="3. Demand-Side Willingness to Pay (WTP)">3. Эластичность спроса и WTP</strong></td>
+            <td data-ru="Опросы населения о готовности платить за снижение риска смерти или улучшение качества жизни." data-en="Population surveys on willingness to pay for mortality risk reduction or health gains.">Опросы населения о готовности платить за снижение риска смерти или улучшение качества жизни.</td>
+            <td data-ru="Отражает предпочтения граждан, но часто даёт цифры выше реальных возможностей госбюджета." data-en="Reflects citizen preferences, but often yields thresholds above public budget capacity.">Отражает предпочтения граждан, но часто даёт цифры выше реальных возможностей госбюджета.</td>
+          </tr>
+          <tr>
+            <td><strong data-ru="4. Ориентир на ВВП на душу населения" data-en="4. GDP per Capita Multiple">4. Ориентир на ВВП на душу населения</strong></td>
+            <td data-ru="Устаревшее правило 1–3 ВВП на душу населения на 1 QALY / DALY." data-en="Legacy rule of thumb: 1–3× GDP per capita per QALY / DALY.">Устаревшее правило 1–3 ВВП на душу населения на 1 QALY / DALY.</td>
+            <td data-ru="Простое, но почти всегда завышает реальную платёжеспособность бюджета и ведёт к его дефициту." data-en="Simple, yet routinely overestimates real budget capacity and triggers fiscal deficits.">Простое, но почти всегда завышает реальную платёжеспособность бюджета и ведёт к его дефициту.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 10 (NMB / INMB + LIVE FUNCTION GRAPH) -->
+  <section class="tab-pane" id="tab10">
+    <div class="pane-header">
+      <h2 data-ru="10. Критерии NMB и INMB (интерактивный график и симулятор)" data-en="10. NMB & INMB Criteria (Interactive Graph & Simulator)">10. Критерии NMB и INMB (интерактивный график и симулятор)</h2>
+      <span class="pane-badge">INMB(λ) = λ · ΔE − ΔC</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-top">
+          <h3>
+            <span data-ru="График зависимости INMB от порога λ" data-en="INMB as a Linear Function of Threshold λ">График зависимости INMB от порога λ</span>
+            <button class="info-btn" data-tip-ru="Линия показывает INMB(λ) = λ·0,06 − 150 000 тг. В точке λ = 2,50 млн тг линия пересекает ноль (INMB = 0, что равно ICER). Правее этой точки INMB > 0." data-tip-en="The line plots INMB(λ) = λ·0.06 − 150,000 KZT. At λ = 2.50M KZT it crosses zero (INMB = 0, where λ = ICER). To the right, INMB > 0.">i</button>
+          </h3>
+          <svg viewBox="0 0 480 270">
+            <!-- Positive & Negative zones -->
+            <rect x="55" y="25" width="400" height="105" fill="rgba(34, 197, 94, 0.08)" />
+            <rect x="55" y="130" width="400" height="105" fill="rgba(239, 68, 68, 0.08)" />
+
+            <!-- Zero INMB axis (y=130) -->
+            <line x1="55" y1="130" x2="455" y2="130" stroke="#94a3b8" stroke-width="1.5" />
+            <line x1="55" y1="25" x2="55" y2="235" stroke="#94a3b8" stroke-width="1.5" />
+
+            <!-- INMB(λ) line: λ from 1.0M (x=55, INMB=-90k -> y=193) to 5.0M (x=455, INMB=+150k -> y=25) -->
+            <line x1="55" y1="193" x2="455" y2="25" stroke="#22c55e" stroke-width="2.5" />
+
+            <!-- Break-even point at λ=2.5M (x=205, y=130) -->
+            <circle cx="205" cy="130" r="5" fill="#eab308" />
+            <text x="155" y="148" fill="#eab308" font-size="10" font-weight="bold">λ = ICER (2,50 млн)</text>
+
+            <!-- Active λ vertical marker & point -->
+            <line id="inmbMarkerLine" x1="255" y1="25" x2="255" y2="235" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4,4" />
+            <circle id="inmbMarkerDot" cx="255" cy="109" r="7" fill="#38bdf8" stroke="#ffffff" stroke-width="2" />
+
+            <!-- Labels -->
+            <text x="65" y="42" fill="#22c55e" font-size="10" font-weight="bold">INMB &gt; 0 (Эффективно)</text>
+            <text x="65" y="225" fill="#ef4444" font-size="10" font-weight="bold">INMB &lt; 0 (Неэффективно)</text>
+            <text x="395" y="252" fill="#cbd5e1" font-size="10">Порог λ (1–5 млн)</text>
+          </svg>
+        </div>
+
+        <div class="explain-strip" data-ru="<strong>Что такое NMB и INMB простыми словами:</strong><br>• <strong>NMB = λ · E − C</strong> — переводит полученное здоровье (QALY) в деньги через порог λ и вычитает затраты.<br>• <strong>INMB = λ · ΔE − ΔC</strong> — чистая денежная выгода нового метода по сравнению со стандартом. В отличие от дроби ICER = ΔC/ΔE, формула INMB никогда не делит на ноль и корректно работает в юго-западном квадранте (ΔE &lt; 0, ΔC &lt; 0)." data-en="<strong>NMB & INMB in plain terms:</strong><br>• <strong>NMB = λ · E − C</strong> — converts health gained (QALYs) into money via threshold λ minus costs.<br>• <strong>INMB = λ · ΔE − ΔC</strong> — incremental net monetary benefit over standard care. Unlike the ratio ICER = ΔC/ΔE, INMB never divides by zero and works reliably in the SW quadrant (ΔE &lt; 0, ΔC &lt; 0)."><strong>Что такое NMB и INMB простыми словами:</strong><br>• <strong>NMB = λ · E − C</strong> — переводит полученное здоровье (QALY) в деньги через порог λ и вычитает затраты.<br>• <strong>INMB = λ · ΔE − ΔC</strong> — чистая денежная выгода нового метода по сравнению со стандартом. В отличие от дроби ICER = ΔC/ΔE, формула INMB никогда не делит на ноль и корректно работает в юго-западном квадранте (ΔE &lt; 0, ΔC &lt; 0).</div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <h3 data-ru="Интерактивный расчёт INMB (кейс: ΔC = 150 тыс. тг, ΔE = 0,06 QALY)" data-en="Interactive INMB Calculator (Case: ΔC = 150k KZT, ΔE = 0.06 QALY)">Интерактивный расчёт INMB (кейс: ΔC = 150 тыс. тг, ΔE = 0,06 QALY)</h3>
+
+          <div class="tuner-housing">
+            <div class="tuner-header">
+              <div class="tuner-title-wrap">
+                <span data-ru="Выберите порог готовности платить (λ):" data-en="Select Threshold (λ):">Выберите порог готовности платить (λ):</span>
+                <button class="info-btn" data-tip-ru="Изменяйте порог λ от 1,0 до 5,0 млн тг/QALY и наблюдайте за движением точки по прямой INMB(λ)." data-tip-en="Vary threshold λ from 1.0M to 5.0M KZT/QALY and watch the marker move along the INMB(λ) line.">i</button>
+              </div>
+              <span class="tuner-readout" id="inmbLamDisplay" style="color:var(--accent-blue);">3 000 000 тг / QALY</span>
+            </div>
+            <div class="tuner-track-wrap">
+              <input type="range" class="tuner-slider" id="sliderInmbLam" min="1000000" max="5000000" step="100000" value="3000000" oninput="updateInmb()">
+              <div class="tuner-scale-ticks">
+                <span>1.0M</span><span>2.0M</span><span>3.0M</span><span>4.0M</span><span>5.0M</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="kpi-row">
+            <div class="kpi-box">
+              <div class="kpi-title">ICER (ΔC / ΔE)</div>
+              <div class="kpi-val" style="color:var(--accent-yellow);">2,50 млн</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-title">INMB (λ·ΔE − ΔC)</div>
+              <div class="kpi-val" id="inmbValDisplay" style="color:var(--accent-green);">+30 000 тг</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-title" data-ru="Управленческий вердикт" data-en="Policy Decision">Управленческий вердикт</div>
+              <div class="kpi-val" id="inmbStatusDisplay" style="color:var(--accent-green); font-size:0.92rem;">ПРИНЯТЬ</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="formula-box green" id="inmbFormulaLive" style="margin-top:12px;">
+          INMB = 3 000 000 × 0,06 − 150 000 = 180 000 − 150 000 = <strong>+30 000 тг</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- TAB 11 -->
+  <section class="tab-pane" id="tab11">
+    <div class="pane-header">
+      <h2 data-ru="11. Показатель QALY: объединение длительности и качества жизни" data-en="11. QALY Metric: Combining Length and Quality of Life">11. Показатель QALY: объединение длительности и качества жизни</h2>
+      <span class="pane-badge">QALY = Years × Utility (u)</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-top">
+          <h3 data-ru="Площадь под кривой качества жизни (AUC)" data-en="Area Under the Quality-of-Life Curve (AUC)">Площадь под кривой качества жизни (AUC)</h3>
+          <svg viewBox="0 0 480 300" role="img" aria-label="Ступенчатые профили полезности стандартной и новой терапии; заштрихованные области показывают прирост QALY">
+            <line x1="55" y1="250" x2="450" y2="250" stroke="#94a3b8" stroke-width="1.5" />
+            <line x1="55" y1="35" x2="55" y2="250" stroke="#94a3b8" stroke-width="1.5" />
+            <line x1="55" y1="55" x2="450" y2="55" stroke="#475569" stroke-dasharray="4,4" />
+            <line x1="55" y1="152" x2="450" y2="152" stroke="#334155" stroke-dasharray="3,5" />
+            <text x="18" y="59" fill="#94a3b8" font-size="10">1,0</text>
+            <text x="18" y="156" fill="#94a3b8" font-size="10">0,5</text>
+            <text x="18" y="254" fill="#94a3b8" font-size="10">0,0</text>
+            <text x="8" y="28" fill="#cbd5e1" font-size="10">Utility u</text>
+
+            <!-- Incremental quality while both cohorts are alive -->
+            <polygon points="55,84 205,84 205,104 345,104 345,152 205,152 205,113 55,113"
+                     fill="rgba(56,189,248,0.25)" stroke="#38bdf8" stroke-width="1" />
+            <!-- Incremental survival after standard-care death -->
+            <polygon points="345,104 425,104 425,250 345,250"
+                     fill="rgba(34,197,94,0.25)" stroke="#22c55e" stroke-width="1" />
+
+            <!-- Standard care: u=.70 for 2 years, u=.50 for 2 years, then death -->
+            <polyline points="55,113 205,113 205,152 345,152 345,250"
+                      fill="none" stroke="#ef4444" stroke-width="3" />
+            <!-- New intervention: u=.85 for 2 years, u=.75 for 3 years, then death -->
+            <polyline points="55,84 205,84 205,104 425,104 425,250"
+                      fill="none" stroke="#22c55e" stroke-width="3" />
+
+            <text id="svgQalyNew" x="230" y="91" fill="#22c55e" font-size="10.5" font-weight="bold">Новая терапия</text>
+            <text id="svgQalyStd" x="215" y="172" fill="#ef4444" font-size="10.5" font-weight="bold">Стандартная терапия</text>
+            <text id="svgQalyGain" x="83" y="102" fill="#7dd3fc" font-size="10" font-weight="bold">Прирост качества</text>
+            <text x="354" y="170" fill="#86efac" font-size="10" font-weight="bold">Дополнительный</text>
+            <text x="351" y="184" fill="#86efac" font-size="10" font-weight="bold">период выживания</text>
+
+            <text x="50" y="272" fill="#cbd5e1" font-size="10">0</text>
+            <text x="198" y="272" fill="#cbd5e1" font-size="10">2</text>
+            <text x="338" y="272" fill="#cbd5e1" font-size="10">4</text>
+            <text x="418" y="272" fill="#cbd5e1" font-size="10">5 лет</text>
+            <text id="svgQalyX" x="330" y="292" fill="#cbd5e1" font-size="10">Время →</text>
+          </svg>
+          <div class="explain-strip" data-ru="<strong>Что означает цветная зона:</strong> это не дефект отрисовки. Голубая площадь показывает улучшение качества жизни в периоды, когда пациенты живы при обеих стратегиях. Зелёная площадь показывает дополнительный период выживания при новой терапии по сравнению со стандартной. Сумма этих двух площадей и есть ΔQALY." data-en="<strong>Meaning of the shaded zones:</strong> this is not a rendering defect. The blue area represents better quality of life during periods when patients are alive under both strategies. The green area represents the additional survival period with the new therapy versus standard care. Together they equal incremental QALYs."><strong>Что означает цветная зона:</strong> это не дефект отрисовки. Голубая площадь показывает улучшение качества жизни в периоды, когда пациенты живы при обеих стратегиях. Зелёная площадь показывает дополнительный период выживания при новой терапии по сравнению со стандартной. Сумма этих двух площадей и есть ΔQALY.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <h3 data-ru="Шкала полезности (Utility) и расчёт" data-en="Utility Scale & Calculation">Шкала полезности (Utility) и расчёт</h3>
+          <ul>
+            <li style="color:var(--accent-green);" data-ru="<strong>u = 1,00</strong> — полное здоровье (идеальное физическое и ментальное состояние)." data-en="<strong>u = 1.00</strong> — full health (optimal physical and mental state)."><strong>u = 1,00</strong> — полное здоровье (идеальное физическое и ментальное состояние).</li>
+            <li style="color:var(--accent-red);" data-ru="<strong>u = 0,00</strong> — смерть (нулевая полезность)." data-en="<strong>u = 0.00</strong> — death (zero utility)."><strong>u = 0,00</strong> — смерть (нулевая полезность).</li>
+            <li style="color:var(--accent-yellow);" data-ru="<strong>u &lt; 0,00</strong> — состояния, оцениваемые пациентами хуже смерти (например, тяжёлая некупируемая боль)." data-en="<strong>u &lt; 0.00</strong> — health states valued worse than death (for example, severe intractable pain)."><strong>u &lt; 0,00</strong> — состояния, оцениваемые пациентами хуже смерти (например, тяжёлая некупируемая боль).</li>
+            <li data-ru="<strong>Методы измерения:</strong> EQ-5D-5L, SF-6D, стандартная лотерея (SG), торг временем (TTO)." data-en="<strong>Measurement tools:</strong> EQ-5D-5L, SF-6D, Standard Gamble (SG), Time Trade-Off (TTO)."><strong>Методы измерения:</strong> EQ-5D-5L, SF-6D, стандартная лотерея (SG), торг временем (TTO).</li>
+          </ul>
+        </div>
+
+        <div class="formula-box green" style="margin-top:12px;">
+          <strong data-ru="Пример расчёта:" data-en="Calculation example:">Пример расчёта:</strong><br>
+          <span data-ru="Стандарт: (2 × 0,70) + (2 × 0,50) = 2,40 QALY." data-en="Standard care: (2 × 0.70) + (2 × 0.50) = 2.40 QALYs.">Стандарт: (2 × 0,70) + (2 × 0,50) = 2,40 QALY.</span><br>
+          <span data-ru="Новая терапия: (2 × 0,85) + (3 × 0,75) = 3,95 QALY. Прирост ΔQALY = 1,55." data-en="New intervention: (2 × 0.85) + (3 × 0.75) = 3.95 QALYs. Incremental gain ΔQALY = 1.55.">Новая терапия: (2 × 0,85) + (3 × 0,75) = 3,95 QALY. Прирост ΔQALY = 1,55.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 12 -->
+  <section class="tab-pane" id="tab12">
+    <div class="pane-header">
+      <h2 data-ru="12. Сравнение QALY и DALY" data-en="12. QALY vs DALY Comparison">12. Сравнение QALY и DALY</h2>
+      <span class="pane-badge">QALY: прирост здоровья | DALY: бремя болезни</span>
+    </div>
+
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th data-ru="Параметр сравнения" data-en="Comparison Dimension">Параметр сравнения</th>
+            <th>QALY (Quality-Adjusted Life Year)</th>
+            <th>DALY (Disability-Adjusted Life Year)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong data-ru="Экономический смысл" data-en="Economic Meaning">Экономический смысл</strong></td>
+            <td data-ru="Годы жизни, скорректированные на качество (измеряет <strong>прирост здоровья</strong>)." data-en="Quality-adjusted life years (measures <strong>health gained</strong>).">Годы жизни, скорректированные на качество (измеряет <strong>прирост здоровья</strong>).</td>
+            <td data-ru="Годы жизни, скорректированные на нетрудоспособность (измеряет <strong>бремя болезни</strong>)." data-en="Disability-adjusted life years (measures <strong>disease burden lost</strong>).">Годы жизни, скорректированные на нетрудоспособность (измеряет <strong>бремя болезни</strong>).</td>
+          </tr>
+          <tr>
+            <td><strong data-ru="Шкала весов" data-en="Weight Scale">Шкала весов</strong></td>
+            <td data-ru="Полезность <code>u</code>: <strong>1 = полное здоровье</strong>, 0 = смерть." data-en="Utility <code>u</code>: <strong>1 = full health</strong>, 0 = death.">Полезность <code>u</code>: <strong>1 = полное здоровье</strong>, 0 = смерть.</td>
+            <td data-ru="Вес инвалидности <code>DW</code>: <strong>0 = полное здоровье</strong>, 1 = смерть." data-en="Disability weight <code>DW</code>: <strong>0 = full health</strong>, 1 = death.">Вес инвалидности <code>DW</code>: <strong>0 = полное здоровье</strong>, 1 = смерть.</td>
+          </tr>
+          <tr>
+            <td><strong data-ru="Базовая формула" data-en="Core Formula">Базовая формула</strong></td>
+            <td><code>QALY = Years × u</code></td>
+            <td><code>DALY = YLL + YLD</code> (YLD = Years × DW)</td>
+          </tr>
+          <tr>
+            <td><strong data-ru="Цель вмешательства" data-en="Intervention Goal">Цель вмешательства</strong></td>
+            <td><span class="tag tag-green" data-ru="Максимизировать ΔQALY" data-en="Maximize ΔQALY">Максимизировать ΔQALY</span></td>
+            <td><span class="tag tag-blue" data-ru="Минимизировать (предотвратить) DALY" data-en="Minimize (avert) DALYs">Минимизировать (предотвратить) DALY</span></td>
+          </tr>
+          <tr>
+            <td><strong data-ru="Где применяется" data-en="Primary Application">Где применяется</strong></td>
+            <td data-ru="Агентства HTA (NICE, CADTH, ФСМС / ННЦРЗ РК) для оценки лекарств и технологий." data-en="HTA agencies (NICE, CADTH, Kazakhstan HTA) for drug and technology reimbursement.">Агентства HTA (NICE, CADTH, ФСМС / ННЦРЗ РК) для оценки лекарств и технологий.</td>
+            <td data-ru="ВОЗ (WHO), Global Burden of Disease (GBD), программы общественного здоровья." data-en="WHO, Global Burden of Disease (GBD), public health priority setting.">ВОЗ (WHO), Global Burden of Disease (GBD), программы общественного здоровья.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 13 -->
+  <section class="tab-pane" id="tab13">
+    <div class="pane-header">
+      <h2 data-ru="13. Анализ «Затраты — Выгоды» (CBA) и монетизация здоровья" data-en="13. Cost-Benefit Analysis (CBA) & Monetizing Health">13. Анализ «Затраты — Выгоды» (CBA) и монетизация здоровья</h2>
+      <span class="pane-badge">NPV / BCR / VSL</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3 data-ru="Формулы оценки в CBA" data-en="Valuation Formulas in CBA">Формулы оценки в CBA</h3>
+        <div class="formula-box green">
+          NPV = Σ [ (B<sub>t</sub> − C<sub>t</sub>) / (1 + r)<sup>t</sup> ] &gt; 0
+        </div>
+        <div class="formula-box">
+          BCR = PV(Benefits) / PV(Costs) &gt; 1,0
+        </div>
+        <p data-ru="В CBA все выгоды (спасённые жизни, предотвращённые госпитализации, сохранение трудоспособности) переводятся в денежный эквивалент. Это позволяет сравнивать здравоохранение с образованием, транспортом и экологией." data-en="In CBA, all benefits (lives saved, hospitalizations averted, preserved labor productivity) are monetized. This enables cross-sectoral comparisons with education, transport, and environment.">В CBA все выгоды (спасённые жизни, предотвращённые госпитализации, сохранение трудоспособности) переводятся в денежный эквивалент. Это позволяет сравнивать здравоохранение с образованием, транспортом и экологией.</p>
+      </div>
+
+      <div class="card">
+        <h3 data-ru="3 метода денежной оценки здоровья" data-en="3 Methods for Monetizing Health">3 метода денежной оценки здоровья</h3>
+        <table>
+          <thead>
+            <tr>
+              <th data-ru="Метод" data-en="Method">Метод</th>
+              <th data-ru="Принцип расчёта и ограничение" data-en="Mechanism & Limitation">Принцип расчёта и ограничение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong style="color:var(--accent-blue);" data-ru="1. Человеческий капитал (HCA)" data-en="1. Human Capital Approach (HCA)">1. Человеческий капитал (HCA)</strong></td>
+              <td data-ru="Считает денежной выгодой сохранённые заработки и производство благодаря предотвращённой болезни или смерти. Ограничение: доход человека не равен ценности его жизни, поэтому подход систематически занижает выгоды для детей, пенсионеров и неработающих." data-en="Treats preserved earnings and production from illness or death averted as the monetary benefit. Limitation: income is not the value of a life, so the method undervalues children, retirees, and people outside paid employment.">Считает денежной выгодой сохранённые заработки и производство благодаря предотвращённой болезни или смерти. Ограничение: доход человека не равен ценности его жизни, поэтому подход систематически занижает выгоды для детей, пенсионеров и неработающих.</td>
+            </tr>
+            <tr>
+              <td><strong style="color:var(--accent-green);" data-ru="2. Готовность платить (WTP / VSL)" data-en="2. Willingness to Pay (WTP / VSL)">2. Готовность платить (WTP / VSL)</strong></td>
+              <td data-ru="WTP измеряет, сколько люди готовы заплатить за небольшое снижение риска. VSL — не «цена конкретной жизни», а сумма малых WTP многих людей, соответствующая предотвращению одной статистически ожидаемой смерти." data-en="WTP measures what people would pay for a small risk reduction. VSL is not the price of an identifiable life; it aggregates many small WTP amounts corresponding to one expected statistical death averted.">WTP измеряет, сколько люди готовы заплатить за небольшое снижение риска. VSL — не «цена конкретной жизни», а сумма малых WTP многих людей, соответствующая предотвращению одной статистически ожидаемой смерти.</td>
+            </tr>
+            <tr>
+              <td><strong style="color:var(--accent-yellow);" data-ru="3. Фрикционные затраты (FCA)" data-en="3. Friction Cost Approach (FCA)">3. Фрикционные затраты (FCA)</strong></td>
+              <td data-ru="Учитывает потери производства только на период поиска и обучения замены заболевшему сотруднику (обычно 3–6 месяцев)." data-en="Counts productivity losses only during the friction period required to recruit and train a replacement (typically 3–6 months).">Учитывает потери производства только на период поиска и обучения замены заболевшему сотруднику (обычно 3–6 месяцев).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="explain-strip" data-ru="<strong>Как читать CBA:</strong> NPV &gt; 0 означает, что монетизированные выгоды превышают затраты; BCR &gt; 1 — на каждый 1 тенге затрат приходится больше 1 тенге выгод. Результат особенно чувствителен к тому, каким способом здоровье переведено в деньги." data-en="<strong>How to read CBA:</strong> NPV &gt; 0 means monetized benefits exceed costs; BCR &gt; 1 means each monetary unit invested produces more than one unit of benefit. Results depend strongly on how health is monetized."><strong>Как читать CBA:</strong> NPV &gt; 0 означает, что монетизированные выгоды превышают затраты; BCR &gt; 1 — на каждый 1 тенге затрат приходится больше 1 тенге выгод. Результат особенно чувствителен к тому, каким способом здоровье переведено в деньги.</div>
+  </section>
+
+  <!-- TAB 14 -->
+  <section class="tab-pane" id="tab14">
+    <div class="pane-header">
+      <h2 data-ru="14. Марковские модели и деревья решений" data-en="14. Markov Models & Decision Trees">14. Марковские модели и деревья решений</h2>
+      <span class="pane-badge">State-Transition Modeling</span>
+    </div>
+
+    <div class="explain-strip" style="margin:0 0 16px;" data-ru="<strong>Почему модель называется марковской:</strong> она названа в честь математика Андрея Андреевича Маркова. По-русски корректно: «марковская модель». Она не предсказывает судьбу конкретного пациента, а многократно перераспределяет когорту между состояниями здоровья и суммирует ожидаемые затраты и QALY." data-en="<strong>Why it is called a Markov model:</strong> it is named after mathematician Andrey Markov. It does not predict one patient's destiny; it repeatedly redistributes a cohort across health states and sums expected costs and QALYs."><strong>Почему модель называется марковской:</strong> она названа в честь математика Андрея Андреевича Маркова. По-русски корректно: «марковская модель». Она не предсказывает судьбу конкретного пациента, а многократно перераспределяет когорту между состояниями здоровья и суммирует ожидаемые затраты и QALY.</div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-top">
+          <h3 data-ru="Схема марковской модели (3 состояния здоровья)" data-en="Markov State-Transition Diagram (3 States)">Схема марковской модели (3 состояния здоровья)</h3>
+          <svg viewBox="0 0 480 280">
+            <!-- State 1: Stable -->
+            <circle cx="110" cy="120" r="46" fill="rgba(34, 197, 94, 0.15)" stroke="#22c55e" stroke-width="2" />
+            <text id="svgMStable" x="110" y="116" text-anchor="middle" fill="#22c55e" font-size="11" font-weight="bold">Стабильное</text>
+            <text x="110" y="132" text-anchor="middle" fill="#cbd5e1" font-size="10">u = 0.85</text>
+            <!-- Self loop 1 -->
+            <path d="M 85,78 C 65,35 155,35 135,78" fill="none" stroke="#22c55e" stroke-width="1.5" />
+            <text x="110" y="34" text-anchor="middle" fill="#22c55e" font-size="9.5">p₁₁ = 0.80</text>
+
+            <!-- State 2: Progression -->
+            <circle cx="350" cy="120" r="46" fill="rgba(234, 179, 8, 0.15)" stroke="#eab308" stroke-width="2" />
+            <text id="svgMProg" x="350" y="116" text-anchor="middle" fill="#eab308" font-size="11" font-weight="bold">Прогрессия</text>
+            <text x="350" y="132" text-anchor="middle" fill="#cbd5e1" font-size="10">u = 0.50</text>
+            <!-- Self loop 2 -->
+            <path d="M 325,78 C 305,35 395,35 375,78" fill="none" stroke="#eab308" stroke-width="1.5" />
+            <text x="350" y="34" text-anchor="middle" fill="#eab308" font-size="9.5">p₂₂ = 0.65</text>
+
+            <!-- State 3: Death (Absorbing) -->
+            <rect x="180" y="215" width="100" height="44" rx="8" fill="rgba(239, 68, 68, 0.18)" stroke="#ef4444" stroke-width="2" />
+            <text id="svgMDeath" x="230" y="236" text-anchor="middle" fill="#ef4444" font-size="11" font-weight="bold">Смерть</text>
+            <text x="230" y="250" text-anchor="middle" fill="#cbd5e1" font-size="9.5">u = 0.00</text>
+
+            <!-- Transitions -->
+            <line x1="156" y1="120" x2="302" y2="120" stroke="#38bdf8" stroke-width="2" />
+            <polygon points="302,120 294,116 294,124" fill="#38bdf8" />
+            <text x="230" y="112" text-anchor="middle" fill="#38bdf8" font-size="10">p₁₂ = 0.15</text>
+
+            <line x1="138" y1="158" x2="195" y2="213" stroke="#ef4444" stroke-width="1.5" />
+            <text x="142" y="198" fill="#ef4444" font-size="9.5">p₁₃ = 0.05</text>
+
+            <line x1="322" y1="158" x2="265" y2="213" stroke="#ef4444" stroke-width="1.5" />
+            <text x="302" y="198" fill="#ef4444" font-size="9.5">p₂₃ = 0.35</text>
+          </svg>
+          <div class="formula-box" style="font-size:0.8rem;">
+            <span data-ru="<strong>p<sub>ij</sub></strong> — вероятность перейти за один цикл из состояния i в состояние j; <strong>p<sub>11</sub></strong> и <strong>p<sub>22</sub></strong> — остаться в том же состоянии. <strong>u</strong> — полезность состояния для расчёта QALY. Сумма вероятностей всех выходов из каждого состояния должна равняться 1." data-en="<strong>p<sub>ij</sub></strong> is the one-cycle probability of moving from state i to state j; <strong>p<sub>11</sub></strong> and <strong>p<sub>22</sub></strong> are probabilities of remaining in the same state. <strong>u</strong> is the state utility used to calculate QALYs. All outgoing probabilities from a state must sum to 1."><strong>p<sub>ij</sub></strong> — вероятность перейти за один цикл из состояния i в состояние j; <strong>p<sub>11</sub></strong> и <strong>p<sub>22</sub></strong> — остаться в том же состоянии. <strong>u</strong> — полезность состояния для расчёта QALY. Сумма вероятностей всех выходов из каждого состояния должна равняться 1.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <h3 data-ru="Когда дерево решений, а когда модель Маркова?" data-en="Decision Tree vs Markov Model">Когда дерево решений, а когда модель Маркова?</h3>
+          <ul>
+            <li data-ru="<strong>Дерево решений (Decision Tree):</strong> подходит для острых эпизодов с коротким горизонтом (антибиотикотерапия, выбор метода операции, экстренная диагностика), где события происходят однократно." data-en="<strong>Decision Tree:</strong> best for acute episodes with short time horizons (antibiotic courses, surgical choice, emergency triage) where events happen once."><strong>Дерево решений (Decision Tree):</strong> подходит для острых эпизодов с коротким горизонтом (антибиотикотерапия, выбор метода операции, экстренная диагностика), где события происходят однократно.</li>
+            <li data-ru="<strong>Марковская модель (Markov Cohort Model):</strong> часто применяется для хронических заболеваний (онкология, диабет, ССЗ), когда пациенты многократно переходят между состояниями в течение длительного горизонта." data-en="<strong>Markov Cohort Model:</strong> is often used for chronic conditions when patients repeatedly transition across health states over a long horizon."><strong>Марковская модель (Markov Cohort Model):</strong> часто применяется для хронических заболеваний (онкология, диабет, ССЗ), когда пациенты многократно переходят между состояниями в течение длительного горизонта.</li>
+            <li data-ru="<strong>Марковское свойство (отсутствие памяти):</strong> вероятность перехода в следующем цикле зависит только от текущего состояния, а не от того, как пациент в него попал." data-en="<strong>Markovian (memoryless) property:</strong> transition probabilities depend only on the current state, not prior history."><strong>Марковское свойство (отсутствие памяти):</strong> вероятность перехода в следующем цикле зависит только от текущего состояния, а не от того, как пациент в него попал.</li>
+            <li data-ru="<strong>Поправка полуцикла (Half-cycle correction):</strong> корректирует допущение о том, что переходы происходят строго в конце каждого цикла." data-en="<strong>Half-cycle correction:</strong> adjusts for the assumption that transitions occur only at cycle boundaries."><strong>Поправка полуцикла (Half-cycle correction):</strong> корректирует допущение о том, что переходы происходят строго в конце каждого цикла.</li>
+          </ul>
+          <div class="explain-strip" data-ru="<strong>Когда модель надёжна:</strong> состояния взаимоисключающие и клинически осмысленные; длина цикла соответствует болезни; переходы основаны на данных; зависимость от истории учтена отдельными состояниями или «туннельными» состояниями; выполнена внутренняя и внешняя валидация." data-en="<strong>When the model is credible:</strong> states are mutually exclusive and clinically meaningful; cycle length fits the disease; transitions are evidence-based; history dependence is handled with additional or tunnel states; and internal and external validation are performed."><strong>Когда модель надёжна:</strong> состояния взаимоисключающие и клинически осмысленные; длина цикла соответствует болезни; переходы основаны на данных; зависимость от истории учтена отдельными состояниями или «туннельными» состояниями; выполнена внутренняя и внешняя валидация.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 15 -->
+  <section class="tab-pane" id="tab15">
+    <div class="pane-header">
+      <h2 data-ru="15. Анализ влияния на бюджет (BIA)" data-en="15. Budget Impact Analysis (BIA)">15. Анализ влияния на бюджет (BIA)</h2>
+      <span class="pane-badge">Affordability & Fiscal Cashflow</span>
+    </div>
+
+    <div class="explain-strip" style="margin:0 0 16px;" data-ru="<strong>BIA — Budget Impact Analysis, анализ влияния на бюджет.</strong> Он отвечает не на вопрос «выгодна ли технология на одного пациента?», а на вопрос «сколько живых денег потребуется плательщику по каждому году после внедрения?». <strong>Market uptake</strong> — доля подходящих пациентов, которые фактически начнут получать новую технологию в конкретном году." data-en="<strong>BIA means Budget Impact Analysis.</strong> It does not ask whether the intervention is good value per patient; it asks how much cash the payer needs in each year after implementation. <strong>Market uptake</strong> is the share of eligible patients who actually receive the new intervention in a given year."><strong>BIA — Budget Impact Analysis, анализ влияния на бюджет.</strong> Он отвечает не на вопрос «выгодна ли технология на одного пациента?», а на вопрос «сколько живых денег потребуется плательщику по каждому году после внедрения?». <strong>Market uptake</strong> — доля подходящих пациентов, которые фактически начнут получать новую технологию в конкретном году.</div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-top">
+          <h3 data-ru="Ключевые отличия BIA от CUA" data-en="Key Differences Between BIA and CUA">Ключевые отличия BIA от CUA</h3>
+          <ul>
+            <li data-ru="<strong>Вопрос:</strong> CUA спрашивает «Стоит ли технология своих денег?», BIA спрашивает «Хватит ли у плательщика живых денег в ближайшие 3–5 лет?»" data-en="<strong>Core question:</strong> CUA asks 'Is it good value for money?', while BIA asks 'Can the payer afford it over the next 3–5 years?'"><strong>Вопрос:</strong> CUA спрашивает «Стоит ли технология своих денег?», BIA спрашивает «Хватит ли у плательщика живых денег в ближайшие 3–5 лет?»</li>
+            <li data-ru="<strong>Дисконтирование:</strong> на коротком горизонте BIA обычно показывает номинальные кассовые потоки по каждому бюджетному году без дисконтирования; инфляция и изменение цен при этом моделируются согласованно." data-en="<strong>Discounting:</strong> over a short horizon, BIA usually reports nominal annual cash flows without discounting, while inflation and price changes are modeled consistently."><strong>Дисконтирование:</strong> на коротком горизонте BIA обычно показывает номинальные кассовые потоки по каждому бюджетному году без дисконтирования; инфляция и изменение цен при этом моделируются согласованно.</li>
+            <li data-ru="<strong>Динамика охвата (Market Uptake):</strong> учитывает постепенный рост доли пациентов, переходящих на новый препарат (например, 15% в 1-й год, 35% во 2-й, 55% в 3-й)." data-en="<strong>Market uptake:</strong> models gradual diffusion across eligible patients (e.g., 15% in Year 1, 35% in Year 2, 55% in Year 3)."><strong>Динамика охвата (Market Uptake):</strong> учитывает постепенный рост доли пациентов, переходящих на новый препарат (например, 15% в 1-й год, 35% во 2-й, 55% в 3-й).</li>
+            <li data-ru="<strong>Офсеты (Offsets):</strong> экономия на госпитализациях и лечении осложнений в рамках того же бюджета вычитается из стоимости закупки препарата." data-en="<strong>Cost offsets:</strong> savings from averted hospitalizations within the same payer budget are netted against drug acquisition costs."><strong>Офсеты (Offsets):</strong> экономия на госпитализациях и лечении осложнений в рамках того же бюджета вычитается из стоимости закупки препарата.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <h3 style="color:var(--accent-yellow);" data-ru="Самостоятельный пример BIA: 3 года, когорта 1 000 пациентов" data-en="Standalone BIA Example: 3 Years, Cohort of 1,000 Patients">Самостоятельный пример BIA: 3 года, когорта 1 000 пациентов</h3>
+          <table>
+            <thead>
+              <tr>
+                <th data-ru="Показатель" data-en="Metric">Показатель</th>
+                <th data-ru="Год 1" data-en="Year 1">Год 1</th>
+                <th data-ru="Год 2" data-en="Year 2">Год 2</th>
+                <th data-ru="Год 3" data-en="Year 3">Год 3</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-ru="Доля охвата новым методом" data-en="New intervention uptake">Доля охвата новым методом</td>
+                <td>20% (200 чел.)</td>
+                <td>40% (400 чел.)</td>
+                <td>60% (600 чел.)</td>
+              </tr>
+              <tr>
+                <td data-ru="Затраты на закупку (+500 тыс./пац.)" data-en="Acquisition cost (+500k/patient)">Затраты на закупку (+500 тыс./пац.)</td>
+                <td>+100 млн тг</td>
+                <td>+200 млн тг</td>
+                <td>+300 млн тг</td>
+              </tr>
+              <tr>
+                <td data-ru="Экономия на стационаре (-150 тыс./пац.)" data-en="Hospital offset (-150k/patient)">Экономия на стационаре (-150 тыс./пац.)</td>
+                <td>−30 млн тг</td>
+                <td>−60 млн тг</td>
+                <td>−90 млн тг</td>
+              </tr>
+              <tr>
+                <td><strong data-ru="Чистое влияние на бюджет (ΔBIA)" data-en="Net Budget Impact (ΔBIA)">Чистое влияние на бюджет (ΔBIA)</strong></td>
+                <td><strong style="color:var(--accent-yellow);">+70 млн тг</strong></td>
+                <td><strong style="color:var(--accent-yellow);">+140 млн тг</strong></td>
+                <td><strong style="color:var(--accent-yellow);">+210 млн тг</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="formula-box yellow" style="margin-top:12px; font-size:0.82rem;" data-ru="Итого за 3 года: +420 млн тг. Даже если ICER выгодный, при лимите фонда в 100 млн тг/год потребуются соглашения о разделении рисков (MEA)." data-en="3-Year Total: +420M KZT. Even if ICER is cost-effective, a 100M KZT/yr budget cap requires Managed Entry Agreements (MEAs).">Итого за 3 года: +420 млн тг. Даже если ICER выгодный, при лимите фонда в 100 млн тг/год потребуются соглашения о разделении рисков (MEA).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 16 -->
+  <section class="tab-pane" id="tab16">
+    <div class="pane-header">
+      <h2 data-ru="16. Дисконтирование будущих затрат и результатов" data-en="16. Discounting Future Costs & Health Outcomes">16. Дисконтирование будущих затрат и результатов</h2>
+      <span class="pane-badge">PV = X<sub>t</sub> / (1 + r)<sup>t</sup></span>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-top">
+          <h3 data-ru="Зачем дисконтировать здоровье и деньги?" data-en="Why Discount Health as Well as Costs?">Зачем дисконтировать здоровье и деньги?</h3>
+          <p style="margin-bottom:8px;" data-ru="Дисконтирование приводит будущие затраты и результаты к одной временной точке. <strong>Ставка HTA — методический параметр общественного выбора во времени, а не автоматически инфляция или базовая ставка центрального банка.</strong> В действующем руководстве NICE reference case остаётся 3,5% для затрат и здоровья; в других странах ставки отличаются. Для решения в Казахстане необходимо следовать действующим национальным рекомендациям и обязательно показывать сценарный анализ." data-en="Discounting converts future costs and outcomes to a common time point. <strong>An HTA discount rate is a methodological social time-preference parameter; it is not automatically inflation or the central-bank policy rate.</strong> The current NICE reference case remains 3.5% for costs and health, while other countries use different rates. Kazakhstan analyses should follow current national guidance and present sensitivity scenarios.">Дисконтирование приводит будущие затраты и результаты к одной временной точке. <strong>Ставка HTA — методический параметр общественного выбора во времени, а не автоматически инфляция или базовая ставка центрального банка.</strong> В действующем руководстве NICE reference case остаётся 3,5% для затрат и здоровья; в других странах ставки отличаются. Для решения в Казахстане необходимо следовать действующим национальным рекомендациям и обязательно показывать сценарный анализ.</p>
+          <div class="formula-box">
+            PV = Σ [ X<sub>t</sub> / (1 + r)<sup>t</sup> ]
+          </div>
+          <p data-ru="<strong>Парадокс профилактики:</strong> в программах вакцинации и скрининга затраты несутся сегодня (t = 0, не дисконтируются), а спасённые жизни наступают через 15–20 лет. Высокая ставка дисконтирования сильно снижает приведённую ценность профилактики." data-en="<strong>Prevention paradox:</strong> vaccination and screening incur costs today (t = 0, undiscounted), while life-years are saved 15–20 years later. High discount rates heavily penalize preventive interventions."><strong>Парадокс профилактики:</strong> в программах вакцинации и скрининга затраты несутся сегодня (t = 0, не дисконтируются), а спасённые жизни наступают через 15–20 лет. Высокая ставка дисконтирования сильно снижает приведённую ценность профилактики.</p>
+          <div class="explain-strip" data-ru="<strong>Казахстан, декабрь 2026:</strong> базовая ставка НБ РК — 15,75%, инфляция — 9,2%. Это макроэкономические показатели, а не подтверждённая ставка дисконтирования QALY. Значение 23% не подтверждается как действующий reference case HTA; его можно использовать только как явно обозначенный экстремальный стресс-сценарий." data-en="<strong>Kazakhstan, December 2026:</strong> the National Bank policy rate is 15.75% and inflation is 9.2%. These are macroeconomic indicators, not a validated QALY discount rate. A 23% rate is not verified as the current HTA reference case and should only appear as an explicitly labelled extreme stress scenario."><strong>Казахстан, декабрь 2026:</strong> базовая ставка НБ РК — 15,75%, инфляция — 9,2%. Это макроэкономические показатели, а не подтверждённая ставка дисконтирования QALY. Значение 23% не подтверждается как действующий reference case HTA; его можно использовать только как явно обозначенный экстремальный стресс-сценарий.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <h3 data-ru="Приведённая ценность 1,00 QALY: методические ставки и макроэкономическое сравнение" data-en="Present Value of 1.00 QALY: Methodological Rates and a Macroeconomic Comparison">Приведённая ценность 1,00 QALY: методические ставки и макроэкономическое сравнение</h3>
+          <svg viewBox="0 0 460 240">
+            <line x1="50" y1="200" x2="430" y2="200" stroke="#94a3b8" stroke-width="1.5" />
+            <line x1="50" y1="30" x2="50" y2="200" stroke="#94a3b8" stroke-width="1.5" />
+
+            <!-- r = 0% -->
+            <line x1="50" y1="45" x2="420" y2="45" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,4" />
+            <text x="355" y="38" fill="#94a3b8" font-size="10">r = 0% (1.00)</text>
+
+            <!-- NICE reference case: r = 3.5% -->
+            <polyline points="50,45 142,70 235,90 327,108 420,122" fill="none" stroke="#38bdf8" stroke-width="2.5" />
+            <text x="330" y="116" fill="#38bdf8" font-size="10" font-weight="bold">HTA 3,5% → 0,50</text>
+
+            <!-- r = 5% -->
+            <polyline points="50,45 142,78 235,105 327,125 420,142" fill="none" stroke="#eab308" stroke-width="2.5" />
+            <text x="330" y="154" fill="#eab308" font-size="10" font-weight="bold">HTA 5% → 0,38</text>
+
+            <!-- Kazakhstan policy rate shown only for contrast, not as HTA reference case -->
+            <polyline points="50,45 142,125 235,164 327,183 420,192" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="6,4" />
+            <text x="234" y="187" fill="#ef4444" font-size="9.5" font-weight="bold">15,75% НБ РК — не HTA reference case</text>
+
+            <text x="45" y="218" fill="#cbd5e1" font-size="9.5">t=0</text>
+            <text x="135" y="218" fill="#cbd5e1" font-size="9.5">t=5</text>
+            <text x="225" y="218" fill="#cbd5e1" font-size="9.5">t=10</text>
+            <text x="318" y="218" fill="#cbd5e1" font-size="9.5">t=15</text>
+            <text x="408" y="218" fill="#cbd5e1" font-size="9.5">t=20</text>
+          </svg>
+          <div class="explain-strip" data-ru="Через 20 лет коэффициент равен 0,50 при 3,5%, 0,38 при 5% и лишь 0,054 при 15,75%. Именно поэтому подмена методической ставки HTA ставкой денежно-кредитной политики способна практически обнулить долгосрочные выгоды профилактики." data-en="After 20 years, the factor is 0.50 at 3.5%, 0.38 at 5%, and only 0.054 at 15.75%. This is why substituting a monetary-policy rate for an HTA rate can almost erase long-term prevention benefits.">Через 20 лет коэффициент равен 0,50 при 3,5%, 0,38 при 5% и лишь 0,054 при 15,75%. Именно поэтому подмена методической ставки HTA ставкой денежно-кредитной политики способна практически обнулить долгосрочные выгоды профилактики.</div>
+        </div>
+      </div>
+    </div>
+    <div class="explain-strip" style="margin-top:16px;" data-ru="<strong>Источники для проверки:</strong> NICE, <a href='https://www.nice.org.uk/process/pmg36/chapter/economic-evaluation-2/' target='_blank' rel='noopener'>Economic evaluation manual</a> (3,5%); ННЦРЗ, <a href='https://nrchd.kz/index.php/methodological-materials' target='_blank' rel='noopener'>действующие методические материалы ОТЗ 2024</a>; НБ РК, <a href='https://nationalbank.kz/ru/news/press-relizy/20925' target='_blank' rel='noopener'>решение от 04.12.2026</a>." data-en="<strong>Sources:</strong> NICE <a href='https://www.nice.org.uk/process/pmg36/chapter/economic-evaluation-2/' target='_blank' rel='noopener'>economic evaluation manual</a> (3.5%); Kazakhstan NRCHD <a href='https://nrchd.kz/index.php/methodological-materials' target='_blank' rel='noopener'>current 2024 HTA materials</a>; National Bank of Kazakhstan <a href='https://nationalbank.kz/ru/news/press-relizy/20925' target='_blank' rel='noopener'>decision dated 4 December 2026</a>."><strong>Источники для проверки:</strong> NICE, <a href='https://www.nice.org.uk/process/pmg36/chapter/economic-evaluation-2/' target='_blank' rel='noopener'>Economic evaluation manual</a> (3,5%); ННЦРЗ, <a href='https://nrchd.kz/index.php/methodological-materials' target='_blank' rel='noopener'>действующие методические материалы ОТЗ 2024</a>; НБ РК, <a href='https://nationalbank.kz/ru/news/press-relizy/20925' target='_blank' rel='noopener'>решение от 04.12.2026</a>.</div>
+  </section>
+
+  <!-- TAB 17 -->
+  <style>
+    #tab17 .flip-card,
+    #tab17 .flip-card-inner {
+      min-height: 340px;
+    }
+    #tab17 .flip-card-face {
+      overflow-y: auto;
+      padding-right: 12px;
+    }
+  </style>
+  <section class="tab-pane" id="tab17">
+    <div class="pane-header">
+      <h2 data-ru="17. Неопределённость и анализ чувствительности (DSA, PSA, CEAC)" data-en="17. Uncertainty & Sensitivity Analysis (DSA, PSA, CEAC)">17. Неопределённость и анализ чувствительности (DSA, PSA, CEAC)</h2>
+      <span class="pane-badge">Tornado / Monte Carlo / CEAC</span>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:16px;">
+      <div class="card">
+        <h3 data-ru="Диаграмма Торнадо: влияние параметров на ICER" data-en="Tornado Diagram: Parameter Impact on ICER">Диаграмма Торнадо: влияние параметров на ICER</h3>
+        <svg viewBox="0 0 520 310" role="img" aria-label="Диаграмма Торнадо с диапазонами ICER для пяти параметров">
+          <line x1="275" y1="32" x2="275" y2="270" stroke="#f1f5f9" stroke-width="1.8" />
+          <line x1="355" y1="32" x2="355" y2="270" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="5,4" />
+          <text x="360" y="44" fill="#ef4444" font-size="10" font-weight="bold">λ = 3,0 млн</text>
+
+          <text x="12" y="76" fill="#cbd5e1" font-size="11">Прирост QALY</text>
+          <rect x="115" y="60" width="160" height="24" fill="#2a9d8f" />
+          <rect x="275" y="60" width="125" height="24" fill="#f4a261" />
+          <text x="82" y="76" fill="#86efac" font-size="10">1,80</text><text x="406" y="76" fill="#fdba74" font-size="10">3,60</text>
+
+          <text x="12" y="121" fill="#cbd5e1" font-size="11">Цена технологии</text>
+          <rect x="170" y="105" width="105" height="24" fill="#2a9d8f" />
+          <rect x="275" y="105" width="75" height="24" fill="#f4a261" />
+          <text x="137" y="121" fill="#86efac" font-size="10">2,10</text><text x="356" y="121" fill="#fdba74" font-size="10">3,10</text>
+
+          <text x="12" y="166" fill="#cbd5e1" font-size="11">Горизонт</text>
+          <rect x="215" y="150" width="60" height="24" fill="#2a9d8f" />
+          <rect x="275" y="150" width="55" height="24" fill="#f4a261" />
+          <text x="182" y="166" fill="#86efac" font-size="10">2,30</text><text x="336" y="166" fill="#fdba74" font-size="10">2,90</text>
+
+          <text x="12" y="211" fill="#cbd5e1" font-size="11">Последующие затраты</text>
+          <rect x="230" y="195" width="45" height="24" fill="#2a9d8f" />
+          <rect x="275" y="195" width="40" height="24" fill="#f4a261" />
+          <text x="197" y="211" fill="#86efac" font-size="10">2,35</text><text x="321" y="211" fill="#fdba74" font-size="10">2,75</text>
+
+          <text x="12" y="256" fill="#cbd5e1" font-size="11">Ставка дисконта</text>
+          <rect x="252" y="240" width="23" height="24" fill="#2a9d8f" />
+          <rect x="275" y="240" width="20" height="24" fill="#f4a261" />
+          <text x="219" y="256" fill="#86efac" font-size="10">2,42</text><text x="301" y="256" fill="#fdba74" font-size="10">2,62</text>
+
+          <text x="212" y="294" fill="#94a3b8" font-size="11">Базовый ICER = 2,50 млн тг/QALY</text>
+        </svg>
+        <div class="explain-strip" data-ru="Полосы отсортированы по ширине: чем шире диапазон, тем сильнее параметр меняет ICER. Торнадо показывает драйверы решения, но не заменяет совместную вероятностную неопределённость." data-en="Bars are ranked by width: the wider the range, the more strongly the parameter changes the ICER. A tornado diagram identifies decision drivers but does not replace joint probabilistic uncertainty.">Полосы отсортированы по ширине: чем шире диапазон, тем сильнее параметр меняет ICER. Торнадо показывает драйверы решения, но не заменяет совместную вероятностную неопределённость.</div>
+      </div>
+
+            <div class="card" style="border-color: var(--accent-red);">
+        <h3 style="font-size: 1.45rem; color: var(--accent-red); margin-bottom: 14px;" data-ru="Пять источников неопределённости" data-en="Five Sources of Uncertainty">Пять источников неопределённости</h3>
+        <ul style="gap: 12px;">
+          <li style="font-size: 1.15rem; line-height: 1.35; color: #fca5a5;" data-ru="<strong style='color: var(--accent-red);'>Параметрическая:</strong> эффект, цена, utility, риск события." data-en="<strong style='color: var(--accent-red);'>Parameter:</strong> effect, price, utility, event risk."><strong style="color: var(--accent-red);">Параметрическая:</strong> эффект, цена, utility, риск события.</li>
+          <li style="font-size: 1.15rem; line-height: 1.35; color: #fca5a5;" data-ru="<strong style='color: var(--accent-red);'>Структурная:</strong> состояния модели, повторные события и экстраполяция." data-en="<strong style='color: var(--accent-red);'>Structural:</strong> model states, recurrent events, and extrapolation."><strong style="color: var(--accent-red);">Структурная:</strong> состояния модели, повторные события и экстраполяция.</li>
+          <li style="font-size: 1.15rem; line-height: 1.35; color: #fca5a5;" data-ru="<strong style='color: var(--accent-red);'>Методологическая:</strong> перспектива, горизонт и ставки дисконтирования." data-en="<strong style='color: var(--accent-red);'>Methodological:</strong> perspective, horizon, and discount rates."><strong style="color: var(--accent-red);">Методологическая:</strong> перспектива, горизонт и ставки дисконтирования.</li>
+          <li style="font-size: 1.15rem; line-height: 1.35; color: #fca5a5;" data-ru="<strong style='color: var(--accent-red);'>Гетерогенность:</strong> различия результата по заранее определённым подгруппам." data-en="<strong style='color: var(--accent-red);'>Heterogeneity:</strong> outcome differences across prespecified subgroups."><strong style="color: var(--accent-red);">Гетерогенность:</strong> различия результата по заранее определённым подгруппам.</li>
+          <li style="font-size: 1.15rem; line-height: 1.35; color: #fca5a5;" data-ru="<strong style='color: var(--accent-red);'>Контекстная:</strong> цены, практика, охват, приверженность и эпидемиология." data-en="<strong style='color: var(--accent-red);'>Contextual:</strong> prices, practice, uptake, adherence, and epidemiology."><strong style="color: var(--accent-red);">Контекстная:</strong> цены, практика, охват, приверженность и эпидемиология.</li>
+        </ul>
+
+        <div class="formula-box yellow" data-ru="Честный вывод: сообщить базовый результат, диапазон DSA, вероятность INMB &gt; 0 при заданном λ и параметры, способные изменить решение." data-en="Transparent conclusion: report the base case, DSA range, probability that INMB &gt; 0 at the selected threshold, and parameters capable of changing the decision.">Честный вывод: сообщить базовый результат, диапазон DSA, вероятность INMB &gt; 0 при заданном λ и параметры, способные изменить решение.</div>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="flip-card" tabindex="0" role="button" aria-label="Перевернуть карточку DSA" aria-pressed="false" onclick="toggleFlip(this)" onkeydown="flipKey(event,this)">
+        <div class="flip-card-inner">
+          <div class="flip-card-face">
+            <span class="tag tag-blue">DSA / Tornado</span>
+            <h3 style="margin-top:8px;" data-ru="Детерминированный анализ чувствительности" data-en="Deterministic Sensitivity Analysis">Детерминированный анализ чувствительности</h3>
+            <p data-ru="Поочерёдно меняет один параметр при фиксации остальных. Отвечает: какой отдельный параметр сильнее всего способен изменить ICER и итоговое решение?" data-en="Varies one parameter at a time while holding the rest fixed. It asks which single input can change the ICER and decision most strongly.">Поочерёдно меняет один параметр при фиксации остальных. Отвечает: какой отдельный параметр сильнее всего способен изменить ICER и итоговое решение?</p>
+            <div class="flip-hint" data-ru="Нажмите, чтобы увидеть мини-график →" data-en="Click to view the mini chart →">Нажмите, чтобы увидеть мини-график →</div>
+          </div>
+          <div class="flip-card-face flip-card-back">
+            <h3 style="color:var(--accent-blue);" data-ru="Как читать Торнадо" data-en="Reading a Tornado Plot">Как читать Торнадо</h3>
+            <svg viewBox="0 0 300 150" role="img" aria-label="Миниатюрная диаграмма торнадо">
+              <line x1="155" y1="16" x2="155" y2="132" stroke="#cbd5e1" />
+              <rect x="45" y="28" width="110" height="18" fill="#2a9d8f"/><rect x="155" y="28" width="88" height="18" fill="#f4a261"/>
+              <rect x="85" y="62" width="70" height="18" fill="#2a9d8f"/><rect x="155" y="62" width="54" height="18" fill="#f4a261"/>
+              <rect x="112" y="96" width="43" height="18" fill="#2a9d8f"/><rect x="155" y="96" width="34" height="18" fill="#f4a261"/>
+              <text x="6" y="42" fill="#cbd5e1" font-size="9">ΔQALY</text><text x="6" y="76" fill="#cbd5e1" font-size="9">Цена</text><text x="6" y="110" fill="#cbd5e1" font-size="9">Горизонт</text>
+            </svg>
+            <p style="font-size:0.78rem; margin-top:8px;" data-ru="Чем длиннее полоса, тем сильнее влияние параметра. Если диапазон пересекает порог λ, решение нестабильно." data-en="The longer the bar, the greater the parameter impact. If the range crosses λ, the decision is unstable.">Чем длиннее полоса, тем сильнее влияние параметра. Если диапазон пересекает порог λ, решение нестабильно.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" tabindex="0" role="button" aria-label="Перевернуть карточку Монте-Карло" aria-pressed="false" onclick="toggleFlip(this)" onkeydown="flipKey(event,this)">
+        <div class="flip-card-inner">
+          <div class="flip-card-face">
+            <span class="tag tag-green">PSA / Monte Carlo</span>
+            <h3 style="margin-top:8px;" data-ru="Вероятностный анализ чувствительности" data-en="Probabilistic Sensitivity Analysis">Вероятностный анализ чувствительности</h3>
+            <p data-ru="В каждой из тысяч итераций одновременно меняются эффект, затраты, риски и utility согласно их распределениям. Получается не одна точка ICER, а распределение возможных результатов." data-en="Across thousands of iterations, effects, costs, risks and utilities vary simultaneously according to their distributions, producing a distribution of outcomes rather than one ICER point.">В каждой из тысяч итераций одновременно меняются эффект, затраты, риски и utility согласно их распределениям. Получается не одна точка ICER, а распределение возможных результатов.</p>
+            <div class="flip-hint" data-ru="Нажмите, чтобы увидеть облако Монте-Карло →" data-en="Click to view the Monte Carlo cloud →">Нажмите, чтобы увидеть облако Монте-Карло →</div>
+          </div>
+          <div class="flip-card-face flip-card-back">
+            <h3 style="color:var(--accent-green);" data-ru="Облако ΔE–ΔC" data-en="ΔE–ΔC Scatter Cloud">Облако ΔE–ΔC</h3>
+            <svg viewBox="0 0 300 150" role="img" aria-label="Облако точек Монте-Карло на плоскости затрат и эффективности">
+              <line x1="35" y1="75" x2="285" y2="75" stroke="#64748b"/><line x1="150" y1="15" x2="150" y2="135" stroke="#64748b"/>
+              <line x1="55" y1="132" x2="255" y2="20" stroke="#eab308" stroke-dasharray="4,3"/>
+              <g fill="#22c55e" opacity="0.78"><circle cx="188" cy="58" r="3"/><circle cx="205" cy="48" r="3"/><circle cx="220" cy="67" r="3"/><circle cx="178" cy="72" r="3"/><circle cx="236" cy="42" r="3"/><circle cx="199" cy="80" r="3"/><circle cx="247" cy="61" r="3"/><circle cx="169" cy="53" r="3"/></g>
+              <g fill="#ef4444" opacity="0.72"><circle cx="182" cy="92" r="3"/><circle cx="212" cy="101" r="3"/><circle cx="160" cy="88" r="3"/><circle cx="228" cy="87" r="3"/></g>
+              <text x="238" y="145" fill="#94a3b8" font-size="9">ΔE →</text><text x="6" y="22" fill="#94a3b8" font-size="9">ΔC ↑</text>
+            </svg>
+            <p style="font-size:0.78rem; margin-top:8px;" data-ru="Доля точек с INMB &gt; 0 при выбранном λ даёт вероятность экономической эффективности." data-en="The share of simulations with INMB &gt; 0 at the chosen λ gives the probability of cost-effectiveness.">Доля точек с INMB &gt; 0 при выбранном λ даёт вероятность экономической эффективности.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" tabindex="0" role="button" aria-label="Перевернуть карточку CEAC" aria-pressed="false" onclick="toggleFlip(this)" onkeydown="flipKey(event,this)">
+        <div class="flip-card-inner">
+          <div class="flip-card-face">
+            <span class="tag tag-yellow">CEAC</span>
+            <h3 style="margin-top:8px;" data-ru="Кривая приемлемости затрат и эффективности" data-en="Cost-Effectiveness Acceptability Curve">Кривая приемлемости затрат и эффективности</h3>
+            <p data-ru="CEAC показывает вероятность того, что новая технология экономически эффективна, для каждого возможного порога λ. Это график риска решения, а не ещё один показатель ICER." data-en="The CEAC plots the probability that the intervention is cost-effective at each possible λ. It is a graph of decision uncertainty, not another ICER measure.">CEAC показывает вероятность того, что новая технология экономически эффективна, для каждого возможного порога λ. Это график риска решения, а не ещё один показатель ICER.</p>
+            <div class="flip-hint" data-ru="Нажмите, чтобы увидеть кривую CEAC →" data-en="Click to view the CEAC →">Нажмите, чтобы увидеть кривую CEAC →</div>
+          </div>
+          <div class="flip-card-face flip-card-back">
+            <h3 style="color:var(--accent-yellow);" data-ru="Вероятность при разных λ" data-en="Probability Across λ Values">Вероятность при разных λ</h3>
+            <svg viewBox="0 0 300 150" role="img" aria-label="Кривая приемлемости затрат и эффективности">
+              <line x1="35" y1="125" x2="285" y2="125" stroke="#64748b"/><line x1="35" y1="18" x2="35" y2="125" stroke="#64748b"/>
+              <polyline points="35,118 70,112 105,98 140,75 175,52 210,36 245,27 280,23" fill="none" stroke="#eab308" stroke-width="3"/>
+              <line x1="175" y1="18" x2="175" y2="125" stroke="#38bdf8" stroke-dasharray="4,3"/><circle cx="175" cy="52" r="5" fill="#38bdf8"/>
+              <text x="183" y="49" fill="#38bdf8" font-size="9">λ*: 68%</text><text x="250" y="143" fill="#94a3b8" font-size="9">λ →</text><text x="5" y="21" fill="#94a3b8" font-size="9">100%</text><text x="15" y="128" fill="#94a3b8" font-size="9">0%</text>
+            </svg>
+            <p style="font-size:0.78rem; margin-top:8px;" data-ru="Например, 68% при выбранном λ означает 32% вероятность, что решение окажется экономически непривлекательным." data-en="For example, 68% at the selected λ implies a 32% chance that the intervention is not cost-effective.">Например, 68% при выбранном λ означает 32% вероятность, что решение окажется экономически непривлекательным.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- TAB 18 -->
+  <section class="tab-pane" id="tab18">
+    <div class="pane-header">
+      <h2 data-ru="18. Матрица выбора управленческого решения" data-en="18. Management Decision Matrix">18. Матрица выбора управленческого решения</h2>
+      <span class="pane-badge">ICER vs Budget Impact</span>
+    </div>
+
+    <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:10px;" data-ru="Нажмите на любой из 4 квадрантов матрицы, чтобы увидеть рекомендуемую политику закупок и возмещения для Минздрава / Фонда:" data-en="Click any of the 4 matrix cells to inspect the recommended reimbursement and procurement policy:">Нажмите на любой из 4 квадрантов матрицы, чтобы увидеть рекомендуемую политику закупок и возмещения для Минздрава / Фонда:</p>
+
+    <div class="grid-2">
+      <div class="matrix-cell active" id="mCell0" onclick="selectMatrix(0)">
+        <span class="tag tag-green">CASE 1</span>
+        <h3 style="margin-top:6px; color:var(--accent-green);" data-ru="ICER ≤ λ (Выгодно) + Низкий BIA (Доступно)" data-en="ICER ≤ λ (Cost-Effective) + Low BIA (Affordable)">ICER ≤ λ (Выгодно) + Низкий BIA (Доступно)</h3>
+        <p data-ru="Высокая ценность для здоровья и умеренная нагрузка на годовой бюджет." data-en="High value for health and modest annual budget impact.">Высокая ценность для здоровья и умеренная нагрузка на годовой бюджет.</p>
+      </div>
+
+      <div class="matrix-cell" id="mCell1" onclick="selectMatrix(1)">
+        <span class="tag tag-yellow">CASE 2</span>
+        <h3 style="margin-top:6px; color:var(--accent-yellow);" data-ru="ICER ≤ λ (Выгодно) + Высокий BIA (Дорого для кассы)" data-en="ICER ≤ λ (Cost-Effective) + High BIA (Budget Strain)">ICER ≤ λ (Выгодно) + Высокий BIA (Дорого для кассы)</h3>
+        <p data-ru="Технология эффективна на 1 пациента, но пациентов слишком много (например, диабет, гипертония)." data-en="Cost-effective per patient, but large eligible population creates fiscal pressure.">Технология эффективна на 1 пациента, но пациентов слишком много (например, диабет, гипертония).</p>
+      </div>
+
+      <div class="matrix-cell" id="mCell2" onclick="selectMatrix(2)">
+        <span class="tag tag-blue">CASE 3</span>
+        <h3 style="margin-top:6px; color:var(--accent-blue);" data-ru="ICER &gt; λ (Дорого за QALY) + Низкий BIA (Малая когорта)" data-en="ICER &gt; λ (High ICER) + Low BIA (Small Cohort)">ICER &gt; λ (Дорого за QALY) + Низкий BIA (Малая когорта)</h3>
+        <p data-ru="Типично для орфанных (редких) заболеваний и препаратов последней линии в онкологии." data-en="Typical for orphan/rare diseases and end-of-life oncology therapies.">Типично для орфанных (редких) заболеваний и препаратов последней линии в онкологии.</p>
+      </div>
+
+      <div class="matrix-cell" id="mCell3" onclick="selectMatrix(3)">
+        <span class="tag tag-red">CASE 4</span>
+        <h3 style="margin-top:6px; color:var(--accent-red);" data-ru="ICER &gt; λ (Неэффективно) + Высокий BIA (Недоступно)" data-en="ICER &gt; λ (Not Cost-Effective) + High BIA (Unaffordable)">ICER &gt; λ (Неэффективно) + Высокий BIA (Недоступно)</h3>
+        <p data-ru="Низкая добавленная ценность при огромном оттоке средств из других программ." data-en="Low incremental health gain paired with massive displacement of other care.">Низкая добавленная ценность при огромном оттоке средств из других программ.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px; border-left:4px solid var(--accent-blue);">
+      <h3 id="matrixActionTitle" style="color:var(--accent-green);">Рекомендуемое решение (Case 1): включение при подтверждённой реализуемости</h3>
+      <p id="matrixActionBody">Технология включается в клинические протоколы и списки закупок на общих основаниях. Рекомендуется мониторинг реальной клинической практики (RWE) через 12–24 месяца.</p>
+    </div>
+  </section>
+
+  <!-- TAB 19 -->
+  <section class="tab-pane" id="tab19">
+    <div class="pane-header">
+      <h2 data-ru="19. Переносимость, локальная адаптация и ограничения" data-en="19. Transferability, Local Adaptation & Limitations">19. Переносимость, локальная адаптация и ограничения</h2>
+      <span class="pane-badge">Localization / Equity / Validation</span>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:16px;">
+      <div class="card">
+        <h3 style="color:var(--accent-blue);" data-ru="Что можно переносить осторожно" data-en="What Can Be Transferred with Caution">Что можно переносить осторожно</h3>
+        <ul>
+          <li data-ru="Относительный клинический эффект при сопоставимой популяции." data-en="Relative clinical effect in a comparable population.">Относительный клинический эффект при сопоставимой популяции.</li>
+          <li data-ru="Структуру модели после клинической проверки." data-en="Model structure after clinical validation.">Структуру модели после клинической проверки.</li>
+          <li data-ru="Общие определения исходов и методические принципы." data-en="Common outcome definitions and methodological principles.">Общие определения исходов и методические принципы.</li>
+          <li data-ru="Публикации как источники диапазонов для чувствительности." data-en="Publications as sources of ranges for sensitivity analysis.">Публикации как источники диапазонов для чувствительности.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="color:var(--accent-yellow);" data-ru="Что обязательно локализовать" data-en="What Must Be Localized">Что обязательно локализовать</h3>
+        <ul>
+          <li data-ru="Реальный компаратор и маршрут текущей помощи." data-en="Actual comparator and current care pathway.">Реальный компаратор и маршрут текущей помощи.</li>
+          <li data-ru="Цены, ресурсы, мощности и практику использования." data-en="Prices, resources, capacity, and utilization practice.">Цены, ресурсы, мощности и практику использования.</li>
+          <li data-ru="Базовый риск, охват, приверженность и эпидемиологию." data-en="Baseline risk, uptake, adherence, and epidemiology.">Базовый риск, охват, приверженность и эпидемиологию.</li>
+          <li data-ru="Численность, бюджетный лимит, темп внедрения и порог λ." data-en="Population size, budget limit, uptake rate, and threshold λ.">Численность, бюджетный лимит, темп внедрения и порог λ.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="formula-box red" style="margin-bottom:16px;" data-ru="Красный флаг: вывод «технология cost-effective в стране X, следовательно она cost-effective у нас» неполон без локальной адаптации модели и входных данных." data-en="Red flag: the conclusion 'cost-effective in country X, therefore cost-effective here' is incomplete without local adaptation of the model and inputs.">Красный флаг: вывод «технология cost-effective в стране X, следовательно она cost-effective у нас» неполон без локальной адаптации модели и входных данных.</div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-top">
+          <h3 style="color:var(--accent-yellow);" data-ru="1. Конфликт эффективности и справедливости (Equity)" data-en="1. Efficiency vs Equity Trade-off">1. Конфликт эффективности и справедливости (Equity)</h3>
+          <p data-ru="Классический принцип «QALY есть QALY» игнорирует тяжесть исходного состояния. Спасение жизни молодого пациента приносит 40 QALY, а паллиативная помощь пожилому — 0,5 QALY. Без этических поправок (severity modifiers) система может дискриминировать уязвимые группы." data-en="The 'a QALY is a QALY' rule ignores baseline disease severity. Saving a young life yields 40 QALYs vs 0.5 QALY for palliative care. Without severity weights, allocation may disadvantage vulnerable groups.">Классический принцип «QALY есть QALY» игнорирует тяжесть исходного состояния. Спасение жизни молодого пациента приносит 40 QALY, а паллиативная помощь пожилому — 0,5 QALY. Без этических поправок (severity modifiers) система может дискриминировать уязвимые группы.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <h3 style="color:var(--accent-red);" data-ru="2. Разрыв между РКИ и реальной практикой (Efficacy vs Effectiveness)" data-en="2. Efficacy vs Real-World Effectiveness Gap">2. Разрыв между РКИ и реальной практикой (Efficacy vs Effectiveness)</h3>
+          <p data-ru="РКИ могут включать более отобранных пациентов и более интенсивный мониторинг, чем обычная практика. Поэтому реальная приверженность, клинический эффект и использование ресурсов могут отличаться; это проверяется сценариями и последующим мониторингом." data-en="RCTs may include more selected patients and more intensive monitoring than routine care. Real-world adherence, effects, and resource use may therefore differ and should be examined through scenarios and post-launch monitoring.">РКИ могут включать более отобранных пациентов и более интенсивный мониторинг, чем обычная практика. Поэтому реальная приверженность, клинический эффект и использование ресурсов могут отличаться; это проверяется сценариями и последующим мониторингом.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <h3 style="color:var(--accent-blue);" data-ru="3. Проблема орфанных (редких) заболеваний" data-en="3. Orphan & Ultra-Rare Disease Dilemma">3. Проблема орфанных (редких) заболеваний</h3>
+          <p data-ru="При малой популяции высокая стоимость на пациента может сочетаться с небольшим суммарным BIA и высоким ICER. Любое исключение из обычного порога должно быть явно оформлено как отдельное этическое или политическое решение, а не как положительный результат CEA." data-en="For small populations, high per-patient cost may coexist with low aggregate budget impact and a high ICER. Any exception to the usual threshold should be framed explicitly as a separate ethical or policy decision, not as a positive CEA result.">При малой популяции высокая стоимость на пациента может сочетаться с небольшим суммарным BIA и высоким ICER. Любое исключение из обычного порога должно быть явно оформлено как отдельное этическое или политическое решение, а не как положительный результат CEA.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <h3 style="color:var(--accent-green);" data-ru="4. Манипуляции допущениями модели" data-en="4. Sensitivity to Structural Assumptions">4. Манипуляции допущениями модели</h3>
+          <p data-ru="Необоснованно длинная экстраполяция выживаемости, завышение utility или исключение релевантных затрат способны заметно занизить ICER. Структура, формулы, исходные данные и сценарии должны быть воспроизводимы и проходить независимую проверку." data-en="Unjustified survival extrapolation, inflated utility values, or omission of relevant costs can materially bias the ICER downward. Model structure, formulas, inputs, and scenarios should be reproducible and independently reviewed.">Необоснованно длинная экстраполяция выживаемости, завышение utility или исключение релевантных затрат способны заметно занизить ICER. Структура, формулы, исходные данные и сценарии должны быть воспроизводимы и проходить независимую проверку.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 20 -->
+  <section class="tab-pane" id="tab20">
+    <div class="pane-header">
+      <h2 data-ru="20. Итоговая шпаргалка и контрольный чек-лист лекции" data-en="20. Final Cheat Sheet & Lecture Checklist">20. Итоговая шпаргалка и контрольный чек-лист лекции</h2>
+      <span class="pane-badge">Executive Summary</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-top">
+          <h3 style="color:var(--accent-blue);" data-ru="Главные формулы на одном экране" data-en="Core Formulas at a Glance">Главные формулы на одном экране</h3>
+          <div class="formula-box">1. ICER = ΔC / ΔE = (C₁ − C₀) / (E₁ − E₀)</div>
+          <div class="formula-box green">2. NMB = λ · E − C &nbsp;|&nbsp; INMB = λ · ΔE − ΔC &gt; 0</div>
+          <div class="formula-box yellow">3. QALY = Σ(u<sub>t</sub> × Δt) &nbsp;|&nbsp; DALY = YLL + YLD</div>
+          <div class="formula-box">4. PV = Σ [ X<sub>t</sub> / (1 + r)<sup>t</sup> ]</div>
+          <div class="formula-box red">5. BIA<sub>t</sub> = N<sub>t</sub> × Охват<sub>t</sub> × ΔКассовые затраты<sub>t</sub> + Фиксированные затраты<sub>t</sub></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <h3 style="color:var(--accent-green);" data-ru="10 контрольных правил эксперта HTA" data-en="10 Golden Rules of HTA Appraisal">10 контрольных правил эксперта HTA</h3>
+          <ol style="padding-left:18px; display:flex; flex-direction:column; gap:5px; font-size:0.84rem; color:#cbd5e1;">
+            <li data-ru="Выбирай реальный релевантный компаратор: обычно текущую практику; плацебо допустимо только когда оно действительно отражает сценарий без активного лечения." data-en="Use the relevant real-world comparator, usually current practice; placebo is appropriate only when it genuinely represents the no-active-treatment pathway.">Выбирай реальный релевантный компаратор: обычно текущую практику; плацебо допустимо только когда оно действительно отражает сценарий без активного лечения.</li>
+            <li data-ru="Никогда не принимай решения по средним C/E — только по инкрементным ΔC/ΔE." data-en="Never decide on average C/E ratios—always use incremental ΔC/ΔE.">Никогда не принимай решения по средним C/E — только по инкрементным ΔC/ΔE.</li>
+            <li data-ru="Исключай стратегии со строгим и расширенным доминированием до расчёта ICER." data-en="Eliminate strictly and extendedly dominated strategies before computing ICERs.">Исключай стратегии со строгим и расширенным доминированием до расчёта ICER.</li>
+            <li data-ru="Чётко фиксируй перспективу анализа (клиника, плательщик или общество)." data-en="Explicitly state the analytical perspective (hospital, payer, or societal).">Чётко фиксируй перспективу анализа (клиника, плательщик или общество).</li>
+            <li data-ru="Различай экономические затраты (для CUA) и кассовые потоки (для BIA)." data-en="Distinguish economic opportunity costs (CUA) from cash outflows (BIA).">Различай экономические затраты (для CUA) и кассовые потоки (для BIA).</li>
+            <li data-ru="Используй INMB = λ·ΔE − ΔC вместо ICER при отрицательном или нулевом ΔE." data-en="Use INMB = λ·ΔE − ΔC instead of ICER when ΔE is near zero or negative.">Используй INMB = λ·ΔE − ΔC вместо ICER при отрицательном или нулевом ΔE.</li>
+            <li data-ru="Помни: порог λ — это цена вытесненного здоровья в бюджете, а не абстрактное число." data-en="Remember: threshold λ represents displaced health elsewhere in the budget.">Помни: порог λ — это цена вытесненного здоровья в бюджете, а не абстрактное число.</li>
+            <li data-ru="Дисконтируй будущие затраты и результаты по правилам reference case; в BIA показывай номинальные потоки по годам и явно указывай правила инфляции и дисконтирования." data-en="Discount future costs and outcomes according to the reference case; in BIA, report annual nominal flows and state inflation and discounting conventions explicitly.">Дисконтируй будущие затраты и результаты по правилам reference case; в BIA показывай номинальные потоки по годам и явно указывай правила инфляции и дисконтирования.</li>
+            <li data-ru="Проверяй устойчивость вывода через диаграмму Торнадо (DSA) и Монте-Карло (PSA)." data-en="Test robustness via Tornado diagrams (DSA) and Monte Carlo simulations (PSA).">Проверяй устойчивость вывода через диаграмму Торнадо (DSA) и Монте-Карло (PSA).</li>
+            <li data-ru="Совмещай оценку ценности (ICER ≤ λ) с проверкой бюджетной доступности (BIA)." data-en="Combine value assessment (ICER ≤ λ) with fiscal affordability (BIA).">Совмещай оценку ценности (ICER ≤ λ) с проверкой бюджетной доступности (BIA).</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:16px;">
+      <div class="card">
+        <h3 style="color:var(--accent-yellow);" data-ru="Сквозной учебный кейс" data-en="Integrated Worked Example">Сквозной учебный кейс</h3>
+        <table>
+          <thead><tr><th data-ru="Параметр" data-en="Parameter">Параметр</th><th data-ru="Стандарт" data-en="Standard">Стандарт</th><th data-ru="Новое решение" data-en="New option">Новое решение</th></tr></thead>
+          <tbody>
+            <tr><td data-ru="Затраты на пациента" data-en="Cost per patient">Затраты на пациента</td><td>1 200 000 тг</td><td>1 350 000 тг</td></tr>
+            <tr><td>QALY</td><td>4,20</td><td>4,26</td></tr>
+            <tr><td data-ru="Популяция" data-en="Eligible population">Популяция</td><td>2 000</td><td>2 000</td></tr>
+            <tr><td data-ru="Охват" data-en="Uptake">Охват</td><td>0%</td><td>20% / 40% / 60%</td></tr>
+            <tr><td data-ru="Стартовые расходы" data-en="Launch cost">Стартовые расходы</td><td>0</td><td>90 млн тг в год 1</td></tr>
+          </tbody>
+        </table>
+        <div class="formula-box green" style="margin-top:10px;">
+          ΔC = 150 000 тг; ΔE = 0,06 QALY; ICER = 2 500 000 тг/QALY.<br>
+          При учебном λ = 4 000 000 тг/QALY: INMB = +90 000 тг/пациента.
+        </div>
+        <div class="formula-box yellow">
+          BIA: год 1 = 150 млн; год 2 = 120 млн; год 3 = 180 млн тг; всего = 450 млн тг.
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="color:var(--accent-green);" data-ru="Как сформулировать решение для руководителя" data-en="How to Write the Executive Decision">Как сформулировать решение для руководителя</h3>
+        <p data-ru="По сравнению с текущей практикой новое решение даёт +0,06 QALY при дополнительных экономических затратах 150 тыс. тг на пациента (ICER 2,5 млн тг/QALY). При учебном λ 4 млн тг/QALY INMB равен +90 тыс. тг. Бюджетное влияние составляет 150, 120 и 180 млн тг по годам. Решение экономически привлекательно при заданном λ, но требует отдельного плана финансирования первого года." data-en="Compared with current practice, the new option gains 0.06 QALYs at an additional economic cost of KZT 150,000 per patient (ICER KZT 2.5M/QALY). At the illustrative threshold of KZT 4M/QALY, INMB is +KZT 90,000. Annual budget impact is KZT 150M, 120M, and 180M. The option is cost-effective at the stated threshold but requires a separate first-year financing plan.">По сравнению с текущей практикой новое решение даёт +0,06 QALY при дополнительных экономических затратах 150 тыс. тг на пациента (ICER 2,5 млн тг/QALY). При учебном λ 4 млн тг/QALY INMB равен +90 тыс. тг. Бюджетное влияние составляет 150, 120 и 180 млн тг по годам. Решение экономически привлекательно при заданном λ, но требует отдельного плана финансирования первого года.</p>
+        <div class="explain-strip" data-ru="Не писать «экономит средства», если ΔC &gt; 0. Хороший ICER означает приемлемую цену дополнительного результата, а не сокращение расходов." data-en="Do not claim that the intervention saves money when ΔC &gt; 0. A favorable ICER indicates an acceptable price for incremental health, not lower spending.">Не писать «экономит средства», если ΔC &gt; 0. Хороший ICER означает приемлемую цену дополнительного результата, а не сокращение расходов.</div>
+        <h3 style="margin-top:14px; color:var(--accent-red);" data-ru="Контроль перед публикацией" data-en="Pre-Publication Check">Контроль перед публикацией</h3>
+        <p data-ru="Проверены единицы и знаки ΔC/ΔE; удалены доминируемые стратегии; цены приведены к одному году; перспектива и горизонт раскрыты; BIA использует реальный охват; порог не выдан за официальный; ограничения и конфликт интересов указаны." data-en="Verify units and signs of ΔC/ΔE, remove dominated options, align price years, disclose perspective and horizon, use realistic uptake in BIA, avoid presenting an illustrative threshold as official, and report limitations and conflicts of interest.">Проверены единицы и знаки ΔC/ΔE; удалены доминируемые стратегии; цены приведены к одному году; перспектива и горизонт раскрыты; BIA использует реальный охват; порог не выдан за официальный; ограничения и конфликт интересов указаны.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px; border-left:4px solid var(--accent-blue);">
+      <h3 data-ru="Источники лекции" data-en="Lecture Sources">Источники лекции</h3>
+      <p>1. Musgrove, P. (2004). <em>Health Economics in Development</em>. World Bank — CEA/CUA/CBA, дисконтирование и чувствительность.</p>
+      <p>2. Street, A., &amp; Gutacker, N. (2023). <em>Health Economics</em>. Cambridge Elements — инкрементный анализ, QALY, альтернативная стоимость и порог.</p>
+      <p>3. Alwan, A., Mirutse, M. K., Twea, P. D., &amp; Norheim, O. F. (2025). Chapter 16 in <em>Country-Led Priority Setting for Health</em> — costing, бюджетирование и переносимость.</p>
+      <p>4. WHO &amp; World Bank (2025). <em>Tracking Universal Health Coverage: 2025 Global Monitoring Report</em> — глобальный контекст эффективного использования ресурсов.</p>
+      <p>5. NICE (updated 31 March 2026). <em>Technology appraisal and highly specialised technologies guidance: economic evaluation</em> — reference case и дисконтирование 3,5%.</p>
+      <p>6. ННЦРЗ МЗ РК (2024). <em>Методические рекомендации по оценке технологий здравоохранения</em> — действующий национальный методический материал.</p>
+      <p>7. Национальный Банк Республики Казахстан (04.12.2026). <em>Решение по базовой ставке</em> — 15,75%; использовано только для разграничения макроэкономической и HTA-ставки.</p>
+      <div class="formula-box" data-ru="Все суммы и λ в интерактивных примерах являются учебными и не представляют официальные тарифы или порог Республики Казахстан." data-en="All monetary values and thresholds in interactive examples are illustrative and do not represent official Kazakhstan tariffs or thresholds.">Все суммы и λ в интерактивных примерах являются учебными и не представляют официальные тарифы или порог Республики Казахстан.</div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  const tabsMeta = [
+    { ru: "Суть и словарь", en: "Core & Glossary" },
+    { ru: "Этапы решения", en: "Decision Flow" },
+    { ru: "Компаратор", en: "Comparator" },
+    { ru: "Перспектива и затраты", en: "Perspective & Costs" },
+    { ru: "Выбор метода", en: "Method Choice" },
+    { ru: "Принцип ICER", en: "ICER Principle" },
+    { ru: "Плоскость ΔE–ΔC", en: "CE Plane" },
+    { ru: "Граница A–E", en: "Frontier A–E" },
+    { ru: "Порог λ", en: "Threshold λ" },
+    { ru: "Критерии NMB", en: "NMB & INMB" },
+    { ru: "Показатель QALY", en: "QALY Metric" },
+    { ru: "QALY vs DALY", en: "QALY vs DALY" },
+    { ru: "Анализ CBA", en: "CBA & VSL" },
+    { ru: "Модели Маркова", en: "Markov Models" },
+    { ru: "Бюджет (BIA)", en: "Budget Impact" },
+    { ru: "Дисконтирование", en: "Discounting" },
+    { ru: "Чувствительность", en: "Uncertainty" },
+    { ru: "Матрица решений", en: "Decision Matrix" },
+    { ru: "Переносимость", en: "Transferability" },
+    { ru: "Итоги лекции", en: "Summary" }
+  ];
+
+  let currentTab = 0;
+  let currentLang = 'ru';
+  let activePerspective = 'all';
+
+  function toggleFlip(card) {
+    const flipped = card.classList.toggle('flipped');
+    card.setAttribute('aria-pressed', String(flipped));
+  }
+
+  function flipKey(event, card) {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      toggleFlip(card);
+    }
+  }
+
+  function initNav() {
+    const grid = document.getElementById('navGrid');
+    grid.innerHTML = '';
+    tabsMeta.forEach((t, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'tab-btn' + (idx === currentTab ? ' active' : '');
+      btn.onclick = () => switchTab(idx);
+      const num = String(idx + 1).padStart(2, '0');
+      btn.innerHTML = `<span class="tab-num">${num}</span><span>${t[currentLang]}</span>`;
+      grid.appendChild(btn);
+    });
+  }
+
+  function switchTab(idx) {
+    if (idx < 0 || idx >= tabsMeta.length) return;
+    currentTab = idx;
+    document.querySelectorAll('.tab-pane').forEach((pane, i) => {
+      pane.classList.toggle('active', i === idx);
+    });
+    document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+      btn.classList.toggle('active', i === idx);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function prevTab() { if (currentTab > 0) switchTab(currentTab - 1); }
+  function nextTab() { if (currentTab < tabsMeta.length - 1) switchTab(currentTab + 1); }
+
+  function setLang(lang) {
+    currentLang = lang;
+    document.getElementById('btnRu').classList.toggle('active', lang === 'ru');
+    document.getElementById('btnEn').classList.toggle('active', lang === 'en');
+
+    document.getElementById('mainTitle').textContent = lang === 'ru'
+      ? 'Лекция 4. Экономическая оценка медицинских услуг, ресурсов и управленческих решений'
+      : 'Lecture 4. Economic Evaluation of Healthcare Services, Resources and Management Decisions';
+    document.getElementById('mainSub').textContent = lang === 'ru'
+      ? 'CEA, CUA, CBA, ICER, NMB, BIA, дисконтирование и принятие решений при ограниченном бюджете'
+      : 'CEA, CUA, CBA, ICER, NMB, BIA, discounting and decisions under budget constraints';
+    document.querySelectorAll('[data-ru]').forEach(el => {
+      el.innerHTML = el.getAttribute(`data-${lang}`);
+    });
+
+    // Update SVG texts dynamically
+    document.getElementById('svgQNe2').textContent = lang === 'ru' ? 'Компромисс: сравнить ICER с λ' : 'Trade-off: compare ICER vs λ';
+    document.getElementById('svgQSe2').textContent = lang === 'ru' ? 'ДОМИНИРОВАНИЕ: предпочтительно' : 'DOMINANT: preferred';
+    document.getElementById('svgQNw2').textContent = lang === 'ru' ? 'ХУЖЕ И ДОРОЖЕ: доминируема' : 'WORSE & COSTLIER: dominated';
+    document.getElementById('svgQSw2').textContent = lang === 'ru' ? 'Дешевле, но потеря здоровья' : 'Cheaper, but health loss';
+
+    document.getElementById('svgLabelD').textContent = lang === 'ru' ? 'D (1,70; 4,25) — строгое дом.' : 'D (1.70; 4.25) — strictly dom.';
+    document.getElementById('svgLabelC').textContent = lang === 'ru' ? 'C (1,80; 4,60) — расш. дом.' : 'C (1.80; 4.60) — ext. dom.';
+    document.getElementById('svgFrontierX').textContent = lang === 'ru' ? 'Эффективность (QALY) →' : 'Effectiveness (QALY) →';
+    document.getElementById('svgFrontierY').textContent = lang === 'ru' ? 'Затраты ↑' : 'Costs ↑';
+
+    document.getElementById('svgQalyNew').textContent = lang === 'ru' ? 'Новая терапия' : 'New therapy';
+    document.getElementById('svgQalyStd').textContent = lang === 'ru' ? 'Стандартная терапия' : 'Standard of care';
+    document.getElementById('svgQalyGain').textContent = lang === 'ru' ? 'Прирост качества' : 'Quality gain';
+    document.getElementById('svgQalyX').textContent = lang === 'ru' ? 'Время →' : 'Time →';
+
+    document.getElementById('svgMStable').textContent = lang === 'ru' ? 'Стабильное' : 'Stable';
+    document.getElementById('svgMProg').textContent = lang === 'ru' ? 'Прогрессия' : 'Progression';
+    document.getElementById('svgMDeath').textContent = lang === 'ru' ? 'Смерть' : 'Death';
+
+    initNav();
+    selectStep(activeStepIdx);
+    setComparatorMode(activeCompMode);
+    updatePlane();
+    updateFrontierChoice();
+    updateFrontierInspect();
+    highlightPerspective(activePerspective);
+    updateInmb();
+    selectMatrix(activeMatrixIdx);
+  }
+
+  /* Interactive Tooltip System (for 'i' buttons) */
+  const tooltipBox = document.getElementById('floatingTooltip');
+  document.addEventListener('mouseover', (e) => {
+    const btn = e.target.closest('.info-btn');
+    if (!btn) return;
+    const text = btn.getAttribute(`data-tip-${currentLang}`) || btn.getAttribute('data-tip-ru');
+    if (!text) return;
+    tooltipBox.innerHTML = text;
+    tooltipBox.style.display = 'block';
+    positionTooltip(e);
+  });
+
+  document.addEventListener('mousemove', (e) => {
+    if (tooltipBox.style.display === 'block') positionTooltip(e);
+  });
+
+  document.addEventListener('mouseout', (e) => {
+    if (e.target.closest('.info-btn')) tooltipBox.style.display = 'none';
+  });
+
+  function positionTooltip(e) {
+    const pad = 14;
+    let left = e.clientX + pad;
+    let top = e.clientY + pad;
+    const rect = tooltipBox.getBoundingClientRect();
+    if (left + rect.width > window.innerWidth - 10) left = e.clientX - rect.width - pad;
+    if (top + rect.height > window.innerHeight - 10) top = e.clientY - rect.height - pad;
+    tooltipBox.style.left = Math.max(10, left) + 'px';
+    tooltipBox.style.top = Math.max(10, top) + 'px';
+  }
+
+  /* Tab 2: 6 Stages */
+  const stepsData = [
+    {
+      title: { ru: "Этап 1. Постановка задачи и выбор компаратора", en: "Stage 1. Problem Framing & Comparator Selection" },
+      body: { ru: "Определяется целевая когорта пациентов, новое вмешательство и реальный базовый вариант (компаратор) — то, что применяется в клинической практике прямо сейчас.", en: "Defines target patient cohort, new intervention, and real-world comparator—what is currently practiced in clinics." },
+      deliv: { ru: "Выход этапа: Протокол PICO + обоснование выбора стандартной терапии (SoC).", en: "Deliverable: PICO protocol + justification of Standard of Care (SoC)." },
+      err: { ru: "Сравнение нового препарата с «отсутствием лечения» (плацебо), когда в реальной больнице пациенты уже получают стандартную терапию. Это искусственно завышает эффект нового метода.", en: "Comparing a new drug against 'no treatment' (placebo) when patients already receive standard therapy, artificially inflating incremental gain." },
+      fix: { ru: "Как защититься: требовать сравнение с действующим клиническим протоколом РК / ЕАЭС.", en: "Mitigation: mandate comparison against active national clinical guidelines." }
+    },
+    {
+      title: { ru: "Этап 2. Выбор перспективы и временного горизонта", en: "Stage 2. Analytical Perspective & Time Horizon" },
+      body: { ru: "Фиксируется, чьи затраты учитываются (больница, фонд ФСМС или общество в целом), и выбирается горизонт, достаточный для фиксации всех отдалённых осложнений и выживаемости.", en: "Specifies whose costs count (hospital, insurer, or society) and sets a horizon long enough to capture downstream complications and survival." },
+      deliv: { ru: "Выход этапа: Перечень статей затрат и горизонт моделирования (например, 10 лет или пожизненно).", en: "Deliverable: Cost inventory & modeling horizon (e.g., 10 years or lifetime)." },
+      err: { ru: "Слишком короткий горизонт (1 год) для хронической болезни, из-за чего не видны будущие инфаркты или рецидивы, которые предотвращает новая терапия.", en: "Using a 1-year horizon for chronic disease, missing future strokes or relapses averted by the new therapy." },
+      fix: { ru: "Как защититься: согласовать горизонт с естественным течением заболевания, применить ставку дисконтирования из действующего reference case и показать сценарии 0%, 3%, 5% и 10%.", en: "Mitigation: align the horizon with the disease course, apply the current reference-case discount rate, and test 0%, 3%, 5%, and 10% scenarios." }
+    },
+    {
+      title: { ru: "Этап 3. Выбор аналитического метода (CEA / CUA / CBA)", en: "Stage 3. Choosing Method (CEA / CUA / CBA)" },
+      body: { ru: "Подбирается адекватный инструмент: CMA при равной эффективности, CEA для одного клинического показателя, CUA (QALY) для межпрограммного сравнения и CBA при монетизации выгод.", en: "Selects the proper framework: CMA for equal efficacy, CEA for a single clinical endpoint, CUA (QALY) for cross-disease comparison, or CBA for monetized benefits." },
+      deliv: { ru: "Выход этапа: Спецификация модели (дерево решений или модель Маркова).", en: "Deliverable: Model specification (Decision Tree or Markov cohort model)." },
+      err: { ru: "Использование минимизации затрат (CMA) без доказательств клинической эквивалентности, когда более дешёвый аналог чаще даёт рецидивы.", en: "Applying Cost-Minimization (CMA) without proven clinical equivalence when a cheaper option has higher relapse rates." },
+      fix: { ru: "Как защититься: требовать мета-анализ не меньшей эффективности (non-inferiority) перед запуском CMA.", en: "Mitigation: require non-inferiority clinical evidence before permitting CMA." }
+    },
+    {
+      title: { ru: "Этап 4. Сбор данных и расчёт ΔC, ΔE, ICER", en: "Stage 4. Data Synthesis & Calculating ΔC, ΔE, ICER" },
+      body: { ru: "Объединяются данные РКИ по эффективности, локальные тарифы на медуслуги и веса полезности (EQ-5D). Вычисляются инкрементные затраты ΔC, эффект ΔE и отношение ICER.", en: "Combines RCT efficacy, local unit cost tariffs, and utility weights (EQ-5D) to compute ΔC, ΔE, and ICER." },
+      deliv: { ru: "Выход этапа: Базовый расчёт ICER и чистой монетарной выгоды INMB.", en: "Deliverable: Base-case ICER and Incremental Net Monetary Benefit (INMB)." },
+      err: { ru: "Перенос зарубежных цен на госпитализацию без адаптации к локальным тарифам КЗГ, что искажает экономию на койко-днях.", en: "Importing foreign hospitalization prices without adapting to local DRG tariffs, distorting inpatient cost offsets." },
+      fix: { ru: "Как защититься: использовать национальные тарифы возмещения и локальную структуру затрат.", en: "Mitigation: calibrate resource unit costs using local reimbursement tariffs." }
+    },
+    {
+      title: { ru: "Этап 5. Проверка порога λ, неопределённости и BIA", en: "Stage 5. Threshold λ, Sensitivity & BIA Check" },
+      body: { ru: "ICER сопоставляется с порогом готовности платить λ, проводится анализ чувствительности (Торнадо, Монте-Карло) и рассчитывается нагрузка на годовой бюджет (BIA).", en: "Compares ICER against threshold λ, runs DSA/PSA sensitivity analyses, and estimates multi-year budget impact (BIA)." },
+      deliv: { ru: "Выход этапа: Кривая CEAC и 3-летний прогноз кассового расхода бюджета.", en: "Deliverable: CEAC curve and 3-year fiscal cashflow projection." },
+      err: { ru: "Одобрение препарата только потому, что ICER < λ, без расчёта BIA, что приводит к кассовому разрыву фонда в середине года.", en: "Approving a drug solely because ICER < λ without BIA, causing a mid-year payer budget deficit." },
+      fix: { ru: "Как защититься: принимать решение строго по двум фильтрам одновременно — Ценность (ICER) + Доступность (BIA).", en: "Mitigation: enforce dual-gate approval combining Value (ICER) and Affordability (BIA)." }
+    },
+    {
+      title: { ru: "Этап 6. Управленческое решение и мониторинг (MEA / RWE)", en: "Stage 6. Policy Decision & Monitoring (MEA / RWE)" },
+      body: { ru: "Выносится вердикт: включить в перечень, отклонить или заключить соглашение о разделении рисков (скидка, потолок бюджета, оплата за результат) с проверкой данных RWE.", en: "Issues final decision: reimburse, reject, or negotiate a Managed Entry Agreement (discount, budget cap, outcomes-based) backed by RWE tracking." },
+      deliv: { ru: "Выход этапа: Приказ о включении в формуляр / договор MEA и KPI мониторинга.", en: "Deliverable: Formulary listing decision / MEA contract & RWE KPIs." },
+      err: { ru: "Отсутствие пересмотра цены после появления на рынке дженериков или при расхождении реальной выживаемости с данными клинических испытаний.", en: "Failing to renegotiate prices when generics enter or when real-world survival falls short of trial claims." },
+      fix: { ru: "Как защититься: встраивать в договор условие пересмотра тарифа через 24 месяца по данным регистров.", en: "Mitigation: embed 24-month price-revision clauses tied to national registry outcomes." }
+    }
+  ];
+
+  let activeStepIdx = 0;
+  function selectStep(idx) {
+    activeStepIdx = idx;
+    document.querySelectorAll('.flow-step').forEach((el, i) => el.classList.toggle('selected', i === idx));
+    const d = stepsData[idx];
+    document.getElementById('stepDetailTitle').textContent = d.title[currentLang];
+    document.getElementById('stepDetailBody').textContent = d.body[currentLang];
+    document.getElementById('stepDeliverable').textContent = d.deliv[currentLang];
+    document.getElementById('stepDetailError').textContent = d.err[currentLang];
+    document.getElementById('stepFix').textContent = d.fix[currentLang];
+  }
+
+  /* Tab 3: Comparator toggle */
+  let activeCompMode = 'soc';
+  function setComparatorMode(mode) {
+    activeCompMode = mode;
+    document.getElementById('btnCompSoc').classList.toggle('active', mode === 'soc');
+    document.getElementById('btnCompPlacebo').classList.toggle('active', mode === 'placebo');
+    const box = document.getElementById('compResultBox');
+    if (mode === 'soc') {
+      box.className = 'formula-box yellow';
+      box.innerHTML = currentLang === 'ru'
+        ? 'Компаратор: Стандартная терапия (C₀ = 1,00 млн тг; E₀ = 4,40 QALY)<br>ΔC = +0,40 млн тг | ΔE = +0,20 QALY → <strong>ICER = 2,00 млн тг/QALY</strong> (честная оценка)'
+        : 'Comparator: Standard of Care (C₀ = 1.00M KZT; E₀ = 4.40 QALY)<br>ΔC = +0.40M KZT | ΔE = +0.20 QALY → <strong>ICER = 2.00M KZT/QALY</strong> (unbiased estimate)';
+    } else {
+      box.className = 'formula-box red';
+      box.innerHTML = currentLang === 'ru'
+        ? 'Ложный компаратор: Плацебо (C₀ = 0,20 млн тг; E₀ = 3,40 QALY)<br>ΔC = +1,20 млн тг | ΔE = +1,20 QALY → <strong>ICER = 1,00 млн тг/QALY</strong> (искусственно занижен в 2 раза!)'
+        : 'Biased Comparator: Placebo (C₀ = 0.20M KZT; E₀ = 3.40 QALY)<br>ΔC = +1.20M KZT | ΔE = +1.20 QALY → <strong>ICER = 1.00M KZT/QALY</strong> (artificially halved!)';
+    }
+  }
+
+  /* Tab 4: Perspective Highlight */
+  function highlightPerspective(mode) {
+    activePerspective = mode;
+    ['perspAll', 'perspHosp', 'perspPayer', 'perspSoc'].forEach(id => document.getElementById(id).classList.remove('active'));
+    const map = { all: 'perspAll', hosp: 'perspHosp', payer: 'perspPayer', soc: 'perspSoc' };
+    document.getElementById(map[mode]).classList.add('active');
+
+    ['col-hosp', 'col-payer', 'col-soc'].forEach(cls => {
+      document.querySelectorAll('.' + cls).forEach(cell => {
+        if (mode === 'all' || cls === 'col-' + mode) {
+          cell.style.opacity = '1';
+          cell.style.background = mode === 'all' ? '' : 'rgba(56, 189, 248, 0.08)';
+        } else {
+          cell.style.opacity = '0.28';
+          cell.style.background = '';
+        }
+      });
+    });
+
+    const explanations = {
+      all: {
+        ru: '<strong>Все перспективы:</strong> сравните, кто фактически несёт каждый вид затрат. «Частично» означает, что расходы разделены: например, больница оплачивает время персонала и локальную настройку, а фонд или Минздрав — закупку, централизованную ИТ-систему либо национальную коммуникационную кампанию.',
+        en: '<strong>All perspectives:</strong> compare who actually bears each cost. “Partial” means costs are shared: the hospital may fund staff time and local setup, while the insurer or Ministry funds procurement, central IT, or national outreach.'
+      },
+      hosp: {
+        ru: '<strong>Перспектива больницы:</strong> считаются ресурсы, за которые отвечает конкретная клиника: лекарства и расходники, койко-дни, диагностика, труд персонала, локальное обучение и оборудование. Расходы пациента и потери производства обычно не входят.',
+        en: '<strong>Hospital perspective:</strong> includes resources controlled by the facility: drugs, supplies, bed-days, diagnostics, staff time, local training, and equipment. Patient expenses and productivity losses are usually excluded.'
+      },
+      payer: {
+        ru: '<strong>Перспектива плательщика (ФСМС / государственный бюджет):</strong> учитываются суммы, которые фонд или бюджет возмещает поставщикам, а также централизованные расходы программы. Внутренние затраты больницы входят только в той мере, в какой они отражены в тарифе или отдельном финансировании.',
+        en: '<strong>Payer perspective:</strong> includes amounts reimbursed by the insurer or public budget plus central programme costs. Internal hospital costs count only when included in tariffs or separately funded.'
+      },
+      soc: {
+        ru: '<strong>Общественная перспектива:</strong> самая широкая. Помимо медицинских расходов включает транспорт пациента, неформальный уход и потери продуктивности. Денежные пособия обычно считаются трансфертами между членами общества, а не чистой потерей ресурсов.',
+        en: '<strong>Societal perspective:</strong> the broadest view. It adds patient travel, informal care, and productivity losses. Cash benefits are generally treated as transfers within society rather than net resource losses.'
+      }
+    };
+    const note = document.getElementById('perspectiveExplanation');
+    note.innerHTML = explanations[mode][currentLang];
+    note.setAttribute('data-ru', explanations[mode].ru);
+    note.setAttribute('data-en', explanations[mode].en);
+  }
+
+  /* Tab 7: CE Plane */
+  function updatePlane() {
+    const de = parseFloat(document.getElementById('sliderDe').value);
+    const dc = parseFloat(document.getElementById('sliderDc').value);
+    const lam = parseFloat(document.getElementById('sliderLamPlane').value);
+
+    document.getElementById('valDe').textContent = (de >= 0 ? '+' : '') + de.toFixed(2) + ' QALY';
+    document.getElementById('valDc').textContent = (dc >= 0 ? '+' : '') + dc.toFixed(0) + (currentLang === 'ru' ? ' тыс. тг' : ' k KZT');
+    document.getElementById('valLamPlane').textContent = lam.toFixed(2) + (currentLang === 'ru' ? ' млн тг' : ' M KZT');
+
+    const cx = 250 + (de / 0.40) * 200;
+    const cy = 210 - (dc / 800) * 165;
+    const pt = document.getElementById('planePoint');
+    const lbl = document.getElementById('planePointLabel');
+    pt.setAttribute('cx', cx);
+    pt.setAttribute('cy', cy);
+    lbl.setAttribute('x', cx > 395 ? cx - 65 : cx + 11);
+    lbl.setAttribute('y', cy < 48 ? cy + 14 : cy - 6);
+    lbl.textContent = `(${de >= 0 ? '+' : ''}${de.toFixed(2)}; ${dc >= 0 ? '+' : ''}${dc})`;
+
+    const tLine = document.getElementById('thresholdLine');
+    const pixelSlope = lam * 0.4125;
+    const halfWidth = Math.min(180, 180 / pixelSlope);
+    const x1 = 250 - halfWidth;
+    const x2 = 250 + halfWidth;
+    tLine.setAttribute('x1', x1);
+    tLine.setAttribute('y1', 210 + pixelSlope * halfWidth);
+    tLine.setAttribute('x2', x2);
+    tLine.setAttribute('y2', 210 - pixelSlope * halfWidth);
+
+    const inmb = lam * 1000 * de - dc;
+    const vBox = document.getElementById('planeVerdictBox');
+    const EPS = 0.000001;
+    const onNmbBoundary = Math.abs(inmb) < 0.5;
+    let icerStr = Math.abs(de) <= EPS
+      ? (currentLang === 'ru' ? 'не определяется при ΔE = 0' : 'undefined when ΔE = 0')
+      : ((dc / 1000) / de).toFixed(2) + (currentLang === 'ru' ? ' млн тг/QALY' : ' M KZT/QALY');
+
+    if (Math.abs(de) <= EPS && Math.abs(dc) <= EPS) {
+      pt.setAttribute('fill', '#94a3b8');
+      vBox.className = 'formula-box';
+      vBox.innerHTML = currentLang === 'ru'
+        ? `<strong>Эквивалентность:</strong> ΔE = 0 и ΔC = 0.<br><strong>Вердикт:</strong> Экономического преимущества нет; решение зависит от качества, удобства, безопасности и реализуемости.`
+        : `<strong>Equivalent options:</strong> ΔE = 0 and ΔC = 0.<br><strong>Verdict:</strong> No economic advantage; decide on quality, convenience, safety and feasibility.`;
+    } else if (Math.abs(de) <= EPS && dc < 0) {
+      pt.setAttribute('fill', '#22c55e');
+      vBox.className = 'formula-box green';
+      vBox.innerHTML = currentLang === 'ru'
+        ? `<strong>Одинаковый эффект, меньшие затраты:</strong> ΔE = 0 и ΔC &lt; 0.<br><strong style="color:var(--accent-green);">Вердикт:</strong> Экономически предпочтительна более дешёвая альтернатива при сопоставимых безопасности и качестве.`
+        : `<strong>Same effect, lower cost:</strong> ΔE = 0 and ΔC &lt; 0.<br><strong style="color:var(--accent-green);">Verdict:</strong> Prefer the cheaper option if safety and quality are comparable.`;
+    } else if (Math.abs(de) <= EPS && dc > 0) {
+      pt.setAttribute('fill', '#ef4444');
+      vBox.className = 'formula-box red';
+      vBox.innerHTML = currentLang === 'ru'
+        ? `<strong>Одинаковый эффект, большие затраты:</strong> ΔE = 0 и ΔC &gt; 0.<br><strong style="color:var(--accent-red);">Вердикт:</strong> Новая технология экономически доминируема.`
+        : `<strong>Same effect, higher cost:</strong> ΔE = 0 and ΔC &gt; 0.<br><strong style="color:var(--accent-red);">Verdict:</strong> The new technology is economically dominated.`;
+    } else if (de > 0 && dc <= 0) {
+      pt.setAttribute('fill', '#22c55e');
+      vBox.className = 'formula-box green';
+      vBox.innerHTML = currentLang === 'ru'
+        ? `<strong>Экономическое доминирование:</strong> ΔE &gt; 0 и ΔC ≤ 0.<br><strong style="color:var(--accent-green);">Вердикт:</strong> Технология предпочтительна с экономической точки зрения; перед внедрением всё равно проверяются безопасность, качество доказательств и реализуемость.`
+        : `<strong>Economic dominance:</strong> ΔE &gt; 0 and ΔC ≤ 0.<br><strong style="color:var(--accent-green);">Verdict:</strong> Economically preferred, subject to safety, evidence quality and implementation feasibility.`;
+    } else if (de < 0 && dc >= 0) {
+      pt.setAttribute('fill', '#ef4444');
+      vBox.className = 'formula-box red';
+      vBox.innerHTML = currentLang === 'ru'
+        ? `<strong>Экономическое доминирование компаратором:</strong> ΔE &lt; 0 и ΔC ≥ 0.<br><strong style="color:var(--accent-red);">Вердикт:</strong> Новая технология хуже и не дешевле; публичное финансирование экономически не обосновано без новых данных.`
+        : `<strong>Dominated by the comparator:</strong> ΔE &lt; 0 and ΔC ≥ 0.<br><strong style="color:var(--accent-red);">Verdict:</strong> Worse and no cheaper; public funding is not economically justified without new evidence.`;
+    } else if (onNmbBoundary) {
+      pt.setAttribute('fill', '#eab308');
+      vBox.className = 'formula-box yellow';
+      vBox.innerHTML = currentLang === 'ru'
+        ? `<strong>ICER:</strong> ${icerStr} | <strong>INMB:</strong> ≈ 0<br><strong style="color:var(--accent-yellow);">Вердикт:</strong> Граница безразличия при λ = ${lam.toFixed(2)} млн тг. Решение чувствительно к неопределённости и другим критериям.`
+        : `<strong>ICER:</strong> ${icerStr} | <strong>INMB:</strong> ≈ 0<br><strong style="color:var(--accent-yellow);">Verdict:</strong> Indifference boundary at λ = ${lam.toFixed(2)}M KZT; uncertainty and other criteria matter.`;
+    } else if (inmb > 0) {
+      pt.setAttribute('fill', '#38bdf8');
+      vBox.className = 'formula-box green';
+      vBox.innerHTML = currentLang === 'ru'
+        ? `<strong>ICER:</strong> ${icerStr} | <strong>INMB:</strong> +${inmb.toFixed(0)} тыс. тг &gt; 0<br><strong style="color:var(--accent-green);">Вердикт:</strong> Экономически привлекательна при пороге λ = ${lam.toFixed(2)} млн тг.`
+        : `<strong>ICER:</strong> ${icerStr} | <strong>INMB:</strong> +${inmb.toFixed(0)}k KZT &gt; 0<br><strong style="color:var(--accent-green);">Verdict:</strong> Cost-effective at threshold λ = ${lam.toFixed(2)}M KZT.`;
+    } else {
+      pt.setAttribute('fill', '#eab308');
+      vBox.className = 'formula-box red';
+      vBox.innerHTML = currentLang === 'ru'
+        ? `<strong>ICER:</strong> ${icerStr} | <strong>INMB:</strong> ${inmb.toFixed(0)} тыс. тг &lt; 0<br><strong style="color:var(--accent-red);">Вердикт:</strong> Экономически непривлекательна при λ = ${lam.toFixed(2)} млн тг; возможны пересмотр цены, показаний или доказательств эффекта.`
+        : `<strong>ICER:</strong> ${icerStr} | <strong>INMB:</strong> ${inmb.toFixed(0)}k KZT &lt; 0<br><strong style="color:var(--accent-red);">Verdict:</strong> Not cost-effective at λ = ${lam.toFixed(2)}M KZT; price, indication or evidence may need revision.`;
+    }
+  }
+
+  /* Tab 8: Frontier Interactive Selector */
+  function setFrontierOptimal(letter) {
+    ['A', 'B', 'D', 'C', 'E'].forEach(code => {
+      document.getElementById('frontierRow' + code).classList.toggle('frontier-optimal', code === letter);
+    });
+  }
+
+  function updateFrontierChoice() {
+    const lam = parseFloat(document.getElementById('sliderFrontierLam').value);
+    document.getElementById('frontierLamVal').textContent = lam.toFixed(2) + (currentLang === 'ru' ? ' млн тг' : ' M KZT');
+    const ring = document.getElementById('frontierHighlightRing');
+    const txt = document.getElementById('frontierChoiceText');
+    let chosen = 'A';
+
+    if (lam < 1.00) {
+      ring.setAttribute('cx', '110');
+      ring.setAttribute('cy', '298');
+      txt.innerHTML = currentLang === 'ru'
+        ? 'При λ &lt; 1,00 млн тг оптимальна базовая стратегия <strong style="color:#22c55e;">A</strong> (переход к B требует 1,00 млн/QALY).'
+        : 'At λ &lt; 1.00M KZT, baseline strategy <strong style="color:#22c55e;">A</strong> is optimal (moving to B costs 1.00M/QALY).';
+    } else if (lam < 1.07) {
+      chosen = 'B';
+      ring.setAttribute('cx', '215');
+      ring.setAttribute('cy', '240');
+      txt.innerHTML = currentLang === 'ru'
+        ? 'При 1,00 &le; λ &lt; 1,07 млн тг оптимальна стратегия <strong style="color:#22c55e;">B</strong> (ICER B vs A = 1,00 млн &le; λ).'
+        : 'At 1.00 &le; λ &lt; 1.07M KZT, strategy <strong style="color:#22c55e;">B</strong> is optimal (ICER B vs A = 1.00M &le; λ).';
+    } else {
+      chosen = 'E';
+      ring.setAttribute('cx', '445');
+      ring.setAttribute('cy', '88');
+      txt.innerHTML = currentLang === 'ru'
+        ? 'При λ &ge; 1,07 млн тг оптимальна стратегия <strong style="color:#22c55e;">E</strong> (ICER E vs B = 1,07 млн &le; λ; C и D отброшены).'
+        : 'At λ &ge; 1.07M KZT, strategy <strong style="color:#22c55e;">E</strong> is optimal (ICER E vs B = 1.07M &le; λ; C & D excluded).';
+    }
+    setFrontierOptimal(chosen);
+  }
+
+  function updateFrontierInspect() {
+    const idx = Number(document.getElementById('sliderFrontierInspect').value);
+    const strategies = [
+      { code:'A', x:110, y:298, ru:'A — самая дешёвая базовая стратегия на эффективной границе.', en:'A — the least costly baseline strategy on the efficiency frontier.' },
+      { code:'B', x:215, y:240, ru:'B — эффективная стратегия: переход A → B стоит 1,00 млн тг за дополнительный QALY.', en:'B — efficient option: moving A → B costs KZT 1.00M per additional QALY.' },
+      { code:'D', x:195, y:165, ru:'D — строго доминируется B: D дороже на 0,40 млн тг и даёт на 0,05 QALY меньше.', en:'D — strictly dominated by B: it costs KZT 0.40M more and yields 0.05 fewer QALYs.' },
+      { code:'C', x:315, y:148, ru:'C — исключается расширенным доминированием: последовательный переход через C менее эффективен, чем прямой B → E.', en:'C — removed by extended dominance: moving through C is less efficient than moving directly B → E.' },
+      { code:'E', x:445, y:88, ru:'E — эффективная стратегия: после исключения C и D её корректно сравнивают непосредственно с B.', en:'E — efficient option: after removing C and D, it is compared directly with B.' }
+    ];
+    const s = strategies[idx];
+    const ring = document.getElementById('frontierInspectRing');
+    ring.setAttribute('cx', s.x);
+    ring.setAttribute('cy', s.y);
+    document.getElementById('frontierInspectVal').textContent = s.code;
+    document.getElementById('frontierInspectText').textContent = s[currentLang];
+    strategies.forEach(item => {
+      document.getElementById('frontierRow' + item.code).classList.toggle('frontier-inspected', item.code === s.code);
+      document.getElementById('frontierPoint' + item.code).setAttribute('r', item.code === s.code ? '9' : '6.5');
+    });
+  }
+
+  /* Tab 10: INMB Simulator + Live Line Marker */
+  function updateInmb() {
+    const lam = parseInt(document.getElementById('sliderInmbLam').value, 10);
+    const dc = 150000;
+    const de = 0.06;
+    const inmb = lam * de - dc;
+
+    document.getElementById('inmbLamDisplay').textContent = lam.toLocaleString('ru-RU') + (currentLang === 'ru' ? ' тг / QALY' : ' KZT / QALY');
+    const valEl = document.getElementById('inmbValDisplay');
+    const stEl = document.getElementById('inmbStatusDisplay');
+    const fBox = document.getElementById('inmbFormulaLive');
+
+    // Update SVG marker position (λ from 1M to 5M -> x from 55 to 455; INMB from -90k to +150k -> y from 193 to 25)
+    const xPos = 55 + ((lam - 1000000) / 4000000) * 400;
+    const yPos = 130 - (inmb / 150000) * 105;
+    document.getElementById('inmbMarkerLine').setAttribute('x1', xPos);
+    document.getElementById('inmbMarkerLine').setAttribute('x2', xPos);
+    document.getElementById('inmbMarkerDot').setAttribute('cx', xPos);
+    document.getElementById('inmbMarkerDot').setAttribute('cy', yPos);
+
+    const sign = inmb > 0 ? '+' : '';
+    valEl.textContent = sign + inmb.toLocaleString('ru-RU') + (currentLang === 'ru' ? ' тг' : ' KZT');
+
+    if (inmb > 0) {
+      valEl.style.color = 'var(--accent-green)';
+      stEl.style.color = 'var(--accent-green)';
+      stEl.textContent = currentLang === 'ru' ? 'ЭКОНОМИЧЕСКИ ПРИВЛЕКАТЕЛЬНО (INMB > 0)' : 'COST-EFFECTIVE (INMB > 0)';
+      fBox.className = 'formula-box green';
+      document.getElementById('inmbMarkerDot').setAttribute('fill', '#22c55e');
+    } else if (inmb === 0) {
+      valEl.style.color = 'var(--accent-yellow)';
+      stEl.style.color = 'var(--accent-yellow)';
+      stEl.textContent = currentLang === 'ru' ? 'ГРАНИЦА БЕЗРАЗЛИЧИЯ (INMB = 0)' : 'INDIFFERENCE BOUNDARY (INMB = 0)';
+      fBox.className = 'formula-box yellow';
+      document.getElementById('inmbMarkerDot').setAttribute('fill', '#eab308');
+    } else {
+      valEl.style.color = 'var(--accent-red)';
+      stEl.style.color = 'var(--accent-red)';
+      stEl.textContent = currentLang === 'ru' ? 'ЭКОНОМИЧЕСКИ НЕПРИВЛЕКАТЕЛЬНО (INMB < 0)' : 'NOT COST-EFFECTIVE (INMB < 0)';
+      fBox.className = 'formula-box red';
+      document.getElementById('inmbMarkerDot').setAttribute('fill', '#ef4444');
+    }
+
+    fBox.innerHTML = `INMB = ${lam.toLocaleString('ru-RU')} × 0,06 − 150 000 = ${(lam * de).toLocaleString('ru-RU')} − 150 000 = <strong>${sign}${inmb.toLocaleString('ru-RU')} ${currentLang === 'ru' ? 'тг' : 'KZT'}</strong>`;
+  }
+
+  /* Tab 18: Matrix */
+  const matrixActions = [
+    {
+      title: { ru: "Рекомендуемое решение (Case 1): включение при подтверждённой реализуемости", en: "Recommended Policy (Case 1): Reimburse after confirming feasibility" },
+      body: { ru: "Экономическая оценка поддерживает включение. До решения подтверждаются безопасность, качество доказательств, организационная готовность и отсутствие критических ограничений доступа; затем проводится плановый мониторинг реальной практики.", en: "Economic evaluation supports reimbursement. Confirm safety, evidence quality, organisational readiness and access constraints, then conduct routine real-world monitoring." }
+    },
+    {
+      title: { ru: "Рекомендуемое решение (Case 2): Поэтапное внедрение и соглашения MEA", en: "Recommended Policy (Case 2): Phased Rollout & Managed Entry Agreements" },
+      body: { ru: "Применяются соглашения о разделении рисков: ценово-объёмные скидки (Price-Volume Agreements), потолок бюджета на год или ограничение старта терапии наиболее тяжёлой подгруппой пациентов.", en: "Deploy Price-Volume Agreements, annual budget caps, or prioritize initiation in high-risk patient subgroups to smooth fiscal impact." }
+    },
+    {
+      title: { ru: "Рекомендуемое решение (Case 3): переговоры о цене или отдельное политическое исключение", en: "Recommended Policy (Case 3): Price negotiation or an explicit policy exception" },
+      body: { ru: "Низкая бюджетная нагрузка не делает технологию экономически эффективной. Основной путь — снижение цены, уточнение подгруппы или соглашение об оплате за результат. Финансирование редких заболеваний из отдельной программы является прозрачным этико-политическим исключением, а не положительным результатом CEA.", en: "A low budget impact does not make the technology cost-effective. Negotiate price, refine the subgroup, or use an outcomes-based agreement. A dedicated rare-disease programme is an explicit ethical-policy exception, not a positive CEA result." }
+    },
+    {
+      title: { ru: "Рекомендуемое решение (Case 4): Отказ во включении в государственное возмещение", en: "Recommended Policy (Case 4): Reject Public Reimbursement" },
+      body: { ru: "Технология не включается в ГОБМП/ОСМС, так как вытесняет больше здоровья в других отделениях, чем создаёт сама, и создаёт критический дефицит бюджета. Возможен пересмотр только при радикальном снижении цены производителем.", en: "Do not reimburse publicly, as opportunity cost exceeds health gained while straining budgets. Reconsider only upon substantial manufacturer price reduction." }
+    }
+  ];
+
+  let activeMatrixIdx = 0;
+  function selectMatrix(idx) {
+    activeMatrixIdx = idx;
+    for (let i = 0; i < 4; i++) {
+      document.getElementById('mCell' + i).classList.toggle('active', i === idx);
+    }
+    document.getElementById('matrixActionTitle').textContent = matrixActions[idx].title[currentLang];
+    document.getElementById('matrixActionBody').textContent = matrixActions[idx].body[currentLang];
+  }
+
+  initNav();
+  highlightPerspective('all');
+  updatePlane();
+  updateFrontierChoice();
+  updateFrontierInspect();
+  updateInmb();
+</script>
+</body>
+</html>

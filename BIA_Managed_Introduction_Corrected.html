@@ -1,0 +1,3247 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Симулятор BIA и управляемого внедрения</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #0b0f17;
+      --bg-card: #131926;
+      --bg-card-inner: #0e131e;
+      --border-glow: rgba(148, 163, 184, 0.22);
+      --border-glow-hover: rgba(148, 163, 184, 0.42);
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --coral: #ef4444;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(16, 185, 129, 0.06), transparent 34%),
+        radial-gradient(circle at 88% 8%, rgba(239, 68, 68, 0.06), transparent 36%),
+        linear-gradient(180deg, #0b0f17 0%, #090d14 100%);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-mono-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Неоново-серая светящаяся карточка */
+    .neon-card {
+      background: linear-gradient(165deg, rgba(22, 29, 44, 0.96) 0%, rgba(16, 22, 34, 0.98) 100%);
+      border: 1px solid var(--border-glow);
+      box-shadow:
+        0 0 0 1px rgba(15, 23, 42, 0.8),
+        0 10px 30px -10px rgba(0, 0, 0, 0.75),
+        inset 0 1px 0 0 rgba(226, 232, 240, 0.08);
+      border-radius: 14px;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .neon-card:hover {
+      border-color: var(--border-glow-hover);
+      box-shadow:
+        0 0 22px -6px rgba(148, 163, 184, 0.16),
+        0 14px 34px -12px rgba(0, 0, 0, 0.85),
+        inset 0 1px 0 0 rgba(226, 232, 240, 0.12);
+    }
+
+    .sub-panel {
+      background-color: var(--bg-card-inner);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 10px;
+    }
+
+    /* Двухколоночная компоновка «Слайдеры (42%) напротив Графика (58%)» */
+    .module-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      align-items: stretch;
+    }
+
+    @media (min-width: 1024px) {
+      .module-grid {
+        grid-template-columns: 42% calc(58% - 1.25rem);
+      }
+    }
+
+    /* СОВРЕМЕННЫЕ ТАКТИЛЬНЫЕ СЛАЙДЕРЫ БЕЗ ПОЛОС С ЦВЕТОВОЙ ИНДИКАЦИЕЙ ПРОГРЕССА */
+    input[type="range"].vintage-slider {
+      --track-color: #10b981;
+      --fill-pct: 50%;
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(
+        90deg,
+        var(--track-color) 0%,
+        var(--track-color) var(--fill-pct),
+        #1e293b var(--fill-pct),
+        #1e293b 100%
+      );
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.65);
+      outline: none;
+      cursor: pointer;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input[type="range"].vintage-slider:hover {
+      border-color: rgba(248, 250, 252, 0.55);
+      box-shadow:
+        inset 0 1px 2px rgba(0, 0, 0, 0.65),
+        0 0 10px color-mix(in srgb, var(--track-color) 45%, transparent);
+    }
+
+    input[type="range"].vintage-slider:focus {
+      border-color: #f8fafc;
+    }
+
+    /* Крупный, ухватистый ползунок с тактильными рисками (WebKit) */
+    input[type="range"].vintage-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 28px;
+      border-radius: 6px;
+      background:
+        linear-gradient(
+          90deg,
+          transparent 34%,
+          #64748b 34%,
+          #64748b 42%,
+          transparent 42%,
+          transparent 58%,
+          #64748b 58%,
+          #64748b 66%,
+          transparent 66%
+        ),
+        linear-gradient(180deg, #ffffff 0%, #f1f5f9 55%, #cbd5e1 100%);
+      border: 2px solid #0f172a;
+      box-shadow:
+        0 3px 8px rgba(0, 0, 0, 0.75),
+        0 0 0 1px rgba(255, 255, 255, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      cursor: grab;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    input[type="range"].vintage-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.08);
+      box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.85),
+        0 0 0 2px var(--track-color),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+
+    input[type="range"].vintage-slider::-webkit-slider-thumb:active {
+      cursor: grabbing;
+      transform: scale(1.04);
+    }
+
+    /* Крупный, ухватистый ползунок с тактильными рисками (Firefox) */
+    input[type="range"].vintage-slider::-moz-range-thumb {
+      width: 20px;
+      height: 28px;
+      border-radius: 6px;
+      background:
+        linear-gradient(
+          90deg,
+          transparent 34%,
+          #64748b 34%,
+          #64748b 42%,
+          transparent 42%,
+          transparent 58%,
+          #64748b 58%,
+          #64748b 66%,
+          transparent 66%
+        ),
+        linear-gradient(180deg, #ffffff 0%, #f1f5f9 55%, #cbd5e1 100%);
+      border: 2px solid #0f172a;
+      box-shadow:
+        0 3px 8px rgba(0, 0, 0, 0.75),
+        0 0 0 1px rgba(255, 255, 255, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      cursor: grab;
+    }
+
+    /* Акцентный бейдж значения слайдера */
+    .val-badge {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      color: #f8fafc;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    /* Кнопки режимов */
+    .mode-btn {
+      background: rgba(19, 25, 38, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      color: #cbd5e1;
+      transition: all 0.2s ease;
+    }
+
+    .mode-btn:hover {
+      border-color: rgba(148, 163, 184, 0.5);
+      color: #ffffff;
+      background: rgba(30, 41, 59, 0.95);
+    }
+
+    .mode-btn.active {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22) 0%, rgba(15, 23, 42, 0.95) 100%);
+      border-color: #10b981;
+      color: #ecfdf5;
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.25);
+    }
+
+    /* Контейнеры графиков */
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      min-height: 290px;
+      flex: 1;
+    }
+
+    canvas.sim-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+    }
+
+    /* Тонкий скроллбар */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0f17;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #283347;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3b4b66;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- КОМПАКТНАЯ ШАПКА (HEADER) -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/90 bg-[#0b0f17]/95 backdrop-blur-md">
+    <div class="max-w-[1540px] mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Левая часть: логотип + компактный заголовок -->
+      <div class="flex items-center gap-3 min-w-0">
+        <img src="gsb.logo.png" alt="GSB" class="h-8 w-auto object-contain shrink-0" />
+        <div class="min-w-0">
+          <h1 class="text-[1.15rem] sm:text-[1.22rem] font-bold tracking-tight text-slate-100 leading-tight truncate">
+            Симулятор BIA и управляемого внедрения
+          </h1>
+          <p class="text-xs text-slate-400 truncate">
+            Оценка бюджетного влияния, кассовых разрывов и стратегий финансирования
+          </p>
+        </div>
+      </div>
+
+      <!-- Правая часть: переключатель 4 управленческих режимов + сброс -->
+      <div class="flex flex-wrap items-center gap-1.5" id="regimeSwitcher">
+        <button type="button" data-regime="full" class="mode-btn active px-2.5 py-1.5 rounded-lg text-xs font-medium cursor-pointer">
+          1. Полное внедрение
+        </button>
+        <button type="button" data-regime="phased" class="mode-btn px-2.5 py-1.5 rounded-lg text-xs font-medium cursor-pointer">
+          2. Поэтапное внедрение
+        </button>
+        <button type="button" data-regime="discount" class="mode-btn px-2.5 py-1.5 rounded-lg text-xs font-medium cursor-pointer">
+          3. Ценовая скидка
+        </button>
+        <button type="button" data-regime="subgroup" class="mode-btn px-2.5 py-1.5 rounded-lg text-xs font-medium cursor-pointer">
+          4. Приоритетная подгруппа
+        </button>
+        <button type="button" id="btnReset" class="ml-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-950/70 hover:bg-rose-900/80 text-rose-200 border border-rose-700/50 transition cursor-pointer">
+          Сброс к базовым
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ОСНОВНОЙ КОНТЕЙНЕР -->
+  <main class="max-w-[1540px] w-full mx-auto px-4 py-5 space-y-6 flex-1">
+
+    <!-- ВЕРХНЯЯ ПАНЕЛЬ: ГЛАВНЫЙ УПРАВЛЕНЧЕСКИЙ ВОПРОС И 5 KPI -->
+    <section class="space-y-3">
+      <div class="neon-card px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-l-4 border-l-emerald-500">
+        <div class="flex items-start sm:items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 text-xs font-bold shrink-0">?</span>
+          <p class="text-sm font-medium text-slate-200 leading-snug">
+            Даже если технология экономически эффективна, сможет ли конкретный плательщик профинансировать её внедрение в каждом бюджетном году?
+          </p>
+        </div>
+        <div id="activeRegimeBadge" class="text-xs font-semibold px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 shrink-0 self-start sm:self-auto">
+          Режим: 1. Полное внедрение
+        </div>
+      </div>
+
+      <!-- 5 компактных KPI-карточек -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <!-- KPI 1 -->
+        <div class="neon-card p-3.5 flex flex-col justify-between">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">1. Суммарный BIA (5 лет)</div>
+          <div class="mt-1.5 flex items-baseline justify-between gap-2">
+            <span id="kpiTotalBia" class="text-xl font-bold font-mono-num text-slate-100">0 млн тг</span>
+          </div>
+          <div id="kpiTotalBiaSub" class="mt-1.5 text-xs text-slate-400">Лимит 5 лет: 6 700 млн тг</div>
+        </div>
+
+        <!-- KPI 2 -->
+        <div class="neon-card p-3.5 flex flex-col justify-between">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">2. Пиковая годовая нагрузка</div>
+          <div class="mt-1.5 flex items-baseline justify-between gap-2">
+            <span id="kpiPeakBia" class="text-xl font-bold font-mono-num text-slate-100">0 млн тг</span>
+            <span id="kpiPeakStatus" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">В норме</span>
+          </div>
+          <div id="kpiPeakSub" class="mt-1.5 text-xs text-slate-400">Год пика: Год 5</div>
+        </div>
+
+        <!-- KPI 3 -->
+        <div class="neon-card p-3.5 flex flex-col justify-between">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">3. Первый год превышения</div>
+          <div class="mt-1.5 flex items-baseline justify-between gap-2">
+            <span id="kpiFirstBreach" class="text-xl font-bold font-mono-num text-coral-400">Год 2</span>
+          </div>
+          <div id="kpiBreachGap" class="mt-1.5 text-xs text-slate-400">Макс. разрыв: 0 млн тг</div>
+        </div>
+
+        <!-- KPI 4 -->
+        <div class="neon-card p-3.5 flex flex-col justify-between">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">4. Макс. допустимая цена</div>
+          <div class="mt-1.5 flex items-baseline justify-between gap-2">
+            <span id="kpiMaxPrice" class="text-xl font-bold font-mono-num text-amber-300">0 тыс. тг</span>
+          </div>
+          <div id="kpiReqDiscount" class="mt-1.5 text-xs text-slate-400">Требуемая скидка: 0.0%</div>
+        </div>
+
+        <!-- KPI 5 -->
+        <div class="neon-card p-3.5 flex flex-col justify-between">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">5. Экономическая ценность</div>
+          <div class="mt-1.5 flex items-baseline justify-between gap-2">
+            <span id="kpiIcer" class="text-lg font-bold font-mono-num text-emerald-400">0.00 млн/QALY</span>
+          </div>
+          <div id="kpiInmb" class="mt-1.5 text-xs text-slate-400">INMB: +0 тыс. тг/пац.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- МОДУЛЬ 1 (Блок 1): ЦЕЛЕВАЯ ПОПУЛЯЦИЯ И ЭПИДЕМИОЛОГИЧЕСКАЯ ВОРОНКА -->
+    <section class="neon-card p-4 sm:p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-800">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Модуль 1 · Эпидемиология и отбор</span>
+          <h2 class="text-base sm:text-lg font-bold text-slate-100">Целевая популяция и эпидемиологическая воронка</h2>
+        </div>
+        <div id="funnelRatioBadge" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700/80 text-slate-300">
+          Реальная бюджетная когорта: <span class="font-mono-num font-bold text-emerald-400">27.0%</span> от больных
+        </div>
+      </div>
+
+      <div class="module-grid">
+        <!-- Левая колонка: Слайдеры -->
+        <div class="sub-panel p-4 flex flex-col justify-between space-y-3.5">
+          <div class="space-y-3">
+            <div>
+              <div class="flex justify-between items-center mb-1">
+                <label class="text-xs font-medium text-slate-300">Общая численность населения</label>
+                <span id="valPop" class="val-badge">20.0 млн чел.</span>
+              </div>
+              <input type="range" id="inPop" data-color="#94a3b8" class="vintage-slider" min="5" max="40" step="0.5" value="20.0" />
+            </div>
+
+            <div>
+              <div class="flex justify-between items-center mb-1">
+                <label class="text-xs font-medium text-blue-300">Распространённость заболевания</label>
+                <span id="valPrev" class="val-badge">1.5%</span>
+              </div>
+              <input type="range" id="inPrev" data-color="#3b82f6" class="vintage-slider" min="0.2" max="5.0" step="0.1" value="1.5" />
+            </div>
+
+            <div>
+              <div class="flex justify-between items-center mb-1">
+                <label class="text-xs font-medium text-cyan-300">Доля диагностированных пациентов</label>
+                <span id="valDiag" class="val-badge">60%</span>
+              </div>
+              <input type="range" id="inDiag" data-color="#06b6d4" class="vintage-slider" min="10" max="100" step="1" value="60" />
+            </div>
+
+            <div>
+              <div class="flex justify-between items-center mb-1">
+                <label class="text-xs font-medium text-emerald-300">Соответствующие критериям отбора</label>
+                <span id="valElig" class="val-badge">45%</span>
+              </div>
+              <input type="range" id="inElig" data-color="#10b981" class="vintage-slider" min="10" max="100" step="1" value="45" />
+            </div>
+
+            <div>
+              <div class="flex justify-between items-center mb-1">
+                <label class="text-xs font-medium text-amber-300">Текущий базовый охват в Год 0</label>
+                <span id="valBaseUptake" class="val-badge">5%</span>
+              </div>
+              <input type="range" id="inBaseUptake" data-color="#f59e0b" class="vintage-slider" min="0" max="50" step="1" value="5" />
+            </div>
+
+            <div>
+              <div class="flex justify-between items-center mb-1">
+                <label class="text-xs font-medium text-teal-300">Целевой охват к Году 5</label>
+                <span id="valTargetUptake" class="val-badge">75%</span>
+              </div>
+              <input type="range" id="inTargetUptake" data-color="#14b8a6" class="vintage-slider" min="10" max="100" step="1" value="75" />
+            </div>
+          </div>
+
+          <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 text-xs text-slate-300 flex items-center justify-between">
+            <span>Базовый пул кандидатов (N кандидатов):</span>
+            <span id="lblEligibleCount" class="font-mono-num font-bold text-emerald-400">81 000 чел.</span>
+          </div>
+        </div>
+
+        <!-- Правая колонка: Визуализация 1 -->
+        <div class="sub-panel p-3.5 flex flex-col">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold text-slate-300">Визуализация 1 · Ступенчатая эпидемиологическая воронка</span>
+            <span class="text-[11px] text-slate-400">Численность и % от населения</span>
+          </div>
+          <div class="canvas-wrap min-h-[330px]">
+            <canvas id="canvasFunnel" class="sim-canvas"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- МОДУЛЬ 2 (Блоки 2 и 4): ДИНАМИКА КОГОРТЫ, МОЩНОСТЬ СИСТЕМЫ И ИНТЕРАКТИВНЫЙ ГРАФИК UPTAKE -->
+    <section class="neon-card p-4 sm:p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-800">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Модуль 2 · Динамика когорты и проникновение</span>
+          <h2 class="text-base sm:text-lg font-bold text-slate-100">Динамика популяции, пропускная способность и кривая охвата (Uptake)</h2>
+        </div>
+        <span class="text-xs text-amber-300/90 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded-lg">
+          Перетаскивайте точки Год 1–5 прямо на графике мышью или касанием
+        </span>
+      </div>
+
+      <div class="module-grid">
+        <!-- Левая колонка: Слайдеры -->
+        <div class="sub-panel p-4 flex flex-col justify-between space-y-3">
+          <div class="space-y-2.5">
+            <div>
+              <div class="flex justify-between items-center mb-1">
+                <label class="text-xs font-medium text-slate-300">Ежегодный прирост новых случаев (инцидентность)</label>
+                <span id="valIncidence" class="val-badge">8%</span>
+              </div>
+              <input type="range" id="inIncidence" data-color="#38bdf8" class="vintage-slider" min="0" max="25" step="1" value="8" />
+            </div>
+
+            <div>
+              <div class="flex justify-between items-center mb-1">
+                <label class="text-xs font-medium text-slate-300">Ежегодное прекращение терапии</label>
+                <span id="valDiscont" class="val-badge">10%</span>
+              </div>
+              <input type="range" id="inDiscont" data-color="#f43f5e" class="vintage-slider" min="0" max="35" step="1" value="10" />
+            </div>
+
+            <div>
+              <div class="flex justify-between items-center mb-1">
+                <label class="text-xs font-medium text-slate-300">Выбытие из подходящей популяции</label>
+                <span id="valExit" class="val-badge">3%</span>
+              </div>
+              <input type="range" id="inExit" data-color="#fb7185" class="vintage-slider" min="0" max="20" step="1" value="3" />
+              <div class="text-[10px] text-slate-500 mt-1">Смертность, клиническое выбытие и потеря соответствия критериям; отдельно от прекращения терапии.</div>
+            </div>
+
+            <div>
+              <div class="flex justify-between items-center mb-1">
+                <label class="text-xs font-medium text-slate-300">Пропускная способность системы (макс. в год)</label>
+                <span id="valCapacity" class="val-badge">45 тыс. чел.</span>
+              </div>
+              <input type="range" id="inCapacity" data-color="#f59e0b" class="vintage-slider" min="10" max="150" step="1" value="45" />
+            </div>
+
+            <div class="pt-2 border-t border-slate-800/90">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Доля охвата новой технологией по годам</div>
+              <div class="space-y-2">
+                <div>
+                  <div class="flex justify-between items-center mb-0.5">
+                    <label class="text-xs text-slate-300">Год 1</label>
+                    <span id="valU1" class="val-badge">20%</span>
+                  </div>
+                  <input type="range" id="inU1" data-color="#14b8a6" class="vintage-slider" min="0" max="100" step="1" value="20" />
+                </div>
+                <div>
+                  <div class="flex justify-between items-center mb-0.5">
+                    <label class="text-xs text-slate-300">Год 2</label>
+                    <span id="valU2" class="val-badge">40%</span>
+                  </div>
+                  <input type="range" id="inU2" data-color="#14b8a6" class="vintage-slider" min="0" max="100" step="1" value="40" />
+                </div>
+                <div>
+                  <div class="flex justify-between items-center mb-0.5">
+                    <label class="text-xs text-slate-300">Год 3</label>
+                    <span id="valU3" class="val-badge">60%</span>
+                  </div>
+                  <input type="range" id="inU3" data-color="#14b8a6" class="vintage-slider" min="0" max="100" step="1" value="60" />
+                </div>
+                <div>
+                  <div class="flex justify-between items-center mb-0.5">
+                    <label class="text-xs text-slate-300">Год 4</label>
+                    <span id="valU4" class="val-badge">70%</span>
+                  </div>
+                  <input type="range" id="inU4" data-color="#14b8a6" class="vintage-slider" min="0" max="100" step="1" value="70" />
+                </div>
+                <div>
+                  <div class="flex justify-between items-center mb-0.5">
+                    <label class="text-xs text-slate-300">Год 5</label>
+                    <span id="valU5" class="val-badge">75%</span>
+                  </div>
+                  <input type="range" id="inU5" data-color="#14b8a6" class="vintage-slider" min="0" max="100" step="1" value="75" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="capacityAlertBox" class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 text-xs text-slate-300">
+            Проверка мощности системы: спрос сверх мощности переносится в лист ожидания и не включается в фактические расходы текущего года.
+          </div>
+        </div>
+
+        <!-- Правая колонка: Визуализация 2 -->
+        <div class="sub-panel p-3.5 flex flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-semibold text-slate-300">Визуализация 2 · Замещение долей рынка и кривая охвата (5 лет)</span>
+            <div class="flex items-center gap-3 text-[11px] text-slate-400">
+              <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-slate-600 inline-block"></i>Старая технология</span>
+              <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-emerald-500/70 inline-block"></i>Продолжающие</span>
+              <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-teal-300 inline-block"></i>Новые на технологии</span>
+            </div>
+          </div>
+          <div class="canvas-wrap min-h-[370px]">
+            <canvas id="canvasUptake" class="sim-canvas"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- МОДУЛЬ 3 (Блок 3): СТРУКТУРА ЗАТРАТ И БЮДЖЕТНЫЕ ПОТОКИ ПО СЦЕНАРИЯМ -->
+    <section class="neon-card p-4 sm:p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-800">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Модуль 3 · Структура затрат и потоки</span>
+          <h2 class="text-base sm:text-lg font-bold text-slate-100">Переменные и фиксированные затраты, сравнение бюджетов</h2>
+        </div>
+        <div class="flex items-center gap-1.5 bg-slate-900 p-1 rounded-lg border border-slate-800" id="costChartTabs">
+          <button type="button" data-costview="both" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-800 text-slate-100 cursor-pointer">Оба графика</button>
+          <button type="button" data-costview="compare" class="px-2.5 py-1 rounded-md text-xs font-medium text-slate-400 hover:text-slate-200 cursor-pointer">График 3: Бюджеты</button>
+          <button type="button" data-costview="bia" class="px-2.5 py-1 rounded-md text-xs font-medium text-slate-400 hover:text-slate-200 cursor-pointer">График 4: BIA и лимит</button>
+        </div>
+      </div>
+
+      <div class="module-grid">
+        <!-- Левая колонка: Слайдеры затрат -->
+        <div class="sub-panel p-4 flex flex-col justify-between space-y-3">
+          <div class="space-y-3 max-h-[590px] overflow-y-auto pr-1">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Закупочная цена технологии на 1 пациента в год</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <label class="text-xs text-slate-300">Текущая практика</label>
+                  <span id="valPriceOld" class="val-badge">180 тыс.</span>
+                </div>
+                <input type="range" id="inPriceOld" data-color="#64748b" class="vintage-slider" min="20" max="500" step="5" value="180" />
+              </div>
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <label class="text-xs text-amber-300 font-medium">Новая технология</label>
+                  <span id="valPriceNew" class="val-badge">420 тыс.</span>
+                </div>
+                <input type="range" id="inPriceNew" data-color="#f59e0b" class="vintage-slider" min="100" max="900" step="5" value="420" />
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between items-center mb-1">
+                <label class="text-xs text-violet-300 font-medium">Однократные затраты начала новой терапии</label>
+                <span id="valInitiation" class="val-badge">80 тыс.</span>
+              </div>
+              <input type="range" id="inInitiation" data-color="#a855f7" class="vintage-slider" min="0" max="400" step="10" value="80" />
+              <div class="text-[10px] text-slate-500 mt-1">Начальная диагностика, обучение, нагрузочная доза или первичная процедура — только для впервые начавших лечение.</div>
+            </div>
+
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 pt-1">Диагностика и мониторинг (тыс. тг/год)</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <label class="text-xs text-slate-300">Старая схема</label>
+                  <span id="valDiagOld" class="val-badge">45 тыс.</span>
+                </div>
+                <input type="range" id="inDiagOld" data-color="#64748b" class="vintage-slider" min="0" max="200" step="5" value="45" />
+              </div>
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <label class="text-xs text-slate-300">Новая схема</label>
+                  <span id="valDiagNew" class="val-badge">65 тыс.</span>
+                </div>
+                <input type="range" id="inDiagNew" data-color="#38bdf8" class="vintage-slider" min="0" max="200" step="5" value="65" />
+              </div>
+            </div>
+
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 pt-1">Введение препарата / проведение процедуры (тыс. тг/год)</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <label class="text-xs text-slate-300">Старая схема</label>
+                  <span id="valAdminOld" class="val-badge">30 тыс.</span>
+                </div>
+                <input type="range" id="inAdminOld" data-color="#64748b" class="vintage-slider" min="0" max="150" step="5" value="30" />
+              </div>
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <label class="text-xs text-slate-300">Новая схема</label>
+                  <span id="valAdminNew" class="val-badge">40 тыс.</span>
+                </div>
+                <input type="range" id="inAdminNew" data-color="#38bdf8" class="vintage-slider" min="0" max="150" step="5" value="40" />
+              </div>
+            </div>
+
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 pt-1">Лечение нежелательных событий (тыс. тг/год)</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <label class="text-xs text-slate-300">Старая схема</label>
+                  <span id="valAeOld" class="val-badge">35 тыс.</span>
+                </div>
+                <input type="range" id="inAeOld" data-color="#64748b" class="vintage-slider" min="0" max="150" step="5" value="35" />
+              </div>
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <label class="text-xs text-slate-300">Новая схема</label>
+                  <span id="valAeNew" class="val-badge">20 тыс.</span>
+                </div>
+                <input type="range" id="inAeNew" data-color="#38bdf8" class="vintage-slider" min="0" max="150" step="5" value="20" />
+              </div>
+            </div>
+
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 pt-1">Госпитализации (тыс. тг/год)</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <label class="text-xs text-slate-300">Старая схема</label>
+                  <span id="valHospOld" class="val-badge">160 тыс.</span>
+                </div>
+                <input type="range" id="inHospOld" data-color="#64748b" class="vintage-slider" min="0" max="400" step="5" value="160" />
+              </div>
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <label class="text-xs text-slate-300">Новая схема</label>
+                  <span id="valHospNew" class="val-badge">95 тыс.</span>
+                </div>
+                <input type="range" id="inHospNew" data-color="#38bdf8" class="vintage-slider" min="0" max="400" step="5" value="95" />
+              </div>
+            </div>
+
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 pt-1">Последующее наблюдение и экономия (тыс. тг/год)</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <label class="text-[11px] text-slate-300">Набл. старая</label>
+                  <span id="valFolOld" class="val-badge">40</span>
+                </div>
+                <input type="range" id="inFolOld" data-color="#64748b" class="vintage-slider" min="0" max="120" step="5" value="40" />
+              </div>
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <label class="text-xs text-slate-300">Набл. новая</label>
+                  <span id="valFolNew" class="val-badge">35</span>
+                </div>
+                <input type="range" id="inFolNew" data-color="#38bdf8" class="vintage-slider" min="0" max="120" step="5" value="35" />
+              </div>
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <label class="text-[11px] text-emerald-300">Экономия</label>
+                  <span id="valSavings" class="val-badge">45</span>
+                </div>
+                <input type="range" id="inSavings" data-color="#10b981" class="vintage-slider" min="0" max="200" step="5" value="45" />
+              </div>
+            </div>
+
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 pt-2 border-t border-slate-800">Фиксированные и стартовые затраты (млн тг)</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <label class="text-[11px] text-slate-300">Обучение Г1</label>
+                  <span id="valTrain" class="val-badge">120</span>
+                </div>
+                <input type="range" id="inTrain" data-color="#a855f7" class="vintage-slider" min="0" max="500" step="10" value="120" />
+              </div>
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <label class="text-[11px] text-slate-300">ИТ/Обор. Г1</label>
+                  <span id="valInfra" class="val-badge">280</span>
+                </div>
+                <input type="range" id="inInfra" data-color="#a855f7" class="vintage-slider" min="0" max="800" step="10" value="280" />
+              </div>
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <label class="text-[11px] text-slate-300">Опер. Г1–5/г</label>
+                  <span id="valFixedOp" class="val-badge">45</span>
+                </div>
+                <input type="range" id="inFixedOp" data-color="#a855f7" class="vintage-slider" min="0" max="250" step="5" value="45" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Плашка расчёта формулы -->
+          <div class="p-3 rounded-lg bg-slate-950/90 border border-emerald-500/30 text-xs space-y-1">
+            <div class="text-slate-400 font-medium">Формула годового влияния:</div>
+            <div class="font-mono-num text-slate-100">
+              BIA(t) = [Переменные затраты<sub>внедрение,t</sub> − Переменные затраты<sub>текущая практика,t</sub>] + F(t)
+            </div>
+            <div class="text-[11px] text-slate-400 flex justify-between pt-0.5">
+              <span>Старая: <b id="lblCostOldPerPat" class="text-slate-200 font-mono-num">490</b> тыс./пац.</span>
+              <span>Новая (с учётом экономии): <b id="lblCostNewPerPat" class="text-emerald-300 font-mono-num">630</b> тыс./пац.</span>
+            </div>
+            <div class="text-[11px] text-slate-400 pt-0.5">Годовой инкремент поддерживающей терапии: <span id="formulaDeltaFc" class="text-amber-300 font-bold font-mono-num">+140.0 тыс. тг</span>; начало терапии учитывается отдельно.</div>
+          </div>
+        </div>
+
+        <!-- Правая колонка: Визуализации 3 и 4 -->
+        <div class="sub-panel p-3.5 flex flex-col gap-3">
+          <div id="wrapChart3" class="flex flex-col flex-1 min-h-[245px]">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <span class="text-xs font-semibold text-slate-300">График 3 · Текущий бюджет против Бюджета после внедрения (млн тг)</span>
+              <div class="flex items-center gap-3 text-[11px] text-slate-400">
+                <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-slate-500 inline-block"></i>Без внедрения</span>
+                <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></i>После внедрения</span>
+              </div>
+            </div>
+            <div class="canvas-wrap min-h-[215px]">
+              <canvas id="canvasBudgetCompare" class="sim-canvas"></canvas>
+            </div>
+          </div>
+
+          <div id="wrapChart4" class="flex flex-col flex-1 min-h-[245px] pt-2 border-t border-slate-800/80">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <span class="text-xs font-semibold text-slate-300">График 4 · Годовой бюджетный эффект BIA(t) и доступный лимит (млн тг)</span>
+              <div class="flex items-center gap-3 text-[11px] text-slate-400">
+                <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></i>Переменный BIA</span>
+                <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-amber-500 inline-block"></i>Фиксир. F(t)</span>
+                <span class="flex items-center gap-1"><i class="w-3 h-0.5 bg-rose-400 inline-block"></i>Лимит бюджета</span>
+              </div>
+            </div>
+            <div class="canvas-wrap min-h-[215px]">
+              <canvas id="canvasBiaLimit" class="sim-canvas"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- МОДУЛЬ 4 (Блок 5): БЮДЖЕТНОЕ ОГРАНИЧЕНИЕ, ЛИМИТЫ ПО ГОДАМ И НАКОПЛЕННОЕ ВЛИЯНИЕ -->
+    <section class="neon-card p-4 sm:p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-800">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Модуль 4 · Бюджетные потолки и доступность</span>
+          <h2 class="text-base sm:text-lg font-bold text-slate-100">Лимиты дополнительного бюджета, калькулятор доступности и накопленный BIA</h2>
+        </div>
+      </div>
+
+      <div class="module-grid">
+        <!-- Левая колонка: Слайдеры лимитов + Калькулятор управляемой доступности -->
+        <div class="sub-panel p-4 flex flex-col justify-between space-y-3.5">
+          <div class="space-y-2">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Доступный дополнительный бюджет плательщика (млн тг)</div>
+            <div>
+              <div class="flex justify-between items-center mb-0.5">
+                <label class="text-xs text-slate-300">Лимит бюджета Год 1</label>
+                <span id="valLim1" class="val-badge">850 млн тг</span>
+              </div>
+              <input type="range" id="inLim1" data-color="#f43f5e" class="vintage-slider" min="100" max="4000" step="50" value="850" />
+            </div>
+            <div>
+              <div class="flex justify-between items-center mb-0.5">
+                <label class="text-xs text-slate-300">Лимит бюджета Год 2</label>
+                <span id="valLim2" class="val-badge">1 100 млн тг</span>
+              </div>
+              <input type="range" id="inLim2" data-color="#f43f5e" class="vintage-slider" min="100" max="4000" step="50" value="1100" />
+            </div>
+            <div>
+              <div class="flex justify-between items-center mb-0.5">
+                <label class="text-xs text-slate-300">Лимит бюджета Год 3</label>
+                <span id="valLim3" class="val-badge">1 400 млн тг</span>
+              </div>
+              <input type="range" id="inLim3" data-color="#f43f5e" class="vintage-slider" min="100" max="4000" step="50" value="1400" />
+            </div>
+            <div>
+              <div class="flex justify-between items-center mb-0.5">
+                <label class="text-xs text-slate-300">Лимит бюджета Год 4</label>
+                <span id="valLim4" class="val-badge">1 600 млн тг</span>
+              </div>
+              <input type="range" id="inLim4" data-color="#f43f5e" class="vintage-slider" min="100" max="4000" step="50" value="1600" />
+            </div>
+            <div>
+              <div class="flex justify-between items-center mb-0.5">
+                <label class="text-xs text-slate-300">Лимит бюджета Год 5</label>
+                <span id="valLim5" class="val-badge">1 750 млн тг</span>
+              </div>
+              <input type="range" id="inLim5" data-color="#f43f5e" class="vintage-slider" min="100" max="4000" step="50" value="1750" />
+            </div>
+          </div>
+
+          <!-- Карточка-калькулятор управляемой доступности -->
+          <div class="p-3 rounded-lg bg-slate-950/90 border border-slate-700/80 space-y-2 text-xs">
+            <div class="font-bold text-slate-200 flex items-center justify-between">
+              <span>Калькулятор управляемой доступности</span>
+              <span id="calcOverallBadge" class="px-2 py-0.5 rounded text-[11px] bg-rose-500/20 text-rose-300 border border-rose-500/30">Требуется управление</span>
+            </div>
+
+            <!-- Статус по годам Да/Нет -->
+            <div class="grid grid-cols-5 gap-1 pt-1" id="yearPassGrid">
+              <!-- Заполняется из JS -->
+            </div>
+
+            <div class="grid grid-cols-2 gap-x-3 gap-y-1.5 pt-1 border-t border-slate-800/90 text-[11px]">
+              <div class="text-slate-400">Суммарный дефицит (5 лет):</div>
+              <div id="calcCumDeficit" class="font-mono-num font-semibold text-right text-rose-400">0 млн тг</div>
+
+              <div class="text-slate-400">Пиковый годовой дефицит:</div>
+              <div id="calcPeakDeficit" class="font-mono-num font-semibold text-right text-rose-400">0 млн тг</div>
+
+              <div class="text-slate-400">Первый год превышения:</div>
+              <div id="calcFirstYear" class="font-mono-num font-semibold text-right text-amber-300">Год 2</div>
+
+              <div class="text-slate-400">Макс. охват в ограничивающем году:</div>
+              <div id="calcMaxUptake" class="font-mono-num font-semibold text-right text-emerald-300">0.0%</div>
+
+              <div class="text-slate-400">Макс. допустимая цена / скидка:</div>
+              <div id="calcMaxPriceDisc" class="font-mono-num font-semibold text-right text-amber-300">0 тыс. (-0%)</div>
+            </div>
+
+            <div class="pt-1.5 border-t border-slate-800/90">
+              <div class="text-[11px] text-slate-400 mb-0.5">Рекомендуемый график поэтапного внедрения (%):</div>
+              <div id="calcPhasedSchedule" class="font-mono-num text-xs font-semibold text-emerald-400">
+                Г1: 12% · Г2: 18% · Г3: 24% · Г4: 28% · Г5: 31%
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Правая колонка: Визуализация 5 -->
+        <div class="sub-panel p-3.5 flex flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-semibold text-slate-300">Визуализация 5 · Накопленный бюджетный эффект против Накопленного лимита (5 лет)</span>
+            <div class="flex items-center gap-3 text-[11px] text-slate-400">
+              <span class="flex items-center gap-1"><i class="w-3 h-0.5 bg-emerald-400 inline-block"></i>Накопленный лимит</span>
+              <span class="flex items-center gap-1"><i class="w-3 h-0.5 bg-rose-400 inline-block"></i>Накопленный BIA</span>
+            </div>
+          </div>
+          <div class="canvas-wrap min-h-[370px]">
+            <canvas id="canvasCumulative" class="sim-canvas"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- МОДУЛЬ 5 (Блок 6): СРАВНЕНИЕ ЧЕТЫРЁХ УПРАВЛЕНЧЕСКИХ СЦЕНАРИЕВ -->
+    <section class="neon-card p-4 sm:p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-800">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Модуль 5 · Механизмы управляемого входа</span>
+          <h2 class="text-base sm:text-lg font-bold text-slate-100">Сравнение четырёх управленческих сценариев финансирования</h2>
+        </div>
+        <span class="text-xs text-slate-400">Нажмите «Применить» в строке, чтобы переключить модель в выбранный режим</span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="border-b border-slate-800 text-[11px] uppercase tracking-wider text-slate-400">
+              <th class="py-2.5 px-3">Сценарий</th>
+              <th class="py-2.5 px-3 text-right">Новые пациенты (5 лет)</th>
+              <th class="py-2.5 px-3 text-right">Пиковый BIA (млн тг)</th>
+              <th class="py-2.5 px-3 text-right">Суммарный BIA (млн тг)</th>
+              <th class="py-2.5 px-3 text-right">Кассовый разрыв (млн тг)</th>
+              <th class="py-2.5 px-3 text-right">Требуемая скидка / Охват</th>
+              <th class="py-2.5 px-3 text-center">Статус решения</th>
+              <th class="py-2.5 px-3 text-right">Действие</th>
+            </tr>
+          </thead>
+          <tbody id="scenariosTableBody" class="divide-y divide-slate-800/70">
+            <!-- Заполняется динамически из JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- МОДУЛЬ 6 (Визуализации 6 и 7): МАТРИЦА «ЦЕННОСТЬ — ДОСТУПНОСТЬ» И КАРТА СЦЕНАРИЕВ «ЦЕНА × ОХВАТ» -->
+    <section class="neon-card p-4 sm:p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-800">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Модуль 6 · Стратегическое позиционирование</span>
+          <h2 class="text-base sm:text-lg font-bold text-slate-100">Матрица «Ценность — Доступность» и карта сценариев «Цена × Охват»</h2>
+        </div>
+      </div>
+
+      <div class="module-grid">
+        <!-- Левая колонка: Слайдеры -->
+        <div class="sub-panel p-4 flex flex-col justify-between space-y-3.5">
+          <div class="space-y-3">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Параметры клинико-экономической ценности</div>
+            <div>
+              <div class="flex justify-between items-center mb-1">
+                <label class="text-xs font-medium text-slate-300">Прирост эффективности на пациента</label>
+                <span id="valDeltaE" class="val-badge">0.14 QALY</span>
+              </div>
+              <input type="range" id="inDeltaE" data-color="#10b981" class="vintage-slider" min="0.02" max="0.60" step="0.01" value="0.14" />
+            </div>
+
+            <div>
+              <div class="flex justify-between items-center mb-1">
+                <label class="text-xs font-medium text-slate-300">Порог готовности платить</label>
+                <span id="valWtp" class="val-badge">4.0 млн тг/QALY</span>
+              </div>
+              <input type="range" id="inWtp" data-color="#3b82f6" class="vintage-slider" min="1.0" max="10.0" step="0.2" value="4.0" />
+            </div>
+
+            <div>
+              <div class="flex justify-between items-center mb-1">
+                <label class="text-xs font-medium text-slate-300">Экономическая ΔC из CEA/CUA</label>
+                <span id="valDeltaCAdj" class="val-badge">140 тыс. тг</span>
+              </div>
+              <input type="range" id="inDeltaCAdj" data-color="#f59e0b" class="vintage-slider" min="-500" max="1200" step="10" value="140" />
+              <div class="text-[11px] text-slate-400 mt-1 flex justify-between">
+                <span>Независима от кассовой ΔFC модели BIA:</span>
+                <span id="lblTotalDeltaC" class="font-mono-num text-slate-200 font-semibold">140 тыс. тг</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between items-center mb-1">
+                <label class="text-xs font-medium text-slate-300">Множитель эффекта приоритетной подгруппы</label>
+                <span id="valSubgroupEffect" class="val-badge">1.50×</span>
+              </div>
+              <input type="range" id="inSubgroupEffect" data-color="#8b5cf6" class="vintage-slider" min="1.0" max="3.0" step="0.1" value="1.5" />
+              <div class="text-[10px] text-slate-500 mt-1">Используется только в режиме приоритетной подгруппы и отражает более высокую абсолютную клиническую пользу.</div>
+            </div>
+
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 pt-2 border-t border-slate-800">Диапазоны тепловой карты «Цена × Охват»</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <label class="text-xs text-slate-300">Мин. цена (тыс.)</label>
+                  <span id="valMapPMin" class="val-badge">100</span>
+                </div>
+                <input type="range" id="inMapPMin" data-color="#f59e0b" class="vintage-slider" min="50" max="300" step="25" value="100" />
+              </div>
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <label class="text-xs text-slate-300">Макс. цена (тыс.)</label>
+                  <span id="valMapPMax" class="val-badge">800</span>
+                </div>
+                <input type="range" id="inMapPMax" data-color="#f59e0b" class="vintage-slider" min="400" max="1200" step="50" value="800" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <label class="text-xs text-slate-300">Мин. охват (%)</label>
+                  <span id="valMapUMin" class="val-badge">5%</span>
+                </div>
+                <input type="range" id="inMapUMin" data-color="#14b8a6" class="vintage-slider" min="5" max="40" step="5" value="5" />
+              </div>
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <label class="text-xs text-slate-300">Макс. охват (%)</label>
+                  <span id="valMapUMax" class="val-badge">100%</span>
+                </div>
+                <input type="range" id="inMapUMax" data-color="#14b8a6" class="vintage-slider" min="50" max="100" step="5" value="100" />
+              </div>
+            </div>
+          </div>
+
+          <div id="quadrantVerdictBox" class="p-3 rounded-lg bg-slate-950/90 border border-amber-500/35 text-xs space-y-1">
+            <div class="font-bold text-amber-300">Вердикт матрицы: Переговоры о цене / этапность</div>
+            <div class="text-slate-300">Технология экономически эффективна (INMB &gt; 0), но превышает годовой лимит бюджета.</div>
+          </div>
+        </div>
+
+        <!-- Правая колонка: Две визуализации рядом + Пояснение к карте Цена x Охват -->
+        <div class="sub-panel p-3.5 flex flex-col gap-3.5">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            <!-- Визуализация 6 -->
+            <div class="flex flex-col">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-xs font-semibold text-slate-300">Визуализация 6 · Матрица 2×2</span>
+              </div>
+              <div class="canvas-wrap min-h-[300px]">
+                <canvas id="canvasMatrix" class="sim-canvas"></canvas>
+              </div>
+            </div>
+
+            <!-- Визуализация 7 -->
+            <div class="flex flex-col">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-xs font-semibold text-slate-300">Визуализация 7 · Карта «Цена × Охват»</span>
+                <span class="text-[11px] text-emerald-400 font-medium">Кликните по ячейке!</span>
+              </div>
+              <div class="canvas-wrap min-h-[300px]">
+                <canvas id="canvasHeatmap" class="sim-canvas cursor-pointer"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Пояснительная карточка: Как читать и использовать карту «Цена × Охват» -->
+          <div class="p-3.5 rounded-xl bg-slate-950/90 border border-slate-700/80 text-xs space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-bold text-slate-100 text-[13px] flex items-center gap-1.5">
+                <span class="inline-block w-2 h-2 rounded-full bg-teal-400"></span>
+                Как читать и использовать карту «Цена × Охват»
+              </span>
+              <span id="heatmapHoverStatus" class="font-mono-num text-[11px] text-amber-300 bg-amber-500/10 border border-amber-500/30 px-2 py-0.5 rounded">
+                Наведите или нажмите на любую точку карты для расчёта
+              </span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-[11.5px] leading-relaxed text-slate-300">
+              <div class="p-2 rounded-lg bg-slate-900/80 border border-slate-800">
+                <div class="font-semibold text-slate-100 mb-0.5">1. Что показывают оси</div>
+                По горизонтали — <b>цена курса</b> (тыс. тг/год), по вертикали — <b>целевой охват</b> пациентов (%). Каждая точка — это отдельный сценарий бюджета.
+              </div>
+              <div class="p-2 rounded-lg bg-slate-900/80 border border-slate-800">
+                <div class="font-semibold text-emerald-300 mb-0.5">2. Цветовые зоны</div>
+                <span class="text-emerald-400 font-semibold">Зелёная</span> — бюджет в рамках лимита; <span class="text-amber-300 font-semibold">жёлтая</span> — граница баланса; <span class="text-rose-400 font-semibold">красная</span> — кассовый разрыв.
+              </div>
+              <div class="p-2 rounded-lg bg-slate-900/80 border border-slate-800">
+                <div class="font-semibold text-sky-300 mb-0.5">3. Маркеры сценариев</div>
+                Точка <b>«База»</b> показывает ваше текущее положение, а <b>«Скидка»</b> и <b>«Этапность»</b> — куда сместится модель при переговорах.
+              </div>
+              <div class="p-2 rounded-lg bg-slate-900/80 border border-slate-800">
+                <div class="font-semibold text-amber-300 mb-0.5">4. Как работать на практике</div>
+                <b>Кликните прямо по карте</b> в зелёной зоне — ползунки цены и охвата сами перестроятся на выбранную безопасную комбинацию!
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- МОДУЛЬ 7: АНАЛИЗ НЕОПРЕДЕЛЁННОСТИ (МИНИ-ТОРНАДО) -->
+    <section class="neon-card p-4 sm:p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-800">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Модуль 7 · Однофакторная чувствительность</span>
+          <h2 class="text-base sm:text-lg font-bold text-slate-100">Анализ неопределённости влияния на пиковый годовой бюджет (Диаграмма Торнадо)</h2>
+        </div>
+      </div>
+
+      <div class="module-grid">
+        <!-- Левая колонка: 4 винтажных слайдера -->
+        <div class="sub-panel p-4 flex flex-col justify-between space-y-3.5">
+          <div class="space-y-3.5">
+            <div>
+              <div class="flex justify-between items-center mb-1">
+                <label class="text-xs font-medium text-slate-300">Вариация численности пациентов</label>
+                <span id="valSensPop" class="val-badge">±20%</span>
+              </div>
+              <input type="range" id="inSensPop" data-color="#3b82f6" class="vintage-slider" min="5" max="50" step="1" value="20" />
+            </div>
+
+            <div>
+              <div class="flex justify-between items-center mb-1">
+                <label class="text-xs font-medium text-slate-300">Вариация уровня охвата (uptake)</label>
+                <span id="valSensUptake" class="val-badge">±25%</span>
+              </div>
+              <input type="range" id="inSensUptake" data-color="#14b8a6" class="vintage-slider" min="5" max="50" step="1" value="25" />
+            </div>
+
+            <div>
+              <div class="flex justify-between items-center mb-1">
+                <label class="text-xs font-medium text-slate-300">Вариация закупочной цены технологии</label>
+                <span id="valSensPrice" class="val-badge">±20%</span>
+              </div>
+              <input type="range" id="inSensPrice" data-color="#f59e0b" class="vintage-slider" min="5" max="50" step="1" value="20" />
+            </div>
+
+            <div>
+              <div class="flex justify-between items-center mb-1">
+                <label class="text-xs font-medium text-slate-300">Вариация стартовых фиксированных расходов</label>
+                <span id="valSensFixed" class="val-badge">±30%</span>
+              </div>
+              <input type="range" id="inSensFixed" data-color="#a855f7" class="vintage-slider" min="5" max="60" step="1" value="30" />
+            </div>
+          </div>
+
+          <div class="p-3 rounded-lg bg-slate-900/90 border border-slate-800 text-xs text-slate-300 space-y-1">
+            <div class="font-semibold text-slate-200">Интерпретация диаграммы Торнадо:</div>
+            <p class="text-[11px] text-slate-400 leading-relaxed">
+              Полосы показывают диапазон изменения пиковой годовой нагрузки на бюджет (млн тг) при отклонении каждого параметра вниз (бирюзовый) и вверх (коралловый) относительно базового сценария.
+            </p>
+          </div>
+        </div>
+
+        <!-- Правая колонка: Диаграмма Торнадо -->
+        <div class="sub-panel p-3.5 flex flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-semibold text-slate-300">Визуализация 8 · Диаграмма Торнадо (пиковый годовой BIA, млн тг)</span>
+            <div class="flex items-center gap-3 text-[11px] text-slate-400">
+              <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></i>Нижняя граница (-%)</span>
+              <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-rose-500 inline-block"></i>Верхняя граница (+%)</span>
+              <span class="flex items-center gap-1"><i class="w-3 h-0.5 bg-amber-400 inline-block"></i>Лимит пикового года</span>
+            </div>
+          </div>
+          <div class="canvas-wrap min-h-[290px]">
+            <canvas id="canvasTornado" class="sim-canvas"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================================
+         1. СОСТОЯНИЕ СИМУЛЯТОРА И БАЗОВЫЕ ЗНАЧЕНИЯ
+         ========================================================================= */
+      const DEFAULTS = {
+        regime: 'full', // 'full' | 'phased' | 'discount' | 'subgroup'
+        // Блок 1: Эпидемиология
+        popMln: 20.0,
+        prevPct: 1.5,
+        diagPct: 60,
+        eligPct: 45,
+        baseUptake0: 5,
+        targetUptake5: 75,
+        // Блоки 2 и 4: Динамика и uptake
+        incidencePct: 8,
+        discontPct: 10,
+        exitPct: 3,
+        capacityK: 45,
+        uptake: [20, 40, 60, 70, 75],
+        // Блок 3: Затраты (тыс. тг и млн тг)
+        priceOld: 180,
+        priceNew: 420,
+        initiationK: 80,
+        diagOld: 45,
+        diagNew: 65,
+        adminOld: 30,
+        adminNew: 40,
+        aeOld: 35,
+        aeNew: 20,
+        hospOld: 160,
+        hospNew: 95,
+        folOld: 40,
+        folNew: 35,
+        savings: 45,
+        trainMln: 120,
+        infraMln: 280,
+        fixedOpMln: 45,
+        // Блок 5: Лимиты бюджета по годам (млн тг)
+        limits: [850, 1100, 1400, 1600, 1750],
+        // Блок 6 / Матрица и карта
+        deltaE: 0.14,
+        wtpMln: 4.0,
+        econDeltaCK: 140,
+        subgroupEffectMult: 1.5,
+        mapPMin: 100,
+        mapPMax: 800,
+        mapUMin: 5,
+        mapUMax: 100,
+        // Блок 7: Торнадо
+        sensPop: 20,
+        sensUptake: 25,
+        sensPrice: 20,
+        sensFixed: 30
+      };
+
+      let state = JSON.parse(JSON.stringify(DEFAULTS));
+      let costChartView = 'both';
+      let pulsePhase = 0;
+
+      // Кэш координат перетаскиваемых точек на графике Uptake
+      let uptakeControlPoints = [];
+      let draggingPointIdx = -1;
+
+      // Кэш геометрии и наведения для интерактивной тепловой карты «Цена × Охват»
+      let heatmapBounds = null;
+      let heatmapHover = null;
+
+      /* =========================================================================
+         2. ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ ФОРМАТИРОВАНИЯ
+         ========================================================================= */
+      function fmtInt(n) {
+        return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      }
+
+      function fmtDec(n, d = 1) {
+        const fixed = Number(n).toFixed(d);
+        const parts = fixed.split('.');
+        parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+        return parts.join('.');
+      }
+
+      /* =========================================================================
+         3. ЯДРО МАТЕМАТИЧЕСКОГО МОДЕЛИРОВАНИЯ BIA И УПРАВЛЯЕМЫХ СТРАТЕГИЙ
+         ========================================================================= */
+      function computeCohort(s, popMult = 1.0, subgroupMult = 1.0) {
+        const totalPop = s.popMln * 1e6 * popMult;
+        const prevalent = totalPop * (s.prevPct / 100);
+        const diagnosed = prevalent * (s.diagPct / 100);
+        const eligible0 = diagnosed * (s.eligPct / 100) * subgroupMult;
+
+        // Инцидентные пациенты и клиническое выбытие формируют eligible pool.
+        // Прекращение терапии сюда не входит: оно отдельно определяет persistence лечения.
+        const pool = [eligible0];
+        let curr = eligible0;
+        const incidentPerYear = eligible0 * (s.incidencePct / 100);
+        for (let t = 1; t < 5; t++) {
+          const exits = curr * (s.exitPct / 100);
+          curr = curr + incidentPerYear - exits;
+          pool.push(Math.max(0, curr));
+        }
+
+        return {
+          totalPop,
+          prevalent,
+          diagnosed,
+          eligible0,
+          incidentPerYear,
+          pool
+        };
+      }
+
+      function computeUnitCosts(s, customPriceNew = null) {
+        const pNew = customPriceNew !== null ? customPriceNew : s.priceNew;
+        const costOldK = s.priceOld + s.diagOld + s.adminOld + s.aeOld + s.hospOld + s.folOld;
+        const costNewGrossK = pNew + s.diagNew + s.adminNew + s.aeNew + s.hospNew + s.folNew;
+        const costNewNetK = costNewGrossK - s.savings;
+        const deltaFcK = costNewNetK - costOldK; // тыс. тг на 1 пациента в год
+        return {
+          costOldK,
+          costNewNetK,
+          deltaFcK,
+          initiationK: s.initiationK
+        };
+      }
+
+      function simulateScenario(s, options = {}) {
+        const regime = options.regime || s.regime;
+        const popMult = options.popMult ?? 1.0;
+        const uptakeMult = options.uptakeMult ?? 1.0;
+        const fixedMult = options.fixedMult ?? 1.0;
+        const overridePriceNew = options.overridePriceNew !== undefined ? options.overridePriceNew : null;
+        const targetOverride = options.uptakeTargetOverride ?? null;
+        const skipManagement = options.skipManagement === true;
+
+        const subgroupMult = regime === 'subgroup' ? 0.40 : 1.0;
+        const cohort = computeCohort(s, popMult, subgroupMult);
+
+        // Фиксированные затраты F(t) по годам (млн тг)
+        const fixedMln = [
+          (s.trainMln + s.infraMln + s.fixedOpMln) * fixedMult,
+          s.fixedOpMln * fixedMult,
+          s.fixedOpMln * fixedMult,
+          s.fixedOpMln * fixedMult,
+          s.fixedOpMln * fixedMult
+        ];
+
+        // Пользовательская траектория внедрения. Для карты цена × охват строится
+        // согласованная траектория от текущего охвата до выбранного значения Года 5.
+        let rawUptakePct;
+        if (targetOverride !== null) {
+          const weights = [0.22, 0.50, 0.78, 0.93, 1.0];
+          rawUptakePct = weights.map(w => s.baseUptake0 + (targetOverride - s.baseUptake0) * w);
+        } else {
+          rawUptakePct = s.uptake.slice();
+        }
+        rawUptakePct = rawUptakePct.map(u => Math.min(100, Math.max(0, u * uptakeMult)));
+
+        const maxCapPats = s.capacityK * 1000;
+        const retentionRate = Math.max(0, 1 - s.discontPct / 100);
+
+        function runAtPrice(priceK, runMode = 'full') {
+          const unit = computeUnitCosts(s, priceK);
+          const years = [];
+          let prevTreated = cohort.eligible0 * (s.baseUptake0 / 100);
+          let prevCurrentTreated = prevTreated;
+          let cumBia = 0;
+          let cumLimit = 0;
+          let totalTreated5Y = 0;
+          let totalNewInitiations = 0;
+          let peakBia = -Infinity;
+          let peakYear = 1;
+          let peakDeficit = 0;
+          let totalDeficit = 0;
+          let firstBreachYear = null;
+          let bindingRelGap = -Infinity;
+          let bindingYear = 1;
+
+          function calculateYear(t, plannedPct, previousTreated, previousCurrent) {
+            const nPool = cohort.pool[t];
+            const desiredNewTech = nPool * (plannedPct / 100);
+            const treatedNewTech = Math.min(desiredNewTech, maxCapPats);
+            const achievedUptake = nPool > 0 ? treatedNewTech / nPool : 0;
+            const waitingListPats = Math.max(0, desiredNewTech - treatedNewTech);
+            const continuingPats = Math.min(treatedNewTech, previousTreated * retentionRate);
+            const newlyInitiatedPats = Math.max(0, treatedNewTech - continuingPats);
+
+            // Контрфактический текущий сценарий: базовая доля новой технологии
+            // сохраняется во все годы, а не исчезает после Года 0.
+            const currentDemand = nPool * (s.baseUptake0 / 100);
+            const currentNewTechPats = Math.min(currentDemand, maxCapPats);
+            const currentContinuing = Math.min(currentNewTechPats, previousCurrent * retentionRate);
+            const currentNewStarts = Math.max(0, currentNewTechPats - currentContinuing);
+
+            const oldTechPats = Math.max(0, nPool - treatedNewTech);
+            const currentOldTechPats = Math.max(0, nPool - currentNewTechPats);
+            const budgetCurrentMln = (
+              currentOldTechPats * unit.costOldK +
+              currentNewTechPats * unit.costNewNetK +
+              currentNewStarts * unit.initiationK
+            ) / 1000;
+            const budgetImplementationMln = (
+              oldTechPats * unit.costOldK +
+              treatedNewTech * unit.costNewNetK +
+              newlyInitiatedPats * unit.initiationK
+            ) / 1000 + fixedMln[t];
+            const biaMln = budgetImplementationMln - budgetCurrentMln;
+            const varBiaMln = biaMln - fixedMln[t];
+            const limitMln = s.limits[t];
+            const deficitMln = Math.max(0, biaMln - limitMln);
+
+            return {
+              year: t + 1, nPool, plannedUptakePct: plannedPct,
+              uptake: achievedUptake, desiredNewTech, treatedNewTech, waitingListPats,
+              continuingPats, newlyInitiatedPats, oldTechPats,
+              currentNewTechPats, currentNewStarts,
+              budgetOldMln: budgetCurrentMln, budgetNewMln: budgetImplementationMln,
+              varBiaMln, fixedMln: fixedMln[t], biaMln, limitMln, deficitMln,
+              withinLimit: deficitMln <= 0.01,
+              capacityExceeded: waitingListPats > 0.01,
+              capacityPctOfPool: nPool > 0 ? Math.min(100, (maxCapPats / nPool) * 100) : 100
+            };
+          }
+
+          for (let t = 0; t < 5; t++) {
+            let plannedPct = rawUptakePct[t];
+            if (runMode === 'phased') {
+              const floorPct = Math.min(plannedPct, s.baseUptake0);
+              let low = floorPct;
+              let high = plannedPct;
+              const atHigh = calculateYear(t, high, prevTreated, prevCurrentTreated);
+              if (atHigh.biaMln > s.limits[t]) {
+                for (let i = 0; i < 36; i++) {
+                  const mid = (low + high) / 2;
+                  const test = calculateYear(t, mid, prevTreated, prevCurrentTreated);
+                  if (test.biaMln <= s.limits[t]) low = mid;
+                  else high = mid;
+                }
+                plannedPct = low;
+              }
+            }
+
+            const yr = calculateYear(t, plannedPct, prevTreated, prevCurrentTreated);
+            prevTreated = yr.treatedNewTech;
+            prevCurrentTreated = yr.currentNewTechPats;
+            cumBia += yr.biaMln;
+            cumLimit += yr.limitMln;
+            totalTreated5Y += yr.treatedNewTech;
+            totalNewInitiations += yr.newlyInitiatedPats;
+            yr.cumBiaMln = cumBia;
+            yr.cumLimitMln = cumLimit;
+
+            if (yr.biaMln > peakBia) { peakBia = yr.biaMln; peakYear = t + 1; }
+            if (yr.deficitMln > peakDeficit) peakDeficit = yr.deficitMln;
+            totalDeficit += yr.deficitMln;
+            if (yr.deficitMln > 0.01 && firstBreachYear === null) firstBreachYear = t + 1;
+            const relGap = yr.limitMln > 0 ? (yr.biaMln - yr.limitMln) / yr.limitMln : 0;
+            if (relGap > bindingRelGap) { bindingRelGap = relGap; bindingYear = t + 1; }
+            years.push(yr);
+          }
+
+          return { unit, years, totalBia5Y: cumBia, totalLimit5Y: cumLimit,
+            totalTreated5Y, totalNewInitiations, peakBia, peakYear, peakDeficit,
+            totalDeficit, firstBreachYear, bindingRelGap, bindingYear };
+        }
+
+        function findAffordablePrice(maxSearchPrice, runMode = 'full') {
+          const zeroResult = runAtPrice(0, runMode);
+          if (zeroResult.peakDeficit > 0.01) return { price: 0, solvable: false };
+          let low = 0;
+          let high = maxSearchPrice;
+          if (runAtPrice(high, runMode).peakDeficit <= 0.01) return { price: high, solvable: true };
+          for (let i = 0; i < 42; i++) {
+            const mid = (low + high) / 2;
+            if (runAtPrice(mid, runMode).peakDeficit <= 0.01) low = mid;
+            else high = mid;
+          }
+          return { price: low, solvable: true };
+        }
+
+        let effectivePriceNew = overridePriceNew !== null ? overridePriceNew : s.priceNew;
+        if (regime === 'discount' && overridePriceNew === null) {
+          effectivePriceNew = findAffordablePrice(s.priceNew, 'full').price;
+        }
+        const finalRunMode = regime === 'phased' ? 'phased' : 'full';
+        const finalRun = runAtPrice(effectivePriceNew, finalRunMode);
+        const unit = finalRun.unit;
+
+        let maxAllowedPriceK = s.priceNew;
+        let priceCanSolve = true;
+        let phasedSchedulePct = finalRun.years.map(y => Math.round(y.uptake * 100));
+        if (!skipManagement) {
+          const priceResult = findAffordablePrice(3000, 'full');
+          maxAllowedPriceK = priceResult.price;
+          priceCanSolve = priceResult.solvable;
+          phasedSchedulePct = runAtPrice(s.priceNew, 'phased').years.map(y => Math.round(y.uptake * 100));
+        }
+        const reqDiscountPct = s.priceNew > 0
+          ? Math.max(0, ((s.priceNew - Math.min(s.priceNew, maxAllowedPriceK)) / s.priceNew) * 100)
+          : 0;
+        const bindingIdx = Math.max(0, finalRun.bindingYear - 1);
+        const maxUptakeAtPeakPct = phasedSchedulePct[bindingIdx] ?? 0;
+
+        // Экономическая ценность (ICER и INMB)
+        // Экономическая ΔC вводится независимо от финансовой ΔFC модели BIA.
+        const econDeltaCK = s.econDeltaCK;
+        const effectiveDeltaE = s.deltaE * (regime === 'subgroup' ? s.subgroupEffectMult : 1);
+        const econDeltaCMln = econDeltaCK / 1000;
+        const icerMln = effectiveDeltaE > 0 ? econDeltaCMln / effectiveDeltaE : 0;
+        const inmbK = (effectiveDeltaE * s.wtpMln * 1000) - econDeltaCK;
+
+        return {
+          regime,
+          cohort,
+          unit,
+          effectivePriceNew,
+          years: finalRun.years,
+          totalBia5Y: finalRun.totalBia5Y,
+          totalLimit5Y: finalRun.totalLimit5Y,
+          totalTreated5Y: finalRun.totalTreated5Y,
+          totalNewInitiations: finalRun.totalNewInitiations,
+          peakBia: finalRun.peakBia,
+          peakYear: finalRun.peakYear,
+          peakDeficit: finalRun.peakDeficit,
+          totalDeficit: finalRun.totalDeficit,
+          firstBreachYear: finalRun.firstBreachYear,
+          bindingRelGap: finalRun.bindingRelGap,
+          bindingYear: finalRun.bindingYear,
+          maxAllowedPriceK,
+          priceCanSolve,
+          reqDiscountPct,
+          maxUptakeAtPeakPct,
+          phasedSchedulePct,
+          econDeltaCK,
+          effectiveDeltaE,
+          icerMln,
+          inmbK
+        };
+      }
+
+      /* =========================================================================
+         4. ОБНОВЛЕНИЕ DOM-ЭЛЕМЕНТОВ И ТАБЛИЦЫ СЦЕНАРИЕВ
+         ========================================================================= */
+      function updateUI() {
+        const res = simulateScenario(state);
+
+        // Обновление бейджей значений слайдеров
+        document.getElementById('valPop').textContent = `${fmtDec(state.popMln, 1)} млн чел.`;
+        document.getElementById('valPrev').textContent = `${fmtDec(state.prevPct, 1)}%`;
+        document.getElementById('valDiag').textContent = `${state.diagPct}%`;
+        document.getElementById('valElig').textContent = `${state.eligPct}%`;
+        document.getElementById('valBaseUptake').textContent = `${state.baseUptake0}%`;
+        document.getElementById('valTargetUptake').textContent = `${state.targetUptake5}%`;
+
+        const eligShareOfSick = (state.diagPct / 100) * (state.eligPct / 100) * 100;
+        document.getElementById('funnelRatioBadge').innerHTML =
+          `Реальная бюджетная когорта: <span class="font-mono-num font-bold text-emerald-400">${fmtDec(eligShareOfSick, 1)}%</span> от больных`;
+        document.getElementById('lblEligibleCount').textContent = `${fmtInt(res.cohort.eligible0)} чел.`;
+
+        document.getElementById('valIncidence').textContent = `${state.incidencePct}%`;
+        document.getElementById('valExit').textContent = `${state.exitPct}%`;
+        document.getElementById('valDiscont').textContent = `${state.discontPct}%`;
+        document.getElementById('valCapacity').textContent = `${state.capacityK} тыс. чел.`;
+
+        for (let i = 0; i < 5; i++) {
+          const effPct = Math.round(res.years[i].uptake * 100);
+          const rawPct = state.uptake[i];
+          const lbl = effPct < rawPct
+            ? `${effPct}% (план ${rawPct}%)`
+            : `${rawPct}%`;
+          document.getElementById(`valU${i + 1}`).textContent = lbl;
+        }
+
+        // Проверка пропускной способности
+        const capBreachYears = res.years.filter(y => y.capacityExceeded).map(y => `Год ${y.year}`);
+        const capBox = document.getElementById('capacityAlertBox');
+        if (capBreachYears.length > 0) {
+          const waitingTotal = res.years.reduce((sum, y) => sum + y.waitingListPats, 0);
+          capBox.className = 'p-2.5 rounded-lg bg-rose-950/60 border border-rose-500/40 text-xs text-rose-200';
+          capBox.textContent = `Мощность ${state.capacityK} тыс. пациентов в год ограничивает фактический охват в периоды: ${capBreachYears.join(', ')}. Сверх мощности остаются в очереди и не включаются в затраты текущего года: всего ${fmtInt(waitingTotal)} пациент-случаев за горизонт.`;
+        } else {
+          capBox.className = 'p-2.5 rounded-lg bg-emerald-950/40 border border-emerald-500/30 text-xs text-emerald-200';
+          capBox.textContent = `Мощность системы (${state.capacityK} тыс. пац./год) достаточна для обслуживания потока во все 5 лет.`;
+        }
+
+        // Затраты
+        const dispPriceNew = state.regime === 'discount'
+          ? `${fmtInt(res.effectivePriceNew)} тыс. (база ${state.priceNew})`
+          : `${state.priceNew} тыс.`;
+        document.getElementById('valPriceOld').textContent = `${state.priceOld} тыс.`;
+        document.getElementById('valPriceNew').textContent = dispPriceNew;
+        document.getElementById('valDiagOld').textContent = `${state.diagOld} тыс.`;
+        document.getElementById('valDiagNew').textContent = `${state.diagNew} тыс.`;
+        document.getElementById('valAdminOld').textContent = `${state.adminOld} тыс.`;
+        document.getElementById('valAdminNew').textContent = `${state.adminNew} тыс.`;
+        document.getElementById('valAeOld').textContent = `${state.aeOld} тыс.`;
+        document.getElementById('valAeNew').textContent = `${state.aeNew} тыс.`;
+        document.getElementById('valHospOld').textContent = `${state.hospOld} тыс.`;
+        document.getElementById('valHospNew').textContent = `${state.hospNew} тыс.`;
+        document.getElementById('valFolOld').textContent = `${state.folOld}`;
+        document.getElementById('valFolNew').textContent = `${state.folNew}`;
+        document.getElementById('valSavings').textContent = `${state.savings}`;
+        document.getElementById('valTrain').textContent = `${state.trainMln}`;
+        document.getElementById('valInfra').textContent = `${state.infraMln}`;
+        document.getElementById('valFixedOp').textContent = `${state.fixedOpMln}`;
+        document.getElementById('valInitiation').textContent = `${state.initiationK} тыс.`;
+
+        const signFc = res.unit.deltaFcK >= 0 ? '+' : '';
+        document.getElementById('formulaDeltaFc').textContent = `${signFc}${fmtDec(res.unit.deltaFcK, 1)} тыс. тг`;
+        document.getElementById('lblCostOldPerPat').textContent = fmtInt(res.unit.costOldK);
+        document.getElementById('lblCostNewPerPat').textContent = fmtInt(res.unit.costNewNetK);
+
+        // Лимиты
+        for (let i = 0; i < 5; i++) {
+          document.getElementById(`valLim${i + 1}`).textContent = `${fmtInt(state.limits[i])} млн тг`;
+        }
+
+        // Калькулятор доступности
+        const passGrid = document.getElementById('yearPassGrid');
+        passGrid.innerHTML = res.years.map(y => {
+          const ok = y.withinLimit;
+          return `
+            <div class="rounded-md px-1.5 py-1 text-center border ${ok
+              ? 'bg-emerald-500/15 border-emerald-500/35 text-emerald-300'
+              : 'bg-rose-500/15 border-rose-500/35 text-rose-300'}">
+              <div class="text-[10px] text-slate-400">Год ${y.year}</div>
+              <div class="font-bold text-[11px]">${ok ? 'Да' : 'Нет'}</div>
+            </div>
+          `;
+        }).join('');
+
+        const overallBadge = document.getElementById('calcOverallBadge');
+        if (res.peakDeficit <= 0.01) {
+          overallBadge.className = 'px-2 py-0.5 rounded text-[11px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/35';
+          overallBadge.textContent = 'Бюджет соблюдён';
+        } else {
+          overallBadge.className = 'px-2 py-0.5 rounded text-[11px] bg-rose-500/20 text-rose-300 border border-rose-500/35';
+          overallBadge.textContent = 'Кассовый разрыв';
+        }
+
+        document.getElementById('calcCumDeficit').textContent = `${fmtInt(res.totalDeficit)} млн тг`;
+        document.getElementById('calcPeakDeficit').textContent = `${fmtInt(res.peakDeficit)} млн тг`;
+        document.getElementById('calcFirstYear').textContent = res.firstBreachYear ? `Год ${res.firstBreachYear}` : 'Нет превышения';
+        document.getElementById('calcMaxUptake').textContent = `${fmtDec(res.maxUptakeAtPeakPct, 1)}%`;
+        document.getElementById('calcMaxPriceDisc').textContent = res.priceCanSolve
+          ? `${fmtInt(res.maxAllowedPriceK)} тыс. (-${fmtDec(res.reqDiscountPct, 1)}%)`
+          : 'Даже цена 0 не устраняет дефицит';
+        document.getElementById('calcPhasedSchedule').textContent = res.phasedSchedulePct.map((p, i) => `Г${i + 1}: ${p}%`).join(' · ');
+
+        // Блок 6 и Матрица
+        document.getElementById('valDeltaE').textContent = `${fmtDec(state.deltaE, 2)} QALY`;
+        document.getElementById('valWtp').textContent = `${fmtDec(state.wtpMln, 1)} млн тг/QALY`;
+        const signAdj = state.econDeltaCK >= 0 ? '+' : '';
+        document.getElementById('valDeltaCAdj').textContent = `${signAdj}${state.econDeltaCK} тыс. тг`;
+        document.getElementById('valSubgroupEffect').textContent = `${fmtDec(state.subgroupEffectMult, 2)}×`;
+        document.getElementById('lblTotalDeltaC').textContent = `${fmtDec(res.econDeltaCK, 1)} тыс. тг`;
+
+        document.getElementById('valMapPMin').textContent = `${state.mapPMin}`;
+        document.getElementById('valMapPMax').textContent = `${state.mapPMax}`;
+        document.getElementById('valMapUMin').textContent = `${state.mapUMin}%`;
+        document.getElementById('valMapUMax').textContent = `${state.mapUMax}%`;
+
+        // Вердикт матрицы 2x2
+        const isValuable = res.inmbK > 0;
+        const isAffordable = res.peakDeficit <= 0.01;
+        const verdictBox = document.getElementById('quadrantVerdictBox');
+        if (isValuable && isAffordable) {
+          verdictBox.className = 'p-3 rounded-lg bg-emerald-950/50 border border-emerald-500/40 text-xs space-y-1';
+          verdictBox.innerHTML = `<div class="font-bold text-emerald-300">Вердикт матрицы: Внедрить (Ценно + Доступно)</div>
+            <div class="text-slate-300">INMB положительный (+${fmtInt(res.inmbK)} тыс. тг/пац.) и годовые лимиты бюджета соблюдены во все 5 лет.</div>`;
+        } else if (isValuable && !isAffordable) {
+          verdictBox.className = 'p-3 rounded-lg bg-amber-950/50 border border-amber-500/40 text-xs space-y-1';
+          verdictBox.innerHTML = `<div class="font-bold text-amber-300">Вердикт матрицы: Переговоры о цене / этапность</div>
+            <div class="text-slate-300">Технология экономически эффективна (+${fmtInt(res.inmbK)} тыс. тг/пац.), но создаёт кассовый разрыв ${fmtInt(res.peakDeficit)} млн тг.</div>`;
+        } else if (!isValuable && isAffordable) {
+          verdictBox.className = 'p-3 rounded-lg bg-amber-950/50 border border-amber-500/40 text-xs space-y-1';
+          verdictBox.innerHTML = `<div class="font-bold text-amber-300">Вердикт матрицы: Не внедрять только из-за низкой цены</div>
+            <div class="text-slate-300">Бюджетный лимит не превышен, однако клинико-экономическая ценность ниже порога (INMB ${fmtInt(res.inmbK)} тыс. тг).</div>`;
+        } else {
+          verdictBox.className = 'p-3 rounded-lg bg-rose-950/50 border border-rose-500/40 text-xs space-y-1';
+          verdictBox.innerHTML = `<div class="font-bold text-rose-300">Вердикт матрицы: Отклонить (Не ценно + Недоступно)</div>
+            <div class="text-slate-300">Технология превышает порог готовности платить и одновременно вызывает дефицит бюджета.</div>`;
+        }
+
+        // Блок 7: Торнадо
+        document.getElementById('valSensPop').textContent = `±${state.sensPop}%`;
+        document.getElementById('valSensUptake').textContent = `±${state.sensUptake}%`;
+        document.getElementById('valSensPrice').textContent = `±${state.sensPrice}%`;
+        document.getElementById('valSensFixed').textContent = `±${state.sensFixed}%`;
+
+        // Обновляем цветную заливку трека у всех ползунков
+        updateAllSliderFills();
+
+        // Верхняя панель KPI
+        document.getElementById('kpiTotalBia').textContent = `${fmtInt(res.totalBia5Y)} млн тг`;
+        document.getElementById('kpiTotalBiaSub').textContent = `Лимит 5 лет: ${fmtInt(res.totalLimit5Y)} млн тг`;
+
+        document.getElementById('kpiPeakBia').textContent = `${fmtInt(res.peakBia)} млн тг`;
+        document.getElementById('kpiPeakSub').textContent = `Год пика: Год ${res.peakYear} (лимит ${fmtInt(state.limits[res.peakYear - 1])} млн)`;
+        const kpiPeakStatus = document.getElementById('kpiPeakStatus');
+        if (res.peakDeficit <= 0.01) {
+          kpiPeakStatus.className = 'text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+          kpiPeakStatus.textContent = 'В пределах лимита';
+        } else {
+          kpiPeakStatus.className = 'text-[11px] font-semibold px-2 py-0.5 rounded bg-rose-500/15 text-rose-400 border border-rose-500/30';
+          kpiPeakStatus.textContent = 'Дефицит';
+        }
+
+        const kpiFirstBreach = document.getElementById('kpiFirstBreach');
+        if (res.firstBreachYear) {
+          kpiFirstBreach.textContent = `Год ${res.firstBreachYear}`;
+          kpiFirstBreach.className = 'text-xl font-bold font-mono-num text-rose-400';
+        } else {
+          kpiFirstBreach.textContent = 'Нет превышения';
+          kpiFirstBreach.className = 'text-xl font-bold font-mono-num text-emerald-400';
+        }
+        document.getElementById('kpiBreachGap').textContent = `Макс. разрыв: ${fmtInt(res.peakDeficit)} млн тг`;
+
+        document.getElementById('kpiMaxPrice').textContent = `${fmtInt(res.maxAllowedPriceK)} тыс. тг`;
+        document.getElementById('kpiReqDiscount').textContent = `Требуемая скидка: ${fmtDec(res.reqDiscountPct, 1)}%`;
+
+        const kpiIcer = document.getElementById('kpiIcer');
+        kpiIcer.textContent = `${fmtDec(res.icerMln, 2)} млн/QALY`;
+        kpiIcer.className = `text-lg font-bold font-mono-num ${res.inmbK >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+        const inmbSign = res.inmbK >= 0 ? '+' : '';
+        document.getElementById('kpiInmb').textContent = `INMB: ${inmbSign}${fmtInt(res.inmbK)} тыс. тг/пац.`;
+
+        // Бейдж активного режима
+        const regimeTitles = {
+          full: '1. Полное внедрение',
+          phased: '2. Поэтапное внедрение',
+          discount: '3. Ценовая скидка',
+          subgroup: '4. Приоритетная подгруппа'
+        };
+        document.getElementById('activeRegimeBadge').textContent = `Режим: ${regimeTitles[state.regime]}`;
+        document.querySelectorAll('#regimeSwitcher .mode-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.regime === state.regime);
+        });
+
+        // Таблица 4 управленческих сценариев
+        renderScenariosTable();
+
+        // Отрисовка всех графиков Canvas
+        drawAllCanvases(res);
+      }
+
+      function renderScenariosTable() {
+        const modes = [
+          { key: 'full', name: '1. Полное внедрение', desc: 'Базовый охват и полная цена' },
+          { key: 'phased', name: '2. Поэтапное внедрение', desc: 'Ограничение охвата по лимиту бюджета' },
+          { key: 'discount', name: '3. Ценовая скидка', desc: 'Снижение цены до устранения дефицита' },
+          { key: 'subgroup', name: '4. Приоритетная подгруппа', desc: 'Фокус на 40% пациентов высокого риска' }
+        ];
+
+        const tbody = document.getElementById('scenariosTableBody');
+        tbody.innerHTML = modes.map(m => {
+          const sim = simulateScenario(state, { regime: m.key });
+          const isCurrent = state.regime === m.key;
+          const ok = sim.peakDeficit <= 0.01;
+
+          let leverText = 'Базовые параметры';
+          if (m.key === 'phased') {
+            leverText = `Охват Г5: ${Math.round(sim.years[4].uptake * 100)}% (вместо ${state.uptake[4]}%)`;
+          } else if (m.key === 'discount') {
+            const disc = state.priceNew > 0 ? ((state.priceNew - sim.effectivePriceNew) / state.priceNew) * 100 : 0;
+            leverText = `Скидка ${fmtDec(disc, 1)}% (${fmtInt(sim.effectivePriceNew)} тыс.)`;
+          } else if (m.key === 'subgroup') {
+            leverText = `Когорта 40%; эффект ×${fmtDec(state.subgroupEffectMult, 2)}`;
+          }
+
+          return `
+            <tr class="${isCurrent ? 'bg-emerald-950/25' : 'hover:bg-slate-900/60'} transition">
+              <td class="py-2.5 px-3">
+                <div class="font-semibold text-slate-100 flex items-center gap-2">
+                  <span>${m.name}</span>
+                  ${isCurrent ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Активен</span>' : ''}
+                </div>
+                <div class="text-[11px] text-slate-400">${m.desc}</div>
+              </td>
+              <td class="py-2.5 px-3 text-right font-mono-num text-slate-200">${fmtInt(sim.totalNewInitiations)}</td>
+              <td class="py-2.5 px-3 text-right font-mono-num text-slate-200">${fmtInt(sim.peakBia)}</td>
+              <td class="py-2.5 px-3 text-right font-mono-num text-slate-200">${fmtInt(sim.totalBia5Y)}</td>
+              <td class="py-2.5 px-3 text-right font-mono-num font-semibold ${ok ? 'text-emerald-400' : 'text-rose-400'}">
+                ${ok ? '0' : fmtInt(sim.totalDeficit)}
+              </td>
+              <td class="py-2.5 px-3 text-right font-mono-num text-amber-300 text-xs">${leverText}</td>
+              <td class="py-2.5 px-3 text-center">
+                <span class="inline-block px-2 py-0.5 rounded text-[11px] font-semibold ${ok
+                  ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
+                  : 'bg-rose-500/15 text-rose-300 border border-rose-500/30'}">
+                  ${ok ? 'Доступно' : 'Дефицит'}
+                </span>
+              </td>
+              <td class="py-2.5 px-3 text-right">
+                <button type="button" data-apply-regime="${m.key}"
+                  class="px-2.5 py-1 rounded-md text-xs font-medium transition cursor-pointer ${isCurrent
+                    ? 'bg-emerald-600/30 text-emerald-200 border border-emerald-500/50'
+                    : 'bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700'}">
+                  ${isCurrent ? 'Выбран' : 'Применить'}
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        tbody.querySelectorAll('button[data-apply-regime]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.regime = btn.dataset.applyRegime;
+            updateUI();
+          });
+        });
+      }
+
+      /* =========================================================================
+         5. УТИЛИТЫ ОТРИСОВКИ HTML5 CANVAS (RETINA / DPI + RESIZE OBSERVER)
+         ========================================================================= */
+      function setupHiDPICanvas(canvas) {
+        if (!canvas) return null;
+        const rect = canvas.getBoundingClientRect();
+        const w = Math.max(200, Math.floor(rect.width));
+        const h = Math.max(180, Math.floor(rect.height));
+        const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+
+        if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+          canvas.width = Math.floor(w * dpr);
+          canvas.height = Math.floor(h * dpr);
+        }
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+        return { ctx, w, h };
+      }
+
+      function roundRectPath(ctx, x, y, w, h, r) {
+        const radius = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + radius, y);
+        ctx.arcTo(x + w, y, x + w, y + h, radius);
+        ctx.arcTo(x + w, y + h, x, y + h, radius);
+        ctx.arcTo(x, y + h, x, y, radius);
+        ctx.arcTo(x, y, x + w, y, radius);
+        ctx.closePath();
+      }
+
+      /* -------------------------------------------------------------------------
+         ВИЗУАЛИЗАЦИЯ 1: ЭПИДЕМИОЛОГИЧЕСКАЯ ВОРОНКА
+         ------------------------------------------------------------------------- */
+      function drawFunnelCanvas(res) {
+        const setup = setupHiDPICanvas(document.getElementById('canvasFunnel'));
+        if (!setup) return;
+        const { ctx, w, h } = setup;
+
+        const c = res.cohort;
+        const y0Pats = c.eligible0 * (state.baseUptake0 / 100);
+        const y5Pats = res.years[4].treatedNewTech;
+
+        // Динамический расчёт визуальной ширины плашек на основе живых ползунков (с плавной степенной шкалой)
+        const popScale = 0.72 + 0.28 * ((state.popMln - 5) / 35); // реагирует на изменение численности населения
+        const r1 = Math.min(1.0, Math.max(0.65, popScale));
+        const r2 = Math.max(0.26, r1 * Math.pow(Math.max(0.002, state.prevPct / 100), 0.22));
+        const r3 = Math.max(0.20, r2 * Math.pow(Math.max(0.05, state.diagPct / 100), 0.35));
+        const r4 = Math.max(0.15, r3 * Math.pow(Math.max(0.05, state.eligPct / 100), 0.35));
+        const r5a = Math.max(0.08, r4 * Math.pow(Math.max(0.01, state.baseUptake0 / 100), 0.32));
+        const effTargetU5 = res.years[4].uptake;
+        const r5b = Math.max(0.10, r4 * Math.pow(Math.max(0.01, effTargetU5), 0.32));
+
+        const stages = [
+          {
+            label: '1. Общее население',
+            val: c.totalPop,
+            pctPop: 100,
+            colorStart: '#334155',
+            colorEnd: '#475569',
+            labelColor: '#f8fafc',
+            valColor: '#7dd3fc',
+            widthRatio: r1
+          },
+          {
+            label: '2. Пациенты с заболеванием',
+            val: c.prevalent,
+            pctPop: (c.prevalent / c.totalPop) * 100,
+            colorStart: '#1d4ed8',
+            colorEnd: '#2563eb',
+            labelColor: '#ffffff',
+            valColor: '#fde047',
+            widthRatio: r2
+          },
+          {
+            label: '3. Диагностированные',
+            val: c.diagnosed,
+            pctPop: (c.diagnosed / c.totalPop) * 100,
+            colorStart: '#0369a1',
+            colorEnd: '#0284c7',
+            labelColor: '#ecfeff',
+            valColor: '#fef08a',
+            widthRatio: r3
+          },
+          {
+            label: '4. Соответствующие критериям',
+            val: c.eligible0,
+            pctPop: (c.eligible0 / c.totalPop) * 100,
+            colorStart: '#047857',
+            colorEnd: '#10b981',
+            labelColor: '#ffffff',
+            valColor: '#fef08a',
+            widthRatio: r4
+          },
+          {
+            label: '5а. Охваченные в Год 0',
+            val: y0Pats,
+            pctPop: (y0Pats / c.totalPop) * 100,
+            colorStart: '#d97706',
+            colorEnd: '#f59e0b',
+            labelColor: '#1c1917',
+            valColor: '#fffbeb',
+            outsideValColor: '#fbbf24',
+            widthRatio: r5a
+          },
+          {
+            label: '5б. Охваченные к Году 5',
+            val: y5Pats,
+            pctPop: (y5Pats / c.totalPop) * 100,
+            colorStart: '#0f766e',
+            colorEnd: '#14b8a6',
+            labelColor: '#ffffff',
+            valColor: '#fde68a',
+            outsideValColor: '#5eead4',
+            widthRatio: r5b
+          }
+        ];
+
+        const padX = 14;
+        const padY = 12;
+        const usableH = h - padY * 2;
+        const rowH = usableH / stages.length;
+        const maxBarW = w - padX * 2;
+
+        // Предварительно вычисляем геометрию каждой ступени
+        const bars = stages.map((st, idx) => {
+          const topY = padY + idx * rowH;
+          const barH = Math.max(32, rowH - 11);
+          const barW = Math.max(68, maxBarW * st.widthRatio);
+          const x = (w - barW) / 2;
+          return { st, idx, topY, barH, barW, x };
+        });
+
+        bars.forEach((b, idx) => {
+          const { st, topY, barH, barW, x } = b;
+
+          // Трапециевидный соединитель к следующему уровню
+          if (idx < bars.length - 1) {
+            const next = bars[idx + 1];
+            ctx.beginPath();
+            ctx.moveTo(x + 6, topY + barH);
+            ctx.lineTo(x + barW - 6, topY + barH);
+            ctx.lineTo(next.x + next.barW - 6, next.topY);
+            ctx.lineTo(next.x + 6, next.topY);
+            ctx.closePath();
+            ctx.fillStyle = 'rgba(148, 163, 184, 0.09)';
+            ctx.fill();
+          }
+
+          // Основная плашка ступени
+          const grad = ctx.createLinearGradient(x, topY, x + barW, topY);
+          grad.addColorStop(0, st.colorStart);
+          grad.addColorStop(1, st.colorEnd);
+
+          roundRectPath(ctx, x, topY, barW, barH, 8);
+          ctx.fillStyle = grad;
+          ctx.fill();
+
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+
+          // Увеличенный на +15% читаемый шрифт (14px вместо 12px)
+          const labelFont = '700 13.8px Inter, sans-serif';
+          const valFont = '700 13.8px "JetBrains Mono", monospace';
+
+          const valStr = st.val >= 1e6
+            ? `${fmtDec(st.val / 1e6, 2)} млн`
+            : `${fmtInt(st.val)} чел.`;
+          const pctStr = st.pctPop >= 1 ? `${fmtDec(st.pctPop, 2)}%` : `${fmtDec(st.pctPop, 3)}%`;
+          const fullValText = `${valStr} (${pctStr})`;
+
+          ctx.font = labelFont;
+          const labelW = ctx.measureText(st.label).width;
+          ctx.font = valFont;
+          const valW = ctx.measureText(fullValText).width;
+
+          const innerPad = 14;
+          const minGap = 18;
+          const cy = topY + barH / 2;
+
+          // Проверяем, помещаются ли оба текста внутрь плашки без малейшего наложения
+          if (labelW + valW + innerPad * 2 + minGap <= barW) {
+            ctx.font = labelFont;
+            ctx.fillStyle = st.labelColor;
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(st.label, x + innerPad, cy);
+
+            ctx.font = valFont;
+            ctx.fillStyle = st.valColor;
+            ctx.textAlign = 'right';
+            ctx.fillText(fullValText, x + barW - innerPad, cy);
+          } else {
+            // Умный вынос текста наружу по бокам узкой плашки: название слева, цифры справа!
+            const leftSpace = x - padX;
+            const rightSpace = (w - padX) - (x + barW);
+
+            if (leftSpace >= labelW + 10 && rightSpace >= valW + 10) {
+              // Слева от плашки — название категории
+              ctx.font = labelFont;
+              ctx.fillStyle = '#e2e8f0';
+              ctx.textAlign = 'right';
+              ctx.textBaseline = 'middle';
+              ctx.fillText(st.label, x - 10, cy);
+
+              // Справа от плашки — яркие цифры и процент
+              ctx.font = valFont;
+              ctx.fillStyle = st.outsideValColor || st.valColor;
+              ctx.textAlign = 'left';
+              ctx.fillText(fullValText, x + barW + 10, cy);
+            } else {
+              // Fallback: если плашка средней ширины, оставляем название внутри (или с обрезкой), а цифры строго справа снаружи
+              ctx.save();
+              roundRectPath(ctx, x, topY, barW, barH, 8);
+              ctx.clip();
+              ctx.font = labelFont;
+              ctx.fillStyle = st.labelColor;
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText(st.label, x + barW / 2, cy);
+              ctx.restore();
+
+              ctx.font = valFont;
+              ctx.fillStyle = st.outsideValColor || st.valColor;
+              ctx.textAlign = 'left';
+              ctx.textBaseline = 'middle';
+              ctx.fillText(fullValText, x + barW + 10, cy);
+            }
+          }
+        });
+      }
+
+      /* -------------------------------------------------------------------------
+         ВИЗУАЛИЗАЦИЯ 2: ИНТЕРАКТИВНЫЙ ГРАФИК UPTAKE + ДОЛИ РЫНКА
+         ------------------------------------------------------------------------- */
+      function drawUptakeCanvas(res) {
+        const canvas = document.getElementById('canvasUptake');
+        const setup = setupHiDPICanvas(canvas);
+        if (!setup) return;
+        const { ctx, w, h } = setup;
+
+        const padL = 48;
+        const padR = 24;
+        const padT = 22;
+        const padB = 34;
+        const plotW = w - padL - padR;
+        const plotH = h - padT - padB;
+
+        // Горизонтальная сетка 0..100%
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
+        ctx.lineWidth = 1;
+        ctx.font = '500 11px "JetBrains Mono", monospace';
+        ctx.fillStyle = '#94a3b8';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+
+        for (let p = 0; p <= 100; p += 20) {
+          const y = padT + plotH - (p / 100) * plotH;
+          ctx.beginPath();
+          ctx.moveTo(padL, y);
+          ctx.lineTo(padL + plotW, y);
+          ctx.stroke();
+          ctx.fillText(`${p}%`, padL - 8, y);
+        }
+
+        const nCols = 5;
+        const colStep = plotW / nCols;
+        const barW = Math.min(54, colStep * 0.56);
+
+        uptakeControlPoints = [];
+
+        res.years.forEach((yr, idx) => {
+          const cx = padL + colStep * (idx + 0.5);
+          const bx = cx - barW / 2;
+
+          const totalUptakePct = yr.nPool > 0 ? Math.min(100, (yr.treatedNewTech / yr.nPool) * 100) : 0;
+          const contPct = yr.nPool > 0 ? Math.min(totalUptakePct, (yr.continuingPats / yr.nPool) * 100) : 0;
+          const newPct = Math.max(0, totalUptakePct - contPct);
+          const oldPct = Math.max(0, 100 - totalUptakePct);
+
+          // 1. Нижний сегмент: Продолжающие лечение новой технологией
+          const hCont = (contPct / 100) * plotH;
+          const yCont = padT + plotH - hCont;
+          ctx.fillStyle = 'rgba(16, 185, 129, 0.65)';
+          ctx.fillRect(bx, yCont, barW, hCont);
+
+          // 2. Средний сегмент: Новые пациенты на новой технологии
+          const hNew = (newPct / 100) * plotH;
+          const yNew = yCont - hNew;
+          ctx.fillStyle = 'rgba(94, 234, 212, 0.85)';
+          ctx.fillRect(bx, yNew, barW, hNew);
+
+          // 3. Верхний сегмент: пациенты на старой технологии
+          const hOld = (oldPct / 100) * plotH;
+          const yOld = padT;
+          ctx.fillStyle = 'rgba(71, 85, 105, 0.35)';
+          ctx.fillRect(bx, yOld, barW, hOld);
+
+          // Контур столбца
+          ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(bx, padT, barW, plotH);
+
+          // Подпись оси X
+          ctx.fillStyle = '#cbd5e1';
+          ctx.font = '600 12px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'top';
+          ctx.fillText(`Год ${yr.year}`, cx, padT + plotH + 10);
+
+          // Координата интерактивной точки (привязана к пользовательскому state.uptake[idx])
+          const userU = state.uptake[idx];
+          const ptY = padT + plotH - (userU / 100) * plotH;
+          uptakeControlPoints.push({ idx, x: cx, y: ptY, plotTop: padT, plotH });
+        });
+
+        // Линия пропускной способности системы (в % от целевой популяции)
+        ctx.save();
+        ctx.setLineDash([6, 5]);
+        ctx.strokeStyle = '#f59e0b';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        res.years.forEach((yr, idx) => {
+          const cx = padL + colStep * (idx + 0.5);
+          const capY = padT + plotH - (yr.capacityPctOfPool / 100) * plotH;
+          if (idx === 0) ctx.moveTo(cx, capY);
+          else ctx.lineTo(cx, capY);
+        });
+        ctx.stroke();
+        ctx.restore();
+
+        // Подпись линии мощности
+        const lastCapPct = res.years[4].capacityPctOfPool;
+        const lastCapY = padT + plotH - (lastCapPct / 100) * plotH;
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = '600 10px Inter, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'bottom';
+        ctx.fillText(`Лимит мощности (${fmtDec(lastCapPct, 0)}%)`, padL + plotW - 4, Math.max(padT + 14, lastCapY - 4));
+
+        // Линия кривой охвата (Uptake)
+        ctx.strokeStyle = '#f8fafc';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        uptakeControlPoints.forEach((pt, idx) => {
+          if (idx === 0) ctx.moveTo(pt.x, pt.y);
+          else ctx.lineTo(pt.x, pt.y);
+        });
+        ctx.stroke();
+
+        // Перетаскиваемые контрольные точки
+        uptakeControlPoints.forEach((pt) => {
+          const isDrag = draggingPointIdx === pt.idx;
+
+          // Внешнее свечение
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, isDrag ? 12 : 9, 0, Math.PI * 2);
+          ctx.fillStyle = isDrag ? 'rgba(239, 68, 68, 0.35)' : 'rgba(16, 185, 129, 0.25)';
+          ctx.fill();
+
+          // Ядро точки
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, 6, 0, Math.PI * 2);
+          ctx.fillStyle = isDrag ? '#ef4444' : '#10b981';
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = '#f8fafc';
+          ctx.stroke();
+
+          // Бейдж процента над точкой
+          const txt = `${state.uptake[pt.idx]}%`;
+          ctx.font = '700 11px "JetBrains Mono", monospace';
+          const tw = ctx.measureText(txt).width + 10;
+          const labelY = pt.y > padT + 26 ? pt.y - 22 : pt.y + 10;
+
+          roundRectPath(ctx, pt.x - tw / 2, labelY, tw, 17, 4);
+          ctx.fillStyle = 'rgba(11, 15, 23, 0.9)';
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(148, 163, 184, 0.4)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          ctx.fillStyle = '#f8fafc';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(txt, pt.x, labelY + 8.5);
+        });
+      }
+
+      /* -------------------------------------------------------------------------
+         ВИЗУАЛИЗАЦИЯ 3: ТЕКУЩИЙ БЮДЖЕТ ПРОТИВ БЮДЖЕТА ПОСЛЕ ВНЕДРЕНИЯ
+         ------------------------------------------------------------------------- */
+      function drawBudgetCompareCanvas(res) {
+        const setup = setupHiDPICanvas(document.getElementById('canvasBudgetCompare'));
+        if (!setup) return;
+        const { ctx, w, h } = setup;
+
+        const padL = 56;
+        const padR = 16;
+        const padT = 18;
+        const padB = 30;
+        const plotW = w - padL - padR;
+        const plotH = h - padT - padB;
+
+        const maxVal = Math.max(
+          100,
+          ...res.years.map(y => Math.max(y.budgetOldMln, y.budgetNewMln))
+        ) * 1.15;
+
+        // Горизонтальная сетка
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
+        ctx.lineWidth = 1;
+        ctx.font = '500 10px "JetBrains Mono", monospace';
+        ctx.fillStyle = '#94a3b8';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+
+        const ticks = 4;
+        for (let i = 0; i <= ticks; i++) {
+          const val = (maxVal / ticks) * i;
+          const y = padT + plotH - (val / maxVal) * plotH;
+          ctx.beginPath();
+          ctx.moveTo(padL, y);
+          ctx.lineTo(padL + plotW, y);
+          ctx.stroke();
+          ctx.fillText(fmtInt(val), padL - 7, y);
+        }
+
+        const step = plotW / 5;
+        const barW = Math.min(26, step * 0.28);
+
+        res.years.forEach((yr, idx) => {
+          const cx = padL + step * (idx + 0.5);
+
+          // Столбец 1: Без внедрения
+          const hOld = (yr.budgetOldMln / maxVal) * plotH;
+          const yOld = padT + plotH - hOld;
+          roundRectPath(ctx, cx - barW - 2, yOld, barW, hOld, 4);
+          ctx.fillStyle = '#64748b';
+          ctx.fill();
+
+          // Столбец 2: После внедрения
+          const hNew = (yr.budgetNewMln / maxVal) * plotH;
+          const yNew = padT + plotH - hNew;
+          roundRectPath(ctx, cx + 2, yNew, barW, hNew, 4);
+          ctx.fillStyle = yr.withinLimit ? '#10b981' : '#f59e0b';
+          ctx.fill();
+
+          // Значения над столбцами
+          ctx.font = '600 9.5px "JetBrains Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'bottom';
+          ctx.fillStyle = '#94a3b8';
+          ctx.fillText(fmtInt(yr.budgetOldMln), cx - barW / 2 - 2, yOld - 2);
+          ctx.fillStyle = '#f8fafc';
+          ctx.fillText(fmtInt(yr.budgetNewMln), cx + barW / 2 + 2, yNew - 2);
+
+          // Подпись года
+          ctx.fillStyle = '#cbd5e1';
+          ctx.font = '600 11px Inter, sans-serif';
+          ctx.textBaseline = 'top';
+          ctx.fillText(`Год ${yr.year}`, cx, padT + plotH + 8);
+        });
+      }
+
+      /* -------------------------------------------------------------------------
+         ВИЗУАЛИЗАЦИЯ 4: ГОДОВОЙ БЮДЖЕТНЫЙ ЭФФЕКТ BIA(t) И ЛИМИТ
+         ------------------------------------------------------------------------- */
+      function drawBiaLimitCanvas(res) {
+        const setup = setupHiDPICanvas(document.getElementById('canvasBiaLimit'));
+        if (!setup) return;
+        const { ctx, w, h } = setup;
+
+        const padL = 56;
+        const padR = 16;
+        const padT = 18;
+        const padB = 30;
+        const plotW = w - padL - padR;
+        const plotH = h - padT - padB;
+
+        const maxVal = Math.max(
+          100,
+          ...res.years.map(y => Math.max(y.biaMln, y.limitMln))
+        ) * 1.18;
+
+        // Горизонтальная сетка
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
+        ctx.lineWidth = 1;
+        ctx.font = '500 10px "JetBrains Mono", monospace';
+        ctx.fillStyle = '#94a3b8';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+
+        const ticks = 4;
+        for (let i = 0; i <= ticks; i++) {
+          const val = (maxVal / ticks) * i;
+          const y = padT + plotH - (val / maxVal) * plotH;
+          ctx.beginPath();
+          ctx.moveTo(padL, y);
+          ctx.lineTo(padL + plotW, y);
+          ctx.stroke();
+          ctx.fillText(fmtInt(val), padL - 7, y);
+        }
+
+        const step = plotW / 5;
+        const barW = Math.min(44, step * 0.48);
+
+        res.years.forEach((yr, idx) => {
+          const cx = padL + step * (idx + 0.5);
+          const bx = cx - barW / 2;
+
+          const varPos = Math.max(0, yr.varBiaMln);
+          const hVar = (varPos / maxVal) * plotH;
+          const yVar = padT + plotH - hVar;
+
+          const hFix = (yr.fixedMln / maxVal) * plotH;
+          const yFix = yVar - hFix;
+
+          // Переменные инкрементные расходы
+          ctx.fillStyle = '#10b981';
+          ctx.fillRect(bx, yVar, barW, hVar);
+
+          // Фиксированные расходы F(t)
+          ctx.fillStyle = '#f59e0b';
+          ctx.fillRect(bx, yFix, barW, hFix);
+
+          // Красная заливка зоны дефицита выше лимита
+          if (yr.biaMln > yr.limitMln) {
+            const yLim = padT + plotH - (yr.limitMln / maxVal) * plotH;
+            const deficitH = yLim - yFix;
+            if (deficitH > 0) {
+              ctx.fillStyle = 'rgba(239, 68, 68, 0.85)';
+              ctx.fillRect(bx, yFix, barW, deficitH);
+            }
+          }
+
+          // Итоговое значение BIA над столбцом
+          ctx.font = '700 10px "JetBrains Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'bottom';
+          ctx.fillStyle = yr.withinLimit ? '#a7f3d0' : '#fca5a5';
+          ctx.fillText(fmtInt(yr.biaMln), cx, yFix - 3);
+
+          // Подпись года
+          ctx.fillStyle = '#cbd5e1';
+          ctx.font = '600 11px Inter, sans-serif';
+          ctx.textBaseline = 'top';
+          ctx.fillText(`Год ${yr.year}`, cx, padT + plotH + 8);
+        });
+
+        // Ступенчатая линия доступного бюджетного лимита
+        ctx.strokeStyle = '#ef4444';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        res.years.forEach((yr, idx) => {
+          const x1 = padL + step * idx + 6;
+          const x2 = padL + step * (idx + 1) - 6;
+          const yLim = padT + plotH - (yr.limitMln / maxVal) * plotH;
+          if (idx === 0) ctx.moveTo(x1, yLim);
+          else ctx.lineTo(x1, yLim);
+          ctx.lineTo(x2, yLim);
+        });
+        ctx.stroke();
+      }
+
+      /* -------------------------------------------------------------------------
+         ВИЗУАЛИЗАЦИЯ 5: НАКОПЛЕННОЕ БЮДЖЕТНОЕ ВЛИЯНИЕ
+         ------------------------------------------------------------------------- */
+      function drawCumulativeCanvas(res) {
+        const setup = setupHiDPICanvas(document.getElementById('canvasCumulative'));
+        if (!setup) return;
+        const { ctx, w, h } = setup;
+
+        const padL = 62;
+        const padR = 26;
+        const padT = 24;
+        const padB = 34;
+        const plotW = w - padL - padR;
+        const plotH = h - padT - padB;
+
+        const maxVal = Math.max(
+          500,
+          res.years[4].cumBiaMln,
+          res.years[4].cumLimitMln
+        ) * 1.15;
+
+        // Горизонтальная сетка
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
+        ctx.lineWidth = 1;
+        ctx.font = '500 11px "JetBrains Mono", monospace';
+        ctx.fillStyle = '#94a3b8';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+
+        const ticks = 5;
+        for (let i = 0; i <= ticks; i++) {
+          const val = (maxVal / ticks) * i;
+          const y = padT + plotH - (val / maxVal) * plotH;
+          ctx.beginPath();
+          ctx.moveTo(padL, y);
+          ctx.lineTo(padL + plotW, y);
+          ctx.stroke();
+          ctx.fillText(fmtInt(val), padL - 8, y);
+        }
+
+        const step = plotW / 4;
+        const ptsBia = res.years.map((yr, i) => ({
+          x: padL + step * i,
+          y: padT + plotH - (yr.cumBiaMln / maxVal) * plotH,
+          val: yr.cumBiaMln
+        }));
+        const ptsLim = res.years.map((yr, i) => ({
+          x: padL + step * i,
+          y: padT + plotH - (yr.cumLimitMln / maxVal) * plotH,
+          val: yr.cumLimitMln
+        }));
+
+        // Заливка зоны между кривыми по сегментам
+        for (let i = 0; i < 4; i++) {
+          ctx.beginPath();
+          ctx.moveTo(ptsBia[i].x, ptsBia[i].y);
+          ctx.lineTo(ptsBia[i + 1].x, ptsBia[i + 1].y);
+          ctx.lineTo(ptsLim[i + 1].x, ptsLim[i + 1].y);
+          ctx.lineTo(ptsLim[i].x, ptsLim[i].y);
+          ctx.closePath();
+
+          const avgDiff = ((ptsBia[i].val - ptsLim[i].val) + (ptsBia[i + 1].val - ptsLim[i + 1].val)) / 2;
+          ctx.fillStyle = avgDiff > 0 ? 'rgba(239, 68, 68, 0.22)' : 'rgba(16, 185, 129, 0.18)';
+          ctx.fill();
+        }
+
+        // Линия накопленного лимита
+        ctx.strokeStyle = '#10b981';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ptsLim.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+        ctx.stroke();
+
+        // Линия накопленного BIA
+        ctx.strokeStyle = '#ef4444';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ptsBia.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+        ctx.stroke();
+
+        // Узлы и подписи
+        res.years.forEach((yr, i) => {
+          const pb = ptsBia[i];
+          const pl = ptsLim[i];
+
+          // Точка лимита
+          ctx.beginPath();
+          ctx.arc(pl.x, pl.y, 4.5, 0, Math.PI * 2);
+          ctx.fillStyle = '#10b981';
+          ctx.fill();
+
+          // Точка BIA
+          ctx.beginPath();
+          ctx.arc(pb.x, pb.y, 5.5, 0, Math.PI * 2);
+          ctx.fillStyle = '#ef4444';
+          ctx.fill();
+          ctx.strokeStyle = '#f8fafc';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+
+          // Значения
+          ctx.font = '600 10px "JetBrains Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#fca5a5';
+          ctx.fillText(fmtInt(pb.val), pb.x, pb.y - 11);
+
+          ctx.fillStyle = '#6ee7b7';
+          ctx.fillText(fmtInt(pl.val), pl.x, pl.y + 14);
+
+          // Ось X
+          ctx.fillStyle = '#cbd5e1';
+          ctx.font = '600 12px Inter, sans-serif';
+          ctx.fillText(`Год ${yr.year}`, pb.x, padT + plotH + 18);
+        });
+      }
+
+      /* -------------------------------------------------------------------------
+         ВИЗУАЛИЗАЦИЯ 6: МАТРИЦА 2x2 «ЦЕННОСТЬ — ДОСТУПНОСТЬ»
+         ------------------------------------------------------------------------- */
+      function drawMatrixCanvas(res) {
+        const setup = setupHiDPICanvas(document.getElementById('canvasMatrix'));
+        if (!setup) return;
+        const { ctx, w, h } = setup;
+
+        const padL = 32;
+        const padR = 14;
+        const padT = 16;
+        const padB = 30;
+        const plotW = w - padL - padR;
+        const plotH = h - padT - padB;
+        const halfW = plotW / 2;
+        const halfH = plotH / 2;
+
+        // Квадрант 1 (Верхний левый): Экономически ценно + Доступно
+        ctx.fillStyle = 'rgba(16, 185, 129, 0.22)';
+        ctx.fillRect(padL, padT, halfW, halfH);
+
+        // Квадрант 2 (Верхний правый): Экономически ценно + Недоступно
+        ctx.fillStyle = 'rgba(245, 158, 11, 0.20)';
+        ctx.fillRect(padL + halfW, padT, halfW, halfH);
+
+        // Квадрант 3 (Нижний левый): Экономически не ценно + Доступно
+        ctx.fillStyle = 'rgba(245, 158, 11, 0.12)';
+        ctx.fillRect(padL, padT + halfH, halfW, halfH);
+
+        // Квадрант 4 (Нижний правый): Экономически не ценно + Недоступно
+        ctx.fillStyle = 'rgba(239, 68, 68, 0.22)';
+        ctx.fillRect(padL + halfW, padT + halfH, halfW, halfH);
+
+        // Рамка и центральные оси
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(padL, padT, plotW, plotH);
+
+        ctx.beginPath();
+        ctx.moveTo(padL + halfW, padT);
+        ctx.lineTo(padL + halfW, padT + plotH);
+        ctx.moveTo(padL, padT + halfH);
+        ctx.lineTo(padL + plotW, padT + halfH);
+        ctx.stroke();
+
+        // Тексты квадрантов
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        // Верхний левый
+        ctx.fillStyle = '#6ee7b7';
+        ctx.font = '700 11px Inter, sans-serif';
+        ctx.fillText('Ценно + Доступно', padL + halfW * 0.5, padT + halfH * 0.35);
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '500 10px Inter, sans-serif';
+        ctx.fillText('Внедрить', padL + halfW * 0.5, padT + halfH * 0.58);
+
+        // Верхний правый
+        ctx.fillStyle = '#fcd34d';
+        ctx.font = '700 11px Inter, sans-serif';
+        ctx.fillText('Ценно + Недоступно', padL + halfW * 1.5, padT + halfH * 0.35);
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '500 10px Inter, sans-serif';
+        ctx.fillText('Скидка / этапность', padL + halfW * 1.5, padT + halfH * 0.58);
+
+        // Нижний левый
+        ctx.fillStyle = '#fcd34d';
+        ctx.font = '700 11px Inter, sans-serif';
+        ctx.fillText('Не ценно + Доступно', padL + halfW * 0.5, padT + halfH * 1.35);
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '500 10px Inter, sans-serif';
+        ctx.fillText('Не внедрять только потому, что дёшево', padL + halfW * 0.5, padT + halfH * 1.58);
+
+        // Нижний правый
+        ctx.fillStyle = '#fca5a5';
+        ctx.font = '700 11px Inter, sans-serif';
+        ctx.fillText('Не ценно + Недоступно', padL + halfW * 1.5, padT + halfH * 1.35);
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '500 10px Inter, sans-serif';
+        ctx.fillText('Отклонить', padL + halfW * 1.5, padT + halfH * 1.58);
+
+        // Подписи осей
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '600 10px Inter, sans-serif';
+        ctx.fillText('Бюджетный запас → превышение дополнительного лимита', padL + halfW, padT + plotH + 16);
+
+        ctx.save();
+        ctx.translate(12, padT + halfH);
+        ctx.rotate(-Math.PI / 2);
+        ctx.fillText('Экономическая ценность (INMB)', 0, 0);
+        ctx.restore();
+
+        // Координаты текущей позиции технологии.
+        // X отражает наиболее ограничивающий год, то есть максимальное относительное
+        // превышение (или минимальный запас) по отношению к годовому лимиту.
+        const relGap = res.bindingRelGap;
+        const normX = Math.max(-0.92, Math.min(0.92, relGap));
+        const dotX = padL + halfW + normX * halfW;
+
+        // Y: нормализованный INMB относительно порога WTP
+        const wtpScaleK = Math.max(100, state.wtpMln * 1000 * 0.25);
+        const normY = Math.max(-0.90, Math.min(0.90, res.inmbK / wtpScaleK));
+        const dotY = padT + halfH - normY * halfH;
+
+        // Пульсирующий ореол
+        const pulseR = 11 + Math.sin(pulsePhase) * 4;
+        ctx.beginPath();
+        ctx.arc(dotX, dotY, pulseR, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.28)';
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(dotX, dotY, 6.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#38bdf8';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#ffffff';
+        ctx.stroke();
+      }
+
+      /* -------------------------------------------------------------------------
+         ВИЗУАЛИЗАЦИЯ 7: ТЕПЛОВАЯ КАРТА «ЦЕНА ТЕХНОЛОГИИ × ЦЕЛЕВОЙ ОХВАТ»
+         ------------------------------------------------------------------------- */
+      function drawHeatmapCanvas(res) {
+        const setup = setupHiDPICanvas(document.getElementById('canvasHeatmap'));
+        if (!setup) return;
+        const { ctx, w, h } = setup;
+
+        const padL = 48;
+        const padR = 14;
+        const padT = 16;
+        const padB = 36;
+        const plotW = w - padL - padR;
+        const plotH = h - padT - padB;
+
+        const pMin = Math.min(state.mapPMin, state.mapPMax - 50);
+        const pMax = Math.max(state.mapPMax, pMin + 50);
+        const uMin = Math.min(state.mapUMin, state.mapUMax - 10);
+        const uMax = Math.max(state.mapUMax, uMin + 10);
+
+        heatmapBounds = { padL, padT, plotW, plotH, pMin, pMax, uMin, uMax };
+
+        const cols = 28;
+        const rows = 24;
+        const cellW = plotW / cols;
+        const cellH = plotH / rows;
+
+        // Каждая ячейка проверяется по всем пяти бюджетным годам. Цвет отражает
+        // худшее отношение BIA к лимиту, поэтому карта не может скрыть дефицит,
+        // который возникает не в году максимального абсолютного BIA.
+
+        for (let r = 0; r < rows; r++) {
+          const uPct = uMax - ((r + 0.5) / rows) * (uMax - uMin);
+          for (let c = 0; c < cols; c++) {
+            const priceK = pMin + ((c + 0.5) / cols) * (pMax - pMin);
+            const cellSim = simulateScenario(state, {
+              regime: 'full',
+              overridePriceNew: priceK,
+              uptakeTargetOverride: uPct,
+              skipManagement: true
+            });
+            const ratio = Math.max(...cellSim.years.map(y => y.limitMln > 0 ? y.biaMln / y.limitMln : 2));
+
+            let color;
+            if (ratio <= 0.94) {
+              color = 'rgba(16, 185, 129, 0.76)'; // Зелёная область допустимости
+            } else if (ratio <= 1.06) {
+              color = 'rgba(245, 158, 11, 0.88)'; // Жёлтая граница нулевого отклонения
+            } else {
+              const intensity = Math.min(0.90, 0.48 + (ratio - 1.06) * 0.45);
+              color = `rgba(239, 68, 68, ${intensity.toFixed(2)})`; // Красная зона дефицита
+            }
+
+            ctx.fillStyle = color;
+            ctx.fillRect(padL + c * cellW, padT + r * cellH, Math.ceil(cellW), Math.ceil(cellH));
+          }
+        }
+
+        // Тонкая сетка ячеек для наглядности
+        ctx.strokeStyle = 'rgba(11, 15, 23, 0.22)';
+        ctx.lineWidth = 0.6;
+        for (let c = 1; c < cols; c += 2) {
+          ctx.beginPath();
+          ctx.moveTo(padL + c * cellW, padT);
+          ctx.lineTo(padL + c * cellW, padT + plotH);
+          ctx.stroke();
+        }
+        for (let r = 1; r < rows; r += 2) {
+          ctx.beginPath();
+          ctx.moveTo(padL, padT + r * cellH);
+          ctx.lineTo(padL + plotW, padT + r * cellH);
+          ctx.stroke();
+        }
+
+        // Рамка карты
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.45)';
+        ctx.lineWidth = 1.2;
+        ctx.strokeRect(padL, padT, plotW, plotH);
+
+        // Оси X (Цена) и Y (Охват)
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '600 10.5px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        ctx.fillText(`${pMin}`, padL, padT + plotH + 5);
+        ctx.fillText(`${Math.round((pMin + pMax) / 2)}`, padL + plotW / 2, padT + plotH + 5);
+        ctx.fillText(`${pMax}`, padL + plotW, padT + plotH + 5);
+
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = '600 11px Inter, sans-serif';
+        ctx.fillText('Цена технологии (тыс. тг/год)', padL + plotW / 2, padT + plotH + 20);
+
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        ctx.font = '600 10.5px "JetBrains Mono", monospace';
+        ctx.fillStyle = '#cbd5e1';
+        ctx.fillText(`${uMax}%`, padL - 6, padT + 7);
+        ctx.fillText(`${Math.round((uMin + uMax) / 2)}%`, padL - 6, padT + plotH / 2);
+        ctx.fillText(`${uMin}%`, padL - 6, padT + plotH - 7);
+
+        // Хелпер нанесения точек сценариев на карту
+        function plotMapMarker(priceVal, uptakeVal, color, label) {
+          const nx = Math.max(0, Math.min(1, (priceVal - pMin) / (pMax - pMin)));
+          const ny = Math.max(0, Math.min(1, (uptakeVal - uMin) / (uMax - uMin)));
+          const mx = padL + nx * plotW;
+          const my = padT + plotH - ny * plotH;
+
+          ctx.beginPath();
+          ctx.arc(mx, my, 6.5, 0, Math.PI * 2);
+          ctx.fillStyle = color;
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = '#0b0f17';
+          ctx.stroke();
+
+          ctx.font = '700 10.5px Inter, sans-serif';
+          const tw = ctx.measureText(label).width + 8;
+          const lx = nx > 0.72 ? mx - tw - 6 : mx + 7;
+          const ly = Math.max(padT + 2, Math.min(padT + plotH - 18, my - 9));
+
+          roundRectPath(ctx, lx, ly, tw, 16, 4);
+          ctx.fillStyle = 'rgba(11, 15, 23, 0.85)';
+          ctx.fill();
+
+          ctx.fillStyle = '#ffffff';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(label, lx + 4, ly + 8);
+        }
+
+        // Наносим 3 ключевые точки: Текущий сценарий, Скидка, Этапность
+        const simDisc = simulateScenario(state, { regime: 'discount' });
+        const simPhased = simulateScenario(state, { regime: 'phased' });
+        const bindingIdx = Math.max(0, res.bindingYear - 1);
+
+        plotMapMarker(state.priceNew, state.uptake[bindingIdx], '#38bdf8', 'База');
+        plotMapMarker(simDisc.effectivePriceNew, state.uptake[bindingIdx], '#a7f3d0', 'Скидка');
+        plotMapMarker(state.priceNew, Math.round(simPhased.years[bindingIdx].uptake * 100), '#fde047', 'Этапность');
+
+        // Перекрестие при наведении курсора
+        if (heatmapHover) {
+          const { mx, my } = heatmapHover;
+          ctx.save();
+          ctx.setLineDash([4, 3]);
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(mx, padT);
+          ctx.lineTo(mx, padT + plotH);
+          ctx.moveTo(padL, my);
+          ctx.lineTo(padL + plotW, my);
+          ctx.stroke();
+          ctx.restore();
+
+          ctx.beginPath();
+          ctx.arc(mx, my, 5, 0, Math.PI * 2);
+          ctx.fillStyle = '#ffffff';
+          ctx.fill();
+        }
+      }
+
+      /* -------------------------------------------------------------------------
+         ВИЗУАЛИЗАЦИЯ 8: ДИАГРАММА ТОРНАДО (ЧУВСТВИТЕЛЬНОСТЬ ПИКОВОГО BIA)
+         ------------------------------------------------------------------------- */
+      function drawTornadoCanvas(res) {
+        const setup = setupHiDPICanvas(document.getElementById('canvasTornado'));
+        if (!setup) return;
+        const { ctx, w, h } = setup;
+
+        const basePeak = res.peakBia;
+        const peakLimit = state.limits[res.peakYear - 1];
+
+        const factors = [
+          {
+            name: `Численность пациентов (±${state.sensPop}%)`,
+            low: simulateScenario(state, { popMult: 1 - state.sensPop / 100 }).peakBia,
+            high: simulateScenario(state, { popMult: 1 + state.sensPop / 100 }).peakBia
+          },
+          {
+            name: `Уровень охвата uptake (±${state.sensUptake}%)`,
+            low: simulateScenario(state, { uptakeMult: 1 - state.sensUptake / 100 }).peakBia,
+            high: simulateScenario(state, { uptakeMult: 1 + state.sensUptake / 100 }).peakBia
+          },
+          {
+            name: `Закупочная цена технологии (±${state.sensPrice}%)`,
+            low: simulateScenario(state, { overridePriceNew: state.priceNew * (1 - state.sensPrice / 100) }).peakBia,
+            high: simulateScenario(state, { overridePriceNew: state.priceNew * (1 + state.sensPrice / 100) }).peakBia
+          },
+          {
+            name: `Фиксированные расходы (±${state.sensFixed}%)`,
+            low: simulateScenario(state, { fixedMult: 1 - state.sensFixed / 100 }).peakBia,
+            high: simulateScenario(state, { fixedMult: 1 + state.sensFixed / 100 }).peakBia
+          }
+        ];
+
+        // Сортировка по размаху влияния (от большего к меньшему)
+        factors.sort((a, b) => Math.abs(b.high - b.low) - Math.abs(a.high - a.low));
+
+        const padL = Math.min(225, w * 0.36);
+        const padR = 54;
+        const padT = 26;
+        const padB = 32;
+        const plotW = w - padL - padR;
+        const plotH = h - padT - padB;
+
+        const allVals = [basePeak, peakLimit, ...factors.flatMap(f => [f.low, f.high])];
+        const minX = Math.max(0, Math.min(...allVals) * 0.85);
+        const maxX = Math.max(100, Math.max(...allVals) * 1.12);
+
+        function valToX(v) {
+          return padL + ((v - minX) / (maxX - minX)) * plotW;
+        }
+
+        // Вертикальная сетка
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
+        ctx.lineWidth = 1;
+        ctx.font = '500 10px "JetBrains Mono", monospace';
+        ctx.fillStyle = '#94a3b8';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+
+        const ticks = 4;
+        for (let i = 0; i <= ticks; i++) {
+          const val = minX + ((maxX - minX) / ticks) * i;
+          const x = valToX(val);
+          ctx.beginPath();
+          ctx.moveTo(x, padT);
+          ctx.lineTo(x, padT + plotH);
+          ctx.stroke();
+          ctx.fillText(fmtInt(val), x, padT + plotH + 8);
+        }
+
+        const baseX = valToX(basePeak);
+        const rowH = plotH / factors.length;
+        const barH = Math.min(32, rowH * 0.56);
+
+        factors.forEach((f, idx) => {
+          const cy = padT + rowH * (idx + 0.5);
+          const xLow = valToX(Math.min(f.low, basePeak));
+          const xHigh = valToX(Math.max(f.high, basePeak));
+
+          // Левое крыло (нижняя граница)
+          if (baseX - xLow > 1) {
+            roundRectPath(ctx, xLow, cy - barH / 2, baseX - xLow, barH, 4);
+            ctx.fillStyle = '#10b981';
+            ctx.fill();
+          }
+
+          // Правое крыло (верхняя граница)
+          if (xHigh - baseX > 1) {
+            roundRectPath(ctx, baseX, cy - barH / 2, xHigh - baseX, barH, 4);
+            ctx.fillStyle = '#ef4444';
+            ctx.fill();
+          }
+
+          // Название фактора слева
+          ctx.fillStyle = '#e2e8f0';
+          ctx.font = '500 11.5px Inter, sans-serif';
+          ctx.textAlign = 'right';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(f.name, padL - 12, cy);
+
+          // Числовые подписи границ
+          ctx.font = '600 10px "JetBrains Mono", monospace';
+          ctx.fillStyle = '#6ee7b7';
+          ctx.textAlign = 'right';
+          ctx.fillText(fmtInt(f.low), xLow - 5, cy);
+
+          ctx.fillStyle = '#fca5a5';
+          ctx.textAlign = 'left';
+          ctx.fillText(fmtInt(f.high), xHigh + 5, cy);
+        });
+
+        // Осевая линия базового сценария
+        ctx.strokeStyle = '#f8fafc';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(baseX, padT - 4);
+        ctx.lineTo(baseX, padT + plotH + 4);
+        ctx.stroke();
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '700 10px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'bottom';
+        ctx.fillText(`База: ${fmtInt(basePeak)}`, baseX, padT - 6);
+
+        // Пунктирная линия доступного лимита в пиковом году
+        const limX = valToX(peakLimit);
+        ctx.save();
+        ctx.setLineDash([5, 4]);
+        ctx.strokeStyle = '#f59e0b';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(limX, padT - 4);
+        ctx.lineTo(limX, padT + plotH + 4);
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.fillStyle = '#fbbf24';
+        ctx.fillText(`Лимит: ${fmtInt(peakLimit)}`, limX, padT - 6);
+      }
+
+      function drawAllCanvases(res) {
+        drawFunnelCanvas(res);
+        drawUptakeCanvas(res);
+        if (costChartView === 'both' || costChartView === 'compare') {
+          drawBudgetCompareCanvas(res);
+        }
+        if (costChartView === 'both' || costChartView === 'bia') {
+          drawBiaLimitCanvas(res);
+        }
+        drawCumulativeCanvas(res);
+        drawMatrixCanvas(res);
+        drawHeatmapCanvas(res);
+        drawTornadoCanvas(res);
+      }
+
+      /* =========================================================================
+         6. ПРИВЯЗКА ВСЕХ ЭЛЕМЕНТОВ УПРАВЛЕНИЯ И ИНТЕРАКТИВНОСТИ
+         ========================================================================= */
+      function updateSliderFill(el) {
+        if (!el) return;
+        const min = parseFloat(el.min) || 0;
+        const max = parseFloat(el.max) || 100;
+        const val = parseFloat(el.value) || 0;
+        const pct = max > min ? ((val - min) / (max - min)) * 100 : 0;
+        el.style.setProperty('--fill-pct', `${Math.max(0, Math.min(100, pct))}%`);
+        if (el.dataset.color) {
+          el.style.setProperty('--track-color', el.dataset.color);
+        }
+      }
+
+      function updateAllSliderFills() {
+        document.querySelectorAll('input[type="range"].vintage-slider').forEach(updateSliderFill);
+      }
+
+      function syncSlidersFromState() {
+        document.getElementById('inPop').value = state.popMln;
+        document.getElementById('inPrev').value = state.prevPct;
+        document.getElementById('inDiag').value = state.diagPct;
+        document.getElementById('inElig').value = state.eligPct;
+        document.getElementById('inBaseUptake').value = state.baseUptake0;
+        document.getElementById('inTargetUptake').value = state.targetUptake5;
+
+        document.getElementById('inIncidence').value = state.incidencePct;
+        document.getElementById('inExit').value = state.exitPct;
+        document.getElementById('inDiscont').value = state.discontPct;
+        document.getElementById('inCapacity').value = state.capacityK;
+        for (let i = 0; i < 5; i++) {
+          document.getElementById(`inU${i + 1}`).value = state.uptake[i];
+        }
+
+        document.getElementById('inPriceOld').value = state.priceOld;
+        document.getElementById('inPriceNew').value = state.priceNew;
+        document.getElementById('inDiagOld').value = state.diagOld;
+        document.getElementById('inDiagNew').value = state.diagNew;
+        document.getElementById('inAdminOld').value = state.adminOld;
+        document.getElementById('inAdminNew').value = state.adminNew;
+        document.getElementById('inAeOld').value = state.aeOld;
+        document.getElementById('inAeNew').value = state.aeNew;
+        document.getElementById('inHospOld').value = state.hospOld;
+        document.getElementById('inHospNew').value = state.hospNew;
+        document.getElementById('inFolOld').value = state.folOld;
+        document.getElementById('inFolNew').value = state.folNew;
+        document.getElementById('inSavings').value = state.savings;
+        document.getElementById('inTrain').value = state.trainMln;
+        document.getElementById('inInfra').value = state.infraMln;
+        document.getElementById('inFixedOp').value = state.fixedOpMln;
+        document.getElementById('inInitiation').value = state.initiationK;
+
+        for (let i = 0; i < 5; i++) {
+          document.getElementById(`inLim${i + 1}`).value = state.limits[i];
+        }
+
+        document.getElementById('inDeltaE').value = state.deltaE;
+        document.getElementById('inWtp').value = state.wtpMln;
+        document.getElementById('inDeltaCAdj').value = state.econDeltaCK;
+        document.getElementById('inSubgroupEffect').value = state.subgroupEffectMult;
+        document.getElementById('inMapPMin').value = state.mapPMin;
+        document.getElementById('inMapPMax').value = state.mapPMax;
+        document.getElementById('inMapUMin').value = state.mapUMin;
+        document.getElementById('inMapUMax').value = state.mapUMax;
+
+        document.getElementById('inSensPop').value = state.sensPop;
+        document.getElementById('inSensUptake').value = state.sensUptake;
+        document.getElementById('inSensPrice').value = state.sensPrice;
+        document.getElementById('inSensFixed').value = state.sensFixed;
+
+        updateAllSliderFills();
+      }
+
+      function bindSlider(id, setter) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('input', () => {
+          setter(parseFloat(el.value));
+          updateSliderFill(el);
+          updateUI();
+        });
+      }
+
+      function initControls() {
+        // Блок 1
+        bindSlider('inPop', v => (state.popMln = v));
+        bindSlider('inPrev', v => (state.prevPct = v));
+        bindSlider('inDiag', v => (state.diagPct = v));
+        bindSlider('inElig', v => (state.eligPct = v));
+        bindSlider('inBaseUptake', v => (state.baseUptake0 = v));
+        bindSlider('inTargetUptake', v => {
+          state.targetUptake5 = v;
+          // Плавная интерполяция траектории охвата к новому целевому значению Года 5
+          const start = state.baseUptake0;
+          const weights = [0.22, 0.50, 0.78, 0.93, 1.0];
+          for (let i = 0; i < 5; i++) {
+            state.uptake[i] = Math.round(start + (v - start) * weights[i]);
+            document.getElementById(`inU${i + 1}`).value = state.uptake[i];
+          }
+        });
+
+        // Блоки 2 и 4
+        bindSlider('inIncidence', v => (state.incidencePct = v));
+        bindSlider('inExit', v => (state.exitPct = v));
+        bindSlider('inDiscont', v => (state.discontPct = v));
+        bindSlider('inCapacity', v => (state.capacityK = v));
+        for (let i = 0; i < 5; i++) {
+          bindSlider(`inU${i + 1}`, v => {
+            state.uptake[i] = v;
+            if (i === 4) {
+              state.targetUptake5 = v;
+              document.getElementById('inTargetUptake').value = v;
+            }
+          });
+        }
+
+        // Блок 3
+        bindSlider('inPriceOld', v => (state.priceOld = v));
+        bindSlider('inPriceNew', v => (state.priceNew = v));
+        bindSlider('inDiagOld', v => (state.diagOld = v));
+        bindSlider('inDiagNew', v => (state.diagNew = v));
+        bindSlider('inAdminOld', v => (state.adminOld = v));
+        bindSlider('inAdminNew', v => (state.adminNew = v));
+        bindSlider('inAeOld', v => (state.aeOld = v));
+        bindSlider('inAeNew', v => (state.aeNew = v));
+        bindSlider('inHospOld', v => (state.hospOld = v));
+        bindSlider('inHospNew', v => (state.hospNew = v));
+        bindSlider('inFolOld', v => (state.folOld = v));
+        bindSlider('inFolNew', v => (state.folNew = v));
+        bindSlider('inSavings', v => (state.savings = v));
+        bindSlider('inTrain', v => (state.trainMln = v));
+        bindSlider('inInfra', v => (state.infraMln = v));
+        bindSlider('inFixedOp', v => (state.fixedOpMln = v));
+        bindSlider('inInitiation', v => (state.initiationK = v));
+
+        // Блок 5
+        for (let i = 0; i < 5; i++) {
+          bindSlider(`inLim${i + 1}`, v => (state.limits[i] = v));
+        }
+
+        // Блок 6 и Матрица
+        bindSlider('inDeltaE', v => (state.deltaE = v));
+        bindSlider('inWtp', v => (state.wtpMln = v));
+        bindSlider('inDeltaCAdj', v => (state.econDeltaCK = v));
+        bindSlider('inSubgroupEffect', v => (state.subgroupEffectMult = v));
+        bindSlider('inMapPMin', v => (state.mapPMin = v));
+        bindSlider('inMapPMax', v => (state.mapPMax = v));
+        bindSlider('inMapUMin', v => (state.mapUMin = v));
+        bindSlider('inMapUMax', v => (state.mapUMax = v));
+
+        // Блок 7
+        bindSlider('inSensPop', v => (state.sensPop = v));
+        bindSlider('inSensUptake', v => (state.sensUptake = v));
+        bindSlider('inSensPrice', v => (state.sensPrice = v));
+        bindSlider('inSensFixed', v => (state.sensFixed = v));
+
+        // Переключатель 4 управленческих режимов в шапке
+        document.querySelectorAll('#regimeSwitcher .mode-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.regime = btn.dataset.regime;
+            updateUI();
+          });
+        });
+
+        // Кнопка сброса
+        document.getElementById('btnReset').addEventListener('click', () => {
+          state = JSON.parse(JSON.stringify(DEFAULTS));
+          syncSlidersFromState();
+          updateUI();
+        });
+
+        // Переключатель графиков 3 и 4
+        document.querySelectorAll('#costChartTabs button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            costChartView = btn.dataset.costview;
+            document.querySelectorAll('#costChartTabs button').forEach(b => {
+              const active = b.dataset.costview === costChartView;
+              b.className = active
+                ? 'px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-800 text-slate-100 cursor-pointer'
+                : 'px-2.5 py-1 rounded-md text-xs font-medium text-slate-400 hover:text-slate-200 cursor-pointer';
+            });
+
+            const w3 = document.getElementById('wrapChart3');
+            const w4 = document.getElementById('wrapChart4');
+            if (costChartView === 'both') {
+              w3.classList.remove('hidden');
+              w4.classList.remove('hidden');
+            } else if (costChartView === 'compare') {
+              w3.classList.remove('hidden');
+              w4.classList.add('hidden');
+            } else {
+              w3.classList.add('hidden');
+              w4.classList.remove('hidden');
+            }
+            updateUI();
+          });
+        });
+
+        // Интерактивное перетаскивание точек на Canvas Uptake (Мышь + Touch)
+        const uptakeCanvas = document.getElementById('canvasUptake');
+
+        function getPointerPos(evt, canvas) {
+          const rect = canvas.getBoundingClientRect();
+          const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+          const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+          return {
+            x: clientX - rect.left,
+            y: clientY - rect.top
+          };
+        }
+
+        function findNearestControlPoint(x, y) {
+          let bestIdx = -1;
+          let bestDist = 24;
+          uptakeControlPoints.forEach(pt => {
+            const d = Math.hypot(pt.x - x, pt.y - y);
+            if (d <= bestDist) {
+              bestDist = d;
+              bestIdx = pt.idx;
+            }
+          });
+          return bestIdx;
+        }
+
+        function handleDragMove(x, y) {
+          if (draggingPointIdx < 0 || !uptakeControlPoints[draggingPointIdx]) return;
+          const pt = uptakeControlPoints[draggingPointIdx];
+          const rel = 1 - (y - pt.plotTop) / pt.plotH;
+          const pct = Math.round(Math.max(0, Math.min(100, rel * 100)));
+          state.uptake[draggingPointIdx] = pct;
+          document.getElementById(`inU${draggingPointIdx + 1}`).value = pct;
+          if (draggingPointIdx === 4) {
+            state.targetUptake5 = pct;
+            document.getElementById('inTargetUptake').value = pct;
+          }
+          updateUI();
+        }
+
+        uptakeCanvas.addEventListener('mousedown', (e) => {
+          const pos = getPointerPos(e, uptakeCanvas);
+          const hit = findNearestControlPoint(pos.x, pos.y);
+          if (hit >= 0) {
+            draggingPointIdx = hit;
+            uptakeCanvas.style.cursor = 'grabbing';
+            updateUI();
+          }
+        });
+
+        window.addEventListener('mousemove', (e) => {
+          if (draggingPointIdx >= 0) {
+            const pos = getPointerPos(e, uptakeCanvas);
+            handleDragMove(pos.x, pos.y);
+          } else {
+            const pos = getPointerPos(e, uptakeCanvas);
+            const hit = findNearestControlPoint(pos.x, pos.y);
+            uptakeCanvas.style.cursor = hit >= 0 ? 'grab' : 'default';
+          }
+        });
+
+        window.addEventListener('mouseup', () => {
+          if (draggingPointIdx >= 0) {
+            draggingPointIdx = -1;
+            uptakeCanvas.style.cursor = 'default';
+            updateUI();
+          }
+        });
+
+        uptakeCanvas.addEventListener('touchstart', (e) => {
+          const pos = getPointerPos(e, uptakeCanvas);
+          const hit = findNearestControlPoint(pos.x, pos.y);
+          if (hit >= 0) {
+            draggingPointIdx = hit;
+            e.preventDefault();
+            updateUI();
+          }
+        }, { passive: false });
+
+        window.addEventListener('touchmove', (e) => {
+          if (draggingPointIdx >= 0) {
+            const pos = getPointerPos(e, uptakeCanvas);
+            handleDragMove(pos.x, pos.y);
+            e.preventDefault();
+          }
+        }, { passive: false });
+
+        window.addEventListener('touchend', () => {
+          if (draggingPointIdx >= 0) {
+            draggingPointIdx = -1;
+            updateUI();
+          }
+        });
+
+        // Интерактивность тепловой карты «Цена × Охват» (наведение + клик для применения параметров)
+        const heatmapCanvas = document.getElementById('canvasHeatmap');
+        function getHeatmapCoords(evt) {
+          if (!heatmapBounds) return null;
+          const pos = getPointerPos(evt, heatmapCanvas);
+          const { padL, padT, plotW, plotH, pMin, pMax, uMin, uMax } = heatmapBounds;
+          if (pos.x < padL || pos.x > padL + plotW || pos.y < padT || pos.y > padT + plotH) {
+            return null;
+          }
+          const nx = (pos.x - padL) / plotW;
+          const ny = 1 - (pos.y - padT) / plotH;
+          const priceK = Math.round((pMin + nx * (pMax - pMin)) / 5) * 5;
+          const uptakePct = Math.round(uMin + ny * (uMax - uMin));
+          return { mx: pos.x, my: pos.y, priceK, uptakePct };
+        }
+
+        heatmapCanvas.addEventListener('mousemove', (e) => {
+          const hit = getHeatmapCoords(e);
+          heatmapHover = hit;
+          const statusEl = document.getElementById('heatmapHoverStatus');
+          if (hit && statusEl) {
+            const simTest = simulateScenario(state, {
+              regime: 'full',
+              overridePriceNew: hit.priceK,
+              uptakeTargetOverride: hit.uptakePct,
+              skipManagement: true
+            });
+            const gap = simTest.peakDeficit;
+            statusEl.textContent = gap <= 0.01
+              ? `Цена ${hit.priceK} тыс. × Охват ${hit.uptakePct}% → В рамках бюджета (Пик ${fmtInt(simTest.peakBia)} млн)`
+              : `Цена ${hit.priceK} тыс. × Охват ${hit.uptakePct}% → Дефицит ${fmtInt(gap)} млн тг`;
+          }
+          drawHeatmapCanvas(simulateScenario(state));
+        });
+
+        heatmapCanvas.addEventListener('mouseleave', () => {
+          heatmapHover = null;
+          const statusEl = document.getElementById('heatmapHoverStatus');
+          if (statusEl) {
+            statusEl.textContent = 'Наведите или нажмите на любую точку карты для расчёта';
+          }
+          drawHeatmapCanvas(simulateScenario(state));
+        });
+
+        heatmapCanvas.addEventListener('click', (e) => {
+          const hit = getHeatmapCoords(e);
+          if (!hit) return;
+          state.regime = 'full';
+          state.priceNew = Math.max(100, Math.min(900, hit.priceK));
+          state.targetUptake5 = Math.max(10, Math.min(100, hit.uptakePct));
+          const start = state.baseUptake0;
+          const weights = [0.22, 0.50, 0.78, 0.93, 1.0];
+          for (let i = 0; i < 5; i++) {
+            state.uptake[i] = Math.round(start + (state.targetUptake5 - start) * weights[i]);
+          }
+          syncSlidersFromState();
+          updateUI();
+        });
+
+        // ResizeObserver для мгновенной перерисовки графиков при изменении размера окна/панелей
+        const ro = new ResizeObserver(() => {
+          const res = simulateScenario(state);
+          drawAllCanvases(res);
+        });
+        document.querySelectorAll('.canvas-wrap').forEach(el => ro.observe(el));
+
+        // Плавная пульсация маркера на матрице 2x2
+        function animatePulse() {
+          pulsePhase += 0.08;
+          const res = simulateScenario(state);
+          drawMatrixCanvas(res);
+          requestAnimationFrame(animatePulse);
+        }
+        requestAnimationFrame(animatePulse);
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        initControls();
+        syncSlidersFromState();
+        updateUI();
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTA & ICER Decision Hub | AlmaU Academic Edition — Revised</title>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <style>
+        :root {
+            --bg: #080c14;
+            --card-bg: #0f172a;
+            --card-border: rgba(255, 255, 255, 0.08);
+            --neon-blue: #3b82f6;
+            --neon-cyan: #06b6d4;
+            --neon-amber: #f59e0b;
+            --neon-green: #10b981;
+            --neon-red: #ef4444;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            margin: 0;
+            padding: 16px;
+        }
+
+        .container { max-width: 1360px; margin: 0 auto; }
+
+        header {
+            background: linear-gradient(145deg, #1e293b, #0f172a);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 16px 24px;
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+
+        .header-title h1 {
+            margin: 0;
+            font-size: 20px;
+            background: linear-gradient(90deg, #3b82f6, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header-title p { margin: 4px 0 0 0; font-size: 12px; color: var(--text-muted); }
+
+        .lang-switch {
+            background: #080c14;
+            padding: 3px;
+            border-radius: 8px;
+            display: flex;
+            gap: 4px;
+            border: 1px solid var(--card-border);
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 6px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 12px;
+            transition: all 0.2s;
+        }
+
+        .lang-btn.active { background: var(--neon-blue); color: #fff; box-shadow: 0 0 10px rgba(59,130,246,0.4); }
+
+        /* Табы */
+        .tabs-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+        .tab-btn {
+            background: #0f172a;
+            border: 1px solid var(--card-border);
+            padding: 10px 18px;
+            border-radius: 8px;
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .tab-btn.active {
+            background: #1e293b;
+            color: var(--neon-cyan);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 12px rgba(6,182,212,0.2);
+        }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        /* Сетка Калькулятора */
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 390px 1fr;
+            gap: 16px;
+            align-items: start;
+        }
+
+        @media (max-width: 960px) { .grid-layout { grid-template-columns: 1fr; } }
+
+        .card {
+            background: #0f172a;
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .card h2 {
+            margin-top: 0;
+            font-size: 15px;
+            color: var(--neon-blue);
+            border-bottom: 1px solid var(--card-border);
+            padding-bottom: 8px;
+        }
+
+        /* Винтажные слайдеры с красной меткой посередине */
+        .slider-group { margin-bottom: 14px; position: relative; }
+        .slider-group label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+        .slider-group span.val { color: var(--neon-cyan); font-family: monospace; font-weight: bold; }
+
+        .slider-track-container {
+            position: relative;
+            width: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .slider-center-mark {
+            position: absolute;
+            left: 50%;
+            top: -2px;
+            bottom: -2px;
+            width: 2px;
+            background-color: var(--neon-red);
+            z-index: 1;
+            box-shadow: 0 0 4px var(--neon-red);
+        }
+
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: #1e293b;
+            outline: none;
+            position: relative;
+            z-index: 2;
+        }
+
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3b82f6, #06b6d4);
+            cursor: pointer;
+            border: 2px solid #ffffff;
+            box-shadow: 0 0 8px rgba(6, 182, 212, 0.8);
+        }
+
+        .explanation-block {
+            background: #131d31;
+            border-left: 4px solid var(--neon-cyan);
+            border-radius: 8px;
+            padding: 16px;
+            font-size: 11px;
+            line-height: 1.6;
+            color: var(--text-muted);
+        }
+
+        .explanation-block h3 { margin: 0 0 8px 0; font-size: 13px; color: #ffffff; }
+
+        /* 3D Flip Карточки */
+        .flip-cards-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .flip-card {
+            background-color: transparent;
+            height: 125px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.5s ease-in-out;
+            transform-style: preserve-3d;
+        }
+
+        .flip-card.is-flipped .flip-card-inner { transform: rotateY(180deg); }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 8px;
+            border: 1px solid var(--card-border);
+            padding: 8px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .flip-card-front { background: #131d31; }
+        .flip-card-back {
+            background: #1e293b;
+            color: var(--text-main);
+            transform: rotateY(180deg);
+            border-color: var(--neon-cyan);
+            font-size: 10px;
+            line-height: 1.35;
+            text-align: left;
+            padding: 8px;
+        }
+
+        .kpi-title { font-size: 10px; color: var(--text-muted); text-transform: uppercase; font-weight: bold; }
+        .kpi-value { font-size: 15px; font-weight: 800; margin-top: 4px; color: #ffffff; }
+        .flip-hint { font-size: 8px; color: var(--neon-cyan); margin-top: 4px; opacity: 0.8; }
+
+        .chart-box { position: relative; height: 420px; width: 100%; }
+
+        /* SVG Схемы */
+        .flow-diagram-wrapper {
+            background: #0f172a;
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .svg-container {
+            width: 100%;
+            height: auto;
+            max-width: 1100px;
+            margin: 0 auto;
+            display: block;
+        }
+
+        .node-rect {
+            fill: #131d31;
+            stroke: var(--card-border);
+            stroke-width: 1.5;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .node-rect.active, .node-rect:hover {
+            fill: #1e293b;
+            stroke: var(--neon-amber);
+            filter: drop-shadow(0px 0px 8px rgba(245, 158, 11, 0.5));
+        }
+
+        .node-text-main { fill: #ffffff; font-size: 11px; font-weight: bold; }
+        .node-text-sub { fill: #94a3b8; font-size: 9px; }
+
+        .arrow-line {
+            stroke: #334155;
+            stroke-width: 1.5;
+            fill: none;
+            transition: all 0.3s;
+        }
+
+        .arrow-line.active {
+            stroke: var(--neon-amber);
+            stroke-width: 2.5;
+            stroke-dasharray: 6;
+            animation: dash 1s linear infinite;
+        }
+
+        @keyframes dash { to { stroke-dashoffset: -12; } }
+
+        .flow-detail-card {
+            background: #131d31;
+            border: 1px solid var(--neon-cyan);
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 16px;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .flow-detail-card h4 { margin: 0 0 6px 0; color: var(--neon-cyan); font-size: 14px; }
+
+        .flow-detail-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .flow-detail-item {
+            background: #0f172a;
+            border: 1px solid var(--card-border);
+            border-radius: 6px;
+            padding: 10px;
+        }
+
+        .flow-detail-label {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--neon-amber);
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+        }
+
+        .flow-detail-value { margin: 0; color: var(--text-muted); font-size: 10px; line-height: 1.45; }
+
+        .method-note {
+            margin-top: 12px;
+            padding: 10px 12px;
+            background: rgba(59, 130, 246, .08);
+            border: 1px solid rgba(59, 130, 246, .25);
+            border-radius: 7px;
+            color: var(--text-muted);
+            font-size: 10px;
+            line-height: 1.5;
+        }
+
+        .nice-header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--card-border);
+            padding-bottom: 12px;
+        }
+
+        .route-picker { display: flex; gap: 8px; }
+        .route-btn {
+            background: #131d31;
+            border: 1px solid var(--card-border);
+            color: var(--text-muted);
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .route-btn.active {
+            background: var(--neon-amber);
+            color: #000;
+            border-color: var(--neon-amber);
+            box-shadow: 0 0 12px rgba(245, 158, 11, 0.4);
+        }
+
+        .tag-cloud { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+        .tag-item { background: #1e293b; color: var(--neon-cyan); padding: 3px 8px; border-radius: 4px; font-size: 10px; font-family: monospace; }
+
+        @media (max-width: 760px) {
+            header, .nice-header-bar { align-items: flex-start; flex-direction: column; gap: 12px; }
+            .flip-cards-row, .flow-detail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .flow-diagram-wrapper { padding: 12px; overflow-x: auto; }
+            .svg-container { min-width: 760px; }
+        }
+
+        @media (max-width: 480px) {
+            .flip-cards-row, .flow-detail-grid { grid-template-columns: 1fr; }
+            .route-picker { flex-wrap: wrap; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="header-title">
+            <h1 id="t-app-title">HTA & ICER Decision Hub | Pro Analytics</h1>
+            <p id="t-app-sub">Аналитическая система оценки медицинских технологий и доказательного менеджмента</p>
+        </div>
+        <div class="lang-switch">
+            <button class="lang-btn active" id="btn-lang-ru" onclick="setLanguage('ru')">RU</button>
+            <button class="lang-btn" id="btn-lang-en" onclick="setLanguage('en')">EN</button>
+        </div>
+    </header>
+
+    <div class="tabs-nav">
+        <button type="button" class="tab-btn active" onclick="switchTab('calc', this)">📈 <span id="t-tab1">1. Калькулятор ICER (4 квадранта)</span></button>
+        <button type="button" class="tab-btn" onclick="switchTab('flow', this)">🗺️ <span id="t-tab2">2. Универсальная схема процесса HTA</span></button>
+        <button type="button" class="tab-btn" onclick="switchTab('nice', this)">🏛️ <span id="t-tab3">3. Учебная схема NICE (PMG36)</span></button>
+    </div>
+
+    <!-- ВКЛАДКА 1: КАЛЬКУЛЯТОР ICER -->
+    <div id="tab-calc" class="tab-content active">
+        <div class="grid-layout">
+            <div>
+                <div class="card">
+                    <h2 id="t-sec-params">Параметры Модели</h2>
+
+                    <div class="slider-group">
+                        <label><span id="l-stdcost">Затраты стандартной помощи ($/пациент)</span>: <span id="v-stdcost" class="val">5,000</span></label>
+                        <div class="slider-track-container">
+                            <div class="slider-center-mark"></div>
+                            <input type="range" id="stdCost" min="1000" max="20000" step="500" value="5000">
+                        </div>
+                    </div>
+
+                    <div class="slider-group">
+                        <label><span id="l-stdqaly">Ожидаемые QALY стандартной помощи</span>: <span id="v-stdqaly" class="val">1.20</span></label>
+                        <div class="slider-track-container">
+                            <div class="slider-center-mark"></div>
+                            <input type="range" id="stdQaly" min="0.1" max="3.0" step="0.05" value="1.2">
+                        </div>
+                    </div>
+
+                    <div class="slider-group">
+                        <label><span id="l-newcost">Затраты новой технологии ($/пациент)</span>: <span id="v-newcost" class="val">9,000</span></label>
+                        <div class="slider-track-container">
+                            <div class="slider-center-mark"></div>
+                            <input type="range" id="newCost" min="1000" max="40000" step="500" value="9000">
+                        </div>
+                    </div>
+
+                    <div class="slider-group">
+                        <label><span id="l-newqaly">Ожидаемые QALY новой технологии</span>: <span id="v-newqaly" class="val">1.80</span></label>
+                        <div class="slider-track-container">
+                            <div class="slider-center-mark"></div>
+                            <input type="range" id="newQaly" min="0.1" max="4.0" step="0.05" value="1.8">
+                        </div>
+                    </div>
+
+                    <div class="slider-group">
+                        <label><span id="l-wtp">Порог экономической приемлемости λ ($/QALY)</span>: <span id="v-wtp" class="val">20,000</span></label>
+                        <div class="slider-track-container">
+                            <div class="slider-center-mark"></div>
+                            <input type="range" id="wtp" min="5000" max="50000" step="1000" value="20000">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="explanation-block">
+                    <h3 id="t-exp-title">📚 Как читать результат</h3>
+                    <div id="t-exp-body">
+                        • <strong>QALY</strong> объединяет продолжительность и качество жизни.<br>
+                        • <strong>ICER = ΔC / ΔQALY</strong>; <strong>INMB = λ × ΔQALY − ΔC</strong>.<br>
+                        • При INMB ≥ 0 технология экономически приемлема при выбранном пороге λ.<br>
+                        • Результат является учебным детерминированным сценарием, а не готовой HTA-рекомендацией.
+                    </div>
+                </div>
+                <div class="method-note" id="t-model-note"></div>
+            </div>
+
+            <div class="card">
+                <div class="flip-cards-row">
+                    <div class="flip-card" id="fc1" data-flipped="false" onclick="toggleCard('fc1')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <div class="kpi-title" id="k-dcost">Δ Затраты (ΔC)</div>
+                                <div class="kpi-value" id="resDCost">+$4,000</div>
+                                <div class="flip-hint" id="h-fc1">↻ нажми для анализа</div>
+                            </div>
+                            <div class="flip-card-back" id="b-dcost">Загрузка...</div>
+                        </div>
+                    </div>
+
+                    <div class="flip-card" id="fc2" data-flipped="false" onclick="toggleCard('fc2')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <div class="kpi-title" id="k-dqaly">Δ Эффект (ΔQALY)</div>
+                                <div class="kpi-value" id="resDQaly">+0.60</div>
+                                <div class="flip-hint" id="h-fc2">↻ нажми для анализа</div>
+                            </div>
+                            <div class="flip-card-back" id="b-dqaly">Загрузка...</div>
+                        </div>
+                    </div>
+
+                    <div class="flip-card" id="fc3" data-flipped="false" onclick="toggleCard('fc3')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <div class="kpi-title" id="k-icer">ICER (ΔC/ΔQALY)</div>
+                                <div class="kpi-value" id="resIcer">$6,667</div>
+                                <div class="flip-hint" id="h-fc3">↻ нажми для анализа</div>
+                            </div>
+                            <div class="flip-card-back" id="b-icer">Загрузка...</div>
+                        </div>
+                    </div>
+
+                    <div class="flip-card" id="fc4" data-flipped="false" onclick="toggleCard('fc4')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <div class="kpi-title" id="k-verdict">Детерм. результат</div>
+                                <div class="kpi-value" id="resVerdict" style="color:var(--neon-green);">Приемлемо при λ</div>
+                                <div class="flip-hint" id="h-fc4">↻ нажми для анализа</div>
+                            </div>
+                            <div class="flip-card-back" id="b-verdict">Загрузка...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 id="t-plane-title">Плоскость экономической эффективности (Cost-Effectiveness Plane)</h2>
+                <div class="chart-box">
+                    <canvas id="ceaChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ВКЛАДКА 2: ПОЛНАЯ ИНТЕРАКТИВНАЯ СХЕМА HTA (RESEARCHGATE) -->
+    <div id="tab-flow" class="tab-content">
+        <div class="flow-diagram-wrapper">
+            <svg class="svg-container" viewBox="0 0 1000 540" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <marker id="arr2" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#f59e0b"/>
+                    </marker>
+                </defs>
+
+                <text x="150" y="25" fill="#f59e0b" font-size="13" font-weight="bold" text-anchor="middle" id="s-col1">Шаги принятия решений</text>
+                <text x="450" y="25" fill="#f59e0b" font-size="13" font-weight="bold" text-anchor="middle" id="s-col2">Ключевые вопросы оценки</text>
+                <text x="800" y="25" fill="#f59e0b" font-size="13" font-weight="bold" text-anchor="middle" id="s-col3">Процесс HTA / ОМТ</text>
+
+                <!-- Векторные стрелки 5 шагов -->
+                <path d="M 150 80 L 150 120" class="arrow-line a-step1 active" marker-end="url(#arr2)"/>
+                <path d="M 150 170 L 150 210" class="arrow-line a-step2" marker-end="url(#arr2)"/>
+                <path d="M 150 260 L 150 320" class="arrow-line a-step3" marker-end="url(#arr2)"/>
+                <path d="M 150 370 L 150 430" class="arrow-line a-step4" marker-end="url(#arr2)"/>
+
+                <path d="M 250 60 L 330 60" class="arrow-line a-step1 active" marker-end="url(#arr2)"/>
+                <path d="M 250 145 L 330 145" class="arrow-line a-step2" marker-end="url(#arr2)"/>
+                <path d="M 250 235 L 330 235" class="arrow-line a-step3" marker-end="url(#arr2)"/>
+                <path d="M 250 345 L 330 345" class="arrow-line a-step4" marker-end="url(#arr2)"/>
+                <path d="M 250 455 L 330 455" class="arrow-line a-step5" marker-end="url(#arr2)"/>
+
+                <path d="M 570 60 L 670 60" class="arrow-line a-step1 active" marker-end="url(#arr2)"/>
+                <path d="M 570 145 L 670 205" class="arrow-line a-step2" marker-end="url(#arr2)"/>
+                <path d="M 570 235 L 670 235" class="arrow-line a-step3" marker-end="url(#arr2)"/>
+                <path d="M 570 345 L 670 335" class="arrow-line a-step4" marker-end="url(#arr2)"/>
+                <path d="M 570 455 L 670 440" class="arrow-line a-step5" marker-end="url(#arr2)"/>
+
+                <!-- Колонка 1: 5 Шагов -->
+                <g onclick="selectNode2(1)">
+                    <rect x="50" y="40" width="200" height="40" rx="6" class="node-rect active" id="nr2-1"/>
+                    <text x="150" y="64" class="node-text-main" text-anchor="middle" id="sn2-1">Заявка на HTA</text>
+                </g>
+
+                <g onclick="selectNode2(2)">
+                    <rect x="50" y="120" width="200" height="50" rx="6" class="node-rect" id="nr2-2"/>
+                    <text x="150" y="142" class="node-text-main" text-anchor="middle" id="sn2-2-1">Медицинская технология</text>
+                    <text x="150" y="156" class="node-text-main" text-anchor="middle" id="sn2-2-2">Определение проблемы</text>
+                </g>
+
+                <g onclick="selectNode2(3)">
+                    <rect x="50" y="210" width="200" height="50" rx="6" class="node-rect" id="nr2-3"/>
+                    <text x="150" y="240" class="node-text-main" text-anchor="middle" id="sn2-3">Анализ политики</text>
+                </g>
+
+                <g onclick="selectNode2(4)">
+                    <rect x="50" y="320" width="200" height="50" rx="6" class="node-rect" id="nr2-4"/>
+                    <text x="150" y="350" class="node-text-main" text-anchor="middle" id="sn2-4">Рекомендация</text>
+                </g>
+
+                <g onclick="selectNode2(5)">
+                    <rect x="50" y="430" width="200" height="50" rx="6" class="node-rect" id="nr2-5"/>
+                    <text x="150" y="460" class="node-text-main" text-anchor="middle" id="sn2-5">Принятие решения</text>
+                </g>
+
+                <!-- Колонка 2: Вопросы -->
+                <rect x="330" y="40" width="240" height="40" rx="6" class="node-rect"/>
+                <text x="450" y="64" class="node-text-sub" text-anchor="middle" id="sq2-1">Почему тема приоритетна?</text>
+
+                <rect x="330" y="120" width="240" height="50" rx="6" class="node-rect"/>
+                <text x="450" y="148" class="node-text-sub" text-anchor="middle" id="sq2-2">Кого, что и с чем сравниваем?</text>
+
+                <rect x="330" y="210" width="240" height="50" rx="6" class="node-rect"/>
+                <text x="450" y="238" class="node-text-sub" text-anchor="middle" id="sq2-3">Что показывают данные?</text>
+
+                <rect x="330" y="320" width="240" height="50" rx="6" class="node-rect"/>
+                <text x="450" y="348" class="node-text-sub" text-anchor="middle" id="sq2-4">Как учесть контекст?</text>
+
+                <rect x="330" y="430" width="240" height="50" rx="6" class="node-rect"/>
+                <text x="450" y="458" class="node-text-sub" text-anchor="middle" id="sq2-5">Как внедрить и пересмотреть?</text>
+
+                <!-- Колонка 3: Стандарты HTA -->
+                <rect x="670" y="40" width="240" height="120" rx="6" class="node-rect"/>
+                <text x="790" y="60" class="node-text-main" text-anchor="middle" id="sp2-1">Определение процесса HTA</text>
+                <text x="790" y="80" class="node-text-sub" text-anchor="middle" id="sp2-1-sub1">• Структура и управление</text>
+                <text x="790" y="95" class="node-text-sub" text-anchor="middle" id="sp2-1-sub2">• Принципы и приоритеты</text>
+
+                <rect x="670" y="180" width="240" height="90" rx="6" class="node-rect"/>
+                <text x="790" y="200" class="node-text-main" text-anchor="middle" id="sp2-2">Оценка доказательств</text>
+                <text x="790" y="220" class="node-text-sub" text-anchor="middle" id="sp2-2-sub">• Клинический и ICER анализ</text>
+                <text x="790" y="238" class="node-text-sub" text-anchor="middle" id="sp2-2-sub2">• Неопределённость и влияние на бюджет</text>
+
+                <rect x="670" y="290" width="240" height="90" rx="6" class="node-rect"/>
+                <text x="790" y="310" class="node-text-main" text-anchor="middle" id="sp2-3">Контекстуализация</text>
+                <text x="790" y="330" class="node-text-sub" text-anchor="middle" id="sp2-3-sub">• Порог WTP и ценности</text>
+                <text x="790" y="348" class="node-text-sub" text-anchor="middle" id="sp2-3-sub2">• Равенство, тяжесть и реализуемость</text>
+
+                <rect x="670" y="400" width="240" height="80" rx="6" class="node-rect"/>
+                <text x="790" y="420" class="node-text-main" text-anchor="middle" id="sp2-4">Внедрение и мониторинг</text>
+                <text x="790" y="440" class="node-text-sub" text-anchor="middle" id="sp2-4-sub">• Аудит влияния на бюджет</text>
+                <text x="790" y="456" class="node-text-sub" text-anchor="middle" id="sp2-4-sub2">• RWE, переоценка, дезинвестиции</text>
+            </svg>
+
+            <div class="flow-detail-card" aria-live="polite">
+                <h4 id="f2-det-title">Этап 1: Request for HTA Support</h4>
+                <p id="f2-det-body" style="margin:0; color:var(--text-muted);">
+                    Нажмите на любой блок слева, чтобы отследить активную цепочку связей.
+                </p>
+                <div class="flow-detail-grid">
+                    <div class="flow-detail-item"><span class="flow-detail-label" id="f2-label-input">Входы</span><p class="flow-detail-value" id="f2-det-input"></p></div>
+                    <div class="flow-detail-item"><span class="flow-detail-label" id="f2-label-methods">Методы</span><p class="flow-detail-value" id="f2-det-methods"></p></div>
+                    <div class="flow-detail-item"><span class="flow-detail-label" id="f2-label-output">Результат</span><p class="flow-detail-value" id="f2-det-output"></p></div>
+                    <div class="flow-detail-item"><span class="flow-detail-label" id="f2-label-risk">Контроль качества</span><p class="flow-detail-value" id="f2-det-risk"></p></div>
+                </div>
+                <div class="method-note" id="f2-note"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ВКЛАДКА 3: ИНТЕРАКТИВНАЯ SVG-СХЕМА РЕГЛАМЕНТА NICE -->
+    <div id="tab-nice" class="tab-content">
+        <div class="flow-diagram-wrapper">
+            <div class="nice-header-bar">
+                <div>
+                    <h2 style="margin:0; font-size:16px; color:var(--neon-amber);" id="t-nice-title">Учебная схема процесса NICE на основе PMG36</h2>
+                    <p style="margin:4px 0 0 0; font-size:11px; color:var(--text-muted);" id="t-nice-sub">Упрощённая карта: фактическая траектория и сроки зависят от темы, консультаций и необходимости дополнительного анализа</p>
+                </div>
+                <div class="route-picker">
+                    <button type="button" class="route-btn active" onclick="setNiceRoute('sta')" id="btn-sta">STA — одна технология</button>
+                    <button type="button" class="route-btn" onclick="setNiceRoute('mta')" id="btn-mta">MTA — несколько технологий</button>
+                </div>
+            </div>
+
+            <svg class="svg-container" viewBox="0 0 1000 460" id="nice-svg"></svg>
+
+            <div class="flow-detail-card" style="border-color: var(--neon-amber);">
+                <h4 id="nd-title" style="color: var(--neon-amber);">Этап NICE</h4>
+                <p id="nd-body" style="margin:0; color:var(--text-muted);">Описание...</p>
+                <div class="tag-cloud" id="nd-tags"></div>
+                <div class="method-note">
+                    <span id="t-nice-note"></span><br>
+                    <a href="https://www.nice.org.uk/process/pmg36/" target="_blank" rel="noopener" style="color:var(--neon-cyan);">NICE PMG36 — official manual</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentLang = 'ru';
+    let currentNiceRoute = 'sta';
+    let currentNiceStage = 1;
+
+    const dict = {
+        ru: {
+            appTitle: "HTA & ICER Decision Hub | Academic Edition",
+            appSub: "Учебный тренажёр по оценке медицинских технологий и экономике здравоохранения",
+            tab1: "1. Калькулятор ICER (4 квадранта)",
+            tab2: "2. Универсальная схема процесса HTA",
+            tab3: "3. Учебная схема NICE (PMG36)",
+            secParams: "Параметры детерминированного сценария",
+            lStdCost: "Затраты стандартной помощи ($/пациент)", lStdQaly: "Ожидаемые QALY стандартной помощи",
+            lNewCost: "Затраты новой технологии ($/пациент)", lNewQaly: "Ожидаемые QALY новой технологии",
+            lWtp: "Порог экономической приемлемости λ ($/QALY)",
+            kDcost: "Δ Затраты (ΔC)", kDqaly: "Δ Эффект (ΔQALY)", kIcer: "ICER (ΔC/ΔQALY)", kVerdict: "Детерм. результат",
+            hintFlip: "↻ нажми для пояснения",
+            planeTitle: "Плоскость «затраты — эффективность» (Cost-Effectiveness Plane)",
+            expTitle: "📚 Как читать результат",
+            expBody: "• <strong>QALY</strong> объединяет продолжительность и качество жизни: 1 — год в полном здоровье, 0 — состояние, эквивалентное смерти; возможны отрицательные значения.<br>• <strong>ICER = ΔC / ΔQALY</strong>. Отношение особенно информативно, когда новая технология одновременно дороже и эффективнее.<br>• <strong>INMB = λ × ΔQALY − ΔC</strong>. При INMB ≥ 0 технология экономически приемлема при выбранном пороге λ; правило работает во всех квадрантах.<br>• <strong>Порог λ</strong> — критерий альтернативной стоимости/готовности системы платить, а не буквальный лимит бюджета.",
+            modelNote: "Учебное допущение: введены сопоставимые дисконтированные затраты и QALY на пациента за один и тот же горизонт. Это не полная HTA-рекомендация: отдельно нужны перспектива анализа, горизонт и ставки дисконтирования, неопределённость, влияние на бюджет, равенство, реализуемость и мнение пациентов.",
+            sCol1: "Этапы решения", sCol2: "Ключевые вопросы", sCol3: "Рабочие блоки HTA / ОМТ",
+            sn2_1: "Идентификация темы", sn2_2_1: "Медицинская технология", sn2_2_2: "Постановка задачи",
+            sn2_3: "Оценка доказательств", sn2_4: "Экспертная оценка", sn2_5: "Решение и внедрение",
+            sq2_1: "Почему тема приоритетна?", sq2_2: "Кого, что и с чем сравниваем?", sq2_3: "Что показывают данные?", sq2_4: "Как учесть контекст?", sq2_5: "Как внедрить и пересмотреть?",
+            sp2_1: "Управление процессом HTA", sp2_1_sub1: "• Мандат, роли и конфликты", sp2_1_sub2: "• Приоритеты и участие сторон",
+            sp2_2: "Оценка доказательств", sp2_2_sub: "• Клиника, безопасность и CUA/CEA", sp2_2_sub2: "• Неопределённость и бюджет",
+            sp2_3: "Экспертная оценка", sp2_3_sub: "• Ценность и альтернативные издержки", sp2_3_sub2: "• Равенство, тяжесть, реализация",
+            sp2_4: "Внедрение и мониторинг", sp2_4_sub: "• Бюджет, доступ и KPI", sp2_4_sub2: "• RWE, переоценка, дезинвестиции",
+            detailLabels: { input: "Входы", methods: "Методы", output: "Результат", risk: "Контроль качества" },
+            flowNote: "Схема показывает общий цикл HTA, а не регламент одной страны. Assessment (научная оценка), appraisal (ценностная и контекстная интерпретация) и окончательное решение плательщика — разные функции и могут выполняться разными органами.",
+            nodes2: {
+                1: { t: "Этап 1: Идентификация и приоритизация темы", b: "Формулируется управленческая потребность и определяется, оправдана ли полная HTA, rapid HTA или иной формат аналитической поддержки.", input: "Запрос ЛПР, бремя болезни, ожидаемое влияние технологии, существующие альтернативы.", methods: "Horizon scanning, критерии приоритизации, карта стейкхолдеров и конфликтов интересов.", output: "Краткое обоснование темы, владелец решения, маршрут и сроки оценки.", risk: "Прозрачные критерии отбора; исключение конфликта интересов и дублирования работ." },
+                2: { t: "Этап 2: Постановка задачи и scope", b: "Решение переводится в проверяемый протокол: кого лечим, какую технологию и компараторы оцениваем, какие исходы и подгруппы важны.", input: "Популяция, технология, компараторы, исходы, подгруппы, текущий клинический маршрут.", methods: "PICO(T), выбор перспективы, временного горизонта, исходов, компараторов и протокола.", output: "Утверждённый scope/decision problem и план анализа.", risk: "Компаратор отражает реальную практику; исходы значимы для пациентов; scope не меняется постфактум без обоснования." },
+                3: { t: "Этап 3: Оценка клинических и экономических доказательств", b: "Синтезируются данные об эффективности и безопасности, моделируются затраты и QALY, исследуются неопределённость и бюджетные последствия.", input: "РКИ и наблюдательные данные, ресурсы и цены, utilities, эпидемиология, экспертные допущения.", methods: "Систематический обзор; при необходимости NMA; CUA/CEA; модель; OWSA/PSA; сценарии и BIA.", output: "Базовый и сценарные результаты, ICER/INMB, CEAC, бюджетное влияние и ключевые драйверы.", risk: "Валидация модели, воспроизводимость, корректное дисконтирование, анализ структурной и параметрической неопределённости." },
+                4: { t: "Этап 4: Appraisal — контекстная интерпретация", b: "Комитет интерпретирует доказательства, а не просто сравнивает один ICER с порогом: учитываются неопределённость, тяжесть, равенство, реализуемость и голоса пациентов.", input: "Отчёт assessment, экспертные и пациентские материалы, правовые и организационные ограничения.", methods: "Структурированное обсуждение, deliberative appraisal, анализ этики, равенства и ценности информации.", output: "Проект рекомендации: да, нет, ограниченное применение, исследование или managed access — с условиями.", risk: "Явная логика решения, протокол разногласий, декларации интересов и отделение науки от ценностного суждения." },
+                5: { t: "Этап 5: Решение, внедрение и переоценка", b: "Уполномоченный плательщик или регулятор принимает решение, планирует внедрение и заранее задаёт условия мониторинга и пересмотра.", input: "Финальная рекомендация, бюджет и мощности, закупочные и клинические ограничения.", methods: "План внедрения, KPI, RWE/registry, аудит доступа, managed entry и периодическая переоценка.", output: "Финальное решение, финансирование и клинический маршрут; дата пересмотра и критерии продолжения/дезинвестиций.", risk: "Не путать регистрацию, HTA-рекомендацию, ценообразование, закуп и включение в формуляр — это разные решения." }
+            },
+            niceTitle: "Учебная схема процесса NICE на основе PMG36",
+            niceSub: "Упрощённая карта: фактическая траектория и сроки зависят от темы, консультаций и дополнительного анализа",
+            niceCol1: "Scope & материалы", niceCol2: "Независимая оценка", niceCol3: "Комитет & публикация",
+            niceFinalLine1: "Final guidance NICE", niceFinalLine2: "Внедрение и доступ — если рекомендовано",
+            btnSta: "STA — одна технология", btnMta: "MTA — несколько технологий",
+            niceNote: "PMG36 (редакция 31.03.2026): это учебное сокращение, не календарь проекта. Для лекарственных TA стандартный диапазон NICE с апреля 2026 года — £25 000–£35 000/QALY, но он не является автоматическим правилом. Коммерческие соглашения возможны на разных этапах и не образуют обязательный «торг VPAG». Положительная TA-рекомендация обычно связана с требованием финансирования в течение 3 месяцев, если в guidance не указан иной срок.",
+            niceData: {
+                sta: [
+                    { s: 1, badge: "SCOPE & START", t: "1. Scope и участники", b: "NICE формирует и публикует final scope: популяцию, технологию, компараторы и исходы; определяет consultees, commentators, экспертов и план процесса.", tags: ["Final scope", "Decision problem", "Stakeholders"] },
+                    { s: 2, badge: "56 ДНЕЙ НА ПОДАЧУ", t: "2. Досье компании", b: "Для single technology appraisal компания подаёт клинические и экономические доказательства по шаблону NICE. Экономическая модель может быть Марковской, partitioned survival или иной — выбор зависит от задачи.", tags: ["Company submission", "Clinical evidence", "Economic model"] },
+                    { s: 3, badge: "EAG REVIEW", t: "3. Независимая оценка", b: "Evidence Assessment Group критически оценивает досье и модель, запрашивает уточнения и выполняет дополнительные анализы. Учитываются материалы пациентов, клиницистов и других стейкхолдеров.", tags: ["EAG report", "Clarifications", "Sensitivity analysis"] },
+                    { s: 4, badge: "COMMITTEE", t: "4. Appraisal комитетом", b: "Комитет рассматривает клиническую и экономическую эффективность, неопределённость, тяжесть, равенство и практику NHS. Для лекарственных TA диапазон £25 000–£35 000/QALY — ориентир, а не механический отсекатель. При необходимости выпускается draft guidance и проводится консультация.", tags: ["Committee meeting", "Draft/Final draft", "Commercial arrangement if relevant"] },
+                    { s: 5, badge: "FDG → GUIDANCE", t: "5. Финализация", b: "Final draft guidance направляется consultees для проверки и возможной апелляции; после завершения процедур NICE публикует final guidance. Для положительных TA-рекомендаций финансирование обычно должно быть обеспечено в течение 3 месяцев, если не установлен иной срок.", tags: ["Final draft guidance", "Appeal / resolution", "Final guidance"] }
+                ],
+                mta: [
+                    { s: 1, badge: "MULTI-TECH SCOPE", t: "1. Scope и компараторы", b: "Scope охватывает несколько технологий для одного состояния или сложную тему. Заранее задаются релевантные компараторы, подгруппы, исходы и логика полного инкрементального сравнения.", tags: ["Multiple technologies", "Comparators", "Subgroups"] },
+                    { s: 2, badge: "84 ДНЯ НА ПОДАЧУ", t: "2. Материалы сторон", b: "Компании приглашаются подавать доказательства; для MTA срок подачи составляет 84 дня. EAG также использует систематические обзоры, данные экспертов и другие релевантные источники.", tags: ["Evidence submissions", "Systematic review", "Expert evidence"] },
+                    { s: 3, badge: "EAG ASSESSMENT", t: "3. Сравнительная оценка", b: "EAG оценивает клинические исходы и экономическую эффективность нескольких технологий и при необходимости строит модель. NMA используется только когда она методологически оправдана и доступны подходящие данные.", tags: ["EAG assessment", "NMA if appropriate", "Fully incremental analysis"] },
+                    { s: 4, badge: "COMMITTEE", t: "4. Appraisal комитетом", b: "Комитет сопоставляет варианты и формирует рекомендации для определённых популяций и условий применения. Это не обязательный «рейтинг фирм» и не отдельный конкурентный аукцион; коммерческие условия учитываются только если они представлены и допустимы.", tags: ["Appraisal", "Uncertainty", "Consultation if needed"] },
+                    { s: 5, badge: "FDG → GUIDANCE", t: "5. Финализация", b: "После final draft guidance, проверки фактов и возможной апелляции публикуется final guidance. Последовательность линий терапии указывается лишь тогда, когда это обосновано доказательствами и входит в рекомендации.", tags: ["Final draft guidance", "Appeal / resolution", "Implementation"] }
+                ]
+            },
+            chart: { technology: "Новая технология", comparator: "Компаратор", threshold: "Линия порога λ", projectionX: "Проекция ΔQALY", projectionY: "Проекция ΔC", xTitle: "ΔQALY относительно компаратора", yTitle: "Δ затраты ($/пациент)" }
+        },
+        en: {
+            appTitle: "HTA & ICER Decision Hub | Academic Edition",
+            appSub: "Teaching simulator for health technology assessment and health economics",
+            tab1: "1. ICER Calculator (4 quadrants)",
+            tab2: "2. Generic HTA Process Map",
+            tab3: "3. NICE Learning Map (PMG36)",
+            secParams: "Deterministic Scenario Inputs",
+            lStdCost: "Standard-care cost ($/patient)", lStdQaly: "Expected standard-care QALYs",
+            lNewCost: "New-technology cost ($/patient)", lNewQaly: "Expected new-technology QALYs",
+            lWtp: "Cost-effectiveness threshold λ ($/QALY)",
+            kDcost: "Δ Cost (ΔC)", kDqaly: "Δ Effect (ΔQALY)", kIcer: "ICER (ΔC/ΔQALY)", kVerdict: "Deterministic result",
+            hintFlip: "↻ click for explanation",
+            planeTitle: "Cost-Effectiveness Plane",
+            expTitle: "📚 How to read the result",
+            expBody: "• <strong>QALY</strong> combines length and quality of life: 1 is one year in full health, 0 is a state equivalent to death; negative values are possible.<br>• <strong>ICER = ΔC / ΔQALY</strong>. The ratio is most informative when the new technology is both more costly and more effective.<br>• <strong>INMB = λ × ΔQALY − ΔC</strong>. INMB ≥ 0 indicates cost-effectiveness at threshold λ and works in all quadrants.<br>• <strong>Threshold λ</strong> represents opportunity cost / willingness to pay, not a literal budget cap.",
+            modelNote: "Teaching assumption: inputs are comparable discounted per-patient costs and QALYs over the same time horizon. This is not a full HTA recommendation: perspective, horizon and discount rates, uncertainty, budget impact, equity, feasibility and patient input must also be assessed.",
+            sCol1: "Decision Stages", sCol2: "Key Questions", sCol3: "HTA Workstreams",
+            sn2_1: "Topic Identification", sn2_2_1: "Healthcare Technology", sn2_2_2: "Decision Problem",
+            sn2_3: "Evidence Assessment", sn2_4: "Appraisal", sn2_5: "Decision & Implementation",
+            sq2_1: "Why is the topic a priority?", sq2_2: "What, for whom and versus what?", sq2_3: "What does the evidence show?", sq2_4: "How does context change meaning?", sq2_5: "How will it be implemented and reviewed?",
+            sp2_1: "HTA Governance", sp2_1_sub1: "• Mandate, roles and conflicts", sp2_1_sub2: "• Priorities and stakeholder input",
+            sp2_2: "Evidence Assessment", sp2_2_sub: "• Clinical, safety and CUA/CEA", sp2_2_sub2: "• Uncertainty and budget impact",
+            sp2_3: "Appraisal", sp2_3_sub: "• Value and opportunity cost", sp2_3_sub2: "• Equity, severity and feasibility",
+            sp2_4: "Implementation & Monitoring", sp2_4_sub: "• Budget, access and KPIs", sp2_4_sub2: "• RWE, reassessment, disinvestment",
+            detailLabels: { input: "Inputs", methods: "Methods", output: "Output", risk: "Quality control" },
+            flowNote: "This is a generic HTA cycle, not a country-specific regulation. Assessment (scientific analysis), appraisal (value and context) and the payer's final decision are distinct functions and may be performed by different bodies.",
+            nodes2: {
+                1: { t: "Stage 1: Topic identification and prioritisation", b: "The decision need is defined and the appropriate product is selected: full HTA, rapid HTA or another form of analytical support.", input: "Decision-maker request, disease burden, expected impact and existing alternatives.", methods: "Horizon scanning, prioritisation criteria, stakeholder and conflict-of-interest mapping.", output: "Topic brief, decision owner, appraisal route and timetable.", risk: "Transparent selection criteria; avoid conflicts of interest and duplicated work." },
+                2: { t: "Stage 2: Decision problem and scope", b: "The decision is translated into a testable protocol: population, technology, comparators, outcomes and relevant subgroups.", input: "Population, intervention, comparators, outcomes, subgroups and current pathway.", methods: "PICO(T), perspective, time horizon, outcomes, comparators and protocol definition.", output: "Agreed scope/decision problem and analysis plan.", risk: "Comparator reflects practice; outcomes matter to patients; post-hoc scope changes are justified." },
+                3: { t: "Stage 3: Clinical and economic evidence assessment", b: "Clinical and safety evidence is synthesised; costs and QALYs are modelled; uncertainty and budget impact are explored.", input: "Trials and observational data, resource use and prices, utilities, epidemiology and assumptions.", methods: "Systematic review; NMA if appropriate; CUA/CEA; modelling; OWSA/PSA; scenarios and BIA.", output: "Base case and scenarios, ICER/INMB, CEAC, budget impact and key drivers.", risk: "Model validation, reproducibility, discounting and structural/parameter uncertainty." },
+                4: { t: "Stage 4: Appraisal and contextual interpretation", b: "The committee interprets evidence rather than applying a single threshold mechanically, considering uncertainty, severity, equity, feasibility and patient evidence.", input: "Assessment report, expert and patient input, legal and organisational constraints.", methods: "Structured deliberation, ethical/equity assessment and value-of-information reasoning.", output: "Draft recommendation: yes, no, restricted use, research only or managed access, with conditions.", risk: "Explicit rationale, conflict declarations and a clear boundary between evidence and value judgement." },
+                5: { t: "Stage 5: Decision, implementation and reassessment", b: "The authorised payer or regulator decides, plans implementation and defines monitoring and reassessment in advance.", input: "Final recommendation, budget and capacity, procurement and clinical constraints.", methods: "Implementation plan, KPIs, RWE/registry, access audit, managed entry and periodic review.", output: "Final decision, funding and pathway; review date and continuation/disinvestment criteria.", risk: "Regulatory approval, HTA recommendation, pricing, procurement and formulary listing are separate decisions." }
+            },
+            niceTitle: "NICE Process Learning Map Based on PMG36",
+            niceSub: "Simplified map: the actual route and timing depend on the topic, consultation and further analysis",
+            niceCol1: "Scope & Evidence", niceCol2: "Independent Assessment", niceCol3: "Committee & Publication",
+            niceFinalLine1: "NICE final guidance", niceFinalLine2: "Implementation and access — if recommended",
+            btnSta: "STA — single technology", btnMta: "MTA — multiple technologies",
+            niceNote: "PMG36 (updated 31 March 2026): this is a teaching summary, not a project calendar. For medicines TAs, NICE's standard range has been £25,000–£35,000/QALY since April 2026, but it is not an automatic rule. Commercial arrangements may be considered at several points; there is no mandatory VPAG bargaining stage. A positive TA recommendation is normally linked to a 3-month funding requirement unless guidance specifies otherwise.",
+            niceData: {
+                sta: [
+                    { s: 1, badge: "SCOPE & START", t: "1. Scope & stakeholders", b: "NICE develops and publishes the final scope covering population, technology, comparators and outcomes, and identifies consultees, commentators, experts and the process plan.", tags: ["Final scope", "Decision problem", "Stakeholders"] },
+                    { s: 2, badge: "56-DAY SUBMISSION", t: "2. Company evidence", b: "For a single technology appraisal, the company submits clinical and economic evidence using the NICE template. The economic model may be Markov, partitioned survival or another suitable structure.", tags: ["Company submission", "Clinical evidence", "Economic model"] },
+                    { s: 3, badge: "EAG REVIEW", t: "3. Independent assessment", b: "The Evidence Assessment Group critically reviews the evidence and model, requests clarification and runs additional analyses. Patient, clinician and other stakeholder evidence is also considered.", tags: ["EAG report", "Clarifications", "Sensitivity analysis"] },
+                    { s: 4, badge: "COMMITTEE", t: "4. Committee appraisal", b: "The committee considers clinical and cost effectiveness, uncertainty, severity, equity and NHS practice. For medicines TAs, £25,000–£35,000/QALY is a guide rather than a mechanical cut-off. Draft guidance and consultation are used when required.", tags: ["Committee meeting", "Draft / final draft", "Commercial arrangement if relevant"] },
+                    { s: 5, badge: "FDG → GUIDANCE", t: "5. Finalisation", b: "Final draft guidance is issued to consultees for factual checks and possible appeal. NICE then publishes final guidance. Positive TA recommendations normally carry a 3-month funding requirement unless another period is specified.", tags: ["Final draft guidance", "Appeal / resolution", "Final guidance"] }
+                ],
+                mta: [
+                    { s: 1, badge: "MULTI-TECH SCOPE", t: "1. Scope & comparators", b: "The scope covers several technologies for one condition or a complex topic. Relevant comparators, subgroups, outcomes and the logic of fully incremental comparison are specified in advance.", tags: ["Multiple technologies", "Comparators", "Subgroups"] },
+                    { s: 2, badge: "84-DAY SUBMISSION", t: "2. Evidence submissions", b: "Companies are invited to submit evidence; the MTA submission deadline is 84 days. The EAG also uses systematic reviews, expert evidence and other relevant sources.", tags: ["Evidence submissions", "Systematic review", "Expert evidence"] },
+                    { s: 3, badge: "EAG ASSESSMENT", t: "3. Comparative assessment", b: "The EAG assesses clinical outcomes and cost effectiveness across technologies and may construct a model. NMA is used only when methodologically appropriate and supported by suitable data.", tags: ["EAG assessment", "NMA if appropriate", "Fully incremental analysis"] },
+                    { s: 4, badge: "COMMITTEE", t: "4. Committee appraisal", b: "The committee compares options and develops recommendations for defined populations and conditions. This is not a mandatory manufacturer ranking or competitive auction; commercial terms are considered only when submitted and permitted.", tags: ["Appraisal", "Uncertainty", "Consultation if needed"] },
+                    { s: 5, badge: "FDG → GUIDANCE", t: "5. Finalisation", b: "After final draft guidance, factual checks and any appeal, final guidance is published. Treatment sequencing is stated only when supported by evidence and included in the recommendation.", tags: ["Final draft guidance", "Appeal / resolution", "Implementation"] }
+                ]
+            },
+            chart: { technology: "New technology", comparator: "Comparator", threshold: "Threshold line λ", projectionX: "ΔQALY projection", projectionY: "ΔC projection", xTitle: "ΔQALY versus comparator", yTitle: "Incremental cost ($/patient)" }
+        }
+    };
+
+    function switchTab(tId, button) {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        if (button) button.classList.add('active');
+        document.getElementById('tab-' + tId).classList.add('active');
+    }
+
+    function forceResetCards() {
+        ['fc1', 'fc2', 'fc3', 'fc4'].forEach(id => {
+            const card = document.getElementById(id);
+            if (card) {
+                card.classList.remove('is-flipped');
+                card.setAttribute('data-flipped', 'false');
+            }
+        });
+    }
+
+    function toggleCard(id) {
+        const card = document.getElementById(id);
+        if (!card) return;
+        const isFlipped = card.getAttribute('data-flipped') === 'true';
+        if (isFlipped) {
+            card.classList.remove('is-flipped');
+            card.setAttribute('data-flipped', 'false');
+        } else {
+            card.classList.add('is-flipped');
+            card.setAttribute('data-flipped', 'true');
+        }
+    }
+
+    function selectNode2(id) {
+        document.querySelectorAll('#tab-flow .node-rect').forEach(r => r.classList.remove('active'));
+        const activeRect = document.getElementById(`nr2-${id}`);
+        if (activeRect) activeRect.classList.add('active');
+
+        document.querySelectorAll('#tab-flow .arrow-line').forEach(a => a.classList.remove('active'));
+        document.querySelectorAll(`#tab-flow .a-step${id}`).forEach(a => a.classList.add('active'));
+
+        const info = dict[currentLang].nodes2[id];
+        document.getElementById('f2-det-title').textContent = info.t;
+        document.getElementById('f2-det-body').textContent = info.b;
+        document.getElementById('f2-det-input').textContent = info.input;
+        document.getElementById('f2-det-methods').textContent = info.methods;
+        document.getElementById('f2-det-output').textContent = info.output;
+        document.getElementById('f2-det-risk').textContent = info.risk;
+    }
+
+    function renderNiceSvg() {
+        const svg = document.getElementById('nice-svg');
+        const t = dict[currentLang];
+        const data = t.niceData[currentNiceRoute];
+
+        svg.innerHTML = `
+            <defs>
+                <marker id="arr-nice" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 0 L 10 5 L 0 10 z" fill="#f59e0b"/>
+                </marker>
+            </defs>
+
+            <text x="150" y="30" fill="#f59e0b" font-weight="bold" text-anchor="middle">${t.niceCol1}</text>
+            <text x="500" y="30" fill="#f59e0b" font-weight="bold" text-anchor="middle">${t.niceCol2}</text>
+            <text x="850" y="30" fill="#f59e0b" font-weight="bold" text-anchor="middle">${t.niceCol3}</text>
+
+            <line x1="250" y1="85" x2="380" y2="85" class="arrow-line ${currentNiceStage === 1 ? 'active' : ''}" marker-end="url(#arr-nice)"/>
+            <line x1="500" y1="120" x2="500" y2="170" class="arrow-line ${currentNiceStage === 2 ? 'active' : ''}" marker-end="url(#arr-nice)"/>
+            <line x1="620" y1="200" x2="730" y2="200" class="arrow-line ${currentNiceStage === 3 ? 'active' : ''}" marker-end="url(#arr-nice)"/>
+            <line x1="850" y1="230" x2="850" y2="280" class="arrow-line ${currentNiceStage === 4 ? 'active' : ''}" marker-end="url(#arr-nice)"/>
+            <line x1="850" y1="340" x2="850" y2="375" class="arrow-line ${currentNiceStage === 5 ? 'active' : ''}" marker-end="url(#arr-nice)"/>
+
+            <g onclick="selectNiceStage(1)">
+                <rect x="50" y="60" width="200" height="50" rx="6" class="node-rect ${currentNiceStage === 1 ? 'active' : ''}" id="nr-nice-1"/>
+                <text x="150" y="85" class="node-text-main" text-anchor="middle">${data[0].t}</text>
+                <text x="150" y="100" class="node-text-sub" text-anchor="middle" fill="#f59e0b">${data[0].badge}</text>
+            </g>
+
+            <g onclick="selectNiceStage(2)">
+                <rect x="380" y="60" width="240" height="60" rx="6" class="node-rect ${currentNiceStage === 2 ? 'active' : ''}" id="nr-nice-2"/>
+                <text x="500" y="88" class="node-text-main" text-anchor="middle">${data[1].t}</text>
+                <text x="500" y="106" class="node-text-sub" text-anchor="middle" fill="#f59e0b">${data[1].badge}</text>
+            </g>
+
+            <g onclick="selectNiceStage(3)">
+                <rect x="380" y="170" width="240" height="60" rx="6" class="node-rect ${currentNiceStage === 3 ? 'active' : ''}" id="nr-nice-3"/>
+                <text x="500" y="198" class="node-text-main" text-anchor="middle">${data[2].t}</text>
+                <text x="500" y="216" class="node-text-sub" text-anchor="middle" fill="#f59e0b">${data[2].badge}</text>
+            </g>
+
+            <g onclick="selectNiceStage(4)">
+                <rect x="730" y="170" width="240" height="60" rx="6" class="node-rect ${currentNiceStage === 4 ? 'active' : ''}" id="nr-nice-4"/>
+                <text x="850" y="198" class="node-text-main" text-anchor="middle">${data[3].t}</text>
+                <text x="850" y="216" class="node-text-sub" text-anchor="middle" fill="#f59e0b">${data[3].badge}</text>
+            </g>
+
+            <g onclick="selectNiceStage(5)">
+                <rect x="730" y="280" width="240" height="60" rx="6" class="node-rect ${currentNiceStage === 5 ? 'active' : ''}" id="nr-nice-5"/>
+                <text x="850" y="308" class="node-text-main" text-anchor="middle">${data[4].t}</text>
+                <text x="850" y="326" class="node-text-sub" text-anchor="middle" fill="#10b981">${data[4].badge}</text>
+            </g>
+
+            <!-- Финальный узел: полностью внутри viewBox -->
+            <g>
+                <rect x="690" y="380" width="300" height="58" rx="6" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+                <text x="840" y="404" class="node-text-main" text-anchor="middle" fill="#10b981">${t.niceFinalLine1}</text>
+                <text x="840" y="421" class="node-text-sub" text-anchor="middle" fill="#10b981">${t.niceFinalLine2}</text>
+            </g>
+        `;
+        selectNiceStage(currentNiceStage);
+    }
+
+    function selectNiceStage(s) {
+        currentNiceStage = s;
+        document.querySelectorAll('#tab-nice .node-rect').forEach(r => r.classList.remove('active'));
+        const activeRect = document.getElementById(`nr-nice-${s}`);
+        if (activeRect) activeRect.classList.add('active');
+
+        const data = dict[currentLang].niceData[currentNiceRoute].find(i => i.s === s);
+        if (data) {
+            document.getElementById('nd-title').textContent = `${data.badge} — ${data.t}`;
+            document.getElementById('nd-body').textContent = data.b;
+
+            const tagsContainer = document.getElementById('nd-tags');
+            tagsContainer.innerHTML = '';
+            data.tags.forEach(t => {
+                const span = document.createElement('span');
+                span.className = 'tag-item';
+                span.textContent = t;
+                tagsContainer.appendChild(span);
+            });
+        }
+    }
+
+    function setNiceRoute(r) {
+        currentNiceRoute = r;
+        currentNiceStage = 1;
+        document.getElementById('btn-sta').classList.toggle('active', r === 'sta');
+        document.getElementById('btn-mta').classList.toggle('active', r === 'mta');
+        renderNiceSvg();
+    }
+
+    function setLanguage(lang) {
+        currentLang = lang;
+        document.getElementById('btn-lang-ru').classList.toggle('active', lang === 'ru');
+        document.getElementById('btn-lang-en').classList.toggle('active', lang === 'en');
+
+        const t = dict[lang];
+        document.getElementById('t-app-title').textContent = t.appTitle;
+        document.getElementById('t-app-sub').textContent = t.appSub;
+        document.getElementById('t-tab1').textContent = t.tab1;
+        document.getElementById('t-tab2').textContent = t.tab2;
+        document.getElementById('t-tab3').textContent = t.tab3;
+        document.getElementById('t-sec-params').textContent = t.secParams;
+        document.getElementById('l-stdcost').textContent = t.lStdCost;
+        document.getElementById('l-stdqaly').textContent = t.lStdQaly;
+        document.getElementById('l-newcost').textContent = t.lNewCost;
+        document.getElementById('l-newqaly').textContent = t.lNewQaly;
+        document.getElementById('l-wtp').textContent = t.lWtp;
+
+        document.getElementById('k-dcost').textContent = t.kDcost;
+        document.getElementById('k-dqaly').textContent = t.kDqaly;
+        document.getElementById('k-icer').textContent = t.kIcer;
+        document.getElementById('k-verdict').textContent = t.kVerdict;
+
+        document.getElementById('h-fc1').textContent = t.hintFlip;
+        document.getElementById('h-fc2').textContent = t.hintFlip;
+        document.getElementById('h-fc3').textContent = t.hintFlip;
+        document.getElementById('h-fc4').textContent = t.hintFlip;
+
+        document.getElementById('t-plane-title').textContent = t.planeTitle;
+        document.getElementById('t-exp-title').textContent = t.expTitle;
+        document.getElementById('t-exp-body').innerHTML = t.expBody;
+        document.getElementById('t-model-note').textContent = t.modelNote;
+
+        // Вкладка 2
+        document.getElementById('s-col1').textContent = t.sCol1;
+        document.getElementById('s-col2').textContent = t.sCol2;
+        document.getElementById('s-col3').textContent = t.sCol3;
+        document.getElementById('sn2-1').textContent = t.sn2_1;
+        document.getElementById('sn2-2-1').textContent = t.sn2_2_1;
+        document.getElementById('sn2-2-2').textContent = t.sn2_2_2;
+        document.getElementById('sn2-3').textContent = t.sn2_3;
+        document.getElementById('sn2-4').textContent = t.sn2_4;
+        document.getElementById('sn2-5').textContent = t.sn2_5;
+        document.getElementById('sq2-1').textContent = t.sq2_1;
+        document.getElementById('sq2-2').textContent = t.sq2_2;
+        document.getElementById('sq2-3').textContent = t.sq2_3;
+        document.getElementById('sq2-4').textContent = t.sq2_4;
+        document.getElementById('sq2-5').textContent = t.sq2_5;
+        document.getElementById('sp2-1').textContent = t.sp2_1;
+        document.getElementById('sp2-1-sub1').textContent = t.sp2_1_sub1;
+        document.getElementById('sp2-1-sub2').textContent = t.sp2_1_sub2;
+        document.getElementById('sp2-2').textContent = t.sp2_2;
+        document.getElementById('sp2-2-sub').textContent = t.sp2_2_sub;
+        document.getElementById('sp2-2-sub2').textContent = t.sp2_2_sub2;
+        document.getElementById('sp2-3').textContent = t.sp2_3;
+        document.getElementById('sp2-3-sub').textContent = t.sp2_3_sub;
+        document.getElementById('sp2-3-sub2').textContent = t.sp2_3_sub2;
+        document.getElementById('sp2-4').textContent = t.sp2_4;
+        document.getElementById('sp2-4-sub').textContent = t.sp2_4_sub;
+        document.getElementById('sp2-4-sub2').textContent = t.sp2_4_sub2;
+        document.getElementById('f2-label-input').textContent = t.detailLabels.input;
+        document.getElementById('f2-label-methods').textContent = t.detailLabels.methods;
+        document.getElementById('f2-label-output').textContent = t.detailLabels.output;
+        document.getElementById('f2-label-risk').textContent = t.detailLabels.risk;
+        document.getElementById('f2-note').textContent = t.flowNote;
+
+        // Вкладка 3
+        document.getElementById('t-nice-title').textContent = t.niceTitle;
+        document.getElementById('t-nice-sub').textContent = t.niceSub;
+        document.getElementById('btn-sta').textContent = t.btnSta;
+        document.getElementById('btn-mta').textContent = t.btnMta;
+        document.getElementById('t-nice-note').textContent = t.niceNote;
+
+        ceaChart.data.datasets[0].label = t.chart.technology;
+        ceaChart.data.datasets[1].label = t.chart.comparator;
+        ceaChart.data.datasets[2].label = t.chart.threshold;
+        ceaChart.data.datasets[3].label = t.chart.projectionX;
+        ceaChart.data.datasets[4].label = t.chart.projectionY;
+        ceaChart.options.scales.x.title.text = t.chart.xTitle;
+        ceaChart.options.scales.y.title.text = t.chart.yTitle;
+
+        selectNode2(1);
+        renderNiceSvg();
+        updateSimulation();
+    }
+
+    const ctx = document.getElementById('ceaChart').getContext('2d');
+    let ceaChart = new Chart(ctx, {
+        type: 'scatter',
+        data: {
+            datasets: [
+                { label: 'Новая технология', data: [{x: 0.6, y: 4000}], backgroundColor: '#06b6d4', borderColor: '#ffffff', borderWidth: 2, pointRadius: 8 },
+                { label: 'База (Standard Care)', data: [{x: 0, y: 0}], backgroundColor: '#10b981', pointRadius: 8 },
+                { label: 'Линия порога WTP', data: [], type: 'line', borderColor: '#f59e0b', borderDash: [6, 6], borderWidth: 2, fill: false, pointRadius: 0 },
+                { label: 'Проекция X', data: [], type: 'line', borderColor: 'rgba(255, 255, 255, 0.3)', borderDash: [3, 3], borderWidth: 1, pointRadius: 0 },
+                { label: 'Проекция Y', data: [], type: 'line', borderColor: 'rgba(255, 255, 255, 0.3)', borderDash: [3, 3], borderWidth: 1, pointRadius: 0 }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                x: { title: { display: true, text: '–Δ QALY   ◄   0 (База)   ►   +Δ QALY', color: '#94a3b8', font: {weight: 'bold'} }, min: -2.0, max: 2.0, grid: { color: function(c) { return c.tick.value === 0 ? '#3b82f6' : 'rgba(255,255,255,0.05)'; } } },
+                y: { title: { display: true, text: '–Δ Затраты ($)   ◄   0 (База)   ►   +Δ Затраты ($)', color: '#94a3b8', font: {weight: 'bold'} }, min: -20000, max: 20000, grid: { color: function(c) { return c.tick.value === 0 ? '#3b82f6' : 'rgba(255,255,255,0.05)'; } } }
+            },
+            plugins: { legend: { labels: { color: '#f8fafc', font: {size: 11} } } }
+        }
+    });
+
+    function updateSimulation() {
+        forceResetCards();
+
+        const stdCost = parseFloat(document.getElementById('stdCost').value);
+        const stdQaly = parseFloat(document.getElementById('stdQaly').value);
+        const newCost = parseFloat(document.getElementById('newCost').value);
+        const newQaly = parseFloat(document.getElementById('newQaly').value);
+        const wtp = parseFloat(document.getElementById('wtp').value);
+
+        document.getElementById('v-stdcost').textContent = stdCost.toLocaleString();
+        document.getElementById('v-stdqaly').textContent = stdQaly.toFixed(2);
+        document.getElementById('v-newcost').textContent = newCost.toLocaleString();
+        document.getElementById('v-newqaly').textContent = newQaly.toFixed(2);
+        document.getElementById('v-wtp').textContent = wtp.toLocaleString();
+
+        const dCost = newCost - stdCost;
+        const dQaly = newQaly - stdQaly;
+        const EPS = 1e-9;
+        const icer = Math.abs(dQaly) > EPS ? dCost / dQaly : null;
+        const inmb = (wtp * dQaly) - dCost;
+        const money = value => '$' + Math.round(Math.abs(value)).toLocaleString();
+        const inmbText = `${inmb >= -EPS ? '+' : '−'}${money(inmb)}`;
+
+        document.getElementById('resDCost').textContent = (dCost >= 0 ? '+' : '') + '$' + dCost.toLocaleString();
+        document.getElementById('resDQaly').textContent = (dQaly >= 0 ? '+' : '') + dQaly.toFixed(2);
+
+        const bCostEl = document.getElementById('b-dcost');
+        const bQalyEl = document.getElementById('b-dqaly');
+        const bIcerEl = document.getElementById('b-icer');
+        const bVerdEl = document.getElementById('b-verdict');
+        const vEl = document.getElementById('resVerdict');
+
+        if (dCost > 0) {
+            bCostEl.textContent = currentLang === 'ru' 
+                ? `Удорожание на $${dCost.toLocaleString()} на пациента. Требуются дополнительные бюджетные ассигнования.` 
+                : `Cost increase of $${dCost.toLocaleString()} per patient. Requires additional funding.`;
+        } else if (dCost < 0) {
+            bCostEl.textContent = currentLang === 'ru' 
+                ? `Экономия $${Math.abs(dCost).toLocaleString()} на пациента. Прямая финансовая выгода для системы.` 
+                : `Cost savings of $${Math.abs(dCost).toLocaleString()} per patient. Direct financial benefit.`;
+        } else {
+            bCostEl.textContent = currentLang === 'ru' ? "Затраты идентичны базовой терапии." : "Costs are identical to standard care.";
+        }
+
+        if (dQaly > 0) {
+            bQalyEl.textContent = currentLang === 'ru' 
+                ? `Прирост на +${dQaly.toFixed(2)} QALY. Улучшение качества и продолжительности жизни.` 
+                : `Gain of +${dQaly.toFixed(2)} QALY. Improved quality and length of life.`;
+        } else if (dQaly < 0) {
+            bQalyEl.textContent = currentLang === 'ru' 
+                ? `Снижение на ${dQaly.toFixed(2)} QALY. Ухудшение клинического исхода.` 
+                : `Loss of ${dQaly.toFixed(2)} QALY. Worse clinical outcome.`;
+        } else {
+            bQalyEl.textContent = currentLang === 'ru' ? "Клиническая эффективность эквивалентна." : "Clinical efficacy is equivalent.";
+        }
+
+        const isEquivalent = Math.abs(dCost) <= EPS && Math.abs(dQaly) <= EPS;
+        const dominates = dCost <= EPS && dQaly >= -EPS && !isEquivalent;
+        const dominated = dCost >= -EPS && dQaly <= EPS && !isEquivalent;
+
+        if (isEquivalent) {
+            document.getElementById('resIcer').textContent = currentLang === 'ru' ? 'Не определён' : 'Undefined';
+            vEl.textContent = currentLang === 'ru' ? 'Эквивалентно' : 'Equivalent';
+            vEl.style.color = 'var(--text-muted)';
+            bIcerEl.textContent = currentLang === 'ru' ? 'ΔC = 0 и ΔQALY = 0: ICER не определён и не нужен.' : 'ΔC = 0 and ΔQALY = 0: the ICER is undefined and unnecessary.';
+            bVerdEl.textContent = currentLang === 'ru' ? 'В базовом сценарии варианты экономически эквивалентны. Решение требует иных критериев.' : 'The options are economically equivalent in the base case; other criteria are needed.';
+        } else if (dominates) {
+            const strict = dCost < -EPS && dQaly > EPS;
+            document.getElementById('resIcer').textContent = currentLang === 'ru' ? 'Доминирует' : 'Dominates';
+            vEl.textContent = currentLang === 'ru' ? (strict ? 'Строго доминирует' : 'Слабое доминирование') : (strict ? 'Strict dominance' : 'Weak dominance');
+            vEl.style.color = 'var(--neon-green)';
+            bIcerEl.textContent = currentLang === 'ru' ? `ICER не нужен: технология не дороже и не менее эффективна. INMB = ${inmbText}.` : `ICER is unnecessary: the technology is no more costly and no less effective. INMB = ${inmbText}.`;
+            bVerdEl.textContent = currentLang === 'ru' ? 'Экономически предпочтительна в детерминированном сценарии; перед рекомендацией всё равно проверяются неопределённость, бюджет и внедрение.' : 'Economically preferred in this deterministic scenario; uncertainty, budget impact and implementation still require appraisal.';
+        } else if (dominated) {
+            const strict = dCost > EPS && dQaly < -EPS;
+            document.getElementById('resIcer').textContent = currentLang === 'ru' ? 'Доминируема' : 'Dominated';
+            vEl.textContent = currentLang === 'ru' ? (strict ? 'Строго доминируема' : 'Слабое доминирование базы') : (strict ? 'Strictly dominated' : 'Weakly dominated');
+            vEl.style.color = 'var(--neon-red)';
+            bIcerEl.textContent = currentLang === 'ru' ? `ICER не интерпретируется: технология не дешевле и не эффективнее. INMB = ${inmbText}.` : `ICER is not interpreted: the technology is no cheaper and no more effective. INMB = ${inmbText}.`;
+            bVerdEl.textContent = currentLang === 'ru' ? 'Экономически не предпочтительна в базовом сценарии. Это не заменяет полную оценку доказательств и подгрупп.' : 'Not economically preferred in the base case. This does not replace a full appraisal of evidence and subgroups.';
+        } else if (dQaly > EPS && dCost > EPS) {
+            document.getElementById('resIcer').textContent = money(icer);
+            const costEffective = inmb >= -EPS;
+            vEl.textContent = currentLang === 'ru' ? (costEffective ? 'Приемлемо при λ' : 'Неприемлемо при λ') : (costEffective ? 'Cost-effective at λ' : 'Not cost-effective at λ');
+            vEl.style.color = costEffective ? 'var(--neon-green)' : 'var(--neon-red)';
+            bIcerEl.textContent = currentLang === 'ru' ? `ICER = ${money(icer)}/QALY; порог λ = $${wtp.toLocaleString()}/QALY. INMB = ${inmbText}.` : `ICER = ${money(icer)}/QALY; threshold λ = $${wtp.toLocaleString()}/QALY. INMB = ${inmbText}.`;
+            bVerdEl.textContent = currentLang === 'ru' ? (costEffective ? 'Экономически приемлемо в базовом сценарии при выбранном λ; это не автоматическое решение о финансировании.' : 'Не является экономически приемлемым при выбранном λ; возможны пересмотр цены, подгруппы или сбор данных.') : (costEffective ? 'Cost-effective in the base case at the selected λ; this is not an automatic funding decision.' : 'Not cost-effective at the selected λ; price, subgroups or further evidence may be reconsidered.');
+        } else {
+            const costEffective = inmb >= -EPS;
+            document.getElementById('resIcer').textContent = currentLang === 'ru' ? 'Компромисс' : 'Trade-off';
+            vEl.textContent = currentLang === 'ru' ? (costEffective ? 'Экономия оправдывает потерю' : 'Потеря эффекта не оправдана') : (costEffective ? 'Savings justify loss' : 'Effect loss not justified');
+            vEl.style.color = costEffective ? 'var(--neon-green)' : 'var(--neon-red)';
+            bIcerEl.textContent = currentLang === 'ru' ? `Юго-западный квадрант: экономия ${money(dCost)} при потере ${Math.abs(dQaly).toFixed(2)} QALY. INMB = ${inmbText}.` : `South-west quadrant: ${money(dCost)} saved for ${Math.abs(dQaly).toFixed(2)} QALYs lost. INMB = ${inmbText}.`;
+            bVerdEl.textContent = currentLang === 'ru' ? 'Решение основано на INMB: сопоставляются экономия и потеря здоровья; обычное сравнение положительного ICER с порогом здесь вводит в заблуждение.' : 'The decision uses INMB to trade savings against health loss; comparing the positive ICER directly with the threshold would be misleading.';
+        }
+
+        // График и Проекции
+        const xLimit = Math.max(2, Math.ceil(Math.abs(dQaly) * 2.5) / 2);
+        const yLimit = Math.max(20000, Math.ceil(Math.abs(dCost) * 1.25 / 5000) * 5000);
+        const thresholdX = Math.min(xLimit, yLimit / wtp);
+        ceaChart.options.scales.x.min = -xLimit;
+        ceaChart.options.scales.x.max = xLimit;
+        ceaChart.options.scales.y.min = -yLimit;
+        ceaChart.options.scales.y.max = yLimit;
+        ceaChart.data.datasets[0].data = [{x: dQaly, y: dCost}];
+        ceaChart.data.datasets[0].backgroundColor = inmb >= -EPS ? '#06b6d4' : '#ef4444';
+        ceaChart.data.datasets[2].data = [{x: -thresholdX, y: -thresholdX * wtp}, {x: 0, y: 0}, {x: thresholdX, y: thresholdX * wtp}];
+        ceaChart.data.datasets[3].data = [{x: dQaly, y: 0}, {x: dQaly, y: dCost}];
+        ceaChart.data.datasets[4].data = [{x: 0, y: dCost}, {x: dQaly, y: dCost}];
+
+        ceaChart.update();
+    }
+
+    ['stdCost', 'stdQaly', 'newCost', 'newQaly', 'wtp'].forEach(id => {
+        const slider = document.getElementById(id);
+        if (slider) {
+            slider.addEventListener('input', updateSimulation);
+        }
+    });
+
+    setLanguage('ru');
+</script>
+</body>
+</html>

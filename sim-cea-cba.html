@@ -1,0 +1,1343 @@
+<!doctype html>
+<html lang="ru" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CEA, CBA и дисконтирование в экономике здравоохранения | Almaty GSB (MBA O26 ZDR)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            darkbg: '#070d17',
+            cardbg: '#0f172a',
+            accentblue: '#0052ff',
+            emeraldgreen: '#00c853',
+            crimsonred: '#ff1744',
+            burgundy: '#800020'
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background-color: #070d17;
+      color: #f1f5f9;
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .mono-font { font-family: 'JetBrains Mono', monospace; }
+
+    /* Винтажный металлический слайдер с узкой красной полоской (как в образце) */
+    input[type="range"].vintage-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: #141d2e;
+      height: 8px;
+      border-radius: 4px;
+      outline: none;
+      border: 1px solid #2d3748;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.8);
+    }
+    input[type="range"].vintage-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 24px;
+      border-radius: 2px;
+      background: linear-gradient(
+        to right,
+        #2a2a2a 0%,
+        #a2a2a2 15%,
+        #ffffff 45%,
+        #ff1744 46%,
+        #ff1744 54%,
+        #ffffff 55%,
+        #a2a2a2 85%,
+        #2a2a2a 100%
+      );
+      border: 1px solid #111;
+      cursor: pointer;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.6);
+      transition: transform 0.1s;
+    }
+    input[type="range"].vintage-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+    }
+    input[type="range"].vintage-slider::-moz-range-thumb {
+      width: 14px;
+      height: 24px;
+      border-radius: 2px;
+      background: linear-gradient(
+        to right,
+        #2a2a2a 0%,
+        #a2a2a2 15%,
+        #ffffff 45%,
+        #ff1744 46%,
+        #ff1744 54%,
+        #ffffff 55%,
+        #a2a2a2 85%,
+        #2a2a2a 100%
+      );
+      border: 1px solid #111;
+      cursor: pointer;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.6);
+    }
+
+    /* Логотип Almaty GSB без подложки и без резервных щитов */
+    .gsb-logo-pad {
+      background: transparent;
+      border: none;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gsb-logo-pad img {
+      max-height: 60px;
+      max-width: 260px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .svg-host {
+      width: 100%;
+      height: 260px;
+      position: relative;
+    }
+    .svg-host svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+  </style>
+</head>
+<body class="p-3 md:p-6">
+
+<div class="w-full max-w-[1700px] mx-auto space-y-5">
+
+  <!-- Header в точном стиле образца -->
+  <header class="bg-[#0f172a] border border-slate-800 rounded-2xl p-5 shadow-2xl flex flex-col lg:flex-row justify-between items-start lg:items-center gap-5">
+    <div class="flex flex-col sm:flex-row items-start sm:items-center gap-5">
+      <div class="gsb-logo-pad shrink-0">
+        <img src="gsb.logo.png" alt="Almaty GSB — Graduate School of Business">
+      </div>
+
+      <div>
+        <div class="flex flex-wrap items-center gap-2 mb-1.5">
+          <span class="bg-[#800020] text-white text-[11px] font-black px-2.5 py-0.5 rounded tracking-widest uppercase">MBA Лекция · Тема 4</span>
+          <span class="bg-[#0052ff]/20 border border-[#0052ff]/40 text-sky-300 text-[11px] font-bold px-2.5 py-0.5 rounded tracking-wider uppercase">Группа: MBA O26 ZDR</span>
+          <span class="bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11px] font-bold px-2.5 py-0.5 rounded tracking-wider uppercase">CEA · CBA · Дисконтирование</span>
+        </div>
+        <h1 class="text-2xl md:text-3xl font-black text-white">CEA, CBA и дисконтирование в экономике здравоохранения</h1>
+      </div>
+    </div>
+
+    <!-- Переключатель перспективы анализа -->
+    <div class="flex flex-wrap items-center gap-1.5 bg-[#070d17] p-1.5 rounded-xl border border-slate-800 self-end lg:self-center" id="perspectiveGroup">
+      <button data-persp="societal" class="persp-btn px-3.5 py-1.5 rounded-lg text-xs font-bold text-white bg-[#0052ff] transition-all">Общество</button>
+      <button data-persp="payer" class="persp-btn px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition-all">Плательщик (МЗ)</button>
+      <button data-persp="hospital" class="persp-btn px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition-all">Больница</button>
+      <button data-persp="patient" class="persp-btn px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition-all">Пациент</button>
+    </div>
+  </header>
+
+  <!-- Постановка задачи: компактно, без изменения общей визуальной логики -->
+  <section class="bg-[#0f172a] border border-slate-800 rounded-2xl p-4 shadow-xl">
+    <div class="flex items-center justify-between border-b border-slate-800 pb-2 mb-3">
+      <h2 class="text-xs font-bold text-white uppercase tracking-wider">Постановка решения</h2>
+      <span class="mono-font text-[11px] text-slate-400">Вмешательство · компаратор · контекст</span>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-3">
+      <label class="text-[11px] text-slate-400">Вмешательство
+        <input id="inpIntervention" type="text" value="Программа вакцинации" class="mt-1 w-full bg-[#070d17] border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-[#0052ff]">
+      </label>
+      <label class="text-[11px] text-slate-400">Компаратор
+        <input id="inpComparator" type="text" value="Текущая практика" class="mt-1 w-full bg-[#070d17] border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-[#0052ff]">
+      </label>
+      <label class="text-[11px] text-slate-400">Популяция
+        <input id="inpPopulation" type="text" value="Целевая когорта" class="mt-1 w-full bg-[#070d17] border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-[#0052ff]">
+      </label>
+      <label class="text-[11px] text-slate-400">Натуральная единица эффекта
+        <input id="inpEffectUnit" type="text" value="предотвращённый случай" class="mt-1 w-full bg-[#070d17] border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-[#0052ff]">
+      </label>
+      <label class="text-[11px] text-slate-400">Год цен
+        <input id="inpPriceYear" type="number" min="2000" max="2100" value="2026" class="mt-1 w-full bg-[#070d17] border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-[#0052ff]">
+      </label>
+    </div>
+  </section>
+
+  <!-- Панель сценарных пресетов в одну строчку -->
+  <section class="bg-[#0f172a] border border-slate-800 rounded-2xl p-3.5 shadow-xl flex flex-col xl:flex-row items-start xl:items-center justify-between gap-2.5">
+    <span class="text-xs font-bold uppercase tracking-wider text-slate-400 shrink-0">Кейсы для разбора:</span>
+    <div class="flex flex-wrap xl:flex-nowrap items-center gap-1.5 w-full xl:w-auto" id="presetsBar">
+      <button data-preset="vaccine" class="preset-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-[#0052ff] text-white border border-[#0052ff] transition-all whitespace-nowrap">1. Вакцинация с отложенным эффектом</button>
+      <button data-preset="screening" class="preset-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-[#141d2e] text-slate-300 border border-slate-700 hover:text-white transition-all whitespace-nowrap">2. Скрининг СС-риска</button>
+      <button data-preset="myopia" class="preset-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-[#141d2e] text-slate-300 border border-slate-700 hover:text-white transition-all whitespace-nowrap">3. Школьная профилактика близорукости</button>
+      <button data-preset="biotech" class="preset-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-[#141d2e] text-slate-300 border border-slate-700 hover:text-white transition-all whitespace-nowrap">4. Инновационная таргетная терапия</button>
+    </div>
+  </section>
+
+  <!-- Основная рабочая зона: выводы вверху, слайдеры напротив графиков -->
+  <div class="space-y-5">
+
+      <!-- 4 KPI карточки -->
+      <div class="grid grid-cols-2 xl:grid-cols-4 gap-3.5">
+        <div class="bg-[#0f172a] border border-slate-800 rounded-2xl p-4 shadow-xl">
+          <span class="text-[11px] font-bold text-slate-400 uppercase block mb-1">Дисконт. затраты (PV C)</span>
+          <strong id="kpiPvCost" class="mono-font text-xl md:text-2xl font-black text-white">0 тыс. ₸</strong>
+          <span id="kpiPvCostSub" class="text-[11px] text-slate-400 block mt-1">Номинал: 0 тыс. ₸</span>
+        </div>
+
+        <div class="bg-[#0f172a] border border-slate-800 rounded-2xl p-4 shadow-xl">
+          <span class="text-[11px] font-bold text-slate-400 uppercase block mb-1">Дисконт. выгоды (PV B)</span>
+          <strong id="kpiPvBen" class="mono-font text-xl md:text-2xl font-black text-[#00c853]">0 тыс. ₸</strong>
+          <span id="kpiPvBenSub" class="text-[11px] text-slate-400 block mt-1">BCR: 0.00x</span>
+        </div>
+
+        <div class="bg-[#0f172a] border border-slate-800 rounded-2xl p-4 shadow-xl">
+          <span class="text-[11px] font-bold text-slate-400 uppercase block mb-1">Чистая ценность (NPV)</span>
+          <strong id="kpiNpv" class="mono-font text-xl md:text-2xl font-black text-sky-400">0 тыс. ₸</strong>
+          <span id="kpiPaybackSub" class="text-[11px] text-slate-400 block mt-1">Окупаемость: —</span>
+        </div>
+
+        <div class="bg-[#0f172a] border border-slate-800 rounded-2xl p-4 shadow-xl">
+          <span class="text-[11px] font-bold text-slate-400 uppercase block mb-1">ICER (CEA без QALY)</span>
+          <strong id="kpiIcer" class="mono-font text-xl md:text-2xl font-black text-amber-400">0 тыс. ₸</strong>
+          <span id="kpiIcerSub" class="text-[11px] text-slate-400 block mt-1">на 1 случай</span>
+        </div>
+      </div>
+
+      <!-- CEA и CBA — отдельные правила решения -->
+      <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+        <div id="ceaVerdictBox" class="p-4 rounded-2xl border bg-sky-500/10 border-sky-500/40">
+          <span class="text-[10px] font-bold text-sky-300 uppercase tracking-wider block">Вывод CEA</span>
+          <strong id="ceaVerdictTitle" class="text-sm font-black text-white block mt-1">ОЦЕНКА ПО ICER / INMB</strong>
+          <p id="ceaVerdictDesc" class="text-xs text-slate-200 mt-1.5 leading-relaxed"></p>
+        </div>
+        <div id="cbaVerdictBox" class="p-4 rounded-2xl border bg-emerald-500/10 border-emerald-500/40">
+          <span class="text-[10px] font-bold text-emerald-300 uppercase tracking-wider block">Вывод CBA</span>
+          <strong id="cbaVerdictTitle" class="text-sm font-black text-white block mt-1">ОЦЕНКА ПО NPV / BCR</strong>
+          <p id="cbaVerdictDesc" class="text-xs text-slate-200 mt-1.5 leading-relaxed"></p>
+        </div>
+      </div>
+
+      <div id="integratedVerdictBox" class="p-4 rounded-2xl border bg-[#0f172a] border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span id="integratedVerdictTitle" class="text-sm font-black text-white block">СОГЛАСОВАННОСТЬ РЕЗУЛЬТАТОВ</span>
+          <p id="integratedVerdictDesc" class="text-xs text-slate-300 mt-1 leading-relaxed"></p>
+        </div>
+        <div class="bg-[#070d17]/90 border border-slate-700 rounded-xl px-3.5 py-2 text-right shrink-0">
+          <span class="text-[10px] text-slate-400 uppercase block">Безубыточность CBA</span>
+          <strong id="kpiBeEffect" class="mono-font text-sm font-bold text-white">Мин. выгода: —</strong>
+          <span id="kpiBeCases" class="mono-font text-[11px] text-sky-300 block">Мин. эффект: —</span>
+          <span id="kpiBeCapex" class="mono-font text-[11px] text-amber-400 block">Макс. затраты t=0: —</span>
+        </div>
+      </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- Левая колонка: блок параметров и слайдеров напротив графиков -->
+      <div class="lg:col-span-4 space-y-4">
+      <!-- Блок 1: Параметры дисконтирования -->
+      <div class="bg-[#0f172a] border border-slate-800 rounded-2xl p-5 shadow-xl space-y-3.5">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+          <h2 class="text-xs font-bold text-slate-300 uppercase tracking-wider">1. Параметры дисконтирования и цен</h2>
+          <span class="mono-font text-xs font-bold text-sky-400">Musgrove / Street</span>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs text-slate-300 mb-1">
+            <span>Горизонт оценки (лет, T)</span>
+            <strong id="valHorizon" class="mono-font text-white">12 лет</strong>
+          </div>
+          <input type="range" id="inpHorizon" min="3" max="20" step="1" value="12" class="vintage-slider w-full">
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs text-slate-300 mb-1">
+            <span>Ставка дисконтирования затрат (r_c)</span>
+            <strong id="valRc" class="mono-font text-sky-400">3.5%</strong>
+          </div>
+          <input type="range" id="inpRc" min="0" max="15" step="0.5" value="3.5" class="vintage-slider w-full">
+        </div>
+
+        <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer select-none pt-0.5">
+          <input type="checkbox" id="chkSameRate" checked class="accent-[#ff1744] w-4 h-4 rounded cursor-pointer">
+          <span>Единая ставка для затрат и эффектов (r_e = r_c)</span>
+        </label>
+
+        <div id="reControlGroup" class="opacity-50 transition-opacity">
+          <div class="flex justify-between text-xs text-slate-300 mb-1">
+            <span>Ставка дисконтирования эффектов (r_e)</span>
+            <strong id="valRe" class="mono-font text-[#00c853]">3.5%</strong>
+          </div>
+          <input type="range" id="inpRe" min="0" max="15" step="0.5" value="3.5" disabled class="vintage-slider w-full">
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs text-slate-300 mb-1">
+            <span>Ожидаемая инфляция в здравоохранении (π)</span>
+            <strong id="valInf" class="mono-font text-amber-400">5.0%</strong>
+          </div>
+          <input type="range" id="inpInf" min="0" max="15" step="0.5" value="5.0" class="vintage-slider w-full">
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <div>
+            <label for="selPriceBasis" class="block text-[11px] text-slate-400 mb-1">Базис цен и ставок</label>
+            <select id="selPriceBasis" class="w-full bg-[#070d17] border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-slate-100 outline-none focus:border-[#0052ff]">
+              <option value="real" selected>Реальные (без π)</option>
+              <option value="nominal">Номинальные (Фишер)</option>
+            </select>
+          </div>
+          <div>
+            <label for="selTiming" class="block text-[11px] text-slate-400 mb-1">Момент потока в году</label>
+            <select id="selTiming" class="w-full bg-[#070d17] border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-slate-100 outline-none focus:border-[#0052ff]">
+              <option value="end" selected>Конец года (t)</option>
+              <option value="mid">Середина (t − 0.5)</option>
+              <option value="start">Начало года (t − 1)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Блок 2: Натуральные исходы и монетизация -->
+      <div class="bg-[#0f172a] border border-slate-800 rounded-2xl p-5 shadow-xl space-y-3.5">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+          <h2 class="text-xs font-bold text-[#0052ff] uppercase tracking-wider">2. Клинические исходы и порог WTP</h2>
+          <span class="mono-font text-xs font-bold text-[#00c853]">CEA &amp; CBA</span>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs text-slate-300 mb-1">
+            <span>Инкрементный эффект в год (ΔE / год)</span>
+            <strong id="valCases" class="mono-font text-[#00c853]">22 сл./год</strong>
+          </div>
+          <input type="range" id="inpCases" min="-80" max="80" step="1" value="22" class="vintage-slider w-full">
+          <p class="text-[10px] text-slate-500 mt-1">Положительное значение — улучшение; отрицательное — ухудшение относительно компаратора.</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="inpEffectStart" class="block text-[11px] text-slate-400 mb-1">Начало эффекта, год</label>
+            <input type="number" id="inpEffectStart" min="0" max="20" step="1" value="2" class="w-full bg-[#070d17] border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-slate-100 outline-none focus:border-[#0052ff]">
+          </div>
+          <div>
+            <label for="inpEffectEnd" class="block text-[11px] text-slate-400 mb-1">Окончание эффекта, год</label>
+            <input type="number" id="inpEffectEnd" min="0" max="20" step="1" value="12" class="w-full bg-[#070d17] border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-slate-100 outline-none focus:border-[#0052ff]">
+          </div>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs text-slate-300 mb-1">
+            <span>Порог готовности платить (WTP за 1 случай)</span>
+            <strong id="valWtp" class="mono-font text-amber-400">1 100 тыс. ₸</strong>
+          </div>
+          <input type="range" id="inpWtp" min="200" max="4000" step="50" value="1100" class="vintage-slider w-full">
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs text-slate-300 mb-1">
+            <span>Монетизированная выгода 1 случая (CBA)</span>
+            <strong id="valVsl" class="mono-font text-white">1 350 тыс. ₸</strong>
+          </div>
+          <input type="range" id="inpVsl" min="200" max="4500" step="50" value="1350" class="vintage-slider w-full">
+        </div>
+
+        <div class="bg-[#070d17] border border-slate-800 rounded-xl p-3 space-y-2">
+          <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Включать денежную оценку здоровья в CBA</div>
+          <div class="grid grid-cols-2 gap-x-3 gap-y-2 text-[11px] text-slate-300">
+            <label class="flex items-center gap-2"><input type="checkbox" data-health-persp="societal" checked class="health-value-check accent-[#00c853]">Общество</label>
+            <label class="flex items-center gap-2"><input type="checkbox" data-health-persp="payer" class="health-value-check accent-[#00c853]">Плательщик</label>
+            <label class="flex items-center gap-2"><input type="checkbox" data-health-persp="hospital" class="health-value-check accent-[#00c853]">Больница</label>
+            <label class="flex items-center gap-2"><input type="checkbox" data-health-persp="patient" class="health-value-check accent-[#00c853]">Пациент</label>
+          </div>
+          <p id="doubleCountWarning" class="hidden text-[10px] leading-relaxed text-amber-300 border-t border-amber-500/20 pt-2">Проверьте двойной счёт: WTP может уже включать производительность и часть предотвращённых расходов.</p>
+        </div>
+
+        <!-- Классические стрелочные индикаторы -->
+        <div class="grid grid-cols-2 gap-3 pt-2">
+          <div class="bg-[#070d17] border border-slate-800 rounded-xl p-2.5 text-center">
+            <div class="text-[11px] text-slate-400 mb-1">Индекс BCR</div>
+            <svg id="gaugeBcr" viewBox="0 0 180 105" class="w-full h-[88px]"></svg>
+            <div id="gaugeBcrText" class="mono-font text-xs font-bold text-white">1.00x</div>
+          </div>
+          <div class="bg-[#070d17] border border-slate-800 rounded-xl p-2.5 text-center">
+            <div class="text-[11px] text-slate-400 mb-1">Нормированный запас INMB</div>
+            <svg id="gaugeIcer" viewBox="0 0 180 105" class="w-full h-[88px]"></svg>
+            <div id="gaugeIcerText" class="mono-font text-xs font-bold text-white">0%</div>
+          </div>
+        </div>
+      </div>
+      </div>
+
+      <!-- Правая колонка: 5 графиков -->
+      <div class="lg:col-span-8 space-y-5">
+      <!-- Графики 1 и 2 -->
+      <div class="grid grid-cols-1 xl:grid-cols-2 gap-5">
+        <div class="bg-[#0f172a] border border-slate-800 rounded-2xl p-5 shadow-xl flex flex-col">
+          <div class="flex justify-between items-baseline mb-2">
+            <h3 class="text-xs font-bold text-white uppercase tracking-wider">1. Дисконтированные потоки по годам</h3>
+            <span class="mono-font text-[11px] text-slate-400">Затраты / Выгоды / NCF</span>
+          </div>
+          <div class="svg-host" id="chartCashflows"></div>
+          <div class="flex flex-wrap gap-4 text-[11px] text-slate-400 mt-2">
+            <span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-sm bg-[#ff1744] inline-block"></i>Затраты</span>
+            <span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-sm bg-[#00c853] inline-block"></i>Выгоды</span>
+            <span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-sm bg-[#38bdf8] inline-block"></i>Чистый поток (NCF)</span>
+          </div>
+        </div>
+
+        <div class="bg-[#0f172a] border border-slate-800 rounded-2xl p-5 shadow-xl flex flex-col">
+          <div class="flex justify-between items-baseline mb-2">
+            <h3 class="text-xs font-bold text-white uppercase tracking-wider">2. Траектория накопленного NPV</h3>
+            <span class="mono-font text-[11px] text-slate-400">Дисконт. окупаемость</span>
+          </div>
+          <div class="svg-host" id="chartCumNpv"></div>
+          <div class="flex flex-wrap gap-4 text-[11px] text-slate-400 mt-2">
+            <span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-sm bg-[#38bdf8] inline-block"></i>Накопленный NPV</span>
+            <span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-sm bg-[#f59e0b] inline-block"></i>Нулевой порог (NPV = 0)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Графики 3 и 4 -->
+      <div class="grid grid-cols-1 xl:grid-cols-2 gap-5">
+        <div class="bg-[#0f172a] border border-slate-800 rounded-2xl p-5 shadow-xl flex flex-col">
+          <div class="flex justify-between items-baseline mb-2">
+            <h3 class="text-xs font-bold text-white uppercase tracking-wider">3. Кривые дисконт-факторов DF(t)</h3>
+            <span class="mono-font text-[11px] text-slate-400">0%, r_c, r_e и 10%</span>
+          </div>
+          <div class="svg-host" id="chartDf"></div>
+          <div class="flex flex-wrap gap-4 text-[11px] text-slate-400 mt-2">
+            <span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-sm bg-[#94a3b8] inline-block"></i>0%</span>
+            <span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-sm bg-[#ff1744] inline-block"></i>Затраты (r_c)</span>
+            <span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-sm bg-[#00c853] inline-block"></i>Эффекты (r_e)</span>
+            <span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-sm bg-[#a78bfa] inline-block"></i>10%</span>
+          </div>
+        </div>
+
+        <div class="bg-[#0f172a] border border-slate-800 rounded-2xl p-5 shadow-xl flex flex-col">
+          <div class="flex justify-between items-baseline mb-2">
+            <h3 class="text-xs font-bold text-white uppercase tracking-wider">4. Плоскость «Затраты — Эффективность»</h3>
+            <span class="mono-font text-[11px] text-slate-400">Street &amp; Gutacker</span>
+          </div>
+          <div class="svg-host" id="chartCePlane"></div>
+          <div class="flex flex-wrap gap-4 text-[11px] text-slate-400 mt-2">
+            <span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-sm bg-[#38bdf8] inline-block"></i>Программа (ΔC, ΔE)</span>
+            <span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-sm bg-[#f59e0b] inline-block"></i>Порог WTP</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- График 5: Сравнение 4 перспектив -->
+      <div class="bg-[#0f172a] border border-slate-800 rounded-2xl p-5 shadow-xl flex flex-col">
+        <div class="flex justify-between items-baseline mb-2">
+          <h3 class="text-xs font-bold text-white uppercase tracking-wider">5. Сравнение NPV в разрезе всех 4 перспектив оценки</h3>
+          <span class="mono-font text-[11px] text-slate-400">Общество · Плательщик · Больница · Пациент</span>
+        </div>
+        <div class="svg-host" id="chartPerspectives" style="height:220px;"></div>
+      </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Динамическая матрица ресурсов -->
+  <section class="bg-[#0f172a] border border-slate-800 rounded-2xl p-5 shadow-xl">
+    <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-3">
+      <div>
+        <h2 class="text-xs font-bold text-white uppercase tracking-wider">Динамическая матрица затрат и предотвращённых издержек по перспективам</h2>
+        <p class="text-[10px] text-slate-500 mt-1">Положительная сумма — затраты; отрицательная — денежная выгода, экономия или остаточная стоимость.</p>
+      </div>
+      <button id="btnAddRow" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#0052ff] hover:bg-blue-600 text-white transition-all">+ Добавить статью</button>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse text-xs">
+        <thead>
+          <tr class="bg-[#070d17] text-slate-400 border-b border-slate-800">
+            <th class="py-2.5 px-3">Статья затрат / экономии</th>
+            <th class="py-2.5 px-3">Категория</th>
+            <th class="py-2.5 px-3">Год старта</th>
+            <th class="py-2.5 px-3">Год конца</th>
+            <th class="py-2.5 px-3">Сумма/год (тыс. ₸)</th>
+            <th class="py-2.5 px-3 text-center">Общество</th>
+            <th class="py-2.5 px-3 text-center">Плательщик</th>
+            <th class="py-2.5 px-3 text-center">Больница</th>
+            <th class="py-2.5 px-3 text-center">Пациент</th>
+            <th class="py-2.5 px-3"></th>
+          </tr>
+        </thead>
+        <tbody id="resourceTbody" class="divide-y divide-slate-800/70"></tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function() {
+  const PRESETS = {
+    vaccine: {
+      horizon: 12, rc: 3.5, re: 3.5, inf: 5.0, cases: 22, effectStart: 2, effectEnd: 12, wtp: 1100, vsl: 1350,
+      intervention: 'Программа вакцинации', comparator: 'Текущая практика', population: 'Целевая когорта', effectUnit: 'предотвращённый случай',
+      items: [
+        { id: 1, name: 'Закупка вакцин и холодовая цепь', cat: 'capex', start: 0, end: 0, amount: 42000, inc: { societal: true, payer: true, hospital: false, patient: false } },
+        { id: 2, name: 'Работа прививочных бригад', cat: 'direct_med', start: 0, end: 1, amount: 8500, inc: { societal: true, payer: true, hospital: true, patient: false } },
+        { id: 3, name: 'Транспорт и время родителей', cat: 'non_med', start: 0, end: 1, amount: 3200, inc: { societal: true, payer: false, hospital: false, patient: true } },
+        { id: 4, name: 'Предотвращённые госпитализации', cat: 'avoided', start: 2, end: 12, amount: -9400, inc: { societal: true, payer: true, hospital: true, patient: false } },
+        { id: 5, name: 'Сохранённая производительность труда', cat: 'productivity', start: 2, end: 12, amount: -4800, inc: { societal: true, payer: false, hospital: false, patient: true } }
+      ]
+    },
+    screening: {
+      horizon: 10, rc: 4.0, re: 4.0, inf: 5.5, cases: 28, effectStart: 1, effectEnd: 10, wtp: 1300, vsl: 1600,
+      intervention: 'Скрининг СС-риска', comparator: 'Оппортунистическое выявление', population: 'Взрослые группы риска', effectUnit: 'предотвращённый случай',
+      items: [
+        { id: 1, name: 'Оснащение кабинетов ЭКГ/УЗИ', cat: 'capex', start: 0, end: 0, amount: 28000, inc: { societal: true, payer: true, hospital: true, patient: false } },
+        { id: 2, name: 'Ежегодные лабораторные панели', cat: 'direct_med', start: 1, end: 10, amount: 11000, inc: { societal: true, payer: true, hospital: true, patient: false } },
+        { id: 3, name: 'Доплата пациентов за визит', cat: 'non_med', start: 1, end: 10, amount: 2400, inc: { societal: true, payer: false, hospital: false, patient: true } },
+        { id: 4, name: 'Снижение экстренных стентирований', cat: 'avoided', start: 2, end: 10, amount: -14500, inc: { societal: true, payer: true, hospital: false, patient: false } }
+      ]
+    },
+    myopia: {
+      horizon: 15, rc: 3.0, re: 3.0, inf: 4.5, cases: 35, effectStart: 3, effectEnd: 15, wtp: 650, vsl: 820,
+      intervention: 'Школьная профилактика', comparator: 'Текущая практика', population: 'Школьники', effectUnit: 'предотвращённый случай',
+      items: [
+        { id: 1, name: 'Обучение школьных медсестёр и освещение', cat: 'capex', start: 0, end: 0, amount: 14000, inc: { societal: true, payer: true, hospital: false, patient: false } },
+        { id: 2, name: 'Ежегодный оптометрический осмотр', cat: 'direct_med', start: 1, end: 15, amount: 4200, inc: { societal: true, payer: true, hospital: true, patient: false } },
+        { id: 3, name: 'Экономия семей на коррекции зрения', cat: 'avoided', start: 3, end: 15, amount: -6100, inc: { societal: true, payer: false, hospital: false, patient: true } }
+      ]
+    },
+    biotech: {
+      horizon: 8, rc: 5.0, re: 3.5, inf: 6.0, cases: 14, effectStart: 1, effectEnd: 8, wtp: 2400, vsl: 2100,
+      intervention: 'Таргетная терапия', comparator: 'Стандартная терапия', population: 'Пациенты по биомаркеру', effectUnit: 'дополнительный клинический ответ',
+      items: [
+        { id: 1, name: 'Закупка таргетного препарата', cat: 'direct_med', start: 0, end: 8, amount: 34000, inc: { societal: true, payer: true, hospital: true, patient: false } },
+        { id: 2, name: 'Молекулярно-генетическое тестирование', cat: 'capex', start: 0, end: 0, amount: 12000, inc: { societal: true, payer: true, hospital: true, patient: false } },
+        { id: 3, name: 'Сопутствующие расходы семьи на уход', cat: 'non_med', start: 0, end: 8, amount: 4500, inc: { societal: true, payer: false, hospital: false, patient: true } },
+        { id: 4, name: 'Снижение паллиативных госпитализаций', cat: 'avoided', start: 1, end: 8, amount: -11500, inc: { societal: true, payer: true, hospital: true, patient: false } }
+      ]
+    }
+  };
+
+  const CAT_LABELS = {
+    capex: 'Стартовые / CAPEX',
+    direct_med: 'Прямые медицинские',
+    non_med: 'Прямые немедицинские',
+    productivity: 'Потери / рост прод-ти',
+    avoided: 'Предотвращённые затраты',
+    residual: 'Остаточная стоимость'
+  };
+
+  let state = {
+    preset: 'vaccine',
+    perspective: 'societal',
+    horizon: 12,
+    rc: 3.5,
+    re: 3.5,
+    sameRate: true,
+    inf: 5.0,
+    priceBasis: 'real',
+    timing: 'end',
+    cases: 22,
+    effectStart: 2,
+    effectEnd: 12,
+    wtp: 1100,
+    vsl: 1350,
+    intervention: 'Программа вакцинации',
+    comparator: 'Текущая практика',
+    population: 'Целевая когорта',
+    effectUnit: 'предотвращённый случай',
+    priceYear: 2026,
+    currency: '₸',
+    includeHealthValue: { societal: true, payer: false, hospital: false, patient: false },
+    items: JSON.parse(JSON.stringify(PRESETS.vaccine.items))
+  };
+
+  function fmtNum(val, dec = 0) {
+    if (!isFinite(val)) return '—';
+    return val.toLocaleString('ru-RU', {
+      minimumFractionDigits: dec,
+      maximumFractionDigits: dec
+    });
+  }
+
+  function getEffectiveRates() {
+    const rcBase = state.rc / 100;
+    const reHealth = (state.sameRate ? state.rc : state.re) / 100;
+    const pi = state.inf / 100;
+    if (state.priceBasis === 'nominal') {
+      return {
+        rcMoney: (1 + rcBase) * (1 + pi) - 1,
+        reHealth,
+        pi
+      };
+    }
+    return { rcMoney: rcBase, reHealth, pi: 0 };
+  }
+
+  function getTimeExponent(t) {
+    if (t === 0) return 0;
+    if (state.timing === 'start') return Math.max(0, t - 1);
+    if (state.timing === 'mid') return Math.max(0, t - 0.5);
+    return t;
+  }
+
+  function evaluateForPerspective(persp) {
+    const T = state.horizon;
+    const { rcMoney, reHealth, pi } = getEffectiveRates();
+    const yearly = [];
+    let pvGrossCost = 0;
+    let pvTotalBenefit = 0;
+    let pvAvoidedOnly = 0;
+    let pvHealthBenefit = 0;
+    let nomGrossCost = 0;
+    let pvCases = 0;
+    let capex0 = 0;
+
+    for (let t = 0; t <= T; t++) {
+      let grossCostT = 0;
+      let avoidedCostT = 0;
+
+      state.items.forEach(item => {
+        if (!item.inc[persp]) return;
+        if (t >= item.start && t <= item.end) {
+          const inflFactor = state.priceBasis === 'nominal' ? Math.pow(1 + pi, t) : 1;
+          const val = item.amount * inflFactor;
+          if (val >= 0) {
+            grossCostT += val;
+            if (t === 0 && item.cat === 'capex') capex0 += val;
+          } else {
+            avoidedCostT += Math.abs(val);
+          }
+        }
+      });
+
+      const casesT = (t >= state.effectStart && t <= state.effectEnd) ? state.cases : 0;
+      const inflFactorMoney = state.priceBasis === 'nominal' ? Math.pow(1 + pi, t) : 1;
+      const healthMonetizedT = state.includeHealthValue[persp] ? casesT * state.vsl * inflFactorMoney : 0;
+
+      const exp = getTimeExponent(t);
+      const dfMoney = Math.pow(1 + rcMoney, -exp);
+      const dfHealth = Math.pow(1 + reHealth, -exp);
+
+      const pvCostT = grossCostT * dfMoney;
+      const pvAvoidedT = avoidedCostT * dfMoney;
+      const pvHealthBenT = healthMonetizedT * dfMoney;
+      const pvBenT = pvAvoidedT + pvHealthBenT;
+      const pvNcfT = pvBenT - pvCostT;
+      const rawBenefitT = avoidedCostT + healthMonetizedT;
+      const rawNcfT = rawBenefitT - grossCostT;
+
+      pvGrossCost += pvCostT;
+      pvTotalBenefit += pvBenT;
+      pvAvoidedOnly += pvAvoidedT;
+      pvHealthBenefit += pvHealthBenT;
+      nomGrossCost += grossCostT;
+      pvCases += casesT * dfHealth;
+
+      yearly.push({ t, pvCostT, pvBenT, pvNcfT, rawNcfT, casesT });
+    }
+
+    let cumNpv = 0;
+    let cumRaw = 0;
+    let paybackYear = null;
+    let simplePaybackYear = null;
+    yearly.forEach((row, idx) => {
+      const prevCum = cumNpv;
+      cumNpv += row.pvNcfT;
+      row.cumNpv = cumNpv;
+      if (idx === 0 && cumNpv >= 0 && paybackYear === null) paybackYear = '0.0';
+      if (idx > 0 && prevCum < 0 && cumNpv >= 0 && paybackYear === null) {
+        const frac = Math.abs(prevCum) / (row.pvNcfT || 1);
+        paybackYear = (row.t - 1 + frac).toFixed(1);
+      }
+      const prevRaw = cumRaw;
+      cumRaw += row.rawNcfT;
+      row.cumRaw = cumRaw;
+      if (idx === 0 && cumRaw >= 0 && simplePaybackYear === null) simplePaybackYear = '0.0';
+      if (idx > 0 && prevRaw < 0 && cumRaw >= 0 && simplePaybackYear === null) {
+        const frac = Math.abs(prevRaw) / (row.rawNcfT || 1);
+        simplePaybackYear = (row.t - 1 + frac).toFixed(1);
+      }
+    });
+
+    const npv = pvTotalBenefit - pvGrossCost;
+    const bcr = pvGrossCost > 0 ? pvTotalBenefit / pvGrossCost : Infinity;
+
+    const deltaC = pvGrossCost - pvAvoidedOnly;
+    const deltaE = pvCases;
+    const icer = Math.abs(deltaE) > 1e-9 ? deltaC / deltaE : Infinity;
+    const inmb = state.wtp * deltaE - deltaC;
+    const ceaAttractive = inmb >= 0;
+
+    let unitPvMoneyBenefit = 0;
+    let unitPvHealthEffect = 0;
+    for (let t = state.effectStart; t <= Math.min(T, state.effectEnd); t++) {
+      const inflFactorMoney = state.priceBasis === 'nominal' ? Math.pow(1 + pi, t) : 1;
+      unitPvMoneyBenefit += inflFactorMoney * Math.pow(1 + rcMoney, -getTimeExponent(t));
+      unitPvHealthEffect += Math.pow(1 + reHealth, -getTimeExponent(t));
+    }
+    const fixedCostGap = pvGrossCost - pvAvoidedOnly;
+    const beCasesPerYear = state.includeHealthValue[persp] && state.vsl > 0 && unitPvMoneyBenefit > 0
+      ? Math.max(0, fixedCostGap / (state.vsl * unitPvMoneyBenefit)) : Infinity;
+    const minBenefitPerCase = state.includeHealthValue[persp] && Math.abs(state.cases) > 0 && unitPvMoneyBenefit > 0
+      ? Math.max(0, fixedCostGap / (Math.abs(state.cases) * unitPvMoneyBenefit)) : Infinity;
+    const maxCapex = Math.max(0, capex0 + npv);
+
+    return {
+      persp, yearly, pvGrossCost, pvTotalBenefit, nomGrossCost,
+      pvAvoidedOnly, pvHealthBenefit, npv, bcr, deltaC, deltaE, icer, inmb, ceaAttractive,
+      paybackYear, simplePaybackYear, beCasesPerYear, minBenefitPerCase, maxCapex
+    };
+  }
+
+  function renderTable() {
+    const tbody = document.getElementById('resourceTbody');
+    tbody.innerHTML = '';
+    state.items.forEach((item, idx) => {
+      const tr = document.createElement('tr');
+      tr.className = 'hover:bg-slate-800/30';
+      tr.innerHTML = `
+        <td class="py-2 px-3"><input type="text" value="${item.name}" data-idx="${idx}" data-field="name" class="w-full min-w-[190px] bg-[#070d17] border border-slate-700 rounded-lg px-2.5 py-1.5 text-slate-100 outline-none focus:border-[#0052ff]"></td>
+        <td class="py-2 px-3">
+          <select data-idx="${idx}" data-field="cat" class="bg-[#070d17] border border-slate-700 rounded-lg px-2 py-1.5 text-slate-100 outline-none focus:border-[#0052ff]">
+            ${Object.entries(CAT_LABELS).map(([k, v]) => `<option value="${k}" ${item.cat === k ? 'selected' : ''}>${v}</option>`).join('')}
+          </select>
+        </td>
+        <td class="py-2 px-3"><input type="number" min="0" max="20" value="${item.start}" data-idx="${idx}" data-field="start" class="w-16 bg-[#070d17] border border-slate-700 rounded-lg px-2 py-1.5 text-slate-100 mono-font outline-none focus:border-[#0052ff]"></td>
+        <td class="py-2 px-3"><input type="number" min="0" max="20" value="${item.end}" data-idx="${idx}" data-field="end" class="w-16 bg-[#070d17] border border-slate-700 rounded-lg px-2 py-1.5 text-slate-100 mono-font outline-none focus:border-[#0052ff]"></td>
+        <td class="py-2 px-3"><input type="number" step="100" value="${item.amount}" data-idx="${idx}" data-field="amount" class="w-28 bg-[#070d17] border border-slate-700 rounded-lg px-2.5 py-1.5 text-slate-100 mono-font outline-none focus:border-[#0052ff]"></td>
+        <td class="py-2 px-3 text-center"><input type="checkbox" ${item.inc.societal ? 'checked' : ''} data-idx="${idx}" data-persp="societal" class="accent-[#ff1744] w-4 h-4 cursor-pointer"></td>
+        <td class="py-2 px-3 text-center"><input type="checkbox" ${item.inc.payer ? 'checked' : ''} data-idx="${idx}" data-persp="payer" class="accent-[#ff1744] w-4 h-4 cursor-pointer"></td>
+        <td class="py-2 px-3 text-center"><input type="checkbox" ${item.inc.hospital ? 'checked' : ''} data-idx="${idx}" data-persp="hospital" class="accent-[#ff1744] w-4 h-4 cursor-pointer"></td>
+        <td class="py-2 px-3 text-center"><input type="checkbox" ${item.inc.patient ? 'checked' : ''} data-idx="${idx}" data-persp="patient" class="accent-[#ff1744] w-4 h-4 cursor-pointer"></td>
+        <td class="py-2 px-3 text-right"><button data-del="${idx}" class="px-2 py-1 rounded bg-rose-500/15 text-[#ff1744] border border-rose-500/30 hover:bg-rose-500/25 font-bold" title="Удалить">✕</button></td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function drawGauge(svgId, ratio, minVal, maxVal, color) {
+    const svg = document.getElementById(svgId);
+    const clamped = Math.max(minVal, Math.min(maxVal, ratio));
+    const norm = (clamped - minVal) / (maxVal - minVal || 1);
+    const angleDeg = -90 + norm * 180;
+
+    svg.innerHTML = `
+      <defs>
+        <linearGradient id="gGrad_${svgId}" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#ff1744"/>
+          <stop offset="50%" stop-color="#f59e0b"/>
+          <stop offset="100%" stop-color="#00c853"/>
+        </linearGradient>
+      </defs>
+      <path d="M 20 88 A 70 70 0 0 1 160 88" fill="none" stroke="#1e293b" stroke-width="11" stroke-linecap="round"/>
+      <path d="M 20 88 A 70 70 0 0 1 160 88" fill="none" stroke="url(#gGrad_${svgId})" stroke-width="7" stroke-linecap="round" opacity="0.85"/>
+      <g transform="translate(90,88) rotate(${angleDeg})">
+        <polygon points="0,-64 -4,-14 0,-20 4,-14" fill="${color}"/>
+        <rect x="-1.5" y="-16" width="3" height="22" fill="#f8fafc"/>
+        <circle cx="0" cy="0" r="6" fill="#070d17" stroke="#f8fafc" stroke-width="2"/>
+      </g>
+    `;
+  }
+
+  function createSvg(container, width, height) {
+    container.innerHTML = '';
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+    svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+    container.appendChild(svg);
+    return svg;
+  }
+
+  function addEl(svg, tag, attrs, text) {
+    const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    Object.entries(attrs || {}).forEach(([k, v]) => el.setAttribute(k, v));
+    if (text !== undefined) el.textContent = text;
+    svg.appendChild(el);
+    return el;
+  }
+
+  function renderCashflowChart(res) {
+    const host = document.getElementById('chartCashflows');
+    const W = Math.max(440, host.clientWidth || 500);
+    const H = 260;
+    const pad = { top: 20, right: 18, bottom: 34, left: 58 };
+    const plotW = W - pad.left - pad.right;
+    const plotH = H - pad.top - pad.bottom;
+
+    const svg = createSvg(host, W, H);
+    const data = res.yearly;
+    const maxVal = Math.max(1000, ...data.map(d => Math.max(d.pvCostT, d.pvBenT, d.pvNcfT)));
+    const minVal = Math.min(0, ...data.map(d => d.pvNcfT));
+    const span = (maxVal - minVal) || 1;
+    const yScale = v => pad.top + ((maxVal - v) / span) * plotH;
+
+    for (let i = 0; i <= 4; i++) {
+      const val = minVal + (span / 4) * i;
+      const y = yScale(val);
+      addEl(svg, 'line', { x1: pad.left, y1: y, x2: W - pad.right, y2: y, stroke: 'rgba(148,163,184,0.14)', 'stroke-dasharray': i === 0 ? '' : '3,3' });
+      addEl(svg, 'text', { x: pad.left - 8, y: y + 4, fill: '#94a3b8', 'font-size': '10.5', 'text-anchor': 'end', 'font-family': 'JetBrains Mono' }, fmtNum(val / 1000, 1) + 'M');
+    }
+
+    const n = data.length;
+    const stepX = plotW / n;
+    const barW = Math.max(4, Math.min(14, stepX * 0.34));
+    let linePts = [];
+
+    data.forEach((d, i) => {
+      const cx = pad.left + stepX * (i + 0.5);
+      const yCost = yScale(d.pvCostT);
+      const yBen = yScale(d.pvBenT);
+      const yBase = yScale(0);
+
+      addEl(svg, 'rect', { x: cx - barW - 1, y: yCost, width: barW, height: Math.max(0, yBase - yCost), fill: '#ff1744', rx: 2, opacity: 0.85 });
+      addEl(svg, 'rect', { x: cx + 1, y: Math.min(yBen, yBase), width: barW, height: Math.abs(yBase - yBen), fill: d.pvBenT >= 0 ? '#00c853' : '#f59e0b', rx: 2, opacity: 0.85 });
+
+      linePts.push(`${cx},${yScale(d.pvNcfT)}`);
+
+      if (n <= 12 || i % 2 === 0 || i === n - 1) {
+        addEl(svg, 'text', { x: cx, y: H - 10, fill: '#94a3b8', 'font-size': '10', 'text-anchor': 'middle', 'font-family': 'JetBrains Mono' }, d.t);
+      }
+    });
+
+    addEl(svg, 'line', { x1: pad.left, y1: yScale(0), x2: W - pad.right, y2: yScale(0), stroke: '#94a3b8', 'stroke-width': '1.1' });
+    addEl(svg, 'polyline', { fill: 'none', stroke: '#38bdf8', 'stroke-width': '2.2', points: linePts.join(' ') });
+    data.forEach((d, i) => {
+      const cx = pad.left + stepX * (i + 0.5);
+      addEl(svg, 'circle', { cx, cy: yScale(d.pvNcfT), r: 2.8, fill: d.pvNcfT >= 0 ? '#00c853' : '#ff1744', stroke: '#070d17', 'stroke-width': '1' });
+    });
+  }
+
+  function renderCumNpvChart(res) {
+    const host = document.getElementById('chartCumNpv');
+    const W = Math.max(440, host.clientWidth || 500);
+    const H = 260;
+    const pad = { top: 20, right: 18, bottom: 34, left: 62 };
+    const plotW = W - pad.left - pad.right;
+    const plotH = H - pad.top - pad.bottom;
+
+    const svg = createSvg(host, W, H);
+    const data = res.yearly;
+    const vals = data.map(d => d.cumNpv);
+    const maxV = Math.max(1000, ...vals);
+    const minV = Math.min(-1000, ...vals);
+    const span = (maxV - minV) || 1;
+    const yScale = v => pad.top + ((maxV - v) / span) * plotH;
+    const yZero = yScale(0);
+
+    for (let i = 0; i <= 4; i++) {
+      const v = minV + (span / 4) * i;
+      const y = yScale(v);
+      addEl(svg, 'line', { x1: pad.left, y1: y, x2: W - pad.right, y2: y, stroke: 'rgba(148,163,184,0.12)', 'stroke-dasharray': '3,3' });
+      addEl(svg, 'text', { x: pad.left - 8, y: y + 4, fill: '#94a3b8', 'font-size': '10.5', 'text-anchor': 'end', 'font-family': 'JetBrains Mono' }, fmtNum(v / 1000, 1) + 'M');
+    }
+
+    addEl(svg, 'line', { x1: pad.left, y1: yZero, x2: W - pad.right, y2: yZero, stroke: '#f59e0b', 'stroke-width': '1.4', 'stroke-dasharray': '5,4' });
+
+    const n = data.length;
+    const pts = data.map((d, i) => {
+      const x = pad.left + (plotW * i) / Math.max(1, n - 1);
+      const y = yScale(d.cumNpv);
+      if (n <= 12 || i % 2 === 0 || i === n - 1) {
+        addEl(svg, 'text', { x, y: H - 10, fill: '#94a3b8', 'font-size': '10', 'text-anchor': 'middle', 'font-family': 'JetBrains Mono' }, d.t);
+      }
+      return { x, y, v: d.cumNpv };
+    });
+
+    addEl(svg, 'polyline', { fill: 'none', stroke: '#38bdf8', 'stroke-width': '2.6', points: pts.map(p => `${p.x},${p.y}`).join(' ') });
+    pts.forEach(p => {
+      addEl(svg, 'circle', { cx: p.x, cy: p.y, r: 3.5, fill: p.v >= 0 ? '#00c853' : '#ff1744', stroke: '#070d17', 'stroke-width': '1.2' });
+    });
+  }
+
+  function renderDfChart() {
+    const host = document.getElementById('chartDf');
+    const W = Math.max(440, host.clientWidth || 500);
+    const H = 260;
+    const pad = { top: 20, right: 18, bottom: 34, left: 48 };
+    const plotW = W - pad.left - pad.right;
+    const plotH = H - pad.top - pad.bottom;
+
+    const svg = createSvg(host, W, H);
+    const T = state.horizon;
+    const { rcMoney, reHealth } = getEffectiveRates();
+
+    const yScale = v => pad.top + (1 - v) * plotH;
+    for (let i = 0; i <= 4; i++) {
+      const v = i * 0.25;
+      const y = yScale(v);
+      addEl(svg, 'line', { x1: pad.left, y1: y, x2: W - pad.right, y2: y, stroke: 'rgba(148,163,184,0.12)', 'stroke-dasharray': '3,3' });
+      addEl(svg, 'text', { x: pad.left - 8, y: y + 4, fill: '#94a3b8', 'font-size': '10.5', 'text-anchor': 'end', 'font-family': 'JetBrains Mono' }, v.toFixed(2));
+    }
+
+    const curves = [
+      { r: 0, color: '#94a3b8', dash: '4,4' },
+      { r: rcMoney, color: '#ff1744', dash: '' },
+      { r: reHealth, color: '#00c853', dash: '6,3' },
+      { r: 0.10, color: '#a78bfa', dash: '2,3' }
+    ];
+
+    curves.forEach(c => {
+      const pts = [];
+      for (let t = 0; t <= T; t++) {
+        const x = pad.left + (plotW * t) / Math.max(1, T);
+        const df = Math.pow(1 + c.r, -getTimeExponent(t));
+        pts.push(`${x},${yScale(df)}`);
+      }
+      addEl(svg, 'polyline', {
+        fill: 'none',
+        stroke: c.color,
+        'stroke-width': '2.2',
+        'stroke-dasharray': c.dash,
+        points: pts.join(' ')
+      });
+    });
+
+    for (let t = 0; t <= T; t++) {
+      if (T <= 12 || t % 2 === 0 || t === T) {
+        const x = pad.left + (plotW * t) / Math.max(1, T);
+        addEl(svg, 'text', { x, y: H - 10, fill: '#94a3b8', 'font-size': '10', 'text-anchor': 'middle', 'font-family': 'JetBrains Mono' }, t);
+      }
+    }
+  }
+
+  function renderCePlane(res) {
+    const host = document.getElementById('chartCePlane');
+    const W = Math.max(440, host.clientWidth || 500);
+    const H = 260;
+    const pad = { top: 22, right: 24, bottom: 28, left: 24 };
+    const cx = W / 2;
+    const cy = H / 2;
+    const halfW = (W - pad.left - pad.right) / 2;
+    const halfH = (H - pad.top - pad.bottom) / 2;
+
+    const svg = createSvg(host, W, H);
+
+    addEl(svg, 'rect', { x: cx, y: cy, width: halfW, height: halfH, fill: 'rgba(0,200,83,0.08)' });
+    addEl(svg, 'rect', { x: cx - halfW, y: cy - halfH, width: halfW, height: halfH, fill: 'rgba(255,23,68,0.08)' });
+
+    addEl(svg, 'line', { x1: pad.left, y1: cy, x2: W - pad.right, y2: cy, stroke: '#64748b', 'stroke-width': '1.2' });
+    addEl(svg, 'line', { x1: cx, y1: pad.top, x2: cx, y2: H - pad.bottom, stroke: '#64748b', 'stroke-width': '1.2' });
+
+    addEl(svg, 'text', { x: W - pad.right - 6, y: pad.top + 12, fill: '#94a3b8', 'font-size': '10', 'text-anchor': 'end' }, 'СВ: Эффективнее и дороже (ICER)');
+    addEl(svg, 'text', { x: W - pad.right - 6, y: H - pad.bottom - 6, fill: '#00c853', 'font-size': '10', 'text-anchor': 'end' }, 'ЮВ: Доминирует (дешевле и лучше)');
+    addEl(svg, 'text', { x: pad.left + 6, y: pad.top + 12, fill: '#ff1744', 'font-size': '10', 'text-anchor': 'start' }, 'СЗ: Доминируется');
+    addEl(svg, 'text', { x: pad.left + 6, y: H - pad.bottom - 6, fill: '#94a3b8', 'font-size': '10', 'text-anchor': 'start' }, 'ЮЗ: Дешевле, но слабее');
+
+    const maxE = Math.max(50, Math.abs(res.deltaE) * 1.45);
+    const maxC = Math.max(10000, Math.abs(res.deltaC) * 1.45, maxE * state.wtp * 0.8);
+
+    const wtpE = Math.min(maxE, maxC / (state.wtp || 1));
+    const wtpC = wtpE * state.wtp;
+    const wxPos = cx + (wtpE / maxE) * halfW;
+    const wyPos = cy - (wtpC / maxC) * halfH;
+    const wxNeg = cx - (wtpE / maxE) * halfW;
+    const wyNeg = cy + (wtpC / maxC) * halfH;
+    addEl(svg, 'line', { x1: wxNeg, y1: wyNeg, x2: wxPos, y2: wyPos, stroke: '#f59e0b', 'stroke-width': '1.8', 'stroke-dasharray': '5,4' });
+
+    const px = cx + Math.max(-0.92, Math.min(0.92, res.deltaE / maxE)) * halfW;
+    const py = cy - Math.max(-0.92, Math.min(0.92, res.deltaC / maxC)) * halfH;
+
+    addEl(svg, 'circle', { cx: px, cy: py, r: 7, fill: '#38bdf8', stroke: '#070d17', 'stroke-width': '2' });
+
+    const labelAnchor = px > W - 135 ? 'end' : 'start';
+    const labelDx = px > W - 135 ? -11 : 11;
+    const labelDy = Math.abs(py - cy) < 18 ? -12 : 4;
+    addEl(svg, 'text', {
+      x: px + labelDx,
+      y: py + labelDy,
+      fill: '#f8fafc',
+      'font-size': '11',
+      'font-weight': '700',
+      'text-anchor': labelAnchor,
+      'font-family': 'JetBrains Mono'
+    }, Math.abs(res.deltaE) < 1e-9 ? 'ΔE = 0' : `ΔC/ΔE: ${fmtNum(res.icer, 0)} тыс.`);
+
+    addEl(svg, 'text', { x: W - pad.right, y: cy - 7, fill: '#cbd5e1', 'font-size': '10', 'text-anchor': 'end', 'font-weight': '700' }, `ΔE, ${state.effectUnit}`);
+    addEl(svg, 'text', { x: cx - 8, y: pad.top + 24, fill: '#cbd5e1', 'font-size': '10', 'text-anchor': 'end', 'font-weight': '700' }, `ΔC, тыс. ${state.currency}`);
+  }
+
+  function renderPerspectivesChart() {
+    const host = document.getElementById('chartPerspectives');
+    const W = Math.max(640, host.clientWidth || 820);
+    const H = 220;
+    const pad = { top: 26, right: 24, bottom: 32, left: 68 };
+    const plotW = W - pad.left - pad.right;
+    const plotH = H - pad.top - pad.bottom;
+
+    const svg = createSvg(host, W, H);
+    const keys = [
+      { key: 'societal', label: 'Общество (Societal)' },
+      { key: 'payer', label: 'Плательщик (Минздрав)' },
+      { key: 'hospital', label: 'Больница (Провайдер)' },
+      { key: 'patient', label: 'Пациент / Семья' }
+    ];
+
+    const results = keys.map(k => ({ ...k, data: evaluateForPerspective(k.key) }));
+    const npvs = results.map(r => r.data.npv);
+    const maxV = Math.max(10000, ...npvs) * 1.18;
+    const minV = Math.min(-10000, ...npvs) * 1.18;
+    const span = (maxV - minV) || 1;
+    const yScale = v => pad.top + ((maxV - v) / span) * plotH;
+    const yZero = yScale(0);
+
+    addEl(svg, 'line', { x1: pad.left, y1: yZero, x2: W - pad.right, y2: yZero, stroke: '#64748b', 'stroke-width': '1.3' });
+
+    const colW = plotW / results.length;
+    const barW = Math.min(64, colW * 0.42);
+
+    results.forEach((r, idx) => {
+      const cx = pad.left + colW * (idx + 0.5);
+      const val = r.data.npv;
+      const yVal = yScale(val);
+      const topY = Math.min(yZero, yVal);
+      const barH = Math.max(3, Math.abs(yZero - yVal));
+      const isActive = r.key === state.perspective;
+
+      addEl(svg, 'rect', {
+        x: cx - barW / 2,
+        y: topY,
+        width: barW,
+        height: barH,
+        rx: 5,
+        fill: val >= 0 ? '#00c853' : '#ff1744',
+        opacity: isActive ? '1' : '0.62',
+        stroke: isActive ? '#38bdf8' : 'none',
+        'stroke-width': isActive ? '2' : '0'
+      });
+
+      const textY = val >= 0 ? Math.max(14, topY - 7) : Math.min(H - 36, topY + barH + 14);
+      addEl(svg, 'text', {
+        x: cx,
+        y: textY,
+        fill: '#f8fafc',
+        'font-size': '11.5',
+        'font-weight': '700',
+        'text-anchor': 'middle',
+        'font-family': 'JetBrains Mono'
+      }, `${val >= 0 ? '+' : ''}${fmtNum(val / 1000, 1)} млн ${state.currency}`);
+
+      addEl(svg, 'text', {
+        x: cx,
+        y: H - 10,
+        fill: isActive ? '#38bdf8' : '#94a3b8',
+        'font-size': '11.5',
+        'font-weight': isActive ? '700' : '500',
+        'text-anchor': 'middle'
+      }, r.label);
+    });
+  }
+
+  function updateVerdict(res) {
+    const perspNames = {
+      societal: 'общества в целом',
+      payer: 'государственного плательщика (Минздрава)',
+      hospital: 'медицинской организации (больницы)',
+      patient: 'пациента и домохозяйства'
+    };
+
+    const ceaBox = document.getElementById('ceaVerdictBox');
+    const ceaTitle = document.getElementById('ceaVerdictTitle');
+    const ceaDesc = document.getElementById('ceaVerdictDesc');
+    const cbaBox = document.getElementById('cbaVerdictBox');
+    const cbaTitle = document.getElementById('cbaVerdictTitle');
+    const cbaDesc = document.getElementById('cbaVerdictDesc');
+    const integratedBox = document.getElementById('integratedVerdictBox');
+    const integratedTitle = document.getElementById('integratedVerdictTitle');
+    const integratedDesc = document.getElementById('integratedVerdictDesc');
+
+    let ceaInterpretation;
+    if (Math.abs(res.deltaE) < 1e-9) {
+      ceaInterpretation = res.deltaC < 0
+        ? 'Эффект эквивалентен, а затраты ниже: результат требует подтверждённой клинической эквивалентности.'
+        : 'ΔE = 0: ICER не определён; экономию затрат можно интерпретировать только при доказанной эквивалентности исходов.';
+    } else if (res.deltaC < 0 && res.deltaE > 0) {
+      ceaInterpretation = 'Вмешательство строго доминирует: оно эффективнее и снижает чистые затраты.';
+    } else if (res.deltaC > 0 && res.deltaE < 0) {
+      ceaInterpretation = 'Вмешательство строго доминируется: оно дороже и менее эффективно.';
+    } else if (res.deltaE > 0) {
+      ceaInterpretation = `ICER = ${fmtNum(res.icer, 0)} тыс. ${state.currency} за ${state.effectUnit}; INMB = ${res.inmb >= 0 ? '+' : ''}${fmtNum(res.inmb, 0)} тыс. ${state.currency}.`;
+    } else {
+      ceaInterpretation = `Вмешательство экономит ресурсы, но теряет эффект. INMB = ${res.inmb >= 0 ? '+' : ''}${fmtNum(res.inmb, 0)} тыс. ${state.currency}; решение зависит от достаточности экономии.`;
+    }
+
+    ceaBox.className = `p-4 rounded-2xl border ${res.ceaAttractive ? 'bg-sky-500/10 border-sky-500/40' : 'bg-amber-500/10 border-amber-500/40'}`;
+    ceaTitle.textContent = res.ceaAttractive ? 'ЭКОНОМИЧЕСКИ ПРИВЛЕКАТЕЛЬНО ПО CEA' : 'НЕ ПРИВЛЕКАТЕЛЬНО ПО CEA';
+    ceaDesc.textContent = `${ceaInterpretation} Порог = ${fmtNum(state.wtp, 0)} тыс. ${state.currency} за ${state.effectUnit}.`;
+
+    const cbaPositive = res.npv >= 0;
+    cbaBox.className = `p-4 rounded-2xl border ${cbaPositive ? 'bg-emerald-500/10 border-emerald-500/40' : 'bg-red-500/10 border-red-500/40'}`;
+    cbaTitle.textContent = cbaPositive ? 'ДЕНЕЖНЫЕ ВЫГОДЫ ПРЕВЫШАЮТ ЗАТРАТЫ' : 'ДЕНЕЖНЫЕ ВЫГОДЫ НЕ ПОКРЫВАЮТ ЗАТРАТЫ';
+    const healthMode = state.includeHealthValue[state.perspective]
+      ? 'Денежная оценка здоровья включена.'
+      : 'Денежная оценка здоровья не включена: показан финансовый результат выбранной перспективы.';
+    cbaDesc.textContent = `С позиции ${perspNames[state.perspective]} NPV = ${res.npv >= 0 ? '+' : ''}${fmtNum(res.npv, 0)} тыс. ${state.currency}; BCR = ${isFinite(res.bcr) ? res.bcr.toFixed(2) : '∞'} (цены ${state.priceYear} г.). ${healthMode}`;
+
+    const aligned = res.ceaAttractive === cbaPositive;
+    integratedBox.className = `p-4 rounded-2xl border ${aligned ? 'bg-[#0f172a] border-emerald-500/35' : 'bg-amber-500/10 border-amber-500/50'} flex flex-col sm:flex-row sm:items-center justify-between gap-3`;
+    integratedTitle.textContent = aligned ? 'CEA И CBA ДАЮТ СОГЛАСОВАННЫЙ СИГНАЛ' : 'CEA И CBA ДАЮТ РАЗНЫЕ СИГНАЛЫ';
+    integratedDesc.textContent = aligned
+      ? `Для «${state.intervention}» оба метода указывают на ${cbaPositive ? 'положительный' : 'отрицательный'} результат при заданных допущениях.`
+      : 'Это не программная ошибка: CEA использует порог ценности натурального эффекта, а CBA — отдельную денежную оценку выгод. Проверьте WTP, монетизацию, перспективу и риск двойного счёта.';
+  }
+
+  function updateAll() {
+    document.getElementById('valHorizon').textContent = `${state.horizon} лет`;
+    document.getElementById('valRc').textContent = `${state.rc.toFixed(1)}%`;
+    const effRe = state.sameRate ? state.rc : state.re;
+    document.getElementById('valRe').textContent = `${effRe.toFixed(1)}%`;
+    document.getElementById('valInf').textContent = `${state.inf.toFixed(1)}%`;
+    document.getElementById('valCases').textContent = `${state.cases >= 0 ? '+' : ''}${state.cases} ед./год`;
+    document.getElementById('valWtp').textContent = `${fmtNum(state.wtp)} тыс. ${state.currency}`;
+    document.getElementById('valVsl').textContent = `${fmtNum(state.vsl)} тыс. ${state.currency}`;
+
+    const res = evaluateForPerspective(state.perspective);
+
+    document.getElementById('kpiPvCost').textContent = `${fmtNum(res.pvGrossCost, 0)} тыс. ${state.currency}`;
+    document.getElementById('kpiPvCostSub').textContent = `Недисконт.: ${fmtNum(res.nomGrossCost, 0)} тыс. ${state.currency}`;
+
+    document.getElementById('kpiPvBen').textContent = `${fmtNum(res.pvTotalBenefit, 0)} тыс. ${state.currency}`;
+    document.getElementById('kpiPvBenSub').textContent = `Индекс BCR: ${isFinite(res.bcr) ? res.bcr.toFixed(2) + 'x' : '∞'}`;
+
+    const npvEl = document.getElementById('kpiNpv');
+    npvEl.textContent = `${res.npv >= 0 ? '+' : ''}${fmtNum(res.npv, 0)} тыс. ${state.currency}`;
+    npvEl.className = `mono-font text-xl md:text-2xl font-black ${res.npv >= 0 ? 'text-[#00c853]' : 'text-[#ff1744]'}`;
+    document.getElementById('kpiPaybackSub').textContent = `Окуп.: ${res.simplePaybackYear || '>' + state.horizon} г. · дисконт.: ${res.paybackYear || '>' + state.horizon} г.`;
+
+    const icerEl = document.getElementById('kpiIcer');
+    if (Math.abs(res.deltaE) < 1e-9) icerEl.textContent = 'Не определён';
+    else if (res.deltaC < 0 && res.deltaE > 0) icerEl.textContent = 'Доминирует';
+    else if (res.deltaC > 0 && res.deltaE < 0) icerEl.textContent = 'Доминируется';
+    else icerEl.textContent = `${fmtNum(res.icer, 0)} тыс. ${state.currency}`;
+    icerEl.className = `mono-font text-xl md:text-2xl font-black ${res.ceaAttractive ? 'text-sky-400' : 'text-amber-400'}`;
+    document.getElementById('kpiIcerSub').textContent = `INMB: ${res.inmb >= 0 ? '+' : ''}${fmtNum(res.inmb, 0)} тыс. ${state.currency}`;
+
+    document.getElementById('kpiBeEffect').textContent = isFinite(res.minBenefitPerCase) ? `Мин. выгода: ${fmtNum(res.minBenefitPerCase, 0)} тыс. ${state.currency}/ед.` : 'Мин. выгода: Н/Д';
+    document.getElementById('kpiBeCases').textContent = isFinite(res.beCasesPerYear) ? `Мин. эффект: ${res.beCasesPerYear.toFixed(1)} ед./год` : 'Мин. эффект: Н/Д';
+    document.getElementById('kpiBeCapex').textContent = `Макс. затраты t=0: ${fmtNum(res.maxCapex, 0)} тыс. ${state.currency}`;
+
+    const bcrVal = isFinite(res.bcr) ? res.bcr : 2.5;
+    drawGauge('gaugeBcr', bcrVal, 0, 2.5, bcrVal >= 1 ? '#00c853' : '#ff1744');
+    document.getElementById('gaugeBcrText').textContent = isFinite(res.bcr) ? `${res.bcr.toFixed(2)}x` : '∞';
+
+    const marginDen = Math.max(1, Math.abs(state.wtp * res.deltaE) + Math.abs(res.deltaC));
+    const marginPct = Math.max(-100, Math.min(100, (res.inmb / marginDen) * 100));
+    drawGauge('gaugeIcer', marginPct, -100, 100, marginPct >= 0 ? '#00c853' : '#ff1744');
+    document.getElementById('gaugeIcerText').textContent = `${marginPct >= 0 ? '+' : ''}${marginPct.toFixed(0)}%`;
+
+    const hasProductivity = state.items.some(item => item.cat === 'productivity' && item.inc[state.perspective]);
+    document.getElementById('doubleCountWarning').classList.toggle('hidden', !(hasProductivity && state.includeHealthValue[state.perspective]));
+
+    renderCashflowChart(res);
+    renderCumNpvChart(res);
+    renderDfChart();
+    renderCePlane(res);
+    renderPerspectivesChart();
+    updateVerdict(res);
+  }
+
+  document.getElementById('perspectiveGroup').addEventListener('click', e => {
+    const btn = e.target.closest('.persp-btn');
+    if (!btn) return;
+    document.querySelectorAll('.persp-btn').forEach(b => {
+      b.className = 'persp-btn px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition-all';
+    });
+    btn.className = 'persp-btn px-3.5 py-1.5 rounded-lg text-xs font-bold text-white bg-[#0052ff] transition-all';
+    state.perspective = btn.dataset.persp;
+    updateAll();
+  });
+
+  document.getElementById('presetsBar').addEventListener('click', e => {
+    const btn = e.target.closest('.preset-btn');
+    if (!btn) return;
+    document.querySelectorAll('.preset-btn').forEach(b => {
+      b.className = 'preset-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-[#141d2e] text-slate-300 border border-slate-700 hover:text-white transition-all whitespace-nowrap';
+    });
+    btn.className = 'preset-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-[#0052ff] text-white border border-[#0052ff] transition-all whitespace-nowrap';
+
+    const p = PRESETS[btn.dataset.preset];
+    state.preset = btn.dataset.preset;
+    state.horizon = p.horizon;
+    state.rc = p.rc;
+    state.re = p.re;
+    state.inf = p.inf;
+    state.cases = p.cases;
+    state.effectStart = p.effectStart;
+    state.effectEnd = p.effectEnd;
+    state.wtp = p.wtp;
+    state.vsl = p.vsl;
+    state.intervention = p.intervention;
+    state.comparator = p.comparator;
+    state.population = p.population;
+    state.effectUnit = p.effectUnit;
+    state.items = JSON.parse(JSON.stringify(p.items));
+
+    document.getElementById('inpHorizon').value = p.horizon;
+    document.getElementById('inpRc').value = p.rc;
+    document.getElementById('inpRe').value = p.re;
+    document.getElementById('inpInf').value = p.inf;
+    document.getElementById('inpCases').value = p.cases;
+    document.getElementById('inpEffectStart').value = p.effectStart;
+    document.getElementById('inpEffectEnd').value = p.effectEnd;
+    document.getElementById('inpWtp').value = p.wtp;
+    document.getElementById('inpVsl').value = p.vsl;
+    document.getElementById('inpIntervention').value = p.intervention;
+    document.getElementById('inpComparator').value = p.comparator;
+    document.getElementById('inpPopulation').value = p.population;
+    document.getElementById('inpEffectUnit').value = p.effectUnit;
+
+    renderTable();
+    updateAll();
+  });
+
+  [
+    ['inpHorizon', 'horizon', parseInt],
+    ['inpRc', 'rc', parseFloat],
+    ['inpRe', 're', parseFloat],
+    ['inpInf', 'inf', parseFloat],
+    ['inpCases', 'cases', parseInt],
+    ['inpEffectStart', 'effectStart', parseInt],
+    ['inpEffectEnd', 'effectEnd', parseInt],
+    ['inpWtp', 'wtp', parseInt],
+    ['inpVsl', 'vsl', parseInt]
+  ].forEach(([id, key, parser]) => {
+    document.getElementById(id).addEventListener('input', e => {
+      state[key] = parser(e.target.value);
+      if (key === 'horizon') {
+        state.effectStart = Math.min(state.effectStart, state.horizon);
+        state.effectEnd = Math.min(Math.max(state.effectStart, state.effectEnd), state.horizon);
+        document.getElementById('inpEffectStart').max = state.horizon;
+        document.getElementById('inpEffectEnd').max = state.horizon;
+        document.getElementById('inpEffectStart').value = state.effectStart;
+        document.getElementById('inpEffectEnd').value = state.effectEnd;
+      }
+      if (key === 'effectStart' && state.effectStart > state.effectEnd) {
+        state.effectEnd = state.effectStart;
+        document.getElementById('inpEffectEnd').value = state.effectEnd;
+      }
+      if (key === 'effectEnd' && state.effectEnd < state.effectStart) {
+        state.effectStart = state.effectEnd;
+        document.getElementById('inpEffectStart').value = state.effectStart;
+      }
+      if (key === 'rc' && state.sameRate) {
+        state.re = state.rc;
+        document.getElementById('inpRe').value = state.rc;
+      }
+      updateAll();
+    });
+  });
+
+  document.getElementById('chkSameRate').addEventListener('change', e => {
+    state.sameRate = e.target.checked;
+    const grp = document.getElementById('reControlGroup');
+    const inp = document.getElementById('inpRe');
+    if (state.sameRate) {
+      grp.classList.add('opacity-50');
+      inp.disabled = true;
+      state.re = state.rc;
+      inp.value = state.rc;
+    } else {
+      grp.classList.remove('opacity-50');
+      inp.disabled = false;
+    }
+    updateAll();
+  });
+
+  document.getElementById('selPriceBasis').addEventListener('change', e => {
+    state.priceBasis = e.target.value;
+    updateAll();
+  });
+
+  document.getElementById('selTiming').addEventListener('change', e => {
+    state.timing = e.target.value;
+    updateAll();
+  });
+
+  [
+    ['inpIntervention', 'intervention'],
+    ['inpComparator', 'comparator'],
+    ['inpPopulation', 'population'],
+    ['inpEffectUnit', 'effectUnit']
+  ].forEach(([id, key]) => {
+    document.getElementById(id).addEventListener('input', e => {
+      state[key] = e.target.value.trim() || '—';
+      updateAll();
+    });
+  });
+
+  document.getElementById('inpPriceYear').addEventListener('input', e => {
+    state.priceYear = parseInt(e.target.value, 10) || 2026;
+    updateAll();
+  });
+
+  document.querySelectorAll('.health-value-check').forEach(check => {
+    check.addEventListener('change', e => {
+      state.includeHealthValue[e.target.dataset.healthPersp] = e.target.checked;
+      updateAll();
+    });
+  });
+
+  document.getElementById('btnAddRow').addEventListener('click', () => {
+    state.items.push({
+      id: Date.now(),
+      name: 'Новая статья затрат / экономии',
+      cat: 'direct_med',
+      start: 0,
+      end: state.horizon,
+      amount: 3000,
+      inc: { societal: true, payer: true, hospital: false, patient: false }
+    });
+    renderTable();
+    updateAll();
+  });
+
+  document.getElementById('resourceTbody').addEventListener('input', e => {
+    const idx = e.target.dataset.idx;
+    if (idx === undefined) return;
+    const field = e.target.dataset.field;
+    const persp = e.target.dataset.persp;
+    if (persp) {
+      state.items[idx].inc[persp] = e.target.checked;
+    } else if (field === 'name' || field === 'cat') {
+      state.items[idx][field] = e.target.value;
+    } else {
+      state.items[idx][field] = parseFloat(e.target.value) || 0;
+    }
+    updateAll();
+  });
+
+  document.getElementById('resourceTbody').addEventListener('click', e => {
+    const delIdx = e.target.dataset.del;
+    if (delIdx !== undefined) {
+      state.items.splice(parseInt(delIdx, 10), 1);
+      renderTable();
+      updateAll();
+    }
+  });
+
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(updateAll, 120);
+  });
+
+  renderTable();
+  updateAll();
+})();
+</script>
+</body>
+</html>
