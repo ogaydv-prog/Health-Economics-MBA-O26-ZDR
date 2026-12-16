@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тема 4. Экономическая оценка медицинских услуг, ресурсов и управленческих решений | Graduate School of Business AlmaU 2026</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #333333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 18px 40px 14px;
+            position: relative;
+        }
+
+        /* ==================== ШАПКА: ЛОГОТИП СЛЕВА, ТЕМА В ЦЕНТРЕ, НАЗАД СПРАВА ==================== */
+        .header-container {
+            width: 100%;
+            max-width: 1320px;
+            display: grid;
+            grid-template-columns: 160px 1fr 160px;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .gsb-header-logo {
+            height: 64px;
+            width: auto;
+            max-width: 160px;
+            object-fit: contain;
+            display: block;
+            justify-self: start;
+        }
+
+        .header-title-block {
+            justify-self: center;
+            width: fit-content;
+            max-width: 100%;
+            text-align: center;
+            padding-bottom: 12px;
+            border-bottom: 1.5px solid #c3d1e6;
+        }
+
+        h1 {
+            font-size: clamp(19px, 1.65vw, 23px);
+            font-weight: 700;
+            color: #00338D;
+            line-height: 1.3;
+            letter-spacing: 0.3px;
+            display: inline-block;
+            transform: scaleY(1.08);
+            transform-origin: center bottom;
+            margin-bottom: 6px;
+        }
+
+        .topic-subtitle {
+            font-size: clamp(13px, 1.05vw, 15px);
+            font-weight: 400;
+            color: #00338D;
+            line-height: 1.35;
+            letter-spacing: 0.2px;
+        }
+
+        .back-btn {
+            justify-self: end;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 12px;
+            border-radius: 8px;
+            border: 1.5px solid #00338D;
+            background: #f5f8ff;
+            color: #00338D;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+            white-space: nowrap;
+            transition: all 0.22s ease;
+            box-shadow: 0 2px 6px rgba(0, 51, 141, 0.08);
+        }
+
+        .back-btn:hover {
+            background: #00338D;
+            color: #ffffff;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 51, 141, 0.22);
+        }
+
+        /* ==================== 6 КАРТОЧЕК В ОДИН РЯД С РОВНЫМ МИЛЛИМЕТРОВЫМ ЗАЗОРОМ ==================== */
+        .cards-stage {
+            flex: 1;
+            width: 100%;
+            max-width: 1460px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px 0;
+        }
+
+        .cards-row {
+            display: flex;
+            flex-wrap: nowrap;
+            justify-content: center;
+            align-items: center;
+            gap: clamp(12px, 1.2vw, 18px);
+            width: 100%;
+        }
+
+        /* Ровный миллиметровый просвет (4px) по всему периметру карточки */
+        .module-card {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 1 auto;
+            width: fit-content;
+            height: auto;
+            text-decoration: none;
+            background: #ffffff;
+            border: 1.5px solid #94a3b8;
+            border-radius: 14px;
+            padding: 4px;
+            overflow: hidden;
+            line-height: 0;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.09);
+            cursor: pointer;
+            transition:
+                transform 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+                border-color 0.25s ease,
+                box-shadow 0.28s ease;
+        }
+
+        /* Без обрезающего scale(1.032) — рисунок отображается целиком со скруглением внутри рамки */
+        .module-card img {
+            display: block;
+            height: clamp(216px, 20.6vw, 288.5px);
+            width: auto;
+            max-width: 100%;
+            border-radius: 10px;
+            transition: transform 0.28s ease, filter 0.28s ease;
+        }
+
+        .module-card:hover {
+            transform: translateY(-6px) scale(1.035);
+            border-color: #00338D;
+            box-shadow:
+                0 12px 24px rgba(0, 51, 141, 0.18),
+                0 0 0 3px rgba(0, 51, 141, 0.16);
+            z-index: 5;
+        }
+
+        .module-card:hover img {
+            filter: brightness(1.02) contrast(1.02);
+        }
+
+        /* ==================== ПОДВАЛ ==================== */
+        footer {
+            font-size: 11.5px;
+            color: #b8c0cc;
+            padding-top: 8px;
+            padding-bottom: 4px;
+            text-align: center;
+            line-height: 1.35;
+            width: 100%;
+            letter-spacing: 0.3px;
+        }
+
+        /* ==================== ПОЛНОЭКРАННЫЙ ПРОСМОТРЩИК ==================== */
+        .course-viewer {
+            position: fixed;
+            inset: 0;
+            background: #ffffff;
+            z-index: 9999;
+            display: none;
+        }
+
+        .course-viewer.open {
+            display: block;
+        }
+
+        .viewer-back-btn {
+            position: fixed;
+            top: 12px;
+            right: 16px;
+            padding: 7px 13px;
+            border-radius: 8px;
+            border: 1.5px solid #00338D;
+            background: rgba(255, 255, 255, 0.94);
+            color: #00338D;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            z-index: 10000;
+            box-shadow: 0 4px 12px rgba(0, 51, 141, 0.16);
+            transition: all 0.2s ease;
+        }
+
+        .viewer-back-btn:hover {
+            background: #00338D;
+            color: #ffffff;
+        }
+
+        .viewer-frame {
+            width: 100%;
+            height: 100vh;
+            border: none;
+            display: block;
+            background: #ffffff;
+        }
+
+        /* ==================== СМАРТФОН И ПЛАНШЕТ: СЕТКА 2x3 НА ВСЮ ШИРИНУ ==================== */
+        @media (max-width: 960px) {
+            body {
+                padding: 14px 14px 12px;
+            }
+
+            .header-container {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 10px;
+            }
+
+            .gsb-header-logo {
+                order: 1;
+                height: 54px;
+                max-width: 180px;
+                margin: 0 auto;
+            }
+
+            .back-btn {
+                order: 2;
+                padding: 7px 18px;
+                font-size: 13px;
+                border-radius: 9px;
+            }
+
+            .header-title-block {
+                order: 3;
+                width: 100%;
+                padding-bottom: 10px;
+            }
+
+            h1 {
+                transform: none;
+                font-size: clamp(18px, 4.8vw, 22px);
+                margin-bottom: 5px;
+            }
+
+            .topic-subtitle {
+                font-size: clamp(13px, 3.6vw, 15px);
+                padding: 0 4px;
+            }
+
+            .cards-stage {
+                padding: 16px 0;
+                align-items: flex-start;
+            }
+
+            /* 6 карточек в 2 ряда по 3 карточки на всю ширину */
+            .cards-row {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 10px;
+                width: 100%;
+                max-width: 680px;
+                margin: 0 auto;
+            }
+
+            .module-card {
+                width: 100%;
+                padding: 3px;
+                border-radius: 12px;
+                overflow: hidden;
+            }
+
+            .module-card img {
+                width: 100%;
+                height: auto;
+                max-width: 100%;
+                border-radius: 9px;
+            }
+
+            .module-card:hover {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header-container">
+        <img src="gsb.png" alt="Graduate School of Business AlmaU" class="gsb-header-logo">
+
+        <div class="header-title-block">
+            <h1>Тема 4. Экономическая оценка медицинских услуг, ресурсов и управленческих решений</h1>
+            <p class="topic-subtitle">Методы CEA, CUA, CBA, ICER, NMB, BIA и дисконтирование</p>
+        </div>
+
+        <a href="index.html" class="back-btn" title="Вернуться на главную страницу">← Назад</a>
+    </header>
+
+    <main class="cards-stage">
+        <div class="cards-row">
+            <a href="lecture4.html" class="module-card" title="Лекция 4" onclick="openModule(event, this)">
+                <img src="pic-lecture4.png" alt="Лекция 4">
+            </a>
+
+            <a href="sim-hta.html" class="module-card" title="Симулятор: Оценка медицинских технологий (HTA)" onclick="openModule(event, this)">
+                <img src="pic-hta.png" alt="Симулятор: Оценка медицинских технологий (HTA)">
+            </a>
+
+            <a href="sim-hta-gpt.html" class="module-card" title="Симулятор: QALY и анализ полезности затрат (CUA)" onclick="openModule(event, this)">
+                <img src="pic-qaly.png" alt="Симулятор: QALY и анализ полезности затрат (CUA)">
+            </a>
+
+            <a href="sim-cea-cba.html" class="module-card" title="Симулятор: CEA, CBA, ICER и NMB" onclick="openModule(event, this)">
+                <img src="pic-cea.png" alt="Симулятор: CEA, CBA, ICER и NMB">
+            </a>
+
+            <a href="sim-bia.html" class="module-card" title="Симулятор: Анализ влияния на бюджет (BIA)" onclick="openModule(event, this)">
+                <img src="pic-bia.png" alt="Симулятор: Анализ влияния на бюджет (BIA)">
+            </a>
+
+            <a href="https://drive.google.com/file/d/19SoDwfyJfD1Ru9TsLDgYKmLr7-h1vnam/view?usp=sharing"
+               target="_blank" rel="noopener noreferrer" class="module-card" title="Материалы для чтения (Google Диск)">
+                <img src="pic-reading4.png" alt="Материалы для чтения">
+            </a>
+        </div>
+    </main>
+
+    <footer>
+        <p>Graduate School of Business | MBA-O26-ZDR | AlmaU 2026</p>
+    </footer>
+
+    <div id="courseViewer" class="course-viewer" aria-hidden="true">
+        <button type="button" class="viewer-back-btn" onclick="closeModule()" title="Вернуться к Теме 4">← К Теме 4</button>
+        <iframe id="viewerFrame" class="viewer-frame" src="about:blank" title="Учебный модуль"></iframe>
+    </div>
+
+    <script>
+        function openModule(e, link) {
+            e.preventDefault();
+            const url = link.getAttribute('href');
+            if (!url || url === '#') return;
+
+            const viewer = document.getElementById('courseViewer');
+            document.getElementById('viewerFrame').src = url;
+            viewer.classList.add('open');
+            viewer.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModule() {
+            const viewer = document.getElementById('courseViewer');
+            viewer.classList.remove('open');
+            viewer.setAttribute('aria-hidden', 'true');
+            document.getElementById('viewerFrame').src = 'about:blank';
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModule();
+            }
+        });
+    </script>
+
+</body>
+</html>
