@@ -117,7 +117,6 @@
             width: 100%;
         }
 
-        /* Тонкая светло-серая рамка плавно обгибает картинку строго по её размеру, padding: 0 */
         .module-card {
             display: inline-flex;
             align-items: center;
@@ -160,6 +159,157 @@
 
         .module-card:hover img {
             filter: brightness(1.02) contrast(1.02);
+        }
+
+        /* ==================== 3D ПЕРЕВОРАЧИВАЮЩАЯСЯ 4-Я КАРТОЧКА ==================== */
+        .flip-card {
+            perspective: 1200px;
+            flex: 0 1 auto;
+            display: inline-flex;
+            position: relative;
+            z-index: 1;
+            transition: transform 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .flip-card:not(.flipped):hover {
+            transform: translateY(-6px) scale(1.03);
+            z-index: 5;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            display: grid;
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+            border-radius: 14px;
+        }
+
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-face {
+            grid-area: 1 / 1;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border: 1px solid #cbd5e1;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.07);
+            transition: border-color 0.25s ease, box-shadow 0.28s ease;
+        }
+
+        .flip-card:hover .flip-front,
+        .flip-card.flipped .flip-back {
+            border-color: #00338D;
+            box-shadow:
+                0 12px 24px rgba(0, 51, 141, 0.16),
+                0 0 0 3px rgba(0, 51, 141, 0.12);
+        }
+
+        .flip-front {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            line-height: 0;
+            cursor: pointer;
+        }
+
+        .flip-front img {
+            display: block;
+            height: clamp(240px, 23vw, 320px);
+            width: auto;
+            max-width: 100%;
+            border-radius: 13px;
+        }
+
+        .flip-back {
+            transform: rotateY(180deg);
+            background: linear-gradient(160deg, #f8fbff 0%, #eef4fc 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: stretch;
+            padding: 18px 14px;
+            line-height: 1.35;
+        }
+
+        .flip-back-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #00338D;
+            text-align: center;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #cbd5e1;
+            letter-spacing: 0.2px;
+        }
+
+        .flip-links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: auto 0;
+        }
+
+        .flip-link-btn {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            padding: 11px 12px;
+            border-radius: 10px;
+            text-decoration: none;
+            background: #ffffff;
+            border: 1.5px solid #c3d1e6;
+            color: #00338D;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+            text-align: left;
+        }
+
+        .flip-link-btn strong {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #00338D;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .flip-link-btn span {
+            font-size: 10.5px;
+            color: #64748b;
+            line-height: 1.25;
+        }
+
+        .flip-link-btn:hover {
+            background: #00338D;
+            border-color: #00338D;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(0, 51, 141, 0.22);
+        }
+
+        .flip-link-btn:hover strong,
+        .flip-link-btn:hover span {
+            color: #ffffff;
+        }
+
+        .flip-close-btn {
+            align-self: center;
+            border: none;
+            background: transparent;
+            color: #64748b;
+            font-size: 11.5px;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 4px 10px;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .flip-close-btn:hover {
+            color: #00338D;
+            background: rgba(0, 51, 141, 0.08);
         }
 
         /* ==================== ПОДВАЛ ==================== */
@@ -267,7 +417,6 @@
                 align-items: flex-start;
             }
 
-            /* 4 карточки в сетку 2x2 на всю ширину */
             .cards-row {
                 display: grid;
                 grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -277,21 +426,50 @@
                 margin: 0 auto;
             }
 
-            .module-card {
+            .module-card,
+            .flip-card,
+            .flip-card-inner,
+            .flip-face {
                 width: 100%;
-                padding: 0;
                 border-radius: 12px;
+            }
+
+            .module-card {
+                padding: 0;
                 overflow: hidden;
             }
 
-            .module-card img {
+            .module-card img,
+            .flip-front img {
                 width: 100%;
                 height: auto;
                 max-width: 100%;
                 border-radius: 11px;
             }
 
-            .module-card:hover {
+            .flip-back {
+                padding: 12px 10px;
+            }
+
+            .flip-back-title {
+                font-size: 11.5px;
+                padding-bottom: 6px;
+            }
+
+            .flip-link-btn {
+                padding: 8px 9px;
+            }
+
+            .flip-link-btn strong {
+                font-size: 11px;
+            }
+
+            .flip-link-btn span {
+                font-size: 9.5px;
+            }
+
+            .module-card:hover,
+            .flip-card:not(.flipped):hover {
                 transform: none;
             }
         }
@@ -324,9 +502,31 @@
                 <img src="pic-ozempic.png" alt="Симулятор: Прикладной кейс Ozempic">
             </a>
 
-            <a href="journal.pmed.1004772.pdf" target="_blank" rel="noopener noreferrer" class="module-card" title="Материалы для чтения: Benjamin et al., PLOS Medicine (2026)">
-                <img src="pic-reading5-he.png" alt="Материалы для чтения (PDF)">
-            </a>
+            <div class="flip-card" id="readingFlipCard" title="Нажмите, чтобы выбрать статью или материал">
+                <div class="flip-card-inner">
+                    <div class="flip-face flip-front" onclick="toggleFlip(event)" role="button" tabindex="0" aria-label="Открыть список материалов для чтения">
+                        <img src="pic-reading5-he.png" alt="Материалы для чтения">
+                    </div>
+
+                    <div class="flip-face flip-back">
+                        <div class="flip-back-title">Материалы и кейсы</div>
+
+                        <div class="flip-links">
+                            <a href="journal.pmed.1004772.pdf" class="flip-link-btn" onclick="openModule(event, this)">
+                                <strong>📄 Статья (PDF)</strong>
+                                <span>Benjamin et al., PLOS Medicine (2026)</span>
+                            </a>
+
+                            <a href="sim-dgsd-pro.html" class="flip-link-btn" onclick="openModule(event, this)">
+                                <strong>📊 Реформа системы здравоохранения Германии</strong>
+                                <span>Das deutsche Gesundheitssystem (2026)</span>
+                            </a>
+                        </div>
+
+                        <button type="button" class="flip-close-btn" onclick="toggleFlip(event)">↩ Назад к обложке</button>
+                    </div>
+                </div>
+            </div>
         </div>
     </main>
 
@@ -340,8 +540,15 @@
     </div>
 
     <script>
+        function toggleFlip(e) {
+            e.stopPropagation();
+            const card = document.getElementById('readingFlipCard');
+            card.classList.toggle('flipped');
+        }
+
         function openModule(e, link) {
             e.preventDefault();
+            e.stopPropagation();
             const url = link.getAttribute('href');
             if (!url || url === '#') return;
 
@@ -363,6 +570,13 @@
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 closeModule();
+            }
+        });
+
+        document.addEventListener('click', (e) => {
+            const card = document.getElementById('readingFlipCard');
+            if (card && card.classList.contains('flipped') && !card.contains(e.target)) {
+                card.classList.remove('flipped');
             }
         });
     </script>
