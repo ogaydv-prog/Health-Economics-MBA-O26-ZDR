@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Das deutsche Gesundheitssystem на пороге реформ | Информационный дашборд</title>
+  <style>
+    :root{
+      --bg:#f4f7fb;--card:#ffffff;--ink:#132238;--muted:#5b6b82;--line:#dbe4f0;
+      --blue:#00338D;--blue2:#1d5fd6;--red:#c8102e;--amber:#b45309;--amberBg:#fef3c7;
+      --green:#0f766e;--greenBg:#ccfbf1;--slate:#eef3f9;--shadow:0 10px 28px rgba(15,35,66,.06);
+      --svg-bg:#fbfdff;--svg-line:#e1e9f4;--chip-bg:#f8fafd;--tab-ink:#334660;
+      --list-ink:#2b3d57;--item-bg:#fbfdff;
+    }
+    body.dark{
+      --bg:#0b1220;--card:#111b2e;--ink:#e8eef7;--muted:#9aa9bf;--line:#23324d;
+      --blue:#6ea8fe;--blue2:#4d8ef7;--red:#f87171;--amber:#fbbf24;--amberBg:#3b2d0c;
+      --green:#34d399;--greenBg:#0f2e28;--slate:#18243c;--shadow:0 10px 28px rgba(0,0,0,.35);
+      --svg-bg:#0f182a;--svg-line:#263654;--chip-bg:#162238;--tab-ink:#c4d2e6;
+      --list-ink:#d0dbee;--item-bg:#142036;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;transition:background .2s,color .2s}
+    .wrap{max-width:1280px;margin:0 auto;padding:20px 18px 36px}
+
+    /* Header */
+    .hero{
+      background:linear-gradient(135deg,#00338D 0%,#0b2554 100%);
+      color:#fff;border-radius:20px;padding:24px 28px;box-shadow:0 14px 36px rgba(0,35,102,.18);
+    }
+    .hero-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+    .hero-badges{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    .badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.03em}
+    .theme-btn{
+      border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.14);color:#fff;
+      padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;
+      transition:.16s;display:inline-flex;align-items:center;gap:6px;
+    }
+    .theme-btn:hover{background:rgba(255,255,255,.24)}
+    .hero h1{margin:0;font-size:clamp(20px,2.4vw,30px);line-height:1.2}
+
+    /* Tabs */
+    .tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;margin-bottom:8px;scrollbar-width:thin}
+    .tab{
+      flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--tab-ink);
+      padding:10px 14px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;
+      transition:.16s;white-space:nowrap;
+    }
+    .tab:hover{border-color:#9bb6de;color:var(--blue)}
+    .tab.active{background:#00338D;color:#fff;border-color:#00338D;box-shadow:0 6px 16px rgba(0,51,141,.2)}
+    body.dark .tab.active{background:#1d5fd6;border-color:#1d5fd6}
+
+    .panel{display:none}.panel.active{display:block;animation:fade .2s ease}
+    @keyframes fade{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+    /* Grid & Cards */
+    .grid{display:grid;gap:14px}
+    .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+    .card h2{margin:0 0 6px;font-size:17px;color:var(--blue)}
+    .card h3{margin:0 0 6px;font-size:14.5px;color:var(--ink)}
+    .sub{color:var(--muted);font-size:12.5px;margin:0 0 12px}
+
+    .kpi{background:var(--slate);border:1px solid var(--line);border-radius:14px;padding:14px}
+    .kpi span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:700}
+    .kpi strong{display:block;font-size:24px;margin:4px 0 2px;color:var(--blue);line-height:1.15}
+    .kpi.red strong{color:var(--red)}
+    .kpi.amber strong{color:var(--amber)}
+    .kpi.green strong{color:var(--green)}
+    .kpi small{font-size:11.5px;color:var(--muted)}
+
+    .callout{border-left:4px solid var(--blue);background:#eef4ff;padding:12px 14px;border-radius:10px;font-size:13px;color:#1f3352;margin-top:12px}
+    .callout.warn{border-color:var(--red);background:#fff1f2;color:#681322}
+    .callout.amber{border-color:var(--amber);background:#fffbeb;color:#6b3b07}
+    .callout.green{border-color:var(--green);background:#f0fdfa;color:#114b47}
+    body.dark .callout{background:#162542;color:#d6e4fa}
+    body.dark .callout.warn{background:#351920;color:#fecdd3}
+    body.dark .callout.amber{background:#332610;color:#fde68a}
+    body.dark .callout.green{background:#102c27;color:#a7f3d0}
+
+    .svg-box{width:100%;height:auto;display:block;background:var(--svg-bg);border:1px solid var(--svg-line);border-radius:12px}
+    .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:8px}
+    .dot{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:6px;vertical-align:middle}
+
+    /* Timeline & Status badges */
+    .filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+    .chip{border:1px solid var(--line);background:var(--chip-bg);color:var(--tab-ink);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer}
+    .chip.active{background:#00338D;color:#fff;border-color:#00338D}
+    body.dark .chip.active{background:#1d5fd6;border-color:#1d5fd6}
+
+    .t-list{display:grid;gap:10px}
+    .t-item{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card);display:grid;grid-template-columns:120px 1fr auto;gap:14px;align-items:center}
+    .t-date{font-size:14px;font-weight:800;color:var(--blue);background:var(--slate);padding:8px 10px;border-radius:10px;text-align:center}
+    .t-body h4{margin:0 0 3px;font-size:14.5px;color:var(--ink)}
+    .t-body p{margin:0;font-size:12.5px;color:var(--muted)}
+    .status{padding:5px 10px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap}
+    .s-done{background:#fee2e2;color:#991b1b}
+    .s-plan{background:#dbeafe;color:#1e40af}
+    .s-prop{background:#fef3c7;color:#92400e}
+
+    /* Glossary */
+    .glossary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+    .g-item{background:var(--chip-bg);border:1px solid var(--svg-line);border-radius:12px;padding:10px 12px;font-size:12px;color:var(--list-ink)}
+    .g-item b{color:var(--blue);display:block;margin-bottom:2px}
+
+    /* Lower Summary Theses */
+    .summary-card{margin-top:16px}
+    .summary-card ul{margin:8px 0 0;padding-left:20px;font-size:13.5px;color:var(--list-ink);line-height:1.65}
+
+    footer{margin-top:20px;padding:14px 4px 0;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+    footer a{color:var(--blue);text-decoration:none;font-weight:600}
+    footer a:hover{text-decoration:underline}
+
+    @media(max-width:960px){
+      .g4,.g3,.glossary{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .g2{grid-template-columns:1fr}
+      .t-item{grid-template-columns:1fr}
+      .t-date{width:fit-content}
+    }
+    @media(max-width:600px){
+      .g4,.g3,.glossary{grid-template-columns:1fr}
+      .wrap{padding:12px 10px 26px}
+      .hero{padding:18px 16px}
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-top">
+      <div class="hero-badges">
+        <span class="badge">Германия · Система ОМС (GKV)</span>
+        <span class="badge">Опубликовано 21 декабря 2026 г.</span>
+      </div>
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Переключить фон">🌙 Тёмный фон</button>
+    </div>
+    <h1>Das deutsche Gesundheitssystem на пороге реформ</h1>
+  </header>
+
+  <nav class="tabs" aria-label="Разделы дашборда">
+    <button class="tab active" data-tab="t1">1. На пороге реформ</button>
+    <button class="tab" data-tab="t2">2. Дыры в бюджете</button>
+    <button class="tab" data-tab="t3">3. 46 млн случаев (KBV)</button>
+    <button class="tab" data-tab="t4">4. Специалисты и терапия</button>
+    <button class="tab" data-tab="t5">5. Рост доплат (2027)</button>
+    <button class="tab" data-tab="t6">6. Новые правила и 2027 год</button>
+  </nav>
+
+  <!-- ВКЛАДКА 1 -->
+  <section class="panel active" id="t1">
+    <div class="grid g4">
+      <div class="kpi red"><span>Рост расходов (2005–2025)</span><strong>+64%</strong><small>с поправкой на инфляцию</small></div>
+      <div class="kpi"><span>Рост доходов (2005–2025)</span><strong>+31%</strong><small>от страховых взносов</small></div>
+      <div class="kpi amber"><span>Состав комиссии</span><strong>10 учёных</strong><small>создана в сентябре 2025 г.</small></div>
+      <div class="kpi green"><span>Рекомендации (15.12.2026)</span><strong>76 мер</strong><small>второй отчёт комиссии</small></div>
+    </div>
+
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card">
+        <h2>Дисбаланс расходов и доходов (2005–2025)</h2>
+        <p class="sub">Расчёты экспертного совета при правительстве: темп роста расходов более чем вдвое обогнал рост поступлений от взносов.</p>
+        <svg id="chartGap" class="svg-box" viewBox="0 0 560 260" role="img" aria-label="Рост расходов +64% против доходов +31%"></svg>
+        <div class="callout warn"><b>Причины кризиса:</b> демографические изменения, рост расходов на персонал и лечение, структурная неэффективность, а также принятые ранее политические решения.</div>
+      </div>
+
+      <div class="card">
+        <h2>Ключевые участники и контекст</h2>
+        <p class="sub">Кто формирует повестку реформы системы здравоохранения Германии.</p>
+        <ul style="margin:0;padding-left:18px;font-size:13.5px;color:var(--list-ink);line-height:1.65">
+          <li><b>Федеральное министерство здравоохранения:</b> в сентябре 2025 года тогдашний министр Нина Варкен (ХДС) сформировала «Финансовую комиссию по вопросам здравоохранения» (<i>FinanzKommission Gesundheit</i>).</li>
+          <li><b>Председатель комиссии:</b> эксперт по экономике здравоохранения из Билефельда Вольфганг Грайнер.</li>
+          <li><b>Второй отчёт (15 декабря 2026 г.):</b> передан действующему федеральному министру здравоохранения Карстену Линнеманну (ХДС) — 76 рекомендаций по финансовой стабильности и модернизации.</li>
+          <li><b>Что грозит пациентам:</b> более долгое ожидание приёма у узких специалистов, рост собственных доплат (лекарства, стационар), сокращение перечня услуг и расширение платных процедур.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h2>Расшифровка аббревиатур статьи</h2>
+      <p class="sub">Все сокращения, встречающиеся в тексте, сохранены без изменений.</p>
+      <div class="glossary">
+        <div class="g-item"><b>ОМС / GKV</b>Обязательное медицинское страхование Германии (Gesetzliche Krankenversicherung).</div>
+        <div class="g-item"><b>ХДС</b>Христианско-демократический союз (политическая партия).</div>
+        <div class="g-item"><b>KBV</b>Федеральная ассоциация врачей, работающих по системе ОМС.</div>
+        <div class="g-item"><b>BvDU</b>Профессиональное объединение немецких урологов.</div>
+        <div class="g-item"><b>MVZ</b>Многопрофильный медицинский центр.</div>
+        <div class="g-item"><b>BVF</b>Профессиональное объединение гинекологов.</div>
+        <div class="g-item"><b>BPtK</b>Федеральная палата психотерапевтов.</div>
+        <div class="g-item"><b>116117</b>Служба координации записи на приём в кратчайшие сроки.</div>
+        <div class="g-item"><b>FinanzKommission Gesundheit</b>Финансовая комиссия по вопросам здравоохранения при Минздраве.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ВКЛАДКА 2 -->
+  <section class="panel" id="t2">
+    <div class="grid g4">
+      <div class="kpi"><span>Доп. взнос (2027–2028)</span><strong>2,9%</strong><small>цель закона лета 2026 г.</small></div>
+      <div class="kpi amber"><span>Дефицит к 2029 году</span><strong>€4 млрд</strong><small>если не провести реформы</small></div>
+      <div class="kpi red"><span>Дефицит к 2040 году</span><strong>€81 млрд</strong><small>оценка экспертов</small></div>
+      <div class="kpi red"><span>Доп. взнос к 2040 году</span><strong>5,6%</strong><small>рост почти в 2 раза</small></div>
+    </div>
+
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card">
+        <h2>Прогноз дефицита GKV (€ млрд)</h2>
+        <p class="sub">Даже после летнего Закона о стабилизации ставок взносов (2026) передышка может оказаться короткой.</p>
+        <svg id="chartDeficit" class="svg-box" viewBox="0 0 560 270" role="img" aria-label="Дефицит финансирования в 2029 и 2040 годах"></svg>
+      </div>
+
+      <div class="card">
+        <h2>Дополнительная годовая нагрузка к 2040 году (€/год)</h2>
+        <p class="sub">При росте среднего дополнительного взноса с 2,9% до 5,6% (паритетное финансирование — поровну между работником и работодателем).</p>
+        <svg id="chartBurden" class="svg-box" viewBox="0 0 560 270" role="img" aria-label="Дополнительная финансовая нагрузка в год"></svg>
+        <div class="callout amber">Для лиц с высокими доходами, облагаемыми страховыми взносами, суммарная дополнительная нагрузка достигнет <b>€2 970 в год</b>, из которых работнику придётся доплачивать до <b>€1 485 в год</b>.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ВКЛАДКА 3 -->
+  <section class="panel" id="t3">
+    <div class="grid g4">
+      <div class="kpi amber"><span>Экономия (2027)</span><strong>€3 млрд</strong><small>амбулаторная помощь</small></div>
+      <div class="kpi red"><span>Экономия (2030)</span><strong>€5 млрд</strong><small>ежегодный объём</small></div>
+      <div class="kpi red"><span>Без финансирования (2027)</span><strong>46 млн</strong><small>случаев медпомощи (оценка KBV)</small></div>
+      <div class="kpi"><span>Потери практик / год</span><strong>€1,64 млрд</strong><small>отмена стимулов 2019 года</small></div>
+    </div>
+
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card">
+        <h2>Плановое сокращение расходов в амбулатории (€ млрд/год)</h2>
+        <p class="sub">Оценка Федеральной ассоциации врачей ОМС (KBV) последствий закона об экономии.</p>
+        <svg id="chartKBV" class="svg-box" viewBox="0 0 560 260" role="img" aria-label="Экономия в 2027 и 2030 годах и потери от отмены стимулов"></svg>
+      </div>
+
+      <div class="card">
+        <h2>Что именно отменяется и к чему это ведёт</h2>
+        <p class="sub">Финансовые стимулы, введённые в 2019 году для ускорения доступа пациентов к врачам.</p>
+        <ul style="margin:0;padding-left:18px;font-size:13.5px;color:var(--list-ink);line-height:1.65">
+          <li>Упраздняются специальные выплаты врачам общей практики за организацию <b>срочных приёмов</b> у узких специалистов.</li>
+          <li>Отменяются вознаграждения за запись через службы координации по номеру <b>116117</b>.</li>
+          <li>Отменяются доплаты за оказание услуг в рамках <b>открытых приёмов</b> у профильных специалистов.</li>
+        </ul>
+        <div class="callout"><b>Важная оговорка:</b> 46 млн случаев без финансирования не следует напрямую приравнивать к числу фактически отменённых приёмов. Однако врачи опасаются сокращения часов приёма, слотов для записи, программ профилактики и персонала.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ВКЛАДКА 4 -->
+  <section class="panel" id="t4">
+    <div class="grid g3">
+      <div class="kpi red"><span>Гинекологи (BVF)</span><strong>до 3,5 млн</strong><small>приёмов в год могут быть затронуты</small></div>
+      <div class="kpi amber"><span>Психотерапия (BPtK)</span><strong>142 дня</strong><small>среднее ожидание в 2019 г. (~5 мес.)</small></div>
+      <div class="kpi"><span>Долгое ожидание</span><strong>&gt; 10%</strong><small>пациентов ждали терапии около года</small></div>
+    </div>
+
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card">
+        <h2>Сроки ожидания психотерапии (данные BPtK, 2019)</h2>
+        <p class="sub">Между первичной консультацией и началом терапии проходило почти пять месяцев; с 2027 г. бюджетные лимиты возвращаются.</p>
+        <svg id="chartWait" class="svg-box" viewBox="0 0 560 240" role="img" aria-label="Сроки ожидания психотерапии"></svg>
+        <div class="callout green"><b>Исключения с 2027 года:</b> бюджетные ограничения не затрагивают детей и подростков, определённые категории лиц с тяжёлыми или острыми расстройствами, а также терапию, которая уже началась.</div>
+      </div>
+
+      <div class="card">
+        <h2>Позиции профессиональных объединений</h2>
+        <p class="sub">Опасения врачей-специалистов по поводу доступности помощи.</p>
+        <div style="border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:var(--item-bg)">
+          <h3 style="color:var(--blue)">Урологи (BvDU)</h3>
+          <p style="margin:0;font-size:13px;color:var(--list-ink)">Ещё в сентябре 2026 года ассоциация рекомендовала привести объём услуг в соответствие с финансированием и расширять перечень платных услуг и частных консультаций.</p>
+          <p style="margin:8px 0 0;font-size:12.5px;font-style:italic;color:var(--muted)">«Ни частная практика, ни клиника, ни многопрофильный медицинский центр (MVZ) не могут в долгосрочной перспективе предоставлять больше услуг, чем им оплачивают», — Петер Колленбах, вице-президент BvDU.</p>
+        </div>
+        <div style="border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--item-bg)">
+          <h3 style="color:var(--red)">Гинекологи (BVF)</h3>
+          <p style="margin:0;font-size:13px;color:var(--list-ink)">Предупреждают о серьёзных сокращениях: изменения могут затронуть <b>до 3,5 млн приёмов ежегодно</b> по всей Германии, усиливая дефицит записи и дальность поездок к врачу.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ВКЛАДКА 5 -->
+  <section class="panel" id="t5">
+    <div class="grid g4">
+      <div class="kpi red"><span>Рост доплат (с 1.01.2027)</span><strong>+50%</strong><small>не менялись с 2004 года</small></div>
+      <div class="kpi"><span>Рецептурные лекарства</span><strong>€7,50–15</strong><small>10% цены (было €5–10)</small></div>
+      <div class="kpi"><span>Стационар в больнице</span><strong>€15 / день</strong><small>было €10 / день</small></div>
+      <div class="kpi amber"><span>Зубные протезы (база)</span><strong>50%</strong><small>субсидия снижена с 60%</small></div>
+    </div>
+
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card">
+        <h2>Доплаты пациентов: было vs с 1 января 2027 г. (€)</h2>
+        <p class="sub">Сравнение старых и новых установленных законом ставок сооплаты.</p>
+        <svg id="chartCopay" class="svg-box" viewBox="0 0 560 280" role="img" aria-label="Сравнение доплат до и после 2027 года"></svg>
+        <div class="legend">
+          <span><i class="dot" style="background:#94a3b8"></i>До 2027 года</span>
+          <span><i class="dot" style="background:#c8102e"></i>С 1 января 2027 года</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Защитные лимиты и семейное страхование (2028)</h2>
+        <p class="sub">Какие ограничения нагрузки сохраняются и кто заплатит больше.</p>
+        <svg id="chartDental" class="svg-box" viewBox="0 0 560 190" role="img" aria-label="Субсидия на протезирование зубов 60% vs 50%"></svg>
+        <div class="callout"><b>Годовой предел расходов от дохода:</b> сохраняется лимит <b>2%</b> от учитываемого валового дохода (для лиц с тяжёлыми хроническими заболеваниями — <b>1%</b>). Для людей с низким доходом по протезированию сохраняется особый порядок смягчения оплаты.</div>
+        <div class="callout amber"><b>Бесплатное семейное страхование (с 2028 г.):</b> условия будут ограничены для определённых категорий супругов и партнёров. Также свой вклад в сдерживание расходов должны внести больницы, фармкомпании, больничные кассы и федеральный бюджет (базовое социальное обеспечение).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ВКЛАДКА 6 -->
+  <section class="panel" id="t6">
+    <div class="grid g3" style="margin-bottom:14px">
+      <div class="kpi green"><span>7-дневная гарантия</span><strong>7 раб. дней</strong><small>при срочной нужде и направлении</small></div>
+      <div class="kpi amber"><span>Неотложная помощь</span><strong>€20–50</strong><small>сбор без направления (с 2028 г.)</small></div>
+      <div class="kpi red"><span>Годовая франшиза</span><strong>€200–400</strong><small>предложение с 2035 года</small></div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>
+          <h2>Что и когда изменится — или может измениться</h2>
+          <p class="sub">Фильтруйте меры по их текущему статусу. Детально предложения комиссии Минздрав изучит в 1-м квартале 2027 года.</p>
+        </div>
+        <div class="filter-bar" id="timelineFilters">
+          <button class="chip active" data-f="all">Все меры</button>
+          <button class="chip" data-f="done">Уже принято</button>
+          <button class="chip" data-f="plan">В планах</button>
+          <button class="chip" data-f="prop">Предложения комиссии</button>
+        </div>
+      </div>
+      <div class="t-list" id="timelineList"></div>
+    </div>
+
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card">
+        <h2>Конец свободе выбора профильного специалиста?</h2>
+        <p class="sub">Система первичной медико-санитарной помощи как «фильтр» (gatekeeping).</p>
+        <p style="margin:0;font-size:13.5px;color:var(--list-ink);line-height:1.6">И комиссия, и Минздрав выступают за то, чтобы первым звеном становились кабинеты врачей общей практики (семейных врачей). Именно там будет оцениваться необходимость и срочность визита к узкому специалисту. При самостоятельном обращении в обход этого порядка пациент может столкнуться с <b>дополнительными финансовыми расходами</b>.</p>
+        <div class="callout warn"><b>Риск:</b> во многих регионах (особенно в сельской местности) терапевты уже работают на пределе нагрузки — дополнительный визит может затруднить доступ к помощи, особенно для маломобильных пациентов.</div>
+      </div>
+
+      <div class="card">
+        <h2>2027 год — проверка на прочность</h2>
+        <p class="sub">Ключевая неопределённость ближайших месяцев.</p>
+        <p style="margin:0;font-size:13.5px;color:var(--list-ink);line-height:1.6">Пока открыт вопрос о том, какие именно из <b>76 рекомендаций</b> «Финансовой комиссии по вопросам здравоохранения» будут реализованы. Министерство планирует детально изучить их в <b>первом квартале 2027 года</b>. Независимо от дальнейших реформ, уже принятые меры экономии неизбежно изменят систему.</p>
+        <div class="callout green"><b>Исключения по франшизе (€200–400):</b> в рекомендациях предусмотрены исключения для детей и подростков, профилактических осмотров, госпитализации и определённых видов лечения хронических заболеваний.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- НИЖНИЙ БЛОК ТЕЗИСОВ -->
+  <section class="card summary-card">
+    <h2>Миллионам пациентов в Германии грозят более долгие ожидания и рост доплат</h2>
+    <ul>
+      <li><b>Система здравоохранения Германии</b> находится на пороге масштабных реформ.</li>
+      <li><b>Рост сроков ожидания:</b> врачи предупреждают об увеличении времени ожидания приёма.</li>
+      <li><b>Новые ограничения и сборы:</b> обсуждаются введение сборов за неотложную помощь и ограничение свободного выбора врача узкой специализации.</li>
+      <li><b>Сроки внедрения:</b> часть мер вступит в силу уже с нового года.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <span>Источник: <a href="https://ru.euronews.com/2026/12/21/healthcare-reform-germany" target="_blank" rel="noopener noreferrer">Euronews — «Миллионам пациентов в Германии грозят более долгие ожидания и рост доплат» (21 декабря 2026 г.)</a></span>
+    <span>Все показатели строго соответствуют тексту статьи.</span>
+  </footer>
+</div>
+
+<script>
+// Переключение светлой / тёмной темы
+const themeBtn = document.getElementById('themeToggle');
+themeBtn.addEventListener('click', () => {
+  const isDark = document.body.classList.toggle('dark');
+  themeBtn.textContent = isDark ? '☀️ Светлый фон' : '🌙 Тёмный фон';
+  renderCharts();
+});
+
+// Переключение вкладок
+document.querySelectorAll('.tab').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+  });
+});
+
+function chartPalette(){
+  const d = document.body.classList.contains('dark');
+  return {
+    grid: d ? '#24344f' : '#e6edf6',
+    axis: d ? '#52688a' : '#9db0c9',
+    tick: d ? '#9aa9bf' : '#6b7c93',
+    val:  d ? '#eef3fb' : '#132238',
+    lbl:  d ? '#cbd7ea' : '#334660',
+    track: d ? '#223047' : '#e2e8f0',
+    trackRed: d ? '#421e25' : '#fee2e2',
+    copayOldText: d ? '#cbd7ea' : '#475569',
+    waitText: d ? '#fde68a' : '#92400e',
+    dentalOldText: d ? '#cbd7ea' : '#475569',
+    dentalNewText: d ? '#fecaca' : '#991b1b'
+  };
+}
+
+// Утилита вертикальной SVG-гистограммы
+function drawBarChart(id, items, opts={}){
+  const svg=document.getElementById(id);
+  const c=chartPalette();
+  const W=560, H=opts.height||260;
+  const p={l:opts.pl||52, r:26, t:30, b:46};
+  const pw=W-p.l-p.r, ph=H-p.t-p.b;
+  const max=opts.max || Math.max(...items.map(d=>d.val))*1.18;
+  const bw=Math.min(92, (pw/items.length)*0.56);
+  const step=pw/items.length;
+  let out='';
+  for(let i=0;i<=4;i++){
+    const v=max*i/4, y=p.t+ph-(v/max)*ph;
+    out+=`<line x1="${p.l}" y1="${y}" x2="${W-p.r}" y2="${y}" stroke="${c.grid}"/>`;
+    out+=`<text x="${p.l-8}" y="${y+4}" text-anchor="end" font-size="11" fill="${c.tick}">${Math.round(v)}${opts.unit||''}</text>`;
+  }
+  items.forEach((d,i)=>{
+    const cx=p.l+step*i+step/2;
+    const h=(d.val/max)*ph;
+    const y=p.t+ph-h;
+    out+=`<rect x="${cx-bw/2}" y="${y}" width="${bw}" height="${Math.max(2,h)}" rx="8" fill="${d.color}"/>`;
+    out+=`<text x="${cx}" y="${y-8}" text-anchor="middle" font-size="13" font-weight="800" fill="${c.val}">${d.label}</text>`;
+    const lines=d.name.split('\n');
+    lines.forEach((ln,li)=>{
+      out+=`<text x="${cx}" y="${p.t+ph+18+li*14}" text-anchor="middle" font-size="11.5" font-weight="600" fill="${c.lbl}">${ln}</text>`;
+    });
+  });
+  out+=`<line x1="${p.l}" y1="${p.t+ph}" x2="${W-p.r}" y2="${p.t+ph}" stroke="${c.axis}" stroke-width="1.5"/>`;
+  svg.innerHTML=out;
+}
+
+function renderCharts(){
+  const c=chartPalette();
+
+  // 1. Расходы +64% vs Доходы +31%
+  drawBarChart('chartGap',[
+    {name:'Расходы GKV\n(с инфляцией)', val:64, label:'+64%', color:'#c8102e'},
+    {name:'Доходы от\nстраховых взносов', val:31, label:'+31%', color:'#00338D'}
+  ],{max:80, unit:'%'});
+
+  // 2. Дефицит 2029 vs 2040
+  drawBarChart('chartDeficit',[
+    {name:'Прогноз 2029 г.\n(без реформ)', val:4, label:'€4 млрд', color:'#d97706'},
+    {name:'Прогноз 2040 г.\n(без реформ)', val:81, label:'€81 млрд', color:'#c8102e'}
+  ],{max:96, unit:' млрд'});
+
+  // 3. Дополнительная годовая нагрузка 2040
+  drawBarChart('chartBurden',[
+    {name:'В среднем\n(раб. + работодатель)', val:1390, label:'€1 390', color:'#1d5fd6'},
+    {name:'Доля работника\n(выс. доход, 50%)', val:1485, label:'до €1 485', color:'#d97706'},
+    {name:'Высокие доходы\n(всего в год)', val:2970, label:'до €2 970', color:'#c8102e'}
+  ],{max:3400, unit:'', pl:58});
+
+  // 4. Экономия KBV
+  drawBarChart('chartKBV',[
+    {name:'Потери от отмены\nстимулов 2019 г.', val:1.64, label:'€1,64 млрд', color:'#64748b'},
+    {name:'Сокращение в\nамбулатории (2027)', val:3, label:'€3 млрд', color:'#d97706'},
+    {name:'Ежегодная экономия\nк 2030 году', val:5, label:'€5 млрд', color:'#c8102e'}
+  ],{max:6, unit:' млрд'});
+
+  // 5. Ожидание психотерапии (горизонтальная шкала)
+  document.getElementById('chartWait').innerHTML=`
+    <text x="24" y="34" font-size="13" font-weight="700" fill="${c.val}">От первичной консультации до начала психотерапии (дней)</text>
+    <text x="24" y="80" font-size="12" fill="${c.lbl}" font-weight="600">В среднем (2019)</text>
+    <rect x="170" y="62" width="146" height="28" rx="7" fill="#d97706"/>
+    <text x="326" y="81" font-size="13" font-weight="800" fill="${c.waitText}">142 дня (почти 5 мес.)</text>
+
+    <text x="24" y="138" font-size="12" fill="${c.lbl}" font-weight="600">&gt; 10% пациентов</text>
+    <rect x="170" y="120" width="350" height="28" rx="7" fill="#c8102e"/>
+    <text x="345" y="139" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">около 1 года (≈ 365 дней)</text>
+
+    <line x1="170" y1="176" x2="520" y2="176" stroke="${c.axis}" stroke-width="1.5"/>
+    <text x="170" y="196" font-size="11" fill="${c.tick}">0</text>
+    <text x="345" y="196" text-anchor="middle" font-size="11" fill="${c.tick}">180 дн.</text>
+    <text x="520" y="196" text-anchor="end" font-size="11" fill="${c.tick}">365 дн.</text>
+  `;
+
+  // 6. Групповая гистограмма доплат (Было vs 2027)
+  (function(){
+    const svg=document.getElementById('chartCopay');
+    const data=[
+      {label:'Лекарства\n(минимум)', old:5, cur:7.5},
+      {label:'Лекарства\n(максимум)', old:10, cur:15},
+      {label:'Стационар\n(в день)', old:10, cur:15}
+    ];
+    const W=560, H=280, p={l:48,r:24,t:30,b:52}, pw=W-p.l-p.r, ph=H-p.t-p.b, max=18;
+    let out='';
+    for(let i=0;i<=3;i++){
+      const v=i*6, y=p.t+ph-(v/max)*ph;
+      out+=`<line x1="${p.l}" y1="${y}" x2="${W-p.r}" y2="${y}" stroke="${c.grid}"/>`;
+      out+=`<text x="${p.l-8}" y="${y+4}" text-anchor="end" font-size="11" fill="${c.tick}">€${v}</text>`;
+    }
+    const step=pw/data.length, bw=42;
+    data.forEach((d,i)=>{
+      const cx=p.l+step*i+step/2;
+      const h1=(d.old/max)*ph, h2=(d.cur/max)*ph;
+      out+=`<rect x="${cx-bw-4}" y="${p.t+ph-h1}" width="${bw}" height="${h1}" rx="6" fill="#94a3b8"/>`;
+      out+=`<text x="${cx-bw/2-4}" y="${p.t+ph-h1-6}" text-anchor="middle" font-size="12" font-weight="700" fill="${c.copayOldText}">€${String(d.old).replace('.',',')}</text>`;
+      out+=`<rect x="${cx+4}" y="${p.t+ph-h2}" width="${bw}" height="${h2}" rx="6" fill="#c8102e"/>`;
+      out+=`<text x="${cx+bw/2+4}" y="${p.t+ph-h2-6}" text-anchor="middle" font-size="12" font-weight="800" fill="#c8102e">€${String(d.cur).replace('.',',')}</text>`;
+      d.label.split('\n').forEach((ln,li)=>{
+        out+=`<text x="${cx}" y="${p.t+ph+19+li*14}" text-anchor="middle" font-size="11.5" font-weight="600" fill="${c.lbl}">${ln}</text>`;
+      });
+    });
+    out+=`<line x1="${p.l}" y1="${p.t+ph}" x2="${W-p.r}" y2="${p.t+ph}" stroke="${c.axis}" stroke-width="1.5"/>`;
+    svg.innerHTML=out;
+  })();
+
+  // 7. Протезирование зубов (60% -> 50%)
+  document.getElementById('chartDental').innerHTML=`
+    <text x="20" y="28" font-size="13" font-weight="700" fill="${c.val}">Стандартная фиксированная субсидия на базовое протезирование зубов</text>
+    <text x="20" y="72" font-size="12" font-weight="600" fill="${c.dentalOldText}">Ранее</text>
+    <rect x="90" y="54" width="430" height="28" rx="7" fill="${c.track}"/>
+    <rect x="90" y="54" width="258" height="28" rx="7" fill="#00338D"/>
+    <text x="219" y="73" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">60% покрывает касса</text>
+    <text x="434" y="73" text-anchor="middle" font-size="11.5" font-weight="700" fill="${c.dentalOldText}">40% пациент</text>
+
+    <text x="20" y="128" font-size="12" font-weight="600" fill="${c.dentalNewText}">С 2027 г.</text>
+    <rect x="90" y="110" width="430" height="28" rx="7" fill="${c.trackRed}"/>
+    <rect x="90" y="110" width="215" height="28" rx="7" fill="#c8102e"/>
+    <text x="197" y="129" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">50% покрывает касса</text>
+    <text x="412" y="129" text-anchor="middle" font-size="11.5" font-weight="700" fill="${c.dentalNewText}">50% пациент</text>
+  `;
+}
+
+renderCharts();
+
+// 8. Дорожная карта с фильтром
+const timelineData=[
+  {date:'1 янв. 2027', title:'Рост доплат на 50%, урезание протезирования и лимиты', desc:'Доплаты за лекарства (€7,50–15) и стационар (€15/день), субсидия на протезы 60% → 50%, более жёсткие лимиты на мед- и психотерапевтические услуги, отмена доплат за срочные и открытые приёмы.', status:'done', stLabel:'Уже принято'},
+  {date:'Q1 2027', title:'Изучение 76 рекомендаций комиссии', desc:'Федеральное министерство здравоохранения детально рассмотрит второй отчёт FinanzKommission Gesundheit.', status:'plan', stLabel:'В планах'},
+  {date:'Q4 2027', title:'Пилот «семидневной гарантии»', desc:'Запуск гарантии приёма у профильного специалиста в течение 7 рабочих дней (по срочности и направлению) в 2–3 регионах.', status:'plan', stLabel:'В планах'},
+  {date:'2028', title:'Ограничение бесплатного семейного страхования', desc:'Новые условия для определённых категорий супругов и партнёров в зарегистрированном союзе.', status:'done', stLabel:'Уже принято'},
+  {date:'Апр. 2028', title:'Всеобщая «семидневная гарантия»', desc:'По данным KBV, распространение модели приёма за 7 рабочих дней по всей территории Германии.', status:'plan', stLabel:'В планах'},
+  {date:'с 2028', title:'Сбор за неотложную помощь (€20–50)', desc:'При прямом обращении в отделение неотложной помощи без предварительной медицинской оценки состояния.', status:'prop', stLabel:'Предложение комиссии'},
+  {date:'с 2035', title:'Ежегодная франшиза (€200–400)', desc:'Собственное участие застрахованных в расходах (с возможной привязкой к доходу и исключениями для детей, профилактики, госпитализации и части хрон. заболеваний).', status:'prop', stLabel:'Предложение комиссии'},
+  {date:'Обсуждается', title:'Приоритет первичного звена (gatekeeping)', desc:'Финансовые стимулы сначала обращаться к терапевту, а затем к профильному специалисту.', status:'prop', stLabel:'Предложение комиссии'}
+];
+
+function renderTimeline(filter='all'){
+  const list=document.getElementById('timelineList');
+  const items=filter==='all'?timelineData:timelineData.filter(i=>i.status===filter);
+  const cls={done:'s-done',plan:'s-plan',prop:'s-prop'};
+  list.innerHTML=items.map(i=>`
+    <div class="t-item">
+      <div class="t-date">${i.date}</div>
+      <div class="t-body">
+        <h4>${i.title}</h4>
+        <p>${i.desc}</p>
+      </div>
+      <span class="status ${cls[i.status]}">${i.stLabel}</span>
+    </div>
+  `).join('');
+}
+document.querySelectorAll('#timelineFilters .chip').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('#timelineFilters .chip').forEach(c=>c.classList.remove('active'));
+    btn.classList.add('active');
+    renderTimeline(btn.dataset.f);
+  });
+});
+renderTimeline('all');
+</script>
+</body>
+</html>
+
