@@ -251,6 +251,7 @@
                     </p>
                 </header>
 
+                <!-- 4 KPI Cards -->
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
                     <div class="surface-card p-4 rounded-xl">
                         <div class="text-[10px] font-bold text-mut uppercase tracking-wider" id="kpi1-lbl">Выручка Novo Nordisk</div>
@@ -274,11 +275,13 @@
                     </div>
                 </div>
 
+                <!-- Command Center: 1/3 Controls + 2/3 Chart -->
                 <div class="surface-card rounded-xl p-4 md:p-6 mb-6">
                     <div class="mb-4 pb-3 border-b" style="border-color: var(--border-color);">
                         <h3 class="font-extrabold text-main text-base md:text-lg" id="dk-sim-title">Симулятор «Фармацевтического шока» для Дании</h3>
                         <p class="text-xs text-mut" id="dk-sim-sub">Смоделируйте изменение мировых продаж GLP-1 и конкурентного давления (Eli Lilly) на макропоказатели Дании</p>
                     </div>
+
                     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
                         <div class="space-y-3.5">
                             <div class="subtle-box p-3.5 rounded-xl">
@@ -289,6 +292,7 @@
                                 <input type="range" id="slider-dk-export" min="15" max="60" step="1" value="37" class="w-full h-1.5 rounded-lg cursor-pointer accent-indigo-600">
                                 <p class="text-[11px] text-mut mt-1" id="hint-dk-export">Базовый уровень 2025 г. (~$37 млрд: диабет + ожирение)</p>
                             </div>
+
                             <div class="subtle-box p-3.5 rounded-xl">
                                 <div class="flex justify-between text-xs font-bold text-main mb-1">
                                     <span id="lbl-dk-usshare">Доля выручки из США (%):</span>
@@ -297,6 +301,7 @@
                                 <input type="range" id="slider-dk-usshare" min="30" max="75" step="1" value="58" class="w-full h-1.5 rounded-lg cursor-pointer accent-teal-500">
                                 <p class="text-[11px] text-mut mt-1" id="hint-dk-usshare">Приток USD → конвертация в EUR/DKK → давление на крону</p>
                             </div>
+
                             <div class="grid grid-cols-3 gap-2 text-center">
                                 <div class="subtle-box p-2 rounded-lg">
                                     <div class="text-[10px] font-bold text-mut uppercase" id="lbl-dk-gdp">Рост ВВП</div>
@@ -312,12 +317,16 @@
                                 </div>
                             </div>
                         </div>
+
                         <div class="lg:col-span-2">
-                            <div class="chart-container"><canvas id="denmarkChart"></canvas></div>
+                            <div class="chart-container">
+                                <canvas id="denmarkChart"></canvas>
+                            </div>
                         </div>
                     </div>
                 </div>
 
+                <!-- 2 Analytical Cards -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div class="surface-card rounded-xl p-4 md:p-5">
                         <h4 class="font-bold text-main text-sm mb-1.5" id="dk-box1-t">💱 Валютная ловушка и политика ЦБ Дании</h4>
@@ -333,6 +342,7 @@
                     </div>
                 </div>
             </section>
+
             <!-- ================= VIEW 2: SANKEY - NOVO NORDISK FLOWS ================= -->
             <section id="view-sankey-novo" class="view-section">
                 <header class="mb-5">
@@ -352,6 +362,7 @@
                                 <span class="text-xs font-extrabold uppercase tracking-wider" style="color: var(--accent-text);" id="sn-ctrl-title">Рычаги симуляции (DKK B)</span>
                                 <button onclick="resetNovoSankey()" class="text-[11px] font-bold text-mut hover:underline cursor-pointer" id="sn-reset">Сбросить</button>
                             </div>
+
                             <div class="space-y-2.5">
                                 <div class="subtle-box p-2.5 rounded-lg">
                                     <div class="flex justify-between text-xs font-bold text-main mb-1">
@@ -360,6 +371,7 @@
                                     </div>
                                     <input type="range" id="sn-sl-oz" min="60" max="180" step="1" value="127.1" oninput="updateNovoSankey()" class="w-full h-1.5 rounded-lg cursor-pointer accent-sky-500">
                                 </div>
+
                                 <div class="subtle-box p-2.5 rounded-lg">
                                     <div class="flex justify-between text-xs font-bold text-main mb-1">
                                         <span id="sn-lbl-wg">Продажи Wegovy® (ожирение):</span>
@@ -367,6 +379,7 @@
                                     </div>
                                     <input type="range" id="sn-sl-wg" min="30" max="150" step="1" value="82.3" oninput="updateNovoSankey()" class="w-full h-1.5 rounded-lg cursor-pointer accent-teal-500">
                                 </div>
+
                                 <div class="subtle-box p-2.5 rounded-lg">
                                     <div class="flex justify-between text-xs font-bold text-main mb-1">
                                         <span id="sn-lbl-ins">Инсулины и редкие болезни:</span>
@@ -374,6 +387,7 @@
                                     </div>
                                     <input type="range" id="sn-sl-ins" min="60" max="130" step="1" value="99.7" oninput="updateNovoSankey()" class="w-full h-1.5 rounded-lg cursor-pointer accent-indigo-500">
                                 </div>
+
                                 <div class="subtle-box p-2.5 rounded-lg">
                                     <div class="flex justify-between text-xs font-bold text-main mb-1">
                                         <span id="sn-lbl-tax">Эффективная ставка налога (%):</span>
@@ -383,6 +397,7 @@
                                 </div>
                             </div>
                         </div>
+
                         <div class="grid grid-cols-2 gap-2 pt-2 border-t text-center" style="border-color: var(--border-color);">
                             <div class="subtle-box p-2 rounded-lg">
                                 <div class="text-[10px] font-bold text-mut uppercase" id="sn-kpi1-l">Выручка / ВВП Дании</div>
@@ -394,6 +409,7 @@
                             </div>
                         </div>
                     </div>
+
                     <div class="lg:col-span-8 surface-card rounded-xl p-4 flex flex-col justify-between">
                         <div class="flex justify-between items-center text-[11px] font-bold uppercase tracking-wider text-mut mb-2 px-1">
                             <span id="sn-col1">1. Продуктовые потоки</span>
@@ -422,6 +438,8 @@
                         Показывает формирование и перераспределение совокупных налоговых поступлений. Отношение налогов к ВВП выводится отдельным KPI и не трактуется как декомпозиция ВВП. Каналы расходов — прозрачные учебные доли, а не официальный бюджетный прогноз.
                     </p>
                 </header>
+
+                <!-- 4 KPI Cards -->
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
                     <div class="surface-card p-3.5 rounded-xl">
                         <div class="text-[10px] font-bold text-mut uppercase" id="st-k1-l">Номинальный ВВП Дании</div>
@@ -436,20 +454,22 @@
                     <div class="surface-card p-3.5 rounded-xl">
                         <div class="text-[10px] font-bold text-mut uppercase" id="st-k3-l">Доля Novo в КПН страны</div>
                         <div id="st-k3-v" class="text-lg md:text-xl font-black mono text-amber-500 mt-0.5">20.3% КПН</div>
-                        <div id="st-k3-s" class="text-[11px] text-mut font-semibold">DKK 24.15B из 119B КПН</div>
+                        <div class="text-[11px] text-mut font-semibold" id="st-k3-s">DKK 24.15B из 119B КПН</div>
                     </div>
                     <div class="surface-card p-3.5 rounded-xl">
                         <div class="text-[10px] font-bold text-mut uppercase" id="st-k4-l">Доля Novo во всех налогах</div>
                         <div id="st-k4-v" class="text-lg md:text-xl font-black mono text-emerald-500 mt-0.5">2.11%</div>
-                        <div id="st-k4-s" class="text-[11px] text-mut font-semibold">КПН Novo + НДФЛ сотрудников</div>
+                        <div class="text-[11px] text-mut font-semibold" id="st-k4-s">КПН Novo + НДФЛ сотрудников</div>
                     </div>
                 </div>
+
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 mb-5">
                     <div class="lg:col-span-4 surface-card rounded-xl p-4 flex flex-col justify-between space-y-2.5">
                         <div class="flex items-center justify-between">
                             <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-500" id="st-ctrl-title">Фискальные регуляторы</span>
                             <button onclick="resetTaxSankey()" class="text-[11px] font-bold text-mut hover:underline cursor-pointer" id="st-reset">Сбросить</button>
                         </div>
+
                         <div class="subtle-box p-2.5 rounded-lg">
                             <div class="flex justify-between text-xs font-bold text-main mb-1">
                                 <span id="st-lbl-novo">КПН Novo Nordisk (DKK B):</span>
@@ -458,6 +478,7 @@
                             <input type="range" id="st-sl-novo" min="5" max="45" step="0.5" value="24.15" oninput="updateTaxSankey()" class="w-full h-1.5 rounded-lg cursor-pointer accent-amber-500">
                             <p class="text-[10px] text-mut mt-0.5" id="st-hint-novo">Симулируйте «шок Нокиа» (снижение прибыли Novo)</p>
                         </div>
+
                         <div class="subtle-box p-2.5 rounded-lg">
                             <div class="flex justify-between text-xs font-bold text-main mb-1">
                                 <span id="st-lbl-cit">Ставка КПН Дании (%):</span>
@@ -465,6 +486,7 @@
                             </div>
                             <input type="range" id="st-sl-cit" min="12" max="30" step="0.5" value="22" oninput="updateTaxSankey()" class="w-full h-1.5 rounded-lg cursor-pointer accent-indigo-500">
                         </div>
+
                         <div class="subtle-box p-2.5 rounded-lg">
                             <div class="flex justify-between text-xs font-bold text-main mb-1">
                                 <span id="st-lbl-iit">Подоходный налог (Bund/Topskat):</span>
@@ -472,6 +494,7 @@
                             </div>
                             <input type="range" id="st-sl-iit" min="25" max="55" step="1" value="42" oninput="updateTaxSankey()" class="w-full h-1.5 rounded-lg cursor-pointer accent-purple-500">
                         </div>
+
                         <div class="subtle-box p-2.5 rounded-lg">
                             <div class="flex justify-between text-xs font-bold text-main mb-1">
                                 <span id="st-lbl-vat">Ставка НДС / MOMS (%):</span>
@@ -479,10 +502,12 @@
                             </div>
                             <input type="range" id="st-sl-vat" min="15" max="30" step="0.5" value="25" oninput="updateTaxSankey()" class="w-full h-1.5 rounded-lg cursor-pointer accent-teal-500">
                         </div>
+
                         <div class="p-2.5 rounded-lg subtle-box text-[11px] text-sub leading-relaxed" id="st-note">
                             <strong>Уникальность Дании:</strong> почти 50% госрасходов распределяют 98 муниципалитетов (Kommuner) и 5 регионов здравоохранения.
                         </div>
                     </div>
+
                     <div class="lg:col-span-8 surface-card rounded-xl p-4 flex flex-col justify-between">
                         <div class="flex justify-between items-center text-[11px] font-bold uppercase tracking-wider text-mut mb-2 px-1">
                             <span id="st-col1">1. Источники налогов</span>
@@ -511,12 +536,16 @@
                         Сравнение месячной стоимости курса Ozempic (KFF / OECD) и симулятор распределения дефицитных производственных мощностей между рынками США и Европы.
                     </p>
                 </header>
+
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
                     <div class="surface-card rounded-xl p-4 md:p-6">
                         <h3 class="font-bold text-main text-sm md:text-base mb-1" id="pr-chart1-t">Месячный курс Ozempic по странам (US$, List Price)</h3>
                         <p class="text-xs text-mut mb-3" id="pr-chart1-s">KFF, август 2023: прейскурантные цены, не фактическая цена сделки. Для Medicare с 2027 г. CMS MFP: $274 против WAC 2024 $959.</p>
-                        <div class="chart-container" style="height: 240px;"><canvas id="priceCompareChart"></canvas></div>
+                        <div class="chart-container" style="height: 240px;">
+                            <canvas id="priceCompareChart"></canvas>
+                        </div>
                     </div>
+
                     <div class="surface-card rounded-xl p-4 md:p-6 flex flex-col justify-between">
                         <div>
                             <h3 class="font-bold text-main text-sm md:text-base mb-3" id="pr-inst-t">3 институциональные причины разрыва цен</h3>
@@ -540,11 +569,14 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- Interactive Supply & Price Allocation Simulator -->
                 <div class="surface-card rounded-xl p-4 md:p-6">
                     <div class="mb-4 pb-3 border-b" style="border-color: var(--border-color);">
                         <h3 class="font-extrabold text-main text-base md:text-lg" id="sup-sim-title">Симулятор влияния цен и скидок (Rebates) на распределение поставок</h3>
                         <p class="text-xs text-mut" id="sup-sim-sub">При ограниченных мощностях розлива шприц-ручек производитель направляет партии туда, где выше чистая маржа (Net Price - MC)</p>
                     </div>
+
                     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
                         <div class="space-y-3">
                             <div class="subtle-box p-3 rounded-xl">
@@ -554,6 +586,7 @@
                                 </div>
                                 <input type="range" id="slider-us-list" min="350" max="1100" step="10" value="936" class="w-full h-1.5 rounded-lg cursor-pointer accent-indigo-500">
                             </div>
+
                             <div class="subtle-box p-3 rounded-xl">
                                 <div class="flex justify-between text-xs font-bold text-main mb-1">
                                     <span id="lbl-us-rebate">Скидка PBM / Rebate (%):</span>
@@ -561,6 +594,7 @@
                                 </div>
                                 <input type="range" id="slider-us-rebate" min="10" max="70" step="2" value="52" class="w-full h-1.5 rounded-lg cursor-pointer accent-rose-500">
                             </div>
+
                             <div class="subtle-box p-3 rounded-xl">
                                 <div class="flex justify-between text-xs font-bold text-main mb-1">
                                     <span id="lbl-cap-index">Мощность заводов (млн курсов/мес):</span>
@@ -569,6 +603,7 @@
                                 <input type="range" id="slider-cap-index" min="6" max="20" step="1" value="12" class="w-full h-1.5 rounded-lg cursor-pointer accent-teal-500">
                                 <p class="text-[10px] text-mut mt-0.5" id="hint-cap-index">Расширение после покупки 3 заводов Catalent ($11.7 млрд)</p>
                             </div>
+
                             <div class="subtle-box p-3 rounded-xl">
                                 <div class="flex justify-between text-xs font-bold text-main mb-1">
                                     <span id="lbl-mc-index">Предельные затраты ($/курс):</span>
@@ -577,6 +612,7 @@
                                 <input type="range" id="slider-mc-index" min="20" max="120" step="5" value="45" class="w-full h-1.5 rounded-lg cursor-pointer accent-amber-500">
                                 <p class="text-[10px] text-mut mt-0.5">Учебное допущение; реальная себестоимость не раскрыта.</p>
                             </div>
+
                             <div class="grid grid-cols-3 gap-2 text-center">
                                 <div class="subtle-box p-2 rounded-lg">
                                     <div class="text-[10px] font-bold text-mut uppercase" id="lbl-net-us">Net США</div>
@@ -592,8 +628,11 @@
                                 </div>
                             </div>
                         </div>
+
                         <div class="lg:col-span-2">
-                            <div class="chart-container" style="height: 250px;"><canvas id="supplyAllocChart"></canvas></div>
+                            <div class="chart-container" style="height: 250px;">
+                                <canvas id="supplyAllocChart"></canvas>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -610,6 +649,8 @@
                         Снижение массы тела у миллионов потребителей создаёт неожиданную отрицательную и положительную перекрёстную эластичность спроса в смежных отраслях.
                     </p>
                 </header>
+
+                <!-- 4 Empirical Metrics from RTVI Report -->
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
                     <div class="surface-card p-4 rounded-xl">
                         <div class="text-2xl font-black mono" style="color: var(--accent-text);">11%</div>
@@ -632,11 +673,13 @@
                         <p class="text-[11px] text-mut mt-0.5" id="sp-m4-d">Возврат потерянного веса после отмены, по пересказу сюжета</p>
                     </div>
                 </div>
+
                 <div class="surface-card rounded-xl p-4 md:p-6 mb-6">
                     <div class="mb-4 pb-3 border-b" style="border-color: var(--border-color);">
                         <h3 class="font-extrabold text-main text-base md:text-lg" id="sp-sim-title">Симулятор перекрёстного сдвига потребительского спроса</h3>
                         <p class="text-xs text-mut" id="sp-sim-sub">Проверьте чувствительность условного индекса спроса; результаты нельзя интерпретировать как прогноз выручки</p>
                     </div>
+
                     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
                         <div class="space-y-4">
                             <div class="subtle-box p-3.5 rounded-xl">
@@ -647,6 +690,7 @@
                                 <input type="range" id="slider-glp-pen" min="2" max="30" step="1" value="11" class="w-full h-1.5 rounded-lg cursor-pointer accent-indigo-500">
                                 <p class="text-[11px] text-mut mt-1" id="hint-glp-pen">Текущий уровень в США по данным репортажа RTVI — 11%</p>
                             </div>
+
                             <div class="subtle-box p-3.5 rounded-xl">
                                 <div class="flex justify-between text-xs font-bold text-main mb-1">
                                     <span id="lbl-avg-loss">Средняя потеря веса (% от массы):</span>
@@ -655,12 +699,16 @@
                                 <input type="range" id="slider-avg-loss" min="5" max="25" step="1" value="15" class="w-full h-1.5 rounded-lg cursor-pointer accent-teal-500">
                                 <p class="text-[11px] text-mut mt-1" id="hint-avg-loss">В сюжете: герой похудел на 60 фунтов (~27 кг), талия 36 → 28</p>
                             </div>
+
                             <div class="p-3 subtle-box rounded-lg text-xs text-sub leading-relaxed" id="sp-arbitrage-note">
                                 <strong>Арбитраж потребителя:</strong> укоротить ремень Bottega Veneta стоит ~$30–50 против $1 000 за новый. Пока вес нестабилен, выигрывают ателье, секонд-хенды и эластичные ткани.
                             </div>
                         </div>
+
                         <div class="lg:col-span-2">
-                            <div class="chart-container" style="height: 250px;"><canvas id="spilloverChart"></canvas></div>
+                            <div class="chart-container" style="height: 250px;">
+                                <canvas id="spilloverChart"></canvas>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -722,6 +770,7 @@
                 </div>
                 <div class="surface-card rounded-xl p-4 mt-4 text-[11px] text-mut leading-relaxed"><strong class="text-main">Проверяемые опорные источники:</strong> <a class="underline" target="_blank" rel="noopener" href="https://annualreport.novonordisk.com/2025/strategic-aspirations/financial-performance.html">Novo Nordisk Annual Report 2025</a> · <a class="underline" target="_blank" rel="noopener" href="https://www.dst.dk/en/Statistik/emner/oekonomi/nationalregnskab/samlet-nationalregnskab">Statistics Denmark</a> · <a class="underline" target="_blank" rel="noopener" href="https://www.nationalbanken.dk/media/su1pimqc/annual-report-2025-final-24-03-2026.pdf">Danmarks Nationalbank 2025</a> · <a class="underline" target="_blank" rel="noopener" href="https://www.cms.gov/files/document/fact-sheet-negotiated-prices-ipay-2027.pdf">CMS negotiated prices 2027</a> · <a class="underline" target="_blank" rel="noopener" href="https://www.nejm.org/doi/full/10.1056/NEJMoa2307563">SELECT trial</a>. Параметры HTA, распределение бюджетных расходов и spillover-коэффициенты помечены как учебные допущения и должны заменяться локальными данными.</div>
             </section>
+
             <!-- ================= VIEW 7: MBA TEAM ASSIGNMENT ================= -->
             <section id="view-mba" class="view-section">
                 <header class="mb-6">
@@ -856,24 +905,7 @@
 
                 <div class="surface-card rounded-xl p-4 md:p-5 mt-5">
                     <h3 class="font-black text-main">Сводная доска защиты: сравнение пяти решений</h3>
-                    <p class="text-xs text-mut mt-1 mb-4">После защиты каждая команда отправляет своё решение в Google Таблицу. Точки выше нуля по INMB создают ценность; движение вправо означает большую нагрузку на бюджет.</p>
-                    <div class="flex flex-wrap items-center gap-3 mb-4 p-3 rounded-xl subtle-box">
-                        <label class="text-xs font-bold text-main">Итоговое решение команды:
-                            <select id="mba-team-decision" class="ml-2 p-1.5 rounded-lg surface-card text-xs font-bold text-main">
-                                <option value="Таргетировать">Таргетировать</option>
-                                <option value="Полное покрытие">Полное покрытие</option>
-                                <option value="MEA">MEA</option>
-                                <option value="Не покрывать">Не покрывать</option>
-                            </select>
-                        </label>
-                        <button type="button" onclick="submitMbaTeamSolution()" id="mba-submit-btn" class="px-4 py-2 rounded-lg text-xs font-extrabold text-white cursor-pointer" style="background: var(--accent);">
-                            📤 Отправить решение команды в таблицу
-                        </button>
-                        <button type="button" onclick="loadMbaCompareBoard()" class="px-3 py-2 rounded-lg text-xs font-extrabold surface-card cursor-pointer">
-                            🔄 Обновить доску
-                        </button>
-                        <span id="mba-submit-status" class="text-xs font-semibold text-mut"></span>
-                    </div>
+                    <p class="text-xs text-mut mt-1 mb-4">После защиты каждая команда вносит свой INMB и накопленный BIA. Точки выше нуля по INMB создают ценность; движение вправо означает большую нагрузку на бюджет.</p>
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
                         <div class="overflow-x-auto"><table class="w-full text-[10px]"><thead><tr class="text-mut"><th class="p-1 text-left">Команда</th><th class="p-1">INMB, млн ₸</th><th class="p-1">BIA, млн ₸</th><th class="p-1">Решение</th></tr></thead><tbody id="mba-compare-rows"></tbody></table></div>
                         <div class="chart-container" style="height:260px"><canvas id="mbaCompareChart"></canvas></div>
@@ -883,22 +915,26 @@
 
         </div>
 
-        <footer class="p-4 text-center text-[11px] text-mut border-t" style="border-color: var(--border-color); background: var(--bg-surface);">
-            <span id="footer-text">Создано для программы MBA • Высшая Школа Бизнеса (GSB) AlmaU • 2026</span>
+        <footer class="text-center text-[11px] text-mut py-4 border-t surface-card font-semibold" id="main-footer">
+            Высшая школа бизнеса • AlmaU 2026 • Курс «Экономика в здравоохранении» (MBA)
         </footer>
     </main>
 
     <!-- Floating Sankey Tooltip -->
-    <div id="sankeyTooltip" class="fixed hidden z-50 rounded-xl p-3 text-xs text-white max-w-xs">
-        <div id="st-tip-title" class="font-bold text-indigo-300 text-sm mb-1"></div>
-        <div id="st-tip-val" class="mono font-black text-emerald-300 text-base mb-1"></div>
-        <div id="st-tip-desc" class="text-slate-300 text-[11px] leading-snug"></div>
+    <div id="sankeyTooltip" class="fixed z-50 hidden max-w-xs rounded-xl p-3 text-xs text-slate-100">
+        <div class="flex items-center gap-2 mb-1 pb-1 border-b border-slate-700">
+            <span id="stt-dot" class="w-2.5 h-2.5 rounded-full shrink-0"></span>
+            <span id="stt-title" class="font-bold text-white"></span>
+        </div>
+        <div id="stt-val" class="mono font-bold text-sky-400 text-sm mb-1"></div>
+        <p id="stt-desc" class="text-slate-300 text-[11px] leading-relaxed"></p>
     </div>
 
     <script>
         let currentLang = 'RU';
         let currentTheme = 'light';
 
+        // Theme Switcher
         function toggleTheme() {
             currentTheme = currentTheme === 'light' ? 'dark' : 'light';
             document.documentElement.setAttribute('data-theme', currentTheme);
@@ -910,118 +946,63 @@
 
         function updateThemeButtons() {
             const isDark = currentTheme === 'dark';
-            const icon = isDark ? '☀️' : '🌙';
-            const label = currentLang === 'EN' ? (isDark ? 'Light' : 'Dark') : (isDark ? 'Светлая' : 'Тёмная');
-            document.getElementById('theme-icon').innerText = icon;
-            document.getElementById('theme-label').innerText = label;
-            document.getElementById('mob-theme-btn').innerText = icon;
+            document.getElementById('theme-icon').innerText = isDark ? '☀️' : '🌙';
+            document.getElementById('mob-theme-btn').innerText = isDark ? '☀️' : '🌙';
+            if (currentLang === 'RU') {
+                document.getElementById('theme-label').innerText = isDark ? 'Светлая' : 'Тёмная';
+            } else {
+                document.getElementById('theme-label').innerText = isDark ? 'Light' : 'Dark';
+            }
         }
+
+        // Navigation
+        const navItems = document.querySelectorAll('.nav-item');
+        const mobileTabs = document.querySelectorAll('.mobile-tab');
+        const sections = document.querySelectorAll('.view-section');
 
         function activateSection(targetId) {
-            document.querySelectorAll('.nav-item, .mobile-tab').forEach(b => b.classList.toggle('active', b.getAttribute('data-target') === targetId));
-            document.querySelectorAll('.view-section').forEach(s => s.classList.toggle('active', s.id === targetId));
+            navItems.forEach(item => item.classList.toggle('active', item.dataset.target === targetId));
+            mobileTabs.forEach(tab => tab.classList.toggle('active', tab.dataset.target === targetId));
+            sections.forEach(sec => sec.classList.toggle('active', sec.id === targetId));
             if (targetId === 'view-sankey-novo') updateNovoSankey();
             if (targetId === 'view-sankey-tax') updateTaxSankey();
-            if (targetId === 'view-hta') setTimeout(() => [htaCeChart, htaBiaChart, htaTornadoChart, htaCeacChart, htaPsaChart, htaPriceChart].forEach(c => c.resize()), 30);
-            if (targetId === 'view-mba') setTimeout(() => [mbaCeChart, mbaBiaChart, mbaSpillChart, mbaCompareChart].forEach(c => c.resize()), 30);
+            if (targetId === 'view-hta') setTimeout(() => { [htaCeChart, htaBiaChart, htaTornadoChart, htaCeacChart, htaPsaChart, htaPriceChart].forEach(c => c.resize()); updateHtaSim(); }, 0);
+            if (targetId === 'view-mba') setTimeout(() => { [mbaCeChart, mbaBiaChart, mbaSpillChart, mbaCompareChart].forEach(c => c.resize()); updateMbaCe(); updateMbaBia(); updateMbaSpill(); updateMbaCompare(); }, 0);
         }
 
-        document.querySelectorAll('.nav-item, .mobile-tab').forEach(btn => btn.addEventListener('click', () => activateSection(btn.getAttribute('data-target'))));
+        navItems.forEach(item => item.addEventListener('click', (e) => activateSection(e.currentTarget.dataset.target)));
+        mobileTabs.forEach(tab => tab.addEventListener('click', (e) => activateSection(e.currentTarget.dataset.target)));
 
-        const tip = document.getElementById('sankeyTooltip');
-        function showTip(e, title, val, desc) {
-            document.getElementById('st-tip-title').innerText = title;
-            document.getElementById('st-tip-val').innerText = val;
-            document.getElementById('st-tip-desc').innerText = desc;
-            tip.classList.remove('hidden');
-            moveTip(e);
+        // Tooltip helpers for Sankey
+        function showSankeyTip(e, title, val, desc, color) {
+            const tt = document.getElementById('sankeyTooltip');
+            document.getElementById('stt-dot').style.backgroundColor = color;
+            document.getElementById('stt-title').innerText = title;
+            document.getElementById('stt-val').innerText = val;
+            document.getElementById('stt-desc').innerText = desc;
+            tt.classList.remove('hidden');
+            moveSankeyTip(e);
         }
-        function moveTip(e) {
-            const x = Math.min(window.innerWidth - 280, e.clientX + 16);
-            const y = Math.min(window.innerHeight - 130, e.clientY + 14);
-            tip.style.left = x + 'px';
-            tip.style.top = y + 'px';
+        function moveSankeyTip(e) {
+            const tt = document.getElementById('sankeyTooltip');
+            if (tt.classList.contains('hidden')) return;
+            const rect = tt.getBoundingClientRect();
+            let x = e.clientX + 14;
+            let y = e.clientY + 14;
+            if (x + rect.width > window.innerWidth - 10) x = e.clientX - rect.width - 14;
+            if (y + rect.height > window.innerHeight - 10) y = e.clientY - rect.height - 14;
+            tt.style.left = Math.max(8, x) + 'px';
+            tt.style.top = Math.max(8, y) + 'px';
         }
-        function hideTip() { tip.classList.add('hidden'); }
-
-        function renderSankey(svgId, nodes, links, width, height) {
-            const svg = document.getElementById(svgId);
-            if (!svg) return;
-            const ns = 'http://www.w3.org/2000/svg';
-            svg.innerHTML = '';
-            const padY = 26, nodeW = 18;
-            const cols = [0, 1, 2];
-            const nodeMap = {};
-            nodes.forEach(n => { nodeMap[n.id] = { ...n, inSum: 0, outSum: 0, inOff: 0, outOff: 0 }; });
-            links.forEach(l => {
-                if (l.val > 0) {
-                    nodeMap[l.src].outSum += l.val;
-                    nodeMap[l.tgt].inSum += l.val;
-                }
-            });
-            cols.forEach(c => {
-                const cNodes = Object.values(nodeMap).filter(n => n.col === c);
-                const maxVal = cNodes.reduce((s, n) => s + Math.max(n.inSum, n.outSum), 0) || 1;
-                const gap = cNodes.length > 1 ? 16 : 0;
-                const availH = height - padY * 2 - gap * (cNodes.length - 1);
-                let y = padY;
-                cNodes.forEach(n => {
-                    const v = Math.max(n.inSum, n.outSum);
-                    n.h = Math.max(12, (v / maxVal) * availH);
-                    n.x = c === 0 ? 155 : (c === 1 ? width / 2 - nodeW / 2 : width - 175);
-                    n.y = y;
-                    y += n.h + gap;
-                });
-            });
-            links.forEach(l => {
-                if (l.val <= 0) return;
-                const s = nodeMap[l.src], t = nodeMap[l.tgt];
-                const sh = (l.val / (s.outSum || 1)) * s.h;
-                const th = (l.val / (t.inSum || 1)) * t.h;
-                const y0 = s.y + s.outOff, y1 = t.y + t.inOff;
-                s.outOff += sh; t.inOff += th;
-                const x0 = s.x + nodeW, x1 = t.x, cx = (x0 + x1) / 2;
-                const path = document.createElementNS(ns, 'path');
-                path.setAttribute('d', `M${x0},${y0} C${cx},${y0} ${cx},${y1} ${x1},${y1} L${x1},${y1+th} C${cx},${y1+th} ${cx},${y0+sh} ${x0},${y0+sh} Z`);
-                path.setAttribute('fill', l.color || s.color);
-                path.setAttribute('fill-opacity', currentTheme === 'dark' ? '0.45' : '0.38');
-                path.classList.add('sankey-ribbon');
-                path.addEventListener('mouseenter', e => showTip(e, `${s.label} → ${t.label}`, `DKK ${l.val.toFixed(1)}B`, l.desc || ''));
-                path.addEventListener('mousemove', moveTip);
-                path.addEventListener('mouseleave', hideTip);
-                svg.appendChild(path);
-            });
-            Object.values(nodeMap).forEach(n => {
-                const rect = document.createElementNS(ns, 'rect');
-                rect.setAttribute('x', n.x); rect.setAttribute('y', n.y);
-                rect.setAttribute('width', nodeW); rect.setAttribute('height', n.h);
-                rect.setAttribute('rx', 4); rect.setAttribute('fill', n.color);
-                rect.classList.add('sankey-node-rect');
-                const v = Math.max(n.inSum, n.outSum);
-                rect.addEventListener('mouseenter', e => showTip(e, n.label, `DKK ${v.toFixed(1)}B`, n.desc || ''));
-                rect.addEventListener('mousemove', moveTip);
-                rect.addEventListener('mouseleave', hideTip);
-                svg.appendChild(rect);
-                const txt = document.createElementNS(ns, 'text');
-                const isLeft = n.col === 0;
-                txt.setAttribute('x', isLeft ? n.x - 10 : n.x + nodeW + 10);
-                txt.setAttribute('y', n.y + n.h / 2 - 2);
-                txt.setAttribute('text-anchor', isLeft ? 'end' : 'start');
-                txt.setAttribute('font-size', '11'); txt.setAttribute('font-weight', '700');
-                txt.setAttribute('fill', currentTheme === 'dark' ? '#f8fafc' : '#0f172a');
-                txt.textContent = n.label;
-                svg.appendChild(txt);
-                const sub = document.createElementNS(ns, 'text');
-                sub.setAttribute('x', isLeft ? n.x - 10 : n.x + nodeW + 10);
-                sub.setAttribute('y', n.y + n.h / 2 + 12);
-                sub.setAttribute('text-anchor', isLeft ? 'end' : 'start');
-                sub.setAttribute('font-size', '10'); sub.setAttribute('font-weight', '600');
-                sub.setAttribute('fill', currentTheme === 'dark' ? '#94a3b8' : '#64748b');
-                sub.textContent = `${v.toFixed(1)}B`;
-                svg.appendChild(sub);
-            });
+        function hideSankeyTip() {
+            document.getElementById('sankeyTooltip').classList.add('hidden');
+        }
+        function buildRibbon(x0, y0a, y0b, x1, y1a, y1b) {
+            const xm = x0 + (x1 - x0) * 0.5;
+            return `M ${x0} ${y0a} C ${xm} ${y0a}, ${xm} ${y1a}, ${x1} ${y1a} L ${x1} ${y1b} C ${xm} ${y1b}, ${xm} ${y0b}, ${x0} ${y0b} Z`;
         }
 
+        // ================= SANKEY 1: NOVO NORDISK TO DENMARK MACRO =================
         function resetNovoSankey() {
             document.getElementById('sn-sl-oz').value = 127.1;
             document.getElementById('sn-sl-wg').value = 82.3;
@@ -1029,169 +1010,346 @@
             document.getElementById('sn-sl-tax').value = 21.5;
             updateNovoSankey();
         }
+
         function updateNovoSankey() {
             const oz = parseFloat(document.getElementById('sn-sl-oz').value);
             const wg = parseFloat(document.getElementById('sn-sl-wg').value);
             const ins = parseFloat(document.getElementById('sn-sl-ins').value);
             const taxRate = parseFloat(document.getElementById('sn-sl-tax').value) / 100;
-            const rev = oz + wg + ins;
-            const opex = rev * 0.54;
-            const ebt = rev - opex;
-            const tax = ebt * taxRate;
-            const net = ebt - tax;
+
             document.getElementById('sn-val-oz').innerText = oz.toFixed(1) + ' B';
             document.getElementById('sn-val-wg').innerText = wg.toFixed(1) + ' B';
             document.getElementById('sn-val-ins').innerText = ins.toFixed(1) + ' B';
             document.getElementById('sn-val-tax').innerText = (taxRate * 100).toFixed(1) + '%';
-            document.getElementById('sn-kpi1-v').innerText = ((rev / 3118) * 100).toFixed(1) + '% ВВП';
-            document.getElementById('sn-kpi2-v').innerText = `DKK ${tax.toFixed(2)}B`;
-            const nodes = [
-                { id: 'oz', col: 0, label: 'Ozempic®', color: '#0284c7' },
-                { id: 'wg', col: 0, label: 'Wegovy®', color: '#0d9488' },
-                { id: 'ins', col: 0, label: 'Инсулины/прочее', color: '#6366f1' },
-                { id: 'rev', col: 1, label: 'Выручка Novo', color: '#334155' },
-                { id: 'opex', col: 2, label: 'COGS + R&D + SG&A', color: '#64748b' },
-                { id: 'tax', col: 2, label: 'Налог (P&L)', color: '#d97706' },
-                { id: 'net', col: 2, label: 'Чистая прибыль', color: '#10b981' }
+
+            const totalRev = oz + wg + ins;
+            const danishGdp = 3118;
+            const ebit = totalRev * 0.413;
+            const operatingCosts = totalRev - ebit;
+            const incomeTax = ebit * taxRate;
+            const netProfit = ebit - incomeTax;
+
+            document.getElementById('sn-kpi1-v').innerText = ((totalRev / danishGdp) * 100).toFixed(1) + (currentLang === 'RU' ? '% ВВП' : '% GDP');
+            document.getElementById('sn-kpi2-v').innerText = 'DKK ' + incomeTax.toFixed(2) + 'B';
+
+            const s1 = [
+                { id: 'oz', label: currentLang === 'RU' ? 'Ozempic® (Диабет)' : 'Ozempic® (Diabetes)', val: oz, color: '#0ea5e9', desc: currentLang === 'RU' ? 'Флагманский агонист GLP-1 (DKK 127.1 млрд в 2025 г.)' : 'Flagship GLP-1 agonist (DKK 127.1B in 2025)' },
+                { id: 'wg', label: currentLang === 'RU' ? 'Wegovy® (Ожирение)' : 'Wegovy® (Obesity)', val: wg, color: '#14b8a6', desc: currentLang === 'RU' ? 'Сегмент терапии ожирения (+31% в CER)' : 'Obesity care segment (+31% CER growth)' },
+                { id: 'ins', label: currentLang === 'RU' ? 'Инсулины и прочее' : 'Insulins & Rare Care', val: ins, color: '#6366f1', desc: currentLang === 'RU' ? 'Базовый портфель инсулинов и биофармы' : 'Core insulin and rare disease portfolio' }
             ];
-            const links = [
-                { src: 'oz', tgt: 'rev', val: oz },
-                { src: 'wg', tgt: 'rev', val: wg },
-                { src: 'ins', tgt: 'rev', val: ins },
-                { src: 'rev', tgt: 'opex', val: opex },
-                { src: 'rev', tgt: 'tax', val: tax },
-                { src: 'rev', tgt: 'net', val: net }
+
+            const s2 = [
+                { id: 'ops', label: currentLang === 'RU' ? 'Операционные затраты' : 'Operating costs', val: operatingCosts, color: '#64748b', desc: currentLang === 'RU' ? 'COGS, продажи, администрация и R&D, признанные расходами периода' : 'COGS, sales, administration and expensed R&D' },
+                { id: 'tax', label: currentLang === 'RU' ? 'Налог на прибыль' : 'Income tax', val: incomeTax, color: '#f59e0b', desc: currentLang === 'RU' ? 'Расчётный налог на прибыль по выбранной эффективной ставке' : 'Illustrative income tax at the selected effective rate' },
+                { id: 'np', label: currentLang === 'RU' ? 'Чистая прибыль' : 'Net profit', val: netProfit, color: '#10b981', desc: currentLang === 'RU' ? 'EBIT минус расчётный налог; без смешения с CapEx' : 'EBIT less illustrative tax; CapEx is not mixed into P&L' }
             ];
-            renderSankey('novoSankeySvg', nodes, links, 920, 440);
+
+            const s3 = [
+                { id: 'ops_check', label: currentLang === 'RU' ? 'Затраты периода' : 'Period costs', val: operatingCosts, color: '#64748b', desc: currentLang === 'RU' ? 'Совпадает с операционными затратами во второй колонке' : 'Reconciles to operating costs in column two' },
+                { id: 'tax_check', label: currentLang === 'RU' ? 'Налог' : 'Tax', val: incomeTax, color: '#f59e0b', desc: currentLang === 'RU' ? 'Расчётная величина; фактический налог в Дании показывается отдельно' : 'Illustrative amount; actual Danish tax is shown separately' },
+                { id: 'np_check', label: currentLang === 'RU' ? 'Прибыль после налога' : 'After-tax profit', val: netProfit, color: '#10b981', desc: currentLang === 'RU' ? 'Проверка: затраты + налог + прибыль = выручка' : 'Check: costs + tax + profit = revenue' }
+            ];
+
+            renderGenericSankey('novoSankeySvg', s1, s2, s3, totalRev, 'DKK ', 'B');
         }
 
+        // ================= SANKEY 2: DENMARK TAXES & NOVO SHARE IN GDP =================
         function resetTaxSankey() {
             document.getElementById('st-sl-novo').value = 24.15;
-            document.getElementById('st-sl-cit').value = 22;
-            document.getElementById('st-sl-iit').value = 42;
-            document.getElementById('st-sl-vat').value = 25;
+            document.getElementById('st-sl-cit').value = 22.0;
+            document.getElementById('st-sl-iit').value = 42.0;
+            document.getElementById('st-sl-vat').value = 25.0;
             updateTaxSankey();
         }
+
         function updateTaxSankey() {
             const novoCit = parseFloat(document.getElementById('st-sl-novo').value);
             const citRate = parseFloat(document.getElementById('st-sl-cit').value);
             const iitRate = parseFloat(document.getElementById('st-sl-iit').value);
             const vatRate = parseFloat(document.getElementById('st-sl-vat').value);
-            const otherCit = 94.85 * (citRate / 22);
-            const iit = 780 * (iitRate / 42);
-            const vat = 330 * (vatRate / 25);
-            const exc = 146;
-            const total = novoCit + otherCit + iit + vat + exc;
+
             document.getElementById('st-val-novo').innerText = novoCit.toFixed(2) + ' B';
             document.getElementById('st-val-cit').innerText = citRate.toFixed(1) + '%';
-            document.getElementById('st-val-iit').innerText = iitRate.toFixed(1) + '%';
+            document.getElementById('st-val-iit').innerText = iitRate.toFixed(0) + '%';
             document.getElementById('st-val-vat').innerText = vatRate.toFixed(1) + '%';
-            document.getElementById('st-k2-v').innerText = `DKK ${total.toFixed(0)}B`;
-            document.getElementById('st-k2-s').innerText = `${((total / 3118) * 100).toFixed(1)}% от ВВП Дании`;
-            document.getElementById('st-k3-v').innerText = `${((novoCit / (novoCit + otherCit)) * 100).toFixed(1)}% КПН`;
-            document.getElementById('st-k4-v').innerText = `${(((novoCit + 4.9) / total) * 100).toFixed(2)}%`;
-            const nodes = [
-                { id: 'novo', col: 0, label: 'КПН Novo', color: '#d97706' },
-                { id: 'cit', col: 0, label: 'КПН прочих', color: '#f59e0b' },
-                { id: 'iit', col: 0, label: 'НДФЛ (IIT)', color: '#7c3aed' },
-                { id: 'vat', col: 0, label: 'НДС (MOMS)', color: '#0d9488' },
-                { id: 'exc', col: 0, label: 'Акцизы/проч.', color: '#64748b' },
-                { id: 'state', col: 1, label: 'Госбюджет', color: '#334155' },
-                { id: 'muni', col: 1, label: 'Муниципалитеты', color: '#0284c7' },
-                { id: 'health', col: 2, label: 'Здравоохранение', color: '#10b981' },
-                { id: 'soc', col: 2, label: 'Соцзащита', color: '#6366f1' },
-                { id: 'edu', col: 2, label: 'Образование/инфр.', color: '#f43f5e' }
+
+            const gdp = 3118;
+            const novoPayrollTax = 4.9;
+            const otherCit = 94.85 * (citRate / 22.0);
+            const otherIit = 811.2 * (iitRate / 42.0);
+            const vatTotal = 373.9 * (vatRate / 25.0);
+            const otherLevies = 66.0;
+
+            const totalTax = novoCit + novoPayrollTax + otherCit + otherIit + vatTotal + otherLevies;
+            const totalCit = novoCit + otherCit;
+
+            document.getElementById('st-k2-v').innerText = 'DKK ' + Math.round(totalTax).toLocaleString('ru-RU') + 'B';
+            document.getElementById('st-k2-s').innerText = ((totalTax / gdp) * 100).toFixed(1) + (currentLang === 'RU' ? '% от ВВП Дании' : '% of Danish GDP');
+            document.getElementById('st-k3-v').innerText = ((novoCit / totalCit) * 100).toFixed(1) + (currentLang === 'RU' ? '% КПН' : '% CIT');
+            document.getElementById('st-k4-v').innerText = (((novoCit + novoPayrollTax) / totalTax) * 100).toFixed(2) + '%';
+
+            const s1 = [
+                { id: 't_novo_c', label: currentLang === 'RU' ? 'КПН Novo Nordisk' : 'Novo Nordisk CIT', val: novoCit, color: '#f59e0b', desc: currentLang === 'RU' ? 'Прямой налог на прибыль Novo Nordisk в Дании (DKK 24.15B)' : 'Direct CIT paid by Novo Nordisk in Denmark (DKK 24.15B)' },
+                { id: 't_novo_p', label: currentLang === 'RU' ? 'НДФЛ сотрудников Novo' : 'Novo Staff Income Tax', val: novoPayrollTax, color: '#eab308', desc: currentLang === 'RU' ? 'Учебная оценка подоходного налога; 26 400 сотрудников в Дании на август 2026 г.' : 'Teaching estimate of staff income tax; 26,400 employees in Denmark as of August 2026' },
+                { id: 't_ocit', label: currentLang === 'RU' ? 'КПН прочих компаний' : 'Other Corporate Tax', val: otherCit, color: '#3b82f6', desc: currentLang === 'RU' ? 'Корпоративный налог остальных компаний Дании (ставка 22%)' : 'Corporate income tax from all other Danish firms (22%)' },
+                { id: 't_iit', label: currentLang === 'RU' ? 'НДФЛ и AM-bidrag граждан' : 'Personal Income & AM-Tax', val: otherIit, color: '#6366f1', desc: currentLang === 'RU' ? 'Прогрессивный подоходный налог (Bundskat/Topskat) и взнос 8%' : 'Progressive personal income tax & 8% labor market contribution' },
+                { id: 't_vat', label: currentLang === 'RU' ? 'НДС (MOMS 25%) и акцизы' : 'VAT (MOMS 25%) & Excises', val: vatTotal, color: '#14b8a6', desc: currentLang === 'RU' ? 'Косвенные налоги на потребление (DKK 373.9B)' : 'Indirect taxes on goods & services (DKK 373.9B)' },
+                { id: 't_oth', label: currentLang === 'RU' ? 'PAL-skat, земля и сборы' : 'PAL Pension & Property Tax', val: otherLevies, color: '#94a3b8', desc: currentLang === 'RU' ? 'Налог на инвестдоход пенсионных фондов (15.3%) и недвижимость' : 'Pension yield tax (15.3%) & land/property levies' }
             ];
-            const stateSum = total * 0.52, muniSum = total * 0.48;
-            const links = [
-                { src: 'novo', tgt: 'state', val: novoCit },
-                { src: 'cit', tgt: 'state', val: otherCit * 0.85 },
-                { src: 'cit', tgt: 'muni', val: otherCit * 0.15 },
-                { src: 'iit', tgt: 'muni', val: iit * 0.65 },
-                { src: 'iit', tgt: 'state', val: iit * 0.35 },
-                { src: 'vat', tgt: 'state', val: vat },
-                { src: 'exc', tgt: 'state', val: exc },
-                { src: 'state', tgt: 'soc', val: stateSum * 0.55 },
-                { src: 'state', tgt: 'edu', val: stateSum * 0.45 },
-                { src: 'muni', tgt: 'health', val: muniSum * 0.62 },
-                { src: 'muni', tgt: 'soc', val: muniSum * 0.38 }
+
+            const s2 = [
+                { id: 'b_state', label: currentLang === 'RU' ? 'Госбюджет (Statens)' : 'Central State Budget', val: totalTax * 0.48, color: '#0ea5e9', desc: currentLang === 'RU' ? 'Аккумулирует КПН (вкл. Novo Nordisk), НДС и акцизы' : 'Consolidates CIT (incl. Novo Nordisk), VAT & excises' },
+                { id: 'b_muni', label: currentLang === 'RU' ? '98 Коммун и 5 Регионов' : '98 Municipalities & 5 Regions', val: totalTax * 0.52, color: '#a855f7', desc: currentLang === 'RU' ? 'Муниципальный НДФЛ финансирует госпитали, школы и уход' : 'Municipal income taxes funding hospitals, schools & care' }
             ];
-            renderSankey('taxSankeySvg', nodes, links, 920, 460);
+
+            const s3 = [
+                { id: 'g_social', label: currentLang === 'RU' ? 'Социальная защита' : 'Social protection', val: totalTax * 0.34, color: '#10b981', desc: currentLang === 'RU' ? 'Учебное распределение консолидированных поступлений' : 'Illustrative allocation of consolidated revenue' },
+                { id: 'g_health', label: currentLang === 'RU' ? 'Здравоохранение' : 'Healthcare', val: totalTax * 0.18, color: '#14b8a6', desc: currentLang === 'RU' ? 'Учебная доля; не является бюджетным прогнозом' : 'Teaching share; not a budget forecast' },
+                { id: 'g_edu', label: currentLang === 'RU' ? 'Образование и наука' : 'Education & research', val: totalTax * 0.13, color: '#6366f1', desc: currentLang === 'RU' ? 'Учебная доля расходов' : 'Illustrative spending share' },
+                { id: 'g_other', label: currentLang === 'RU' ? 'Прочие госуслуги' : 'Other public services', val: totalTax * 0.35, color: '#64748b', desc: currentLang === 'RU' ? `Суммарные налоги = ${((totalTax / gdp) * 100).toFixed(1)}% ВВП; это коэффициент, не декомпозиция ВВП` : `Total tax = ${((totalTax / gdp) * 100).toFixed(1)}% of GDP; a ratio, not a GDP decomposition` }
+            ];
+
+            renderGenericSankey('taxSankeySvg', s1, s2, s3, totalTax, 'DKK ', 'B');
         }
 
-        const denmarkChart = new Chart(document.getElementById('denmarkChart'), {
-            type: 'line',
+        function renderGenericSankey(svgId, s1, s2, s3, totalVal, prefix, suffix) {
+            const svg = document.getElementById(svgId);
+            const H = parseInt(svg.getAttribute('viewBox').split(' ')[3]);
+            const pad = 16;
+            const usableH = H - pad * 2;
+            const col1X = 195, col2X = 450, col3X = 705, nodeW = 18;
+
+            const isDark = currentTheme === 'dark';
+            const labelFill = isDark ? '#f8fafc' : '#0f172a';
+            const subFill = isDark ? '#94a3b8' : '#475569';
+            const pillFill = isDark ? 'rgba(15, 23, 42, 0.92)' : 'rgba(255, 255, 255, 0.94)';
+            const nodeStroke = isDark ? '#090d16' : '#ffffff';
+
+            function layoutCol(items, x, gap) {
+                const avail = usableH - gap * (items.length - 1);
+                let y = pad;
+                const mapped = items.map(it => {
+                    const h = Math.max(16, (it.val / totalVal) * avail);
+                    const obj = { ...it, x, y, w: nodeW, h, inOff: 0, outOff: 0 };
+                    y += h + gap;
+                    return obj;
+                });
+                const scale = usableH / ((y - gap) - pad);
+                let cy = pad;
+                mapped.forEach(n => { n.y = cy; n.h *= scale; cy += n.h + gap * scale; });
+                return mapped;
+            }
+
+            const n1 = layoutCol(s1, col1X, 8);
+            const n2 = layoutCol(s2, col2X, 18);
+            const n3 = layoutCol(s3, col3X, 18);
+
+            let defs = '<defs>', ribbons = '<g>', nodes = '<g>', idx = 0;
+
+            function connectLayers(srcNodes, dstNodes, layerIndex) {
+                srcNodes.forEach(s => {
+                    dstNodes.forEach(d => {
+                        let weight = 0;
+                        if (svgId === 'novoSankeySvg' && layerIndex === 2) {
+                            const match = { ops: 'ops_check', tax: 'tax_check', np: 'np_check' }[s.id];
+                            weight = d.id === match ? s.val : 0;
+                        } else {
+                            const dstSum = dstNodes.reduce((a, b) => a + b.val, 0);
+                            weight = dstSum > 0 ? s.val * (d.val / dstSum) : 0;
+                        }
+                        if (weight <= 0.01) return;
+
+                        const st = (weight / s.val) * s.h;
+                        const dt = (weight / d.val) * d.h;
+                        const sy0 = s.y + s.outOff; s.outOff += st;
+                        const dy0 = d.y + d.inOff; d.inOff += dt;
+
+                        const gid = `${svgId}_g_${idx++}`;
+                        defs += `<linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="${s.x + s.w}" y1="0" x2="${d.x}" y2="0">
+                            <stop offset="0%" stop-color="${s.color}" stop-opacity="${isDark ? '0.52' : '0.45'}"/>
+                            <stop offset="100%" stop-color="${d.color}" stop-opacity="${isDark ? '0.42' : '0.35'}"/>
+                        </linearGradient>`;
+
+                        const pct = ((weight / totalVal) * 100).toFixed(1);
+                        const path = buildRibbon(s.x + s.w, sy0, sy0 + st, d.x, dy0, dy0 + dt);
+                        ribbons += `<path d="${path}" fill="url(#${gid})" class="sankey-ribbon"
+                            onmouseenter="showSankeyTip(event, '${s.label} → ${d.label}', '${prefix}${weight.toFixed(1)}${suffix} (${pct}%)', '${s.desc}', '${s.color}')"
+                            onmousemove="moveSankeyTip(event)" onmouseleave="hideSankeyTip()"></path>`;
+                    });
+                });
+            }
+
+            connectLayers(n1, n2, 1);
+            connectLayers(n2, n3, 2);
+
+            function drawNodes(list, align) {
+                list.forEach(n => {
+                    const pct = ((n.val / totalVal) * 100).toFixed(1);
+                    const mid = n.y + n.h / 2;
+                    let tx = n.x - 8, anchor = 'end';
+                    if (align === 'center') { tx = n.x + n.w / 2; anchor = 'middle'; }
+                    if (align === 'right') { tx = n.x + n.w + 8; anchor = 'start'; }
+
+                    nodes += `<g onmouseenter="showSankeyTip(event, '${n.label}', '${prefix}${n.val.toFixed(1)}${suffix} (${pct}%)', '${n.desc}', '${n.color}')"
+                        onmousemove="moveSankeyTip(event)" onmouseleave="hideSankeyTip()">
+                        <rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="4" fill="${n.color}" stroke="${nodeStroke}" stroke-width="1.5" class="sankey-node-rect"/>
+                        ${align === 'center' ? `<rect x="${tx - 84}" y="${mid - 17}" width="168" height="34" rx="6" fill="${pillFill}" stroke="${n.color}" stroke-opacity="0.55"/>` : ''}
+                        <text x="${tx}" y="${mid - 2}" text-anchor="${anchor}" fill="${labelFill}" font-size="11" font-weight="700">${n.label}</text>
+                        <text x="${tx}" y="${mid + 11}" text-anchor="${anchor}" fill="${subFill}" font-size="10" class="mono">${prefix}${n.val.toFixed(1)}${suffix} (${pct}%)</text>
+                    </g>`;
+                });
+            }
+
+            drawNodes(n1, 'left');
+            drawNodes(n2, 'center');
+            drawNodes(n3, 'right');
+
+            svg.innerHTML = defs + '</defs>' + ribbons + '</g>' + nodes + '</g>';
+        }
+
+        // ================= CHARTS (CHART.JS) =================
+        const dkCtx = document.getElementById('denmarkChart').getContext('2d');
+        const denmarkChart = new Chart(dkCtx, {
+            type: 'bar',
             data: {
-                labels: ['2021', '2022', '2023', '2024', '2025', '2026E'],
+                labels: ['2022', '2023', '2024', '2025', '2026 (сценарий)'],
                 datasets: [
-                    { label: 'Рост ВВП с фармой (%)', data: [4.9, 2.7, 2.5, 3.3, 3.5, 2.8], borderColor: '#4f46e5', tension: 0.35 },
-                    { label: 'Рост ВВП без фармы (%)', data: [4.1, 1.8, 0.3, 0.9, 1.1, 1.2], borderColor: '#94a3b8', borderDash: [5,5], tension: 0.35 },
-                    { label: 'Счёт тек. операций (% ВВП)', data: [8.8, 13.1, 10.9, 12.1, 12.8, 11.9], borderColor: '#10b981', yAxisID: 'y1', tension: 0.35 }
+                    { label: 'Рост ВВП с фармой (%)', data: [0.4, 0.6, 3.5, 3.5, 3.5], backgroundColor: '#6366f1', borderRadius: 6 },
+                    { label: 'Рост ВВП без фармы (%)', data: [0.3, 0.0, 1.4, 1.1, 1.1], backgroundColor: '#94a3b8', borderRadius: 6 },
+                    { label: 'Счёт тек. операций (% ВВП)', data: [11.2, 11.0, 12.2, 12.8, 12.8], type: 'line', borderColor: '#10b981', borderWidth: 2.5, pointRadius: 4, yAxisID: 'y1' }
                 ]
             },
-            options: { responsive: true, maintainAspectRatio: false, scales: { y: { title: { display: true, text: '%' } }, y1: { position: 'right', grid: { drawOnChartArea: false } } } }
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: { ticks: { color: '#64748b' }, grid: { color: 'rgba(148,163,184,0.18)' } },
+                    y: { beginAtZero: true, max: 5, ticks: { color: '#64748b' }, grid: { color: 'rgba(148,163,184,0.18)' }, title: { display: true, text: 'GDP Growth %', color: '#64748b', font: { size: 10 } } },
+                    y1: { position: 'right', min: 5, max: 16, grid: { drawOnChartArea: false }, ticks: { color: '#10b981' }, title: { display: true, text: 'Current Account %', color: '#10b981', font: { size: 10 } } }
+                },
+                plugins: { legend: { labels: { color: '#64748b', boxWidth: 10, font: { size: 10 } } } }
+            }
         });
 
         function updateDenmarkSim() {
             const exp = parseFloat(document.getElementById('slider-dk-export').value);
-            const us = parseFloat(document.getElementById('slider-dk-usshare').value);
+            const usShare = parseFloat(document.getElementById('slider-dk-usshare').value);
             document.getElementById('val-dk-export').innerText = exp.toFixed(1);
-            document.getElementById('val-dk-usshare').innerText = us.toFixed(0) + '%';
-            const delta = (exp - 37) * 0.08 + (us - 58) * 0.02;
-            const gdp = 3.5 + delta;
-            const ca = 12.8 + (exp - 37) * 0.14;
-            const spread = -40 - (exp - 37) * 1.2 - (us - 58) * 0.6;
-            document.getElementById('res-dk-gdp').innerText = (gdp >= 0 ? '+' : '') + gdp.toFixed(1) + '%';
-            document.getElementById('res-dk-ca').innerText = ca.toFixed(1) + '%';
-            document.getElementById('res-dk-rate').innerText = spread.toFixed(0) + ' б.п.';
-            denmarkChart.data.datasets[0].data[5] = Number((gdp - 0.3).toFixed(1));
-            denmarkChart.data.datasets[2].data[5] = Number(ca.toFixed(1));
+            document.getElementById('val-dk-usshare').innerText = usShare + '%';
+
+            const shock = (exp - 37) / 37;
+            const totalGdp = 3.5 + shock * 1.4;
+            const caSurplus = 12.8 + shock * 4.8;
+            const rateSpread = -Math.round(40 + shock * 28 * (usShare / 58));
+
+            document.getElementById('res-dk-gdp').innerText = '+' + totalGdp.toFixed(1) + '%';
+            document.getElementById('res-dk-ca').innerText = caSurplus.toFixed(1) + '%';
+            document.getElementById('res-dk-rate').innerText = rateSpread + (currentLang === 'RU' ? ' б.п.' : ' bps');
+
+            denmarkChart.data.datasets[0].data[4] = parseFloat(totalGdp.toFixed(2));
+            denmarkChart.data.datasets[2].data[4] = parseFloat(caSurplus.toFixed(2));
             denmarkChart.update();
         }
         document.getElementById('slider-dk-export').addEventListener('input', updateDenmarkSim);
         document.getElementById('slider-dk-usshare').addEventListener('input', updateDenmarkSim);
 
-        const priceCompareChart = new Chart(document.getElementById('priceCompareChart'), {
+        const prCtx = document.getElementById('priceCompareChart').getContext('2d');
+        const priceCompareChart = new Chart(prCtx, {
             type: 'bar',
-            data: { labels: ['США (List)', 'Япония', 'Германия', 'Швеция', 'Франция'], datasets: [{ label: '$/мес', data: [936, 169, 103, 96, 83], backgroundColor: ['#4f46e5', '#0284c7', '#0d9488', '#10b981', '#64748b'] }] },
-            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+            data: {
+                labels: ['США (List)', 'Япония', 'Германия', 'Швеция', 'Франция'],
+                datasets: [{
+                    label: 'USD / месяц, KFF (авг. 2023)',
+                    data: [936, 169, 103, 96, 83],
+                    backgroundColor: ['#f43f5e', '#0ea5e9', '#14b8a6', '#10b981', '#059669'],
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { beginAtZero: true, max: 1050, ticks: { color: '#64748b' }, grid: { color: 'rgba(148,163,184,0.18)' } },
+                    y: { ticks: { color: '#64748b' }, grid: { display: false } }
+                }
+            }
         });
 
-        const supplyAllocChart = new Chart(document.getElementById('supplyAllocChart'), {
+        const supCtx = document.getElementById('supplyAllocChart').getContext('2d');
+        const supplyAllocChart = new Chart(supCtx, {
             type: 'bar',
-            data: { labels: ['США (Commercial/Medicare)', 'Европа и Великобритания', 'Остальной мир (APAC/EM)'], datasets: [{ label: 'Поставки (млн курсов/мес)', data: [8.1, 2.7, 1.2], backgroundColor: ['#4f46e5', '#0d9488', '#f59e0b'] }] },
-            options: { responsive: true, maintainAspectRatio: false }
+            data: {
+                labels: ['США (Commercial/Medicare)', 'Европа и Великобритания', 'Остальной мир (APAC/EM)'],
+                datasets: [{ label: 'Поставки (млн курсов/мес)', data: [8.2, 2.5, 1.3], backgroundColor: ['#6366f1', '#14b8a6', '#94a3b8'], borderRadius: 6 }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: { ticks: { color: '#64748b' }, grid: { display: false } },
+                    y: { beginAtZero: true, ticks: { color: '#64748b' }, grid: { color: 'rgba(148,163,184,0.18)' } }
+                },
+                plugins: { legend: { labels: { color: '#64748b', boxWidth: 10, font: { size: 10 } } } }
+            }
         });
 
         function updateSupplySim() {
-            const list = parseFloat(document.getElementById('slider-us-list').value);
-            const reb = parseFloat(document.getElementById('slider-us-rebate').value) / 100;
+            const usList = parseFloat(document.getElementById('slider-us-list').value);
+            const rebate = parseFloat(document.getElementById('slider-us-rebate').value);
             const cap = parseFloat(document.getElementById('slider-cap-index').value);
             const mc = parseFloat(document.getElementById('slider-mc-index').value);
-            const netUs = list * (1 - reb);
-            const marginUs = Math.max(10, netUs - mc);
-            const shareUs = Math.min(0.85, Math.max(0.25, marginUs / (marginUs + 140)));
-            const qUs = cap * shareUs, qEu = cap * (1 - shareUs) * 0.7, qRow = cap * (1 - shareUs) * 0.3;
-            const rev = (qUs * netUs + qEu * 105 + qRow * 90) / 1000;
-            document.getElementById('val-us-list').innerText = '$' + list;
-            document.getElementById('val-us-rebate').innerText = Math.round(reb * 100) + '%';
+
+            document.getElementById('val-us-list').innerText = '$' + usList;
+            document.getElementById('val-us-rebate').innerText = rebate + '%';
             document.getElementById('val-cap-index').innerText = cap.toFixed(1);
-            document.getElementById('val-mc-index').innerText = '$' + mc;
-            document.getElementById('res-net-us').innerText = '$' + netUs.toFixed(0);
-            document.getElementById('res-alloc-us').innerText = Math.round(shareUs * 100) + '%';
-            document.getElementById('res-tot-rev').innerText = '$' + rev.toFixed(2) + 'B';
-            supplyAllocChart.data.datasets[0].data = [qUs.toFixed(2), qEu.toFixed(2), qRow.toFixed(2)];
+            document.getElementById('val-mc-index').innerText = '$' + mc.toFixed(0);
+
+            const netUs = usList * (1 - rebate / 100);
+            const netEu = 100;
+            const netRow = 110;
+            const margins = [Math.max(1, netUs - mc), Math.max(1, netEu - mc), Math.max(1, netRow - mc)];
+            const weights = margins.map(m => Math.pow(m, 0.65));
+            const weightSum = weights.reduce((a, b) => a + b, 0);
+            const usShareRatio = weights[0] / weightSum;
+            const usVol = cap * usShareRatio;
+            const euVol = cap * weights[1] / weightSum;
+            const rowVol = cap * weights[2] / weightSum;
+
+            const usRev = (usVol * netUs) / 1000;
+            const euRev = (euVol * 100) / 1000;
+            const rowRev = (rowVol * 110) / 1000;
+
+            document.getElementById('res-net-us').innerText = '$' + Math.round(netUs);
+            document.getElementById('res-alloc-us').innerText = Math.round(usShareRatio * 100) + '%';
+            document.getElementById('res-tot-rev').innerText = '$' + (usRev + euRev + rowRev).toFixed(2) + 'B';
+
+            supplyAllocChart.data.datasets[0].data = [parseFloat(usVol.toFixed(2)), parseFloat(euVol.toFixed(2)), parseFloat(rowVol.toFixed(2))];
             supplyAllocChart.update();
         }
-        ['slider-us-list','slider-us-rebate','slider-cap-index','slider-mc-index'].forEach(id => document.getElementById(id).addEventListener('input', updateSupplySim));
+        document.getElementById('slider-us-list').addEventListener('input', updateSupplySim);
+        document.getElementById('slider-us-rebate').addEventListener('input', updateSupplySim);
+        document.getElementById('slider-cap-index').addEventListener('input', updateSupplySim);
+        document.getElementById('slider-mc-index').addEventListener('input', updateSupplySim);
 
-        const spilloverChart = new Chart(document.getElementById('spilloverChart'), {
+        const spCtx = document.getElementById('spilloverChart').getContext('2d');
+        const spilloverChart = new Chart(spCtx, {
             type: 'bar',
             data: {
                 labels: ['Ателье и ремонт одежды/обуви', 'Секонд-хенды и дисконт-сети', 'Эластичная одежда (Athleisure)', 'Традиционный деним / масс-маркет', 'Фастфуд и снеки (FMCG)'],
-                datasets: [{ label: 'Сдвиг индекса спроса (%)', data: [18, 12, 9, -7, -6], backgroundColor: ['#10b981', '#0d9488', '#0284c7', '#f59e0b', '#f43f5e'] }]
+                datasets: [{ label: 'Учебный индекс спроса (база = 0)', data: [18.5, 11.2, 7.8, -6.5, -5.2], backgroundColor: ['#10b981', '#14b8a6', '#0ea5e9', '#f43f5e', '#e11d48'], borderRadius: 6 }]
             },
-            options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false }
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { min: -25, max: 55, ticks: { color: '#64748b' }, grid: { color: 'rgba(148,163,184,0.18)' } },
+                    y: { ticks: { color: '#64748b' }, grid: { display: false } }
+                }
+            }
         });
 
         function updateSpilloverSim() {
@@ -1199,287 +1357,163 @@
             const loss = parseFloat(document.getElementById('slider-avg-loss').value);
             document.getElementById('val-glp-pen').innerText = pen + '%';
             document.getElementById('val-avg-loss').innerText = loss + '%';
-            const f = (pen / 11) * (loss / 15);
-            spilloverChart.data.datasets[0].data = [18*f, 12*f, 9*f, -7*f, -6*f].map(v => Number(v.toFixed(1)));
+
+            const factor = (pen / 11) * (loss / 15);
+            spilloverChart.data.datasets[0].data = [18.5, 11.2, 7.8, -6.5, -5.2].map(v => parseFloat((v * factor).toFixed(1)));
             spilloverChart.update();
         }
-        ['slider-glp-pen','slider-avg-loss'].forEach(id => document.getElementById(id).addEventListener('input', updateSpilloverSim));
+        document.getElementById('slider-glp-pen').addEventListener('input', updateSpilloverSim);
+        document.getElementById('slider-avg-loss').addEventListener('input', updateSpilloverSim);
 
-        const htaCeChart = new Chart(document.getElementById('htaCeChart'), { type: 'scatter', data: { datasets: [{ label: 'Сценарий', data: [{x:0.3,y:4}], backgroundColor: '#4f46e5', pointRadius: 7 }, { label: 'Линия WTP', type: 'line', data: [{x:0,y:0},{x:0.6,y:12}], borderColor: '#10b981', borderDash: [4,4], pointRadius: 0 }] }, options: { responsive: true, maintainAspectRatio: false } });
-        const htaBiaChart = new Chart(document.getElementById('htaBiaChart'), { type: 'line', data: { labels: ['Год 1','Год 2','Год 3','Год 4','Год 5'], datasets: [{ label: 'Накопл. BIA', data: [1,2,3,4,5], borderColor: '#f43f5e' }, { label: 'Лимит', data: [2,4,6,8,10], borderColor: '#10b981', borderDash: [4,4] }] }, options: { responsive: true, maintainAspectRatio: false } });
-        const htaTornadoChart = new Chart(document.getElementById('htaTornadoChart'), { type: 'bar', data: { labels: ['Цена','ΔQALY','Persistence','Предотвр. затраты'], datasets: [{ label: '−20%', data: [2,-1.5,-1,-1.2], backgroundColor: '#f43f5e' }, { label: '+20%', data: [-2,1.5,1,1.2], backgroundColor: '#10b981' }] }, options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false } });
-        const htaCeacChart = new Chart(document.getElementById('htaCeacChart'), { type: 'line', data: { labels: ['5','10','15','20','25','30','35','40'], datasets: [{ label: 'P(CE)', data: [5,15,35,58,76,88,94,97], borderColor: '#6366f1' }] }, options: { responsive: true, maintainAspectRatio: false } });
-        const htaPsaChart = new Chart(document.getElementById('htaPsaChart'), { type: 'scatter', data: { datasets: [{ label: 'PSA', data: [{x:0.3,y:4}], backgroundColor: 'rgba(99,102,241,0.45)', pointRadius: 3 }] }, options: { responsive: true, maintainAspectRatio: false } });
-        const htaPriceChart = new Chart(document.getElementById('htaPriceChart'), { type: 'bar', data: { labels: ['Текущая цена','Пороговая цена'], datasets: [{ label: 'млн ₸/год', data: [2.4,2.1], backgroundColor: ['#f43f5e','#10b981'] }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } } });
+        const commonChartOptions = {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { labels: { color: '#64748b', boxWidth: 10, font: { size: 9 } } } },
+            scales: { x: { ticks: { color: '#64748b', font: { size: 9 } }, grid: { color: 'rgba(148,163,184,0.18)' } }, y: { ticks: { color: '#64748b', font: { size: 9 } }, grid: { color: 'rgba(148,163,184,0.18)' } } }
+        };
+        const htaCeChart = new Chart(document.getElementById('htaCeChart'), { type: 'scatter', data: { datasets: [
+            { label: 'GLP-1 vs стандарт', data: [], backgroundColor: '#f59e0b', pointRadius: 7 },
+            { type: 'line', label: 'Порог WTP', data: [], borderColor: '#6366f1', borderDash: [5, 4], borderWidth: 2, pointRadius: 0 }
+        ] }, options: { ...commonChartOptions, scales: { x: { type: 'linear', title: { display: true, text: 'Δ QALY', color: '#64748b' }, ticks: { color: '#64748b' }, grid: { color: 'rgba(148,163,184,0.18)' } }, y: { title: { display: true, text: 'Δ затраты, млн ₸', color: '#64748b' }, ticks: { color: '#64748b' }, grid: { color: 'rgba(148,163,184,0.18)' } } } } });
+        const htaBiaChart = new Chart(document.getElementById('htaBiaChart'), { type: 'line', data: { labels: [], datasets: [{ label: 'Накопленный BIA, млн ₸', data: [], borderColor: '#f43f5e', backgroundColor:'rgba(244,63,94,.12)', fill:true, tension:.2 }, { label:'Накопленный лимит', data:[], borderColor:'#14b8a6', borderDash:[5,4], pointRadius:0 }] }, options: commonChartOptions });
+        const htaTornadoChart = new Chart(document.getElementById('htaTornadoChart'), { type: 'bar', data: { labels: [], datasets: [{ label: 'Нижнее значение', data: [], backgroundColor: '#14b8a6' }, { label: 'Верхнее значение', data: [], backgroundColor: '#f59e0b' }] }, options: { ...commonChartOptions, indexAxis: 'y', scales: { x: { stacked: false, title: { display: true, text: 'INMB, млн ₸/пациент', color: '#64748b' }, ticks: { color: '#64748b' }, grid: { color: 'rgba(148,163,184,0.18)' } }, y: { ticks: { color: '#64748b', font: { size: 9 } }, grid: { display: false } } } } });
+        const htaCeacChart = new Chart(document.getElementById('htaCeacChart'), { type: 'line', data: { labels: [], datasets: [{ label: 'P(экономически эффективно)', data: [], borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,.12)', fill: true, tension: .25, pointRadius: 2 }] }, options: { ...commonChartOptions, scales: { x: { title: { display: true, text: 'WTP, млн ₸/QALY', color: '#64748b' }, ticks: { color: '#64748b' }, grid: { color: 'rgba(148,163,184,0.18)' } }, y: { min: 0, max: 100, title: { display: true, text: 'Вероятность, %', color: '#64748b' }, ticks: { color: '#64748b' }, grid: { color: 'rgba(148,163,184,0.18)' } } } } });
+        const htaPsaChart = new Chart(document.getElementById('htaPsaChart'), { type:'scatter', data:{datasets:[{label:'Экономически эффективно',data:[],backgroundColor:'rgba(16,185,129,.45)',pointRadius:2},{label:'Неэффективно',data:[],backgroundColor:'rgba(244,63,94,.40)',pointRadius:2},{type:'line',label:'Порог WTP',data:[],borderColor:'#6366f1',borderDash:[5,4],borderWidth:2,pointRadius:0}]}, options:{...commonChartOptions,scales:{x:{type:'linear',title:{display:true,text:'Δ QALY',color:'#64748b'},ticks:{color:'#64748b'},grid:{color:'rgba(148,163,184,.18)'}},y:{title:{display:true,text:'Δ затраты, млн ₸',color:'#64748b'},ticks:{color:'#64748b'},grid:{color:'rgba(148,163,184,.18)'}}}}});
+        const htaPriceChart = new Chart(document.getElementById('htaPriceChart'), { type:'bar', data:{labels:['Текущая цена','CEA-порог','BIA-порог'],datasets:[{label:'млн ₸/пациент в год',data:[],backgroundColor:['#f43f5e','#10b981','#14b8a6'],borderRadius:6}]}, options:{...commonChartOptions,indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{beginAtZero:true,title:{display:true,text:'млн ₸/год',color:'#64748b'},ticks:{color:'#64748b'},grid:{color:'rgba(148,163,184,.18)'}},y:{ticks:{color:'#64748b'},grid:{display:false}}}}});
+
+        const htaPresets = { wegovy: { price: 2.4, other: 0.20, avoided: 0.80, qaly: 0.09, persist: 75, retain:20, pop: 5000, uptake: 20, cap:10 }, ozempic: { price: 1.8, other: 0.15, avoided: 0.55, qaly: 0.06, persist: 78, retain:25, pop: 8000, uptake: 15, cap:12 } };
+        const htaInputIds = ['price','other','avoided','qaly','persist','retain','horizon','discount','wtp','pop','uptake','cap'];
+        function htaInputs() { const v = id => parseFloat(document.getElementById('slider-hta-' + id).value); return { price:v('price'), other:v('other'), avoided:v('avoided'), qaly:v('qaly'), persist:v('persist')/100, retain:v('retain')/100, horizon:v('horizon'), discount:v('discount')/100, wtp:v('wtp'), pop:v('pop'), uptake:v('uptake')/100, cap:v('cap')*1000, societal: document.getElementById('hta-perspective').value === 'societal' }; }
+        function runHtaModel(p) { const avoided = p.avoided + (p.societal ? 0.25 : 0); let onFactor = 0, effectFactor = 0; for (let y = 1; y <= p.horizon; y++) { const disc=Math.pow(1+p.discount,y), on=Math.pow(p.persist,y-1), effect=on+(1-on)*p.retain; onFactor+=on/disc; effectFactor+=effect/disc; } const dc = (p.price + p.other) * onFactor - avoided * effectFactor; const dq = p.qaly * effectFactor; const threshold = onFactor>0 ? (p.wtp*p.qaly*effectFactor + avoided*effectFactor - p.other*onFactor)/onFactor : 0; return { dc, dq, nmb: p.wtp * dq - dc, onFactor, effectFactor, avoided, threshold }; }
+        function seededRandom(seed) { let state = seed >>> 0; return () => ((state = (1664525 * state + 1013904223) >>> 0) / 4294967296); }
+        function normalDraw(rng) { const u = Math.max(1e-9, rng()), v = Math.max(1e-9, rng()); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+        function htaPsa(base) { const rng = seededRandom(20261221), draws = []; for (let i = 0; i < 600; i++) { const p = { ...base, price: Math.max(.05, base.price * (1 + .12 * normalDraw(rng))), other: Math.max(0, base.other * (1 + .20 * normalDraw(rng))), avoided: Math.max(0, base.avoided * (1 + .25 * normalDraw(rng))), qaly: Math.max(.001, base.qaly * (1 + .22 * normalDraw(rng))), persist: Math.min(.99, Math.max(.2, base.persist + .08 * normalDraw(rng))), retain:Math.min(.8,Math.max(0,base.retain+.10*normalDraw(rng))) }; draws.push(runHtaModel(p)); } return draws; }
 
         function updateHtaSim() {
-            const price = parseFloat(document.getElementById('slider-hta-price').value);
-            const other = parseFloat(document.getElementById('slider-hta-other').value);
-            const avoided = parseFloat(document.getElementById('slider-hta-avoided').value);
-            const qaly = parseFloat(document.getElementById('slider-hta-qaly').value);
-            const persist = parseFloat(document.getElementById('slider-hta-persist').value) / 100;
-            const retain = parseFloat(document.getElementById('slider-hta-retain').value) / 100;
-            const horizon = parseInt(document.getElementById('slider-hta-horizon').value);
-            const disc = parseFloat(document.getElementById('slider-hta-discount').value) / 100;
-            const wtp = parseFloat(document.getElementById('slider-hta-wtp').value);
-            const pop = parseInt(document.getElementById('slider-hta-pop').value);
-            const uptake = parseFloat(document.getElementById('slider-hta-uptake').value) / 100;
-            const cap = parseFloat(document.getElementById('slider-hta-cap').value) * 1000;
-            document.getElementById('val-hta-price').innerText = price.toFixed(2);
-            document.getElementById('val-hta-other').innerText = other.toFixed(2);
-            document.getElementById('val-hta-avoided').innerText = avoided.toFixed(2);
-            document.getElementById('val-hta-qaly').innerText = qaly.toFixed(3);
-            document.getElementById('val-hta-persist').innerText = Math.round(persist * 100) + '%';
-            document.getElementById('val-hta-retain').innerText = Math.round(retain * 100) + '%';
-            document.getElementById('val-hta-horizon').innerText = `${horizon} лет / ${(disc*100).toFixed(1)}%`;
-            document.getElementById('val-hta-wtp').innerText = wtp.toFixed(1);
-            document.getElementById('val-hta-pop').innerText = `${pop.toLocaleString('ru-RU')} / ${Math.round(uptake*100)}%`;
-            document.getElementById('val-hta-cap').innerText = (cap/1000).toFixed(0) + ' млрд ₸';
-            let f = 0; for (let t=1; t<=horizon; t++) f += Math.pow(persist, t-1) / Math.pow(1+disc, t);
-            const dc = (price + other - avoided) * f;
-            const dq = qaly * f * (0.8 + 0.2 * retain);
-            const icer = dc / Math.max(0.0001, dq);
-            const nmb = wtp * dq - dc;
-            const thresh = f > 0 ? Math.max(0, (wtp * dq + avoided * f - other * f) / f) : 0;
-            document.getElementById('res-hta-cost').innerText = dc.toFixed(2) + ' млн';
-            document.getElementById('res-hta-qaly').innerText = dq.toFixed(3);
-            document.getElementById('res-icer').innerText = icer.toFixed(1) + ' млн';
-            document.getElementById('res-hta-nmb').innerText = nmb.toFixed(2) + ' млн';
-            document.getElementById('res-hta-threshold').innerText = thresh.toFixed(2) + ' млн';
-            document.getElementById('res-icer-status').innerText = nmb >= 0 ? `✅ INMB положительный (${nmb.toFixed(2)} млн ₸): экономически эффективно при пороге ${wtp} млн ₸/QALY.` : `⚠️ INMB отрицательный (${nmb.toFixed(2)} млн ₸): нужна скидка до ${thresh.toFixed(2)} млн ₸/год.`;
-            htaCeChart.data.datasets[0].data = [{ x: dq, y: dc }];
-            htaCeChart.data.datasets[1].data = [{ x: 0, y: 0 }, { x: dq * 1.4, y: dq * 1.4 * wtp }];
-            htaCeChart.update();
-            const bia = []; let cum = 0;
-            for (let y=1; y<=5; y++) { cum += pop * uptake * Math.pow(persist, y-1) * (price + other - avoided); bia.push(cum / 1000); }
-            htaBiaChart.data.datasets[0].data = bia;
-            htaBiaChart.data.datasets[1].data = [1,2,3,4,5].map(y => (cap / 1000) * y / 5);
-            htaBiaChart.update();
-            htaPriceChart.data.datasets[0].data = [price, thresh];
-            htaPriceChart.update();
+            const p = htaInputs(), r = runHtaModel(p);
+            document.getElementById('val-hta-price').innerText = p.price.toFixed(2); document.getElementById('val-hta-other').innerText = p.other.toFixed(2); document.getElementById('val-hta-avoided').innerText = p.avoided.toFixed(2); document.getElementById('val-hta-qaly').innerText = p.qaly.toFixed(3); document.getElementById('val-hta-persist').innerText = Math.round(p.persist * 100) + '%'; document.getElementById('val-hta-retain').innerText = Math.round(p.retain * 100) + '%'; document.getElementById('val-hta-horizon').innerText = `${p.horizon} лет / ${Math.round(p.discount*1000)/10}%`; document.getElementById('val-hta-wtp').innerText = p.wtp.toFixed(1); document.getElementById('val-hta-pop').innerText = `${Math.round(p.pop).toLocaleString('ru-RU')} / ${Math.round(p.uptake*100)}%`; document.getElementById('val-hta-cap').innerText = (p.cap/1000).toFixed(0) + ' млрд ₸';
+            document.getElementById('res-hta-cost').innerText = r.dc.toFixed(2) + ' млн ₸'; document.getElementById('res-hta-qaly').innerText = r.dq.toFixed(3); document.getElementById('res-hta-nmb').innerText = r.nmb.toFixed(2) + ' млн ₸'; document.getElementById('res-hta-threshold').innerText = Math.max(0, r.threshold).toFixed(2) + ' млн ₸/год';
+            let icerText, decision; if (r.dq > 0 && r.dc < 0) { icerText = 'Доминирует'; decision = 'GLP-1 эффективнее и дешевле comparator.'; } else if (r.dq < 0 && r.dc > 0) { icerText = 'Доминируется'; decision = 'GLP-1 дороже и менее эффективен.'; } else if (Math.abs(r.dq) < 1e-9) { icerText = 'Не определён'; decision = 'Нет измеримого прироста QALY.'; } else { icerText = (r.dc / r.dq).toFixed(2) + ' млн ₸/QALY'; decision = Math.abs(r.nmb) < 0.01 ? 'Ровно на выбранном пороге WTP: решение чувствительно к неопределённости.' : (r.nmb > 0 ? 'Экономически эффективен при выбранном WTP.' : 'Не экономически эффективен при выбранном WTP.'); }
+            document.getElementById('res-icer').innerText = icerText;
+            const psa = htaPsa(p); const prob = 100 * psa.filter(d => p.wtp * d.dq - d.dc >= 0).length / psa.length; const rebate = p.price > 0 ? Math.max(0, 1 - Math.max(0, r.threshold) / p.price) * 100 : 0;
+            const maxX = Math.max(.1, r.dq * 1.35); htaCeChart.data.datasets[0].data = [{ x:r.dq, y:r.dc }]; htaCeChart.data.datasets[1].data = [{x:0,y:0},{x:maxX,y:maxX*p.wtp}]; htaCeChart.options.scales.x.min = Math.min(-.02, r.dq * -.15); htaCeChart.options.scales.x.max = maxX; htaCeChart.options.scales.y.min = Math.min(-1, r.dc * -.25); htaCeChart.options.scales.y.max = Math.max(1, r.dc * 1.35, maxX*p.wtp*1.1); htaCeChart.update();
+            const bia = [], years = []; let cumulativeBia=0,onExposure=0,effectExposure=0; for (let y=1; y<=5; y++) { const on=Math.pow(p.persist,y-1), effect=on+(1-on)*p.retain, cohort=p.pop*p.uptake; onExposure+=cohort*on; effectExposure+=cohort*effect; cumulativeBia += cohort*(on*(p.price+p.other)-effect*r.avoided); years.push('Год ' + y); bia.push(parseFloat(cumulativeBia.toFixed(1))); } const budgetPriceCap=onExposure>0?(p.cap+r.avoided*effectExposure-p.other*onExposure)/onExposure:0; htaBiaChart.data.labels = years; htaBiaChart.data.datasets[0].data = bia; htaBiaChart.data.datasets[1].data=[1,2,3,4,5].map(y=>p.cap*y/5); htaBiaChart.update();
+            const status = document.getElementById('res-icer-status'); status.innerHTML = `${decision} <span class="text-mut">PSA: ${prob.toFixed(1)}%; CEA-скидка ${rebate.toFixed(1)}%; BIA за 5 лет ${cumulativeBia.toFixed(0)} млн ₸ при лимите ${p.cap.toFixed(0)} млн ₸; BIA-совместимая цена ${Math.max(0,budgetPriceCap).toFixed(2)} млн ₸/год.</span>`; status.style.borderColor = r.nmb >= 0 && cumulativeBia<=p.cap ? '#10b981' : '#f59e0b';
+            const variants = [['Цена', 'price', .8, 1.2], ['QALY', 'qaly', .8, 1.2], ['Предотв. затраты', 'avoided', .75, 1.25], ['Persistence', 'persist', Math.max(.2,p.persist-.10)/p.persist, Math.min(.99,p.persist+.10)/p.persist], ['Эффект после отмены','retain',Math.max(0,p.retain-.10)/Math.max(.01,p.retain),Math.min(.8,p.retain+.10)/Math.max(.01,p.retain)]]; htaTornadoChart.data.labels = variants.map(x=>x[0]); htaTornadoChart.data.datasets[0].data = variants.map(x=>runHtaModel({...p,[x[1]]:p[x[1]]*x[2]}).nmb); htaTornadoChart.data.datasets[1].data = variants.map(x=>runHtaModel({...p,[x[1]]:p[x[1]]*x[3]}).nmb); htaTornadoChart.update();
+            const thresholds = [5,10,15,20,25,30,35,40]; htaCeacChart.data.labels = thresholds; htaCeacChart.data.datasets[0].data = thresholds.map(w => 100 * psa.filter(d => w*d.dq-d.dc>=0).length/psa.length); htaCeacChart.update();
+            const ceDraws=psa.filter(d=>p.wtp*d.dq-d.dc>=0).map(d=>({x:d.dq,y:d.dc})), nonCeDraws=psa.filter(d=>p.wtp*d.dq-d.dc<0).map(d=>({x:d.dq,y:d.dc}));
+            const psaMaxX=Math.max(.1,...psa.map(d=>d.dq))*1.05, psaCosts=psa.map(d=>d.dc); htaPsaChart.data.datasets[0].data=ceDraws; htaPsaChart.data.datasets[1].data=nonCeDraws; htaPsaChart.data.datasets[2].data=[{x:0,y:0},{x:psaMaxX,y:psaMaxX*p.wtp}]; htaPsaChart.options.scales.x.min=Math.min(-.02,...psa.map(d=>d.dq))*1.05; htaPsaChart.options.scales.x.max=psaMaxX; htaPsaChart.options.scales.y.min=Math.min(-1,...psaCosts)*1.05; htaPsaChart.options.scales.y.max=Math.max(1,...psaCosts,psaMaxX*p.wtp)*1.05; htaPsaChart.update();
+            htaPriceChart.data.datasets[0].data=[p.price,Math.max(0,r.threshold),Math.max(0,budgetPriceCap)]; htaPriceChart.update();
         }
-        ['slider-hta-price','slider-hta-other','slider-hta-avoided','slider-hta-qaly','slider-hta-persist','slider-hta-retain','slider-hta-horizon','slider-hta-discount','slider-hta-wtp','slider-hta-pop','slider-hta-uptake','slider-hta-cap'].forEach(id => document.getElementById(id).addEventListener('input', updateHtaSim));
-        document.getElementById('hta-reset').addEventListener('click', () => { document.getElementById('slider-hta-price').value = 2.4; document.getElementById('slider-hta-qaly').value = 0.09; updateHtaSim(); });
+        function applyHtaPreset() { const preset = htaPresets[document.getElementById('hta-product').value]; Object.entries(preset).forEach(([k,v]) => document.getElementById('slider-hta-'+k).value = v); document.getElementById('slider-hta-horizon').value = 5; document.getElementById('slider-hta-discount').value = 3; document.getElementById('slider-hta-wtp').value = 20; updateHtaSim(); }
+        htaInputIds.forEach(id => document.getElementById('slider-hta-'+id).addEventListener('input', updateHtaSim)); document.getElementById('hta-product').addEventListener('change', applyHtaPreset); document.getElementById('hta-perspective').addEventListener('change', updateHtaSim); document.getElementById('hta-reset').addEventListener('click', applyHtaPreset);
 
         // ================= MBA TEAM CASE =================
         const mbaTeams = [
-            { name: 'Команда 1', coefficient: 18, focus: 'Ателье, химчистка и ремонт одежды', brief: 'Оцените эффект отложенной замены гардероба и перешива одежды при 11% охвате GLP-1.', members: [['Симакова Юлия', 'Капитан / HTA'], ['Участник 2', 'BIA-аналитик'], ['Участник 3', 'Стратег'], ['Участник 4', 'Спикер'], ['Участник 5', 'Рецензент']] },
-            { name: 'Команда 2', coefficient: 12, focus: 'Секонд-хенды и ресейл', brief: 'Оцените приток вещей большого размера и спрос на временный гардероб.', members: [['Тлеужанова Лаура', 'Капитан / HTA'], ['Участник 2', 'BIA-аналитик'], ['Участник 3', 'Стратег'], ['Участник 4', 'Спикер']] },
-            { name: 'Команда 3', coefficient: 9, focus: 'Athleisure и эластичные ткани', brief: 'Проанализируйте сдвиг спроса к универсальным размерам и тянущимся материалам.', members: [['Юлия', 'Капитан / HTA'], ['Участник 2', 'BIA-аналитик'], ['Участник 3', 'Стратег'], ['Участник 4', 'Спикер']] },
-            { name: 'Команда 4', coefficient: -7, focus: 'Традиционный деним и масс-маркет', brief: 'Оцените риск падения продаж жёстких джинсов и роста возвратов.', members: [['Надира', 'Капитан / HTA'], ['Участник 2', 'BIA-аналитик'], ['Участник 3', 'Стратег'], ['Участник 4', 'Спикер']] },
-            { name: 'Команда 5', coefficient: -6, focus: 'Фастфуд, снеки и FMCG', brief: 'Оцените изменение среднего чека и переход на высокобелковые продукты.', members: [['Потапова Наталья', 'Капитан / HTA'], ['Участник 2', 'BIA-аналитик'], ['Участник 3', 'Стратег'], ['Участник 4', 'Спикер']] }
+            {
+                name: 'Команда 1 • Биотехнологии и доказательства', coefficient: 18.5,
+                focus: 'Ателье, ремонт одежды и кожгалантереи',
+                brief: 'Оцените, как быстрое изменение размеров создаёт спрос на ушивание одежды, укорачивание ремней и ремонт обуви. Сравните экономику ремонта с покупкой нового гардероба и предложите услугу с прозрачной ценой.',
+                members: [
+                    ['Абибулаев Джемиль Веисович', 'руководитель команды; учредитель, KAZBIOTECH'],
+                    ['Ахменкеева Надира Куанышевна', 'руководитель, ИП; рецензент команды'],
+                    ['Маханова Жадрасын Зулхарнаевна', 'врач-кардиолог, БМЦ УДП РК'],
+                    ['Тулепбергенова Зауре Асетовна', 'и.о. заведующей лаборатории, QazGene'],
+                    ['Есеркепова Мадина Аскаровна', 'менеджер по закупкам, ЛМЗ Техносталь']
+                ]
+            },
+            {
+                name: 'Команда 2 • Клиническое управление', coefficient: -6.5,
+                focus: 'Традиционный fashion-retail и джинсовый ассортимент',
+                brief: 'Оцените риск отложенной покупки нового гардероба на срок около шести месяцев. Предложите, как розничной сети управлять размерами, возвратами и запасами, если вес покупателя продолжает меняться.',
+                members: [
+                    ['Балтабаева Шолпан Аипбергеновна', 'руководитель команды; главный врач, Haim Group'],
+                    ['Маемгенова Зарина Муслимовна', 'директор, Сурдология'],
+                    ['Сорокин Максим Николаевич', 'наёмный руководитель, городская поликлиника №1'],
+                    ['Алимжанова Мадина Бахитовна', 'врач-терапевт-стоматолог, TS-Stom']
+                ]
+            },
+            {
+                name: 'Команда 3 • Реабилитация и доступность', coefficient: 11.2,
+                focus: 'Секонд-хенд, дисконт и перепродажа',
+                brief: 'Оцените рост спроса на временный и недорогой гардероб, пока вес нестабилен. Спроектируйте модель trade-in, перепродажи или аренды и назовите показатели, по которым проверите её жизнеспособность.',
+                members: [
+                    ['Бопиева Жамиля Кадыровна', 'руководитель команды; директор, центр SANAD'],
+                    ['Пазылова Жұлдыз Маратқызы', 'учредитель, Somera Clinic'],
+                    ['Тәліпов Абай Маратұлы', 'наёмный руководитель, поликлиника №5 Шымкента'],
+                    ['Курманбаева Жанара Жанзаковна', 'врач-гастроэнтеролог, БМЦ УДП РК']
+                ]
+            },
+            {
+                name: 'Команда 4 • Операционная медицина', coefficient: 14.0,
+                focus: 'Обувь, ремни, сумки и сервис подгонки',
+                brief: 'Оцените отдельный рынок подгонки обуви и аксессуаров: изменение стопы, ремней и ручек сумок. Предложите пакетную услугу и проверьте, при каком среднем чеке она выгоднее покупки новых вещей.',
+                members: [
+                    ['Глухов Леонид Викторович', 'руководитель команды; директор, GL Clinic'],
+                    ['Паскалиди Елена Викторовна', 'заместитель директора по медицинской части, поликлиника №13'],
+                    ['Рахметов Медет Муратович', 'врач-эндоскопист, БМЦ УДП РК'],
+                    ['Рамазанова Алия Хамидуллаевна', 'руководитель по развитию лаборатории, Astana Vision Orto']
+                ]
+            },
+            {
+                name: 'Команда 5 • Фарма и пациентский путь', coefficient: 7.8,
+                focus: 'Эластичная одежда и персональный подбор',
+                brief: 'Оцените спрос на регулируемую посадку, эластичные ткани и персональный подбор в период снижения веса и возможного возврата массы. Разработайте сервис подписки или обмена размеров.',
+                members: [
+                    ['Жиенбаева Айгуль Елюбаевна', 'руководитель команды; менеджер по ключевым партнёрам, Нобел АФФ'],
+                    ['Рахимберлинова Анеля Булаткызы', 'директор, Somera Clinic'],
+                    ['Уражанова Айганым Канатовна', 'директор, спортивно-реабилитационный комплекс Асар'],
+                    ['Жакупова Дана Мнайдаровна', 'врач общей практики, AIVA CLINIC']
+                ]
+            }
         ];
         let mbaTeamIndex = 0;
+        const mbaCeChart = new Chart(document.getElementById('mbaCeChart'), { type:'scatter', data:{datasets:[{label:'Решение команды',data:[],backgroundColor:'#f59e0b',pointRadius:7},{type:'line',label:'Порог WTP',data:[],borderColor:'#6366f1',borderDash:[5,4],borderWidth:2,pointRadius:0}]}, options:{...commonChartOptions,scales:{x:{type:'linear',title:{display:true,text:'Δ QALY',color:'#64748b'},ticks:{color:'#64748b'},grid:{color:'rgba(148,163,184,.18)'}},y:{title:{display:true,text:'Δ затраты, млн ₸',color:'#64748b'},ticks:{color:'#64748b'},grid:{color:'rgba(148,163,184,.18)'}}}}});
+        const mbaBiaChart = new Chart(document.getElementById('mbaBiaChart'), { type:'line', data:{labels:['Год 1','Год 2','Год 3','Год 4','Год 5'],datasets:[{label:'Накопленный BIA, млн ₸',data:[],borderColor:'#f43f5e',backgroundColor:'rgba(244,63,94,.12)',fill:true,tension:.2},{label:'Накопленный лимит',data:[],borderColor:'#14b8a6',borderDash:[5,4],pointRadius:0}]}, options:commonChartOptions });
+        const mbaSpillChart = new Chart(document.getElementById('mbaSpillChart'), { type:'bar', data:{labels:['Консервативный','Базовый','Ускоренный'],datasets:[{label:'Изменение спроса, %',data:[],backgroundColor:['#94a3b8','#6366f1','#f59e0b'],borderRadius:6}]}, options:commonChartOptions });
+        const compareColors=['#6366f1','#14b8a6','#f59e0b','#f43f5e','#a855f7'];
+        document.getElementById('mba-compare-rows').innerHTML=mbaTeams.map((t,i)=>`<tr class="border-t" style="border-color:var(--border-color)"><td class="p-1 font-bold text-main">${i+1}</td><td class="p-1"><input class="mba-compare-nmb w-20 p-1 rounded subtle-box mono" type="number" step="0.1" value="0"></td><td class="p-1"><input class="mba-compare-bia w-20 p-1 rounded subtle-box mono" type="number" step="100" value="6000"></td><td class="p-1"><select class="mba-compare-decision p-1 rounded subtle-box"><option>Таргетировать</option><option>Полное покрытие</option><option>MEA</option><option>Не покрывать</option></select></td></tr>`).join('');
+        const mbaCompareChart = new Chart(document.getElementById('mbaCompareChart'), {type:'scatter',data:{datasets:mbaTeams.map((t,i)=>({label:'Команда '+(i+1),data:[],backgroundColor:compareColors[i],pointRadius:7}))},options:{...commonChartOptions,scales:{x:{title:{display:true,text:'Накопленный BIA, млн ₸',color:'#64748b'},ticks:{color:'#64748b'},grid:{color:'rgba(148,163,184,.18)'}},y:{title:{display:true,text:'INMB, млн ₸/пациент',color:'#64748b'},ticks:{color:'#64748b'},grid:{color:'rgba(148,163,184,.18)'}}}}});
         const mbaNum = id => Number(document.getElementById(id).value) || 0;
 
-        const mbaCeChart = new Chart(document.getElementById('mbaCeChart'), { type: 'scatter', data: { datasets: [{ label: 'Команда', data: [{x:0.3,y:4}], backgroundColor: '#4f46e5', pointRadius: 8 }, { label: 'WTP', type: 'line', data: [{x:0,y:0},{x:0.5,y:10}], borderColor: '#10b981', borderDash: [4,4], pointRadius: 0 }] }, options: { responsive: true, maintainAspectRatio: false } });
-        const mbaBiaChart = new Chart(document.getElementById('mbaBiaChart'), { type: 'line', data: { labels: ['Год 1','Год 2','Год 3','Год 4','Год 5'], datasets: [{ label: 'Накопл. BIA', data: [1000,2000,3000,4000,5000], borderColor: '#f43f5e' }, { label: 'Лимит', data: [1200,2400,3600,4800,6000], borderColor: '#10b981', borderDash: [4,4] }] }, options: { responsive: true, maintainAspectRatio: false } });
-        const mbaSpillChart = new Chart(document.getElementById('mbaSpillChart'), { type: 'bar', data: { labels: ['Низкий (0.7×)','Базовый (1.0×)','Высокий (1.3×)'], datasets: [{ label: 'Сдвиг спроса, %', data: [12,18,23], backgroundColor: ['#94a3b8','#4f46e5','#0d9488'] }] }, options: { responsive: true, maintainAspectRatio: false } });
-        const mbaCompareChart = new Chart(document.getElementById('mbaCompareChart'), {
-            type: 'scatter',
-            data: { datasets: mbaTeams.map((t, i) => ({ label: t.name, data: [{ x: 0, y: 0 }], backgroundColor: ['#4f46e5','#0d9488','#0284c7','#f59e0b','#f43f5e'][i], pointRadius: 8 })) },
-            options: { responsive: true, maintainAspectRatio: false, scales: { x: { title: { display: true, text: 'BIA 5 лет, млн ₸' } }, y: { title: { display: true, text: 'INMB, млн ₸' } } } }
-        });
-
-        document.getElementById('mba-compare-rows').innerHTML = mbaTeams.map((t, i) => `
-            <tr class="border-b" style="border-color:var(--border-color)">
-                <td class="p-1 font-bold text-main">${t.name}</td>
-                <td class="p-1"><input type="number" step="0.1" value="0" class="mba-compare-nmb w-16 p-1 rounded subtle-box mono text-center"></td>
-                <td class="p-1"><input type="number" step="10" value="0" class="mba-compare-bia w-16 p-1 rounded subtle-box mono text-center"></td>
-                <td class="p-1"><select class="mba-compare-decision p-1 rounded subtle-box text-[10px]"><option value="Таргетировать">Таргетировать</option><option value="Полное покрытие">Полное покрытие</option><option value="MEA">MEA</option><option value="Не покрывать">Не покрывать</option></select></td>
-            </tr>`).join('');
-
-        const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwHRFhzbdQy8BHDwmOlEwX7GS9Q64VsGUYXcuAqMtSupc-cXJfgqadf9AcztctvZ1ZQ2w/exec';
-
-        const mbaTeamDefaults = [
-            { cePrice: 2.40, ceOther: 0.20, ceAvoided: 0.80, ceQaly: 0.09, ceWtp: 20, cePersist: 75, biaPop: 5000, biaCost: 1.80, biaPersist: 75, biaCap: 6000, uptake: [15, 25, 35, 40, 45] },
-            { cePrice: 2.20, ceOther: 0.18, ceAvoided: 0.70, ceQaly: 0.08, ceWtp: 18, cePersist: 70, biaPop: 6000, biaCost: 1.68, biaPersist: 70, biaCap: 5500, uptake: [10, 20, 30, 35, 40] },
-            { cePrice: 2.60, ceOther: 0.22, ceAvoided: 0.90, ceQaly: 0.10, ceWtp: 22, cePersist: 80, biaPop: 4200, biaCost: 1.92, biaPersist: 80, biaCap: 6500, uptake: [15, 20, 30, 40, 45] },
-            { cePrice: 1.95, ceOther: 0.15, ceAvoided: 0.60, ceQaly: 0.07, ceWtp: 16, cePersist: 78, biaPop: 7500, biaCost: 1.50, biaPersist: 78, biaCap: 7000, uptake: [10, 15, 25, 30, 35] },
-            { cePrice: 2.80, ceOther: 0.25, ceAvoided: 0.95, ceQaly: 0.11, ceWtp: 24, cePersist: 72, biaPop: 3800, biaCost: 2.10, biaPersist: 72, biaCap: 5800, uptake: [12, 22, 32, 38, 42] }
-        ];
-
-        function mbaDraftKey(idx) { return 'almau_ozempic_mba_draft_team_' + (idx + 1); }
-
-        function saveMbaDraft() {
-            const draft = {
-                cePrice: mbaNum('mba-ce-price'), ceOther: mbaNum('mba-ce-other'), ceAvoided: mbaNum('mba-ce-avoided'),
-                ceQaly: mbaNum('mba-ce-qaly'), ceWtp: mbaNum('mba-ce-wtp'), cePersist: mbaNum('mba-ce-persist'),
-                biaPop: mbaNum('mba-bia-pop'), biaCost: mbaNum('mba-bia-cost'), biaPersist: mbaNum('mba-bia-persist'),
-                biaCap: mbaNum('mba-bia-cap'),
-                uptake: [...document.querySelectorAll('.mba-uptake')].map(x => Number(x.value) || 0),
-                spillPen: mbaNum('mba-spill-pen'), spillLoss: mbaNum('mba-spill-loss'),
-                spillElasticity: mbaNum('mba-spill-elasticity'), spillMarket: mbaNum('mba-spill-market'),
-                decision: document.getElementById('mba-team-decision')?.value || 'Таргетировать',
-                answer1: document.getElementById('mba-answer-1').value,
-                answer2: document.getElementById('mba-answer-2').value,
-                answer3: document.getElementById('mba-answer-3').value
-            };
-            localStorage.setItem(mbaDraftKey(mbaTeamIndex), JSON.stringify(draft));
-        }
-
-        function loadMbaDraft(idx) {
-            const saved = localStorage.getItem(mbaDraftKey(idx));
-            const def = mbaTeamDefaults[idx];
-            const d = saved ? JSON.parse(saved) : def;
-            document.getElementById('mba-ce-price').value = d.cePrice ?? def.cePrice;
-            document.getElementById('mba-ce-other').value = d.ceOther ?? def.ceOther;
-            document.getElementById('mba-ce-avoided').value = d.ceAvoided ?? def.ceAvoided;
-            document.getElementById('mba-ce-qaly').value = d.ceQaly ?? def.ceQaly;
-            document.getElementById('mba-ce-wtp').value = d.ceWtp ?? def.ceWtp;
-            document.getElementById('mba-ce-persist').value = d.cePersist ?? def.cePersist;
-            document.getElementById('mba-bia-pop').value = d.biaPop ?? def.biaPop;
-            document.getElementById('mba-bia-cost').value = d.biaCost ?? def.biaCost;
-            document.getElementById('mba-bia-persist').value = d.biaPersist ?? def.biaPersist;
-            document.getElementById('mba-bia-cap').value = d.biaCap ?? def.biaCap;
-            const up = d.uptake || def.uptake;
-            document.querySelectorAll('.mba-uptake').forEach((el, i) => { el.value = up[i] ?? def.uptake[i]; });
-            document.getElementById('mba-spill-pen').value = d.spillPen ?? 11;
-            document.getElementById('mba-spill-loss').value = d.spillLoss ?? 15;
-            document.getElementById('mba-spill-elasticity').value = d.spillElasticity ?? 1;
-            document.getElementById('mba-spill-market').value = d.spillMarket ?? 1000;
-            if (document.getElementById('mba-team-decision')) document.getElementById('mba-team-decision').value = d.decision || 'Таргетировать';
-            document.getElementById('mba-answer-1').value = d.answer1 || '';
-            document.getElementById('mba-answer-2').value = d.answer2 || '';
-            document.getElementById('mba-answer-3').value = d.answer3 || '';
-        }
-
         function updateMbaCe() {
-            const price = mbaNum('mba-ce-price'), other = mbaNum('mba-ce-other'), avoided = mbaNum('mba-ce-avoided');
-            const qaly = Math.max(0.0001, mbaNum('mba-ce-qaly')), wtp = mbaNum('mba-ce-wtp'), persist = mbaNum('mba-ce-persist') / 100;
-            let factor = 0; for (let y = 1; y <= 5; y++) factor += Math.pow(persist, y - 1) / Math.pow(1.03, y);
-            const dc = (price + other - avoided) * factor, dq = qaly * factor, icer = dc / dq, nmb = wtp * dq - dc;
-            const threshold = factor > 0 ? (wtp * dq + avoided * factor - other * factor) / factor : 0;
-            document.getElementById('mba-ce-icer').innerText = (dc < 0 && dq > 0) ? 'Доминирует' : icer.toFixed(2) + ' млн ₸/QALY';
-            document.getElementById('mba-ce-nmb').innerText = nmb.toFixed(2) + ' млн ₸';
-            document.getElementById('mba-ce-threshold').innerText = Math.max(0, threshold).toFixed(2) + ' млн ₸/год';
-            const maxX = Math.max(0.1, dq * 1.35);
-            mbaCeChart.data.datasets[0].data = [{ x: dq, y: dc }];
-            mbaCeChart.data.datasets[1].data = [{ x: 0, y: 0 }, { x: maxX, y: maxX * wtp }];
-            mbaCeChart.options.scales.x.min = Math.min(-0.02, dq * -0.15);
-            mbaCeChart.options.scales.x.max = maxX;
-            mbaCeChart.options.scales.y.min = Math.min(-1, dc * -0.25);
-            mbaCeChart.options.scales.y.max = Math.max(1, dc * 1.35, maxX * wtp * 1.1);
-            mbaCeChart.update();
-            saveMbaDraft();
+            const price=mbaNum('mba-ce-price'), other=mbaNum('mba-ce-other'), avoided=mbaNum('mba-ce-avoided'), qaly=Math.max(.0001,mbaNum('mba-ce-qaly')), wtp=mbaNum('mba-ce-wtp'), persist=mbaNum('mba-ce-persist')/100;
+            let factor=0; for(let y=1;y<=5;y++) factor += Math.pow(persist,y-1)/Math.pow(1.03,y);
+            const dc=(price+other-avoided)*factor, dq=qaly*factor, icer=dc/dq, nmb=wtp*dq-dc, threshold=wtp*qaly+avoided-other;
+            document.getElementById('mba-ce-icer').innerText=(dc<0&&dq>0)?'Доминирует':icer.toFixed(2)+' млн ₸/QALY';
+            document.getElementById('mba-ce-nmb').innerText=nmb.toFixed(2)+' млн ₸';
+            document.getElementById('mba-ce-threshold').innerText=Math.max(0,threshold).toFixed(2)+' млн ₸/год';
+            const maxX=Math.max(.1,dq*1.35); mbaCeChart.data.datasets[0].data=[{x:dq,y:dc}]; mbaCeChart.data.datasets[1].data=[{x:0,y:0},{x:maxX,y:maxX*wtp}]; mbaCeChart.options.scales.x.min=Math.min(-.02,dq*-.15); mbaCeChart.options.scales.x.max=maxX; mbaCeChart.options.scales.y.min=Math.min(-1,dc*-.25); mbaCeChart.options.scales.y.max=Math.max(1,dc*1.35,maxX*wtp*1.1); mbaCeChart.update();
         }
-
         function updateMbaBia() {
-            const pop = mbaNum('mba-bia-pop'), cost = mbaNum('mba-bia-cost'), persist = mbaNum('mba-bia-persist') / 100, cap = mbaNum('mba-bia-cap');
-            const uptake = [...document.querySelectorAll('.mba-uptake')].map(x => (Number(x.value) || 0) / 100);
-            let cumulative = 0, exposure = 0; const cum = [];
-            uptake.forEach((u, i) => { const treated = pop * u * Math.pow(persist, i); exposure += treated; cumulative += treated * cost; cum.push(cumulative); });
-            document.getElementById('mba-bia-total').innerText = cumulative.toFixed(0) + ' млн ₸';
-            document.getElementById('mba-bia-maxcost').innerText = (exposure ? cap / exposure : 0).toFixed(2) + ' млн ₸/пациент';
-            mbaBiaChart.data.datasets[0].data = cum;
-            mbaBiaChart.data.datasets[1].data = [1, 2, 3, 4, 5].map(y => cap * y / 5);
-            mbaBiaChart.update();
-            saveMbaDraft();
+            const pop=mbaNum('mba-bia-pop'), cost=mbaNum('mba-bia-cost'), persist=mbaNum('mba-bia-persist')/100, cap=mbaNum('mba-bia-cap');
+            const uptake=[...document.querySelectorAll('.mba-uptake')].map(x=>(Number(x.value)||0)/100); let cumulative=0, exposure=0; const cum=[];
+            uptake.forEach((u,i)=>{const treated=pop*u*Math.pow(persist,i); exposure+=treated; cumulative+=treated*cost; cum.push(cumulative);});
+            document.getElementById('mba-bia-total').innerText=cumulative.toFixed(0)+' млн ₸'; document.getElementById('mba-bia-maxcost').innerText=(exposure?cap/exposure:0).toFixed(2)+' млн ₸/пациент';
+            mbaBiaChart.data.datasets[0].data=cum; mbaBiaChart.data.datasets[1].data=[1,2,3,4,5].map(y=>cap*y/5); mbaBiaChart.update();
         }
-
         function updateMbaSpill() {
-            const t = mbaTeams[mbaTeamIndex], pen = mbaNum('mba-spill-pen'), loss = mbaNum('mba-spill-loss'), elasticity = mbaNum('mba-spill-elasticity'), market = mbaNum('mba-spill-market');
-            const base = t.coefficient * (pen / 11) * (loss / 15) * elasticity, scenarios = [base * 0.7, base, base * 1.3];
-            document.getElementById('mba-spill-demand').innerText = (base >= 0 ? '+' : '') + base.toFixed(1) + '%';
-            document.getElementById('mba-spill-demand').className = 'text-sm font-black mono ' + (base >= 0 ? 'text-emerald-500' : 'text-rose-500');
-            const revenue = market * base / 100;
-            document.getElementById('mba-spill-revenue').innerText = (revenue >= 0 ? '+' : '') + revenue.toFixed(1) + ' млн ₸';
-            document.getElementById('mba-spill-revenue').className = 'text-sm font-black mono ' + (revenue >= 0 ? 'text-emerald-500' : 'text-rose-500');
-            mbaSpillChart.data.datasets[0].data = scenarios.map(x => Number(x.toFixed(1)));
-            mbaSpillChart.update();
-            saveMbaDraft();
+            const t=mbaTeams[mbaTeamIndex], pen=mbaNum('mba-spill-pen'), loss=mbaNum('mba-spill-loss'), elasticity=mbaNum('mba-spill-elasticity'), market=mbaNum('mba-spill-market');
+            const base=t.coefficient*(pen/11)*(loss/15)*elasticity, scenarios=[base*.7,base,base*1.3];
+            document.getElementById('mba-spill-demand').innerText=(base>=0?'+':'')+base.toFixed(1)+'%'; document.getElementById('mba-spill-demand').className='text-sm font-black mono '+(base>=0?'text-emerald-500':'text-rose-500');
+            const revenue=market*base/100; document.getElementById('mba-spill-revenue').innerText=(revenue>=0?'+':'')+revenue.toFixed(1)+' млн ₸'; document.getElementById('mba-spill-revenue').className='text-sm font-black mono '+(revenue>=0?'text-emerald-500':'text-rose-500');
+            mbaSpillChart.data.datasets[0].data=scenarios.map(x=>Number(x.toFixed(1))); mbaSpillChart.update();
         }
-
-        function updateMbaCompare() {
-            const nmb = [...document.querySelectorAll('.mba-compare-nmb')].map(x => Number(x.value) || 0);
-            const bia = [...document.querySelectorAll('.mba-compare-bia')].map(x => Number(x.value) || 0);
-            mbaCompareChart.data.datasets.forEach((d, i) => d.data = [{ x: bia[i], y: nmb[i] }]);
-            mbaCompareChart.update();
-        }
-
-        async function submitMbaTeamSolution() {
-            const status = document.getElementById('mba-submit-status');
-            const t = mbaTeams[mbaTeamIndex];
-            const nmbVal = parseFloat(document.getElementById('mba-ce-nmb').innerText) || 0;
-            const biaTotalVal = parseFloat(document.getElementById('mba-bia-total').innerText) || 0;
-            const decisionVal = document.getElementById('mba-team-decision').value;
-            const payload = {
-                teamNumber: mbaTeamIndex + 1, teamName: t.name, members: t.members.map(m => m[0]).join(', '),
-                cePrice: mbaNum('mba-ce-price'), ceOther: mbaNum('mba-ce-other'), ceAvoided: mbaNum('mba-ce-avoided'),
-                ceQaly: mbaNum('mba-ce-qaly'), ceWtp: mbaNum('mba-ce-wtp'), cePersist: mbaNum('mba-ce-persist'),
-                ceIcer: document.getElementById('mba-ce-icer').innerText, ceInmb: nmbVal,
-                ceThreshold: parseFloat(document.getElementById('mba-ce-threshold').innerText) || 0,
-                biaPop: mbaNum('mba-bia-pop'), biaCost: mbaNum('mba-bia-cost'), biaPersist: mbaNum('mba-bia-persist'),
-                biaCap: mbaNum('mba-bia-cap'), biaUptake: [...document.querySelectorAll('.mba-uptake')].map(x => x.value).join('/'),
-                biaTotal: biaTotalVal, biaMaxCost: parseFloat(document.getElementById('mba-bia-maxcost').innerText) || 0,
-                spillPen: mbaNum('mba-spill-pen'), spillLoss: mbaNum('mba-spill-loss'),
-                spillElasticity: mbaNum('mba-spill-elasticity'), spillMarket: mbaNum('mba-spill-market'),
-                spillDemandPct: parseFloat(document.getElementById('mba-spill-demand').innerText) || 0,
-                spillRevenue: parseFloat(document.getElementById('mba-spill-revenue').innerText) || 0,
-                decision: decisionVal,
-                answer1: document.getElementById('mba-answer-1').value.trim(),
-                answer2: document.getElementById('mba-answer-2').value.trim(),
-                answer3: document.getElementById('mba-answer-3').value.trim()
-            };
-            status.innerText = 'Отправка…';
-            try {
-                await fetch(GAS_WEB_APP_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
-                const nmbInputs = document.querySelectorAll('.mba-compare-nmb');
-                const biaInputs = document.querySelectorAll('.mba-compare-bia');
-                const decSelects = document.querySelectorAll('.mba-compare-decision');
-                if (nmbInputs[mbaTeamIndex]) nmbInputs[mbaTeamIndex].value = nmbVal.toFixed(2);
-                if (biaInputs[mbaTeamIndex]) biaInputs[mbaTeamIndex].value = biaTotalVal.toFixed(0);
-                if (decSelects[mbaTeamIndex]) decSelects[mbaTeamIndex].value = decisionVal;
-                updateMbaCompare();
-                status.innerText = '✅ Отправлено в Google Таблицу!';
-            } catch (e) { status.innerText = '❌ Ошибка отправки: ' + e.message; }
-        }
-
-        async function loadMbaCompareBoard() {
-            const status = document.getElementById('mba-submit-status');
-            try {
-                const res = await fetch(GAS_WEB_APP_URL);
-                const data = await res.json();
-                if (!data.ok || !Array.isArray(data.teams)) return;
-                const nmbInputs = document.querySelectorAll('.mba-compare-nmb');
-                const biaInputs = document.querySelectorAll('.mba-compare-bia');
-                const decSelects = document.querySelectorAll('.mba-compare-decision');
-                data.teams.forEach(t => {
-                    const idx = Number(t.teamNumber) - 1;
-                    if (idx >= 0 && idx < 5) {
-                        if (nmbInputs[idx]) nmbInputs[idx].value = Number(t.ceInmb).toFixed(2);
-                        if (biaInputs[idx]) biaInputs[idx].value = Number(t.biaTotal).toFixed(0);
-                        if (decSelects[idx]) decSelects[idx].value = t.decision || 'Таргетировать';
-                    }
-                });
-                updateMbaCompare();
-                status.innerText = '🔄 Доска обновлена из Google Таблицы';
-            } catch (e) { status.innerText = '⚠️ Не удалось загрузить доску'; }
-        }
-
+        function updateMbaCompare() { const nmb=[...document.querySelectorAll('.mba-compare-nmb')].map(x=>Number(x.value)||0), bia=[...document.querySelectorAll('.mba-compare-bia')].map(x=>Number(x.value)||0); mbaCompareChart.data.datasets.forEach((d,i)=>d.data=[{x:bia[i],y:nmb[i]}]); mbaCompareChart.update(); }
         function selectMbaTeam(index) {
-            mbaTeamIndex = index; const t = mbaTeams[index];
-            document.getElementById('mba-team-name').innerText = t.name;
-            document.getElementById('mba-spill-title').innerText = 'Spillover-анализ: ' + t.focus;
-            document.getElementById('mba-spill-brief').innerText = t.brief;
-            document.getElementById('mba-roster').innerHTML = t.members.map((m, i) => `<div class="surface-card p-2.5 rounded-lg"><div class="text-xs font-bold text-main">${i === 0 ? '★ ' : ''}${m[0]}</div><div class="text-[10px] text-mut mt-0.5">${m[1]}</div></div>`).join('');
-            document.querySelectorAll('.mba-team-btn').forEach((b, i) => { b.className = 'mba-team-btn px-3 py-2 rounded-lg text-xs font-extrabold ' + (i === index ? 'text-white' : 'subtle-box'); b.style.background = i === index ? 'var(--accent)' : ''; });
-            loadMbaDraft(index);
-            updateMbaCe(); updateMbaBia(); updateMbaSpill();
+            mbaTeamIndex=index; const t=mbaTeams[index]; document.getElementById('mba-team-name').innerText=t.name; document.getElementById('mba-spill-title').innerText='Spillover-анализ: '+t.focus; document.getElementById('mba-spill-brief').innerText=t.brief;
+            document.getElementById('mba-roster').innerHTML=t.members.map((m,i)=>`<div class="surface-card p-2.5 rounded-lg"><div class="text-xs font-bold text-main">${i===0?'★ ':''}${m[0]}</div><div class="text-[10px] text-mut mt-0.5">${m[1]}</div></div>`).join('');
+            document.querySelectorAll('.mba-team-btn').forEach((b,i)=>{b.className='mba-team-btn px-3 py-2 rounded-lg text-xs font-extrabold '+(i===index?'text-white':'subtle-box'); b.style.background=i===index?'var(--accent)':'';});
+            updateMbaSpill();
         }
-
         ['mba-ce-price','mba-ce-other','mba-ce-avoided','mba-ce-qaly','mba-ce-wtp','mba-ce-persist'].forEach(id=>document.getElementById(id).addEventListener('input',updateMbaCe));
-        ['mba-bia-pop','mba-bia-cost','mba-bia-persist','mba-bia-cap'].forEach(id=>document.getElementById(id).addEventListener('input',updateMbaBia));
-        document.querySelectorAll('.mba-uptake').forEach(x=>x.addEventListener('input',updateMbaBia));
-        ['mba-spill-pen','mba-spill-loss','mba-spill-elasticity','mba-spill-market'].forEach(id=>document.getElementById(id).addEventListener('input',updateMbaSpill));
-        document.querySelectorAll('.mba-team-btn').forEach((b,i)=>b.addEventListener('click',()=>selectMbaTeam(i)));
+        ['mba-bia-pop','mba-bia-cost','mba-bia-persist','mba-bia-cap'].forEach(id=>document.getElementById(id).addEventListener('input',updateMbaBia)); document.querySelectorAll('.mba-uptake').forEach(x=>x.addEventListener('input',updateMbaBia));
+        ['mba-spill-pen','mba-spill-loss','mba-spill-elasticity','mba-spill-market'].forEach(id=>document.getElementById(id).addEventListener('input',updateMbaSpill)); document.querySelectorAll('.mba-team-btn').forEach((b,i)=>b.addEventListener('click',()=>selectMbaTeam(i)));
         document.querySelectorAll('.mba-compare-nmb, .mba-compare-bia').forEach(x=>x.addEventListener('input',updateMbaCompare));
-        ['mba-answer-1', 'mba-answer-2', 'mba-answer-3'].forEach(id => document.getElementById(id).addEventListener('input', saveMbaDraft));
-        document.getElementById('mba-team-decision')?.addEventListener('change', saveMbaDraft);
 
         function syncChartThemes() {
             const tickColor = currentTheme === 'dark' ? '#94a3b8' : '#64748b';
             const gridColor = currentTheme === 'dark' ? 'rgba(148, 163, 184, 0.12)' : 'rgba(148, 163, 184, 0.2)';
+
             [denmarkChart, priceCompareChart, supplyAllocChart, spilloverChart, htaCeChart, htaBiaChart, htaTornadoChart, htaCeacChart, htaPsaChart, htaPriceChart, mbaCeChart, mbaBiaChart, mbaSpillChart, mbaCompareChart].forEach(ch => {
                 if (ch.options.scales.x) {
                     if (ch.options.scales.x.ticks) ch.options.scales.x.ticks.color = tickColor;
@@ -1490,17 +1524,21 @@
                     if (ch.options.scales.y.grid && ch.options.scales.y.grid.display !== false) ch.options.scales.y.grid.color = gridColor;
                     if (ch.options.scales.y.title) ch.options.scales.y.title.color = tickColor;
                 }
-                if (ch.options.plugins && ch.options.plugins.legend && ch.options.plugins.legend.labels) ch.options.plugins.legend.labels.color = tickColor;
+                if (ch.options.plugins && ch.options.plugins.legend && ch.options.plugins.legend.labels) {
+                    ch.options.plugins.legend.labels.color = tickColor;
+                }
                 ch.update();
             });
         }
 
+        // Full RU/EN Switcher
         function toggleLanguage() {
             currentLang = currentLang === 'RU' ? 'EN' : 'RU';
             const isEN = currentLang === 'EN';
             document.getElementById('lang-btn-text').innerText = isEN ? 'RU' : 'EN';
             document.getElementById('mob-lang-btn').innerText = isEN ? 'RU' : 'EN';
             updateThemeButtons();
+
             document.getElementById('sidebar-title').innerText = isEN ? '💉 Economics of Ozempic' : '💉 Экономика Оземпика';
             document.getElementById('sidebar-subtitle').innerText = isEN ? 'Macroeconomics, Taxes & GLP-1' : 'Макроэкономика, налоги и GLP-1';
             document.getElementById('nav-denmark').innerText = isEN ? '🇩🇰 Denmark Macro (GDP & DKK)' : '🇩🇰 Макроэффект Дании (GDP & DKK)';
@@ -1510,11 +1548,50 @@
             document.getElementById('nav-spillovers').innerText = isEN ? '🧥 Spillover Markets (RTVI)' : '🧥 Вторичные рынки (Кейс RTVI)';
             document.getElementById('nav-hta').innerText = isEN ? '🏥 Health Tech Assessment (QALY)' : '🏥 Оценка технологий (CEA / QALY)';
             document.getElementById('nav-mba').innerText = isEN ? '🎓 MBA assignment & teams' : '🎓 MBA-задание и команды';
-            updateDenmarkSim(); updateNovoSankey(); updateTaxSankey(); updateSupplySim(); updateSpilloverSim(); updateHtaSim();
+
+            document.getElementById('dk-h2').innerText = isEN ? "The Novo Nordisk Effect on Denmark's Economy" : 'Эффект Novo Nordisk для экономики Дании';
+            document.getElementById('sn-h2').innerText = isEN ? 'Novo Nordisk flows: revenue-to-profit reconciliation' : 'Потоки Novo Nordisk: сверка выручки, затрат, налога и прибыли';
+            document.getElementById('st-h2').innerText = isEN ? 'Danish tax revenue: sources, budget levels and spending channels' : 'Налоговые поступления Дании: источники, бюджеты и каналы расходов';
+            document.getElementById('pr-h2').innerText = isEN ? 'Why is Ozempic 5–11x Pricier in the US, and How Do Prices Drive Supply?' : 'Почему в США в 5–11 раз дороже, и как цены управляют поставками?';
+            document.getElementById('sp-h2').innerText = isEN ? 'The Weight-Loss Economy: Wardrobe, Tailoring & Retail Shocks' : 'Экономика похудения: шок для гардероба, ателье и смежных рынков';
+            document.getElementById('hta-h2').innerText = isEN ? 'GLP-1 HTA: value, affordability and uncertainty' : 'HTA-модель GLP-1: ценность, доступность и неопределённость';
+
+            denmarkChart.data.datasets[0].label = isEN ? 'GDP Growth w/ Pharma (%)' : 'Рост ВВП с фармой (%)';
+            denmarkChart.data.datasets[1].label = isEN ? 'GDP Growth ex-Pharma (%)' : 'Рост ВВП без фармы (%)';
+            denmarkChart.data.datasets[2].label = isEN ? 'Current Account (% GDP)' : 'Счёт тек. операций (% ВВП)';
+            denmarkChart.update();
+
+            priceCompareChart.data.labels = isEN ? ['USA (List)', 'Japan', 'Germany', 'Sweden', 'France'] : ['США (List)', 'Япония', 'Германия', 'Швеция', 'Франция'];
+            priceCompareChart.update();
+
+            supplyAllocChart.data.labels = isEN ? ['USA (Commercial/Medicare)', 'Europe & UK', 'Rest of World (APAC/EM)'] : ['США (Commercial/Medicare)', 'Европа и Великобритания', 'Остальной мир (APAC/EM)'];
+            supplyAllocChart.data.datasets[0].label = isEN ? 'Supply (M courses/mo)' : 'Поставки (млн курсов/мес)';
+            supplyAllocChart.update();
+
+            spilloverChart.data.labels = isEN
+                ? ['Tailoring & Shoe Repair', 'Thrift & Discount Retail', 'Stretch Apparel (Athleisure)', 'Traditional Denim / Retail', 'Fast Food & Snacks (FMCG)']
+                : ['Ателье и ремонт одежды/обуви', 'Секонд-хенды и дисконт-сети', 'Эластичная одежда (Athleisure)', 'Традиционный деним / масс-маркет', 'Фастфуд и снеки (FMCG)'];
+            spilloverChart.update();
+
+            updateDenmarkSim();
+            updateNovoSankey();
+            updateTaxSankey();
+            updateSupplySim();
+            updateSpilloverSim();
+            updateHtaSim();
         }
 
-        updateDenmarkSim(); updateNovoSankey(); updateTaxSankey(); updateSupplySim(); updateSpilloverSim(); updateHtaSim();
-        selectMbaTeam(0); updateMbaCompare();
+        // Initialize all modules
+        updateDenmarkSim();
+        updateNovoSankey();
+        updateTaxSankey();
+        updateSupplySim();
+        updateSpilloverSim();
+        updateHtaSim();
+        selectMbaTeam(0);
+        updateMbaCe();
+        updateMbaBia();
+        updateMbaCompare();
     </script>
 </body>
 </html>
