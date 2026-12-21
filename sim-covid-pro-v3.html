@@ -1,0 +1,944 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>COVID-19 Vaccine HTA Decision Lab | AlmaU MBA</title>
+  <style>
+    :root{
+      --bg:#07111f;--panel:#0d1a2b;--panel2:#111f32;--line:#263a52;--text:#edf4ff;
+      --muted:#9fb0c7;--blue:#48a7ff;--cyan:#42d7d1;--green:#42d392;--amber:#ffc857;
+      --rose:#ff6b7d;--purple:#a98bff;--orange:#ff9b55;--shadow:0 18px 55px rgba(0,0,0,.26)
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:
+      radial-gradient(circle at 8% -10%,rgba(72,167,255,.16),transparent 30%),
+      radial-gradient(circle at 92% 4%,rgba(66,211,146,.10),transparent 27%),var(--bg);
+      color:var(--text);font:14px/1.48 Inter,Segoe UI,Arial,sans-serif}
+    button,input,select{font:inherit}
+    .app{max-width:1520px;margin:auto;padding:18px 22px}
+
+    /* Hero header */
+    .hero{border:1px solid var(--line);background:linear-gradient(135deg,rgba(17,31,50,.98),rgba(9,21,36,.96));
+      border-radius:22px;padding:20px 24px;box-shadow:var(--shadow);display:flex;gap:20px;align-items:center;justify-content:space-between}
+    .hero-left{flex:1;min-width:0}
+    .hero-brand{display:flex;align-items:center;gap:16px;margin-bottom:6px;flex-wrap:wrap}
+    .hero-logo{height:52px;width:auto;max-width:180px;object-fit:contain;border-radius:8px;background:rgba(255,255,255,.94);padding:4px 8px}
+    h1{font-size:clamp(20px,2.2vw,30px);line-height:1.15;margin:0;max-width:900px;color:#fff}
+    .eyebrow{display:inline-flex;gap:8px;align-items:center;color:#9ef5d8;font-weight:800;letter-spacing:.09em;text-transform:uppercase;font-size:11px;margin-top:8px;margin-bottom:8px}
+    .hero p{color:var(--muted);max-width:970px;margin:0;font-size:13px}
+    .notice{margin-top:12px;border-left:4px solid var(--amber);background:rgba(255,200,87,.08);padding:10px 13px;border-radius:10px;color:#f7e2ad;font-size:12px}
+
+    /* Tabs */
+    .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+    .tab{border:1px solid var(--line);background:#0b1828;color:#aebdd1;border-radius:14px;padding:12px;cursor:pointer;font-weight:850;transition:.18s}
+    .tab:hover{border-color:#42678d;color:#dceaff}
+    .tab.active{background:linear-gradient(135deg,#17395c,#123e47);border-color:#4a94cc;color:white;box-shadow:0 8px 24px rgba(52,145,207,.18)}
+    .view{display:none}.view.active{display:block}
+
+    /* Grids */
+    .grid{display:grid;gap:14px}
+    .g2{grid-template-columns:minmax(320px,.8fr) minmax(520px,1.2fr)}
+    /* Узкая левая колонка для слайдеров во 2, 3 и 4 вкладках */
+    .g2-sim{grid-template-columns:285px minmax(0,1fr);align-items:start}
+    .g3{grid-template-columns:repeat(3,1fr)}
+    .g4{grid-template-columns:repeat(4,1fr)}
+
+    .card{background:linear-gradient(155deg,rgba(17,31,50,.98),rgba(10,22,37,.98));border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 12px 35px rgba(0,0,0,.15)}
+    .card h2,.card h3{margin:0 0 8px}.card h2{font-size:18px}.card h3{font-size:14px}.sub{color:var(--muted);font-size:12px}
+    .split{display:flex;justify-content:space-between;gap:12px;align-items:center}
+    .pill{padding:5px 9px;border-radius:999px;font-size:10px;font-weight:900;border:1px solid var(--line);color:#c7d8ee;background:#102137;white-space:nowrap}
+    .pill.green{color:#aef0d3;border-color:#2a7259;background:#11362d}.pill.amber{color:#ffe29a;border-color:#80642b;background:#392e16}.pill.purple{color:#d9cbff;border-color:#66569a;background:#282344}
+
+    /* Flow steps */
+    .flow{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:15px}
+    .step{position:relative;min-height:126px;border:1px solid var(--line);background:#0a1727;border-radius:14px;padding:12px;cursor:pointer;text-align:left;color:var(--text)}
+    .step:after{content:'›';position:absolute;right:-9px;top:45%;font-size:25px;color:#54708f;z-index:2}
+    .step:last-child:after{display:none}
+    .step.active{border-color:var(--cyan);background:linear-gradient(150deg,rgba(66,215,209,.15),#0c1d2e)}
+    .num{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;background:#17314c;color:#91ccff;font-weight:900;margin-bottom:8px}
+    .step.active .num{background:var(--cyan);color:#06151b}
+    .step strong{font-size:12px;display:block}.step small{color:var(--muted);display:block;margin-top:6px;line-height:1.3}
+    .detail{margin-top:12px;display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:10px}
+    .detail>div{background:#091625;border:1px solid #21344a;border-radius:12px;padding:12px}
+    .detail b{display:block;color:#8eb4db;font-size:10px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px}
+
+    .modebar,.presets{display:flex;gap:6px;flex-wrap:wrap}
+    .chip{border:1px solid #30475f;background:#0b1929;color:#aebfd4;border-radius:999px;padding:6px 10px;font-size:11px;font-weight:800;cursor:pointer}
+    .chip.active{background:#1d4e78;color:white;border-color:#62b7f6}
+    .matrix{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+    .metric{background:#091625;border:1px solid #21364c;border-radius:12px;padding:12px}
+    .metric span{display:block;color:var(--muted);font-size:10px;text-transform:uppercase}
+    .metric strong{display:block;font-size:20px;margin-top:4px}
+    .metric.green strong{color:var(--green)}.metric.amber strong{color:var(--amber)}
+
+    /* Компактные слайдеры в одну колонку + ВИНТАЖНЫЕ прямоугольные ползунки с полосками */
+    .controls{display:grid;grid-template-columns:1fr;gap:6px}
+    .control{background:#091625;border:1px solid #20344b;border-radius:9px;padding:6px 9px}
+    .control label{display:flex;justify-content:space-between;align-items:baseline;gap:6px;color:#c6d5e8;font-size:10.5px;font-weight:700;line-height:1.25}
+    .control output{color:#ffe08c;font-variant-numeric:tabular-nums;font-weight:800;white-space:nowrap;font-size:11px}
+
+    .control input[type=range]{
+      -webkit-appearance:none;
+      appearance:none;
+      width:100%;
+      height:6px;
+      margin:7px 0 3px;
+      background:#0c1724;
+      border:1px solid #35506d;
+      border-radius:2px;
+      box-shadow:inset 0 1px 3px rgba(0,0,0,.75);
+      cursor:pointer;
+      outline:none;
+    }
+    .control input[type=range]::-webkit-slider-runnable-track{
+      height:6px;
+      background:transparent;
+      border-radius:2px;
+    }
+    .control input[type=range]::-webkit-slider-thumb{
+      -webkit-appearance:none;
+      appearance:none;
+      width:14px;
+      height:18px;
+      margin-top:-7px;
+      border-radius:2px;
+      border:1px solid #6c7d91;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          transparent 0px,
+          transparent 3px,
+          #162230 3px,
+          #162230 4.5px,
+          rgba(255,255,255,.35) 4.5px,
+          rgba(255,255,255,.35) 5px
+        ),
+        linear-gradient(180deg,#e4ebf2 0%,#a9b7c6 48%,#8d9cad 52%,#cfd8e2 100%);
+      box-shadow:0 2px 4px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.7);
+      cursor:grab;
+    }
+    .control input[type=range]::-webkit-slider-thumb:active{
+      cursor:grabbing;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          transparent 0px,
+          transparent 3px,
+          #0d1824 3px,
+          #0d1824 4.5px,
+          rgba(255,255,255,.5) 4.5px,
+          rgba(255,255,255,.5) 5px
+        ),
+        linear-gradient(180deg,#fff3cc 0%,#ffc857 50%,#d99f2b 100%);
+      border-color:#ffe5a3;
+    }
+    .control input[type=range]::-moz-range-track{
+      height:6px;
+      background:#0c1724;
+      border:1px solid #35506d;
+      border-radius:2px;
+      box-shadow:inset 0 1px 3px rgba(0,0,0,.75);
+    }
+    .control input[type=range]::-moz-range-thumb{
+      width:14px;
+      height:18px;
+      border-radius:2px;
+      border:1px solid #6c7d91;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          transparent 0px,
+          transparent 3px,
+          #162230 3px,
+          #162230 4.5px,
+          rgba(255,255,255,.35) 4.5px,
+          rgba(255,255,255,.35) 5px
+        ),
+        linear-gradient(180deg,#e4ebf2 0%,#a9b7c6 48%,#8d9cad 52%,#cfd8e2 100%);
+      box-shadow:0 2px 4px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.7);
+      cursor:grab;
+    }
+
+    .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+    .kpi{background:#091625;border:1px solid #21364c;border-radius:13px;padding:11px;min-height:80px}
+    .kpi span{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.04em}
+    .kpi strong{display:block;font-size:18px;margin-top:6px;font-variant-numeric:tabular-nums}
+    .kpi small{color:#8298b1;display:block;margin-top:2px;font-size:11px}
+    .good{color:var(--green)!important}.warn{color:var(--amber)!important}.bad{color:var(--rose)!important}.info{color:var(--blue)!important}.violet{color:var(--purple)!important}
+    .verdict{margin-top:10px;border:1px solid #2c7059;background:rgba(66,211,146,.08);border-radius:14px;padding:12px}
+    .verdict.badbox{border-color:#824353;background:rgba(255,107,125,.08)}
+    .formula{margin-top:12px;background:#071321;border:1px dashed #3b5672;border-radius:12px;padding:10px;color:#b8cae0;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px}
+
+    .scenario{border:1px solid #2a4058;border-radius:13px;padding:12px;background:#091625;color:#fff;text-align:left;cursor:pointer;min-height:110px;transition:.2s;box-shadow:0 10px 24px rgba(0,0,0,.12)}
+    .scenario h3{margin:0 0 4px;font-size:14px}.scenario p{margin:0;color:#d3dfed;font-size:11px}
+    .scenario:hover{transform:translateY(-2px)}
+    .scenario.tone-pfizerUS{background:linear-gradient(145deg,#12385f,#10253c);border-color:#397ab1}
+    .scenario.tone-azUS{background:linear-gradient(145deg,#59331b,#2d211b);border-color:#b66c2e}
+    .scenario.tone-uk{background:linear-gradient(145deg,#3a2b61,#211d3d);border-color:#7f69bd}
+    .scenario.tone-eu{background:linear-gradient(145deg,#174c4b,#102d32);border-color:#3b9291}
+    .scenario.active{outline:2px solid var(--amber);outline-offset:2px;box-shadow:0 0 0 4px rgba(255,200,87,.10),0 14px 30px rgba(0,0,0,.22)}
+
+    /* Графики: на первой вкладке в 2 колонки, во 2-й, 3-й и 4-й — на всю ширину друг под другом */
+    .viz-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+    .viz-grid-stack{grid-template-columns:1fr}
+    .viz-card{background:#0b1c30;border:1px solid #2e4a68;border-radius:16px;padding:15px;overflow:hidden}
+    .viz-card h3{margin:0 0 4px;font-size:15px;color:#fff}
+    .viz-card .sub{min-height:20px;margin-bottom:6px;color:#b2c5da}
+    .svg-viz{width:100%;height:auto;max-height:460px;display:block;margin-top:4px;background:linear-gradient(180deg,rgba(20,42,68,.78),rgba(9,22,38,.9));border:1px solid #223b56;border-radius:12px}
+    .viz-legend{display:flex;gap:13px;flex-wrap:wrap;color:#c7d8ec;font-size:11px;margin-top:8px}
+    .dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:5px}
+    .vnote{margin-top:8px;padding:9px 10px;border-radius:10px;background:#0d2034;color:#a9bfd6;font-size:11px;border:1px solid #263f59}
+
+    .budgetbar{height:30px;display:flex;border-radius:9px;overflow:hidden;background:#172437;margin:12px 0}
+    .seg{height:100%;display:grid;place-items:center;color:white;font-size:10px;font-weight:900;min-width:2px;white-space:nowrap;overflow:hidden;padding:0 4px}
+    .seg.contract{background:#3f8bd2}.seg.deploy{background:#4abf91}.seg.other{background:#a17ae8}
+
+    /* Вкладка 4: Глобальный ROI и Equity */
+    .cost-legend-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
+    .legend-item{background:#091625;border:1px solid #223850;border-radius:10px;padding:8px 10px}
+    .legend-item b{display:block;font-size:12px;margin-bottom:2px}
+    .legend-item small{color:#9fb0c7;font-size:10.5px;display:block}
+    .method-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}
+    .method-btn{border:1px solid #2a4058;border-radius:12px;padding:10px;background:#091625;color:#c6d5e8;text-align:left;cursor:pointer;min-height:84px;transition:.18s}
+    .method-btn:hover{border-color:#5379a1}
+    .method-btn.active{background:rgba(66,215,209,.08);color:#fff}
+    .method-btn b{display:block;font-size:11px}
+    .method-btn strong{display:block;font-size:19px;margin-top:6px;font-variant-numeric:tabular-nums}
+    .method-btn small{color:var(--muted);font-size:10px}
+    .income-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:12px}
+    .income-card{background:#091625;border:1px solid #253d56;border-radius:13px;padding:12px}
+    .income-card h4{margin:0 0 6px;display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:#fff}
+    .income-card h4 span{color:#8fa7c2;font-size:10px;font-weight:600}
+    .income-card strong{font-size:21px;display:block;font-variant-numeric:tabular-nums}
+    .income-card .barline{height:8px;background:#162638;border-radius:8px;overflow:hidden;margin-top:8px}
+    .income-card .barline i{display:block;height:100%;border-radius:8px}
+
+    /* Закреплённая панель слайдеров на 4-й вкладке прямо напротив графиков */
+    .sticky-sim-card{position:sticky;top:14px}
+
+    table{width:100%;border-collapse:collapse;font-size:11px}
+    th,td{padding:9px;border-bottom:1px solid #24384f;text-align:left}
+    th{color:#91a9c3;text-transform:uppercase;font-size:9px}td:last-child{text-align:right}
+
+    /* Компактные источники в 2 колонки */
+    .sources{margin-top:16px}
+    .sources h2{font-size:15px;margin-bottom:6px}
+    .sources ol{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:5px 26px;
+      margin:6px 0 0;
+      padding-left:18px;
+    }
+    .sources li{margin:0;color:#aebed1;font-size:10.5px;line-height:1.35}
+    .sources a{color:#79c2ff}
+    .sources .notice{margin-top:10px;font-size:11px;padding:8px 12px}
+
+    @media(max-width:1100px){
+      .tabs{grid-template-columns:repeat(2,1fr)}
+      .g2,.g2-sim{grid-template-columns:1fr}
+      .sticky-sim-card{position:static}
+      .controls{grid-template-columns:repeat(2,1fr)}
+      .flow{grid-template-columns:repeat(3,1fr)}.step:after{display:none}
+      .detail{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:repeat(2,1fr)}
+      .cost-legend-grid,.method-grid{grid-template-columns:repeat(3,1fr)}
+      .income-grid{grid-template-columns:repeat(2,1fr)}
+      .sources ol{grid-template-columns:1fr}
+    }
+    @media(max-width:680px){
+      .app{padding:10px}.hero{padding:15px;display:block}
+      .tabs{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr}
+      .detail,.controls,.g3,.g4,.matrix,.viz-grid,.cost-legend-grid,.method-grid,.income-grid{grid-template-columns:1fr}
+      .kpis{grid-template-columns:1fr 1fr}
+    }
+  </style>
+</head>
+<body>
+<main class="app">
+  <header class="hero">
+    <div class="hero-left">
+      <div class="hero-brand">
+        <img src="gsb.logo.png" alt="AlmaU GSB Logo" class="hero-logo">
+        <h1>COVID-19 Vaccine HTA Decision Lab</h1>
+      </div>
+      <div class="eyebrow">AlmaU · MBA · Экономика здравоохранения</div>
+      <p>Историческая лаборатория принятия решений по Pfizer/BioNTech, Moderna и Oxford–AstraZeneca: от регуляторной оценки и приоритизации до CEA/CUA/CBA, бюджетного воздействия, закупочного риска и глобального ROI.</p>
+      <div class="notice"><b>Ключевой принцип:</b> регистрация, рекомендация NITAG/JCVI/ACIP, HTA, цена, закупка и внедрение — разные решения. В 2020–2022 годах срочность пандемии изменила обычную последовательность и допустимый уровень неопределённости.</div>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Модули лаборатории">
+    <button class="tab active" data-tab="route">1. Маршрут решения HTA</button>
+    <button class="tab" data-tab="cea">2. CEA · CUA · CBA</button>
+    <button class="tab" data-tab="bia">3. BIA · закупка · риск</button>
+    <button class="tab" data-tab="global">4. Глобальный ROI (2020–2021)</button>
+  </nav>
+
+  <!-- Вкладка 1 -->
+  <section class="view active" id="route">
+    <div class="card">
+      <div class="split"><div><h2>Как в действительности принималось решение</h2><div class="sub">Нажмите этап. Переключатель показывает различие между чрезвычайным решением 2020 года и стандартной программой после пандемийной фазы.</div></div><div class="modebar"><button class="chip active" data-mode="emergency">2020: emergency</button><button class="chip" data-mode="routine">Routine HTA</button></div></div>
+      <div class="flow" id="flow"></div>
+      <div class="detail">
+        <div><b>Содержание этапа</b><span id="dBody"></span></div>
+        <div><b>Входные данные</b><span id="dInput"></span></div>
+        <div><b>Методы</b><span id="dMethods"></span></div>
+        <div><b>Результат</b><span id="dOutput"></span></div>
+      </div>
+    </div>
+
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card">
+        <h2>Выберите вакцину</h2>
+        <div class="presets" id="vaccineButtons"></div>
+        <div id="vaccineEvidence" class="scenario" style="margin-top:12px"></div>
+        <div class="notice" style="margin-top:12px"><b>Не смешивайте показатели:</b> efficacy из RCT, effectiveness из реальной практики, цена закупки, стоимость всей программы и ICER относятся к разным аналитическим уровням.</div>
+      </div>
+      <div class="card">
+        <h2>Матрица решения: что было важнее в 2020 году</h2>
+        <div class="matrix">
+          <div class="metric green"><span>Клинический эффект</span><strong id="mEfficacy">95%</strong><small>RCT, симптоматический COVID-19</small></div>
+          <div class="metric"><span>Скорость и поставка</span><strong id="mSupply">Высокая</strong><small>готовность производства</small></div>
+          <div class="metric amber"><span>Экономика</span><strong id="mEconomics">Rapid</strong><small>не стандартный NICE TA</small></div>
+          <div class="metric"><span>Решение</span><strong id="mDecision">EUA + rollout</strong><small>с последующей переоценкой</small></div>
+        </div>
+        <div class="formula">Emergency decision = benefit–risk + severe outcomes + feasibility + equity + supply risk + rapid economic evidence + living reassessment</div>
+      </div>
+    </div>
+    <div class="viz-grid">
+      <div class="viz-card">
+        <h3>Диаграмма 1 · Радар критериев решения</h3>
+        <div class="sub">Почему emergency-решение отличается от стандартного HTA: скорость и доступ доминируют над полнотой экономического досье.</div>
+        <svg id="htaRadar" class="svg-viz" viewBox="0 0 620 330" role="img" aria-label="Радар критериев решения HTA"></svg>
+        <div class="viz-legend"><span><i class="dot" style="background:#42d7d1"></i>Emergency 2020</span><span><i class="dot" style="background:#a98bff"></i>Routine HTA</span></div>
+      </div>
+      <div class="viz-card">
+        <h3>Диаграмма 2 · Сравнительная матрица вакцин</h3>
+        <div class="sub">Не рейтинг «лучшая–худшая», а карта компромиссов между efficacy, доказательствами, логистикой, скоростью и сопоставимостью цены.</div>
+        <svg id="htaMatrix" class="svg-viz" viewBox="0 0 700 330" role="img" aria-label="Матрица характеристик вакцин"></svg>
+        <div class="vnote">Выделенная строка соответствует выбранной выше вакцине. Чем ярче ячейка, тем сильнее соответствующий критерий.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Вкладка 2 -->
+  <section class="view" id="cea">
+    <div class="grid g2-sim">
+      <div class="card">
+        <div class="split"><div><h2>Параметры</h2><div class="sub">Учебная когортная модель. Пресеты — опубликованная efficacy, остальное редактируется.</div></div></div>
+        <div class="presets" id="ceaPresets" style="margin:8px 0 10px"></div>
+        <div class="controls" id="ceaControls"></div>
+      </div>
+      <div class="card">
+        <div class="split"><div><h2>Результаты CEA/CUA/CBA</h2><div class="sub">Сравнение программы вакцинации с отсутствием вакцинации в заданной когорте и горизонте один год.</div></div><span class="pill green" id="ceaPerspective">Плательщик + общество</span></div>
+        <div class="kpis" style="margin-top:12px">
+          <div class="kpi"><span>Случаи предотвращены</span><strong id="kCases">—</strong></div>
+          <div class="kpi"><span>Госпитализации</span><strong id="kHosp">—</strong></div>
+          <div class="kpi"><span>Смерти</span><strong id="kDeaths">—</strong></div>
+          <div class="kpi"><span>QALY получено</span><strong id="kQaly">—</strong><small id="kDaly">— DALY</small></div>
+          <div class="kpi"><span>Стоимость программы</span><strong id="kProgram">—</strong></div>
+          <div class="kpi"><span>Медицинская экономия</span><strong id="kSavings">—</strong></div>
+          <div class="kpi"><span>ICER</span><strong id="kIcer">—</strong></div>
+          <div class="kpi"><span>INMB</span><strong id="kInmb">—</strong></div>
+        </div>
+        <div id="ceaVerdict" class="verdict"></div>
+        <div class="viz-grid viz-grid-stack">
+          <div class="viz-card">
+            <h3>Диаграмма 3 · Плоскость cost-effectiveness</h3>
+            <div class="sub">Точка программы, четыре квадранта и линия порога λ. Работает корректнее простого сравнения положительного ICER.</div>
+            <svg id="cePlane" class="svg-viz" viewBox="0 0 760 360" role="img" aria-label="Плоскость cost-effectiveness"></svg>
+          </div>
+          <div class="viz-card">
+            <h3>Диаграмма 4 · Tornado по INMB</h3>
+            <div class="sub">Однофакторная чувствительность ±20%: какие предпосылки сильнее всего меняют чистую денежную выгоду.</div>
+            <svg id="ceaTornado" class="svg-viz" viewBox="0 0 760 360" role="img" aria-label="Диаграмма Торнадо для INMB"></svg>
+          </div>
+        </div>
+        <div class="formula">ICER = (C<sub>вакцинация</sub> − C<sub>без вакцинации</sub>) / ΔQALY · INMB = λ × ΔQALY − ΔC · BCR = монетизированные выгоды / стоимость программы<br>QALY gain и DALY averted рассчитаны отдельно: QALY использует utility loss, DALY — YLD + YLL; это не взаимозаменяемые единицы.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Вкладка 3 -->
+  <section class="view" id="bia">
+    <div class="card">
+      <div class="split"><div><h2>Исторические закупочные сценарии</h2><div class="sub">Суммы относятся к разным типам договоров и не являются напрямую сопоставимыми ценами производителя.</div></div><span class="pill amber">Номинальные суммы периода заключения</span></div>
+      <div class="grid g3" id="procurementScenarios" style="margin-top:12px"></div>
+      <div class="vnote"><b>Портфель вакцин</b> — это одновременные предварительные соглашения (APA) с несколькими производителями и технологическими платформами. Государство платит за снижение риска: часть кандидатов могла не получить разрешение, задержаться или оказаться сложнее в логистике.</div>
+    </div>
+    <div class="grid g2-sim" style="margin-top:14px">
+      <div class="card">
+        <h2>Параметры BIA</h2>
+        <div class="controls" id="biaControls"></div>
+        <div class="notice"><b>BIA ≠ CEA.</b> Даже экономически эффективная вакцина может быть недоступна бюджету в первый год. И наоборот, низкая закупочная цена не доказывает cost-effectiveness.</div>
+      </div>
+      <div class="card">
+        <h2>Бюджет и риск портфеля</h2>
+        <div class="kpis">
+          <div class="kpi"><span>Контракт / доза</span><strong id="bUnit">—</strong></div>
+          <div class="kpi"><span>Полный валовой бюджет</span><strong id="bGross">—</strong></div>
+          <div class="kpi"><span>Полезные дозы с учётом риска</span><strong id="bUsable">—</strong></div>
+          <div class="kpi"><span>Risk-adjusted / доза</span><strong id="bRiskUnit">—</strong></div>
+          <div class="kpi"><span>Чистый BIA</span><strong id="bNet">—</strong></div>
+          <div class="kpi"><span>Точка безубыточности</span><strong id="bBreak">—</strong></div>
+          <div class="kpi"><span>Год 1</span><strong id="bY1">—</strong></div>
+          <div class="kpi"><span>Годы 2–3</span><strong id="bY23">—</strong></div>
+        </div>
+        <div class="budgetbar" id="budgetBar"></div>
+        <div class="viz-grid viz-grid-stack">
+          <div class="viz-card">
+            <h3>Диаграмма 5 · Годовой и накопленный BIA</h3>
+            <div class="sub">Столбцы показывают чистый бюджетный эффект по годам, линия — накопленный результат программы.</div>
+            <svg id="biaAnnual" class="svg-viz" viewBox="0 0 760 360" role="img" aria-label="Годовой и накопленный бюджетный эффект"></svg>
+          </div>
+          <div class="viz-card">
+            <h3>Диаграмма 6 · Tornado пикового BIA</h3>
+            <div class="sub">Какие параметры сильнее всего влияют на максимальную нагрузку первого года.</div>
+            <svg id="biaTornado" class="svg-viz" viewBox="0 0 760 360" role="img" aria-label="Диаграмма Торнадо бюджетного эффекта"></svg>
+          </div>
+        </div>
+        <div id="biaVerdict" class="verdict"></div>
+        <table style="margin-top:12px"><thead><tr><th>Компонент</th><th>Интерпретация</th><th>Сумма</th></tr></thead><tbody id="budgetTable"></tbody></table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Вкладка 4: Глобальный ROI (2020–2021) -->
+  <section class="view" id="global">
+    <div class="card">
+      <div class="split">
+        <div>
+          <h2>Глобальный ex post аудит инвестиций в вакцины COVID-19 (8.12.2020 — 8.12.2021)</h2>
+          <div class="sub">По данным рецензируемого исследования Benjamin et al., <i>PLOS Medicine</i> (ноябрь 2026) · 173 страны · все суммы в USD 2021 года.</div>
+        </div>
+        <span class="pill purple">PLOS MEDICINE 2026</span>
+      </div>
+      <div class="kpis" style="margin-top:12px">
+        <div class="kpi"><span>Общие затраты (173 страны)</span><strong class="warn">$79,4 млрд</strong><small>R&amp;D, APA, производство и доставка</small></div>
+        <div class="kpi"><span>Инфекции предотвращены</span><strong class="info">1,50 млрд</strong><small>95% CrI: 1,45–1,54 млрд</small></div>
+        <div class="kpi"><span>Госпитализации / QALY</span><strong class="violet">51,5 млн / 262 млн</strong><small>QALY при дисконте 3%</small></div>
+        <div class="kpi"><span>Опубликованный ROI</span><strong class="good">$59,7–$809</strong><small>чистый возврат (B − C) / C на $1</small></div>
+      </div>
+      <div class="notice"><b>Оценка структуры $79,4 млрд:</b> более половины (<b>$42,7 млрд</b>) пришлось на <b>APA</b> (Advance Purchase Agreements — предварительные соглашения о закупке, оплачивающие риск разработки и мощности «at risk»). Сумма табличных компонентов округляется до $79,4 млрд.</div>
+      <div class="budgetbar" id="globalCostBar" style="height:36px;margin:12px 0 8px"></div>
+      <div class="cost-legend-grid" id="globalCostLegend"></div>
+    </div>
+
+    <!-- Слайдеры закреплены (sticky) прямо напротив живых графиков (Диаграммы 7, 8, 9) -->
+    <div class="grid g2-sim" style="margin-top:14px">
+      <div class="card sticky-sim-card">
+        <h2>Стресс-тест сценария</h2>
+        <div class="sub" style="margin-bottom:8px">Двигайте ползунки — кумулятивная кривая (Диаграмма 8) и потоки ценности Санки (Диаграмма 9) перестраиваются в реальном времени.</div>
+        <div class="controls" id="globalControls"></div>
+        <div class="verdict" style="margin-top:10px" id="globalSummaryBox">
+          <b>Множитель эффекта: <span id="gFactor">1,00×</span></b><br>
+          <span class="sub">Предотвращено: <b id="gInf" style="color:#fff">1,50 млрд</b> инфекций · <b id="gHosp" style="color:#fff">51,5 млн</b> госпитализаций · <b id="gQaly" style="color:#fff">262 млн</b> QALY.</span>
+        </div>
+        <div class="vnote"><b>Почему оси не обрезаются:</b> в отличие от статических макетов, здесь все SVG-графики динамически пересчитывают масштаб осей под любое положение винтажных ползунков.</div>
+      </div>
+
+      <div class="card">
+        <div class="split">
+          <div>
+            <h2>Сравнение подходов: CEA · CBA · Без VSL</h2>
+            <div class="sub">Один и тот же эпидемиологический эффект даёт разный ROI в зависимости от способа монетизации сохранённых жизней.</div>
+          </div>
+          <span class="pill green">ROI = (B − C) / C</span>
+        </div>
+
+        <div class="method-grid" id="globalMethodBtns"></div>
+        <div id="globalMethodDetail" class="formula" style="margin-top:6px"></div>
+
+        <div class="viz-grid viz-grid-stack">
+          <div class="viz-card">
+            <h3>Диаграмма 8 · Кумулятивный эффект во времени (сравнение с базой статьи)</h3>
+            <div class="sub">Динамическая ось Y автоматически масштабируется при сдвиге ползунков, чтобы кривая никогда не выходила за пределы графика. При базовых настройках кривые совпадают.</div>
+            <svg id="globalCounterChart" class="svg-viz" viewBox="0 0 760 330" role="img" aria-label="Кумулятивный эффект вакцинации"></svg>
+            <div class="viz-legend">
+              <span><i class="dot" style="background:#6e88a6"></i>База статьи (1,50 млрд)</span>
+              <span><i class="dot" style="background:#ffc857"></i>Выбранный стресс-сценарий</span>
+            </div>
+          </div>
+
+          <div class="viz-card">
+            <h3>Диаграмма 9 · Потоки ценности (Sankey): от $79,4 млрд затрат к QALY и монетизированным выгодам</h3>
+            <div class="sub">Пересчитывается автоматически при выборе метода оценки (CEA / CBA / Без VSL) и сдвиге стресс-ползунков.</div>
+            <svg id="globalSankeyChart" class="svg-viz" viewBox="0 0 760 430" role="img" aria-label="Диаграмма Санки потоков затрат и выгод"></svg>
+            <div class="vnote">Слева — структура глобальных инвестиций ($79,4 млрд), в центре — эпидемиологический и QALY-хаб, справа — распределение выгод выбранного метода оценки.</div>
+          </div>
+
+          <div class="viz-card">
+            <h3>Диаграмма 7 · Сравнение Net ROI (логарифмическая шкала)</h3>
+            <div class="sub">Показатель «Без VSL» реконструирован только из медицинских расходов ($222 млрд) и производительности ($564 млрд) — без VSL/QALY.</div>
+            <svg id="globalRoiChart" class="svg-viz" viewBox="0 0 760 320" role="img" aria-label="Сравнение Net ROI по методам оценки"></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <div class="split">
+        <div>
+          <h2>Equity: распределение выгод по группам дохода стран</h2>
+          <div class="sub">Медианная выгода на одного вакцинированного как % от ВВП на душу населения (GDPpc).</div>
+        </div>
+        <div class="modebar" id="equityMetricBtns"></div>
+      </div>
+      <div class="income-grid" id="globalIncomeCards"></div>
+      <div class="vnote"><b>Ключевой вывод о справедливости (equity):</b> страны с высоким доходом (HIC) получили больше <i>абсолютной</i> выгоды за счёт раннего доступа и более пожилого населения. Однако страны с низким доходом (LIC) получили самый высокий <i>относительный</i> выигрыш по сокращению медрасходов (<b>1,41% GDPpc</b>) и потерь производительности (<b>1,57% GDPpc</b>) к масштабу экономики.</div>
+    </div>
+  </section>
+
+  <section class="card sources">
+    <h2>Источники и границы интерпретации</h2>
+    <ol>
+      <li><a href="https://www.gov.uk/government/publications/priority-groups-for-coronavirus-covid-19-vaccination-advice-from-the-jcvi-30-december-2020" target="_blank">JCVI, 30.12.2020</a>: приоритет — предотвращение смертности и сохранение системы здравоохранения; приоритизация главным образом по возрастному риску.</li>
+      <li><a href="https://www.gov.uk/government/publications/covid-19-vaccination-in-2025-and-spring-2026-jcvi-advice/jcvi-statement-on-covid-19-vaccination-in-2025-and-spring-2026" target="_blank">JCVI statement</a>: в 2020–2022 годах рекомендации формировались без стандартной cost-effectiveness assessment; позднее стандартная методология была возвращена.</li>
+      <li><a href="https://www.cdc.gov/acip/evidence-to-recommendations/covid-19-moderna-etr.html" target="_blank">CDC ACIP Evidence-to-Recommendations</a>: клинические исходы, ценности, приемлемость, реализуемость и равенство — отдельные домены решения.</li>
+      <li><a href="https://www.nejm.org/doi/full/10.1056/NEJMoa2034577" target="_blank">Polack et al., NEJM</a>: BNT162b2 — 95% efficacy против симптоматического COVID-19 в исходном RCT.</li>
+      <li><a href="https://www.nejm.org/doi/full/10.1056/NEJMoa2035389" target="_blank">Baden et al., NEJM</a>: mRNA-1273 — 94,1% efficacy в исходном RCT.</li>
+      <li><a href="https://www.thelancet.com/article/S0140673620326611/fulltext" target="_blank">Voysey et al., Lancet</a>: ChAdOx1 nCoV-19 — 70,4% в объединённом промежуточном анализе.</li>
+      <li><a href="https://www.nao.org.uk/press-releases/investigation-into-preparations-for-potential-covid-19-vaccines/" target="_blank">UK National Audit Office</a>: 267 млн доз по подписанным контрактам, ожидаемая стоимость £2,9 млрд; общий оценённый объём усилий — до £11,7 млрд.</li>
+      <li><a href="https://www.eca.europa.eu/sites/CC/en/Documents/Covid_19/SAI-reports/ECA_vaccine_procurement_EN.pdf" target="_blank">European Court of Auditors, SR 19/2022</a>: до 4,6 млрд доз, ожидаемая стоимость €71 млрд по 11 контрактам к ноябрю 2021 года.</li>
+      <li><a href="https://www.hhs.gov/sites/default/files/arthur-bio-industry-response.pdf" target="_blank">HHS/Operation Warp Speed summary</a>: Pfizer — $1,95 млрд/100 млн доз; AstraZeneca — $1,2 млрд/300 млн планируемых доз, при различном составе финансируемых работ.</li>
+      <li><a href="https://aspe.hhs.gov/reports/economic-health-benefits-covid-19-vaccination" target="_blank">US HHS/ASPE</a>: ретроспективная монетизация сокращения смертей, госпитализаций и случаев дала $2,95 трлн совокупной общественной выгоды за декабрь 2020 — июль 2021.</li>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/39842151/" target="_blank">Retrospective US cost-effectiveness study</a>: программа 2021 года была cost-saving с общественной перспективы; для 18–39 лет с перспективы здравоохранения ICER составлял примерно $8,4–15 тыс./QALY.</li>
+      <li><a href="https://doi.org/10.1371/journal.pmed.1004772" target="_blank">Benjamin et al., PLOS Medicine (2026)</a>: <i>Global return-on-investment of COVID-19 vaccines in the first year of the vaccination programme: A model-based economic evaluation</i>. 173 страны, 8.12.2020–8.12.2021, затраты $79,4 млрд, выгоды $4,82–64,3 трлн, ROI $59,7–809 на $1 инвестиций.</li>
+    </ol>
+    <div class="notice"><b>Важно:</b> эта модель предназначена для обучения. Она не восстанавливает конфиденциальные договорные цены и не заменяет полный динамический эпидемиологический анализ передачи инфекции, PSA, анализ неоднородности или официальную HTA-рекомендацию.</div>
+  </section>
+</main>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const money=(v,c='$')=>`${v<0?'−':''}${c}${Math.abs(v).toLocaleString('ru-RU',{maximumFractionDigits:1})} млн`;
+const num=(v,d=0)=>Number(v).toLocaleString('ru-RU',{maximumFractionDigits:d,minimumFractionDigits:d});
+
+const vaccines={
+  pfizer:{name:'Pfizer/BioNTech',product:'BNT162b2 · mRNA · 2 дозы',eff:.95,supply:'Высокая',economics:'Rapid / living',decision:'EUA + rollout',course:39,
+    evidence:'Исходный RCT: 8 случаев в вакцинной группе против 162 в placebo; efficacy 95%. Цена курса $39 получена из публичного контракта США $1,95 млрд за 100 млн доз и двухдозовой схемы. Это закупочная, а не полная программная стоимость.'},
+  moderna:{name:'Moderna',product:'mRNA-1273 · mRNA · 2 дозы',eff:.941,supply:'Средняя',economics:'Rapid / living',decision:'EUA + rollout',course:30.5,
+    evidence:'Исходный RCT: 11 случаев против 185; efficacy 94,1%. Значение $30,5 за курс — учебный параметр на основе широко опубликованной первоначальной закупки 100 млн доз за $1,525 млрд; его можно изменить.'},
+  az:{name:'Oxford–AstraZeneca',product:'ChAdOx1 · viral vector · 2 дозы',eff:.704,supply:'Высокая',economics:'Portfolio risk',decision:'Authorise + target',course:8,
+    evidence:'Промежуточный объединённый анализ: efficacy 70,4%. $8 за двухдозовый курс — механическое отношение $1,2 млрд к 300 млн планируемых доз × 2; контракт включал разработку, производство и закупку, поэтому это не чистая цена дозы.'}
+};
+let selectedVaccine='pfizer';
+
+const routeData={
+ emergency:[
+  ['Регуляторное разрешение','FDA/MHRA/EMA проверяют benefit–risk, качество производства и данные RCT. Это ещё не решение о финансировании.','RCT, CMC, безопасность, efficacy','Rolling review, EUA/CMA, benefit–risk','Разрешённый продукт и условия мониторинга'],
+  ['Приоритизация','NITAG/JCVI/ACIP определяет, кого вакцинировать первым при дефиците доз.','Возрастной риск, коморбидность, экспозиция, неравенство','Risk stratification, NNV/NNT, этическая рамка','Очередность групп и схема применения'],
+  ['Rapid / living HTA','Экономические доказательства собираются параллельно; неопределённость выше обычной.','Исходы, расходы, QALY/DALY, логистика, варианты эпидемии','CEA/CUA, CBA, BIA, сценарии, value of information','Диапазон ценности и ключевые драйверы'],
+  ['Портфельная закупка','Государство покупает несколько платформ до полной определённости, распределяя технологический риск.','Вероятность успеха, мощности, сроки, холодовая цепь','Advance purchase, option value, risk-sharing','Доступ к дозам и резерв платформ'],
+  ['Внедрение','Развёртываются пункты вакцинации, информационная кампания и фармаконадзор.','Поставка, персонал, uptake, доступность','Микропланирование, cold chain, KPI equity','Охват, фактические затраты и безопасность'],
+  ['Living reassessment','Решение пересматривается по вариантам вируса, waning, RWE и редким рискам.','VE, госпитализации, смерти, AEFI, варианты','RWE, обновление модели, subgroup analysis','Бустеры, ограничения, смена целевых групп']
+ ],
+ routine:[
+  ['Horizon scanning','Формируется тема и владелец решения.','Бремя болезни, технология, альтернативы','Приоритизация HTA','Утверждённая тема'],
+  ['Scope / PICO','Фиксируются population, intervention, comparator, outcomes и горизонт.','PICO, практика, подгруппы','Протокол и stakeholder input','Согласованный scope'],
+  ['Assessment','Систематически оцениваются клиника, экономика и неопределённость.','RCT/RWE, costs, utilities','SR/NMA, CUA/CEA, PSA, BIA','Assessment report'],
+  ['Appraisal','Комитет интерпретирует evidence с учётом equity и реализуемости.','Отчёт, пациенты, эксперты','Deliberative appraisal','Проект рекомендации'],
+  ['Решение и цена','Плательщик определяет финансирование и коммерческие условия.','Рекомендация, бюджет, цена','Переговоры, managed entry','Финальное решение'],
+  ['Переоценка','Проверяется реальная эффективность и целесообразность продолжения.','Registry/RWE, затраты, uptake','Audit, reassessment','Продолжить, изменить или прекратить']
+ ]
+};
+let routeMode='emergency',routeStep=0;
+function renderRoute(){
+ const arr=routeData[routeMode]; $('#flow').innerHTML=arr.map((s,i)=>`<button class="step ${i===routeStep?'active':''}" data-step="${i}"><span class="num">${i+1}</span><strong>${s[0]}</strong><small>${s[1]}</small></button>`).join('');
+ $$('#flow .step').forEach(b=>b.onclick=()=>{routeStep=+b.dataset.step;renderRoute()});
+ const s=arr[routeStep]; $('#dBody').textContent=s[1];$('#dInput').textContent=s[2];$('#dMethods').textContent=s[3];$('#dOutput').textContent=s[4];
+ renderHTAVisuals();
+}
+function polar(cx,cy,r,i,n){const a=-Math.PI/2+i*Math.PI*2/n;return[cx+Math.cos(a)*r,cy+Math.sin(a)*r]}
+function renderHTAVisuals(){
+ const radar=$('#htaRadar');if(!radar)return;
+ const labels=['Клиника','Скорость','Логистика','Равенство','Экономика','Определённость'];
+ const emergency=[92,98,82,88,45,60],routine=[88,42,72,82,94,92],cx=310,cy=166,R=112,n=labels.length;
+ let grid='';for(let ring=1;ring<=5;ring++){const pts=labels.map((_,i)=>polar(cx,cy,R*ring/5,i,n).join(',')).join(' ');grid+=`<polygon points="${pts}" fill="none" stroke="#315172" stroke-width="1.2"/>`}
+ labels.forEach((l,i)=>{const [x,y]=polar(cx,cy,R,i,n),[tx,ty]=polar(cx,cy,R+36,i,n);grid+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#315172"/><text x="${tx}" y="${ty}" text-anchor="middle" dominant-baseline="middle" fill="#e2eefb" font-size="12.5" font-weight="600">${l}</text>`});
+ const poly=(vals,color)=>`<polygon points="${vals.map((v,i)=>polar(cx,cy,R*v/100,i,n).join(',')).join(' ')}" fill="${color}" fill-opacity=".24" stroke="${color}" stroke-width="3.2"/>`;
+ radar.innerHTML=`${grid}${poly(routine,'#b79cff')}${poly(emergency,'#3ef2eb')}<text x="18" y="25" fill="#9fb8d4" font-size="11.5">Вес критерия, 0–100</text>`;
+ const matrix=$('#htaMatrix');if(!matrix)return;
+ const cols=['Efficacy','Логистика','Доказат.','Скорость','Цена'],rows=[['pfizer','Pfizer/BioNTech',[95,42,88,82,58]],['moderna','Moderna',[94,62,84,74,50]],['az','Oxford–AZ',[70,92,72,90,36]]];
+ let out='<text x="18" y="28" fill="#9fb8d4" font-size="11.5">100 = наиболее благоприятная характеристика для решения 2020 года</text>';
+ cols.forEach((c,i)=>out+=`<text x="${260+i*82}" y="70" text-anchor="middle" fill="#dce9f7" font-size="12" font-weight="700">${c}</text>`);
+ rows.forEach((row,ri)=>{const y=92+ri*72,active=row[0]===selectedVaccine;out+=`<rect x="10" y="${y-14}" width="675" height="57" rx="10" fill="${active?'#473818':'#0b1b2c'}" stroke="${active?'#ffc857':'#2a4666'}" stroke-width="${active?2.2:1}"/><text x="22" y="${y+18}" fill="${active?'#ffe49e':'#eef5fc'}" font-size="13.5" font-weight="700">${row[1]}</text>`;row[2].forEach((v,ci)=>{const x=224+ci*82,light=20+v*.30;out+=`<rect x="${x}" y="${y-5}" width="70" height="34" rx="8" fill="hsl(${145+v*.35} 65% ${light}%)"/><text x="${x+35}" y="${y+17}" text-anchor="middle" fill="white" font-size="13" font-weight="800">${v}</text>`})});
+ matrix.innerHTML=out;
+}
+function renderVaccineButtons(){
+ const html=Object.entries(vaccines).map(([k,v])=>`<button class="chip ${k===selectedVaccine?'active':''}" data-v="${k}">${v.name}</button>`).join('');
+ $('#vaccineButtons').innerHTML=html;$('#ceaPresets').innerHTML=html;
+ $$('#vaccineButtons [data-v],#ceaPresets [data-v]').forEach(b=>b.onclick=()=>selectVaccine(b.dataset.v));
+ const v=vaccines[selectedVaccine]; $('#vaccineEvidence').innerHTML=`<h3>${v.name}</h3><p><b>${v.product}</b><br>${v.evidence}</p>`;
+ $('#mEfficacy').textContent=num(v.eff*100,1)+'%';$('#mSupply').textContent=v.supply;$('#mEconomics').textContent=v.economics;$('#mDecision').textContent=v.decision;
+ renderHTAVisuals();
+}
+function selectVaccine(k){selectedVaccine=k;cea.veCase=vaccines[k].eff;cea.course=vaccines[k].course;renderVaccineButtons();renderCEAControls();updateCEA()}
+
+const cea={n:100000,risk:.30,coverage:.70,veCase:.95,veHosp:.90,veDeath:.90,pHosp:.05,pDeath:.006,course:39,admin:80,outCost:.0005,hospCost:.020,qMild:.01,qHosp:.06,qDeath:10,dMild:.003,dHosp:.04,yll:12,prod:.001,wtp:.10};
+const ceaDefs=[
+ ['n','Когорта, человек',10000,1000000,10000,0,''],['risk','Риск инфекции без программы',.05,.80,.01,1,'%'],['coverage','Охват вакцинацией',.20,1,.01,1,'%'],
+ ['veCase','VE: симптоматический случай',.20,.99,.01,1,'%'],['veHosp','VE: госпитализация',.20,.99,.01,1,'%'],['veDeath','VE: смерть',.20,.99,.01,1,'%'],
+ ['pHosp','Госпитализация среди случаев',.005,.20,.005,1,'%'],['pDeath','Смерть среди случаев',.0005,.05,.0005,2,'%'],['course','Вакцина, $/курс',0,250,1,0,'$'],['admin','Введение и логистика, $/курс',0,250,1,0,'$'],
+ ['outCost','Амбулаторный случай, $',.0001,.005,.0001,3,'$k'],['hospCost','Госпитализация, $',.002,.100,.001,3,'$k'],['qMild','QALY-потеря: лёгкий случай',.001,.10,.001,3,''],['qHosp','QALY-потеря: госпитализация',.01,.50,.01,2,''],
+ ['qDeath','QALY-потеря: смерть',1,25,.5,1,''],['dMild','DALY: YLD лёгкого случая',.001,.05,.001,3,''],['dHosp','DALY: YLD госпитализации',.01,.30,.01,2,''],['yll','DALY: YLL на смерть',1,30,.5,1,''],
+ ['prod','Потери производительности / случай',.0001,.02,.0001,3,'$k'],['wtp','Порог λ, $ млн/QALY',.02,.20,.005,3,'$m']
+];
+function fmtControl(d,v){const [k,,min,max,step,dec,unit]=d;let x=v;if(unit==='%')x=v*100;if(unit==='$k')x=v*1000;if(unit==='$m')x=v;return `${unit==='$'?'$':''}${num(x,dec)}${unit==='%'?'%':''}`}
+function renderCEAControls(){
+ $('#ceaControls').innerHTML=ceaDefs.map(d=>`<div class="control"><label><span>${d[1]}</span><output id="o-${d[0]}">${fmtControl(d,cea[d[0]])}</output></label><input aria-label="${d[1]}" type="range" id="c-${d[0]}" min="${d[2]}" max="${d[3]}" step="${d[4]}" value="${cea[d[0]]}"></div>`).join('');
+ ceaDefs.forEach(d=>{$('#c-'+d[0]).oninput=e=>{cea[d[0]]=+e.target.value;$('#o-'+d[0]).textContent=fmtControl(d,cea[d[0]]);updateCEA()}})
+}
+function calcCEA(v=cea){
+ const n=v.n,cov=v.coverage;
+ const cases0=n*v.risk,cases1=cases0*(1-cov*v.veCase),h0=cases0*v.pHosp,h1=h0*(1-cov*v.veHosp),d0=cases0*v.pDeath,d1=d0*(1-cov*v.veDeath);
+ const mild0=Math.max(0,cases0-h0),mild1=Math.max(0,cases1-h1);
+ const med0=mild0*v.outCost+h0*v.hospCost,med1=mild1*v.outCost+h1*v.hospCost;
+ const program=n*cov*(v.course+v.admin)/1e6,deltaC=program+med1-med0;
+ const loss0=mild0*v.qMild+h0*v.qHosp+d0*v.qDeath,loss1=mild1*v.qMild+h1*v.qHosp+d1*v.qDeath,q=loss0-loss1;
+ const daly0=mild0*v.dMild+h0*v.dHosp+d0*v.yll,daly1=mild1*v.dMild+h1*v.dHosp+d1*v.yll,daly=daly0-daly1;
+ const icer=q>0?deltaC/q:NaN,inmb=v.wtp*q-deltaC,prod=(cases0-cases1)*v.prod;
+ const monet=v.wtp*q,benefits=(med0-med1)+prod+monet,bcr=program>0?benefits/program:NaN;
+ return{cases0,cases1,h0,h1,d0,d1,med0,med1,program,deltaC,loss0,loss1,q,daly0,daly1,daly,icer,inmb,prod,monet,bcr};
+}
+function renderCEPlane(r){
+ const svg=$('#cePlane');if(!svg)return;const W=760,H=360,p={l:74,r:28,t:28,b:52},pw=W-p.l-p.r,ph=H-p.t-p.b;
+ const xExtent=Math.max(200,Math.abs(r.q)*1.35),xMin=-xExtent*.35,xMax=xExtent,yThreshold=cea.wtp*xMax,yExtent=Math.max(10,Math.abs(r.deltaC)*1.35,Math.abs(yThreshold)*1.08),yMin=-yExtent*.45,yMax=yExtent;
+ const X=x=>p.l+(x-xMin)/(xMax-xMin)*pw,Y=y=>p.t+(yMax-y)/(yMax-yMin)*ph,x0=X(0),y0=Y(0);
+ let s=`<defs><filter id="glow"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+ for(let i=0;i<=5;i++){const x=p.l+pw*i/5,y=p.t+ph*i/5;s+=`<line x1="${x}" y1="${p.t}" x2="${x}" y2="${p.t+ph}" stroke="#294868" stroke-width="1"/><line x1="${p.l}" y1="${y}" x2="${p.l+pw}" y2="${y}" stroke="#294868" stroke-width="1"/>`}
+ s+=`<rect x="${x0}" y="${p.t}" width="${p.l+pw-x0}" height="${y0-p.t}" fill="#ffc857" opacity=".09"/><rect x="${x0}" y="${y0}" width="${p.l+pw-x0}" height="${p.t+ph-y0}" fill="#2ee59d" opacity=".12"/>`;
+ s+=`<line x1="${p.l}" y1="${y0}" x2="${p.l+pw}" y2="${y0}" stroke="#c2d6eb" stroke-width="1.8"/><line x1="${x0}" y1="${p.t}" x2="${x0}" y2="${p.t+ph}" stroke="#c2d6eb" stroke-width="1.8"/>`;
+ s+=`<line x1="${X(xMin)}" y1="${Y(cea.wtp*xMin)}" x2="${X(xMax)}" y2="${Y(cea.wtp*xMax)}" stroke="#c29eff" stroke-width="3.5" stroke-dasharray="9 6"/><text x="${X(xMax)-10}" y="${Y(cea.wtp*xMax)+22}" text-anchor="end" fill="#e1ceff" font-size="13.5" font-weight="800">порог λ</text>`;
+ const pointColor=r.inmb>=0?'#36f5a8':'#ff6b7d';
+ s+=`<line x1="${X(r.q)}" y1="${y0}" x2="${X(r.q)}" y2="${Y(r.deltaC)}" stroke="#7da3c9" stroke-width="1.5" stroke-dasharray="4 4"/><line x1="${x0}" y1="${Y(r.deltaC)}" x2="${X(r.q)}" y2="${Y(r.deltaC)}" stroke="#7da3c9" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+ s+=`<circle cx="${X(r.q)}" cy="${Y(r.deltaC)}" r="10.5" fill="${pointColor}" stroke="#ffffff" stroke-width="2.5" filter="url(#glow)"/>`;
+ const labelX=X(r.q)>p.l+pw*.65?X(r.q)-16:X(r.q)+16, anchor=X(r.q)>p.l+pw*.65?'end':'start';
+ s+=`<text x="${labelX}" y="${Y(r.deltaC)-16}" text-anchor="${anchor}" fill="#ffffff" font-size="13.5" font-weight="800">ΔQALY ${num(r.q,0)} · ΔC ${money(r.deltaC,'$')}</text>`;
+ s+=`<text x="${p.l+pw-8}" y="${p.t+22}" text-anchor="end" fill="#ffe08c" font-size="12.5" font-weight="700">дороже / эффективнее</text><text x="${p.l+pw-8}" y="${p.t+ph-12}" text-anchor="end" fill="#7ffad0" font-size="12.5" font-weight="700">дешевле / эффективнее</text><text x="${p.l+pw/2}" y="${H-12}" text-anchor="middle" fill="#d3e3f5" font-size="13" font-weight="700">ΔQALY →</text><text transform="translate(20 ${p.t+ph/2}) rotate(-90)" text-anchor="middle" fill="#d3e3f5" font-size="13" font-weight="700">Δ затраты, млн $ →</text>`;
+ svg.innerHTML=s;
+}
+function renderCEATornado(){
+ const svg=$('#ceaTornado');if(!svg)return;const base=calcCEA().inmb,drivers=[['Риск инфекции','risk'],['Охват','coverage'],['VE госпитализации','veHosp'],['VE смерти','veDeath'],['Цена курса','course'],['Стоимость госпитализации','hospCost'],['QALY при смерти','qDeath']].map(([label,key])=>{const lo={...cea,[key]:cea[key]*.8},hi={...cea,[key]:cea[key]*1.2};if(['risk','coverage','veHosp','veDeath'].includes(key)){lo[key]=Math.max(0,lo[key]);hi[key]=Math.min(.999,hi[key])}const a=calcCEA(lo).inmb,b=calcCEA(hi).inmb;return{label,lo:Math.min(a,b),hi:Math.max(a,b)}}).sort((a,b)=>(b.hi-b.lo)-(a.hi-a.lo));
+ const W=760,H=360,p={l:185,r:65,t:34,b:44},pw=W-p.l-p.r,row=39,min=Math.min(base,...drivers.map(d=>d.lo)),max=Math.max(base,...drivers.map(d=>d.hi)),pad=(max-min||1)*.13,xmin=min-pad,xmax=max+pad,X=x=>p.l+(x-xmin)/(xmax-xmin)*pw,xb=X(base);
+ let s=`<defs><linearGradient id="tgrad" x1="0" x2="1"><stop stop-color="#38a7ff"/><stop offset="1" stop-color="#34e89e"/></linearGradient></defs><line x1="${xb}" y1="${p.t-10}" x2="${xb}" y2="${p.t+drivers.length*row}" stroke="#ffc857" stroke-width="2.5"/><text x="${xb}" y="18" text-anchor="middle" fill="#ffe699" font-size="12.5" font-weight="800">base ${money(base,'$')}</text>`;
+ drivers.forEach((d,i)=>{const y=p.t+i*row+7,x1=X(d.lo),x2=X(d.hi);s+=`<text x="${p.l-10}" y="${y+15}" text-anchor="end" fill="#e5effa" font-size="13" font-weight="600">${d.label}</text><rect x="${x1}" y="${y}" width="${Math.max(3,x2-x1)}" height="23" rx="6" fill="url(#tgrad)"/><text x="${x1-7}" y="${y+16}" text-anchor="end" fill="#a8d1ff" font-size="11.5" font-weight="700">${num(d.lo,1)}</text><text x="${x2+7}" y="${y+16}" fill="#8df5c9" font-size="11.5" font-weight="700">${num(d.hi,1)}</text>`});
+ s+=`<text x="${p.l+pw/2}" y="${H-10}" text-anchor="middle" fill="#d3e3f5" font-size="13" font-weight="700">INMB, млн $</text>`;svg.innerHTML=s;
+}
+function updateCEA(){
+ const r=calcCEA(),cur='$';
+ $('#kCases').textContent=num(r.cases0-r.cases1);$('#kHosp').textContent=num(r.h0-r.h1);$('#kDeaths').textContent=num(r.d0-r.d1,1);$('#kQaly').textContent=num(r.q,1);$('#kDaly').textContent=`${num(r.daly,1)} DALY предотвращено`;
+ $('#kProgram').textContent=money(r.program,cur);$('#kSavings').textContent=money(r.med0-r.med1,cur);
+ $('#kIcer').textContent=r.deltaC<0?'Доминирует':(isFinite(r.icer)?`$${num(r.icer*1e6,0)}/QALY`:'—');$('#kInmb').textContent=money(r.inmb,cur);
+ $('#kIcer').className=r.deltaC<0||r.icer<=cea.wtp?'good':'bad';$('#kInmb').className=r.inmb>=0?'good':'bad';
+ const ok=r.inmb>=0;$('#ceaVerdict').className='verdict'+(ok?'':' badbox');$('#ceaVerdict').innerHTML=`<b>${r.deltaC<0?'ВАКЦИНАЦИЯ ДОМИНИРУЕТ':ok?'ЭКОНОМИЧЕСКИ ЭФФЕКТИВНА ПРИ ЗАДАННОМ λ':'НЕ ПРОХОДИТ ЗАДАННЫЙ ПОРОГ'}</b><br><span class="sub">ΔC = ${money(r.deltaC,cur)}, ΔQALY = ${num(r.q,1)}, INMB = ${money(r.inmb,cur)}. CBA: BCR = ${num(r.bcr,2)}; монетизированная общественная выгода включает предотвращённые медицинские расходы, производительность и QALY по выбранному λ.</span>`;
+ renderCEPlane(r);renderCEATornado();
+}
+
+const procurement={
+ pfizerUS:{name:'США · Pfizer',desc:'Покупка готового продукта; 100 млн доз за $1,95 млрд.',currency:'$',doses:100,contract:1.95,deploy:4.0,other:.3,usable:.95,savings:20,y1:.80},
+ azUS:{name:'США · AstraZeneca',desc:'$1,2 млрд за разработку, производство и план до 300 млн доз — не чистая цена дозы.',currency:'$',doses:300,contract:1.2,deploy:12,other:.5,usable:.85,savings:50,y1:.70},
+ uk:{name:'Великобритания · портфель',desc:'267 млн доз по подписанным контрактам; £2,9 млрд. Общий оценённый envelope — до £11,7 млрд.',currency:'£',doses:267,contract:2.9,deploy:2.2,other:6.6,usable:.80,savings:12,y1:.65},
+ eu:{name:'ЕС · портфель',desc:'До 4,6 млрд доз по 11 контрактам; ожидаемая стоимость €71 млрд к ноябрю 2021.',currency:'€',doses:4600,contract:71,deploy:20,other:0,usable:.78,savings:110,y1:.55}
+};
+let procKey='pfizerUS',bia={...procurement[procKey]};
+const biaDefs=[['doses','Законтрактовано, млн доз',10,5000,10,0,'m'],['contract','Стоимость контрактов, млрд',.1,100,.1,1,'bn'],['deploy','Введение и доставка, млрд',0,50,.1,1,'bn'],['other','Иные инвестиции, млрд',0,50,.1,1,'bn'],['usable','Доля реально полезных доз',.20,1,.01,0,'%'],['savings','Избежанные медрасходы, млрд',0,200,1,0,'bn'],['y1','Доля расходов в год 1',.10,.95,.01,0,'%']];
+function biaFmt(d,v){if(d[6]==='%')return num(v*100,0)+'%';return num(v,d[5])+(d[6]==='m'?' млн':d[6]==='bn'?' млрд':'')}
+function renderScenarios(){
+ $('#procurementScenarios').innerHTML=Object.entries(procurement).map(([k,s])=>`<button class="scenario tone-${k} ${k===procKey?'active':''}" data-p="${k}"><h3>${s.name}</h3><p>${s.desc}</p></button>`).join('');
+ $$('#procurementScenarios [data-p]').forEach(b=>b.onclick=()=>{procKey=b.dataset.p;bia={...procurement[procKey]};renderScenarios();renderBIAControls();updateBIA()})
+}
+function renderBIAControls(){
+ $('#biaControls').innerHTML=biaDefs.map(d=>`<div class="control"><label><span>${d[1]}</span><output id="bo-${d[0]}">${biaFmt(d,bia[d[0]])}</output></label><input aria-label="${d[1]}" type="range" id="b-${d[0]}" min="${d[2]}" max="${d[3]}" step="${d[4]}" value="${bia[d[0]]}"></div>`).join('');
+ biaDefs.forEach(d=>{$('#b-'+d[0]).oninput=e=>{bia[d[0]]=+e.target.value;$('#bo-'+d[0]).textContent=biaFmt(d,bia[d[0]]);updateBIA()}})
+}
+/* ФИКС ДЛЯ ДИАГРАММЫ 5: устранено наложение жёлтой подписи cum[i] на белую подпись столбца net[i] */
+function renderBIAAnnual(){
+ const svg=$('#biaAnnual');if(!svg)return;const gross=bia.contract+bia.deploy+bia.other,rem=1-bia.y1,costShares=[bia.y1,rem*.45,rem*.28,rem*.17,rem*.10],saveShares=[.15,.28,.25,.19,.13],net=costShares.map((s,i)=>gross*s-bia.savings*saveShares[i]);let run=0,cum=net.map(v=>run+=v);
+ const W=760,H=360,p={l:70,r:32,t:38,b:50},pw=W-p.l-p.r,ph=H-p.t-p.b,min=Math.min(0,...net,...cum),max=Math.max(0,...net,...cum),pad=(max-min||1)*.18,ymin=min-pad,ymax=max+pad,Y=y=>p.t+(ymax-y)/(ymax-ymin)*ph,y0=Y(0),group=pw/5;
+ let s='';for(let i=0;i<=5;i++){const y=p.t+ph*i/5;s+=`<line x1="${p.l}" y1="${y}" x2="${p.l+pw}" y2="${y}" stroke="#2a4766" stroke-width="1"/>`}
+ s+=`<line x1="${p.l}" y1="${y0}" x2="${p.l+pw}" y2="${y0}" stroke="#bdd3ea" stroke-width="1.8"/>`;
+ const barLabelYs=[];
+ net.forEach((v,i)=>{
+   const x=p.l+i*group+group*.24,w=group*.52,h=Math.abs(Y(v)-y0),color=v<=0?'#34e89e':'#ff6b7d';
+   const labelY=v>=0?Y(v)-8:Y(v)+18;
+   barLabelYs.push(labelY);
+   s+=`<rect x="${x}" y="${v>=0?Y(v):y0}" width="${w}" height="${Math.max(3,h)}" rx="6" fill="${color}" opacity=".92"/><text x="${x+w/2}" y="${labelY}" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">${bia.currency}${num(v,1)}</text><text x="${x+w/2}" y="${H-16}" text-anchor="middle" fill="#d3e3f5" font-size="12.5" font-weight="700">Год ${i+1}</text>`;
+ });
+ const pts=cum.map((v,i)=>`${p.l+i*group+group*.5},${Y(v)}`).join(' ');
+ s+=`<polyline points="${pts}" fill="none" stroke="#ffd25a" stroke-width="3.5"/>`;
+ cum.forEach((v,i)=>{
+   const x=p.l+i*group+group*.5,y=Y(v);
+   s+=`<circle cx="${x}" cy="${y}" r="5.5" fill="#ffd25a" stroke="#fff" stroke-width="1.8"/>`;
+   /* В 1-й год cum[0] === net[0], поэтому не дублируем цифру поверх белой подписи столбца */
+   if(i===0) return;
+   let cumLabelY=y-12;
+   if(Math.abs(cumLabelY - barLabelYs[i]) < 18){
+     cumLabelY = net[i] >= 0 ? Math.min(barLabelYs[i], y) - 18 : Math.max(barLabelYs[i], y) + 22;
+   }
+   cumLabelY = Math.max(p.t - 6, Math.min(p.t + ph - 6, cumLabelY));
+   s+=`<text x="${x}" y="${cumLabelY}" text-anchor="middle" fill="#ffe79e" font-size="11.5" font-weight="800">${num(v,1)}</text>`;
+ });
+ s+=`<text transform="translate(20 ${p.t+ph/2}) rotate(-90)" text-anchor="middle" fill="#d3e3f5" font-size="13" font-weight="700">чистый BIA, млрд ${bia.currency}</text><text x="${W-20}" y="22" text-anchor="end" fill="#ffd25a" font-size="12.5" font-weight="800">— накопленный BIA</text>`;
+ svg.innerHTML=s;
+}
+function renderBIATornado(){
+ const svg=$('#biaTornado');if(!svg)return;const peak=v=>(v.contract+v.deploy+v.other)*v.y1-v.savings*.15,base=peak(bia),defs=[['Контракт','contract'],['Введение и доставка','deploy'],['Иные инвестиции','other'],['Избежанные расходы','savings'],['Доля расходов в год 1','y1']];
+ const rows=defs.map(([label,key])=>{const a={...bia,[key]:bia[key]*.8},b={...bia,[key]:bia[key]*1.2};if(key==='y1')b[key]=Math.min(.99,b[key]);const x=peak(a),y=peak(b);return{label,lo:Math.min(x,y),hi:Math.max(x,y)}}).filter(d=>d.hi-d.lo>.001).sort((a,b)=>(b.hi-b.lo)-(a.hi-a.lo));
+ const W=760,H=360,p={l:195,r:65,t:36,b:44},pw=W-p.l-p.r,row=Math.min(52,(H-p.t-p.b)/rows.length),min=Math.min(base,...rows.map(d=>d.lo)),max=Math.max(base,...rows.map(d=>d.hi)),pad=(max-min||1)*.15,xmin=min-pad,xmax=max+pad,X=x=>p.l+(x-xmin)/(xmax-xmin)*pw,xb=X(base);
+ let s=`<defs><linearGradient id="bgrad" x1="0" x2="1"><stop stop-color="#a98bff"/><stop offset="1" stop-color="#ff6b7d"/></linearGradient></defs><line x1="${xb}" y1="${p.t-12}" x2="${xb}" y2="${p.t+rows.length*row}" stroke="#ffc857" stroke-width="2.5"/><text x="${xb}" y="20" text-anchor="middle" fill="#ffe699" font-size="12.5" font-weight="800">base ${bia.currency}${num(base,1)}</text>`;
+ rows.forEach((d,i)=>{const y=p.t+i*row+10,x1=X(d.lo),x2=X(d.hi);s+=`<text x="${p.l-12}" y="${y+16}" text-anchor="end" fill="#e5effa" font-size="13" font-weight="600">${d.label}</text><rect x="${x1}" y="${y}" width="${Math.max(3,x2-x1)}" height="24" rx="6" fill="url(#bgrad)"/><text x="${x1-7}" y="${y+17}" text-anchor="end" fill="#cabdff" font-size="11.5" font-weight="700">${num(d.lo,1)}</text><text x="${x2+7}" y="${y+17}" fill="#ffa8b4" font-size="11.5" font-weight="700">${num(d.hi,1)}</text>`});
+ s+=`<text x="${p.l+pw/2}" y="${H-10}" text-anchor="middle" fill="#d3e3f5" font-size="13" font-weight="700">Пиковый BIA, млрд ${bia.currency}</text>`;svg.innerHTML=s;
+}
+function updateBIA(){
+ const c=bia.currency,gross=bia.contract+bia.deploy+bia.other,usable=bia.doses*bia.usable,unit=bia.contract*1000/bia.doses,riskUnit=gross*1000/usable,net=gross-bia.savings,y1=gross*bia.y1,y23=gross-y1;
+ $('#bUnit').textContent=`${c}${num(unit,2)}`;$('#bGross').textContent=`${c}${num(gross,1)} млрд`;$('#bUsable').textContent=`${num(usable,0)} млн`;$('#bRiskUnit').textContent=`${c}${num(riskUnit,2)}`;$('#bNet').textContent=`${net<0?'−':''}${c}${num(Math.abs(net),1)} млрд`;$('#bBreak').textContent=`${c}${num(gross,1)} млрд`;
+ $('#bY1').textContent=`${c}${num(y1,1)} млрд`;$('#bY23').textContent=`${c}${num(y23,1)} млрд`;$('#bNet').className=net<=0?'good':'bad';
+ const parts=[bia.contract,bia.deploy,bia.other],sum=parts.reduce((a,b)=>a+b,0)||1;$('#budgetBar').innerHTML=`<div class="seg contract" style="width:${parts[0]/sum*100}%">контракт</div><div class="seg deploy" style="width:${parts[1]/sum*100}%">внедрение</div><div class="seg other" style="width:${parts[2]/sum*100}%">прочее</div>`;
+ $('#biaVerdict').className='verdict'+(net<=0?'':' badbox');$('#biaVerdict').innerHTML=`<b>${net<=0?'ОЦЕНЁННЫЕ ИЗБЕЖАННЫЕ РАСХОДЫ ПЕРЕКРЫВАЮТ ВАЛОВОЙ БЮДЖЕТ':'ТРЕБУЕТСЯ ДОПОЛНИТЕЛЬНЫЙ БЮДЖЕТ ИЛИ ПОЭТАПНОЕ ВНЕДРЕНИЕ'}</b><br><span class="sub">При полезности ${num(bia.usable*100,0)}% risk-adjusted стоимость возрастает с ${c}${num(unit,2)} до ${c}${num(riskUnit,2)} на полезную дозу. Это демонстрирует option value портфельной закупки и цену страхования от неуспеха отдельных кандидатов.</span>`;
+ $('#budgetTable').innerHTML=`<tr><td>Контракт</td><td>Продукт/портфель; состав договора зависит от сценария</td><td>${c}${num(bia.contract,1)} млрд</td></tr><tr><td>Внедрение</td><td>Введение, cold chain, персонал, площадки</td><td>${c}${num(bia.deploy,1)} млрд</td></tr><tr><td>Прочее</td><td>R&amp;D, производство, глобальные обязательства или резерв</td><td>${c}${num(bia.other,1)} млрд</td></tr><tr><td>Избежанные расходы</td><td>Редактируемый результат модели, не контрактная цифра</td><td>−${c}${num(bia.savings,1)} млрд</td></tr>`;
+ renderBIAAnnual();renderBIATornado();
+}
+
+/* ==================== ВКЛАДКА 4: ГЛОБАЛЬНЫЙ ROI (2020-2021) ==================== */
+const gCosts=[
+  {name:'APA (предзакупки)',short:'APA',val:42.7,color:'#ffc857'},
+  {name:'Корпоративные R&D',short:'Private',val:14.1,color:'#a98bff'},
+  {name:'Публичные / nonprofit',short:'Public',val:13.2,color:'#48a7ff'},
+  {name:'Доставка и логистика',short:'Delivery',val:8.94,color:'#42d392'},
+  {name:'Доп. производство',short:'Mfg',val:0.389,color:'#ff9b55'}
+];
+const gMethods={
+  ceaD:{title:'CEA · QALY, 3%',short:'CEA 3%',health:4.03,prod:0.564,care:0.222,total:4.82,roi:59.7,color:'#a98bff',note:'Opportunity-cost пороги по странам; будущие годы жизни дисконтированы на 3%.'},
+  ceaU:{title:'CEA · QALY, 0%',short:'CEA 0%',health:5.65,prod:0.564,care:0.222,total:6.43,roi:80.0,color:'#7cc5ff',note:'Та же эпидемиология, но без дисконтирования будущих лет жизни.'},
+  vsly:{title:'CBA · VSLY',short:'CBA VSLY',health:27.24,prod:0.564,care:0.222,total:28.03,roi:352.0,color:'#ffc857',note:'Анализ чувствительности по стоимости года статистической жизни (VSLY).'},
+  cba:{title:'CBA · VSL',short:'CBA VSL',health:63.5,prod:0.564,care:0.222,total:64.3,roi:809.0,color:'#42d392',note:'Снижение смертности монетизировано через country-specific VSL.'},
+  tangible:{title:'Без VSL (матер.)',short:'Без VSL',health:0,prod:0.564,care:0.222,total:0.786,roi:8.90,color:'#ff9b55',note:'Реконструкция: только экономия медрасходов ($222 млрд) + производительность ($564 млрд).'}
+};
+const gEquityMetrics={
+  qaly:{name:'QALY / GDPpc',desc:'дисконтированная стоимость QALY'},
+  vsl:{name:'VSL / GDPpc',desc:'стоимость статистических жизней'},
+  prod:{name:'Производ. / GDPpc',desc:'предотвращённые потери труда'},
+  care:{name:'Медрасходы / GDPpc',desc:'экономия на лечении'}
+};
+const gIncome={
+  hic:{name:'HIC',full:'Высокий доход',color:'#48a7ff',vsl:136,qaly:9.01,prod:1.20,care:0.474},
+  umic:{name:'UMIC',full:'Выше среднего',color:'#a98bff',vsl:112,qaly:5.92,prod:0.980,care:0.384},
+  lmic:{name:'LMIC',full:'Ниже среднего',color:'#ffc857',vsl:110,qaly:3.54,prod:1.14,care:0.415},
+  lic:{name:'LIC',full:'Низкий доход',color:'#42d392',vsl:119,qaly:2.39,prod:1.57,care:1.41}
+};
+const gState={cov:100,timing:0,indirect:1.0,equityShift:0,method:'cba',eqMetric:'qaly'};
+const gDefs=[
+  ['cov','Охват к фактическому',60,130,1,0,'%'],
+  ['timing','Старт раньше, мес.',0,6,1,0,' мес.'],
+  ['indirect','Косвенный эффект передачи',0.75,1.25,0.01,2,'×'],
+  ['equityShift','Перераспределение в дефицит',0,100,5,0,'%']
+];
+function gFactor(){
+  return Math.min(1.65,(gState.cov/100)*(1+gState.timing*0.035)*gState.indirect*(1+gState.equityShift*0.001));
+}
+function renderGlobalCosts(){
+  const total=gCosts.reduce((s,c)=>s+c.val,0);
+  $('#globalCostBar').innerHTML=gCosts.map(c=>`<div class="seg" style="width:${Math.max(1.2,c.val/total*100)}%;background:${c.color};color:#07111f" title="${c.name}: $${num(c.val,c.val<1?3:1)} млрд">${c.val>5?c.short:''}</div>`).join('');
+  $('#globalCostLegend').innerHTML=gCosts.map(c=>`<div class="legend-item"><b style="color:${c.color}">$${num(c.val,c.val<1?3:1)} млрд</b><small>${c.name}</small></div>`).join('');
+}
+function renderGlobalControls(){
+  $('#globalControls').innerHTML=gDefs.map(d=>`<div class="control"><label><span>${d[1]}</span><output id="go-${d[0]}">${num(gState[d[0]],d[5])}${d[6]}</output></label><input type="range" id="g-${d[0]}" min="${d[2]}" max="${d[3]}" step="${d[4]}" value="${gState[d[0]]}"></div>`).join('');
+  gDefs.forEach(d=>{$('#g-'+d[0]).oninput=e=>{gState[d[0]]=+e.target.value;$('#go-'+d[0]).textContent=num(gState[d[0]],d[5])+d[6];updateGlobal()}});
+}
+function renderGlobalMethods(){
+  $('#globalMethodBtns').innerHTML=Object.entries(gMethods).map(([k,m])=>`<button class="method-btn ${gState.method===k?'active':''}" data-gm="${k}" style="${gState.method===k?'border-color:'+m.color:''}"><b>${m.title}</b><strong style="color:${m.color}">${num(m.roi,m.roi<10?2:1)}</strong><small>net ROI</small></button>`).join('');
+  $$('[data-gm]').forEach(b=>b.onclick=()=>{gState.method=b.dataset.gm;renderGlobalMethods();renderGlobalRoiChart();renderGlobalSankey(gFactor())});
+  const m=gMethods[gState.method];
+  $('#globalMethodDetail').innerHTML=`<b>${m.title}:</b> ${m.note}<br>Выгода B = $${num(m.total,m.total<1?3:2)} трлн (Здоровье $${num(m.health,2)} + Труд $${num(m.prod,3)} + Медрасходы $${num(m.care,3)}) · Затраты C = $79,4 млрд · ROI = (${num(m.total*1000,0)} − 79,4) / 79,4 = <b>${num((m.total*1000-79.4)/79.4,2)}</b>`;
+}
+function renderGlobalRoiChart(){
+  const svg=$('#globalRoiChart');if(!svg)return;
+  const W=760,H=320,p={l:105,r:75,t:36,b:44},pw=W-p.l-p.r,ph=H-p.t-p.b;
+  const vals=Object.entries(gMethods);
+  const maxLog=Math.log10(1200);
+  const X=v=>p.l+Math.log10(Math.max(1,v))/maxLog*pw;
+  let s=`<text x="${p.l}" y="22" fill="#9fb8d4" font-size="11.5" font-weight="600">Логарифмическая шкала net ROI = (B − C) / C</text>`;
+  [1,10,100,1000].forEach(v=>{
+    const x=X(v);
+    s+=`<line x1="${x}" y1="${p.t}" x2="${x}" y2="${p.t+ph}" stroke="#274361" stroke-dasharray="3 5"/>`;
+    s+=`<text x="${x}" y="${p.t+ph+20}" text-anchor="middle" fill="#8ea6c1" font-size="11">${v}</text>`;
+  });
+  const barH=34,gap=14;
+  vals.forEach(([k,m],i)=>{
+    const y=p.t+10+i*(barH+gap);
+    const w=Math.max(4,X(m.roi)-p.l);
+    const active=k===gState.method;
+    s+=`<text x="${p.l-12}" y="${y+22}" text-anchor="end" fill="${active?'#ffffff':'#aebfd4'}" font-size="12" font-weight="${active?800:600}">${m.short}</text>`;
+    s+=`<rect x="${p.l}" y="${y}" width="${w}" height="${barH}" rx="7" fill="${m.color}" opacity="${active?1:0.55}" ${active?'stroke="#fff" stroke-width="1.5"':''}/>`;
+    s+=`<text x="${p.l+w+10}" y="${y+22}" text-anchor="start" fill="${active?'#ffffff':'#dce9f7'}" font-size="12.5" font-weight="800">${num(m.roi,m.roi<10?2:1)}</text>`;
+  });
+  s+=`<line x1="${p.l}" y1="${p.t}" x2="${p.l}" y2="${p.t+ph}" stroke="#ff6b7d" stroke-width="2"/>`;
+  s+=`<text x="${p.l+pw/2}" y="${H-8}" text-anchor="middle" fill="#d3e3f5" font-size="12" font-weight="700">Возврат на $1 инвестиций (раз, лог. шкала)</text>`;
+  svg.innerHTML=s;
+}
+/* ФИКС ДЛЯ ДИАГРАММЫ 8: при базовых настройках (timing=0) обе кривые имеют delay=0 и совпадают */
+function renderGlobalCounterChart(f){
+  const svg=$('#globalCounterChart');if(!svg)return;
+  const W=760,H=330,p={l:70,r:82,t:32,b:48},pw=W-p.l-p.r,ph=H-p.t-p.b;
+  const endVal=1.50*f;
+  const yMax=Math.max(2.0,Math.ceil((Math.max(1.50,endVal)*1.18)*2)/2);
+  const X=m=>p.l+(m/12)*pw;
+  const Y=v=>p.t+ph-(v/yMax)*ph;
+  let s='';
+  for(let i=0;i<=5;i++){
+    const val=(yMax/5)*i,y=Y(val);
+    s+=`<line x1="${p.l}" y1="${y}" x2="${p.l+pw}" y2="${y}" stroke="#274361" stroke-dasharray="3 5"/>`;
+    s+=`<text x="${p.l-10}" y="${y+4}" text-anchor="end" fill="#8ea6c1" font-size="11">${num(val,1)}</text>`;
+  }
+  [0,3,6,9,12].forEach(m=>{
+    s+=`<text x="${X(m)}" y="${p.t+ph+20}" text-anchor="middle" fill="#8ea6c1" font-size="11">${m} мес.</text>`;
+  });
+  const makePath=(factor,leadMonths)=>{
+    let d='';
+    for(let m=0;m<=12;m++){
+      const effM = Math.min(12, m + leadMonths * (1 - m/12) * 0.35);
+      const raw=(1-Math.exp(-0.25*effM))/(1-Math.exp(-3));
+      const v=1.50*factor*Math.max(0,raw);
+      d+=(m?'L':'M')+`${X(m).toFixed(1)},${Y(v).toFixed(1)}`;
+    }
+    return d;
+  };
+  s+=`<line x1="${p.l}" y1="${p.t+ph}" x2="${p.l+pw}" y2="${p.t+ph}" stroke="#b8cee6" stroke-width="1.5"/>`;
+  s+=`<line x1="${p.l}" y1="${p.t}" x2="${p.l}" y2="${p.t+ph}" stroke="#b8cee6" stroke-width="1.5"/>`;
+  s+=`<path d="${makePath(1,0)}" fill="none" stroke="#6e88a6" stroke-width="3"/>`;
+  s+=`<path d="${makePath(f,gState.timing)}" fill="none" stroke="#ffc857" stroke-width="3.8" stroke-dasharray="${Math.abs(f-1)<0.001 && gState.timing===0 ? '7 5' : 'none'}"/>`;
+  s+=`<circle cx="${X(12)}" cy="${Y(1.50)}" r="4.5" fill="#6e88a6" stroke="#fff" stroke-width="1.2"/>`;
+  s+=`<text x="${X(12)+8}" y="${Y(1.50)+4}" fill="#9fb8d4" font-size="11.5" font-weight="700">1,50 млрд</text>`;
+  s+=`<circle cx="${X(12)}" cy="${Y(endVal)}" r="5.5" fill="#ffc857" stroke="#fff" stroke-width="1.6"/>`;
+  const dyLabel=Math.abs(Y(endVal)-Y(1.50))<18?(endVal>=1.50?-10:16):4;
+  s+=`<text x="${X(12)+8}" y="${Y(endVal)+dyLabel}" fill="#ffe29a" font-size="12" font-weight="800">${num(endVal,2)} млрд</text>`;
+  s+=`<text transform="translate(20 ${p.t+ph/2}) rotate(-90)" text-anchor="middle" fill="#d3e3f5" font-size="12" font-weight="700">предотвращённые инфекции, млрд</text>`;
+  s+=`<text x="${p.l+pw/2}" y="${H-8}" text-anchor="middle" fill="#d3e3f5" font-size="12" font-weight="700">месяцы с начала программы (8.12.2020 — 8.12.2021)</text>`;
+  svg.innerHTML=s;
+}
+/* ДИАГРАММА 9: SVG-диаграмма Санки (Sankey) с динамическим масштабированием потоков при сдвиге слайдеров */
+function renderGlobalSankey(f){
+  const svg=$('#globalSankeyChart');if(!svg)return;
+  const m=gMethods[gState.method];
+  const W=760,H=460;
+  const xL=148, xM=365, xR=570, nodeW=18;
+  const topY=52, maxUsableH=310;
+  const totalCost=79.4;
+
+  // Коэффициент масштабирования относительно максимального стресс-фактора (1.65x)
+  const scaleF = Math.max(0.35, Math.min(1.0, f / 1.65));
+
+  // Левые узлы: фактические затраты ($79,4 млрд) — остаются фиксированными
+  const leftUsableH = 260;
+  let cy = topY + (maxUsableH - leftUsableH) / 2;
+  const leftNodes=gCosts.map(c=>{
+    const h=Math.max(12,(c.val/totalCost)*(leftUsableH-32));
+    const node={...c,y:cy,h};
+    cy+=h+8;
+    return node;
+  });
+
+  // Центральный хаб QALY масштабируется пропорционально фактору f
+  const midH = Math.max(96, 250 * scaleF);
+  const midY = topY + (maxUsableH - midH) / 2;
+
+  // Правые узлы: выгоды (реально расширяются и сужаются при движении слайдеров!)
+  const hVal=m.health*f, pVal=m.prod*f, cVal=m.care*f;
+  const totBen=Math.max(0.001, hVal+pVal+cVal);
+  const rightRaw=[
+    {name: gState.method==='tangible'?'VSL/QALY (исключён)':(gState.method.startsWith('cea')?'QALY (здоровье)':'VSL/VSLY (жизни)'), val:hVal, color:m.color},
+    {name:'Производительность', val:pVal, color:'#42d7d1'},
+    {name:'Экономия медрасходов', val:cVal, color:'#48a7ff'}
+  ].filter(d=>d.val>0.001);
+
+  const rightTotalH = Math.max(110, (maxUsableH - 28) * scaleF);
+  let ry = topY + (maxUsableH - rightTotalH) / 2;
+  const rightNodes=rightRaw.map(d=>{
+    const share=d.val/totBen;
+    const h=Math.max(20, share*(rightTotalH - (rightRaw.length-1)*12));
+    const node={...d,y:ry,h};
+    ry+=h+12;
+    return node;
+  });
+
+  const bezier=(x1,y1,h1,x2,y2,h2,color,op=0.34)=>{
+    const cx1=x1+(x2-x1)*0.48, cx2=x2-(x2-x1)*0.48;
+    return `<path d="M${x1},${y1} C${cx1},${y1} ${cx2},${y2} ${x2},${y2} L${x2},${y2+h2} C${cx2},${y2+h2} ${cx1},${y1+h1} ${x1},${y1+h1} Z" fill="${color}" opacity="${op}"/>`;
+  };
+
+  let s=`<text x="${xL}" y="24" text-anchor="end" fill="#9fb8d4" font-size="11" font-weight="700">ЗАТРАТЫ ($79,4 млрд)</text>`;
+  s+=`<text x="${xM+nodeW/2}" y="24" text-anchor="middle" fill="#9fb8d4" font-size="11" font-weight="700">ЗДОРОВЬЕ И QALY (${num(f,2)}×)</text>`;
+  s+=`<text x="${xR+nodeW}" y="24" text-anchor="start" fill="#9fb8d4" font-size="11" font-weight="700">ВЫГОДЫ (${m.short})</text>`;
+
+  // Потоки слева -> центр
+  let myAcc=midY;
+  leftNodes.forEach(n=>{
+    const mh=(n.val/totalCost)*midH;
+    s+=bezier(xL+nodeW, n.y, n.h, xM, myAcc, mh, n.color, 0.34);
+    myAcc+=mh;
+  });
+
+  // Потоки центр -> справа
+  let mRightAcc=midY;
+  rightNodes.forEach(n=>{
+    const mh=(n.val/totBen)*midH;
+    s+=bezier(xM+nodeW, mRightAcc, mh, xR, n.y, n.h, n.color, 0.40);
+    mRightAcc+=mh;
+  });
+
+  // Узлы слева
+  leftNodes.forEach(n=>{
+    s+=`<rect x="${xL}" y="${n.y}" width="${nodeW}" height="${n.h}" rx="4" fill="${n.color}"/>`;
+    s+=`<text x="${xL-8}" y="${n.y+n.h/2+4}" text-anchor="end" fill="#e5effa" font-size="11" font-weight="700">${n.short} · $${num(n.val,n.val<1?2:1)} млрд</text>`;
+  });
+
+  // Центральный узел (Хаб QALY / Инфекции / Госпитализации)
+  s+=`<rect x="${xM}" y="${midY}" width="${nodeW}" height="${midH}" rx="6" fill="#42d7d1"/>`;
+  s+=`<rect x="${xM-42}" y="${midY+midH/2-38}" width="${nodeW+84}" height="76" rx="10" fill="#091625" stroke="#42d7d1" stroke-width="1.6"/>`;
+  s+=`<text x="${xM+nodeW/2}" y="${midY+midH/2-16}" text-anchor="middle" fill="#ffe29a" font-size="12" font-weight="800">${num(262*f,0)} млн QALY</text>`;
+  s+=`<text x="${xM+nodeW/2}" y="${midY+midH/2+4}" text-anchor="middle" fill="#dce9f7" font-size="10.5">${num(1.50*f,2)} млрд инфекций</text>`;
+  s+=`<text x="${xM+nodeW/2}" y="${midY+midH/2+20}" text-anchor="middle" fill="#9fb8d4" font-size="10">${num(51.5*f,1)} млн госп.</text>`;
+
+  // Узлы справа
+  rightNodes.forEach(n=>{
+    s+=`<rect x="${xR}" y="${n.y}" width="${nodeW}" height="${n.h}" rx="4" fill="${n.color}"/>`;
+    s+=`<text x="${xR+nodeW+8}" y="${n.y+n.h/2-2}" text-anchor="start" fill="#ffffff" font-size="11.5" font-weight="800">${n.name}</text>`;
+    s+=`<text x="${xR+nodeW+8}" y="${n.y+n.h/2+13}" text-anchor="start" fill="${n.color}" font-size="11" font-weight="700">$${num(n.val,n.val<1?3:2)} трлн</text>`;
+  });
+
+  // Нижняя разделительная линия и чистая строка итога ROI
+  const totalB=(hVal+pVal+cVal);
+  const netRoi=(totalB*1000-totalCost)/totalCost;
+  s+=`<line x1="28" y1="${H-44}" x2="${W-28}" y2="${H-44}" stroke="#263f59" stroke-width="1"/>`;
+  s+=`<text x="${W/2}" y="${H-18}" text-anchor="middle" fill="#ffe29a" font-size="12" font-weight="800">Итоговая выгода B = $${num(totalB,totalB<1?3:2)} трлн · Инвестиции C = $79,4 млрд · Net ROI = ${num(netRoi,netRoi<10?2:1)}× на $1</text>`;
+
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.innerHTML=s;
+}
+
+function renderGlobalEquity(){
+  $('#equityMetricBtns').innerHTML=Object.entries(gEquityMetrics).map(([k,m])=>`<button class="chip ${gState.eqMetric===k?'active':''}" data-eq="${k}">${m.name}</button>`).join('');
+  $$('[data-eq]').forEach(b=>b.onclick=()=>{gState.eqMetric=b.dataset.eq;renderGlobalEquity()});
+  const metric=gState.eqMetric,vals=Object.values(gIncome).map(g=>g[metric]),max=Math.max(...vals);
+  $('#globalIncomeCards').innerHTML=Object.values(gIncome).map(g=>`<div class="income-card"><h4>${g.name}<span>${g.full}</span></h4><strong style="color:${g.color}">${num(g[metric],g[metric]<10?2:0)}%</strong><div class="sub">${gEquityMetrics[metric].desc}</div><div class="barline"><i style="width:${g[metric]/max*100}%;background:${g.color}"></i></div></div>`).join('');
+}
+function updateGlobal(){
+  const f=gFactor();
+  $('#gFactor').textContent=`${num(f,2)}×`;
+  $('#gInf').textContent=`${num(1.50*f,2)} млрд`;
+  $('#gHosp').textContent=`${num(51.5*f,1)} млн`;
+  $('#gQaly').textContent=`${num(262*f,0)} млн`;
+  renderGlobalCounterChart(f);
+  renderGlobalSankey(f);
+}
+
+$$('.tab').forEach(b=>b.onclick=()=>{$$('.tab').forEach(x=>x.classList.toggle('active',x===b));$$('.view').forEach(v=>v.classList.toggle('active',v.id===b.dataset.tab))});
+$$('[data-mode]').forEach(b=>b.onclick=()=>{$$('[data-mode]').forEach(x=>x.classList.toggle('active',x===b));routeMode=b.dataset.mode;routeStep=0;renderRoute()});
+
+renderRoute();renderVaccineButtons();renderCEAControls();updateCEA();renderScenarios();renderBIAControls();updateBIA();
+renderGlobalCosts();renderGlobalControls();renderGlobalMethods();renderGlobalRoiChart();renderGlobalEquity();updateGlobal();
+</script>
+</body>
+</html>

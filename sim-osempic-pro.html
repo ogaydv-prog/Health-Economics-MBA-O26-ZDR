@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Экономика Оземпика (GLP-1) | AlmaU MBA Analytics</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-app: #f1f5f9;
+            --bg-surface: #ffffff;
+            --bg-subtle: #f8fafc;
+            --bg-accent-soft: #eef2ff;
+            --border-color: #e2e8f0;
+            --border-strong: #cbd5e1;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --accent: #4f46e5;
+            --accent-hover: #4338ca;
+            --accent-text: #4338ca;
+            --chart-grid: rgba(148, 163, 184, 0.22);
+            --chart-tick: #64748b;
+            --sankey-bg: #f8fafc;
+            --sankey-text: #0f172a;
+            --sankey-sub: #475569;
+            --sankey-pill: rgba(255, 255, 255, 0.92);
+            --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+        }
+
+        html[data-theme="dark"] {
+            --bg-app: #090d16;
+            --bg-surface: #111827;
+            --bg-subtle: #182234;
+            --bg-accent-soft: rgba(99, 102, 241, 0.16);
+            --border-color: #1f2937;
+            --border-strong: #334155;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --accent: #6366f1;
+            --accent-hover: #818cf8;
+            --accent-text: #a5b4fc;
+            --chart-grid: rgba(148, 163, 184, 0.12);
+            --chart-tick: #94a3b8;
+            --sankey-bg: #0b1120;
+            --sankey-text: #f8fafc;
+            --sankey-sub: #94a3b8;
+            --sankey-pill: rgba(15, 23, 42, 0.92);
+            --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.35);
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-app);
+            color: var(--text-primary);
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+
+        .surface-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-card);
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+        .subtle-box {
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+        .text-main { color: var(--text-primary); }
+        .text-sub { color: var(--text-secondary); }
+        .text-mut { color: var(--text-muted); }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 280px;
+        }
+        @media (max-width: 768px) {
+            .chart-container { height: 220px !important; }
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 4px; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .nav-item {
+            color: var(--text-secondary);
+            border-left: 3px solid transparent;
+            transition: all 0.15s ease;
+        }
+        .nav-item:hover {
+            background-color: var(--bg-subtle);
+            color: var(--text-primary);
+        }
+        .nav-item.active {
+            background-color: var(--bg-accent-soft);
+            color: var(--accent-text);
+            border-left-color: var(--accent);
+            font-weight: 700;
+        }
+
+        .mobile-tab {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+        }
+        .mobile-tab.active {
+            background-color: var(--accent);
+            border-color: var(--accent);
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .view-section {
+            display: none;
+            animation: fadeIn 0.22s ease-out;
+        }
+        .view-section.active { display: block; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .formula-box {
+            background-color: var(--bg-subtle);
+            border-left: 3px solid var(--accent);
+            color: var(--text-primary);
+            padding: 0.65rem 0.9rem;
+            border-radius: 0 0.5rem 0.5rem 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82rem;
+        }
+
+        .sankey-ribbon { transition: opacity 0.16s ease; cursor: pointer; }
+        .sankey-ribbon:hover { opacity: 0.92; }
+        .sankey-node-rect { transition: filter 0.16s ease; cursor: pointer; }
+        .sankey-node-rect:hover { filter: brightness(1.12); }
+
+        #sankeyTooltip {
+            pointer-events: none;
+            backdrop-filter: blur(12px);
+            background: rgba(15, 23, 42, 0.96);
+            border: 1px solid #334155;
+            box-shadow: 0 16px 32px rgba(0, 0, 0, 0.4);
+        }
+    </style>
+</head>
+<body class="flex flex-col md:flex-row h-screen overflow-hidden antialiased">
+
+    <!-- Desktop Sidebar -->
+    <aside class="w-72 surface-card border-r flex-col hidden md:flex z-10 shrink-0 justify-between">
+        <div>
+            <div class="p-5 border-b" style="border-color: var(--border-color);">
+                <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-wider mb-2" style="background: var(--bg-accent-soft); color: var(--accent-text);" id="sidebar-badge">
+                    AlmaU MBA • Case Analytics
+                </div>
+                <h1 class="text-base font-black text-main leading-tight" id="sidebar-title">💉 Экономика Оземпика</h1>
+                <p class="text-[11px] text-mut mt-1 font-medium" id="sidebar-subtitle">Макроэкономика, налоги и GLP-1</p>
+            </div>
+
+            <!-- Theme & Language Control Pill -->
+            <div class="px-4 py-2.5 border-b flex items-center justify-between gap-2" style="border-color: var(--border-color); background: var(--bg-subtle);">
+                <button onclick="toggleTheme()" class="flex-1 py-1.5 px-2.5 rounded-lg text-xs font-bold surface-card hover:opacity-90 transition flex items-center justify-center gap-1.5 cursor-pointer" id="theme-btn">
+                    <span id="theme-icon">🌙</span> <span id="theme-label">Тёмная</span>
+                </button>
+                <button onclick="toggleLanguage()" class="py-1.5 px-3 rounded-lg text-xs font-extrabold text-white transition flex items-center justify-center gap-1 cursor-pointer" style="background: var(--accent);">
+                    🌐 <span id="lang-btn-text">EN</span>
+                </button>
+            </div>
+
+            <nav class="py-2">
+                <ul class="space-y-0.5">
+                    <li><button class="nav-item active w-full text-left px-5 py-3 text-xs flex items-center gap-2.5 cursor-pointer" data-target="view-denmark" id="nav-denmark">🇩🇰 Макроэффект Дании (GDP & DKK)</button></li>
+                    <li><button class="nav-item w-full text-left px-5 py-3 text-xs flex items-center gap-2.5 cursor-pointer" data-target="view-sankey-novo" id="nav-sankey-novo">🌊 Sankey: Потоки Novo → ВВП</button></li>
+                    <li><button class="nav-item w-full text-left px-5 py-3 text-xs flex items-center gap-2.5 cursor-pointer" data-target="view-sankey-tax" id="nav-sankey-tax">🏛️ Sankey: Налоги Дании в ВВП</button></li>
+                    <li><button class="nav-item w-full text-left px-5 py-3 text-xs flex items-center gap-2.5 cursor-pointer" data-target="view-pricing" id="nav-pricing">💊 Цены и поставки (США vs ЕС)</button></li>
+                    <li><button class="nav-item w-full text-left px-5 py-3 text-xs flex items-center gap-2.5 cursor-pointer" data-target="view-spillovers" id="nav-spillovers">🧥 Вторичные рынки (Кейс RTVI)</button></li>
+                    <li><button class="nav-item w-full text-left px-5 py-3 text-xs flex items-center gap-2.5 cursor-pointer" data-target="view-hta" id="nav-hta">🏥 Оценка технологий (CEA / QALY)</button></li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="p-4 border-t text-center text-[10px] text-mut font-semibold leading-relaxed" style="border-color: var(--border-color);">
+            Graduate School of Business • AlmaU 2026<br>
+            <span style="color: var(--accent-text);">Health & Managerial Economics</span>
+        </div>
+    </aside>
+
+    <!-- Mobile Header & Tabs -->
+    <div class="md:hidden surface-card border-b sticky top-0 z-20">
+        <div class="p-3 flex justify-between items-center border-b" style="border-color: var(--border-color);">
+            <div>
+                <h1 class="text-xs font-black text-main uppercase tracking-wide" id="mob-title">💉 Экономика Оземпика</h1>
+                <p class="text-[10px] text-mut font-medium" id="mob-subtitle">AlmaU MBA • GLP-1 Analytics</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+                <button onclick="toggleTheme()" class="text-xs px-2.5 py-1 rounded-md font-bold subtle-box" id="mob-theme-btn">🌙</button>
+                <button onclick="toggleLanguage()" class="text-xs text-white px-2.5 py-1 rounded-md font-bold" style="background: var(--accent);">🌐 <span id="mob-lang-btn">EN</span></button>
+            </div>
+        </div>
+        <div class="flex overflow-x-auto p-2 gap-1.5 no-scrollbar" style="background: var(--bg-subtle);">
+            <button class="mobile-tab active text-xs whitespace-nowrap px-3 py-1.5 rounded-lg" data-target="view-denmark" id="mob-tab-denmark">🇩🇰 Дания и DKK</button>
+            <button class="mobile-tab text-xs whitespace-nowrap px-3 py-1.5 rounded-lg" data-target="view-sankey-novo" id="mob-tab-novo">🌊 Sankey Novo</button>
+            <button class="mobile-tab text-xs whitespace-nowrap px-3 py-1.5 rounded-lg" data-target="view-sankey-tax" id="mob-tab-tax">🏛️ Налоги / ВВП</button>
+            <button class="mobile-tab text-xs whitespace-nowrap px-3 py-1.5 rounded-lg" data-target="view-pricing" id="mob-tab-pricing">💊 Цены</button>
+            <button class="mobile-tab text-xs whitespace-nowrap px-3 py-1.5 rounded-lg" data-target="view-spillovers" id="mob-tab-spillovers">🧥 Кейс RTVI</button>
+            <button class="mobile-tab text-xs whitespace-nowrap px-3 py-1.5 rounded-lg" data-target="view-hta" id="mob-tab-hta">🏥 HTA / QALY</button>
+        </div>
+    </div>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 h-full overflow-y-auto relative flex flex-col justify-between">
+        
+        <!-- Desktop Top Bar -->
+        <div class="hidden md:flex items-center justify-between px-8 py-3 surface-card border-b sticky top-0 z-10">
+            <div class="flex items-center gap-2 text-xs text-mut font-semibold">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span id="topbar-status">Кейс-стади: Novo Nordisk, налоги Дании, глобальный рынок GLP-1 и эффект похудения</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <span class="text-[11px] font-semibold text-mut" id="topbar-ref">Novo Nordisk AR • Statistics Denmark • Danmarks Nationalbank • KFF • RTVI</span>
+            </div>
+        </div>
+
+        <div class="p-4 md:p-8 max-w-6xl mx-auto w-full">
+
+            <!-- ================= VIEW 1: DENMARK MACROECONOMICS ================= -->
+            <section id="view-denmark" class="view-section active">
+                <header class="mb-6">
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold mb-2" style="background: var(--bg-accent-soft); color: var(--accent-text);" id="dk-badge">
+                        Макроэкономика малой открытой экономики
+                    </div>
+                    <h2 class="text-xl md:text-3xl font-black text-main mb-2" id="dk-h2">Эффект Novo Nordisk для экономики Дании</h2>
+                    <p class="text-sub leading-relaxed text-sm md:text-base" id="dk-p">
+                        Как одна фармацевтическая компания (выручка DKK 309,1 млрд / $48,7 млрд, продажи Ozempic DKK 127,1 млрд) трансформировала ВВП, профицит счёта текущих операций и монетарную политику целой страны.
+                    </p>
+                </header>
+
+                <!-- 4 KPI Cards -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+                    <div class="surface-card p-4 rounded-xl">
+                        <div class="text-[10px] font-bold text-mut uppercase tracking-wider" id="kpi1-lbl">Выручка Novo Nordisk</div>
+                        <div class="text-xl md:text-2xl font-black mono mt-1" style="color: var(--accent-text);">DKK 309.1B</div>
+                        <div class="text-[11px] text-emerald-500 font-semibold mt-0.5" id="kpi1-sub">~$48.7B • Ozempic: 127.1B</div>
+                    </div>
+                    <div class="surface-card p-4 rounded-xl">
+                        <div class="text-[10px] font-bold text-mut uppercase tracking-wider" id="kpi2-lbl">Счёт текущих операций</div>
+                        <div class="text-xl md:text-2xl font-black mono text-teal-500 mt-1">12.3% ВВП</div>
+                        <div class="text-[11px] text-mut font-semibold mt-0.5" id="kpi2-sub">Исторический максимум (~$58B)</div>
+                    </div>
+                    <div class="surface-card p-4 rounded-xl">
+                        <div class="text-[10px] font-bold text-mut uppercase tracking-wider" id="kpi3-lbl">Налог Novo в Дании</div>
+                        <div class="text-xl md:text-2xl font-black mono text-amber-500 mt-1">DKK 24.15B</div>
+                        <div class="text-[11px] text-mut font-semibold mt-0.5" id="kpi3-sub">~20.3% всего КПН Дании</div>
+                    </div>
+                    <div class="surface-card p-4 rounded-xl">
+                        <div class="text-[10px] font-bold text-mut uppercase tracking-wider" id="kpi4-lbl">Паритет EUR / DKK</div>
+                        <div class="text-xl md:text-2xl font-black mono text-rose-500 mt-1">7.46038</div>
+                        <div class="text-[11px] text-mut font-semibold mt-0.5" id="kpi4-sub">Спред ставки к ЕЦБ: -40 б.п.</div>
+                    </div>
+                </div>
+
+                <!-- Command Center: 1/3 Controls + 2/3 Chart -->
+                <div class="surface-card rounded-xl p-4 md:p-6 mb-6">
+                    <div class="mb-4 pb-3 border-b" style="border-color: var(--border-color);">
+                        <h3 class="font-extrabold text-main text-base md:text-lg" id="dk-sim-title">Симулятор «Фармацевтического шока» для Дании</h3>
+                        <p class="text-xs text-mut" id="dk-sim-sub">Смоделируйте изменение мировых продаж GLP-1 и конкурентного давления (Eli Lilly) на макропоказатели Дании</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
+                        <div class="space-y-3.5">
+                            <div class="subtle-box p-3.5 rounded-xl">
+                                <div class="flex justify-between text-xs font-bold text-main mb-1">
+                                    <span id="lbl-dk-export">Объём экспорта GLP-1 ($ млрд):</span>
+                                    <span id="val-dk-export" class="mono font-black" style="color: var(--accent-text);">37.0</span>
+                                </div>
+                                <input type="range" id="slider-dk-export" min="15" max="60" step="1" value="37" class="w-full h-1.5 rounded-lg cursor-pointer accent-indigo-600">
+                                <p class="text-[11px] text-mut mt-1" id="hint-dk-export">Базовый уровень 2025 г. (~$37 млрд: диабет + ожирение)</p>
+                            </div>
+
+                            <div class="subtle-box p-3.5 rounded-xl">
+                                <div class="flex justify-between text-xs font-bold text-main mb-1">
+                                    <span id="lbl-dk-usshare">Доля выручки из США (%):</span>
+                                    <span id="val-dk-usshare" class="mono text-teal-500 font-black">58%</span>
+                                </div>
+                                <input type="range" id="slider-dk-usshare" min="30" max="75" step="1" value="58" class="w-full h-1.5 rounded-lg cursor-pointer accent-teal-500">
+                                <p class="text-[11px] text-mut mt-1" id="hint-dk-usshare">Приток USD → конвертация в EUR/DKK → давление на крону</p>
+                            </div>
+
+                            <div class="grid grid-cols-3 gap-2 text-center">
+                                <div class="subtle-box p-2 rounded-lg">
+                                    <div class="text-[10px] font-bold text-mut uppercase" id="lbl-dk-gdp">Рост ВВП</div>
+                                    <div id="res-dk-gdp" class="text-sm font-black mono text-main">+2.5%</div>
+                                </div>
+                                <div class="subtle-box p-2 rounded-lg">
+                                    <div class="text-[10px] font-bold text-mut uppercase" id="lbl-dk-ca">Счёт тек. опер.</div>
+                                    <div id="res-dk-ca" class="text-sm font-black mono text-emerald-500">12.3%</div>
+                                </div>
+                                <div class="subtle-box p-2 rounded-lg">
+                                    <div class="text-[10px] font-bold text-mut uppercase" id="lbl-dk-rate">Спред ставки</div>
+                                    <div id="res-dk-rate" class="text-sm font-black mono text-amber-500">-40 б.п.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-2">
+                            <div class="chart-container">
+                                <canvas id="denmarkChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2 Analytical Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="surface-card rounded-xl p-4 md:p-5">
+                        <h4 class="font-bold text-main text-sm mb-1.5" id="dk-box1-t">💱 Валютная ловушка и политика ЦБ Дании</h4>
+                        <p class="text-xs text-sub leading-relaxed" id="dk-box1-d">
+                            Поскольку датская крона жёстко привязана к евро (ERM II, 7.46038 DKK/EUR), огромный приток экспортной валюты от продаж Ozempic в США толкает курс кроны вверх. Чтобы удержать привязку и не задушить остальной экспорт (судоходство Maersk, ветроэнергетику), <strong>Danmarks Nationalbank</strong> вынужден держать процентную ставку ниже ставки ЕЦБ и скупать иностранную валюту в резервы.
+                        </p>
+                    </div>
+                    <div class="surface-card rounded-xl p-4 md:p-5">
+                        <h4 class="font-bold text-main text-sm mb-1.5" id="dk-box2-t">📉 Урок 2026 года: риск моноотраслевой зависимости</h4>
+                        <p class="text-xs text-sub leading-relaxed" id="dk-box2-d">
+                            В отчёте за 2025 год Novo Nordisk впервые дала осторожный прогноз на 2026 год (коррекция продаж на -5%…-13% в CER из-за конкуренции с Eli Lilly и давления на цены в США), а акции упали на 48% от пика. Экономисты предупреждают о риске «синдрома Nokia» для Финляндии, хотя высокая диверсификация институтов Дании смягчает шок.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= VIEW 2: SANKEY - NOVO NORDISK FLOWS ================= -->
+            <section id="view-sankey-novo" class="view-section">
+                <header class="mb-5">
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold mb-2" style="background: var(--bg-accent-soft); color: var(--accent-text);" id="sn-badge">
+                        Трёхступенчатая диаграмма Сэнки • Корпоративный и макроуровень
+                    </div>
+                    <h2 class="text-xl md:text-3xl font-black text-main mb-2" id="sn-h2">Потоки Novo Nordisk: от продаж GLP-1 до вклада в ВВП Дании</h2>
+                    <p class="text-sub leading-relaxed text-sm md:text-base" id="sn-p">
+                        Интерактивная модель распределения выручки Novo Nordisk (DKK 309,1 млрд): как продажи Ozempic и Wegovy конвертируются в R&D, налоги в Дании (DKK 24,15 млрд) и макроэффекты для страны.
+                    </p>
+                </header>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 mb-5">
+                    <div class="lg:col-span-4 surface-card rounded-xl p-4 flex flex-col justify-between space-y-3">
+                        <div>
+                            <div class="flex items-center justify-between mb-2.5">
+                                <span class="text-xs font-extrabold uppercase tracking-wider" style="color: var(--accent-text);" id="sn-ctrl-title">Рычаги симуляции (DKK B)</span>
+                                <button onclick="resetNovoSankey()" class="text-[11px] font-bold text-mut hover:underline cursor-pointer" id="sn-reset">Сбросить</button>
+                            </div>
+
+                            <div class="space-y-2.5">
+                                <div class="subtle-box p-2.5 rounded-lg">
+                                    <div class="flex justify-between text-xs font-bold text-main mb-1">
+                                        <span id="sn-lbl-oz">Продажи Ozempic®:</span>
+                                        <span id="sn-val-oz" class="mono font-black text-sky-500">127.1 B</span>
+                                    </div>
+                                    <input type="range" id="sn-sl-oz" min="60" max="180" step="1" value="127.1" oninput="updateNovoSankey()" class="w-full h-1.5 rounded-lg cursor-pointer accent-sky-500">
+                                </div>
+
+                                <div class="subtle-box p-2.5 rounded-lg">
+                                    <div class="flex justify-between text-xs font-bold text-main mb-1">
+                                        <span id="sn-lbl-wg">Продажи Wegovy® (ожирение):</span>
+                                        <span id="sn-val-wg" class="mono font-black text-teal-500">82.3 B</span>
+                                    </div>
+                                    <input type="range" id="sn-sl-wg" min="30" max="150" step="1" value="82.3" oninput="updateNovoSankey()" class="w-full h-1.5 rounded-lg cursor-pointer accent-teal-500">
+                                </div>
+
+                                <div class="subtle-box p-2.5 rounded-lg">
+                                    <div class="flex justify-between text-xs font-bold text-main mb-1">
+                                        <span id="sn-lbl-ins">Инсулины и редкие болезни:</span>
+                                        <span id="sn-val-ins" class="mono font-black" style="color: var(--accent-text);">99.7 B</span>
+                                    </div>
+                                    <input type="range" id="sn-sl-ins" min="60" max="130" step="1" value="99.7" oninput="updateNovoSankey()" class="w-full h-1.5 rounded-lg cursor-pointer accent-indigo-500">
+                                </div>
+
+                                <div class="subtle-box p-2.5 rounded-lg">
+                                    <div class="flex justify-between text-xs font-bold text-main mb-1">
+                                        <span id="sn-lbl-tax">Эффективная ставка налога (%):</span>
+                                        <span id="sn-val-tax" class="mono font-black text-amber-500">21.5%</span>
+                                    </div>
+                                    <input type="range" id="sn-sl-tax" min="15" max="30" step="0.5" value="21.5" oninput="updateNovoSankey()" class="w-full h-1.5 rounded-lg cursor-pointer accent-amber-500">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2 pt-2 border-t text-center" style="border-color: var(--border-color);">
+                            <div class="subtle-box p-2 rounded-lg">
+                                <div class="text-[10px] font-bold text-mut uppercase" id="sn-kpi1-l">Выручка / ВВП Дании</div>
+                                <div id="sn-kpi1-v" class="text-sm font-black mono" style="color: var(--accent-text);">9.9% ВВП</div>
+                            </div>
+                            <div class="subtle-box p-2 rounded-lg">
+                                <div class="text-[10px] font-bold text-mut uppercase" id="sn-kpi2-l">Налог в казну Дании</div>
+                                <div id="sn-kpi2-v" class="text-sm font-black mono text-amber-500">DKK 24.15B</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-8 surface-card rounded-xl p-4 flex flex-col justify-between">
+                        <div class="flex justify-between items-center text-[11px] font-bold uppercase tracking-wider text-mut mb-2 px-1">
+                            <span id="sn-col1">1. Продуктовые потоки</span>
+                            <span id="sn-col2">2. Распределение стоимости</span>
+                            <span id="sn-col3">3. Макроэффект Дании</span>
+                        </div>
+                        <div class="w-full overflow-x-auto rounded-lg border" style="border-color: var(--border-color); background: var(--sankey-bg);">
+                            <svg id="novoSankeySvg" class="w-full min-w-[660px] h-[440px]" viewBox="0 0 920 440"></svg>
+                        </div>
+                        <div class="text-[11px] text-mut mt-2 flex justify-between items-center pt-1">
+                            <span id="sn-hint">Наведите курсор на любой узел или поток для просмотра деталей</span>
+                            <span class="mono font-bold" style="color: var(--accent-text);">Novo Nordisk AR • 1 DKK ≈ $0.157</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= VIEW 3: SANKEY - DENMARK TAXES & NOVO SHARE IN GDP ================= -->
+            <section id="view-sankey-tax" class="view-section">
+                <header class="mb-5">
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold mb-2" style="background: var(--bg-accent-soft); color: var(--accent-text);" id="st-badge">
+                        Фискальная машина Дании • Налоги и доля в ВВП (Statistics Denmark)
+                    </div>
+                    <h2 class="text-xl md:text-3xl font-black text-main mb-2" id="st-h2">Доля Novo Nordisk в налогах Дании и структура ВВП (44,1% налоги / 55,9% рынок)</h2>
+                    <p class="text-sub leading-relaxed text-sm md:text-base" id="st-p">
+                        Показывает, как совокупные налоги Дании (DKK 1 375 млрд при ВВП DKK 3 118 млрд) формируются за счёт налогов Novo Nordisk (DKK 24,15 млрд КПН — ~20,3% всего корпоративного налога страны), НДФЛ, НДС (25%) и как они соотносятся с ВВП страны.
+                    </p>
+                </header>
+
+                <!-- 4 KPI Cards -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
+                    <div class="surface-card p-3.5 rounded-xl">
+                        <div class="text-[10px] font-bold text-mut uppercase" id="st-k1-l">Номинальный ВВП Дании</div>
+                        <div class="text-lg md:text-xl font-black mono text-main mt-0.5">DKK 3 118B</div>
+                        <div class="text-[11px] text-mut font-semibold" id="st-k1-s">100% экономика страны</div>
+                    </div>
+                    <div class="surface-card p-3.5 rounded-xl">
+                        <div class="text-[10px] font-bold text-mut uppercase" id="st-k2-l">Все налоги и сборы</div>
+                        <div id="st-k2-v" class="text-lg md:text-xl font-black mono mt-0.5" style="color: var(--accent-text);">DKK 1 375B</div>
+                        <div id="st-k2-s" class="text-[11px] font-bold" style="color: var(--accent-text);">44.1% от ВВП Дании</div>
+                    </div>
+                    <div class="surface-card p-3.5 rounded-xl">
+                        <div class="text-[10px] font-bold text-mut uppercase" id="st-k3-l">Доля Novo в КПН страны</div>
+                        <div id="st-k3-v" class="text-lg md:text-xl font-black mono text-amber-500 mt-0.5">20.3% КПН</div>
+                        <div class="text-[11px] text-mut font-semibold" id="st-k3-s">DKK 24.15B из 119B КПН</div>
+                    </div>
+                    <div class="surface-card p-3.5 rounded-xl">
+                        <div class="text-[10px] font-bold text-mut uppercase" id="st-k4-l">Доля Novo во всех налогах</div>
+                        <div id="st-k4-v" class="text-lg md:text-xl font-black mono text-emerald-500 mt-0.5">2.11%</div>
+                        <div class="text-[11px] text-mut font-semibold" id="st-k4-s">КПН Novo + НДФЛ сотрудников</div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 mb-5">
+                    <div class="lg:col-span-4 surface-card rounded-xl p-4 flex flex-col justify-between space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-500" id="st-ctrl-title">Фискальные регуляторы</span>
+                            <button onclick="resetTaxSankey()" class="text-[11px] font-bold text-mut hover:underline cursor-pointer" id="st-reset">Сбросить</button>
+                        </div>
+
+                        <div class="subtle-box p-2.5 rounded-lg">
+                            <div class="flex justify-between text-xs font-bold text-main mb-1">
+                                <span id="st-lbl-novo">КПН Novo Nordisk (DKK B):</span>
+                                <span id="st-val-novo" class="mono text-amber-500 font-black">24.15 B</span>
+                            </div>
+                            <input type="range" id="st-sl-novo" min="5" max="45" step="0.5" value="24.15" oninput="updateTaxSankey()" class="w-full h-1.5 rounded-lg cursor-pointer accent-amber-500">
+                            <p class="text-[10px] text-mut mt-0.5" id="st-hint-novo">Симулируйте «шок Нокиа» (снижение прибыли Novo)</p>
+                        </div>
+
+                        <div class="subtle-box p-2.5 rounded-lg">
+                            <div class="flex justify-between text-xs font-bold text-main mb-1">
+                                <span id="st-lbl-cit">Ставка КПН Дании (%):</span>
+                                <span id="st-val-cit" class="mono font-black" style="color: var(--accent-text);">22.0%</span>
+                            </div>
+                            <input type="range" id="st-sl-cit" min="12" max="30" step="0.5" value="22" oninput="updateTaxSankey()" class="w-full h-1.5 rounded-lg cursor-pointer accent-indigo-500">
+                        </div>
+
+                        <div class="subtle-box p-2.5 rounded-lg">
+                            <div class="flex justify-between text-xs font-bold text-main mb-1">
+                                <span id="st-lbl-iit">Подоходный налог (Bund/Topskat):</span>
+                                <span id="st-val-iit" class="mono text-purple-500 font-black">42.0%</span>
+                            </div>
+                            <input type="range" id="st-sl-iit" min="25" max="55" step="1" value="42" oninput="updateTaxSankey()" class="w-full h-1.5 rounded-lg cursor-pointer accent-purple-500">
+                        </div>
+
+                        <div class="subtle-box p-2.5 rounded-lg">
+                            <div class="flex justify-between text-xs font-bold text-main mb-1">
+                                <span id="st-lbl-vat">Ставка НДС / MOMS (%):</span>
+                                <span id="st-val-vat" class="mono text-teal-500 font-black">25.0%</span>
+                            </div>
+                            <input type="range" id="st-sl-vat" min="15" max="30" step="0.5" value="25" oninput="updateTaxSankey()" class="w-full h-1.5 rounded-lg cursor-pointer accent-teal-500">
+                        </div>
+
+                        <div class="p-2.5 rounded-lg subtle-box text-[11px] text-sub leading-relaxed" id="st-note">
+                            <strong>Уникальность Дании:</strong> почти 50% госрасходов распределяют 98 муниципалитетов (Kommuner) и 5 регионов здравоохранения.
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-8 surface-card rounded-xl p-4 flex flex-col justify-between">
+                        <div class="flex justify-between items-center text-[11px] font-bold uppercase tracking-wider text-mut mb-2 px-1">
+                            <span id="st-col1">1. Налоги (вкл. Novo Nordisk)</span>
+                            <span id="st-col2">2. Бюджетные контуры</span>
+                            <span id="st-col3">3. Доля в ВВП Дании (3 118B)</span>
+                        </div>
+                        <div class="w-full overflow-x-auto rounded-lg border" style="border-color: var(--border-color); background: var(--sankey-bg);">
+                            <svg id="taxSankeySvg" class="w-full min-w-[660px] h-[460px]" viewBox="0 0 920 460"></svg>
+                        </div>
+                        <div class="text-[11px] text-mut mt-2 flex justify-between items-center pt-1">
+                            <span id="st-hint">Диаграмма показывает переход от отдельных налогов к их доле в ВВП страны</span>
+                            <span class="mono font-bold text-emerald-500">Statistics Denmark (DST) • Tax-to-GDP: 44.1%</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= VIEW 4: PRICING & SUPPLY ALLOCATION ================= -->
+            <section id="view-pricing" class="view-section">
+                <header class="mb-6">
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold mb-2" style="background: var(--bg-accent-soft); color: var(--accent-text);" id="pr-badge">
+                        Ценовая дискриминация 3-й степени и цепи поставок
+                    </div>
+                    <h2 class="text-xl md:text-3xl font-black text-main mb-2" id="pr-h2">Почему в США в 5–11 раз дороже, и как цены управляют поставками?</h2>
+                    <p class="text-sub leading-relaxed text-sm md:text-base" id="pr-p">
+                        Сравнение месячной стоимости курса Ozempic (KFF / OECD) и симулятор распределения дефицитных производственных мощностей между рынками США и Европы.
+                    </p>
+                </header>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                    <div class="surface-card rounded-xl p-4 md:p-6">
+                        <h3 class="font-bold text-main text-sm md:text-base mb-1" id="pr-chart1-t">Месячный курс Ozempic по странам (US$, List Price)</h3>
+                        <p class="text-xs text-mut mb-3" id="pr-chart1-s">Данные KFF (Kaiser Family Foundation) и отраслевых обзоров</p>
+                        <div class="chart-container" style="height: 240px;">
+                            <canvas id="priceCompareChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="surface-card rounded-xl p-4 md:p-6 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-main text-sm md:text-base mb-3" id="pr-inst-t">3 институциональные причины разрыва цен</h3>
+                            <div class="space-y-2.5 text-xs text-sub">
+                                <div class="p-2.5 rounded-lg subtle-box">
+                                    <strong class="text-main" id="pr-r1-t">1. Монопсония госзакупщика (ЕС / Япония):</strong>
+                                    <span id="pr-r1-d">Национальные фонды ОМС ведут переговоры от имени всей страны и жёстко привязывают цену к порогу QALY и внешнему референтному ценообразованию.</span>
+                                </div>
+                                <div class="p-2.5 rounded-lg subtle-box">
+                                    <strong class="text-rose-500" id="pr-r2-t">2. Посредники PBM и система Rebates в США:</strong>
+                                    <span id="pr-r2-d">Pharmacy Benefit Managers требуют от производителя скидку 50–60% от прейскуранта за доступ в страховые списки. Производитель завышает List Price ($936), чтобы сохранить чистую цену (Net Price ~$400–450).</span>
+                                </div>
+                                <div class="p-2.5 rounded-lg subtle-box">
+                                    <strong class="text-teal-500" id="pr-r3-t">3. Разная ценовая эластичность (|E<sub>d</sub>|):</strong>
+                                    <span id="pr-r3-d">Высокая распространённость ожирения в США (>40%) и платёжеспособность страховщиков делают спрос менее эластичным, чем в Европе.</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="formula-box text-xs mt-3 mb-0">
+                            MR<sub>US</sub> = MR<sub>EU</sub> = MC  ⇒  P<sub>US</sub> / P<sub>EU</sub> = (1 - 1/|E<sub>EU</sub>|) / (1 - 1/|E<sub>US</sub>|)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Supply & Price Allocation Simulator -->
+                <div class="surface-card rounded-xl p-4 md:p-6">
+                    <div class="mb-4 pb-3 border-b" style="border-color: var(--border-color);">
+                        <h3 class="font-extrabold text-main text-base md:text-lg" id="sup-sim-title">Симулятор влияния цен и скидок (Rebates) на распределение поставок</h3>
+                        <p class="text-xs text-mut" id="sup-sim-sub">При ограниченных мощностях розлива шприц-ручек производитель направляет партии туда, где выше чистая маржа (Net Price - MC)</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
+                        <div class="space-y-3">
+                            <div class="subtle-box p-3 rounded-xl">
+                                <div class="flex justify-between text-xs font-bold text-main mb-1">
+                                    <span id="lbl-us-list">Прейскурант США ($/мес):</span>
+                                    <span id="val-us-list" class="mono font-black" style="color: var(--accent-text);">$936</span>
+                                </div>
+                                <input type="range" id="slider-us-list" min="350" max="1100" step="10" value="936" class="w-full h-1.5 rounded-lg cursor-pointer accent-indigo-500">
+                            </div>
+
+                            <div class="subtle-box p-3 rounded-xl">
+                                <div class="flex justify-between text-xs font-bold text-main mb-1">
+                                    <span id="lbl-us-rebate">Скидка PBM / Rebate (%):</span>
+                                    <span id="val-us-rebate" class="mono text-rose-500 font-black">52%</span>
+                                </div>
+                                <input type="range" id="slider-us-rebate" min="10" max="70" step="2" value="52" class="w-full h-1.5 rounded-lg cursor-pointer accent-rose-500">
+                            </div>
+
+                            <div class="subtle-box p-3 rounded-xl">
+                                <div class="flex justify-between text-xs font-bold text-main mb-1">
+                                    <span id="lbl-cap-index">Мощность заводов (млн курсов/мес):</span>
+                                    <span id="val-cap-index" class="mono text-teal-500 font-black">12.0</span>
+                                </div>
+                                <input type="range" id="slider-cap-index" min="6" max="20" step="1" value="12" class="w-full h-1.5 rounded-lg cursor-pointer accent-teal-500">
+                                <p class="text-[10px] text-mut mt-0.5" id="hint-cap-index">Расширение после покупки 3 заводов Catalent ($11.7 млрд)</p>
+                            </div>
+
+                            <div class="grid grid-cols-3 gap-2 text-center">
+                                <div class="subtle-box p-2 rounded-lg">
+                                    <div class="text-[10px] font-bold text-mut uppercase" id="lbl-net-us">Net США</div>
+                                    <div id="res-net-us" class="text-sm font-black mono" style="color: var(--accent-text);">$449</div>
+                                </div>
+                                <div class="subtle-box p-2 rounded-lg">
+                                    <div class="text-[10px] font-bold text-mut uppercase" id="lbl-alloc-us">Квота США</div>
+                                    <div id="res-alloc-us" class="text-sm font-black mono text-teal-500">68%</div>
+                                </div>
+                                <div class="subtle-box p-2 rounded-lg">
+                                    <div class="text-[10px] font-bold text-mut uppercase" id="lbl-tot-rev">Выручка/мес</div>
+                                    <div id="res-tot-rev" class="text-sm font-black mono text-emerald-500">$4.06B</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-2">
+                            <div class="chart-container" style="height: 250px;">
+                                <canvas id="supplyAllocChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= VIEW 5: CROSS-INDUSTRY SPILLOVERS (RTVI CASE) ================= -->
+            <section id="view-spillovers" class="view-section">
+                <header class="mb-6">
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold mb-2" style="background: var(--bg-accent-soft); color: var(--accent-text);" id="sp-badge">
+                        Поведенческая экономика и перекрёстные эффекты • Репортаж RTVI (21:12–25:14)
+                    </div>
+                    <h2 class="text-xl md:text-3xl font-black text-main mb-2" id="sp-h2">Экономика похудения: шок для гардероба, ателье и смежных рынков</h2>
+                    <p class="text-sub leading-relaxed text-sm md:text-base" id="sp-p">
+                        Снижение массы тела у миллионов потребителей создаёт неожиданную отрицательную и положительную перекрёстную эластичность спроса в смежных отраслях.
+                    </p>
+                </header>
+
+                <!-- 4 Empirical Metrics from RTVI Report -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+                    <div class="surface-card p-4 rounded-xl">
+                        <div class="text-2xl font-black mono" style="color: var(--accent-text);">11%</div>
+                        <div class="text-xs font-bold text-main mt-1" id="sp-m1-t">Взрослых в США</div>
+                        <p class="text-[11px] text-mut mt-0.5" id="sp-m1-d">Уже принимают препараты группы GLP-1</p>
+                    </div>
+                    <div class="surface-card p-4 rounded-xl">
+                        <div class="text-2xl font-black mono text-amber-500">80%</div>
+                        <div class="text-xs font-bold text-main mt-1" id="sp-m2-t">Откладывают покупки</div>
+                        <p class="text-[11px] text-mut mt-0.5" id="sp-m2-d">Носят великую одежду в среднем 6 мес. (опрос Trim)</p>
+                    </div>
+                    <div class="surface-card p-4 rounded-xl">
+                        <div class="text-2xl font-black mono text-teal-500">9 из 10</div>
+                        <div class="text-xs font-bold text-main mt-1" id="sp-m3-t">Проблема с джинсами</div>
+                        <p class="text-[11px] text-mut mt-0.5" id="sp-m3-d">Несут пачками 10–12 ремней, сумки и обувь в ателье</p>
+                    </div>
+                    <div class="surface-card p-4 rounded-xl">
+                        <div class="text-2xl font-black mono text-rose-500">60%</div>
+                        <div class="text-xs font-bold text-main mt-1" id="sp-m4-t">Откат веса за год</div>
+                        <p class="text-[11px] text-mut mt-0.5" id="sp-m4-d">После отмены GLP-1 (исследование Кембриджа)</p>
+                    </div>
+                </div>
+
+                <div class="surface-card rounded-xl p-4 md:p-6 mb-6">
+                    <div class="mb-4 pb-3 border-b" style="border-color: var(--border-color);">
+                        <h3 class="font-extrabold text-main text-base md:text-lg" id="sp-sim-title">Симулятор перекрёстного сдвига потребительского спроса</h3>
+                        <p class="text-xs text-mut" id="sp-sim-sub">Оцените, как рост охвата населения терапией GLP-1 меняет выручку смежных секторов</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
+                        <div class="space-y-4">
+                            <div class="subtle-box p-3.5 rounded-xl">
+                                <div class="flex justify-between text-xs font-bold text-main mb-1">
+                                    <span id="lbl-glp-pen">Охват населения GLP-1 (%):</span>
+                                    <span id="val-glp-pen" class="mono font-black" style="color: var(--accent-text);">11%</span>
+                                </div>
+                                <input type="range" id="slider-glp-pen" min="2" max="30" step="1" value="11" class="w-full h-1.5 rounded-lg cursor-pointer accent-indigo-500">
+                                <p class="text-[11px] text-mut mt-1" id="hint-glp-pen">Текущий уровень в США по данным репортажа RTVI — 11%</p>
+                            </div>
+
+                            <div class="subtle-box p-3.5 rounded-xl">
+                                <div class="flex justify-between text-xs font-bold text-main mb-1">
+                                    <span id="lbl-avg-loss">Средняя потеря веса (% от массы):</span>
+                                    <span id="val-avg-loss" class="mono text-teal-500 font-black">15%</span>
+                                </div>
+                                <input type="range" id="slider-avg-loss" min="5" max="25" step="1" value="15" class="w-full h-1.5 rounded-lg cursor-pointer accent-teal-500">
+                                <p class="text-[11px] text-mut mt-1" id="hint-avg-loss">В сюжете: герой похудел на 60 фунтов (~27 кг), талия 36 → 28</p>
+                            </div>
+
+                            <div class="p-3 subtle-box rounded-lg text-xs text-sub leading-relaxed" id="sp-arbitrage-note">
+                                <strong>Арбитраж потребителя:</strong> укоротить ремень Bottega Veneta стоит ~$30–50 против $1 000 за новый. Пока вес нестабилен, выигрывают ателье, секонд-хенды и эластичные ткани.
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-2">
+                            <div class="chart-container" style="height: 250px;">
+                                <canvas id="spilloverChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= VIEW 6: HEALTH ECONOMICS (HTA / CEA / QALY) ================= -->
+            <section id="view-hta" class="view-section">
+                <header class="mb-6">
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold mb-2" style="background: var(--bg-accent-soft); color: var(--accent-text);" id="hta-badge">
+                        Фармакоэкономика и оценка технологий здравоохранения (HTA)
+                    </div>
+                    <h2 class="text-xl md:text-3xl font-black text-main mb-2" id="hta-h2">Окупается ли Оземпик для страховой системы и государства?</h2>
+                    <p class="text-sub leading-relaxed text-sm md:text-base" id="hta-p">
+                        Интерактивный анализ «Затраты — Эффективность» (Cost-Effectiveness Analysis): сравнение стоимости пожизненной терапии GLP-1 с предотвращёнными расходами на лечение диабета, инфарктов и инсультов.
+                    </p>
+                </header>
+
+                <div class="surface-card rounded-xl p-4 md:p-6 mb-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
+                        <div class="space-y-3">
+                            <div class="subtle-box p-3 rounded-xl">
+                                <div class="flex justify-between text-xs font-bold text-main mb-1">
+                                    <span id="lbl-hta-price">Чистая цена курса ($/мес):</span>
+                                    <span id="val-hta-price" class="mono font-black" style="color: var(--accent-text);">$450</span>
+                                </div>
+                                <input type="range" id="slider-hta-price" min="80" max="950" step="10" value="450" class="w-full h-1.5 rounded-lg cursor-pointer accent-indigo-500">
+                                <p class="text-[10px] text-mut mt-0.5" id="hint-hta-price">~$83 Франция | ~$103 Германия | ~$450 США Net | ~$936 США List</p>
+                            </div>
+
+                            <div class="subtle-box p-3 rounded-xl">
+                                <div class="flex justify-between text-xs font-bold text-main mb-1">
+                                    <span id="lbl-hta-qaly">Прирост качества жизни (QALY/год):</span>
+                                    <span id="val-hta-qaly" class="mono text-teal-500 font-black">0.08</span>
+                                </div>
+                                <input type="range" id="slider-hta-qaly" min="0.03" max="0.15" step="0.01" value="0.08" class="w-full h-1.5 rounded-lg cursor-pointer accent-teal-500">
+                            </div>
+
+                            <div class="subtle-box p-3 rounded-xl">
+                                <div class="flex justify-between text-xs font-bold text-main mb-1">
+                                    <span id="lbl-hta-avoided">Экономия на осложнениях ($/год):</span>
+                                    <span id="val-hta-avoided" class="mono text-emerald-500 font-black">$3,200</span>
+                                </div>
+                                <input type="range" id="slider-hta-avoided" min="1000" max="6000" step="200" value="3200" class="w-full h-1.5 rounded-lg cursor-pointer accent-emerald-500">
+                            </div>
+
+                            <div class="p-3 rounded-xl text-center bg-slate-900 text-white border border-slate-700">
+                                <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold" id="lbl-icer">Коэффициент ICER ($ / QALY):</div>
+                                <div id="res-icer" class="text-2xl font-black mono text-amber-400 mt-0.5">$27,500</div>
+                                <div id="res-icer-status" class="text-xs font-bold text-emerald-400 mt-0.5">Ниже порога WTP ($50,000/QALY) — Эффективно!</div>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-2">
+                            <div class="chart-container" style="height: 260px;">
+                                <canvas id="htaChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="surface-card rounded-xl p-4 md:p-5 text-xs md:text-sm text-sub">
+                    <h4 class="font-extrabold text-main mb-1" id="hta-mba-title">🎓 Дискуссионный вопрос для MBA-группы (Healthcare Management):</h4>
+                    <p class="leading-relaxed" id="hta-mba-desc">
+                        Почему страховые компании США (и системы ОМС в Европе) сталкиваются с <strong>проблемой горизонта планирования (Time-Horizon Mismatch)</strong>? Пациент в США меняет страховщика в среднем каждые 2–3 года: текущая страховая компания несёт 100% затрат на дорогой Ozempic сегодня, а экономию от предотвращённого инфаркта через 10 лет получит уже другая страховая компания или государственная программа Medicare!
+                    </p>
+                </div>
+            </section>
+
+        </div>
+
+        <footer class="text-center text-[11px] text-mut py-4 border-t surface-card font-semibold" id="main-footer">
+            Высшая школа бизнеса • AlmaU 2026 • Курс «Экономика в здравоохранении» (MBA)
+        </footer>
+    </main>
+
+    <!-- Floating Sankey Tooltip -->
+    <div id="sankeyTooltip" class="fixed z-50 hidden max-w-xs rounded-xl p-3 text-xs text-slate-100">
+        <div class="flex items-center gap-2 mb-1 pb-1 border-b border-slate-700">
+            <span id="stt-dot" class="w-2.5 h-2.5 rounded-full shrink-0"></span>
+            <span id="stt-title" class="font-bold text-white"></span>
+        </div>
+        <div id="stt-val" class="mono font-bold text-sky-400 text-sm mb-1"></div>
+        <p id="stt-desc" class="text-slate-300 text-[11px] leading-relaxed"></p>
+    </div>
+
+    <script>
+        let currentLang = 'RU';
+        let currentTheme = 'light';
+
+        // Theme Switcher
+        function toggleTheme() {
+            currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', currentTheme);
+            updateThemeButtons();
+            syncChartThemes();
+            updateNovoSankey();
+            updateTaxSankey();
+        }
+
+        function updateThemeButtons() {
+            const isDark = currentTheme === 'dark';
+            document.getElementById('theme-icon').innerText = isDark ? '☀️' : '🌙';
+            document.getElementById('mob-theme-btn').innerText = isDark ? '☀️' : '🌙';
+            if (currentLang === 'RU') {
+                document.getElementById('theme-label').innerText = isDark ? 'Светлая' : 'Тёмная';
+            } else {
+                document.getElementById('theme-label').innerText = isDark ? 'Light' : 'Dark';
+            }
+        }
+
+        // Navigation
+        const navItems = document.querySelectorAll('.nav-item');
+        const mobileTabs = document.querySelectorAll('.mobile-tab');
+        const sections = document.querySelectorAll('.view-section');
+
+        function activateSection(targetId) {
+            navItems.forEach(item => item.classList.toggle('active', item.dataset.target === targetId));
+            mobileTabs.forEach(tab => tab.classList.toggle('active', tab.dataset.target === targetId));
+            sections.forEach(sec => sec.classList.toggle('active', sec.id === targetId));
+            if (targetId === 'view-sankey-novo') updateNovoSankey();
+            if (targetId === 'view-sankey-tax') updateTaxSankey();
+        }
+
+        navItems.forEach(item => item.addEventListener('click', (e) => activateSection(e.currentTarget.dataset.target)));
+        mobileTabs.forEach(tab => tab.addEventListener('click', (e) => activateSection(e.currentTarget.dataset.target)));
+
+        // Tooltip helpers for Sankey
+        function showSankeyTip(e, title, val, desc, color) {
+            const tt = document.getElementById('sankeyTooltip');
+            document.getElementById('stt-dot').style.backgroundColor = color;
+            document.getElementById('stt-title').innerText = title;
+            document.getElementById('stt-val').innerText = val;
+            document.getElementById('stt-desc').innerText = desc;
+            tt.classList.remove('hidden');
+            moveSankeyTip(e);
+        }
+        function moveSankeyTip(e) {
+            const tt = document.getElementById('sankeyTooltip');
+            if (tt.classList.contains('hidden')) return;
+            const rect = tt.getBoundingClientRect();
+            let x = e.clientX + 14;
+            let y = e.clientY + 14;
+            if (x + rect.width > window.innerWidth - 10) x = e.clientX - rect.width - 14;
+            if (y + rect.height > window.innerHeight - 10) y = e.clientY - rect.height - 14;
+            tt.style.left = Math.max(8, x) + 'px';
+            tt.style.top = Math.max(8, y) + 'px';
+        }
+        function hideSankeyTip() {
+            document.getElementById('sankeyTooltip').classList.add('hidden');
+        }
+        function buildRibbon(x0, y0a, y0b, x1, y1a, y1b) {
+            const xm = x0 + (x1 - x0) * 0.5;
+            return `M ${x0} ${y0a} C ${xm} ${y0a}, ${xm} ${y1a}, ${x1} ${y1a} L ${x1} ${y1b} C ${xm} ${y1b}, ${xm} ${y0b}, ${x0} ${y0b} Z`;
+        }
+
+        // ================= SANKEY 1: NOVO NORDISK TO DENMARK MACRO =================
+        function resetNovoSankey() {
+            document.getElementById('sn-sl-oz').value = 127.1;
+            document.getElementById('sn-sl-wg').value = 82.3;
+            document.getElementById('sn-sl-ins').value = 99.7;
+            document.getElementById('sn-sl-tax').value = 21.5;
+            updateNovoSankey();
+        }
+
+        function updateNovoSankey() {
+            const oz = parseFloat(document.getElementById('sn-sl-oz').value);
+            const wg = parseFloat(document.getElementById('sn-sl-wg').value);
+            const ins = parseFloat(document.getElementById('sn-sl-ins').value);
+            const taxRate = parseFloat(document.getElementById('sn-sl-tax').value) / 100;
+
+            document.getElementById('sn-val-oz').innerText = oz.toFixed(1) + ' B';
+            document.getElementById('sn-val-wg').innerText = wg.toFixed(1) + ' B';
+            document.getElementById('sn-val-ins').innerText = ins.toFixed(1) + ' B';
+            document.getElementById('sn-val-tax').innerText = (taxRate * 100).toFixed(1) + '%';
+
+            const totalRev = oz + wg + ins;
+            const danishGdp = 3118;
+            const ebit = totalRev * 0.413;
+            const dkCorpTax = ebit * taxRate * 0.87;
+            const netProfit = ebit * (1 - taxRate);
+            const rdCapex = totalRev * 0.265;
+            const opsPayroll = Math.max(10, totalRev - ebit - rdCapex);
+
+            document.getElementById('sn-kpi1-v').innerText = ((totalRev / danishGdp) * 100).toFixed(1) + (currentLang === 'RU' ? '% ВВП' : '% GDP');
+            document.getElementById('sn-kpi2-v').innerText = 'DKK ' + dkCorpTax.toFixed(2) + 'B';
+
+            const s1 = [
+                { id: 'oz', label: currentLang === 'RU' ? 'Ozempic® (Диабет)' : 'Ozempic® (Diabetes)', val: oz, color: '#0ea5e9', desc: currentLang === 'RU' ? 'Флагманский агонист GLP-1 (DKK 127.1 млрд в 2025 г.)' : 'Flagship GLP-1 agonist (DKK 127.1B in 2025)' },
+                { id: 'wg', label: currentLang === 'RU' ? 'Wegovy® (Ожирение)' : 'Wegovy® (Obesity)', val: wg, color: '#14b8a6', desc: currentLang === 'RU' ? 'Сегмент терапии ожирения (+31% в CER)' : 'Obesity care segment (+31% CER growth)' },
+                { id: 'ins', label: currentLang === 'RU' ? 'Инсулины и прочее' : 'Insulins & Rare Care', val: ins, color: '#6366f1', desc: currentLang === 'RU' ? 'Базовый портфель инсулинов и биофармы' : 'Core insulin and rare disease portfolio' }
+            ];
+
+            const s2 = [
+                { id: 'ops', label: currentLang === 'RU' ? 'Зарплаты и COGS в Дании' : 'DK Payroll & COGS', val: opsPayroll, color: '#64748b', desc: currentLang === 'RU' ? '68 800 сотрудников и производство в Дании' : '68,800 employees & Danish manufacturing' },
+                { id: 'rd', label: currentLang === 'RU' ? 'R&D и заводы (Catalent)' : 'R&D & CapEx (Catalent)', val: rdCapex, color: '#a855f7', desc: currentLang === 'RU' ? 'Инвестиции в клинические исследования и расширение заводов' : 'Clinical trials & fill-finish plant expansion' },
+                { id: 'tax', label: currentLang === 'RU' ? 'Налог в бюджет Дании' : 'Danish Corporate Tax', val: dkCorpTax, color: '#f59e0b', desc: currentLang === 'RU' ? 'Прямой корпоративный налог в казну Дании (~20.3% всего КПН страны)' : 'Direct CIT paid in Denmark (~20.3% of national CIT)' },
+                { id: 'np', label: currentLang === 'RU' ? 'Чистая прибыль / Дивиденды' : 'Net Profit & Foundation', val: netProfit, color: '#10b981', desc: currentLang === 'RU' ? 'Дивиденды Novo Nordisk Foundation и реинвестирование' : 'Novo Nordisk Foundation grants & retained earnings' }
+            ];
+
+            const s3 = [
+                { id: 'mgdp', label: currentLang === 'RU' ? 'Вклад в рост ВВП Дании' : 'Danish GDP Growth Boost', val: totalRev * 0.42, color: '#6366f1', desc: currentLang === 'RU' ? 'Добавленная стоимость фармацевтики в ВВП Дании' : 'Pharma value-added contribution to Danish GDP' },
+                { id: 'mca', label: currentLang === 'RU' ? 'Профицит счёта тек. опер.' : 'Current Account Surplus', val: totalRev * 0.34, color: '#10b981', desc: currentLang === 'RU' ? 'Рекордный профицит 12.3% ВВП за счёт экспорта' : 'Record 12.3% GDP surplus driven by drug exports' },
+                { id: 'mdkk', label: currentLang === 'RU' ? 'Приток USD → давление на DKK' : 'USD Inflows → DKK Peg', val: totalRev * 0.24, color: '#f43f5e', desc: currentLang === 'RU' ? 'Вынуждает ЦБ Дании держать ставку ниже ЕЦБ (-40 б.п.)' : 'Forces Danmarks Nationalbank rate below ECB (-40 bps)' }
+            ];
+
+            renderGenericSankey('novoSankeySvg', s1, s2, s3, totalRev, 'DKK ', 'B');
+        }
+
+        // ================= SANKEY 2: DENMARK TAXES & NOVO SHARE IN GDP =================
+        function resetTaxSankey() {
+            document.getElementById('st-sl-novo').value = 24.15;
+            document.getElementById('st-sl-cit').value = 22.0;
+            document.getElementById('st-sl-iit').value = 42.0;
+            document.getElementById('st-sl-vat').value = 25.0;
+            updateTaxSankey();
+        }
+
+        function updateTaxSankey() {
+            const novoCit = parseFloat(document.getElementById('st-sl-novo').value);
+            const citRate = parseFloat(document.getElementById('st-sl-cit').value);
+            const iitRate = parseFloat(document.getElementById('st-sl-iit').value);
+            const vatRate = parseFloat(document.getElementById('st-sl-vat').value);
+
+            document.getElementById('st-val-novo').innerText = novoCit.toFixed(2) + ' B';
+            document.getElementById('st-val-cit').innerText = citRate.toFixed(1) + '%';
+            document.getElementById('st-val-iit').innerText = iitRate.toFixed(0) + '%';
+            document.getElementById('st-val-vat').innerText = vatRate.toFixed(1) + '%';
+
+            const gdp = 3118;
+            const novoPayrollTax = 4.9;
+            const otherCit = 94.85 * (citRate / 22.0);
+            const otherIit = 811.2 * (iitRate / 42.0);
+            const vatTotal = 373.9 * (vatRate / 25.0);
+            const otherLevies = 66.0;
+
+            const totalTax = novoCit + novoPayrollTax + otherCit + otherIit + vatTotal + otherLevies;
+            const totalCit = novoCit + otherCit;
+            const privateGdp = Math.max(400, gdp - totalTax);
+
+            document.getElementById('st-k2-v').innerText = 'DKK ' + Math.round(totalTax).toLocaleString('ru-RU') + 'B';
+            document.getElementById('st-k2-s').innerText = ((totalTax / gdp) * 100).toFixed(1) + (currentLang === 'RU' ? '% от ВВП Дании' : '% of Danish GDP');
+            document.getElementById('st-k3-v').innerText = ((novoCit / totalCit) * 100).toFixed(1) + (currentLang === 'RU' ? '% КПН' : '% CIT');
+            document.getElementById('st-k4-v').innerText = (((novoCit + novoPayrollTax) / totalTax) * 100).toFixed(2) + '%';
+
+            const s1 = [
+                { id: 't_novo_c', label: currentLang === 'RU' ? 'КПН Novo Nordisk' : 'Novo Nordisk CIT', val: novoCit, color: '#f59e0b', desc: currentLang === 'RU' ? 'Прямой налог на прибыль Novo Nordisk в Дании (DKK 24.15B)' : 'Direct CIT paid by Novo Nordisk in Denmark (DKK 24.15B)' },
+                { id: 't_novo_p', label: currentLang === 'RU' ? 'НДФЛ сотрудников Novo' : 'Novo Staff Income Tax', val: novoPayrollTax, color: '#eab308', desc: currentLang === 'RU' ? 'Подоходный налог ~30 000 сотрудников Novo в Дании' : 'Income & AM-bidrag taxes from ~30,000 DK staff' },
+                { id: 't_ocit', label: currentLang === 'RU' ? 'КПН прочих компаний' : 'Other Corporate Tax', val: otherCit, color: '#3b82f6', desc: currentLang === 'RU' ? 'Корпоративный налог остальных компаний Дании (ставка 22%)' : 'Corporate income tax from all other Danish firms (22%)' },
+                { id: 't_iit', label: currentLang === 'RU' ? 'НДФЛ и AM-bidrag граждан' : 'Personal Income & AM-Tax', val: otherIit, color: '#6366f1', desc: currentLang === 'RU' ? 'Прогрессивный подоходный налог (Bundskat/Topskat) и взнос 8%' : 'Progressive personal income tax & 8% labor market contribution' },
+                { id: 't_vat', label: currentLang === 'RU' ? 'НДС (MOMS 25%) и акцизы' : 'VAT (MOMS 25%) & Excises', val: vatTotal, color: '#14b8a6', desc: currentLang === 'RU' ? 'Косвенные налоги на потребление (DKK 373.9B)' : 'Indirect taxes on goods & services (DKK 373.9B)' },
+                { id: 't_oth', label: currentLang === 'RU' ? 'PAL-skat, земля и сборы' : 'PAL Pension & Property Tax', val: otherLevies, color: '#94a3b8', desc: currentLang === 'RU' ? 'Налог на инвестдоход пенсионных фондов (15.3%) и недвижимость' : 'Pension yield tax (15.3%) & land/property levies' },
+                { id: 't_priv', label: currentLang === 'RU' ? 'Неналоговый ВВП (Частный)' : 'Non-Tax GDP (Private Sector)', val: privateGdp, color: '#64748b', desc: currentLang === 'RU' ? 'Доля ВВП Дании, остающаяся в распоряжении домохозяйств и бизнеса (55.9%)' : 'Share of Danish GDP retained by private households & firms (55.9%)' }
+            ];
+
+            const s2 = [
+                { id: 'b_state', label: currentLang === 'RU' ? 'Госбюджет (Statens)' : 'Central State Budget', val: totalTax * 0.48, color: '#0ea5e9', desc: currentLang === 'RU' ? 'Аккумулирует КПН (вкл. Novo Nordisk), НДС и акцизы' : 'Consolidates CIT (incl. Novo Nordisk), VAT & excises' },
+                { id: 'b_muni', label: currentLang === 'RU' ? '98 Коммун и 5 Регионов' : '98 Municipalities & 5 Regions', val: totalTax * 0.52, color: '#a855f7', desc: currentLang === 'RU' ? 'Муниципальный НДФЛ финансирует госпитали, школы и уход' : 'Municipal income taxes funding hospitals, schools & care' },
+                { id: 'b_mkt', label: currentLang === 'RU' ? 'Частное потребление и CapEx' : 'Private Consumption & CapEx', val: privateGdp, color: '#475569', desc: currentLang === 'RU' ? 'Рыночный сектор экономики вне налогового перераспределения' : 'Market economy outside fiscal redistribution' }
+            ];
+
+            const s3 = [
+                { id: 'g_soc', label: currentLang === 'RU' ? 'Соцзащита, медицина, наука' : 'Welfare, Health & Education', val: totalTax, color: '#10b981', desc: currentLang === 'RU' ? `Налоговая нагрузка: ${((totalTax / gdp) * 100).toFixed(1)}% от ВВП Дании` : `Tax-to-GDP Ratio: ${((totalTax / gdp) * 100).toFixed(1)}% of Danish GDP` },
+                { id: 'g_priv', label: currentLang === 'RU' ? 'Частный сектор ВВП' : 'Private Sector Share of GDP', val: privateGdp, color: '#64748b', desc: currentLang === 'RU' ? `Частный сектор: ${((privateGdp / gdp) * 100).toFixed(1)}% от ВВП Дании` : `Private Sector Share: ${((privateGdp / gdp) * 100).toFixed(1)}% of Danish GDP` }
+            ];
+
+            renderGenericSankey('taxSankeySvg', s1, s2, s3, gdp, 'DKK ', 'B');
+        }
+
+        function renderGenericSankey(svgId, s1, s2, s3, totalVal, prefix, suffix) {
+            const svg = document.getElementById(svgId);
+            const H = parseInt(svg.getAttribute('viewBox').split(' ')[3]);
+            const pad = 16;
+            const usableH = H - pad * 2;
+            const col1X = 195, col2X = 450, col3X = 705, nodeW = 18;
+
+            const isDark = currentTheme === 'dark';
+            const labelFill = isDark ? '#f8fafc' : '#0f172a';
+            const subFill = isDark ? '#94a3b8' : '#475569';
+            const pillFill = isDark ? 'rgba(15, 23, 42, 0.92)' : 'rgba(255, 255, 255, 0.94)';
+            const nodeStroke = isDark ? '#090d16' : '#ffffff';
+
+            function layoutCol(items, x, gap) {
+                const avail = usableH - gap * (items.length - 1);
+                let y = pad;
+                const mapped = items.map(it => {
+                    const h = Math.max(16, (it.val / totalVal) * avail);
+                    const obj = { ...it, x, y, w: nodeW, h, inOff: 0, outOff: 0 };
+                    y += h + gap;
+                    return obj;
+                });
+                const scale = usableH / ((y - gap) - pad);
+                let cy = pad;
+                mapped.forEach(n => { n.y = cy; n.h *= scale; cy += n.h + gap * scale; });
+                return mapped;
+            }
+
+            const n1 = layoutCol(s1, col1X, 8);
+            const n2 = layoutCol(s2, col2X, 18);
+            const n3 = layoutCol(s3, col3X, 18);
+
+            let defs = '<defs>', ribbons = '<g>', nodes = '<g>', idx = 0;
+
+            function connectLayers(srcNodes, dstNodes, isTaxMode) {
+                srcNodes.forEach(s => {
+                    dstNodes.forEach(d => {
+                        let weight = 0;
+                        if (isTaxMode) {
+                            if (s.id === 't_priv' && d.id === 'b_mkt') weight = s.val;
+                            else if (s.id === 'b_mkt' && d.id === 'g_priv') weight = s.val;
+                            else if (s.id !== 't_priv' && d.id !== 'b_mkt' && d.id !== 'g_priv') {
+                                const dstPoolSum = dstNodes.filter(x => x.id !== 'b_mkt' && x.id !== 'g_priv').reduce((a, b) => a + b.val, 0);
+                                weight = dstPoolSum > 0 ? s.val * (d.val / dstPoolSum) : 0;
+                            }
+                        } else {
+                            const dstSum = dstNodes.reduce((a, b) => a + b.val, 0);
+                            weight = dstSum > 0 ? s.val * (d.val / dstSum) : 0;
+                        }
+                        if (weight <= 0.01) return;
+
+                        const st = (weight / s.val) * s.h;
+                        const dt = (weight / d.val) * d.h;
+                        const sy0 = s.y + s.outOff; s.outOff += st;
+                        const dy0 = d.y + d.inOff; d.inOff += dt;
+
+                        const gid = `${svgId}_g_${idx++}`;
+                        defs += `<linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="${s.x + s.w}" y1="0" x2="${d.x}" y2="0">
+                            <stop offset="0%" stop-color="${s.color}" stop-opacity="${isDark ? '0.52' : '0.45'}"/>
+                            <stop offset="100%" stop-color="${d.color}" stop-opacity="${isDark ? '0.42' : '0.35'}"/>
+                        </linearGradient>`;
+
+                        const pct = ((weight / totalVal) * 100).toFixed(1);
+                        const path = buildRibbon(s.x + s.w, sy0, sy0 + st, d.x, dy0, dy0 + dt);
+                        ribbons += `<path d="${path}" fill="url(#${gid})" class="sankey-ribbon"
+                            onmouseenter="showSankeyTip(event, '${s.label} → ${d.label}', '${prefix}${weight.toFixed(1)}${suffix} (${pct}%)', '${s.desc}', '${s.color}')"
+                            onmousemove="moveSankeyTip(event)" onmouseleave="hideSankeyTip()"></path>`;
+                    });
+                });
+            }
+
+            const isTaxMode = svgId === 'taxSankeySvg';
+            connectLayers(n1, n2, isTaxMode);
+            connectLayers(n2, n3, isTaxMode);
+
+            function drawNodes(list, align) {
+                list.forEach(n => {
+                    const pct = ((n.val / totalVal) * 100).toFixed(1);
+                    const mid = n.y + n.h / 2;
+                    let tx = n.x - 8, anchor = 'end';
+                    if (align === 'center') { tx = n.x + n.w / 2; anchor = 'middle'; }
+                    if (align === 'right') { tx = n.x + n.w + 8; anchor = 'start'; }
+
+                    nodes += `<g onmouseenter="showSankeyTip(event, '${n.label}', '${prefix}${n.val.toFixed(1)}${suffix} (${pct}%)', '${n.desc}', '${n.color}')"
+                        onmousemove="moveSankeyTip(event)" onmouseleave="hideSankeyTip()">
+                        <rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="4" fill="${n.color}" stroke="${nodeStroke}" stroke-width="1.5" class="sankey-node-rect"/>
+                        ${align === 'center' ? `<rect x="${tx - 84}" y="${mid - 17}" width="168" height="34" rx="6" fill="${pillFill}" stroke="${n.color}" stroke-opacity="0.55"/>` : ''}
+                        <text x="${tx}" y="${mid - 2}" text-anchor="${anchor}" fill="${labelFill}" font-size="11" font-weight="700">${n.label}</text>
+                        <text x="${tx}" y="${mid + 11}" text-anchor="${anchor}" fill="${subFill}" font-size="10" class="mono">${prefix}${n.val.toFixed(1)}${suffix} (${pct}%)</text>
+                    </g>`;
+                });
+            }
+
+            drawNodes(n1, 'left');
+            drawNodes(n2, 'center');
+            drawNodes(n3, 'right');
+
+            svg.innerHTML = defs + '</defs>' + ribbons + '</g>' + nodes + '</g>';
+        }
+
+        // ================= CHARTS (CHART.JS) =================
+        const dkCtx = document.getElementById('denmarkChart').getContext('2d');
+        const denmarkChart = new Chart(dkCtx, {
+            type: 'bar',
+            data: {
+                labels: ['2022', '2023', '2024', '2025', '2026 (Sim)'],
+                datasets: [
+                    { label: 'Рост ВВП с фармой (%)', data: [0.4, 0.6, 3.5, 2.5, 2.5], backgroundColor: '#6366f1', borderRadius: 6 },
+                    { label: 'Рост ВВП без фармы (%)', data: [0.3, 0.0, 1.4, 1.1, 1.1], backgroundColor: '#94a3b8', borderRadius: 6 },
+                    { label: 'Счёт тек. операций (% ВВП)', data: [11.2, 11.0, 12.2, 12.3, 12.3], type: 'line', borderColor: '#10b981', borderWidth: 2.5, pointRadius: 4, yAxisID: 'y1' }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: { ticks: { color: '#64748b' }, grid: { color: 'rgba(148,163,184,0.18)' } },
+                    y: { beginAtZero: true, max: 5, ticks: { color: '#64748b' }, grid: { color: 'rgba(148,163,184,0.18)' }, title: { display: true, text: 'GDP Growth %', color: '#64748b', font: { size: 10 } } },
+                    y1: { position: 'right', min: 5, max: 16, grid: { drawOnChartArea: false }, ticks: { color: '#10b981' }, title: { display: true, text: 'Current Account %', color: '#10b981', font: { size: 10 } } }
+                },
+                plugins: { legend: { labels: { color: '#64748b', boxWidth: 10, font: { size: 10 } } } }
+            }
+        });
+
+        function updateDenmarkSim() {
+            const exp = parseFloat(document.getElementById('slider-dk-export').value);
+            const usShare = parseFloat(document.getElementById('slider-dk-usshare').value);
+            document.getElementById('val-dk-export').innerText = exp.toFixed(1);
+            document.getElementById('val-dk-usshare').innerText = usShare + '%';
+
+            const totalGdp = 1.1 + (exp / 37) * 1.4;
+            const caSurplus = 7.5 + (exp / 37) * 4.8;
+            const rateSpread = -Math.round(15 + (exp * (usShare / 100)) * 1.15);
+
+            document.getElementById('res-dk-gdp').innerText = '+' + totalGdp.toFixed(1) + '%';
+            document.getElementById('res-dk-ca').innerText = caSurplus.toFixed(1) + '%';
+            document.getElementById('res-dk-rate').innerText = rateSpread + (currentLang === 'RU' ? ' б.п.' : ' bps');
+
+            denmarkChart.data.datasets[0].data[4] = parseFloat(totalGdp.toFixed(2));
+            denmarkChart.data.datasets[2].data[4] = parseFloat(caSurplus.toFixed(2));
+            denmarkChart.update();
+        }
+        document.getElementById('slider-dk-export').addEventListener('input', updateDenmarkSim);
+        document.getElementById('slider-dk-usshare').addEventListener('input', updateDenmarkSim);
+
+        const prCtx = document.getElementById('priceCompareChart').getContext('2d');
+        const priceCompareChart = new Chart(prCtx, {
+            type: 'bar',
+            data: {
+                labels: ['США (List)', 'США (Net est.)', 'Япония', 'Германия', 'Швеция', 'Франция'],
+                datasets: [{
+                    label: 'USD / месяц',
+                    data: [936, 449, 169, 103, 96, 83],
+                    backgroundColor: ['#f43f5e', '#6366f1', '#0ea5e9', '#14b8a6', '#10b981', '#059669'],
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { beginAtZero: true, max: 1050, ticks: { color: '#64748b' }, grid: { color: 'rgba(148,163,184,0.18)' } },
+                    y: { ticks: { color: '#64748b' }, grid: { display: false } }
+                }
+            }
+        });
+
+        const supCtx = document.getElementById('supplyAllocChart').getContext('2d');
+        const supplyAllocChart = new Chart(supCtx, {
+            type: 'bar',
+            data: {
+                labels: ['США (Commercial/Medicare)', 'Европа и Великобритания', 'Остальной мир (APAC/EM)'],
+                datasets: [
+                    { label: 'Поставки (млн курсов/мес)', data: [8.2, 2.5, 1.3], backgroundColor: '#6366f1', borderRadius: 6 },
+                    { label: 'Месячная выручка ($ млрд)', data: [3.68, 0.25, 0.13], backgroundColor: '#10b981', borderRadius: 6 }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: { ticks: { color: '#64748b' }, grid: { display: false } },
+                    y: { beginAtZero: true, ticks: { color: '#64748b' }, grid: { color: 'rgba(148,163,184,0.18)' } }
+                },
+                plugins: { legend: { labels: { color: '#64748b', boxWidth: 10, font: { size: 10 } } } }
+            }
+        });
+
+        function updateSupplySim() {
+            const usList = parseFloat(document.getElementById('slider-us-list').value);
+            const rebate = parseFloat(document.getElementById('slider-us-rebate').value);
+            const cap = parseFloat(document.getElementById('slider-cap-index').value);
+
+            document.getElementById('val-us-list').innerText = '$' + usList;
+            document.getElementById('val-us-rebate').innerText = rebate + '%';
+            document.getElementById('val-cap-index').innerText = cap.toFixed(1);
+
+            const netUs = usList * (1 - rebate / 100);
+            let usShareRatio = Math.min(0.82, Math.max(0.35, 0.45 + (netUs - 100) / 1400));
+            const usVol = cap * usShareRatio;
+            const euVol = (cap - usVol) * 0.65;
+            const rowVol = (cap - usVol) * 0.35;
+
+            const usRev = (usVol * netUs) / 1000;
+            const euRev = (euVol * 100) / 1000;
+            const rowRev = (rowVol * 110) / 1000;
+
+            document.getElementById('res-net-us').innerText = '$' + Math.round(netUs);
+            document.getElementById('res-alloc-us').innerText = Math.round(usShareRatio * 100) + '%';
+            document.getElementById('res-tot-rev').innerText = '$' + (usRev + euRev + rowRev).toFixed(2) + 'B';
+
+            supplyAllocChart.data.datasets[0].data = [parseFloat(usVol.toFixed(2)), parseFloat(euVol.toFixed(2)), parseFloat(rowVol.toFixed(2))];
+            supplyAllocChart.data.datasets[1].data = [parseFloat(usRev.toFixed(2)), parseFloat(euRev.toFixed(2)), parseFloat(rowRev.toFixed(2))];
+            supplyAllocChart.update();
+        }
+        document.getElementById('slider-us-list').addEventListener('input', updateSupplySim);
+        document.getElementById('slider-us-rebate').addEventListener('input', updateSupplySim);
+        document.getElementById('slider-cap-index').addEventListener('input', updateSupplySim);
+
+        const spCtx = document.getElementById('spilloverChart').getContext('2d');
+        const spilloverChart = new Chart(spCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Ателье и ремонт одежды/обуви', 'Секонд-хенды и дисконт-сети', 'Эластичная одежда (Athleisure)', 'Традиционный деним / масс-маркет', 'Фастфуд и снеки (FMCG)'],
+                datasets: [{ label: 'Изменение спроса (%)', data: [18.5, 11.2, 7.8, -6.5, -5.2], backgroundColor: ['#10b981', '#14b8a6', '#0ea5e9', '#f43f5e', '#e11d48'], borderRadius: 6 }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { min: -25, max: 55, ticks: { color: '#64748b' }, grid: { color: 'rgba(148,163,184,0.18)' } },
+                    y: { ticks: { color: '#64748b' }, grid: { display: false } }
+                }
+            }
+        });
+
+        function updateSpilloverSim() {
+            const pen = parseFloat(document.getElementById('slider-glp-pen').value);
+            const loss = parseFloat(document.getElementById('slider-avg-loss').value);
+            document.getElementById('val-glp-pen').innerText = pen + '%';
+            document.getElementById('val-avg-loss').innerText = loss + '%';
+
+            const factor = (pen / 11) * (loss / 15);
+            spilloverChart.data.datasets[0].data = [18.5, 11.2, 7.8, -6.5, -5.2].map(v => parseFloat((v * factor).toFixed(1)));
+            spilloverChart.update();
+        }
+        document.getElementById('slider-glp-pen').addEventListener('input', updateSpilloverSim);
+        document.getElementById('slider-avg-loss').addEventListener('input', updateSpilloverSim);
+
+        const htaCtx = document.getElementById('htaChart').getContext('2d');
+        const htaChart = new Chart(htaCtx, {
+            type: 'line',
+            data: {
+                labels: Array.from({length: 10}, (_, i) => `Год ${i + 1}`),
+                datasets: [
+                    { label: 'Накопленные затраты на GLP-1 ($)', data: [], borderColor: '#6366f1', borderWidth: 2.5, pointRadius: 3 },
+                    { label: 'Накопленная экономия на лечении ($)', data: [], borderColor: '#10b981', borderWidth: 2.5, pointRadius: 3 }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: { ticks: { color: '#64748b' }, grid: { color: 'rgba(148,163,184,0.18)' } },
+                    y: { beginAtZero: true, ticks: { color: '#64748b' }, grid: { color: 'rgba(148,163,184,0.18)' } }
+                },
+                plugins: { legend: { labels: { color: '#64748b', boxWidth: 10, font: { size: 10 } } } }
+            }
+        });
+
+        function updateHtaSim() {
+            const moPrice = parseFloat(document.getElementById('slider-hta-price').value);
+            const qaly = parseFloat(document.getElementById('slider-hta-qaly').value);
+            const avoided = parseFloat(document.getElementById('slider-hta-avoided').value);
+
+            document.getElementById('val-hta-price').innerText = '$' + moPrice;
+            document.getElementById('val-hta-qaly').innerText = qaly.toFixed(2);
+            document.getElementById('val-hta-avoided').innerText = '$' + avoided.toLocaleString();
+
+            const annualDrugCost = moPrice * 12;
+            const icer = Math.max(0, Math.round((annualDrugCost - avoided) / qaly));
+            document.getElementById('res-icer').innerText = '$' + icer.toLocaleString();
+
+            const statusEl = document.getElementById('res-icer-status');
+            if (icer <= 50000) {
+                statusEl.innerText = currentLang === 'RU' ? 'Ниже порога WTP ($50,000/QALY) — Эффективно!' : 'Below WTP Threshold ($50,000/QALY) — Cost-Effective!';
+                statusEl.className = 'text-xs font-bold text-emerald-400 mt-0.5';
+            } else if (icer <= 100000) {
+                statusEl.innerText = currentLang === 'RU' ? 'Пограничная зона ($50k–$100k/QALY)' : 'Borderline Zone ($50k–$100k/QALY)';
+                statusEl.className = 'text-xs font-bold text-amber-400 mt-0.5';
+            } else {
+                statusEl.innerText = currentLang === 'RU' ? 'Выше порога WTP — Требуется скидка (Rebate)' : 'Above WTP Threshold — Rebate Required';
+                statusEl.className = 'text-xs font-bold text-rose-400 mt-0.5';
+            }
+
+            const costSeries = [], saveSeries = [];
+            for (let y = 1; y <= 10; y++) {
+                costSeries.push(annualDrugCost * y);
+                saveSeries.push(Math.round(avoided * y * (0.7 + 0.06 * y)));
+            }
+            htaChart.data.datasets[0].data = costSeries;
+            htaChart.data.datasets[1].data = saveSeries;
+            htaChart.update();
+        }
+        document.getElementById('slider-hta-price').addEventListener('input', updateHtaSim);
+        document.getElementById('slider-hta-qaly').addEventListener('input', updateHtaSim);
+        document.getElementById('slider-hta-avoided').addEventListener('input', updateHtaSim);
+
+        function syncChartThemes() {
+            const tickColor = currentTheme === 'dark' ? '#94a3b8' : '#64748b';
+            const gridColor = currentTheme === 'dark' ? 'rgba(148, 163, 184, 0.12)' : 'rgba(148, 163, 184, 0.2)';
+
+            [denmarkChart, priceCompareChart, supplyAllocChart, spilloverChart, htaChart].forEach(ch => {
+                if (ch.options.scales.x) {
+                    if (ch.options.scales.x.ticks) ch.options.scales.x.ticks.color = tickColor;
+                    if (ch.options.scales.x.grid && ch.options.scales.x.grid.display !== false) ch.options.scales.x.grid.color = gridColor;
+                }
+                if (ch.options.scales.y) {
+                    if (ch.options.scales.y.ticks) ch.options.scales.y.ticks.color = tickColor;
+                    if (ch.options.scales.y.grid && ch.options.scales.y.grid.display !== false) ch.options.scales.y.grid.color = gridColor;
+                    if (ch.options.scales.y.title) ch.options.scales.y.title.color = tickColor;
+                }
+                if (ch.options.plugins && ch.options.plugins.legend && ch.options.plugins.legend.labels) {
+                    ch.options.plugins.legend.labels.color = tickColor;
+                }
+                ch.update();
+            });
+        }
+
+        // Full RU/EN Switcher
+        function toggleLanguage() {
+            currentLang = currentLang === 'RU' ? 'EN' : 'RU';
+            const isEN = currentLang === 'EN';
+            document.getElementById('lang-btn-text').innerText = isEN ? 'RU' : 'EN';
+            document.getElementById('mob-lang-btn').innerText = isEN ? 'RU' : 'EN';
+            updateThemeButtons();
+
+            document.getElementById('sidebar-title').innerText = isEN ? '💉 Economics of Ozempic' : '💉 Экономика Оземпика';
+            document.getElementById('sidebar-subtitle').innerText = isEN ? 'Macroeconomics, Taxes & GLP-1' : 'Макроэкономика, налоги и GLP-1';
+            document.getElementById('nav-denmark').innerText = isEN ? '🇩🇰 Denmark Macro (GDP & DKK)' : '🇩🇰 Макроэффект Дании (GDP & DKK)';
+            document.getElementById('nav-sankey-novo').innerText = isEN ? '🌊 Sankey: Novo Flows → GDP' : '🌊 Sankey: Потоки Novo → ВВП';
+            document.getElementById('nav-sankey-tax').innerText = isEN ? '🏛️ Sankey: DK Taxes in GDP' : '🏛️ Sankey: Налоги Дании в ВВП';
+            document.getElementById('nav-pricing').innerText = isEN ? '💊 Pricing & Supply (US vs EU)' : '💊 Цены и поставки (США vs ЕС)';
+            document.getElementById('nav-spillovers').innerText = isEN ? '🧥 Spillover Markets (RTVI)' : '🧥 Вторичные рынки (Кейс RTVI)';
+            document.getElementById('nav-hta').innerText = isEN ? '🏥 Health Tech Assessment (QALY)' : '🏥 Оценка технологий (CEA / QALY)';
+
+            document.getElementById('dk-h2').innerText = isEN ? "The Novo Nordisk Effect on Denmark's Economy" : 'Эффект Novo Nordisk для экономики Дании';
+            document.getElementById('sn-h2').innerText = isEN ? 'Novo Nordisk Flows: From GLP-1 Sales to Danish GDP Impact' : 'Потоки Novo Nordisk: от продаж GLP-1 до вклада в ВВП Дании';
+            document.getElementById('st-h2').innerText = isEN ? 'Novo Nordisk Share in Danish Taxes & Tax-to-GDP Structure (44.1% vs 55.9%)' : 'Доля Novo Nordisk в налогах Дании и структура ВВП (44,1% налоги / 55,9% рынок)';
+            document.getElementById('pr-h2').innerText = isEN ? 'Why is Ozempic 5–11x Pricier in the US, and How Do Prices Drive Supply?' : 'Почему в США в 5–11 раз дороже, и как цены управляют поставками?';
+            document.getElementById('sp-h2').innerText = isEN ? 'The Weight-Loss Economy: Wardrobe, Tailoring & Retail Shocks' : 'Экономика похудения: шок для гардероба, ателье и смежных рынков';
+            document.getElementById('hta-h2').innerText = isEN ? 'Does Ozempic Pay Off for Insurers and Public Health Systems?' : 'Окупается ли Оземпик для страховой системы и государства?';
+
+            denmarkChart.data.datasets[0].label = isEN ? 'GDP Growth w/ Pharma (%)' : 'Рост ВВП с фармой (%)';
+            denmarkChart.data.datasets[1].label = isEN ? 'GDP Growth ex-Pharma (%)' : 'Рост ВВП без фармы (%)';
+            denmarkChart.data.datasets[2].label = isEN ? 'Current Account (% GDP)' : 'Счёт тек. операций (% ВВП)';
+            denmarkChart.update();
+
+            priceCompareChart.data.labels = isEN ? ['USA (List)', 'USA (Net est.)', 'Japan', 'Germany', 'Sweden', 'France'] : ['США (List)', 'США (Net est.)', 'Япония', 'Германия', 'Швеция', 'Франция'];
+            priceCompareChart.update();
+
+            supplyAllocChart.data.labels = isEN ? ['USA (Commercial/Medicare)', 'Europe & UK', 'Rest of World (APAC/EM)'] : ['США (Commercial/Medicare)', 'Европа и Великобритания', 'Остальной мир (APAC/EM)'];
+            supplyAllocChart.data.datasets[0].label = isEN ? 'Supply (M courses/mo)' : 'Поставки (млн курсов/мес)';
+            supplyAllocChart.data.datasets[1].label = isEN ? 'Monthly Revenue ($B)' : 'Месячная выручка ($ млрд)';
+            supplyAllocChart.update();
+
+            spilloverChart.data.labels = isEN
+                ? ['Tailoring & Shoe Repair', 'Thrift & Discount Retail', 'Stretch Apparel (Athleisure)', 'Traditional Denim / Retail', 'Fast Food & Snacks (FMCG)']
+                : ['Ателье и ремонт одежды/обуви', 'Секонд-хенды и дисконт-сети', 'Эластичная одежда (Athleisure)', 'Традиционный деним / масс-маркет', 'Фастфуд и снеки (FMCG)'];
+            spilloverChart.update();
+
+            htaChart.data.labels = Array.from({length: 10}, (_, i) => isEN ? `Year ${i + 1}` : `Год ${i + 1}`);
+            htaChart.data.datasets[0].label = isEN ? 'Cumulative GLP-1 Costs ($)' : 'Накопленные затраты на GLP-1 ($)';
+            htaChart.data.datasets[1].label = isEN ? 'Cumulative Healthcare Savings ($)' : 'Накопленная экономия на лечении ($)';
+            htaChart.update();
+
+            updateDenmarkSim();
+            updateNovoSankey();
+            updateTaxSankey();
+            updateSupplySim();
+            updateSpilloverSim();
+            updateHtaSim();
+        }
+
+        // Initialize all modules
+        updateDenmarkSim();
+        updateNovoSankey();
+        updateTaxSankey();
+        updateSupplySim();
+        updateSpilloverSim();
+        updateHtaSim();
+    </script>
+</body>
+</html>

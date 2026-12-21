@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MBA Health Economics | Олигополии в Фарминдустрии</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+        body {
+            background-color: #0a0a0a;
+            color: #e2e8f0;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image: radial-gradient(circle at 50% 0%, #1a1a24 0%, #050505 80%);
+            overflow-y: auto;
+        }
+        .chart-container { height: 320px !important; width: 100%; }
+        .chart-container-sm { height: 220px !important; width: 100%; }
+        .glass { background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(15px); border: 1px solid rgba(255,255,255,0.06); }
+        .tab-btn { transition: all 0.25s; border: 1px solid rgba(255,255,255,0.06); background: rgba(30, 41, 59, 0.4); }
+        .tab-btn.active { border-color: #d4af37; background: rgba(212, 175, 55, 0.12); color: #fff; box-shadow: 0 0 15px rgba(212, 175, 55, 0.15); }
+        input[type=range] { -webkit-appearance: none; width: 100%; background: transparent; margin: 10px 0; }
+        input[type=range]:focus { outline: none; }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%; height: 8px; background: #111; border-radius: 4px; border: 1px solid #2a2a2a;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.9); cursor: pointer;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none; height: 22px; width: 22px; border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #fde08b 0%, #d4af37 40%, #8a6d1c 100%);
+            border: 1px solid #4a3800; box-shadow: 0 4px 6px rgba(0,0,0,0.6), inset 0 2px 2px rgba(255,255,255,0.5);
+            cursor: pointer; margin-top: -8px; transition: transform 0.1s;
+        }
+        input[type=range]::-webkit-slider-thumb:active { transform: scale(0.95); }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+    </style>
+</head>
+<body class="flex flex-col p-3 md:p-4 max-w-[1440px] mx-auto w-full">
+
+    <header class="mb-3 flex flex-wrap justify-between items-center gap-3 border-b border-slate-800/80 pb-3">
+        <div class="flex items-center gap-3">
+            <img src="gsb.logo.png" alt="GSB AlmaU" class="h-10 md:h-12 w-auto object-contain">
+            <div>
+                <h1 class="text-xl md:text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-200 to-amber-500">
+                    Олигополии в Фарминдустрии: Интерактивный Практикум
+                </h1>
+                <p class="text-slate-400 text-[11px]">MBA Health Economics • Курно • Штакельберг (GLP-1 &amp; Medicare Bridge) • Бертран &amp; Pay-for-Delay • Суизи &amp; FDA 2026</p>
+            </div>
+        </div>
+    </header>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-2 mb-3">
+        <button id="btn-cournot" class="tab-btn active rounded-lg p-2 flex flex-col items-center" onclick="switchTab('cournot')">
+            <span class="font-bold text-xs text-amber-500">1. Модель Курно</span>
+            <span class="text-[9px] text-slate-400">Pfizer/BioNTech vs Moderna</span>
+        </button>
+        <button id="btn-stackelberg" class="tab-btn opacity-60 rounded-lg p-2 flex flex-col items-center" onclick="switchTab('stackelberg')">
+            <span class="font-bold text-xs">2. Штакельберг (GLP-1)</span>
+            <span class="text-[9px] text-slate-400">Lilly vs Novo • Glemway • CMS</span>
+        </button>
+        <button id="btn-bertrand" class="tab-btn opacity-60 rounded-lg p-2 flex flex-col items-center" onclick="switchTab('bertrand')">
+            <span class="font-bold text-xs">3. Бертран &amp; Pay-for-Delay</span>
+            <span class="text-[9px] text-slate-400">FTC v. Actavis (570 U.S. 136)</span>
+        </button>
+        <button id="btn-sweezy" class="tab-btn opacity-60 rounded-lg p-2 flex flex-col items-center" onclick="switchTab('sweezy')">
+            <span class="font-bold text-xs">4. Суизи &amp; FDA 2026</span>
+            <span class="text-[9px] text-slate-400">Инсулин • Компаундинг • NAION</span>
+        </button>
+    </div>
+
+    <main class="flex-grow flex flex-col min-h-0">
+
+        <div id="tab-content-cournot" class="grid grid-cols-1 lg:grid-cols-5 gap-4">
+            <div class="glass rounded-xl p-4 lg:col-span-3 flex flex-col">
+                <h2 class="text-xs font-bold mb-1 text-amber-400 flex justify-between">
+                    <span>Матрица объёмов (Кривые реакции Курно)</span>
+                    <span class="text-slate-400 font-normal text-[10px]">мРНК-вакцины COVID-19</span>
+                </h2>
+                <div class="chart-container relative"><canvas id="chart-cournot"></canvas></div>
+                <div class="mt-3 p-3 bg-slate-900/60 rounded text-xs border border-amber-500/20 leading-relaxed">
+                    <span class="font-bold text-amber-300">Экономика кейса:</span> В модели Курно обе компании (<b>Pfizer/BioNTech</b> и <b>Moderna</b>) одновременно выбирают объём производственных мощностей (Q₁, Q₂). Учебная функция спроса откалибрована как P = 110 − 25(Q₁ + Q₂) при MC = $20. Ориентиры реального рынка США: ранние госконтракты составляли ~$19.50–$25 за дозу, а после перехода на коммерческий рынок в 2023 году list price выросла до ~$110–$130.
+                </div>
+            </div>
+            <div class="lg:col-span-2 flex flex-col gap-3">
+                <div class="glass rounded-xl p-4">
+                    <div class="mb-2">
+                        <div class="flex justify-between text-xs"><span>Выпуск Pfizer/BioNTech (Q₁, млрд доз):</span><span id="c-v-q1" class="font-bold text-amber-300">1.2</span></div>
+                        <input type="range" id="c-q1" min="0.2" max="3.0" step="0.1" value="1.2">
+                    </div>
+                    <div class="mb-2">
+                        <div class="flex justify-between text-xs"><span>Выпуск Moderna (Q₂, млрд доз):</span><span id="c-v-q2" class="font-bold text-sky-300">1.2</span></div>
+                        <input type="range" id="c-q2" min="0.2" max="3.0" step="0.1" value="1.2">
+                    </div>
+                    <div class="bg-black/60 p-2 text-center rounded text-xs mb-3 border border-slate-700">
+                        Расчётная цена дозы (учебная модель): <span id="c-p" class="text-yellow-400 font-bold text-sm">$50</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 text-[10px]">
+                        <div class="bg-slate-800/60 p-2 rounded border border-amber-500/30">
+                            <div class="text-amber-400 font-bold mb-1 border-b border-amber-500/30 pb-1">PFIZER / BIONTECH</div>
+                            <div class="flex justify-between"><span>Выручка (TR):</span><span id="c-tr1">$0</span></div>
+                            <div class="flex justify-between text-rose-300"><span>Издержки (TC):</span><span id="c-tc1">$0</span></div>
+                            <div class="flex justify-between font-bold text-emerald-400 mt-1 pt-1 border-t border-slate-600/50"><span>ПРИБЫЛЬ:</span><span id="c-pi1">$0</span></div>
+                        </div>
+                        <div class="bg-slate-800/60 p-2 rounded border border-sky-500/30">
+                            <div class="text-sky-400 font-bold mb-1 border-b border-sky-500/30 pb-1">MODERNA</div>
+                            <div class="flex justify-between"><span>Выручка (TR):</span><span id="c-tr2">$0</span></div>
+                            <div class="flex justify-between text-rose-300"><span>Издержки (TC):</span><span id="c-tc2">$0</span></div>
+                            <div class="flex justify-between font-bold text-emerald-400 mt-1 pt-1 border-t border-slate-600/50"><span>ПРИБЫЛЬ:</span><span id="c-pi2">$0</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div id="c-panel" class="glass rounded-xl p-3 border text-[11px]"></div>
+            </div>
+        </div>
+
+        <div id="tab-content-stackelberg" class="hidden flex flex-col gap-4">
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-4">
+                <div class="glass rounded-xl p-4 lg:col-span-3 flex flex-col">
+                    <h2 class="text-xs font-bold mb-1 text-amber-400 flex justify-between">
+                        <span>Лидер и ведомый на рынке GLP-1: продажи Q1 2026 и эффективность</span>
+                        <span class="text-slate-400 font-normal text-[10px]">BioPharma Dive • Becker's (дек. 2026)</span>
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <div class="chart-container-sm relative"><canvas id="chart-stack-sales"></canvas></div>
+                        <div class="chart-container-sm relative"><canvas id="chart-stack-eff"></canvas></div>
+                    </div>
+                    <div class="mt-3 p-3 bg-slate-900/60 rounded text-[11px] border border-amber-500/20 leading-relaxed space-y-1">
+                        <div><b class="text-amber-300">Glemway (CagriSema, одобрен FDA 17 дек. 2026):</b> семаглутид + кагрилинтид (амилин). В <i>Redefine 1</i> (68 нед., 3 417 взрослых): <b>22.7%</b> потери веса на терапии (плацебо 2.3%); среди всех участников — <b>20.4%</b> (плацебо 2.8%); 23.1% потеряли ≥30% веса. Улучшение физ. функции: <b>26.9 vs 14.1</b> (шкала 100). В <i>Redefine 4</i> (84 нед.): <b>20.2%</b> vs <b>23.6%</b> у Zepbound.</div>
+                        <div><b class="text-sky-300">Иск Novo против Lilly (21 июля 2026, округ Нью-Джерси):</b> Novo оспаривает рекламу Lilly на базе <i>Surmount-5</i> (Wegovy 2.4 мг дал на 47% меньшую потерю веса, чем Zepbound), указывая, что в марте 2026 одобрена доза <b>Wegovy 7.2 мг</b> (~19% потери веса vs до 21% у Zepbound).</div>
+                    </div>
+                </div>
+                <div class="lg:col-span-2 flex flex-col gap-3">
+                    <div class="glass rounded-xl p-4">
+                        <div class="mb-2">
+                            <div class="flex justify-between text-xs"><span>Цена out-of-pocket Glemway ($/мес):</span><span id="s-v-price" class="font-bold text-amber-300">$299</span></div>
+                            <input type="range" id="s-price" min="149" max="599" step="10" value="299">
+                            <div class="flex justify-between text-[9px] text-slate-500"><span>$149 (1-й выкуп, 2 низ. дозы)</span><span>$299 (все дозы)</span><span>$599</span></div>
+                        </div>
+                        <div class="mb-2">
+                            <div class="flex justify-between text-xs"><span>Ожидаемый объём Лидера Q₁ (млн курсов/мес):</span><span id="s-v-q1" class="font-bold text-sky-300">4.0</span></div>
+                            <input type="range" id="s-q1" min="1.0" max="7.0" step="0.2" value="4.0">
+                        </div>
+                        <div class="bg-black/60 p-2 rounded text-[10px] border border-slate-700 space-y-1">
+                            <div class="flex justify-between"><span class="text-slate-400">Продажи Q1 2026 (Zepbound / Wegovy):</span><span class="font-bold text-white">$4.0B / $2.7B (18.2B DKK)</span></div>
+                            <div class="flex justify-between"><span class="text-slate-400">Ответ ведомого (Q₂, модель):</span><span id="s-q2" class="font-bold text-amber-300">2.0 млн курсов/мес</span></div>
+                            <div class="flex justify-between"><span class="text-slate-400">Medicare GLP-1 Bridge ($50/мес):</span><span class="font-bold text-emerald-400">1.9% Part D • 1.1M signups</span></div>
+                        </div>
+                    </div>
+                    <div id="s-panel" class="glass rounded-xl p-3 border text-[11px]"></div>
+                </div>
+            </div>
+
+            <div class="glass rounded-xl p-4">
+                <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+                    <div>
+                        <h3 class="text-xs font-bold text-amber-400">Medicare Part D GLP-1 Bridge ($50/мес) — данные CMS по юрисдикциям (по 30 нояб. 2026)</h3>
+                        <p class="text-[10px] text-slate-400">Старт: 1 июля 2026 (продлена до конца 2027). Пилот BALANCE отложен. В таблице — все 52 юрисдикции из отчёта Becker's.</p>
+                    </div>
+                    <input type="text" id="bridge-search" placeholder="Поиск штата..." oninput="renderBridgeTable()" class="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-xs text-slate-200 focus:outline-none focus:border-amber-500">
+                </div>
+                <div class="mb-2.5 p-2.5 bg-slate-900/70 rounded border border-slate-800 text-[10px] text-slate-300 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-2">
+                    <div><b class="text-amber-300">Доля Part D:</b> какой % бенефициаров Medicare Part D в штате уже воспользовался программой Bridge.</div>
+                    <div><b class="text-slate-100">Всего утил.:</b> число уникальных участников, фактически получивших препараты (утилизация).</div>
+                    <div><b class="text-sky-300">MA-PD:</b> участники объединённых планов Medicare Advantage с лекарственным покрытием.</div>
+                    <div><b class="text-purple-300">PDP:</b> участники отдельных (standalone) планов Part D только на рецептурные препараты.</div>
+                    <div><b class="text-emerald-400">Рецептов:</b> общее число оформленных/отпущенных рецептов по программе в юрисдикции.</div>
+                </div>
+                <div class="max-h-56 overflow-y-auto border border-slate-800 rounded">
+                    <table class="w-full text-left text-[11px]">
+                        <thead class="bg-slate-900 sticky top-0 text-slate-400">
+                            <tr>
+                                <th class="p-2">#</th><th class="p-2">Штат / Юрисдикция</th><th class="p-2">Доля Part D</th>
+                                <th class="p-2">Всего утил.</th><th class="p-2">MA-PD</th><th class="p-2">PDP</th><th class="p-2">Рецептов</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bridge-tbody" class="divide-y divide-slate-800/60"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-content-bertrand" class="hidden grid grid-cols-1 lg:grid-cols-5 gap-4">
+            <div class="glass rounded-xl p-4 lg:col-span-3 flex flex-col">
+                <h2 class="text-xs font-bold mb-1 text-amber-400 flex justify-between">
+                    <span>FTC v. Actavis, Inc., 570 U.S. 136 (2013): экономика обратных выплат</span>
+                    <span class="text-slate-400 font-normal text-[10px]">Solvay (AndroGel) vs Actavis / Par / Paddock</span>
+                </h2>
+                <div class="chart-container relative"><canvas id="chart-bertrand"></canvas></div>
+                <div class="mt-3 p-3 bg-slate-900/60 rounded text-[11px] border border-rose-500/20 leading-relaxed space-y-1">
+                    <div><b class="text-rose-300">Факты из решения Верховного суда (17 июня 2013, мнение судьи Брайера):</b> В 2006 году Solvay урегулировала спор Paragraph IV по AndroGel, заплатив <b>$12 млн</b> Paddock, <b>$60 млн</b> Par и <b>$19–30 млн/год (на 9 лет)</b> Actavis. Взамен Actavis согласилась не выходить на рынок до <b>31 августа 2015 года</b> (за 65 мес. до конца патента).</div>
+                    <div><b class="text-amber-300">Почему работает сговор:</b> По закону Hatch-Waxman (1984) первый заявитель Paragraph IV получает <b>180 дней эксклюзивности</b>, а последующие ждут до <b>30 месяцев</b>. Выкупая первого заявителя, оригинатор убирает самого мотивированного конкурента и избегает обвала Бертрана.</div>
+                </div>
+            </div>
+            <div class="lg:col-span-2 flex flex-col gap-3">
+                <div class="glass rounded-xl p-4">
+                    <div class="flex items-center justify-between bg-slate-900/80 p-2.5 rounded-lg border border-amber-500/30 mb-3">
+                        <div>
+                            <div class="text-xs font-bold text-amber-300">Сделка «Pay-for-Delay»</div>
+                            <div class="text-[10px] text-slate-400">Сохранение монопольной цены vs конкуренция</div>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="b-toggle" class="sr-only peer" checked onchange="updateBertrand()">
+                            <div class="w-10 h-5 bg-slate-700 rounded-full peer peer-checked:bg-amber-500 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5"></div>
+                        </label>
+                    </div>
+                    <div class="mb-2">
+                        <div class="flex justify-between text-xs"><span>Ежегодная выплата Actavis ($M/год):</span><span id="b-v-pay" class="font-bold text-amber-300">$25M</span></div>
+                        <input type="range" id="b-pay" min="19" max="30" step="1" value="25">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 text-[10px] mt-2">
+                        <div class="bg-slate-800/60 p-2 rounded border border-emerald-500/30">
+                            <div class="text-emerald-400 font-bold mb-1">ЧИСТАЯ ВЫГОДА SOLVAY (10 ЛЕТ)</div>
+                            <div class="text-sm font-black text-white" id="b-solvay">$203M</div>
+                            <div class="text-[9px] text-slate-400">Рента $500M − выплаты:</div>
+                            <div class="text-xs font-bold text-amber-300" id="b-total-pay">$297M</div>
+                        </div>
+                        <div class="bg-slate-800/60 p-2 rounded border border-rose-500/30">
+                            <div class="text-rose-400 font-bold mb-1">СУДЕБНЫЙ СТАНДАРТ</div>
+                            <div class="text-xs font-bold text-white mt-1">Rule of Reason</div>
+                            <div class="text-[9px] text-slate-400 mt-1">Не автоматически незаконны, но подлежат антимонопольной проверке FTC.</div>
+                        </div>
+                    </div>
+                </div>
+                <div id="b-panel" class="glass rounded-xl p-3 border text-[11px]"></div>
+            </div>
+        </div>
+
+        <div id="tab-content-sweezy" class="hidden grid grid-cols-1 lg:grid-cols-5 gap-4">
+            <div class="glass rounded-xl p-4 lg:col-span-3 flex flex-col">
+                <h2 class="text-xs font-bold mb-1 text-amber-400 flex justify-between">
+                    <span>Суизи: Ломаная кривая спроса и жёсткость цен (Инсулин США)</span>
+                    <span class="text-slate-400 font-normal text-[10px]">Eli Lilly • Novo Nordisk • Sanofi • FDA 2026</span>
+                </h2>
+                <div class="chart-container relative"><canvas id="chart-sweezy"></canvas></div>
+                <div class="mt-3 p-3 bg-slate-900/60 rounded text-[11px] border border-cyan-500/20 leading-relaxed">
+                    <b class="text-cyan-300">6 мер безопасности FDA в 2026 году (Becker's, 16 дек. 2026):</b>
+                    <ul class="list-disc pl-4 mt-1 space-y-0.5 text-slate-300">
+                        <li><b>9 нояб. 2026:</b> предупреждение о риске <b>NAION</b> на всех GLP-1 (метаанализ 126 РКИ: <b>6.4</b> vs <b>3.8</b> случаев на 100 000 человеко-лет).</li>
+                        <li><b>13 янв. 2026:</b> снято предупреждение о суицидальных мыслях с Saxenda, Wegovy и Zepbound.</li>
+                        <li><b>2 дек. 2026:</b> зафиксировано <b>&gt;2 000</b> отчётов о побочных явлениях по компаундингу (<b>1 150+</b> семаглутид, <b>900+</b> тирзепатид), ошибки дозирования, подделки Ozempic.</li>
+                        <li><b>30 апр. 2026:</b> предложено исключить семаглутид, тирзепатид и лираглутид из списка 503B bulks.</li>
+                        <li><b>Март–сент. 2026:</b> <b>30 warning letters</b> телемедицинским компаниям + 4 по неодобренным GLP-1 + 1 по Veronvy.</li>
+                        <li>Обновлён <b>green list</b> импортного оповещения FDA (добавлен orforglipron от 3 производителей).</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="lg:col-span-2 flex flex-col gap-3">
+                <div class="glass rounded-xl p-4">
+                    <div class="mb-2">
+                        <div class="flex justify-between text-xs"><span>Оптовые/регуляторные издержки + ребейт PBM (MC):</span><span id="w-v-mc" class="font-bold text-cyan-300">$210</span></div>
+                        <input type="range" id="w-mc" min="130" max="295" step="5" value="210">
+                    </div>
+                    <div class="bg-black/60 p-2 rounded text-[11px] border border-slate-700 flex justify-around text-center mb-3">
+                        <div><div class="text-slate-400">List Price за флакон (P)</div><div id="w-p" class="font-bold text-yellow-400">$275</div></div>
+                        <div><div class="text-slate-400">Объём (млн шт.)</div><div id="w-q" class="font-bold text-yellow-400">40.0</div></div>
+                    </div>
+                    <div class="bg-slate-800/60 p-3 rounded-lg border border-cyan-500/30 text-[11px]">
+                        <div class="text-cyan-400 font-bold mb-1 border-b border-cyan-500/30 pb-1">ФИНАНСОВЫЙ РЕЗУЛЬТАТ СЕГМЕНТА</div>
+                        <div class="flex justify-between"><span>Выручка (TR = P × Q):</span><span id="w-tr">$0</span></div>
+                        <div class="flex justify-between text-rose-300"><span>Издержки (TC = MC × Q):</span><span id="w-tc">$0</span></div>
+                        <div class="flex justify-between font-bold text-emerald-400 mt-1 pt-1 border-t border-slate-600/50"><span>ОПЕРАЦИОННАЯ ПРИБЫЛЬ:</span><span id="w-pi">$0</span></div>
+                    </div>
+                </div>
+                <div id="w-panel" class="glass rounded-xl p-3 border text-[11px]"></div>
+            </div>
+        </div>
+    </main>
+
+    <section class="mt-4 glass rounded-xl p-4 border border-slate-800/80">
+        <h3 class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-3">Справочная информация и глоссарий терминов (по первоисточникам)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-[11px] leading-relaxed">
+            <div class="bg-slate-900/60 p-3 rounded border border-slate-800">
+                <div class="font-bold text-cyan-300 mb-1">503B bulks (bulk drug substances)</div>
+                Крупные компаундинг-фабрики (outsourcing facilities) по разделу 503B закона США могут временно делать копии брендовых лекарств из чистых субстанций (bulk ingredients), пока оригинал находится в официальном списке дефицита FDA. 30 апреля 2026 года FDA предложила исключить <i>semaglutide</i>, <i>tirzepatide</i> и <i>liraglutide</i> из этого списка.
+            </div>
+            <div class="bg-slate-900/60 p-3 rounded border border-slate-800">
+                <div class="font-bold text-rose-300 mb-1">Подделки и компаундинг (отчёт FDA, 2 дек. 2026)</div>
+                Зафиксированы случаи продажи поддельного Ozempic и мошеннических копий с этикетками несуществующих аптек. Всего получено <b>&gt;2 000</b> отчётов о нежелательных явлениях (1 150+ по семаглутиду, 900+ по тирзепатиду), включая госпитализации из-за ошибок дозирования и сообщения о смертях от нелегального ретатрутида.
+            </div>
+            <div class="bg-slate-900/60 p-3 rounded border border-slate-800">
+                <div class="font-bold text-amber-300 mb-1">126 РКИ и риск NAION</div>
+                <b>РКИ</b> — рандомизированные контролируемые исследования (RCT). 9 ноября 2026 года FDA обязала добавить предупреждение о <b>NAION</b> (неартериитная передняя ишемическая оптическая нейропатия — внезапная потеря зрения на один глаз) на все GLP-1 по итогам метаанализа 126 РКИ: <b>6.4</b> случая на 100 000 человеко-лет против <b>3.8</b> на плацебо/другой терапии.
+            </div>
+            <div class="bg-slate-900/60 p-3 rounded border border-slate-800">
+                <div class="font-bold text-emerald-300 mb-1">Paragraph IV и 180-дневная эксклюзивность</div>
+                По закону Hatch-Waxman (1984) производитель дженерика может оспорить патент оригинатора по маршруту Paragraph IV. Первый заявитель получает <b>180 дней</b> эксклюзивного права продажи дженерика (остальные ждут до 30 месяцев), что делает его выкуп главным стимулом для сделок <i>Pay-for-Delay</i>.
+            </div>
+            <div class="bg-slate-900/60 p-3 rounded border border-slate-800">
+                <div class="font-bold text-sky-300 mb-1">Rule of Reason (Стандарт разумности)</div>
+                Правовой подход Верховного суда США в деле <i>FTC v. Actavis</i> (2013): обратные выплаты оригинатора дженерику не являются автоматически незаконными, но подлежат полноценной антимонопольной проверке судом (оценка размера выплаты, рыночной власти и вреда для конкуренции).
+            </div>
+            <div class="bg-slate-900/60 p-3 rounded border border-slate-800">
+                <div class="font-bold text-purple-300 mb-1">MA-PD и PDP (Medicare Part D)</div>
+                Два типа планов лекарственного покрытия в программе Medicare GLP-1 Bridge ($50/мес): <b>MA-PD</b> — объединённый план Medicare Advantage с покрытием лекарств; <b>PDP</b> — отдельный (standalone) план рецептурных препаратов.
+            </div>
+        </div>
+    </section>
+
+    <script>
+        lucide.createIcons();
+        Chart.defaults.color = '#94a3b8';
+        Chart.defaults.font.family = 'Inter';
+        Chart.defaults.font.size = 11;
+        const gridColor = 'rgba(255,255,255,0.06)';
+        const sourcesFooter = '<div class="mt-2 pt-2 border-t border-slate-700/60 text-[10px] text-slate-400">Источники: Supreme Court 570 U.S. 136 (2013) • Becker\'s Hospital Review (дек. 2026) • BioPharma Dive (июль 2026) • CMS</div>';
+        let cChart, sSalesChart, sEffChart, bChart, wChart;
+
+        const bridgeData = [
+            [1,"Delaware","2.60%",5479,1682,3807,18783],[2,"Missouri","2.57%",29251,16752,12537,99467],
+            [3,"Oklahoma","2.49%",15593,7096,8510,51946],[4,"Kansas","2.46%",12075,4121,7962,41842],
+            [5,"Nebraska","2.45%",7874,2806,5081,27508],[6,"North Carolina","2.41%",45840,24840,21084,154095],
+            [7,"Tennessee","2.40%",29839,16807,13080,100835],[8,"Indiana","2.31%",27729,13713,14071,92797],
+            [9,"South Carolina","2.30%",23756,10843,12946,77597],[10,"Arkansas","2.29%",12746,6357,6410,43093],
+            [11,"Michigan","2.28%",45687,24204,21561,152693],[12,"Florida","2.22%",98551,52308,46346,322536],
+            [13,"New Hampshire","2.18%",6108,2130,3987,21615],[14,"Iowa","2.18%",13039,4579,8477,46270],
+            [15,"Mississippi","2.17%",11346,4963,6402,37027],[16,"Louisiana","2.15%",17458,10420,7063,55960],
+            [17,"North Dakota","2.14%",2598,641,1958,8552],[18,"Kentucky","2.10%",17610,9472,8155,57964],
+            [19,"Georgia","2.09%",34296,19752,14573,110955],[20,"New Jersey","2.09%",31167,8496,22725,102166],
+            [21,"South Dakota","2.07%",3272,940,2332,11294],[22,"Alabama","2.05%",18756,11053,7726,59860],
+            [23,"Utah","2.00%",7916,5186,2741,25461],[24,"Arizona","2.00%",25402,13323,12104,83543],
+            [25,"Wisconsin","1.98%",22061,12386,9702,73342],[26,"Idaho","1.98%",6482,3457,3032,21183],
+            [27,"Pennsylvania","1.98%",50819,28442,22464,172560],[28,"Texas","1.97%",79382,35879,43593,252305],
+            [29,"Ohio","1.96%",43884,23083,20890,145949],[30,"Nevada","1.90%",9234,5502,3742,29701],
+            [31,"Minnesota","1.90%",19140,10767,8400,63337],[32,"Illinois","1.89%",39092,16469,22689,129092],
+            [33,"Montana","1.85%",3841,1290,2554,13158],[34,"Virginia","1.82%",23949,9848,14147,78836],
+            [35,"Massachusetts","1.81%",23068,8321,14826,78772],[36,"West Virginia","1.80%",6435,3107,3334,20835],
+            [37,"Washington","1.79%",22481,13223,9283,73966],[38,"Maine","1.76%",5732,3923,1816,19392],
+            [39,"Vermont","1.75%",2367,256,2116,8189],[40,"Oregon","1.73%",13964,8544,5441,46977],
+            [41,"Connecticut","1.72%",11486,5917,5584,38277],[42,"Maryland","1.72%",14842,3354,11513,47321],
+            [43,"Wyoming","1.68%",1616,265,1351,5460],[44,"Colorado","1.67%",14833,8451,6399,49044],
+            [45,"Rhode Island","1.62%",3436,2263,1180,11557],[46,"New York","1.46%",49659,25012,24744,163671],
+            [47,"California","1.20%",73848,31088,42910,235784],[48,"New Mexico","1.18%",4486,2547,1948,14443],
+            [49,"Alaska","1.07%",900,25,879,2951],[50,"District of Columbia","0.91%",668,207,463,2002],
+            [51,"Hawaii","0.58%",1395,849,552,4426],[52,"Puerto Rico","0.28%",1946,1872,76,5382]
+        ];
+
+        function renderBridgeTable() {
+            const q = (document.getElementById('bridge-search').value || '').toLowerCase();
+            document.getElementById('bridge-tbody').innerHTML = bridgeData
+                .filter(r => r[1].toLowerCase().includes(q))
+                .map(r => `
+                <tr class="hover:bg-slate-800/40">
+                    <td class="p-1.5 text-slate-500">${r[0]}</td>
+                    <td class="p-1.5 font-semibold text-slate-200">${r[1]}</td>
+                    <td class="p-1.5 text-amber-300 font-bold">${r[2]}</td>
+                    <td class="p-1.5">${r[3].toLocaleString('en-US')}</td>
+                    <td class="p-1.5 text-slate-400">${r[4].toLocaleString('en-US')}</td>
+                    <td class="p-1.5 text-slate-400">${r[5].toLocaleString('en-US')}</td>
+                    <td class="p-1.5 text-emerald-400">${r[6].toLocaleString('en-US')}</td>
+                </tr>`).join('');
+        }
+
+        function switchTab(t) {
+            ['cournot','stackelberg','bertrand','sweezy'].forEach(k => {
+                const b = document.getElementById('btn-' + k);
+                b.classList.remove('active'); b.classList.add('opacity-60');
+                b.querySelector('span').classList.remove('text-amber-500');
+                document.getElementById('tab-content-' + k).classList.add('hidden');
+            });
+            const ab = document.getElementById('btn-' + t);
+            ab.classList.add('active'); ab.classList.remove('opacity-60');
+            ab.querySelector('span').classList.add('text-amber-500');
+            document.getElementById('tab-content-' + t).classList.remove('hidden');
+            if (t === 'cournot') { if (!cChart) initCournot(); updateCournot(); }
+            if (t === 'stackelberg') { if (!sSalesChart) { initStack(); renderBridgeTable(); } updateStack(); }
+            if (t === 'bertrand') { if (!bChart) initBertrand(); updateBertrand(); }
+            if (t === 'sweezy') { if (!wChart) initSweezy(); updateSweezy(); }
+        }
+
+        function initCournot() {
+            cChart = new Chart(document.getElementById('chart-cournot'), {
+                type: 'scatter',
+                data: { datasets: [
+                    { label: 'Реакция Pfizer/BioNTech', data: [{x:1.8,y:0},{x:0,y:3.6}], showLine: true, borderColor: '#d4af37', pointRadius: 0, borderWidth: 2 },
+                    { label: 'Реакция Moderna', data: [{x:0,y:1.8},{x:3.6,y:0}], showLine: true, borderColor: '#38bdf8', pointRadius: 0, borderWidth: 2 },
+                    { label: 'Текущие объёмы', data: [{x:1.2,y:1.2}], backgroundColor: '#fff', pointRadius: 7 },
+                    { label: 'Равновесие Нэша (1.2; 1.2)', data: [{x:1.2,y:1.2}], backgroundColor: '#10b981', pointStyle: 'triangle', pointRadius: 9 }
+                ]},
+                options: { responsive: true, maintainAspectRatio: false, scales: {
+                    x: { min:0, max:3.2, title:{display:true,text:'Pfizer/BioNTech (млрд доз)'}, grid:{color:gridColor} },
+                    y: { min:0, max:3.2, title:{display:true,text:'Moderna (млрд доз)'}, grid:{color:gridColor} }
+                }}
+            });
+            document.getElementById('c-q1').addEventListener('input', updateCournot);
+            document.getElementById('c-q2').addEventListener('input', updateCournot);
+        }
+        function updateCournot() {
+            const q1 = parseFloat(document.getElementById('c-q1').value);
+            const q2 = parseFloat(document.getElementById('c-q2').value);
+            document.getElementById('c-v-q1').innerText = q1.toFixed(1);
+            document.getElementById('c-v-q2').innerText = q2.toFixed(1);
+            const p = Math.max(10, 110 - 25*(q1+q2)), mc = 20;
+            document.getElementById('c-p').innerText = '$' + p.toFixed(0);
+            document.getElementById('c-tr1').innerText = '$' + (p*q1).toFixed(1) + 'B';
+            document.getElementById('c-tc1').innerText = '$' + (mc*q1).toFixed(1) + 'B';
+            document.getElementById('c-pi1').innerText = '$' + ((p-mc)*q1).toFixed(1) + 'B';
+            document.getElementById('c-tr2').innerText = '$' + (p*q2).toFixed(1) + 'B';
+            document.getElementById('c-tc2').innerText = '$' + (mc*q2).toFixed(1) + 'B';
+            document.getElementById('c-pi2').innerText = '$' + ((p-mc)*q2).toFixed(1) + 'B';
+            if (cChart) { cChart.data.datasets[2].data = [{x:q1,y:q2}]; cChart.update(); }
+            const panel = document.getElementById('c-panel');
+            if (Math.abs(q1-1.2)<0.05 && Math.abs(q2-1.2)<0.05) {
+                panel.className = 'glass rounded-xl p-3 border border-emerald-500 bg-emerald-950/15 text-[11px]';
+                panel.innerHTML = '<b>Равновесие Нэша — Курно:</b> Оптимальный баланс мощностей и цены при одновременном выборе.' + sourcesFooter;
+            } else {
+                panel.className = 'glass rounded-xl p-3 border border-slate-700 text-[11px]';
+                panel.innerHTML = (q1+q2 > 3.0 ? '<b>Перепроизводство:</b> Суммарный выпуск обваливает цену дозы.' : 'Рынок вне равновесия. Двигайте ползунки для сравнения прибыли.') + sourcesFooter;
+            }
+        }
+
+        function initStack() {
+            sSalesChart = new Chart(document.getElementById('chart-stack-sales'), {
+                type: 'bar',
+                data: { labels: ['Zepbound (Lilly)', 'Wegovy (Novo)'], datasets: [{ label: 'Q1 2026, $ млрд', data: [4.0, 2.7], backgroundColor: ['#38bdf8','#d4af37'], borderRadius: 5 }] },
+                options: { responsive: true, maintainAspectRatio: false, scales: { y: { min:0, max:5, grid:{color:gridColor} } } }
+            });
+            sEffChart = new Chart(document.getElementById('chart-stack-eff'), {
+                type: 'bar',
+                data: {
+                    labels: ['Glemway (Red.1)', 'Glemway (Red.4)', 'Zepbound (Red.4)', 'Wegovy 7.2mg'],
+                    datasets: [{ label: 'Снижение веса, %', data: [22.7, 20.2, 23.6, 19.0], backgroundColor: ['#f59e0b','#fbbf24','#38bdf8','#94a3b8'], borderRadius: 5 }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, scales: { y: { min:0, max:28, grid:{color:gridColor} } } }
+            });
+            document.getElementById('s-price').addEventListener('input', updateStack);
+            document.getElementById('s-q1').addEventListener('input', updateStack);
+        }
+        function updateStack() {
+            const price = parseInt(document.getElementById('s-price').value);
+            const q1 = parseFloat(document.getElementById('s-q1').value);
+            const q2 = Math.max(0.5, 4.0 - 0.5*q1);
+            document.getElementById('s-v-price').innerText = '$' + price;
+            document.getElementById('s-v-q1').innerText = q1.toFixed(1);
+            document.getElementById('s-q2').innerText = q2.toFixed(1) + ' млн курсов/мес';
+            const panel = document.getElementById('s-panel');
+            panel.className = 'glass rounded-xl p-3 border border-amber-500/40 text-[11px]';
+            panel.innerHTML = `<b>Стратегический вывод:</b> При out-of-pocket цене Glemway <b>$${price}/мес</b> Novo Nordisk компенсирует отставание в <i>Redefine 4</i> (20.2% vs 23.6% у Zepbound). Программа Medicare Bridge ($50/мес) расширяет доступ на <b>1.1 млн</b> регистраций.` + sourcesFooter;
+        }
+
+        function initBertrand() {
+            bChart = new Chart(document.getElementById('chart-bertrand'), {
+                type: 'bar',
+                data: {
+                    labels: ['Чистая выгода Solvay (10 лет)', 'Выплаты дженерикам'],
+                    datasets: [{ label: '$ млн (пример суда 570 U.S. 136)', data: [203, 297], backgroundColor: ['#10b981','#f59e0b'], borderRadius: 6 }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, scales: { y: { min:0, max:520, grid:{color:gridColor} } } }
+            });
+            document.getElementById('b-pay').addEventListener('input', updateBertrand);
+        }
+        function updateBertrand() {
+            const on = document.getElementById('b-toggle').checked;
+            const act = parseInt(document.getElementById('b-pay').value);
+            const totalPay = act*9 + 60 + 12;
+            const netGain = 500 - totalPay;
+            document.getElementById('b-v-pay').innerText = '$' + act + 'M';
+            document.getElementById('b-total-pay').innerText = on ? '$' + totalPay + 'M' : '$0';
+            document.getElementById('b-solvay').innerText = on ? '$' + netGain + 'M' : 'Обвал (Бертран)';
+            if (bChart) {
+                bChart.data.datasets[0].data = on ? [netGain, totalPay] : [50, 0];
+                bChart.update();
+            }
+            const panel = document.getElementById('b-panel');
+            panel.className = 'glass rounded-xl p-3 border text-[11px] ' + (on ? 'border-amber-500 bg-amber-950/15' : 'border-emerald-500 bg-emerald-950/15');
+            panel.innerHTML = (on
+                ? `<b>Pay-for-Delay активен:</b> При ренте $500M ($50M/год × 10 лет) и выплатах $${totalPay}M (Actavis $${act}M×9 + Par $60M + Paddock $12M) чистая выгода оригинатора составляет <b>$${netGain}M</b>.`
+                : `<b>Свободный вход:</b> Без обратных выплат первый заявитель Paragraph IV использует 180-дневную эксклюзивность, после чего цена стремится к предельным издержкам (равновесие Бертрана).`) + sourcesFooter;
+        }
+
+        function initSweezy() {
+            wChart = new Chart(document.getElementById('chart-sweezy'), {
+                type: 'scatter',
+                data: { datasets: [
+                    { label: 'Спрос (Sweezy)', data: [{x:0,y:315},{x:40,y:275},{x:80,y:195}], showLine: true, borderColor: '#22d3ee', borderWidth: 2.5 },
+                    { label: 'Предельный доход (MR)', data: [{x:0,y:315},{x:40,y:235},{x:40,y:190},{x:78,y:0}], showLine: true, borderColor: '#0ea5e9', borderDash: [4,4] },
+                    { label: 'Издержки + PBM (MC)', data: [{x:0,y:210},{x:80,y:210}], showLine: true, borderColor: '#f43f5e', pointRadius: 0 },
+                    { label: 'Точка жёсткости ($275)', data: [{x:40,y:275}], backgroundColor: '#d4af37', pointRadius: 7 }
+                ]},
+                options: { responsive: true, maintainAspectRatio: false, scales: {
+                    x: { min:0, max:80, title:{display:true,text:'Объём (млн флаконов)'}, grid:{color:gridColor} },
+                    y: { min:0, max:340, title:{display:true,text:'List Price ($/флакон)'}, grid:{color:gridColor} }
+                }}
+            });
+            document.getElementById('w-mc').addEventListener('input', updateSweezy);
+        }
+        function updateSweezy() {
+            const mc = parseInt(document.getElementById('w-mc').value);
+            document.getElementById('w-v-mc').innerText = '$' + mc;
+            let p = 275, q = 40;
+            if (mc > 235) { q = (315-mc)/2; p = 315-q; }
+            else if (mc < 190) { q = (355-mc)/4; p = 355-2*q; }
+            const tr = p*q, tc = mc*q, pi = tr - tc;
+            document.getElementById('w-p').innerText = '$' + Math.round(p);
+            document.getElementById('w-q').innerText = q.toFixed(1);
+            document.getElementById('w-tr').innerText = '$' + Math.round(tr).toLocaleString('en-US') + 'M';
+            document.getElementById('w-tc').innerText = '$' + Math.round(tc).toLocaleString('en-US') + 'M';
+            document.getElementById('w-pi').innerText = '$' + Math.max(0, Math.round(pi)).toLocaleString('en-US') + 'M';
+            if (wChart) {
+                wChart.data.datasets[2].data = [{x:0,y:mc},{x:80,y:mc}];
+                wChart.data.datasets[3].data = [{x:q,y:p}];
+                wChart.update();
+            }
+            const panel = document.getElementById('w-panel');
+            panel.className = 'glass rounded-xl p-3 border text-[11px] ' + (mc>=190 && mc<=235 ? 'border-cyan-500 bg-cyan-950/15' : 'border-rose-500');
+            panel.innerHTML = (mc>=190 && mc<=235
+                ? '<b>Ценовая жёсткость (shadow pricing):</b> Издержки MC находятся внутри разрыва MR ($190–$235). Менять цену $275 невыгодно из-за реакции конкурентов.'
+                : '<b>Выход из коридора жёсткости:</b> Издержки или регуляторный шок пробили порог — рынок вынужден пересматривать цену и объём.') + sourcesFooter;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => { initCournot(); updateCournot(); });
+    </script>
+</body>
+</html>
