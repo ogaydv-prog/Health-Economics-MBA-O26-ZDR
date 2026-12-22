@@ -775,7 +775,7 @@
             <section id="view-mba" class="view-section">
                 <header class="mb-6">
                     <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold mb-2" style="background: var(--bg-accent-soft); color: var(--accent-text);">Командный сквозной кейс • 21 участник • 5 команд</div>
-                    <h2 class="text-xl md:text-3xl font-black text-main mb-2">MBA-кейс «Решение о покрытии семаглутида»</h2>
+                    <h2 class="text-xl md:text-3xl font-black text-main mb-2">MBA-кейс «Семаглутид: ценность, бюджет и рыночные последствия»</h2>
                     <p class="text-sub leading-relaxed text-sm md:text-base">Две общие задачи проверяют CEA/HTA и пятилетнее влияние на бюджет. Третья задача различается по командам и связывает GLP-1 с изменением спроса на смежных рынках. Все цифры в заданиях — учебные условные данные.</p>
                 </header>
 
@@ -794,12 +794,10 @@
                             <div id="mba-roster" class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3"></div>
                         </div>
                         <div class="subtle-box p-4 rounded-xl">
-                            <div class="text-[10px] font-bold uppercase tracking-wider text-mut">Организация работы</div>
+                            <div class="text-[10px] font-bold uppercase tracking-wider text-mut">Формат и время</div>
                             <ul class="text-xs text-sub mt-2 space-y-1.5 list-disc pl-4">
-                                <li>90 минут на расчёты и решение.</li>
-                                <li>5 минут на защиту, 2 минуты на вопросы.</li>
-                                <li>Роли: аналитик HTA, BIA-аналитик, стратег, спикер; в команде 1 также рецензент.</li>
-                                <li>Итог: три графика и три записки по 70–120 слов.</li>
+                                <li>90 минут командной работы: два блока по 45 минут.</li>
+                                <li>10 минут на команду: до 7 минут на защиту и 3 минуты на вопросы.</li>
                             </ul>
                         </div>
                     </div>
@@ -893,14 +891,14 @@
                             <div class="chart-container" style="height:240px"><canvas id="mbaSpillChart"></canvas></div>
                         </div>
                     </div>
-                    <label class="block text-xs font-bold text-main mt-4">Записка 3, 70–120 слов: механизм спроса, расчёт, риск ложной причинности и управленческое решение для выбранного сектора.
-                        <textarea id="mba-answer-3" rows="4" class="w-full mt-2 p-3 rounded-xl subtle-box text-main" placeholder="Введите вывод по сектору вашей команды…"></textarea>
+                    <label class="block text-xs font-bold text-main mt-4">Записка 3, 50–70 слов: механизм спроса, расчёт, риск ложной причинности и управленческое решение для выбранного сектора.
+                        <textarea id="mba-answer-3" rows="3" class="w-full mt-2 p-3 rounded-xl subtle-box text-main" placeholder="Введите вывод по сектору вашей команды…"></textarea>
                     </label>
                 </div>
 
                 <div class="surface-card rounded-xl p-4 md:p-5">
                     <h3 class="font-black text-main mb-3">Рубрика, 100 баллов</h3>
-                    <div class="overflow-x-auto"><table class="w-full text-xs text-left"><thead><tr class="text-mut border-b" style="border-color:var(--border-color)"><th class="p-2">Критерий</th><th class="p-2">Баллы</th><th class="p-2">Что считается сильным результатом</th></tr></thead><tbody class="text-sub"><tr class="border-b" style="border-color:var(--border-color)"><td class="p-2 font-bold text-main">HTA / CEA</td><td class="p-2 mono">35</td><td class="p-2">Верные ΔCost, ΔQALY, ICER/INMB; корректный квадрант; решение связано с WTP и неопределённостью.</td></tr><tr class="border-b" style="border-color:var(--border-color)"><td class="p-2 font-bold text-main">Budget Impact</td><td class="p-2 mono">35</td><td class="p-2">Учитываются uptake и persistence; показан бюджетный лимит; предложено исполнимое ценовое соглашение.</td></tr><tr><td class="p-2 font-bold text-main">Spillover и защита</td><td class="p-2 mono">30</td><td class="p-2">Наблюдение не выдаётся за причинность; расчёт прозрачен; есть альтернативное объяснение и конкретное действие.</td></tr></tbody></table></div>
+                    <div class="overflow-x-auto"><table class="w-full text-xs text-left"><thead><tr class="text-mut border-b" style="border-color:var(--border-color)"><th class="p-2">Критерий</th><th class="p-2">Баллы</th><th class="p-2">Что считается сильным результатом</th></tr></thead><tbody class="text-sub"><tr class="border-b" style="border-color:var(--border-color)"><td class="p-2 font-bold text-main">Расчёты HTA / CEA</td><td class="p-2 mono">20</td><td class="p-2">Верные ΔCost, ΔQALY, ICER и INMB; корректно определён квадрант cost-effectiveness plane.</td></tr><tr class="border-b" style="border-color:var(--border-color)"><td class="p-2 font-bold text-main">Интерпретация и решение о возмещении</td><td class="p-2 mono">15</td><td class="p-2">Решение связано с WTP и неопределённостью; указаны условие пересмотра и приемлемая альтернатива.</td></tr><tr class="border-b" style="border-color:var(--border-color)"><td class="p-2 font-bold text-main">Budget Impact</td><td class="p-2 mono">25</td><td class="p-2">Корректно применены популяция, uptake и persistence; показаны накопленный BIA и бюджетный лимит.</td></tr><tr class="border-b" style="border-color:var(--border-color)"><td class="p-2 font-bold text-main">Ценовая стратегия / MEA</td><td class="p-2 mono">10</td><td class="p-2">Предложены исполнимая цена, rebate, таргетирование или соглашение о разделении риска.</td></tr><tr class="border-b" style="border-color:var(--border-color)"><td class="p-2 font-bold text-main">Spillover и причинность</td><td class="p-2 mono">20</td><td class="p-2">Наблюдение не выдаётся за причинность; расчёт прозрачен; есть альтернативное объяснение и управленческое действие.</td></tr><tr><td class="p-2 font-bold text-main">Защита и ответы на вопросы</td><td class="p-2 mono">10</td><td class="p-2">Позиция изложена кратко и согласованно; команда защищает допущения и отвечает на возражения.</td></tr></tbody></table></div>
                 </div>
 
                 <div class="surface-card rounded-xl p-4 md:p-5 mt-5">
@@ -923,6 +921,16 @@
                         <div class="overflow-x-auto"><table class="w-full text-[10px]"><thead><tr class="text-mut"><th class="p-1 text-left">Команда</th><th class="p-1">INMB, млн ₸</th><th class="p-1">BIA, млн ₸</th><th class="p-1">Решение</th></tr></thead><tbody id="mba-compare-rows"></tbody></table></div>
                         <div class="chart-container" style="height:260px"><canvas id="mbaCompareChart"></canvas></div>
                     </div>
+                </div>
+
+                <div class="surface-card rounded-xl p-4 md:p-5 mt-5 border-l-4" style="border-left-color:var(--accent)">
+                    <h3 class="font-black text-main mb-3">Четыре обязательных правила интерпретации</h3>
+                    <ol class="text-xs md:text-sm text-sub space-y-2 list-decimal pl-5 leading-relaxed">
+                        <li><strong class="text-main">Положительный INMB не гарантирует бюджетной доступности.</strong></li>
+                        <li><strong class="text-main">Параметры нельзя подбирать только ради желаемого результата.</strong> Каждое изменение должно сопровождаться экономическим или клиническим обоснованием.</li>
+                        <li><strong class="text-main">Spillover-коэффициенты являются учебными сценариями, а не рыночным прогнозом.</strong></li>
+                        <li><strong class="text-main">Итоговое решение должно опираться минимум на три основания:</strong> ICER/INMB, пятилетний BIA и неопределённость.</li>
+                    </ol>
                 </div>
             </section>
 
@@ -1564,7 +1572,8 @@
         }
         async function submitMbaTeamSolution() {
             const answers=['mba-answer-1','mba-answer-2','mba-answer-3'].map(id=>document.getElementById(id).value.trim()), counts=answers.map(mbaWords);
-            const invalid=counts.findIndex(count=>count<70||count>120); if(invalid>=0){mbaStatus(`⚠️ Записка ${invalid+1}: ${counts[invalid]} слов. Требуется 70–120.`);document.getElementById('mba-answer-'+(invalid+1)).focus();return;}
+            const wordLimits=[[70,120],[70,120],[50,70]], invalid=counts.findIndex((count,index)=>count<wordLimits[index][0]||count>wordLimits[index][1]);
+            if(invalid>=0){const [min,max]=wordLimits[invalid];mbaStatus(`⚠️ Записка ${invalid+1}: ${counts[invalid]} слов. Требуется ${min}–${max}.`);document.getElementById('mba-answer-'+(invalid+1)).focus();return;}
             saveMbaDraft(); const team=mbaTeams[mbaTeamIndex], button=document.getElementById('mba-submit-btn');
             const ceInmb=parseFloat(document.getElementById('mba-ce-nmb').innerText)||0, biaTotal=parseFloat(document.getElementById('mba-bia-total').innerText)||0;
             const payload={teamNumber:mbaTeamIndex+1,teamName:team.name,members:team.members.map(member=>member[0]).join(', '),cePrice:mbaNum('mba-ce-price'),ceOther:mbaNum('mba-ce-other'),ceAvoided:mbaNum('mba-ce-avoided'),ceQaly:mbaNum('mba-ce-qaly'),ceWtp:mbaNum('mba-ce-wtp'),cePersist:mbaNum('mba-ce-persist'),ceIcer:document.getElementById('mba-ce-icer').innerText,ceInmb,ceThreshold:parseFloat(document.getElementById('mba-ce-threshold').innerText)||0,biaPop:mbaNum('mba-bia-pop'),biaCost:mbaNum('mba-bia-cost'),biaPersist:mbaNum('mba-bia-persist'),biaCap:mbaNum('mba-bia-cap'),biaUptake:[...document.querySelectorAll('.mba-uptake')].map(x=>x.value).join('/'),biaTotal,biaMaxCost:parseFloat(document.getElementById('mba-bia-maxcost').innerText)||0,spillPen:mbaNum('mba-spill-pen'),spillLoss:mbaNum('mba-spill-loss'),spillElasticity:mbaNum('mba-spill-elasticity'),spillMarket:mbaNum('mba-spill-market'),spillDemandPct:parseFloat(document.getElementById('mba-spill-demand').innerText)||0,spillRevenue:parseFloat(document.getElementById('mba-spill-revenue').innerText)||0,decision:document.getElementById('mba-team-decision').value,answer1:answers[0],answer2:answers[1],answer3:answers[2]};
