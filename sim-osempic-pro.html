@@ -905,7 +905,20 @@
 
                 <div class="surface-card rounded-xl p-4 md:p-5 mt-5">
                     <h3 class="font-black text-main">Сводная доска защиты: сравнение пяти решений</h3>
-                    <p class="text-xs text-mut mt-1 mb-4">После защиты каждая команда вносит свой INMB и накопленный BIA. Точки выше нуля по INMB создают ценность; движение вправо означает большую нагрузку на бюджет.</p>
+                    <p class="text-xs text-mut mt-1 mb-4">После защиты каждая команда отправляет рассчитанные INMB, накопленный BIA, решение и три аналитические записки. Точки выше нуля по INMB создают ценность; движение вправо означает большую нагрузку на бюджет.</p>
+                    <div class="flex flex-wrap items-center gap-3 mb-4 p-3 rounded-xl subtle-box">
+                        <label class="text-xs font-bold text-main">Итоговое решение команды:
+                            <select id="mba-team-decision" class="ml-2 p-1.5 rounded-lg surface-card text-xs font-bold text-main">
+                                <option value="Таргетировать">Таргетировать</option>
+                                <option value="Полное покрытие">Полное покрытие</option>
+                                <option value="MEA">MEA</option>
+                                <option value="Не покрывать">Не покрывать</option>
+                            </select>
+                        </label>
+                        <button type="button" id="mba-submit-btn" class="px-4 py-2 rounded-lg text-xs font-extrabold text-white cursor-pointer disabled:opacity-50" style="background: var(--accent);">📤 Отправить решение</button>
+                        <button type="button" id="mba-refresh-btn" class="px-3 py-2 rounded-lg text-xs font-extrabold surface-card cursor-pointer">🔄 Обновить доску</button>
+                        <span id="mba-submit-status" class="text-xs font-semibold text-mut" role="status" aria-live="polite">Черновик сохраняется автоматически на этом устройстве.</span>
+                    </div>
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
                         <div class="overflow-x-auto"><table class="w-full text-[10px]"><thead><tr class="text-mut"><th class="p-1 text-left">Команда</th><th class="p-1">INMB, млн ₸</th><th class="p-1">BIA, млн ₸</th><th class="p-1">Решение</th></tr></thead><tbody id="mba-compare-rows"></tbody></table></div>
                         <div class="chart-container" style="height:260px"><canvas id="mbaCompareChart"></canvas></div>
@@ -1474,6 +1487,40 @@
         document.getElementById('mba-compare-rows').innerHTML=mbaTeams.map((t,i)=>`<tr class="border-t" style="border-color:var(--border-color)"><td class="p-1 font-bold text-main">${i+1}</td><td class="p-1"><input class="mba-compare-nmb w-20 p-1 rounded subtle-box mono" type="number" step="0.1" value="0"></td><td class="p-1"><input class="mba-compare-bia w-20 p-1 rounded subtle-box mono" type="number" step="100" value="6000"></td><td class="p-1"><select class="mba-compare-decision p-1 rounded subtle-box"><option>Таргетировать</option><option>Полное покрытие</option><option>MEA</option><option>Не покрывать</option></select></td></tr>`).join('');
         const mbaCompareChart = new Chart(document.getElementById('mbaCompareChart'), {type:'scatter',data:{datasets:mbaTeams.map((t,i)=>({label:'Команда '+(i+1),data:[],backgroundColor:compareColors[i],pointRadius:7}))},options:{...commonChartOptions,scales:{x:{title:{display:true,text:'Накопленный BIA, млн ₸',color:'#64748b'},ticks:{color:'#64748b'},grid:{color:'rgba(148,163,184,.18)'}},y:{title:{display:true,text:'INMB, млн ₸/пациент',color:'#64748b'},ticks:{color:'#64748b'},grid:{color:'rgba(148,163,184,.18)'}}}}});
         const mbaNum = id => Number(document.getElementById(id).value) || 0;
+        const MBA_GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwHRFhzbdQy8BHDwmOlEwX7GS9Q64VsGUYXcuAqMtSupc-cXJfgqadf9AcztctvZ1ZQ2w/exec';
+        const mbaTeamDefaults = [
+            {cePrice:2.40,ceOther:.20,ceAvoided:.80,ceQaly:.09,ceWtp:20,cePersist:75,biaPop:5000,biaCost:1.80,biaPersist:75,biaCap:6000,uptake:[15,25,35,40,45],spillPen:11,spillLoss:15,spillElasticity:1,spillMarket:1000},
+            {cePrice:2.20,ceOther:.18,ceAvoided:.70,ceQaly:.08,ceWtp:18,cePersist:70,biaPop:6000,biaCost:1.68,biaPersist:70,biaCap:5500,uptake:[10,20,30,35,40],spillPen:11,spillLoss:15,spillElasticity:1,spillMarket:1200},
+            {cePrice:2.60,ceOther:.22,ceAvoided:.90,ceQaly:.10,ceWtp:22,cePersist:80,biaPop:4200,biaCost:1.92,biaPersist:80,biaCap:6500,uptake:[15,20,30,40,45],spillPen:11,spillLoss:15,spillElasticity:1,spillMarket:900},
+            {cePrice:1.95,ceOther:.15,ceAvoided:.60,ceQaly:.07,ceWtp:16,cePersist:78,biaPop:7500,biaCost:1.50,biaPersist:78,biaCap:7000,uptake:[10,15,25,30,35],spillPen:11,spillLoss:15,spillElasticity:1,spillMarket:800},
+            {cePrice:2.80,ceOther:.25,ceAvoided:.95,ceQaly:.11,ceWtp:24,cePersist:72,biaPop:3800,biaCost:2.10,biaPersist:72,biaCap:5800,uptake:[12,22,32,38,42],spillPen:11,spillLoss:15,spillElasticity:1,spillMarket:1100}
+        ];
+        const mbaDraftKey = index => 'almau_ozempic_mba_draft_v2_team_' + (index + 1);
+        const mbaStatus = message => { document.getElementById('mba-submit-status').innerText = message; };
+        const mbaWords = value => value.trim() ? value.trim().split(/\s+/).length : 0;
+
+        function collectMbaDraft() {
+            return {
+                cePrice:mbaNum('mba-ce-price'),ceOther:mbaNum('mba-ce-other'),ceAvoided:mbaNum('mba-ce-avoided'),ceQaly:mbaNum('mba-ce-qaly'),ceWtp:mbaNum('mba-ce-wtp'),cePersist:mbaNum('mba-ce-persist'),
+                biaPop:mbaNum('mba-bia-pop'),biaCost:mbaNum('mba-bia-cost'),biaPersist:mbaNum('mba-bia-persist'),biaCap:mbaNum('mba-bia-cap'),uptake:[...document.querySelectorAll('.mba-uptake')].map(x=>Number(x.value)||0),
+                spillPen:mbaNum('mba-spill-pen'),spillLoss:mbaNum('mba-spill-loss'),spillElasticity:mbaNum('mba-spill-elasticity'),spillMarket:mbaNum('mba-spill-market'),
+                decision:document.getElementById('mba-team-decision').value,
+                answer1:document.getElementById('mba-answer-1').value,answer2:document.getElementById('mba-answer-2').value,answer3:document.getElementById('mba-answer-3').value
+            };
+        }
+        function saveMbaDraft() {
+            try { localStorage.setItem(mbaDraftKey(mbaTeamIndex), JSON.stringify(collectMbaDraft())); } catch (_) {}
+        }
+        function loadMbaDraft(index) {
+            const defaults=mbaTeamDefaults[index]; let draft={};
+            try { draft=JSON.parse(localStorage.getItem(mbaDraftKey(index))||'{}')||{}; } catch (_) { draft={}; }
+            const d={...defaults,...draft};
+            document.getElementById('mba-ce-price').value=d.cePrice; document.getElementById('mba-ce-other').value=d.ceOther; document.getElementById('mba-ce-avoided').value=d.ceAvoided; document.getElementById('mba-ce-qaly').value=d.ceQaly; document.getElementById('mba-ce-wtp').value=d.ceWtp; document.getElementById('mba-ce-persist').value=d.cePersist;
+            document.getElementById('mba-bia-pop').value=d.biaPop; document.getElementById('mba-bia-cost').value=d.biaCost; document.getElementById('mba-bia-persist').value=d.biaPersist; document.getElementById('mba-bia-cap').value=d.biaCap;
+            document.querySelectorAll('.mba-uptake').forEach((x,i)=>x.value=(d.uptake||defaults.uptake)[i]??defaults.uptake[i]);
+            document.getElementById('mba-spill-pen').value=d.spillPen; document.getElementById('mba-spill-loss').value=d.spillLoss; document.getElementById('mba-spill-elasticity').value=d.spillElasticity; document.getElementById('mba-spill-market').value=d.spillMarket;
+            document.getElementById('mba-team-decision').value=d.decision||'Таргетировать'; document.getElementById('mba-answer-1').value=d.answer1||''; document.getElementById('mba-answer-2').value=d.answer2||''; document.getElementById('mba-answer-3').value=d.answer3||'';
+        }
 
         function updateMbaCe() {
             const price=mbaNum('mba-ce-price'), other=mbaNum('mba-ce-other'), avoided=mbaNum('mba-ce-avoided'), qaly=Math.max(.0001,mbaNum('mba-ce-qaly')), wtp=mbaNum('mba-ce-wtp'), persist=mbaNum('mba-ce-persist')/100;
@@ -1483,6 +1530,7 @@
             document.getElementById('mba-ce-nmb').innerText=nmb.toFixed(2)+' млн ₸';
             document.getElementById('mba-ce-threshold').innerText=Math.max(0,threshold).toFixed(2)+' млн ₸/год';
             const maxX=Math.max(.1,dq*1.35); mbaCeChart.data.datasets[0].data=[{x:dq,y:dc}]; mbaCeChart.data.datasets[1].data=[{x:0,y:0},{x:maxX,y:maxX*wtp}]; mbaCeChart.options.scales.x.min=Math.min(-.02,dq*-.15); mbaCeChart.options.scales.x.max=maxX; mbaCeChart.options.scales.y.min=Math.min(-1,dc*-.25); mbaCeChart.options.scales.y.max=Math.max(1,dc*1.35,maxX*wtp*1.1); mbaCeChart.update();
+            saveMbaDraft();
         }
         function updateMbaBia() {
             const pop=mbaNum('mba-bia-pop'), cost=mbaNum('mba-bia-cost'), persist=mbaNum('mba-bia-persist')/100, cap=mbaNum('mba-bia-cap');
@@ -1490,6 +1538,7 @@
             uptake.forEach((u,i)=>{const treated=pop*u*Math.pow(persist,i); exposure+=treated; cumulative+=treated*cost; cum.push(cumulative);});
             document.getElementById('mba-bia-total').innerText=cumulative.toFixed(0)+' млн ₸'; document.getElementById('mba-bia-maxcost').innerText=(exposure?cap/exposure:0).toFixed(2)+' млн ₸/пациент';
             mbaBiaChart.data.datasets[0].data=cum; mbaBiaChart.data.datasets[1].data=[1,2,3,4,5].map(y=>cap*y/5); mbaBiaChart.update();
+            saveMbaDraft();
         }
         function updateMbaSpill() {
             const t=mbaTeams[mbaTeamIndex], pen=mbaNum('mba-spill-pen'), loss=mbaNum('mba-spill-loss'), elasticity=mbaNum('mba-spill-elasticity'), market=mbaNum('mba-spill-market');
@@ -1497,18 +1546,44 @@
             document.getElementById('mba-spill-demand').innerText=(base>=0?'+':'')+base.toFixed(1)+'%'; document.getElementById('mba-spill-demand').className='text-sm font-black mono '+(base>=0?'text-emerald-500':'text-rose-500');
             const revenue=market*base/100; document.getElementById('mba-spill-revenue').innerText=(revenue>=0?'+':'')+revenue.toFixed(1)+' млн ₸'; document.getElementById('mba-spill-revenue').className='text-sm font-black mono '+(revenue>=0?'text-emerald-500':'text-rose-500');
             mbaSpillChart.data.datasets[0].data=scenarios.map(x=>Number(x.toFixed(1))); mbaSpillChart.update();
+            saveMbaDraft();
         }
         function updateMbaCompare() { const nmb=[...document.querySelectorAll('.mba-compare-nmb')].map(x=>Number(x.value)||0), bia=[...document.querySelectorAll('.mba-compare-bia')].map(x=>Number(x.value)||0); mbaCompareChart.data.datasets.forEach((d,i)=>d.data=[{x:bia[i],y:nmb[i]}]); mbaCompareChart.update(); }
+        function setMbaBoardRow(index,nmb,bia,decision) {
+            const nmbInputs=document.querySelectorAll('.mba-compare-nmb'), biaInputs=document.querySelectorAll('.mba-compare-bia'), decisions=document.querySelectorAll('.mba-compare-decision');
+            if(nmbInputs[index]) nmbInputs[index].value=Number(nmb).toFixed(2); if(biaInputs[index]) biaInputs[index].value=Number(bia).toFixed(0); if(decisions[index]) decisions[index].value=decision||'Таргетировать';
+        }
+        async function loadMbaCompareBoard(silent=false,expected=null) {
+            try {
+                const response=await fetch(MBA_GAS_WEB_APP_URL+'?t='+Date.now(),{cache:'no-store'}); if(!response.ok) throw new Error('HTTP '+response.status);
+                const data=await response.json(); if(!data.ok||!Array.isArray(data.teams)) throw new Error(data.error||'Некорректный ответ');
+                data.teams.forEach(team=>{const index=Number(team.teamNumber)-1;if(index>=0&&index<5)setMbaBoardRow(index,team.ceInmb,team.biaTotal,team.decision);}); updateMbaCompare();
+                if(expected){const found=data.teams.find(team=>Number(team.teamNumber)===expected.teamNumber);const confirmed=!!found&&Math.abs(Number(found.ceInmb)-expected.ceInmb)<.011&&Math.abs(Number(found.biaTotal)-expected.biaTotal)<1; mbaStatus(confirmed?'✅ Отправка подтверждена общей доской.':'⚠️ Запрос отправлен, но новая запись пока не подтверждена. Нажмите «Обновить доску».');return confirmed;}
+                if(!silent) mbaStatus('🔄 Общая доска обновлена.'); return true;
+            } catch (error) { if(!silent) mbaStatus('⚠️ Не удалось загрузить общую доску: '+error.message); return false; }
+        }
+        async function submitMbaTeamSolution() {
+            const answers=['mba-answer-1','mba-answer-2','mba-answer-3'].map(id=>document.getElementById(id).value.trim()), counts=answers.map(mbaWords);
+            const invalid=counts.findIndex(count=>count<70||count>120); if(invalid>=0){mbaStatus(`⚠️ Записка ${invalid+1}: ${counts[invalid]} слов. Требуется 70–120.`);document.getElementById('mba-answer-'+(invalid+1)).focus();return;}
+            saveMbaDraft(); const team=mbaTeams[mbaTeamIndex], button=document.getElementById('mba-submit-btn');
+            const ceInmb=parseFloat(document.getElementById('mba-ce-nmb').innerText)||0, biaTotal=parseFloat(document.getElementById('mba-bia-total').innerText)||0;
+            const payload={teamNumber:mbaTeamIndex+1,teamName:team.name,members:team.members.map(member=>member[0]).join(', '),cePrice:mbaNum('mba-ce-price'),ceOther:mbaNum('mba-ce-other'),ceAvoided:mbaNum('mba-ce-avoided'),ceQaly:mbaNum('mba-ce-qaly'),ceWtp:mbaNum('mba-ce-wtp'),cePersist:mbaNum('mba-ce-persist'),ceIcer:document.getElementById('mba-ce-icer').innerText,ceInmb,ceThreshold:parseFloat(document.getElementById('mba-ce-threshold').innerText)||0,biaPop:mbaNum('mba-bia-pop'),biaCost:mbaNum('mba-bia-cost'),biaPersist:mbaNum('mba-bia-persist'),biaCap:mbaNum('mba-bia-cap'),biaUptake:[...document.querySelectorAll('.mba-uptake')].map(x=>x.value).join('/'),biaTotal,biaMaxCost:parseFloat(document.getElementById('mba-bia-maxcost').innerText)||0,spillPen:mbaNum('mba-spill-pen'),spillLoss:mbaNum('mba-spill-loss'),spillElasticity:mbaNum('mba-spill-elasticity'),spillMarket:mbaNum('mba-spill-market'),spillDemandPct:parseFloat(document.getElementById('mba-spill-demand').innerText)||0,spillRevenue:parseFloat(document.getElementById('mba-spill-revenue').innerText)||0,decision:document.getElementById('mba-team-decision').value,answer1:answers[0],answer2:answers[1],answer3:answers[2]};
+            button.disabled=true; mbaStatus('Отправка решения…');
+            try { await fetch(MBA_GAS_WEB_APP_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)}); setMbaBoardRow(mbaTeamIndex,ceInmb,biaTotal,payload.decision);updateMbaCompare();mbaStatus('Запрос передан; проверяю запись…');await new Promise(resolve=>setTimeout(resolve,1500));await loadMbaCompareBoard(true,{teamNumber:mbaTeamIndex+1,ceInmb,biaTotal}); }
+            catch(error){mbaStatus('❌ Не удалось отправить: '+error.message);} finally {button.disabled=false;}
+        }
         function selectMbaTeam(index) {
             mbaTeamIndex=index; const t=mbaTeams[index]; document.getElementById('mba-team-name').innerText=t.name; document.getElementById('mba-spill-title').innerText='Spillover-анализ: '+t.focus; document.getElementById('mba-spill-brief').innerText=t.brief;
             document.getElementById('mba-roster').innerHTML=t.members.map((m,i)=>`<div class="surface-card p-2.5 rounded-lg"><div class="text-xs font-bold text-main">${i===0?'★ ':''}${m[0]}</div><div class="text-[10px] text-mut mt-0.5">${m[1]}</div></div>`).join('');
             document.querySelectorAll('.mba-team-btn').forEach((b,i)=>{b.className='mba-team-btn px-3 py-2 rounded-lg text-xs font-extrabold '+(i===index?'text-white':'subtle-box'); b.style.background=i===index?'var(--accent)':'';});
-            updateMbaSpill();
+            loadMbaDraft(index); updateMbaCe(); updateMbaBia(); updateMbaSpill(); mbaStatus('Черновик команды '+(index+1)+' сохраняется автоматически на этом устройстве.');
         }
         ['mba-ce-price','mba-ce-other','mba-ce-avoided','mba-ce-qaly','mba-ce-wtp','mba-ce-persist'].forEach(id=>document.getElementById(id).addEventListener('input',updateMbaCe));
         ['mba-bia-pop','mba-bia-cost','mba-bia-persist','mba-bia-cap'].forEach(id=>document.getElementById(id).addEventListener('input',updateMbaBia)); document.querySelectorAll('.mba-uptake').forEach(x=>x.addEventListener('input',updateMbaBia));
         ['mba-spill-pen','mba-spill-loss','mba-spill-elasticity','mba-spill-market'].forEach(id=>document.getElementById(id).addEventListener('input',updateMbaSpill)); document.querySelectorAll('.mba-team-btn').forEach((b,i)=>b.addEventListener('click',()=>selectMbaTeam(i)));
         document.querySelectorAll('.mba-compare-nmb, .mba-compare-bia').forEach(x=>x.addEventListener('input',updateMbaCompare));
+        ['mba-answer-1','mba-answer-2','mba-answer-3'].forEach(id=>document.getElementById(id).addEventListener('input',saveMbaDraft)); document.getElementById('mba-team-decision').addEventListener('change',saveMbaDraft);
+        document.getElementById('mba-submit-btn').addEventListener('click',submitMbaTeamSolution); document.getElementById('mba-refresh-btn').addEventListener('click',()=>loadMbaCompareBoard(false));
 
         function syncChartThemes() {
             const tickColor = currentTheme === 'dark' ? '#94a3b8' : '#64748b';
