@@ -97,7 +97,7 @@
             box-shadow: 0 4px 12px rgba(0, 51, 141, 0.22);
         }
 
-        /* ==================== 5 КАРТОЧЕК В ОДИН РЯД С РОВНЫМ МИЛЛИМЕТРОВЫМ ЗАЗОРОМ ==================== */
+        /* ==================== 5 КАРТОЧЕК В ОДИН РЯД ==================== */
         .cards-stage {
             flex: 1;
             width: 100%;
@@ -117,7 +117,7 @@
             width: 100%;
         }
 
-        /* Тонкая рамка (1.5px) и ровный просвет (4px) по всему периметру карточки */
+        /* Тонкая рамка строго в обвод картинки без внутреннего отступа */
         .module-card {
             display: inline-flex;
             align-items: center;
@@ -129,7 +129,7 @@
             background: #ffffff;
             border: 1.5px solid #94a3b8;
             border-radius: 14px;
-            padding: 4px;
+            padding: 0;
             overflow: hidden;
             line-height: 0;
             box-shadow: 0 4px 12px rgba(15, 23, 42, 0.09);
@@ -145,7 +145,7 @@
             height: clamp(216px, 21vw, 295px);
             width: auto;
             max-width: 100%;
-            border-radius: 10px;
+            border-radius: 0;
             transition: transform 0.28s ease, filter 0.28s ease;
         }
 
@@ -154,7 +154,7 @@
             border-color: #00338D;
             box-shadow:
                 0 12px 24px rgba(0, 51, 141, 0.18),
-                0 0 0 3px rgba(0, 51, 141, 0.16);
+                0 0 0 2.5px rgba(0, 51, 141, 0.14);
             z-index: 5;
         }
 
@@ -285,12 +285,11 @@
 
             .module-card {
                 width: 100%;
-                padding: 3px;
+                padding: 0;
                 border-radius: 12px;
                 overflow: hidden;
             }
 
-            /* Последняя нечётная карточка занимает ширину одной колонки, но стоит ровно по центру */
             .module-card:last-child:nth-child(odd) {
                 grid-column: 1 / -1;
                 width: calc((100% - 10px) / 2);
@@ -301,7 +300,7 @@
                 width: 100%;
                 height: auto;
                 max-width: 100%;
-                border-radius: 9px;
+                border-radius: 0;
             }
 
             .module-card:hover {
