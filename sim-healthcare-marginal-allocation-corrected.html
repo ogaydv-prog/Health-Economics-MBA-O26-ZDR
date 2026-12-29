@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Предельный анализ и распределение ресурсов — AlmaU GSB</title>
+<style>:root{
+ --bg:#090c19;--panel:#12182a;--surface:#171e32;--inset:#0b1020;--edge:#27324c;
+ --text:#eef2ff;--muted:#a0aac4;--dim:#7785a4;--grid:#29344b;--violet:#a892ff;
+ --aqua:#46d9c5;--blue:#5cbdfa;--pink:#f594c5;--amber:#f6b85e;--green:#6fe7a9;--red:#ff7e9f;
+ --shadow:0 10px 32px #05091b66;--header:73px;--sans:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+ --ref:#5cbdfa;--reg:#8c9eff;--prep:#46d9c5;--diag:#c7a2ff;--report:#f6b85e;--follow:#6fe7a9;
+ --done:#4cdeb3;--repeat:#f594c5;--queue:#f6b85e;--drop:#ff7e9f
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 40% -20%,#25284c 0%,transparent 52%),var(--bg);color:var(--text);font:15px/1.55 var(--sans);min-height:100vh}
+body.light{--bg:#f3f5fb;--panel:#fff;--surface:#f7f8fd;--inset:#f0f3fa;--edge:#c9d2e6;--text:#19243e;--muted:#4b5b78;--dim:#64748b;--grid:#dae0ed;--shadow:0 10px 26px #28395b12;--violet:#7455bd;--aqua:#008e83;--blue:#177db8;--pink:#a44985;--amber:#a66313;--green:#187e54;--red:#b6335b;--ref:#177db8;--reg:#505fc2;--prep:#008e83;--diag:#8058c5;--report:#a66313;--follow:#187e54;--done:#007f67;--repeat:#a44985;--queue:#a66313;--drop:#b6335b;background:var(--bg)}
+button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--aqua);outline-offset:3px}
+header{position:sticky;top:0;z-index:20;background:linear-gradient(120deg,#131a36,#16172c 60%,#13253a);color:#f4f7ff;border-bottom:1px solid #3b4664;box-shadow:0 6px 20px #04071366}
+.header-inner{display:flex;align-items:center;gap:22px;max-width:1640px;margin:auto;padding:14px 25px;min-height:73px}
+.logo{width:148px;height:67px;object-fit:contain;flex:0 0 auto}.brand-divider{height:47px;width:1px;background:#515774}.head-text{flex:1;min-width:0}.head-text h1{font-size:clamp(1rem,1.6vw,1.46rem);margin:0;font-weight:750;letter-spacing:-.025em;line-height:1.23}.head-text p{font-size:.77rem;color:#b9c5e3;margin:4px 0 0}
+.head-controls{display:flex;align-items:center;gap:8px}.seg{display:flex;align-items:center;border:1px solid #58627e;border-radius:9px;padding:3px;gap:3px}.head-controls button{border:0;background:transparent;color:#c7d3ec;border-radius:6px;padding:6px 10px;font-size:.83rem;font-weight:650}.head-controls button.active{background:#a892ff;color:#131629}.head-controls button:hover:not(.active){background:#354065}
+.logo[hidden],.logo-fallback[hidden]{display:none!important}.logo-fallback{color:#f4f6ff;font-weight:750;line-height:1.15;max-width:130px;font-size:1rem;flex:none}.shell{max-width:1640px;margin:auto;padding:21px 25px 34px}.intro{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin:0 0 15px}.intro h2{font-size:clamp(1.32rem,2.5vw,2rem);line-height:1.2;font-weight:730;letter-spacing:-.04em;margin:0 0 6px}.intro p{color:var(--muted);margin:0;font-size:.88rem}.intro aside{color:var(--muted);font-size:.77rem;text-align:right;white-space:nowrap}
+.nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin-bottom:17px}.tab{border:1px solid var(--edge);background:linear-gradient(145deg,var(--surface),var(--panel));color:var(--muted);padding:13px 11px;border-radius:11px;font-weight:680;font-size:.83rem;min-width:0;display:flex;align-items:center;gap:9px;line-height:1.2;text-align:left;min-height:54px;transition:border-color .15s,box-shadow .15s}.tab svg{width:20px;height:20px;flex:none;color:var(--violet)}.tab.active{border-color:var(--violet);color:var(--text);background:color-mix(in srgb,var(--violet) 12%,var(--panel));box-shadow:inset 0 -2px var(--violet),0 0 12px color-mix(in srgb,var(--violet) 13%,transparent)}.tab:hover{border-color:var(--violet)}
+.nav .tab{--nav-accent:#ffca62;border-color:color-mix(in srgb,var(--nav-accent) 35%,var(--edge));background:linear-gradient(145deg,color-mix(in srgb,var(--nav-accent) 9%,var(--surface)),var(--panel))}.nav .tab:nth-child(2){--nav-accent:#ff435f}.nav .tab:nth-child(3){--nav-accent:#62e6a3}.nav .tab:nth-child(4){--nav-accent:#ce9bff}.nav .tab:nth-child(5){--nav-accent:#50baff}.nav .tab:nth-child(6){--nav-accent:#ff9c65}.nav .tab svg{color:var(--nav-accent)}.nav .tab.active{border-color:var(--nav-accent);background:color-mix(in srgb,var(--nav-accent) 19%,var(--panel));box-shadow:inset 0 -2px var(--nav-accent),0 0 12px color-mix(in srgb,var(--nav-accent) 20%,transparent)}.nav .tab:hover{border-color:var(--nav-accent)}.nav .tab span{min-width:0;overflow-wrap:anywhere}.light .nav .tab{--nav-accent:#9f6500}.light .nav .tab:nth-child(2){--nav-accent:#c91d3f}.light .nav .tab:nth-child(3){--nav-accent:#19784c}.light .nav .tab:nth-child(4){--nav-accent:#8640bb}.light .nav .tab:nth-child(5){--nav-accent:#136cb5}.light .nav .tab:nth-child(6){--nav-accent:#ad5423}
+.toolbar{display:flex;gap:13px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:15px;padding:11px 14px;background:var(--panel);border:1px solid var(--edge);border-radius:12px}.toolbar-cluster{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.toolbar label{font-size:.78rem;color:var(--muted)}.toolbar select,select.control-select{padding:7px 10px;border:1px solid var(--edge);background:var(--inset);color:var(--text);border-radius:7px;max-width:100%}.btn{background:var(--surface);border:1px solid var(--edge);color:var(--text);padding:8px 12px;white-space:normal;border-radius:8px;font-size:.83rem;font-weight:650}.btn:disabled{cursor:not-allowed;opacity:.5}.btn:hover:not(:disabled){border-color:var(--violet)}.btn.primary{background:color-mix(in srgb,var(--aqua) 15%,var(--panel));border-color:var(--aqua);color:var(--aqua)}.btn.subtle{color:var(--muted)}.status{color:var(--muted);font-size:.78rem}
+.global-kpi{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:16px}.kpi{border:1px solid var(--edge);border-top:3px solid var(--kc,var(--violet));border-radius:12px;background:linear-gradient(145deg,color-mix(in srgb,var(--kc,var(--violet)) 6%,var(--panel)),var(--panel));padding:12px 14px;min-width:0;box-shadow:var(--shadow)}.kpi small{display:block;color:var(--muted);font-size:.76rem;font-weight:600}.kpi b{display:block;color:var(--kc,var(--violet));font-weight:750;font-size:clamp(1.18rem,2.3vw,1.8rem);line-height:1.14;letter-spacing:-.035em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;margin:6px 0}.kpi .kdesc{font-size:.7rem;color:var(--dim);line-height:1.3;display:block}.pane[hidden]{display:none!important}.panel{background:var(--panel);border:1px solid var(--edge);border-radius:14px;padding:18px;min-width:0;box-shadow:var(--shadow)}.panel h3{font-size:1.03rem;font-weight:740;letter-spacing:-.012em;margin:0 0 5px}.panel h4{font-size:.88rem;margin:0 0 8px}.panel p{margin:6px 0;color:var(--muted);font-size:.88rem}.panel + .panel{margin-top:13px}.panel-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:8px}.workbench{display:grid;grid-template-columns:minmax(270px,29%) minmax(0,1fr);gap:14px;align-items:start;margin-top:14px}.workbench>.controls{position:sticky;top:calc(var(--header) + 12px);max-height:calc(100dvh - var(--header) - 26px);overflow:auto;scrollbar-width:thin}.workbench .plots{min-width:0;display:grid;gap:14px}.control-group{padding:10px 0;border-top:1px solid var(--edge)}.control-group:first-child{border-top:0}.control-group summary{font-size:.85rem;font-weight:680;color:var(--text);cursor:pointer;margin:2px 0 8px}.control-group summary::marker{color:var(--violet)}.control{margin:10px 0 14px;padding:9px 10px 8px;border-radius:9px;background:var(--surface);border:1px solid color-mix(in srgb,var(--cc) 18%,var(--edge));transition:box-shadow .2s,border-color .2s}
+.control.active{border-color:var(--cc);box-shadow:0 0 11px color-mix(in srgb,var(--cc) 18%,transparent)}.control-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.control label{font-size:.79rem;color:var(--text);font-weight:600;min-width:0;line-height:1.25}.control output{color:var(--cc);font-weight:750;font-size:.83rem;min-width:38px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.control input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:6px;border-radius:8px;display:block;background:linear-gradient(to right,var(--cc) 0 var(--pct,0%),var(--edge) var(--pct,0%) 100%);margin:15px 0 9px;cursor:pointer}
+.control input[type=range]::-webkit-slider-thumb{appearance:none;width:18px;height:18px;border:2px solid var(--panel);border-radius:50%;background:var(--cc);box-shadow:0 0 9px color-mix(in srgb,var(--cc) 60%,transparent)}.control input[type=range]::-moz-range-thumb{width:15px;height:15px;border:2px solid var(--panel);border-radius:50%;background:var(--cc);box-shadow:0 0 9px color-mix(in srgb,var(--cc) 60%,transparent)}.range-bounds{display:flex;justify-content:space-between;color:var(--dim);font-size:.7rem;font-variant-numeric:tabular-nums}.control-note{font-size:.73rem;color:var(--dim);margin-bottom:5px}.panel-scroll{overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin}
+.note{border-left:3px solid var(--violet);background:color-mix(in srgb,var(--violet) 6%,var(--surface));padding:10px 13px;border-radius:0 8px 8px 0;font-size:.8rem;color:var(--muted);margin:12px 0 0}.note strong{color:var(--text)}.note.warn{border-color:var(--amber)}.note.danger{border-color:var(--red)}.note.good{border-color:var(--aqua)}
+.chart{display:block;width:100%;height:auto;min-width:480px;max-height:430px}.chart .axis{stroke:var(--grid);stroke-width:1}.chart .tick{fill:var(--muted);font:12px var(--sans)}.chart .axis-title{fill:var(--muted);font:12px var(--sans)}.chart .value-label{font:700 12px var(--sans);paint-order:stroke;stroke:var(--inset);stroke-width:3;stroke-linejoin:round}.chart .plot-bg{fill:var(--inset);stroke:var(--edge)}.chart .bar{transition:opacity .15s}.chart .bar:hover{opacity:1!important}.legend{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:8px 0 2px;color:var(--muted);font-size:.77rem}.legend span{display:inline-flex;gap:5px;align-items:center}.legend i{display:inline-block;width:11px;height:9px;border-radius:3px;background:var(--lc);flex:0 0 auto}.mini-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}.mini-kpi{background:var(--surface);border:1px solid var(--edge);border-radius:9px;padding:10px;min-width:0}.mini-kpi small{display:block;font-size:.73rem;color:var(--muted)}.mini-kpi b{display:block;color:var(--mc,var(--text));font-size:clamp(.95rem,1.5vw,1.3rem);margin-top:4px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:13px}.tabular{overflow:auto;scrollbar-width:thin}table{border-collapse:collapse;width:100%;font-size:.8rem;min-width:540px;line-height:1.35}th,td{padding:10px 9px;border-bottom:1px solid var(--edge);text-align:right;font-variant-numeric:tabular-nums}th{color:var(--muted);font-weight:600;font-size:.73rem;vertical-align:bottom;background:var(--inset)}td:first-child,th:first-child{text-align:left}.table-total td{font-weight:730;background:var(--inset)}.formula{font-family:ui-monospace,Consolas,monospace;border:1px solid var(--edge);background:var(--inset);border-left:3px solid var(--violet);padding:12px 14px;overflow-wrap:anywhere;font-size:.82rem;margin:10px 0;color:var(--aqua)}
+
+.bar-track{height:7px;background:var(--edge);border-radius:8px;overflow:hidden;min-width:50px;margin-top:5px}.bar-track i{display:block;height:100%;background:var(--cc);border-radius:8px}
+.glossary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}.glossary-item{border:1px solid var(--edge);border-radius:9px;background:var(--surface);padding:12px;display:grid;gap:5px;min-width:0}.glossary-item strong{color:var(--amber);font-family:ui-monospace,Consolas,monospace;font-size:.9rem}.glossary-item b{font-size:.84rem;color:var(--text)}.glossary-item p{font-size:.8rem;margin:5px 0 0}@media(max-width:760px){.glossary{grid-template-columns:1fr}}.scenario-actions{display:flex;gap:8px;flex-wrap:wrap;margin:9px 0}.case-list{margin:8px 0;color:var(--muted);padding-left:22px;font-size:.88rem}.case-list li{padding:5px 0}.source-list{font-size:.82rem;color:var(--muted);padding-left:20px}.source-list li{margin:7px 0}.source-list a{color:var(--blue)}details.method{margin:12px 0;border:1px solid var(--edge);padding:8px 12px;border-radius:8px}details.method summary{cursor:pointer;font-weight:650;color:var(--violet)}.formula-details h4{margin:18px 0 7px}.formula-details .formula{line-height:1.9}.formula-details .formula sub,.formula-details .formula sup{font-size:.75em;line-height:0}.foot{border-top:1px solid var(--edge);margin-top:20px;padding-top:12px;color:var(--dim);font-size:.75rem;display:flex;justify-content:space-between;gap:10px}
+@media(max-width:1480px){.twocol{grid-template-columns:1fr}}
+@media(max-width:1250px){.nav{grid-template-columns:repeat(3,minmax(0,1fr))}.workbench{grid-template-columns:minmax(245px,30%) minmax(0,1fr)}.global-kpi{grid-template-columns:repeat(5,minmax(0,1fr))}.kpi{padding:11px}.twocol{grid-template-columns:1fr}}
+@media(max-width:900px){.header-inner{padding:10px 15px;gap:12px}.logo{width:114px;height:55px}.shell{padding:15px}.intro{align-items:flex-start}.intro aside{display:none}.global-kpi{grid-template-columns:repeat(3,minmax(0,1fr))}.workbench{grid-template-columns:1fr}.workbench>.controls{position:static;max-height:none;overflow:visible}.control-group .control-wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}.panel{padding:13px}}
+@media(max-width:560px){header{position:relative}.header-inner{flex-wrap:wrap;gap:8px}.logo{width:88px;height:48px}.brand-divider{display:none}.head-text{flex:1 1 70%}.head-controls{width:100%;justify-content:flex-end}.head-text h1{font-size:1rem}.head-text p{font-size:.66rem}.shell{padding:10px}.nav{grid-template-columns:repeat(2,minmax(0,1fr))}.tab{font-size:.75rem;padding:9px 8px;min-height:47px}.tab svg{width:16px;height:16px}.global-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.mini-grid{grid-template-columns:1fr}.control-group .control-wrap{grid-template-columns:1fr}.toolbar{padding:9px;gap:7px}.toolbar select{max-width:210px}.intro h2{font-size:1.35rem}.foot{flex-direction:column}.panel-top{flex-direction:column}.kpi b{font-size:1.35rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important;animation:none!important}}
+@media print{header,.nav,.toolbar,.controls,.head-controls,.scenario-actions{display:none!important}.shell{padding:0}.workbench{display:block}.panel,.kpi{box-shadow:none;break-inside:avoid}.pane[hidden]{display:none!important}body{background:white}}
+/* Interactive allocation and frontier graphics */
+.chart .point{cursor:pointer;transition:r .12s,opacity .12s;outline:none}.chart .point:hover,.chart .point:focus-visible{stroke:var(--text);stroke-width:2.5;r:7;opacity:1!important}.chart.tornado{max-height:none}
+.resource-bars{display:grid;gap:14px;margin:12px 0}.resource-row{background:var(--surface);border:1px solid var(--edge);border-radius:9px;padding:11px 13px}.resource-row>div:first-child{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;justify-content:space-between;font-size:.81rem}.resource-row strong{color:var(--text);font-weight:680}.resource-row span{color:var(--muted);font-variant-numeric:tabular-nums}.resource-row small{display:block;color:var(--dim);font-size:.72rem;margin-top:6px}
+@media(max-width:560px){.chart{min-width:470px}.resource-row>div:first-child{flex-direction:column;gap:2px}}
+</style>
+</head>
+<body>
+<header><div class="header-inner">
+<img class="logo" src="gsb.logo.png" alt="AlmaU Graduate School of Business" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="logo-fallback" hidden>AlmaU GSB</span>
+<div class="brand-divider" aria-hidden="true"></div>
+<div class="head-text"><h1 data-ru="Экономика здравоохранения · Симулятор 3" data-en="Health Economics · Simulator 3">Экономика здравоохранения · Симулятор 3</h1><p data-ru="MBA · Тема 6 · Управление затратами, производительностью и созданием ценности" data-en="MBA · Topic 6 · Costs, productivity and value management">MBA · Тема 6 · Управление затратами, производительностью и созданием ценности</p></div>
+<div class="head-controls"><div class="seg" aria-label="RU / EN"><button id="langRu" class="active" type="button" aria-pressed="true">RU</button><button id="langEn" type="button" aria-pressed="false">EN</button></div><div class="seg"><button id="themeBtn" type="button">Светлая</button></div></div>
+</div></header>
+<main class="shell">
+<div class="intro"><div><h2 data-ru="Предельный анализ и оптимальное распределение ресурсов" data-en="Marginal Analysis & Optimal Healthcare Resource Allocation">Предельный анализ и оптимальное распределение ресурсов</h2><p data-ru="Целочисленная оптимизация · альтернативные издержки · профилактика · справедливость" data-en="Integer optimization · opportunity costs · prevention · equity">Целочисленная оптимизация · альтернативные издержки · профилактика · справедливость</p></div><aside data-ru="Учебные управленческие задачи" data-en="Illustrative management decisions">Учебные управленческие задачи</aside></div>
+<nav class="nav" id="nav" aria-label="Sections"></nav>
+<div class="toolbar"><div class="toolbar-cluster">
+<label for="presetSelect" data-ru="Сценарий" data-en="Scenario">Сценарий</label><select id="presetSelect"></select>
+<button type="button" class="btn" data-action="reset" data-ru="Сбросить параметры" data-en="Reset parameters">Сбросить параметры</button>
+</div><span id="status" class="status" role="status" aria-live="polite"></span></div>
+<section id="kpis" class="global-kpi" aria-label="Key indicators"></section>
+<section data-pane="0" class="pane"><div class="workbench"><aside class="panel controls" id="controls0"></aside><div class="plots" id="plots0"></div></div></section>
+<section data-pane="1" class="pane" hidden><div class="workbench"><aside class="panel controls" id="controls1"></aside><div class="plots" id="plots1"></div></div></section>
+<section data-pane="2" class="pane" hidden><div class="workbench"><aside class="panel controls" id="controls2"></aside><div class="plots" id="plots2"></div></div></section>
+<section data-pane="3" class="pane" hidden><div class="workbench"><aside class="panel controls" id="controls3"></aside><div class="plots" id="plots3"></div></div></section>
+<section data-pane="4" class="pane" hidden><div class="workbench"><aside class="panel controls" id="controls4"></aside><div class="plots" id="plots4"></div></div></section>
+<section data-pane="5" class="pane" hidden><div id="caseContent"></div></section>
+<footer class="foot"><span>AlmaU GSB · MBA · Health Economics</span><span data-ru="Симулятор 3 · Авторские учебные сценарии" data-en="Simulator 3 · Illustrative teaching scenarios">Симулятор 3 · Авторские учебные сценарии</span></footer>
+</main>
+<noscript>Для работы симулятора необходимо включить JavaScript. / JavaScript is required.</noscript>
+<script>"use strict";
+const COLOR=k=>"var(--"+k+")";
+const navs=[["Распределение ресурсов","Resource allocation","allocation"],["Ценность доп. ресурса","Marginal resource value","marginal"],["Профилактика","Prevention","prevention"],["Эффективность и справедливость","Efficiency & equity","equity"],["Сценарии","Scenarios","scenario"],["Кейс MBA и глоссарий","MBA case & glossary","case"]];
+const icons={
+ allocation:'<path d="M3 20h18M4 17l5-7 5 3 6-9M4 6v14"/><circle cx="9" cy="10" r="1.5"/><circle cx="14" cy="13" r="1.5"/>',
+ marginal:'<path d="M3 19h18M4 16h5v-5h5V6h6M9 8V4m-2 2h4"/>',
+ prevention:'<path d="M12 3 4 6v6c0 5 4 8 8 9 4-1 8-4 8-9V6zM12 8v8m-4-4h8"/>',
+ equity:'<path d="M12 3v18M4 6h16M5 6l-4 8h8L5 6Zm14 0-4 8h8l-4-8ZM7 21h10"/>',
+ scenario:'<path d="M3 6h14l-3-3m3 3-3 3M21 18H7l3-3m-3 3 3 3M4 12h16"/>',
+ case:'<path d="M7 3h10v4H7zM6 5H4v16h16V5h-2M8 11h8m-8 4h8"/>'
+};
+const spec=(min,max,step,def,c,ru,en,unit="")=>({min,max,step,def,c,ru,en,unit});
+const SPEC={
+ minutes:spec(0,360,5,120,"blue","Доступное время врача, мин.","Available physician time, min"),
+ kits:spec(0,20,1,5,"pink","Комплекты для B, шт.","Kits for B, units"),
+ budget:spec(0,300,5,150,"amber","Бюджет переменных расходов, тыс. ₸","Variable cost budget, KZT k"),
+ timeA:spec(5,60,5,30,"aqua","Время программы A, мин/эп.","Programme A time, min/episode"),
+ timeB:spec(5,60,5,15,"violet","Время программы B, мин/эп.","Programme B time, min/episode"),
+ valueA:spec(-10,60,1,24,"aqua","Вклад A, тыс. ₸/эп.","A contribution, KZT k/episode"),
+ valueB:spec(-10,60,1,15,"violet","Вклад B, тыс. ₸/эп.","B contribution, KZT k/episode"),
+ cashA:spec(0,30,1,12,"aqua","Переменные расходы A, тыс. ₸/эп.","A variable cost, KZT k/episode"),
+ cashB:spec(0,30,1,8,"violet","Переменные расходы B, тыс. ₸/эп.","B variable cost, KZT k/episode"),
+ limitA:spec(0,20,1,16,"aqua","Спрос на A, эпизоды","Eligible demand for A, episodes"),
+ limitB:spec(0,20,1,16,"violet","Спрос на B, эпизоды","Eligible demand for B, episodes"),
+ manualA:spec(0,20,1,2,"aqua","Ваш план: A","Your plan: A"),
+ manualB:spec(0,20,1,4,"violet","Ваш план: B","Your plan: B"),
+ extraTime:spec(5,60,5,15,"blue","Дополнительное время, мин.","Additional time, min"),
+ extraKits:spec(1,5,1,1,"pink","Дополнительные комплекты B","Additional B kits"),
+ extraBudget:spec(5,100,5,20,"amber","Дополнительный лимит, тыс. ₸","Additional budget limit, KZT k"),
+ timeFee:spec(0,100,1,18,"red","Цена дополнительного времени, тыс. ₸","Fee for extra physician time, KZT k"),
+ risk:spec(0,30,1,10,"blue","Риск события без программы, %","Baseline event risk, %","%"),
+ efficacy:spec(0,100,5,50,"aqua","Относительное снижение риска, %","Relative risk reduction, %","%"),
+ treatment:spec(0,200,5,70,"green","Расходы лечения события, тыс. ₸","Treatment cost per event, KZT k"),
+ prevBudget:spec(0,2500,25,2000,"amber","Валовый бюджет профилактики, тыс. ₸","Gross prevention budget, KZT k"),
+ prevScale:spec(50,200,5,100,"red","Масштаб стоимости пакетов, %","Programme batch cost multiplier, %","%"),
+ wtp:spec(0,150,5,30,"violet","Доп. ценность предотвращённого случая, тыс. ₸","Additional value per event avoided, KZT k"),
+ prevManual:spec(0,5,1,3,"pink","Ваше число пакетов","Your number of batches"),
+ eqBudget:spec(0,2400,20,900,"amber","Бюджет программ, тыс. ₸","Programme budget, KZT k"),
+ eqHours:spec(0,40,1,20,"blue","Доступно часов персонала","Staff hours available"),
+ eqNeedA:spec(1,12,1,10,"aqua","Потребность группы A, пакеты","Group A eligible need, batches"),
+ eqNeedB:spec(1,12,1,10,"violet","Потребность группы B, пакеты","Group B eligible need, batches"),
+ eqCostA:spec(20,200,5,90,"aqua","Стоимость пакета A, тыс. ₸","Cost per A batch, KZT k"),
+ eqCostB:spec(20,200,5,130,"violet","Стоимость пакета B, тыс. ₸","Cost per B batch, KZT k"),
+ eqTimeA:spec(1,6,1,2,"aqua","Часов на пакет A","Hours per A batch"),
+ eqTimeB:spec(1,6,1,3,"violet","Часов на пакет B","Hours per B batch"),
+ eqGainA:spec(0,15,.5,8,"aqua","Первый пакет A, предотвращ. событий","First A batch, expected events avoided"),
+ eqGainB:spec(0,15,.5,6,"violet","Первый пакет B, предотвращ. событий","First B batch, expected events avoided"),
+ eqDecayA:spec(0,2,.25,.5,"aqua","Снижение эффекта A на след. пакет","A marginal gain decline per batch"),
+ eqDecayB:spec(0,2,.25,.5,"violet","Снижение эффекта B на след. пакет","B marginal gain decline per batch"),
+ eqWeight:spec(1,3,.1,1.5,"violet","Вес выигрыша здоровья B","Equity weight for B health gain"),
+ eqFloor:spec(0,100,5,20,"pink","Мин. охват группы B, %","Minimum group B coverage, %","%"),
+ eqManualA:spec(0,12,1,5,"aqua","Ваш план: пакеты A","Your plan: A batches"),
+ eqManualB:spec(0,12,1,2,"violet","Ваш план: пакеты B","Your plan: B batches"),
+ sensitivity:spec(5,40,5,20,"pink","Однофакторное изменение, %","One-way variation, %","%")
+};
+const defaults=()=>Object.fromEntries(Object.entries(SPEC).map(([k,s])=>[k,s.def]));
+let state=defaults(),lang="ru",pane=0,saved={A:null,B:null},choice="baseline";
+const $=id=>document.getElementById(id);
+const T=(r,e)=>lang==="ru"?r:e;
+const eps=1e-9,clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),sum=a=>a.reduce((s,x)=>s+x,0);
+const clean=n=>Math.abs(n)<eps?0:n;
+const fmt=(x,d=1)=>typeof x==="number"&&Number.isFinite(x)?new Intl.NumberFormat(lang==="ru"?"ru-RU":"en-US",{maximumFractionDigits:d}).format(clean(x)):"—";
+const pct=(x,d=1)=>x===null?"—":fmt(x*100,d)+"%";
+const money=x=>fmt(x,1)+(lang==="ru"?" тыс. ₸":" KZT k");
+const signed=x=>x===null?"—":(x>eps?"+":"")+fmt(x,2);
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const icon=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[k]+'</svg>';
+function normalize(s){
+ let next=defaults();
+ for(const [k,c] of Object.entries(SPEC)){let n=Number(s?.[k]);if(Number.isFinite(n)&&s?.[k]!==null&&s?.[k]!==undefined)next[k]=Number(clamp(Math.round((n-c.min)/c.step)*c.step+c.min,c.min,c.max).toFixed(6));}
+ return next;
+}
+function point(a,b,s){
+ const time=a*s.timeA+b*s.timeB,cash=a*s.cashA+b*s.cashB,value=a*s.valueA+b*s.valueB;
+ const feasible=a>=0&&b>=0&&a<=s.limitA+eps&&b<=Math.min(s.limitB,s.kits)+eps&&time<=s.minutes+eps&&cash<=s.budget+eps;
+ return {a,b,time,cash,value,feasible};
+}
+// Exact bounded integer enumeration; compare value, then resource use for a deterministic representative.
+function allocSolve(s,includePoints=true){
+ let best=null,ties=[],points=[],byB=[];
+ const maxA=Math.min(s.limitA,Math.floor(s.minutes/s.timeA+eps)),maxB=Math.min(s.limitB,s.kits,Math.floor(s.minutes/s.timeB+eps));
+ const prefer=(x,y)=>x.time<y.time-eps||Math.abs(x.time-y.time)<eps&&(x.cash<y.cash-eps||Math.abs(x.cash-y.cash)<eps&&(x.a+x.b<y.a+y.b||x.a+x.b===y.a+y.b&&x.b<y.b));
+ for(let b=0;b<=maxB;b++){
+  let bb=null;
+  for(let a=0;a<=maxA;a++){
+   const p=point(a,b,s);if(!p.feasible)continue;
+   if(includePoints)points.push(p);
+   if(!bb||p.value>bb.value+eps||Math.abs(p.value-bb.value)<eps&&prefer(p,bb))bb=p;
+   if(!best||p.value>best.value+eps){best=p;ties=[p];}
+   else if(Math.abs(p.value-best.value)<eps){ties.push(p);if(prefer(p,best))best=p;}
+  }
+  if(bb)byB.push(bb);
+ }
+ // Zero allocation is always feasible with nonnegative resources.
+ return {best,ties,points,byB,maxA,maxB};
+}
+function greedySolve(s){
+ let a=0,b=0;
+ const order=[["A",s.valueA/s.timeA],["B",s.valueB/s.timeB]].sort((x,y)=>y[1]-x[1]||x[0].localeCompare(y[0]));
+ for(const [k,v] of order){if(v<=0)continue;while(point(a+(k==="A"?1:0),b+(k==="B"?1:0),s).feasible){if(k==="A")a++;else b++;}}
+ return point(a,b,s);
+}
+function lpSolve(s){
+ const cs=[[-1,0,0],[0,-1,0],[1,0,s.limitA],[0,1,Math.min(s.limitB,s.kits)],[s.timeA,s.timeB,s.minutes],[s.cashA,s.cashB,s.budget]],vs=[];
+ for(let i=0;i<cs.length;i++)for(let j=i+1;j<cs.length;j++){
+  const [a,b,c]=cs[i],[d,e,f]=cs[j],det=a*e-b*d;if(Math.abs(det)<eps)continue;
+  const x=clean((c*e-b*f)/det),y=clean((a*f-c*d)/det);
+  if(cs.every(([u,v,w])=>u*x+v*y<=w+1e-7)&&!vs.some(p=>Math.abs(x-p.a)<eps&&Math.abs(y-p.b)<eps))vs.push(point(x,y,s));
+ }
+ if(!vs.length)vs.push(point(0,0,s));
+ const center=[sum(vs.map(p=>p.a))/vs.length,sum(vs.map(p=>p.b))/vs.length];vs.sort((a,b)=>Math.atan2(a.b-center[1],a.a-center[0])-Math.atan2(b.b-center[1],b.a-center[0]));
+ const best=vs.reduce((b,p)=>p.value>b.value+eps?p:b,vs[0]);
+ return {best,vertices:vs};
+}
+function marginal(s,base){
+ const moreTime=allocSolve({...s,minutes:s.minutes+s.extraTime},false).best,moreKits=allocSolve({...s,kits:s.kits+s.extraKits},false).best,moreBudget=allocSolve({...s,budget:s.budget+s.extraBudget},false).best,joint=allocSolve({...s,minutes:s.minutes+s.extraTime,kits:s.kits+s.extraKits,budget:s.budget+s.extraBudget},false).best;
+ const diff=p=>clean(p.value-base.value),dt=diff(moreTime),dk=diff(moreKits),db=diff(moreBudget),dj=diff(joint);
+ return {moreTime,moreKits,moreBudget,joint,dt,dk,db,dj,net:clean(dt-s.timeFee),interaction:clean(dj-dt-dk-db)};
+}
+const batchCosts=[100,175,275,425,600];
+function prevention(s){
+ const events=100*s.risk/100*s.efficacy/100,avoided=events*s.treatment,extra=events*s.wtp,costs=batchCosts.map(x=>x*s.prevScale/100),plans=[{n:0,cost:0,events:0,avoided:0,saving:0,benefit:0,feasible:true,netCost:0,perCase:null}];
+ for(let i=0;i<costs.length;i++){let n=i+1,cost=plans[i].cost+costs[i],ev=n*events,av=n*avoided,netCost=cost-av;plans.push({n,cost,events:ev,avoided:av,saving:-netCost,benefit:-netCost+n*extra,netCost,perCase:ev>eps?netCost/ev:null,feasible:cost<=s.prevBudget+eps});}
+ const feasible=plans.filter(p=>p.feasible),bestFinancial=feasible.reduce((a,b)=>b.saving>a.saving+eps?b:a),bestValue=feasible.reduce((a,b)=>b.benefit>a.benefit+eps?b:a),manual=plans[s.prevManual];
+ return {events,avoided,extra,costs,plans,bestFinancial,bestValue,manual,feasible};
+}
+function eqGain(n,first,decay){let x=0;for(let i=0;i<n;i++)x+=Math.max(0,first-i*decay);return x;}
+function eqPoint(a,b,s){
+ const ga=eqGain(a,s.eqGainA,s.eqDecayA),gb=eqGain(b,s.eqGainB,s.eqDecayB),cost=a*s.eqCostA+b*s.eqCostB,hours=a*s.eqTimeA+b*s.eqTimeB,covA=a/s.eqNeedA,covB=b/s.eqNeedB,
+ feasible=a>=0&&b>=0&&a<=s.eqNeedA&&b<=s.eqNeedB&&cost<=s.eqBudget+eps&&hours<=s.eqHours+eps,
+ meets=feasible&&covB*100>=s.eqFloor-eps;
+ return {a,b,ga,gb,health:ga+gb,weighted:ga+s.eqWeight*gb,cost,hours,covA,covB,feasible,meets};
+}
+function eqSolve(s){
+ let points=[];for(let a=0;a<=s.eqNeedA;a++)for(let b=0;b<=s.eqNeedB;b++){const p=eqPoint(a,b,s);if(p.feasible)points.push(p);}
+ const eligible=points.filter(p=>p.meets);
+ const choose=(ps,key)=>ps.reduce((best,p)=>!best||p[key]>best[key]+eps||Math.abs(p[key]-best[key])<eps&&(p.health>best.health+eps||Math.abs(p.health-best.health)<eps&&(p.cost<best.cost-eps||Math.abs(p.cost-best.cost)<eps&&p.hours<best.hours))?p:best,null);
+ const pure=choose(points,"health"),weighted=choose(eligible,"weighted"),floorBest=choose(eligible,"health");
+ const maxByB=new Map();for(const p of points){const a=maxByB.get(p.b);if(!a||p.health>a.health+eps||Math.abs(p.health-a.health)<eps&&p.cost<a.cost)maxByB.set(p.b,p);}
+ const frontier=[];let maxH=-Infinity;for(const p of [...maxByB.values()].sort((a,b)=>b.b-a.b)){if(p.health>maxH+eps){frontier.push(p);maxH=p.health;}}frontier.reverse();
+ const manual=eqPoint(s.eqManualA,s.eqManualB,s),minB=Math.max(0,Math.ceil(s.eqFloor*s.eqNeedB/100-eps));
+ return {points,eligible,pure,weighted,floorBest,frontier,manual,minB,opportunity:weighted?clean(pure.health-weighted.health):null};
+}
+function compute(raw){const s=normalize(raw),a=allocSolve(s),lp=lpSolve(s);return {s,a,lp,greedy:greedySolve(s),manual:point(s.manualA,s.manualB,s),marginal:marginal(s,a.best),p:prevention(s),eq:eqSolve(s)};}
+const PRESETS={
+ baseline:{ru:"Базовый пример лекции",en:"Lecture baseline",patch:{}},
+ time:{ru:"Доп. время врача: 135 мин",en:"Physician time: 135 min",patch:{minutes:135,manualA:2,manualB:5}},
+ budget:{ru:"Дефицит бюджета и комплектов",en:"Budget and kit scarcity",patch:{minutes:180,kits:3,budget:45}},
+ prevention:{ru:"Дорогая профилактика",en:"Expensive prevention",patch:{prevScale:150,prevBudget:1000,wtp:40}},
+ equity:{ru:"Приоритет доступности",en:"Access priority",patch:{eqFloor:50,eqWeight:2.2,eqBudget:1000}}
+};
+const group=(r,e,keys,open=true)=>({r,e,keys,open});
+const cgResources=group("Дефицитные ресурсы","Scarce resources",["minutes","kits","budget"]);
+const cgTech=group("Технологии A и B","Programmes A and B",["timeA","timeB","valueA","valueB","cashA","cashB","limitA","limitB"],false);
+const cgManual=group("Ваше расписание","Your schedule",["manualA","manualB"]);
+const cgMarginal=group("Добавить ресурс","Marginal resource",["extraTime","extraKits","extraBudget","timeFee"]);
+const cgPre=group("Клинический эффект и расходы","Health effect & expenditure",["risk","efficacy","treatment","prevScale","prevBudget","wtp","prevManual"]);
+const cgEquity=group("Ресурсы и этический критерий","Resources & equity criterion",["eqBudget","eqHours","eqFloor","eqWeight"]);
+const cgEqTech=group("Группы A и B","Groups A and B",["eqNeedA","eqNeedB","eqCostA","eqCostB","eqTimeA","eqTimeB","eqGainA","eqGainB","eqDecayA","eqDecayB"],false);
+const cgEqPlan=group("Ваш портфель","Your portfolio",["eqManualA","eqManualB"]);
+const controlsByPane={0:[cgResources,cgManual,cgTech],1:[cgMarginal,cgResources,cgTech],2:[cgPre],3:[cgEquity,cgEqPlan,cgEqTech],4:[group("Чувствительность","Sensitivity",["sensitivity"]),cgResources,cgTech,cgPre,cgEquity,cgEqTech]};
+function control(key,p){
+ const s=SPEC[key],id="ctl-"+p+"-"+key;
+ return '<div class="control" data-control="'+key+'" style="--cc:'+COLOR(s.c)+'"><div class="control-head"><label for="'+id+'">'+esc(T(s.ru,s.en))+'</label><output data-out="'+key+'" for="'+id+'"></output></div><input type="range" id="'+id+'" data-key="'+key+'" min="'+s.min+'" max="'+s.max+'" step="'+s.step+'" value="'+state[key]+'"><div class="range-bounds"><span>'+fmt(s.min,2)+(s.unit||"")+'</span><span>'+fmt(s.max,2)+(s.unit||"")+'</span></div></div>';
+}
+function makeControls(){
+ for(const [p,groups] of Object.entries(controlsByPane)){
+  const host=$("controls"+p); if(!host)continue;
+  host.innerHTML='<h3>'+T("Параметры модели","Model parameters")+'</h3><p class="control-note">'+T("Все вкладки связаны. Цвет ползунка соответствует показателю.","All tabs share one model. Slider color matches the plotted parameter.")+'</p>'+groups.map(g=>'<details class="control-group" '+(g.open?"open":"")+'><summary>'+T(g.r,g.e)+'</summary><div class="control-wrap">'+g.keys.map(k=>control(k,p)).join("")+'</div></details>').join("");
+ }
+}
+function syncControls(){
+ document.querySelectorAll("[data-key]").forEach(el=>{const k=el.dataset.key;if(!SPEC[k])return;el.value=state[k];el.style.setProperty("--pct",100*(state[k]-SPEC[k].min)/(SPEC[k].max-SPEC[k].min)+"%");});
+ document.querySelectorAll("[data-out]").forEach(el=>{const k=el.dataset.out;el.textContent=fmt(state[k],2)+(SPEC[k].unit||"");});
+ $("presetSelect").value=choice;
+}
+function kpi(label,value,color,desc=""){return '<div class="kpi" style="--kc:'+COLOR(color)+'"><small>'+esc(label)+'</small><b>'+esc(value)+'</b><span class="kdesc">'+esc(desc)+'</span></div>';}
+function mini(label,value,color){return '<div class="mini-kpi" style="--mc:'+COLOR(color)+'"><small>'+esc(label)+'</small><b>'+esc(value)+'</b></div>';}
+function note(text,cls=""){return '<div class="note '+cls+'">'+text+'</div>';}
+const header=(title,desc="")=>'<div class="panel-top"><div><h3>'+esc(title)+'</h3>'+(desc?'<p>'+esc(desc)+'</p>':"")+'</div></div>';
+const panel=(title,content,desc="")=>'<section class="panel">'+header(title,desc)+content+'</section>';
+const chartWrap=s=>'<div class="panel-scroll">'+s+'</div>';
+const legend=series=>'<div class="legend">'+series.map(s=>'<span><i style="--lc:'+COLOR(s.color)+'"></i>'+esc(s.label)+'</span>').join("")+'</div>';
+const seq=(a,b,step=1)=>Array.from({length:Math.max(0,Math.floor((b-a)/step+1e-8)+1)},(_,i)=>a+i*step);
+function nice(n){if(n<=eps)return 1;const p=10**Math.floor(Math.log10(n)),a=n/p;return (a<=1?1:a<=2?2:a<=2.5?2.5:a<=5?5:10)*p;}
+// Round tick increments without forcing zero-only ranges to have a fictitious positive tick.
+function roundStep(n){if(!(n>0))return 1;const p=10**Math.floor(Math.log10(n)),a=n/p;return (a<=1?1:a<=2?2:a<=2.5?2.5:a<=5?5:10)*p;}
+function roundTicks(lo,hi){const step=roundStep((hi-lo)/5);const ticks=seq(Math.ceil(lo/step-1e-9),Math.floor(hi/step+1e-9)).map(i=>clean(i*step));return ticks.length>=2?ticks:[lo,hi];}
+function chartAxes({w=800,h=310,lo=0,hi=1,xlabels=[],positions=[],ytitle="",xtitle="",ticks=5,yTicks=null}){
+ const l=72,r=w-19,t=32,b=h-(xtitle?55:36), X=x=>l+(r-l)*x,Y=y=>b-(b-t)*(y-lo)/(hi-lo);
+ let svg='<svg class="chart" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+esc(ytitle)+'"><rect class="plot-bg" x="'+l+'" y="'+t+'" width="'+(r-l)+'" height="'+(b-t)+'" rx="5"/>';
+ const gridTicks=yTicks||roundTicks(lo,hi);
+ const gridZero=lo<=0&&hi>=0;
+ const plotTicks=gridZero?[...gridTicks.filter(v=>Math.abs(v)>eps&&Math.abs(Y(v)-Y(0))>=14),0].sort((a,b)=>a-b):gridTicks;
+ for(let v of plotTicks){let y=Y(v);svg+='<line class="axis" x1="'+l+'" y1="'+y+'" x2="'+r+'" y2="'+y+'"/><text class="tick" x="'+(l-9)+'" y="'+(y+4)+'" text-anchor="end">'+esc(fmt(v,hi-lo<1?4:hi-lo<10?2:1))+'</text>';}
+ xlabels.forEach((s,i)=>{let x=X(positions[i]);svg+='<line class="axis" stroke-dasharray="3 5" x1="'+x+'" y1="'+t+'" x2="'+x+'" y2="'+b+'"/><text class="tick" x="'+x+'" y="'+(b+19)+'" text-anchor="middle">'+esc(s)+'</text>';});
+ svg+='<text class="axis-title" x="'+l+'" y="19">'+esc(ytitle)+'</text>';
+ if(xtitle)svg+='<text class="axis-title" x="'+(l+r)/2+'" y="'+(h-8)+'" text-anchor="middle">'+esc(xtitle)+'</text>';
+ if(lo<=0&&hi>=0)svg+='<line x1="'+l+'" y1="'+Y(0)+'" x2="'+r+'" y2="'+Y(0)+'" stroke="var(--muted)" stroke-width="1.3"/>';
+ return {svg,X,Y,l,r,t,b,w,h};
+}
+function lines(series,{xMin=1,xMax=6,xTicks=null,selectedX=null,ytitle="",xtitle="",hi=null,lo=null,w=800,h=310}={}){
+ if(xMax<=xMin){xMin-=.5;xMax+=.5;}
+ const points=series.flatMap(s=>s.points.filter(p=>Number.isFinite(p[1])).map(p=>p[1]));
+ if(hi===null)hi=nice(Math.max(0,...points)*1.14);
+ if(lo===null)lo=Math.min(0,...points)<0?-nice(-Math.min(0,...points)*1.12):0;
+ if(hi<=lo)hi=lo+1;
+ let ticks=xTicks||seq(Math.ceil(xMin),Math.floor(xMax)); const ratio=x=>(x-xMin)/(xMax-xMin);
+ const a=chartAxes({w,h,lo,hi,xlabels:ticks.map(x=>fmt(x,1)),positions:ticks.map(ratio),ytitle,xtitle}),X=x=>a.X(ratio(x)),Y=a.Y;
+ let svg=a.svg;
+ if(selectedX!==null)svg+='<line x1="'+X(selectedX)+'" y1="'+a.t+'" x2="'+X(selectedX)+'" y2="'+a.b+'" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 4"/>';
+ const labels=[];
+ for(const s of series){
+  let d="",open=false;for(const p of s.points){if(!Number.isFinite(p[1])){open=false;continue;}if(open&&s.step)d+=" H"+X(p[0])+" V"+Y(p[1]);else d+=(open?" L":" M")+X(p[0])+" "+Y(p[1]);open=true;}
+  svg+='<path d="'+d+'" fill="none" stroke="'+COLOR(s.color)+'" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" '+(s.dash?'stroke-dasharray="7 5"':'')+'/>';
+  for(const p of s.points){if(!Number.isFinite(p[1]))continue;const sel=selectedX!==null&&Math.abs(p[0]-selectedX)<eps;
+   if(s.points.length<24||sel)svg+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="'+(sel?5:2.6)+'" fill="'+COLOR(s.color)+'" stroke="var(--inset)" stroke-width="1.2"><title>'+esc(s.label+": "+fmt(p[0])+" / "+fmt(p[1],2))+'</title></circle>';
+   if(sel)labels.push({x:X(p[0]),y:Y(p[1]),v:p[1],c:s.color});
+  }
+ }
+ const occupied=[];
+ for(const p of labels){let text=fmt(p.v,2),tx=clamp(p.x,a.l+30,a.r-30),ty=clamp(p.y-11,a.t+12,a.b-6);
+  for(let attempt=0;attempt<8&&occupied.some(z=>Math.abs(z.y-ty)<15&&Math.abs(z.x-tx)<60);attempt++){ty=clamp(ty+(attempt%2===0?1:-1)*(16+attempt*8),a.t+12,a.b-6);}
+  if(occupied.some(z=>Math.abs(z.y-ty)<14&&Math.abs(z.x-tx)<60))continue;
+  occupied.push({y:ty,x:tx});svg+='<text class="value-label" x="'+tx+'" y="'+ty+'" fill="'+COLOR(p.c)+'" text-anchor="middle">'+esc(text)+'</text>';
+ }
+ return chartWrap(svg+'</svg>')+legend(series);
+}
+function bars(labels,series,{stack=false,ytitle="",hi=null,lo=null,selectedIndex=-1,places=1,h=315,yTicks=null}={}){
+ const n=labels.length,values=series.flatMap(s=>s.values.filter(Number.isFinite)),mn=Math.min(0,...values),mx=Math.max(0,...(stack?labels.map((_,i)=>sum(series.map(s=>s.values[i]||0))):values));
+ const span=Math.max(mx-mn,1),step=roundStep((span*1.2)/5);
+ // Leave space for signed labels; keep a natural zero bound for all-negative/all-positive data.
+ if(lo===null)lo=stack||mn>=0?0:Math.floor((mn-span*.12)/step)*step;
+ if(hi===null)hi=mx>0?Math.ceil((mx+span*.12)/step)*step:0;
+ if(hi<=lo)hi=lo+1;
+ const a=chartAxes({h,lo,hi,ytitle,yTicks,xlabels:labels,positions:labels.map((_,i)=>(i+.5)/n)}),w=(a.r-a.l)/n*.72,Y=a.Y;
+ let svg=a.svg;const drawnLabels=[];
+ for(let i=0;i<n;i++){
+  let pos=0,center=a.X((i+.5)/n);
+  if(i===selectedIndex)svg+='<rect x="'+(center-(a.r-a.l)/n/2+2)+'" y="'+a.t+'" width="'+((a.r-a.l)/n-4)+'" height="'+(a.b-a.t)+'" rx="4" fill="var(--violet)" opacity=".08"/>';
+  series.forEach((s,j)=>{let v=s.values[i];if(!Number.isFinite(v))return;
+   const c=s.colors?s.colors[i]:s.color,bw=stack?w:w/series.length*.87,x=stack?center-bw/2:center-w/2+(j+.5)*w/series.length-bw/2,base=stack?pos:0,end=base+v,y=Math.min(Y(base),Y(end)),height=Math.abs(Y(base)-Y(end));
+   if(height>eps)svg+='<rect class="bar" x="'+x+'" y="'+y+'" width="'+bw+'" height="'+height+'" rx="2.5" fill="'+COLOR(c)+'" opacity=".92"><title>'+esc(labels[i]+" · "+s.label+" = "+fmt(v,places))+'</title></rect>';
+   else if(!stack)svg+='<line x1="'+x+'" x2="'+(x+bw)+'" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="'+COLOR(c)+'" stroke-width="2" opacity=".8"><title>'+esc(labels[i]+" · "+s.label+" = "+fmt(v,places))+'</title></line>';
+   if(Math.abs(v)>eps&&(!stack&&n<=9||stack&&height>19)){
+    const label=fmt(v,places),spacing=stack?w:w/series.length,fs=Math.max(9,Math.min(12,Math.floor((spacing-4)/(Math.max(1,label.length)*.59)))),width=label.length*fs*.6+3,cx=x+bw/2;
+    let ty=stack?y+height/2+4:v<0?y+height+fs+5:y-6;
+    if(!stack&&v<0&&ty>a.b-2)ty=Y(0)-7;
+    if(!stack&&v>0&&ty<a.t+fs)ty=y+fs+5;
+    // If exceptionally tight, stagger nonstacked labels vertically without obscuring bars.
+    const hit=yy=>drawnLabels.some(z=>Math.abs(z.x-cx)<(z.w+width)/2&&Math.abs(z.y-yy)<Math.max(z.fs,fs)+3);
+    if(hit(ty)&&!stack){const alt=v<0?ty+fs+4:ty-fs-4;if(alt>=a.t+fs&&alt<=a.b-2&&!hit(alt))ty=alt;}
+    if(!hit(ty)){drawnLabels.push({x:cx,w:width,y:ty,fs});svg+='<text class="value-label" style="font-size:'+fs+'px" x="'+cx+'" y="'+ty+'" fill="'+(stack?'var(--text)':COLOR(c))+'" text-anchor="middle">'+esc(label)+'</text>';}
+   }
+   if(stack)pos=end;
+  });
+  if(stack&&pos>eps)svg+='<text class="value-label" x="'+center+'" y="'+Math.max(a.t+12,Y(pos)-6)+'" fill="var(--text)" text-anchor="middle">'+esc(fmt(pos,places))+'</text>';
+ }
+ const entries=series.flatMap(s=>s.colors?labels.flatMap((label,i)=>Number.isFinite(s.values[i])?[{label,color:s.colors[i]}]:[]):s.values.some(Number.isFinite)?[s]:[]);
+ return chartWrap(svg+'</svg>')+legend(entries);
+}
+function makeTable(head,rows,total=null){return '<div class="tabular"><table><thead><tr>'+head.map(x=>'<th scope="col">'+esc(x)+'</th>').join("")+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.cells.map(v=>'<td>'+esc(v)+'</td>').join("")+'</tr>').join("")+(total?'<tr class="table-total">'+total.map(v=>'<td>'+esc(v)+'</td>').join("")+'</tr>':'')+'</tbody></table></div>';}
+const ptext=p=>p?fmt(p.a,2)+"A + "+fmt(p.b,2)+"B":"—";
+const allocationStep=n=>n<=8?1:n<=20?2:n<=50?5:n<=100?10:20;
+function allocationLimit(n){const padded=Math.max(5,n+1),st=allocationStep(padded);return Math.ceil(padded/st)*st;}
+function axes2(xMax,yMax,ytitle,xtitle){
+ const tick=n=>seq(0,n,allocationStep(n));
+ const xs=tick(xMax),ys=tick(yMax);
+ // use exact horizontal axis spacing and evenly spaced y grid; y ticks remain numeric.
+ const a=chartAxes({w:800,h:395,lo:0,hi:yMax,xlabels:xs.map(v=>fmt(v)),positions:xs.map(v=>v/xMax),ytitle,xtitle,yTicks:ys});
+ return {...a,Xv:x=>a.X(x/xMax)};
+}
+function boundary(a,b,c,xMax,yMax){
+ if(Math.abs(a)+Math.abs(b)<eps)return null;
+ const pts=[];
+ function add(x,y){if(x>=-eps&&y>=-eps&&x<=xMax+eps&&y<=yMax+eps&&!pts.some(p=>Math.abs(p[0]-x)<eps&&Math.abs(p[1]-y)<eps))pts.push([clamp(x,0,xMax),clamp(y,0,yMax)]);}
+ if(Math.abs(b)>eps){add(0,c/b);add(xMax,(c-a*xMax)/b);}
+ if(Math.abs(a)>eps){add(c/a,0);add((c-b*yMax)/a,yMax);}
+ return pts.length>=2?[pts[0],pts[1]]:null;
+}
+function allocationPlot(m){
+ const {s,a,lp,manual}=m,b=a.best,xmax=allocationLimit(Math.max(s.manualA,Math.ceil(Math.max(...lp.vertices.map(p=>p.a))),a.maxA)),ymax=allocationLimit(Math.max(s.manualB,Math.ceil(Math.max(...lp.vertices.map(p=>p.b))),a.maxB,s.kits)),a2=axes2(xmax,ymax,T("Эпизоды B","Episodes B"),T("Эпизоды A","Episodes A")),X=a2.Xv,Y=a2.Y;
+ let svg=a2.svg;const vert=lp.vertices.map(p=>X(p.a)+","+Y(p.b)).join(" ");
+ if(lp.vertices.length>2)svg+='<polygon points="'+vert+'" fill="var(--aqua)" opacity=".10" stroke="var(--aqua)" stroke-width=".7"/>';
+ else if(lp.vertices.length===2)svg+='<polyline points="'+vert+'" fill="none" stroke="var(--aqua)" stroke-width="1.5" opacity=".5"/>';
+ const limits=[{a:s.timeA,b:s.timeB,c:s.minutes,color:"blue",label:T("Время","Time")},
+ {a:0,b:1,c:s.kits,color:"pink",label:T("Комплекты B","B kits")},
+ {a:s.cashA,b:s.cashB,c:s.budget,color:"amber",label:T("Бюджет","Budget")},
+ {a:1,b:0,c:s.limitA,color:"aqua",label:T("Спрос A","A demand")},
+ {a:0,b:1,c:s.limitB,color:"violet",label:T("Спрос B","B demand")},
+ {a:s.valueA,b:s.valueB,c:b.value,color:"green",label:T("Изовклад V*","Iso-contribution V*")}];
+ for(const q of limits){const line=boundary(q.a,q.b,q.c,xmax,ymax);if(!line)continue;svg+='<line x1="'+X(line[0][0])+'" y1="'+Y(line[0][1])+'" x2="'+X(line[1][0])+'" y2="'+Y(line[1][1])+'" stroke="'+COLOR(q.color)+'" stroke-width="1.7" stroke-dasharray="7 5" opacity=".85"><title>'+esc(q.label)+'</title></line>';}
+ for(const p of a.points){const optimal=Math.abs(p.value-b.value)<eps,clr=optimal?"green":"blue";svg+='<circle class="point" data-plan="'+p.a+','+p.b+'" tabindex="0" role="button" aria-label="'+esc(ptext(p)+", "+money(p.value))+'" cx="'+X(p.a)+'" cy="'+Y(p.b)+'" r="'+(optimal?6.3:3.4)+'" fill="'+COLOR(clr)+'" stroke="var(--inset)" stroke-width="1.2"><title>'+esc(ptext(p)+" · "+money(p.value)+" · "+fmt(p.time)+T(" мин"," min"))+'</title></circle>';}
+ const px=X(b.a),py=Y(b.b);
+ svg+='<circle cx="'+px+'" cy="'+py+'" r="9" fill="none" stroke="var(--green)" stroke-width="2.2" pointer-events="none"/>';
+ svg+='<text class="value-label" x="'+clamp(px,a2.l+45,a2.r-45)+'" y="'+clamp(py-15,a2.t+12,a2.b-5)+'" fill="var(--green)" text-anchor="middle">'+esc(ptext(b))+'</text>';
+ const mx=X(manual.a),my=Y(manual.b),mc=manual.feasible?"pink":"red";
+ svg+='<rect x="'+(mx-7)+'" y="'+(my-7)+'" width="14" height="14" transform="rotate(45 '+mx+' '+my+')" fill="none" stroke="'+COLOR(mc)+'" stroke-width="2.1" pointer-events="none"><title>'+esc(T("Ваш план","Your plan")+": "+ptext(manual))+'</title></rect>';
+ if(lp.best&&!a.points.some(p=>Math.abs(p.a-lp.best.a)<eps&&Math.abs(p.b-lp.best.b)<eps)){const lx=X(lp.best.a),ly=Y(lp.best.b);svg+='<path d="M'+(lx-6)+' '+ly+'h12M'+lx+' '+(ly-6)+'v12" stroke="var(--amber)" stroke-width="2.1" pointer-events="none"><title>'+esc(T("Дробный оптимум","Fractional optimum")+": "+ptext(lp.best))+'</title></path>';}
+ const entries=[{label:T("Допустимые целые планы","Feasible integer schedules"),color:"blue"},{label:T("Целочисленные оптимумы","Integer optima"),color:"green"},{label:T("Ваш план","Your schedule"),color:mc},{label:T("LP-релаксация (область)","LP relaxation (area)"),color:"aqua"},...(!a.points.some(p=>Math.abs(p.a-lp.best.a)<eps&&Math.abs(p.b-lp.best.b)<eps)?[{label:T("Дробный оптимум LP","Fractional LP optimum"),color:"amber"}]:[]),...limits.filter(q=>boundary(q.a,q.b,q.c,xmax,ymax)).map(q=>({label:q.label,color:q.color}))];
+ return chartWrap(svg+"</svg>")+legend(entries);
+}
+function planIssues(p,s){
+ const reasons=[];
+ if(p.a>s.limitA)reasons.push(T("спрос A","A demand"));
+ if(p.b>s.limitB)reasons.push(T("спрос B","B demand"));
+ if(p.b>s.kits)reasons.push(T("комплекты B","B kits"));
+ if(p.time>s.minutes)reasons.push(T("время врача","physician time"));
+ if(p.cash>s.budget)reasons.push(T("бюджет","budget"));
+ return reasons;
+}
+function resourceBars(m){
+ const s=m.s,p=m.a.best;
+ const vals=[{label:T("Время врача","Physician time"),used:p.time,cap:s.minutes,color:"blue",unit:T("мин","min")},{label:T("Комплекты B","B kits"),used:p.b,cap:s.kits,color:"pink",unit:T("шт.","units")},{label:T("Бюджет расходов","Cost budget"),used:p.cash,cap:s.budget,color:"amber",unit:T("тыс. ₸","KZT k")}];
+ return '<div class="resource-bars">'+vals.map(x=>'<div class="resource-row"><div><strong>'+esc(x.label)+'</strong><span>'+fmt(x.used)+' / '+fmt(x.cap)+' '+x.unit+' · '+(x.cap?pct(x.used/x.cap):"—")+'</span></div><div class="bar-track" style="height:12px;--cc:'+COLOR(x.color)+'"><i style="width:'+(x.cap?100*x.used/x.cap:0)+'%"></i></div><small>'+T("Осталось: ","Remaining: ")+fmt(x.cap-x.used)+' '+x.unit+'</small></div>').join("")+'</div>';
+}
+function allocationPane(m){
+ const {s,a,lp,greedy,manual}=m,b=a.best;
+ const rows=[{cells:[T("Точный оптимум","Exact optimum"),ptext(b),fmt(b.time),fmt(b.b),fmt(b.cash),money(b.value),T("Да","Yes")]},{cells:[T("Жадный рейтинг отдачи/мин","Greedy return/min ranking"),ptext(greedy),fmt(greedy.time),fmt(greedy.b),fmt(greedy.cash),money(greedy.value),T("Да","Yes")]},{cells:[T("Ваш план","Your schedule"),ptext(manual),fmt(manual.time),fmt(manual.b),fmt(manual.cash),money(manual.value),manual.feasible?T("Да","Yes"):T("Нет","No")]}];
+ const comparison=bars([T("Оптимум","Optimum"),T("Жадный","Greedy"),T("Ваш план","Your plan")],[{label:T("Вклад допустимого плана","Contribution of feasible plan"),color:"green",colors:["green","amber","pink"],values:[b.value,greedy.value,manual.feasible?manual.value:null]}],{ytitle:T("тыс. ₸","KZT k")});
+ const table=makeTable([T("Метод","Method"),T("План","Schedule"),T("Минуты","Minutes"),T("Компл. B","B kits"),T("Расходы, тыс.","Cost, KZT k"),T("Вклад","Contribution"),T("Допустим","Feasible")],rows);
+ const greedyGap=b.value-greedy.value, manualGap=manual.feasible?b.value-manual.value:null;
+ $("plots0").innerHTML=
+ panel(T("Допустимые расписания и точный максимум","Feasible schedules and exact maximum"),'<div class="mini-grid">'+mini(T("Оптимальное расписание","Optimal schedule"),ptext(b),"green")+mini(T("Вклад V*","Contribution V*"),money(b.value),"aqua")+mini(T("Равнозначных оптимумов","Tied optima"),fmt(a.ties.length),"violet")+'</div>'+allocationPlot(m)+note(T("Нажмите любую целую точку — она становится вашим планом. Зелёные точки — максимальный вклад; ромб — ваш план. Полупрозрачная область допускает дробные комбинации только как LP-релаксацию, а не реальное расписание.","Click an integer point to adopt it as your schedule. Green points maximize contribution; diamond marks your plan. The shaded region permits fractional combinations only as an LP relaxation, not a real schedule.")))+
+ panel(T("Ресурсные ограничения в оптимуме","Resource constraints at optimum"),resourceBars(m)+note(T("Стоимостное ограничение учитывает валовые переменные расходы. Вклад уже равен выручке минус переменные расходы; расходы не вычитаются из вклада повторно. Обязательные клинические случаи обеспечены до распределения остатка.","The cash constraint uses gross variable costs. Contribution is already revenue less variable cost; costs are not deducted again. Mandatory clinical care is secured before allocating residual capacity.")))+
+ panel(T("Почему рейтинг не гарантирует оптимум","Why ranking does not guarantee optimality"),comparison+table+
+ '<div class="mini-grid">'+mini(T("Потеря при жадном методе","Greedy opportunity loss"),money(greedyGap),"amber")+mini(T("Цена вашего выбора","Your opportunity loss"),manualGap===null?"—":money(manualGap),"pink")+mini(T("Верхняя граница LP","LP upper bound"),money(lp.best.value),"violet")+'</div>'+
+ note(manual.feasible?T("Ваш план допустим. Разрыв LP − целочисленный оптимум: "+money(Math.max(0,clean(lp.best.value-b.value)))+".","Your plan is feasible. LP minus integer optimum: "+money(Math.max(0,clean(lp.best.value-b.value)))+"."):T("Ваш план недопустим: "+planIssues(manual,s).join(", ")+". Его вклад не является достижимым результатом.","Your plan is infeasible: "+planIssues(manual,s).join(", ")+". Its contribution is not an attainable outcome."),manual.feasible?"good":"danger")+
+ '<div class="scenario-actions"><button class="btn primary" data-action="adoptOpt">'+T("Принять оптимум","Adopt optimum")+'</button><button class="btn" data-action="adoptGreedy">'+T("Принять жадный план","Adopt greedy schedule")+'</button></div>')+
+ panel(T("Отдача на единицу ресурса","Return per unit of resource"),makeTable([T("Программа","Programme"),T("Вклад/эп., тыс. ₸","Contribution/episode, KZT k"),T("Мин./эп.","Min/episode"),T("₸/мин","KZT/min"),T("Расходы/эп., тыс. ₸","Cost/episode, KZT k")],[{cells:["A",fmt(s.valueA),fmt(s.timeA),fmt(1000*s.valueA/s.timeA),fmt(s.cashA)]},{cells:["B",fmt(s.valueB),fmt(s.timeB),fmt(1000*s.valueB/s.timeB),fmt(s.cashB)]}])+note(T("Рейтинг строится по вкладу на минуту при заданных показаниях. При нескольких ограничениях и неделимости требуются допустимые комбинации, а не простая сортировка.","Ranking uses contribution per minute among eligible cases. With multiple constraints and indivisibilities, feasible combinations matter, not simple sorting.")));
+}
+let timeCurveCache=null;
+function timeCurve(s){
+ const key=JSON.stringify([s.timeA,s.timeB,s.valueA,s.valueB,s.cashA,s.cashB,s.kits,s.budget,s.limitA,s.limitB]);
+ if(timeCurveCache?.key===key)return timeCurveCache;
+ const xMax=450,xs=seq(0,xMax),vals=seq(0,xMax,5).map(x=>[x,allocSolve({...s,minutes:x},false).best.value]),lpLine=xs.map(x=>[x,lpSolve({...s,minutes:x}).best.value]);
+ // Integer feasibility changes only on multiples of 5 (both episode times use this step).
+ // Keep the original 1-minute LP sampling to retain the fractional bound.
+ return timeCurveCache={key,xMax,vals,lpLine};
+}
+function marginalPane(m){
+ const {s,a,marginal:g}=m,b=a.best,{xMax,vals,lpLine}=timeCurve(s);
+ const selectedFee=g.net>=eps?"green":g.net< -eps?"red":"amber";
+ const mode=T("Доп. время","Extra time"),kt=T("Комплекты","Kits"),bt=T("Бюджет","Budget"),jt=T("Совместно","Joint");
+ const deltas=bars([mode,kt,bt,jt],[{label:T("ΔV* — релаксация ограничения","ΔV* — relaxing constraint"),color:"green",colors:["blue","pink","amber","green"],values:[g.dt,g.dk,g.db,g.dj]}],{ytitle:T("тыс. ₸ дополнительного вклада","KZT k additional contribution")});
+ const bvals=a.byB.map(p=>[p.b,b.value-p.value]),bmax=Math.max(1,...a.byB.map(x=>x.b)),bstep=bmax>10?2:1;
+ const cond=lines([{label:T("Альтернативная потеря при фиксированном B","Opportunity loss with fixed B"),color:"pink",points:bvals}],{xMin:0,xMax:bmax,xTicks:seq(0,bmax,bstep),selectedX:b.b,ytitle:T("Потерянный вклад, тыс. ₸","Forgone contribution, KZT k"),xtitle:T("Фиксированное число эпизодов B","Fixed number of B episodes")});
+ const table=makeTable([T("Изменение ресурса","Resource change"),T("Новый план","New schedule"),T("Новый вклад","New contribution"),"ΔV*"],[{cells:[T("Время +","Time +")+fmt(s.extraTime),ptext(g.moreTime),money(g.moreTime.value),money(g.dt)]},{cells:[T("Комплекты +","Kits +")+fmt(s.extraKits),ptext(g.moreKits),money(g.moreKits.value),money(g.dk)]},{cells:[T("Бюджет +","Budget +")+fmt(s.extraBudget),ptext(g.moreBudget),money(g.moreBudget.value),money(g.db)]},{cells:[jt,ptext(g.joint),money(g.joint.value),money(g.dj)]}]);
+ $("plots1").innerHTML=
+ panel(T("Ступенчатая ценность врачебного времени","Stepwise value of physician time"),'<div class="mini-grid">'+mini(T("Текущий вклад","Current contribution"),money(b.value),"green")+mini(T("Вклад при +"+s.extraTime+" мин","Contribution with +"+s.extraTime+" min"),money(g.moreTime.value),"blue")+mini(T("ΔV*","ΔV*"),money(g.dt),"aqua")+'</div>'+
+ lines([{label:T("Целочисленный V(M)","Integer V(M)"),color:"blue",points:vals,step:true},{label:T("Дробная LP-граница","Fractional LP bound"),color:"violet",points:lpLine,dash:true}],{xMin:0,xMax,xTicks:seq(0,xMax,50),selectedX:s.minutes,ytitle:T("Максимальный вклад, тыс. ₸","Maximum contribution, KZT k"),xtitle:T("Доступное время, мин.","Available time, min")})+
+ note(T("При каждом значении M заново оптимизируется целое расписание. Ступень возникает только при достижении новой допустимой комбинации. LP-граница разрешает дробные эпизоды, поэтому может быть выше.","Every value of M reoptimizes the integer schedule. A step occurs only when a new feasible combination becomes available. The LP bound permits fractional episodes and may be higher.")))+
+ panel(T("Стоит ли покупать дополнительное время?","Is extra physician time worth buying?"),'<div class="mini-grid">'+mini(T("Макс. оправданная доплата","Maximum break-even fee"),money(g.dt),"blue")+mini(T("Предложенная цена","Offered fee"),money(s.timeFee),"red")+mini(T("Чистый прирост вклада","Net incremental contribution"),money(g.net),selectedFee)+'</div>'+
+ bars([T("ΔV*","ΔV*"),T("Цена","Fee"),T("Чистый прирост","Net increment")],[{label:T("Финансовый эффект","Financial effect"),color:"green",colors:["blue","red",selectedFee],values:[g.dt,s.timeFee,g.net]}],{ytitle:T("тыс. ₸","KZT k")})+
+ note(g.net>eps?T("Доплата оправдана по критерию вклада при данных условиях.","The fee is worthwhile on the contribution criterion under these assumptions."):g.net< -eps?T("Доплата выше дополнительного вклада: не оправдана по этому финансовому критерию.","The fee exceeds incremental contribution: not justified by this financial criterion."):T("Финансовое равенство; решают качество, доступность и альтернативы.","Financial tie: quality, access and alternatives matter."),g.net< -eps?"danger":g.net>eps?"good":"warn"))+
+ panel(T("Что ограничивает отдачу?","Which constraint limits returns?"),deltas+table+note(T("Совместный эффект − сумма отдельных = "+money(g.interaction)+". Это взаимодействие ограничений, а не обязательно синергия: совместный эффект может быть меньше или больше суммы. ΔV* — приращение оптимума при изменении лимита, не непрерывная теневая цена LP.","Joint effect minus sum of separate effects = "+money(g.interaction)+". This is interaction of constraints, not necessarily synergy: the joint effect may be smaller or larger. ΔV* is a finite change in the optimum, not a continuous LP shadow price.")))+
+ panel(T("Альтернативная стоимость выбора программы B","Opportunity cost of choosing programme B"),cond+note(T("Для каждого допустимого целого B подбирается лучшее A. Потеря = V* минус лучший вклад при фиксированном B. Точки соединены только для чтения тенденции, дробные планы не допустимы.","For every feasible integer B, choose the best A. Loss = V* minus the best contribution at fixed B. Connecting points is visual only; fractional schedules are infeasible.")));
+}
+function preventionPane(m){
+ const {s,p}=m,f=p.bestFinancial,v=p.bestValue,u=p.manual,nums=seq(1,5),plans=p.plans,labels=nums.map(x=>fmt(x));
+ const marginal=bars(labels,[{label:T("Цена пакета","Batch cost"),color:"red",values:p.costs},{label:T("Избегаемые расходы лечения","Avoided treatment cost"),color:"green",values:nums.map(()=>p.avoided)},{label:T("Избегаемые расходы + ценность","Avoided expenditure + value"),color:"violet",values:nums.map(()=>p.avoided+p.extra)}],{ytitle:T("тыс. ₸ / пакет","KZT k / batch"),selectedIndex:u.n-1});
+ const rows=plans.map(z=>({cells:[fmt(z.n),fmt(z.n*100),fmt(z.cost),fmt(z.events,2),fmt(z.avoided),fmt(z.saving),fmt(z.benefit),z.feasible?T("Да","Yes"):T("Нет","No")]}));
+ const curve=lines([{label:T("Чистая экономия","Net savings"),color:"green",points:plans.map(z=>[z.n,z.feasible?z.saving:null])},{label:T("Чистая монетизированная ценность","Net monetized value"),color:"violet",points:plans.map(z=>[z.n,z.feasible?z.benefit:null])}],{xMin:0,xMax:5,xTicks:seq(0,5),selectedX:u.n,ytitle:T("тыс. ₸, накопленно","KZT k, cumulative"),xtitle:T("Число последовательных пакетов","Number of sequential batches")});
+ $("plots2").innerHTML=
+ panel(T("Предельные затраты и предотвращённые расходы","Marginal costs & avoided expenditure"),'<div class="mini-grid">'+mini(T("Предотвращено на пакет","Avoided per batch"),fmt(p.events,2),"aqua")+mini(T("Избегаемые расходы / пакет","Avoided costs / batch"),money(p.avoided),"green")+mini(T("Валовый бюджет","Gross budget"),money(s.prevBudget),"amber")+'</div>'+marginal+note(T("Один пакет — 100 человек. Ожидаемые предотвращённые случаи = 100 × риск × относительное снижение риска. Стоимость каждого следующего пакета выше. Все группы имеют одинаковый риск и эффект; оцениваем один и тот же период.","A batch covers 100 people. Expected events avoided = 100 × risk × relative risk reduction. Each successive batch costs more. Groups have equal risk and efficacy; the same period is valued.")))+
+ panel(T("Сколько пакетов финансировать?","How many batches to fund?"),'<div class="mini-grid">'+mini(T("Финансовый оптимум","Financial optimum"),fmt(f.n)+" · "+money(f.saving),"green")+mini(T("Оптимум с ценностью результата","Value-based optimum"),fmt(v.n)+" · "+money(v.benefit),"violet")+mini(T("Ваш план","Your plan"),u.feasible?fmt(u.n)+" · "+money(u.saving):T("Недопустим","Infeasible"),u.feasible?"pink":"red")+'</div>'+curve+note(T("График показывает только допустимые по валовому бюджету планы. Ценность предотвращённого случая — заданная дополнительная монетизация пользы сверх экономии лечения, не рыночная оценка жизни и не универсальный порог HTA. Покрытие без чистой экономии может быть оправдано медицински.","Only plans within gross budget are plotted. Value per avoided event is an assumed extra monetization of benefit beyond medical savings, not a market price of life or universal HTA threshold. Coverage without net savings may be medically justified.")))+
+ panel(T("Бюджет программы и экономия лечения","Programme budget & avoided treatment cost"),lines([{label:T("Валовые расходы","Gross programme cost"),color:"red",points:plans.map(z=>[z.n,z.cost])},{label:T("Избегаемые расходы","Avoided expenditure"),color:"green",points:plans.map(z=>[z.n,z.avoided])},{label:T("Лимит","Budget limit"),color:"amber",dash:true,points:plans.map(z=>[z.n,s.prevBudget])}],{xMin:0,xMax:5,xTicks:seq(0,5),selectedX:u.n,ytitle:T("тыс. ₸","KZT k"),xtitle:T("Пакеты","Batches")})+
+ makeTable([T("Пакеты","Batches"),T("Люди","People"),T("Программа","Programme"),T("Случаи","Events avoided"),T("Экономия лечения","Medical savings"),T("Чистая экономия","Net savings"),T("Чистая ценность","Net value"),T("Бюджет","Feasible")],rows)+
+ note(u.feasible?T("Ваш план: "+fmt(u.events,2)+" предотвращённых случаев; чистые дополнительные затраты на один случай "+(u.perCase===null?"не определены":money(u.perCase))+"."+(u.perCase!==null&&u.perCase< -eps?" Отрицательное значение означает чистую экономию на один предотвращённый случай.":""),"Your plan: "+fmt(u.events,2)+" events avoided; net incremental cost per event "+(u.perCase===null?"undefined":money(u.perCase))+"."+(u.perCase!==null&&u.perCase< -eps?" A negative value means net savings per event avoided.":"")):T("Ваш план превышает валовый бюджет: "+money(u.cost)+" при лимите "+money(s.prevBudget)+".","Your plan exceeds gross budget: "+money(u.cost)+" at limit "+money(s.prevBudget)+"."),u.feasible?"good":"danger")+
+ '<div class="scenario-actions"><button class="btn primary" data-action="adoptFinancial">'+T("Принять финансовый оптимум","Adopt financial optimum")+'</button><button class="btn" data-action="adoptValue">'+T("Принять оптимум с ценностью","Adopt value-based optimum")+'</button></div>');
+}
+function equityPlot(m){
+ const {s,eq:e}=m,ymax=nice(Math.max(1,...e.points.map(z=>z.health))*1.16);
+ const a=chartAxes({w:800,h:385,lo:0,hi:ymax,xlabels:[0,20,40,60,80,100].map(x=>fmt(x)+"%"),positions:[0,.2,.4,.6,.8,1].map(x=>.026+.948*x),ytitle:T("Ожидаемые предотвращённые события","Expected events avoided"),xtitle:T("Охват группы B","Group B coverage")}),X=x=>a.X(.026+.948*x),Y=a.Y;
+ let svg=a.svg;
+ svg+='<rect x="'+X(s.eqFloor/100)+'" y="'+a.t+'" width="'+(X(1)-X(s.eqFloor/100))+'" height="'+(a.b-a.t)+'" fill="var(--violet)" opacity=".06"/>';
+ svg+='<line x1="'+X(s.eqFloor/100)+'" x2="'+X(s.eqFloor/100)+'" y1="'+a.t+'" y2="'+a.b+'" stroke="var(--pink)" stroke-dasharray="5 4" stroke-width="1.8"/>';
+ const floorText=T("Мин. охват ","Coverage floor ")+fmt(s.eqFloor)+"%",floorW=floorText.length*7+8,floorX=clamp(X(s.eqFloor/100),a.l+floorW/2,a.r-floorW/2);
+ svg+='<text x="'+floorX+'" y="'+(a.t+15)+'" fill="var(--pink)" font-size="12" text-anchor="middle">'+esc(floorText)+'</text>';
+ for(const p of e.points){
+  const c=p.meets?"aqua":"dim";
+  svg+='<circle class="point" data-eq-plan="'+p.a+','+p.b+'" role="button" tabindex="0" aria-label="'+esc(ptext(p)+", "+fmt(p.health,2)+", "+pct(p.covB))+'" cx="'+X(p.covB)+'" cy="'+Y(p.health)+'" r="3.5" fill="'+COLOR(c)+'" opacity="'+(p.meets?.8:.5)+'"><title>'+esc(ptext(p)+" · H="+fmt(p.health,2)+" · "+T("охват B ","B coverage ")+pct(p.covB))+'</title></circle>';
+ }
+ if(e.frontier.length>1)svg+='<polyline points="'+e.frontier.map(p=>X(p.covB)+","+Y(p.health)).join(" ")+'" stroke="var(--aqua)" fill="none" stroke-width="2.6" stroke-dasharray="4 4"/>';
+ for(const p of e.frontier)svg+='<circle cx="'+X(p.covB)+'" cy="'+Y(p.health)+'" r="5.2" stroke="var(--inset)" stroke-width="1.3" fill="var(--aqua)" pointer-events="none"/>';
+ const markers=[{p:e.pure,c:"blue",txt:T("Max H","Max H")},{p:e.weighted,c:"green",txt:T("Выбор","Choice")},{p:e.manual.feasible?e.manual:null,c:e.manual.meets?"pink":"red",txt:T("Ваш","Yours")}],used=[{x:floorX-floorW/2,y:a.t+1,w:floorW,h:19}],groups=[];
+ for(let i=0;i<markers.length;i++){const {p,c,txt}=markers[i];if(!p)continue;const x=X(p.covB),y=Y(p.health);
+  if(i===2)svg+='<rect x="'+(x-6)+'" y="'+(y-6)+'" width="12" height="12" transform="rotate(45 '+x+' '+y+')" fill="none" stroke="'+COLOR(c)+'" stroke-width="2.1" pointer-events="none"/>';
+  else svg+='<circle cx="'+x+'" cy="'+y+'" r="'+(i===0?11:7.5)+'" fill="none" stroke="'+COLOR(c)+'" stroke-width="2.5" pointer-events="none"/>';
+  const same=groups.find(z=>Math.abs(z.x-x)<eps&&Math.abs(z.y-y)<eps);
+  if(same)same.parts.push({txt,c});else groups.push({x,y,p,parts:[{txt,c}]});
+ }
+ // Coincident optima share a label, while the actual rings/diamond remain distinct.
+ // Other labels use bounded collision-aware placement, including the coverage-floor label.
+ const overlaps=(a,b)=>a.x<b.x+b.w+4&&a.x+a.w+4>b.x&&a.y<b.y+b.h+3&&a.y+a.h+3>b.y;
+ for(const g of groups){
+  const txt=g.parts.map(z=>z.txt).join(" · ")+": "+fmt(g.p.health,2),w=txt.length*7.3+12,h=18;
+  const candidates=[];
+  for(const d of [0,22,-22,44,-44,66,-66]){candidates.push({x:g.x+17,y:g.y-9+d},{x:g.x-17-w,y:g.y-9+d});}
+  for(const d of [0,30,-30,60,-60]){candidates.push({x:g.x-w/2+d,y:g.y-32},{x:g.x-w/2+d,y:g.y+15});}
+  const box=candidates.map(q=>({...q,w,h})).find(q=>q.x>=a.l+1&&q.x+q.w<=a.r-1&&q.y>=a.t+1&&q.y+q.h<=a.b-1&&!used.some(u=>overlaps(q,u))&&!groups.some(z=>overlaps(q,{x:z.x-12,y:z.y-12,w:24,h:24})));
+  if(!box)continue; // exact values remain in the KPI and table
+  used.push(box);
+  const c=g.parts.length===1?COLOR(g.parts[0].c):"var(--text)",lx=box.x+box.w/2,ly=box.y+13;
+  svg+='<line x1="'+g.x+'" y1="'+g.y+'" x2="'+clamp(g.x,box.x,box.x+box.w)+'" y2="'+clamp(g.y,box.y,box.y+box.h)+'" stroke="'+c+'" opacity=".42" pointer-events="none"/><rect x="'+box.x+'" y="'+box.y+'" width="'+box.w+'" height="'+box.h+'" rx="4" fill="var(--inset)" opacity=".90" pointer-events="none"/><text class="value-label" x="'+lx+'" y="'+ly+'" text-anchor="middle" fill="'+c+'" pointer-events="none">'+esc(txt)+'</text>';
+ }
+ return chartWrap(svg+"</svg>")+legend([{label:T("Ресурсно допустимые ниже нормы B","Resource-feasible below B floor"),color:"dim"},{label:T("Допустимые с нормативом B","Feasible with B floor"),color:"aqua"},{label:T("Эффективная граница","Efficient frontier"),color:"aqua"},{label:T("Максимум H без нормы","Max H without floor"),color:"blue"},...(e.weighted?[{label:T("Выбор с весом B","Weighted choice"),color:"green"}]:[]),...(e.manual.feasible?[{label:T("Ваш план","Your plan"),color:e.manual.meets?"pink":"red"}]:[])]);
+}
+function equityPane(m){
+ const {s,eq:e}=m,p=e.weighted,pure=e.pure,f=e.floorBest,u=e.manual;
+ const planRows=[{cells:[T("Максимум здоровья (без нормы B)","Max health (no B floor)"),ptext(pure),fmt(pure.health,2),pct(pure.covA),pct(pure.covB),fmt(pure.cost),fmt(pure.hours),pure.meets?T("Да","Yes"):T("Нет","No")]},
+ {cells:[T("Максимум здоровья с нормой B","Max health with B floor"),ptext(f),fmt(f?.health,2),f?pct(f.covA):"—",f?pct(f.covB):"—",fmt(f?.cost),fmt(f?.hours),f?T("Да","Yes"):"—"]},
+ {cells:[T("Взвешенный выбор","Weighted choice"),ptext(p),fmt(p?.health,2),p?pct(p.covA):"—",p?pct(p.covB):"—",fmt(p?.cost),fmt(p?.hours),p?T("Да","Yes"):"—"]},
+ {cells:[T("Ваш план","Your plan"),ptext(u),fmt(u.health,2),pct(u.covA),pct(u.covB),fmt(u.cost),fmt(u.hours),u.meets?T("Да","Yes"):T("Нет","No")]}];
+ let rows=makeTable([T("Критерий","Criterion"),T("Пакеты","Batches"),T("H, события","H, events"),T("Охват A","A coverage"),T("Охват B","B coverage"),T("Расходы, тыс.","Cost, KZT k"),T("Часы","Hours"),T("Норма B","B floor")],planRows);
+ const coverage=bars(["A","B"],[{label:T("Максимум H","Max H"),color:"blue",values:[pure.covA*100,pure.covB*100]},{label:T("Выбор с весом","Weighted choice"),color:"green",values:p?[p.covA*100,p.covB*100]:[null,null]},{label:T("Ваш план (с нормой B)","Your plan (meets B floor)"),color:"pink",values:u.meets?[u.covA*100,u.covB*100]:[null,null]}],{hi:120,yTicks:[0,20,40,60,80,100,120],ytitle:T("Охват, % потенциального числа пакетов","Coverage, % eligible batches")});
+ const gmax=Math.max(s.eqNeedA,s.eqNeedB),gcurve=lines([{label:"A",color:"aqua",points:seq(1,s.eqNeedA).map(i=>[i,Math.max(0,s.eqGainA-(i-1)*s.eqDecayA)])},{label:"B",color:"violet",points:seq(1,s.eqNeedB).map(i=>[i,Math.max(0,s.eqGainB-(i-1)*s.eqDecayB)])}],{xMin:1,xMax:Math.max(2,gmax),xTicks:seq(1,Math.max(2,gmax)),ytitle:T("Предотвращённые события / пакет","Events avoided / batch"),xtitle:T("Порядковый номер пакета","Batch number")});
+ const delta=p?T("Потеря физического эффекта по сравнению с максимумом без нормы: "+fmt(e.opportunity,2)+" ожидаемых событий. Взвешенный показатель "+fmt(p.weighted,2)+" не следует выдавать за фактическое число предотвращённых событий.","Physical health trade-off vs unconstrained maximum: "+fmt(e.opportunity,2)+" expected events. Weighted score "+fmt(p.weighted,2)+" is not a physical number of events avoided."):T("Нет допустимого портфеля, удовлетворяющего норме. Требуется не скрытое нарушение ограничения, а дополнительный ресурс или пересмотр условия лицами, отвечающими за политику.","No feasible portfolio meets the coverage floor. Additional resources or a policy review are needed, not silent violation of the constraint.");
+ const res=p?'<div class="mini-grid">'+mini(T("Израсходовано из бюджета","Budget used"),money(p.cost)+" / "+fmt(s.eqBudget),"amber")+mini(T("Использовано часов","Hours used"),fmt(p.hours)+" / "+fmt(s.eqHours),"blue")+mini(T("Необходимый минимум пакетов B","Minimum required B batches"),fmt(e.minB),"pink")+'</div>':'<div class="mini-grid">'+mini(T("Мин. пакетов B","Required B batches"),fmt(e.minB),"pink")+mini(T("Минимальная цена B","Minimum B cost"),money(e.minB*s.eqCostB),"amber")+mini(T("Минимум часов B","Minimum B hours"),fmt(e.minB*s.eqTimeB),"blue")+'</div>';
+ $("plots3").innerHTML=
+ panel(T("Граница эффективности и справедливости","Efficiency–equity frontier"),'<div class="mini-grid">'+mini(T("Максимум физического эффекта H","Maximum physical health gain"),fmt(pure.health,2),"blue")+mini(T("Взвешенный выбор (пакеты)","Weighted choice (batches)"),ptext(p),p?"green":"red")+mini(T("Физический эффект выбора","Physical gain of choice"),fmt(p?.health,2),p?"aqua":"red")+'</div>'+equityPlot(m)+note(T("Обе группы получают вмешательство с одним и тем же типом клинического исхода. B условно испытывает дополнительные барьеры. Точки — допустимые целые пакеты; граница соединяет недоминируемые точки для наглядности. Выберите точку, чтобы проверить собственный план. Охват B — только один аспект справедливости.","Both groups receive interventions targeting the same clinical outcome. B is illustratively disadvantaged. Dots are feasible integer portfolios; the frontier connects nondominated points for clarity. Select a dot to assess your plan. B coverage is only one aspect of equity.")))+
+ panel(T("Убывающая предельная отдача","Diminishing marginal health gains"),gcurve+note(T("Каждый пакет охватывает 100 разных клинически подходящих человек из соответствующей группы. Эффекты ожидаемые и не могут быть отрицательными; снижение эффекта следующих пакетов — учебное допущение, не медицинская закономерность.","Each batch covers 100 distinct eligible people in its group. Effects are expected and nonnegative; declining marginal gain is a teaching assumption, not a clinical law.")))+
+ panel(T("Что меняет социальный приоритет?","What does social priority change?"),coverage+res+rows+note(esc(delta),p?"good":"danger")+
+ '<div class="scenario-actions"><button class="btn primary" data-action="adoptEquity" '+(!p?"disabled":"")+'>'+T("Принять взвешенный выбор","Adopt weighted choice")+'</button><button class="btn" data-action="adoptPure">'+T("Принять максимум H","Adopt max H")+'</button><button class="btn" data-action="adoptFloor" '+(!f?"disabled":"")+'>'+T("Принять максимум H с нормой","Adopt max H with floor")+'</button></div>'+
+ note(u.meets?T("Ваш план удовлетворяет бюджету, времени, потребности и норме охвата B.","Your portfolio satisfies budget, time, eligible need and B coverage floor."):T("Ваш план нарушает "+(!u.feasible?"одно или несколько ресурсных ограничений": "минимальный охват B")+". Его физический эффект не является допустимым решением при указанных условиях.","Your plan violates "+(!u.feasible?"one or more resource constraints":"the minimum B coverage")+". Its health gain is not a feasible solution under the stated conditions."),u.meets?"good":"danger"));
+}
+function sensitivity(m){
+ const p=m.s.sensitivity/100,keys=[
+ ["minutes",T("Время врача","Physician time")],["budget",T("Лимит бюджета","Budget limit")],["kits",T("Комплекты B","B kits")],["valueA",T("Вклад A","A contribution")],["valueB",T("Вклад B","B contribution")],["timeA",T("Время на A","Time per A")],["timeB",T("Время на B","Time per B")],["cashA",T("Расходы A","A cost")],["cashB",T("Расходы B","B cost")]];
+ return keys.map(([key,label])=>{
+  const curr=m.s[key],lo=normalize({...m.s,[key]:curr-Math.abs(curr)*p})[key],hi=normalize({...m.s,[key]:curr+Math.abs(curr)*p})[key];
+  const low=allocSolve({...m.s,[key]:lo},false).best.value-m.a.best.value,high=allocSolve({...m.s,[key]:hi},false).best.value-m.a.best.value;
+  return {key,label,curr,lo,hi,low,high,width:Math.max(low,high,0)-Math.min(low,high,0)};
+ }).sort((a,b)=>b.width-a.width);
+}
+function tornado(rows){
+ const W=800,H=rows.length*48+65,left=170,right=780,top=25,bot=H-32,max=nice(Math.max(1,...rows.flatMap(r=>[Math.abs(r.low),Math.abs(r.high)]))*1.14),X=n=>left+(right-left)*(n+max)/(2*max);
+ let svg='<svg class="chart tornado" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+T("Торнадо однофакторной чувствительности","One-way sensitivity tornado")+'"><rect class="plot-bg" x="'+left+'" y="'+top+'" width="'+(right-left)+'" height="'+(bot-top)+'" rx="4"/>';
+ for(const x of [-max,-max/2,0,max/2,max])svg+='<line x1="'+X(x)+'" x2="'+X(x)+'" y1="'+top+'" y2="'+bot+'" stroke="'+(x===0?"var(--muted)":"var(--grid)")+'" stroke-width="'+(x===0?1.7:1)+'"/><text class="tick" x="'+X(x)+'" y="'+(bot+19)+'" text-anchor="middle">'+fmt(x)+'</text>';
+ rows.forEach((r,i)=>{
+  const y=top+i*48+24;svg+='<text class="tick" x="'+(left-10)+'" y="'+(y+4)+'" text-anchor="end">'+esc(r.label)+'</text>';
+  for(const [j,v,c] of [[0,r.low,"aqua"],[1,r.high,"violet"]]){
+   if(Math.abs(v)<eps)continue;
+   const y0=y+(j===0?-15:3),x0=X(0),x1=X(v);svg+='<rect x="'+Math.min(x0,x1)+'" y="'+y0+'" width="'+Math.abs(x1-x0)+'" height="13" rx="2" fill="'+COLOR(c)+'"><title>'+esc(r.label+": "+signed(v))+'</title></rect><text class="value-label" x="'+(v>=0?x1+5:x1-5)+'" y="'+(y0+11)+'" text-anchor="'+(v>=0?'start':'end')+'" fill="'+COLOR(c)+'">'+esc(signed(v))+'</text>';
+  }
+ });
+ return chartWrap(svg+'</svg>')+legend([{label:T("Нижнее значение входа","Lower parameter value"),color:"aqua"},{label:T("Верхнее значение входа","Upper parameter value"),color:"violet"}]);
+}
+let baseCache=null;
+const savedModelCache={A:null,B:null};
+function baselineModel(){return baseCache||(baseCache=compute(defaults()));}
+function savedModel(k){const snapshot=saved[k];if(!snapshot){savedModelCache[k]=null;return null;}const key=JSON.stringify(snapshot);if(savedModelCache[k]?.key!==key)savedModelCache[k]={key,m:compute(snapshot)};return savedModelCache[k].m;}
+function scenarioPane(m){
+ const rows=sensitivity(m),base=baselineModel(),cases=[{label:T("База","Base"),m:base},{label:T("Текущий","Current"),m},...(saved.A?[{label:"A",m:savedModel("A")}]:[]),...(saved.B?[{label:"B",m:savedModel("B")}]:[])],labels=cases.map(c=>c.label);
+ const actions='<div class="scenario-actions"><button class="btn primary" data-action="saveA">'+T("Сохранить A","Save A")+'</button><button class="btn primary" data-action="saveB">'+T("Сохранить B","Save B")+'</button><button class="btn" data-action="loadA" '+(!saved.A?"disabled":"")+'>'+T("Загрузить A","Load A")+'</button><button class="btn" data-action="loadB" '+(!saved.B?"disabled":"")+'>'+T("Загрузить B","Load B")+'</button><button class="btn subtle" data-action="clearSaved">'+T("Очистить A/B","Clear A/B")+'</button><button class="btn" data-action="export">'+T("Экспорт CSV","Export CSV")+'</button></div>';
+ const table=makeTable([T("Сценарий","Scenario"),T("План A/B","A/B plan"),T("Вклад V*","V* contribution"),T("ΔV* времени","Time ΔV*"),T("Пакеты профилактики","Prevention batches"),T("Экономия профилактики","Prevention savings"),T("Эффект H выбора","Chosen health gain"),T("Охват B","B coverage")],cases.map(({label,m})=>({cells:[label,ptext(m.a.best),money(m.a.best.value),money(m.marginal.dt),fmt(m.p.bestFinancial.n),money(m.p.bestFinancial.saving),fmt(m.eq.weighted?.health,2),m.eq.weighted?pct(m.eq.weighted.covB):"—"]})));
+ $("plots4").innerHTML=
+ panel(T("Однофакторный анализ чувствительности · вклад V*","One-way sensitivity · contribution V*"),tornado(rows)+makeTable([T("Параметр","Parameter"),T("База","Base"),T("Нижнее","Lower"),T("ΔV* нижнее","Lower ΔV*"),T("Верхнее","Upper"),T("ΔV* верхнее","Upper ΔV*")],rows.map(r=>({cells:[r.label,fmt(r.curr),fmt(r.lo),signed(r.low),fmt(r.hi),signed(r.high)]})))+
+ note(T("Изменяем по одному входу на ±"+fmt(m.s.sensitivity)+"% от абсолютной величины, округляем до допустимого шага и сохраняем остальные параметры. Для каждого случая находим новый точный оптимум. Нулевое значение при относительном изменении остаётся нулевым; фактические границы приведены в таблице. Лимиты спроса A и B в этом однофакторном анализе зафиксированы; их можно менять вручную.","Vary one input by ±"+fmt(m.s.sensitivity)+"% of its absolute value, snap to permitted increments, keep others fixed and reoptimize. Relative variation of zero remains zero; actual limits appear in the table. The A and B demand limits are held fixed in this one-way analysis; they can be changed manually.")))+
+ panel(T("Сценарное сравнение","Scenario comparison"),actions+table+note(T("CSV: заголовки на английском, разделитель — запятая; при необходимости используйте импорт CSV с выбором разделителя. A/B сохраняют все параметры трёх независимых учебных моделей. Денежные и клинические показатели разных моделей не складываются. Сравнивайте решения по критерию соответствующей задачи.","CSV uses English headers and comma separators; select the delimiter when importing if necessary. A/B retain all inputs of the three independent teaching models. Financial and clinical outcomes across models are not added. Compare decisions using the criterion of the relevant problem.")))+
+ '<div class="twocol">'+panel(T("Максимальный вклад","Maximum contribution"),bars(labels,[{label:"V*",color:"aqua",values:cases.map(c=>c.m.a.best.value)}],{ytitle:T("тыс. ₸","KZT k")}))+panel(T("Экономия профилактики","Prevention cost savings"),bars(labels,[{label:T("Финансовый оптимум","Financial optimum"),color:"green",values:cases.map(c=>c.m.p.bestFinancial.saving)}],{ytitle:T("тыс. ₸","KZT k")}))+'</div>'+
+ panel(T("Эффект и охват в модели справедливости","Health gain and coverage in the equity model"),bars(labels,[{label:T("Физический H","Physical H"),color:"blue",values:cases.map(c=>c.m.eq.weighted?.health??null)}],{ytitle:T("Ожидаемые предотвращённые события","Expected events avoided")})+bars(labels,[{label:T("Охват группы B","Group B coverage"),color:"violet",values:cases.map(c=>c.m.eq.weighted?100*c.m.eq.weighted.covB:null)}],{ytitle:"%",hi:120,yTicks:[0,20,40,60,80,100,120]}));
+}
+function casePane(m){
+ const b=baselineModel(),a=b.a.best,g=b.greedy,p=b.p,eq=b.eq;
+ $("caseContent").innerHTML=
+ panel(T("Практикум MBA · решение руководителя","MBA workshop · managerial decision"),
+ '<p>'+T("Три независимые задачи одного курса: распределить остаточное время врача, решить вопрос о расширении профилактики и выбрать портфель при ограниченных ресурсах и социальных приоритетах. Во всех задачах клиническая допустимость определена до экономического выбора.","Three independent exercises: allocate residual physician time, decide whether to expand prevention and choose a resource-constrained portfolio with social priorities. Clinical eligibility is determined before economic selection.")+'</p>'+
+ '<ol class="case-list"><li>'+T("Расписание. Найдите точный максимум при M=120, B≤5; объясните ошибку рейтинга вклад/мин. Увеличьте время до 135 мин. Затем ограничьте бюджет и оцените, как изменится ценность времени.","Scheduling. Find the exact maximum at M=120, B≤5; explain the return/min ranking error. Raise time to 135 min. Then tighten budget and evaluate how time value changes.")+'</li><li>'+T("Ресурс. Сопоставьте дополнительный вклад от 15 минут со стоимостью 18 тыс. ₸. Проведите анализ отдельных и совместных ограничений. Объясните отличие конечного приращения оптимума от непрерывной теневой цены.","Resources. Compare additional contribution from 15 minutes with the KZT 18k fee. Analyze individual and joint constraints. Explain finite changes in the optimum vs a continuous shadow price.")+'</li><li>'+T("Профилактика. Сравните финансовый оптимум и оптимум с дополнительной ценностью предотвращённых случаев. Установите нулевой эффект или более тесный бюджет. Объясните, почему покрытие не должно зависеть только от экономии.","Prevention. Compare financial optimum and the optimum including extra value of events avoided. Set zero efficacy or a tighter budget. Explain why coverage cannot depend on savings alone.")+'</li><li>'+T("Справедливость. Сравните максимум H, максимум при минимальном охвате B и взвешенный выбор. Найдите норму, при которой решения нет. Зафиксируйте два сценария A/B и обоснуйте допустимый портфель.","Equity. Compare max H, max H with minimum B coverage and the weighted choice. Find a floor with no feasible solution. Save two A/B scenarios and justify a feasible portfolio.")+'</li><li>'+T("Записка на 80–120 слов: рекомендация, явная альтернативная стоимость, количественное и этическое обоснование, показатели качества и условия пересмотра.","Write an 80–120 word memo: recommendation, explicit opportunity cost, quantitative and ethical justification, quality metrics and reassessment criteria.")+'</li></ol>'+
+ '<details class="method"><summary>'+T("Контрольные результаты базового сценария","Baseline worked results")+'</summary>'+
+ makeTable([T("Показатель","Indicator"),T("Расчёт","Result")],[{cells:[T("Жадное распределение","Greedy allocation"),ptext(g)+" · "+money(g.value)]},{cells:[T("Целочисленный оптимум","Integer optimum"),ptext(a)+" · "+money(a.value)]},{cells:[T("LP-граница","LP bound"),ptext(b.lp.best)+" · "+money(b.lp.best.value)]},{cells:[T("При +15 мин","With +15 min"),ptext(b.marginal.moreTime)+" · "+money(b.marginal.moreTime.value)]},{cells:[T("Чистый эффект доплаты","Net fee effect"),money(b.marginal.net)]},{cells:[T("Финансовая профилактика","Financial prevention"),fmt(p.bestFinancial.n)+" · "+money(p.bestFinancial.saving)]},{cells:[T("С ценностью результата","Including result value"),fmt(p.bestValue.n)+" · "+money(p.bestValue.benefit)]},{cells:[T("Эффект H без нормы B","H without B floor"),fmt(eq.pure.health,2)]},{cells:[T("Взвешенный вариант","Weighted option"),ptext(eq.weighted)+" · H="+fmt(eq.weighted?.health,2)]}])+
+ note(T("Лекция: 1A+5B даёт 99 тыс. ₸, 2A+4B — 108 тыс. ₸; при 135 мин оптимум 123 тыс. ₸. Доплата 18 тыс. превышает выгоду 15 тыс. приращения. Заданный здесь бюджет 150 тыс. не ограничивает исходные варианты.","Lecture: 1A+5B gives KZT 99k, 2A+4B gives KZT 108k; at 135 min optimum KZT 123k. KZT 18k fee exceeds the KZT 15k gain. The illustrative KZT 150k budget does not bind the original schedules."))+'</details>')+
+ panel(T("Методика и ограничения модели","Methodology and model limits"),
+ '<details class="method formula-details"><summary>'+T("Расчётные формулы · справочно","Calculation formulas · reference")+'</summary>'+
+ '<h4>'+T("Распределение ресурсов","Resource allocation")+'</h4>'+
+ '<div class="formula">V* = max (v<sub>A</sub> × A + v<sub>B</sub> × B)<br>t<sub>A</sub> × A + t<sub>B</sub> × B ≤ M<br>c<sub>A</sub> × A + c<sub>B</sub> × B ≤ K<br>0 ≤ A ≤ D<sub>A</sub>; 0 ≤ B ≤ min(D<sub>B</sub>, b); A, B ∈ ℕ₀</div>'+
+ '<p>'+T("A, B — целые эпизоды; t — минуты на эпизод; v — вклад после переменных затрат; c — валовые переменные расходы. M — фонд времени, K — бюджет, D — предельный спрос, b — комплекты для B. Постоянные расходы неизменны. LP-релаксация даёт верхнюю границу.","A, B = integer episodes; t = minutes per episode; v = contribution net of variable cost; c = gross variable cost. M = time capacity, K = budget, D = eligible demand, b = B kits. Fixed costs are unchanged. LP relaxation gives an upper bound.")+'</p>'+
+ '<h4>'+T("Ценность дополнительного ресурса","Marginal resource value")+'</h4>'+
+ '<div class="formula">ΔV* = V*(M + ΔM) − V*(M)<br>ΔΠ = ΔV* − '+T("доплата","fee")+'<br>OC(B) = V* − max<sub>A</sub> V(A, B)</div>'+
+ '<p>'+T("Остальные ограничения фиксированы. Сопоставляем доплату с приростом оптимального вклада, а не со средней отдачей. Приращения разных ресурсов не обязательно складываются.","Other constraints are held fixed. Compare the fee with the increase in optimal contribution, not average returns. Gains from relaxing different resources need not add.")+'</p>'+
+ '<h4>'+T("Экономика профилактики","Economics of prevention")+'</h4>'+
+ '<div class="formula">E = 100 × '+T("риск","risk")+' × RRR<br>'+T("Чистая экономия","Net savings")+' = n × E × C − ∑<sub>i=1</sub><sup>n</sup> MC<sub>i</sub><br>'+T("Чистая ценность","Net value")+' = '+T("чистая экономия","net savings")+' + n × E × w<br>∑<sub>i=1</sub><sup>n</sup> MC<sub>i</sub> ≤ K</div>'+
+ '<p>'+T("n — число пакетов по 100 человек; C — расходы на лечение одного события, MC — стоимость очередного пакета, w — дополнительная денежная ценность предотвращённого события. K — валовый бюджет профилактики. Эффекты и затраты относятся к одному горизонту без дисконтирования и внешних эффектов.","n = number of 100-person batches; C = treatment cost per event, MC = cost of the next batch, w = additional monetary value of an avoided event. K = gross prevention budget. All effects and costs share a fixed horizon, without discounting or externalities.")+'</p>'+
+ '<h4>'+T("Эффективность и справедливость","Efficiency and equity")+'</h4>'+
+ '<div class="formula">H<sub>A</sub>(n) = ∑<sub>j=0</sub><sup>n−1</sup> max(0, g<sub>A</sub> − j × d<sub>A</sub>)<br>H<sub>B</sub>(n) = ∑<sub>j=0</sub><sup>n−1</sup> max(0, g<sub>B</sub> − j × d<sub>B</sub>)<br>max (H<sub>A</sub> + ω × H<sub>B</sub>)<br>c<sub>A</sub> × n<sub>A</sub> + c<sub>B</sub> × n<sub>B</sub> ≤ K<br>h<sub>A</sub> × n<sub>A</sub> + h<sub>B</sub> × n<sub>B</sub> ≤ L<br>'+T("Охват B ≥ минимальная норма B","B coverage ≥ minimum B floor")+'<br>n<sub>A</sub>, n<sub>B</sub> ∈ ℕ₀</div>'+
+ '<p>'+T("n — число пакетов в пределах потребности; g — эффект первого пакета, d — его снижение на каждый следующий пакет; c и h — стоимость и часы персонала на пакет; K и L — лимиты бюджета и часов. Охват B — доля обеспеченной потребности. Вес ω отражает социальный приоритет, а не увеличение физического эффекта. При равенстве результатов предпочтение отдаётся меньшему расходу ресурсов; при недостижимой норме допустимого решения нет.","n = number of batches within eligible need; g = first batch gain, d = decline per successive batch; c and h = cost and staff hours per batch; K and L = budget and hours limits. B coverage is the share of eligible need met. Weight ω represents social priority, not a higher physical gain. Ties prefer lower resource use; an unattainable floor means there is no feasible solution.")+'</p></details>'+
+ note(T("Все параметры — синтетические учебные значения. Модели не являются клиническими рекомендациями, расчётом реального HTA или правилом отказа в медицинской помощи. Обязательная и срочная помощь обеспечивается прежде всего; оценивайте качество, доступность и результаты.","All inputs are synthetic teaching values. These are not clinical recommendations, a real HTA estimate or a rule for denying care. Secure mandatory and urgent care first; assess quality, access and outcomes."),"warn"))+
+ panel(T("Методологическая основа шестой лекции","Methodology from lecture 6"),
+ '<ul class="source-list"><li>Musgrove, P. (ed.). <em>Health Economics in Development.</em> World Bank, 2004. '+T("Гл. 7, PDF 163–170; предельный анализ и профилактика.","Ch. 7, PDF 163–170; marginal analysis and prevention.")+'</li><li>Street, A., Gutacker, N. <em>Health Economics.</em> Cambridge University Press, 2023. DOI <a href="https://doi.org/10.1017/9781009325974" target="_blank" rel="noopener noreferrer">10.1017/9781009325974</a>. '+T("PDF 19–22; альтернативная стоимость и ограничения.","PDF 19–22; opportunity cost and constraints.")+'</li><li>Alwan et al. (eds.). <em>Country-Led Priority Setting for Health.</em> DCP4, Vol. 1. World Bank, 2025. '+T("Приоритеты и распределение ограниченных ресурсов.","Priority setting and constrained allocation.")+'</li><li>WHO &amp; World Bank. <em>Tracking Universal Health Coverage: 2025 Global Monitoring Report.</em> '+T("Раздел 2.3; барьеры доступа и неудовлетворённая потребность.","Section 2.3; access barriers and unmet need.")+'</li></ul>'+note(T("Методологические ссылки перенесены из лекции 6. Числа оптимизационных моделей — авторские учебные примеры, а не результаты этих отчётов.","Methodological references are drawn from lecture 6. Numerical optimization inputs are teaching examples, not empirical results from these reports.")))+
+ panel(T("Глоссарий","Glossary"),
+ '<div class="glossary">'+[
+ ["V, V*, V(M)",T("Вклад и его максимум","Contribution and its maximum"),T("V — выручка за вычетом переменных затрат; V* — наибольший вклад среди допустимых целых планов; V(M) — оптимум при фонде времени M.","V is revenue net of variable costs; V* is the maximum over feasible integer plans; V(M) is the optimum at time capacity M.")],
+ ["ΔV*, ΔΠ",T("Прирост вклада и финансового результата","Incremental contribution and financial result"),T("ΔV* — прирост максимального вклада при изменении ограничения; ΔΠ — прирост за вычетом доплаты за ресурс.","ΔV* is the gain in maximum contribution from relaxing a constraint; ΔΠ is the gain after paying for the resource.")],
+ ["LP",T("Линейное программирование (Linear Programming)","Linear programming"),T("LP-релаксация разрешает дробные эпизоды и задаёт верхнюю границу целочисленного оптимума.","LP relaxation allows fractional episodes and provides an upper bound on the integer optimum.")],
+ ["OC(B)",T("Альтернативная стоимость (Opportunity Cost)","Opportunity cost"),T("Потеря вклада относительно оптимума при фиксированном числе эпизодов B.","Contribution forgone relative to the optimum when the number of B episodes is fixed.")],
+ ["MC",T("Предельные затраты (Marginal Cost)","Marginal cost"),T("Затраты на дополнительную единицу результата или очередной пакет профилактики.","Cost of an additional unit of output or the next prevention batch.")],
+ ["RRR",T("Относительное снижение риска (Relative Risk Reduction)","Relative risk reduction"),T("Доля снижения исходного риска; ожидаемый эффект пакета = 100 × риск × RRR (риск и RRR выражены долями).","Relative reduction in baseline risk; expected gain per batch = 100 × risk × RRR (risk and RRR expressed as proportions).")],
+ [T("Чистая экономия / ценность","Net savings / net value"),T("Финансовый и монетизированный эффект","Financial and monetized gains"),T("Экономия — предотвращённые расходы за вычетом затрат программы. Ценность дополнительно учитывает монетизированную пользу. Отрицательные чистые затраты на случай означают экономию.","Savings are avoided expenditure less programme costs. Value also accounts for monetized benefits. Negative net cost per event means cost savings.")],
+ ["WTP / QALY / HTA",T("Готовность платить / годы жизни с поправкой на качество / оценка технологий здравоохранения","Willingness to pay / quality-adjusted life year / health technology assessment"),T("Условная ценность предотвращённого события в модели не является порогом WTP за QALY и не заменяет полноценную оценку HTA.","Illustrative value per event avoided is not a WTP threshold per QALY and does not replace a full HTA.")],
+ ["H, ω",T("Клинический эффект и социальный вес","Health gain and equity weight"),T("H — ожидаемое число предотвращённых событий. Вес ω отражает приоритет группы B; взвешенный критерий не равен физическому эффекту.","H is the expected number of events avoided. Weight ω reflects priority for group B; the weighted score is not a physical health gain.")],
+ [T("Efficiency / Equity","Efficiency / Equity"),T("Эффективность и справедливость","Efficiency and equity"),T("Эффективность максимизирует результат при имеющихся ресурсах; справедливость учитывает его распределение. Граница показывает недоминируемые планы по эффекту и охвату B.","Efficiency maximizes outcomes given resources; equity considers their distribution. The frontier shows nondominated plans by health gain and B coverage.")],
+ ["OWSA",T("Однофакторный анализ чувствительности (One-Way Sensitivity Analysis)","One-way sensitivity analysis"),T("Изменение одного параметра при сохранении остальных и повторной оптимизации плана.","Varying one parameter, holding all others fixed, and reoptimizing.")],
+ ["UHC",T("Всеобщий охват услугами здравоохранения (Universal Health Coverage)","Universal health coverage"),T("Доступ к необходимым качественным услугам здравоохранения без финансовых трудностей.","Access to needed quality health services without financial hardship.")]
+ ].map(([term,title,desc])=>'<div class="glossary-item"><strong>'+esc(term)+'</strong><div><b>'+esc(title)+'</b><p>'+esc(desc)+'</p></div></div>').join("")+'</div>');
+}
+function globalKpis(m){
+ const {a,greedy,marginal:g,p,eq:e,s}=m,b=a.best;
+ let ks=[];
+ if(pane===2)ks=[kpi(T("Событий / пакет","Events / batch"),fmt(p.events,2),"aqua",T("Математическое ожидание","Expected value")),kpi(T("Финансовый оптимум","Financial optimum"),fmt(p.bestFinancial.n),"green",T("Число пакетов","Batches")),kpi(T("Макс. чистая экономия","Maximum net savings"),fmt(p.bestFinancial.saving),"green",T("тыс. ₸","KZT k")),kpi(T("Оптимум с ценностью","Value-based optimum"),fmt(p.bestValue.n),"violet",T("Число пакетов","Batches")),kpi(T("Макс. чистая ценность","Maximum net value"),fmt(p.bestValue.benefit),"violet",T("тыс. ₸","KZT k"))];
+ else if(pane===3)ks=[kpi(T("Максимум H","Maximum H"),fmt(e.pure.health,2),"blue",T("Без нормы охвата B","Without B coverage floor")),kpi(T("Взвешенный план","Weighted plan"),ptext(e.weighted),e.weighted?"green":"red",e.weighted?T("Допустимый портфель","Feasible portfolio"):T("Нет решения","Infeasible")),kpi(T("Охват B","B coverage"),e.weighted?pct(e.weighted.covB):"—","violet",T("Норма "+s.eqFloor+"%","Floor "+s.eqFloor+"%")),kpi(T("Физический эффект H","Physical H"),fmt(e.weighted?.health,2),"aqua",T("Не взвешенный балл","Not weighted score")),kpi(T("Компромисс H","H trade-off"),fmt(e.opportunity,2),"pink",T("Потерянный эффект к максимуму","Gain forgone vs maximum"))];
+ else if(pane===1)ks=[kpi(T("Текущий оптимум","Current optimum"),ptext(b),"green",T("Целые эпизоды","Integer episodes")),kpi(T("Доп. ресурс","Extra time"),fmt(s.extraTime),"blue",T("Минуты","Minutes")),kpi(T("Доп. вклад ΔV*","Extra contribution ΔV*"),fmt(g.dt),"aqua",T("тыс. ₸","KZT k")),kpi(T("Цена","Fee"),fmt(s.timeFee),"red",T("тыс. ₸","KZT k")),kpi(T("Чистый прирост","Net increment"),signed(g.net),g.net< -eps?"red":g.net>eps?"green":"amber",T("тыс. ₸","KZT k"))];
+ else if(pane===4||pane===5)ks=[kpi(T("Оптимум A/B","A/B optimum"),ptext(b),"green"),kpi(T("Вклад V*","V* contribution"),fmt(b.value),"aqua",T("тыс. ₸","KZT k")),kpi(T("Прирост времени","Time ΔV*"),fmt(g.dt),"blue",T("тыс. ₸","KZT k")),kpi(T("Профилактика","Prevention"),fmt(p.bestFinancial.n),"green",T("Финансовый оптимум (пак.)","Financial optimum (batches)")),kpi(T("Физический H выбора","Chosen physical H"),fmt(e.weighted?.health,2),"violet",T("Ожидаемые события","Expected events avoided"))];
+ else ks=[kpi(T("Оптимальный план","Optimal schedule"),ptext(b),"green",T("Целые эпизоды","Integer episodes")),kpi(T("Вклад V*","V* contribution"),fmt(b.value),"aqua",T("тыс. ₸","KZT k")),kpi(T("Жадный план","Greedy schedule"),ptext(greedy),"amber",T("Вклад "+money(greedy.value),"Contribution "+money(greedy.value))),kpi(T("Потеря жадного метода","Greedy opportunity loss"),fmt(b.value-greedy.value),"pink",T("тыс. ₸","KZT k")),kpi(T("LP-граница","LP bound"),fmt(m.lp.best.value,2),"violet",T("тыс. ₸","KZT k"))];
+ $("kpis").innerHTML=ks.join("");
+}
+function setStatic(){
+ document.documentElement.lang=lang;document.title=T("Предельный анализ и распределение ресурсов — AlmaU GSB","Marginal Analysis & Healthcare Resource Allocation — AlmaU GSB");
+ document.querySelectorAll("[data-ru][data-en]").forEach(e=>e.textContent=e.dataset[lang]);
+ $("langRu").classList.toggle("active",lang==="ru");$("langRu").setAttribute("aria-pressed",lang==="ru");
+ $("langEn").classList.toggle("active",lang==="en");$("langEn").setAttribute("aria-pressed",lang==="en");
+ $("themeBtn").textContent=document.body.classList.contains("light")?T("Тёмная","Dark"):T("Светлая","Light");
+ $("nav").innerHTML=navs.map(([r,e,k],i)=>'<button type="button" class="tab '+(pane===i?"active":"")+'" data-tab="'+i+'" '+(pane===i?'aria-current="page"':"")+'>'+icon(k)+'<span>'+esc(T(r,e))+'</span></button>').join("");
+ $("presetSelect").innerHTML='<option value="">'+T("Пользовательский","Custom")+'</option>'+Object.entries(PRESETS).map(([k,s])=>'<option value="'+k+'">'+esc(T(s.ru,s.en))+'</option>').join("");
+ makeControls();
+}
+function render(){
+ const m=compute(state);state=m.s;
+ document.querySelectorAll("[data-pane]").forEach(e=>e.hidden=+e.dataset.pane!==pane);
+ document.querySelectorAll("[data-tab]").forEach(e=>{e.classList.toggle("active",+e.dataset.tab===pane);if(+e.dataset.tab===pane)e.setAttribute("aria-current","page");else e.removeAttribute("aria-current");});
+ globalKpis(m);
+ if(pane===0)allocationPane(m);else if(pane===1)marginalPane(m);else if(pane===2)preventionPane(m);else if(pane===3)equityPane(m);else if(pane===4)scenarioPane(m);else casePane(m);
+ syncControls();
+}
+function reportStatus(ru,en){$("status").textContent=T(ru,en);}
+function persist(){try{localStorage.setItem("marginalMBA3-scenarios",JSON.stringify(saved));return true;}catch(e){return false;}}
+function restore(){try{const x=JSON.parse(localStorage.getItem("marginalMBA3-scenarios")||"null");if(x&&typeof x==="object"){saved.A=x.A&&typeof x.A==="object"?normalize(x.A):null;saved.B=x.B&&typeof x.B==="object"?normalize(x.B):null;}}catch(e){}}
+function exportCsv(){
+ const cases=[["Current",state],...(saved.A?[["A",saved.A]]:[]),...(saved.B?[["B",saved.B]]:[])];
+ const rows=[["Scenario","Model","Metric","Value","Unit"]];
+ for(const [name,s] of cases){
+  const m=compute(s),b=m.a.best,p=m.p,e=m.eq,g=m.marginal;
+  const records=[
+   ["Allocation","Optimal A",b.a,"episodes"],["Allocation","Optimal B",b.b,"episodes"],["Allocation","V*",b.value,"KZT k"],["Allocation","Greedy V",m.greedy.value,"KZT k"],["Allocation","LP upper bound",m.lp.best.value,"KZT k"],["Allocation","Manual feasible",m.manual.feasible?"yes":"no",""],["Marginal","Extra minutes",m.s.extraTime,"minutes"],["Marginal","Time gain",g.dt,"KZT k"],["Marginal","Time net",g.net,"KZT k"],["Marginal","Kits gain",g.dk,"KZT k"],["Marginal","Budget gain",g.db,"KZT k"],["Marginal","Joint gain",g.dj,"KZT k"],
+   ["Prevention","Financial optimum",p.bestFinancial.n,"batches"],["Prevention","Net savings",p.bestFinancial.saving,"KZT k"],["Prevention","Value optimum",p.bestValue.n,"batches"],["Prevention","Net value",p.bestValue.benefit,"KZT k"],
+   ["Equity","Pure health gain",e.pure.health,"expected events"],["Equity","Feasible with floor",e.weighted?"yes":"no",""],["Equity","Weighted A",e.weighted?.a??null,"batches"],["Equity","Weighted B",e.weighted?.b??null,"batches"],["Equity","Chosen H",e.weighted?.health??null,"expected events"],["Equity","B coverage",e.weighted?100*e.weighted.covB:null,"%"],["Equity","Health trade-off",e.opportunity,"expected events"],...Object.entries(m.s).map(([k,v])=>["Input",k,v,""])];
+  rows.push(...records.map(z=>[name,...z]));
+ }
+ const line=a=>a.map(v=>v===null?"":typeof v==="number"?Number(v.toFixed(6)):('"'+String(v).replace(/"/g,'""')+'"')).join(",");
+ const data=rows.map(line).join("\r\n"),url=URL.createObjectURL(new Blob(["\uFEFF"+data],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");a.href=url;a.download="healthcare-marginal-scenarios.csv";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);reportStatus("CSV сформирован","CSV generated");
+}
+function applyPreset(k){if(!PRESETS[k])return;state=normalize({...defaults(),...PRESETS[k].patch});choice=k;render();reportStatus("Сценарий загружен","Scenario loaded");}
+function adopt(p,kind){
+ if(!p)return;
+ if(kind==="allocation"){state.manualA=p.a;state.manualB=p.b;}
+ else if(kind==="prevention")state.prevManual=p.n;
+ else{state.eqManualA=p.a;state.eqManualB=p.b;}
+ choice="";render();reportStatus("План принят","Plan adopted");
+}
+function action(k){
+ if(k==="reset"){applyPreset("baseline");return;}
+ if(k==="export"){exportCsv();return;}
+ if(k==="clearSaved"){saved={A:null,B:null};persist();render();reportStatus("Сценарии A/B очищены","A/B cleared");return;}
+ if(k==="saveA"||k==="saveB"){saved[k.slice(-1)]={...state};const ok=persist();render();reportStatus(ok?"Сценарий сохранён":"Сценарий сохранён в текущей сессии",ok?"Scenario saved":"Scenario saved in this session");return;}
+ if(k==="loadA"||k==="loadB"){const s=saved[k.slice(-1)];if(s){state=normalize(s);choice="";render();reportStatus("Сценарий загружен","Scenario loaded");}return;}
+ const m=compute(state);
+ if(k==="adoptOpt")adopt(m.a.best,"allocation");else if(k==="adoptGreedy")adopt(m.greedy,"allocation");else if(k==="adoptFinancial")adopt(m.p.bestFinancial,"prevention");else if(k==="adoptValue")adopt(m.p.bestValue,"prevention");else if(k==="adoptEquity")adopt(m.eq.weighted,"equity");else if(k==="adoptPure")adopt(m.eq.pure,"equity");else if(k==="adoptFloor")adopt(m.eq.floorBest,"equity");
+}
+function selectPoint(el,focus=false){
+ const kind=el.dataset.plan!==undefined?"allocation":"equity",attr=kind==="allocation"?"plan":"eq-plan",value=el.dataset.plan??el.dataset.eqPlan,[a,b]=value.split(",").map(Number);
+ if(!Number.isInteger(a)||!Number.isInteger(b))return;
+ adopt({a,b},kind);
+ if(focus){const target=document.querySelector('[data-'+attr+'="'+value+'"]');if(target)target.focus({preventScroll:true});}
+}
+document.addEventListener("input",e=>{const k=e.target.dataset?.key;if(!SPEC[k])return;state[k]=Number(e.target.value);choice="";render();});
+document.addEventListener("change",e=>{if(e.target.id==="presetSelect"){if(e.target.value)applyPreset(e.target.value);else choice="";}});
+document.addEventListener("click",e=>{
+ const pt=e.target.closest("[data-plan],[data-eq-plan]");if(pt){selectPoint(pt);return;}
+ const tab=e.target.closest("[data-tab]");if(tab){pane=Number(tab.dataset.tab);render();window.scrollTo({top:0,behavior:"instant"});return;}
+ const btn=e.target.closest("[data-action]");if(btn){action(btn.dataset.action);return;}
+});
+document.addEventListener("keydown",e=>{const pt=e.target.closest?.("[data-plan],[data-eq-plan]");if(pt&&(e.key==="Enter"||e.key===" ")){e.preventDefault();selectPoint(pt,true);}});
+$("langRu").addEventListener("click",()=>{lang="ru";setStatic();render();reportStatus("","");});
+$("langEn").addEventListener("click",()=>{lang="en";setStatic();render();reportStatus("","");});
+$("themeBtn").addEventListener("click",()=>{document.body.classList.toggle("light");$("themeBtn").textContent=document.body.classList.contains("light")?T("Тёмная","Dark"):T("Светлая","Light");});
+if(typeof ResizeObserver!=="undefined")new ResizeObserver(()=>document.documentElement.style.setProperty("--header",Math.ceil(document.querySelector("header").getBoundingClientRect().height)+"px")).observe(document.querySelector("header"));
+restore();setStatic();render();
+</script>
+</body>
+</html>

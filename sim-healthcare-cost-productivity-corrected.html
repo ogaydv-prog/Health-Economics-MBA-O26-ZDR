@@ -1,0 +1,1117 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Симулятор 1. Управление затратами и производительностью медицинской организации — AlmaU GSB</title><style>
+  :root {
+    --bg-main: #090d14;
+    --bg-card: #111622;
+    --bg-panel: #171e2e;
+    --bg-inset: #0c1019;
+    --border-neon: #475569;
+    --border-glow: #64748b;
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --accent-blue: #38bdf8;
+    --accent-green: #22c55e;
+    --accent-red: #ef4444;
+    --accent-yellow: #eab308;
+    --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --font-mono: 'Consolas', 'Monaco', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    line-height: 1.55;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Header & Brand Badge */
+  header {
+    background: linear-gradient(180deg, #131926 0%, #0e131e 100%);
+    border-bottom: 1px solid var(--border-neon);
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.55);
+  }
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .brand-logo-box {
+    background: #000000;
+    padding: 6px 10px;
+    border-radius: 12px;
+    border: 1px solid #334155;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 2px 8px rgba(0,0,0,0.6);
+    flex-shrink: 0;
+  }
+
+  .brand-logo-box img {
+    height: 36px;
+    width: auto;
+    display: block;
+    object-fit: contain;
+  }
+
+  .header-title h1 {
+    font-size: 1.12rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    color: var(--text-main);
+  }
+
+  .header-title p {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .header-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .course-pill {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    color: var(--accent-blue);
+  }
+
+  .lang-switch {
+    display: flex;
+    background: var(--bg-main);
+    border: 1px solid var(--border-neon);
+    border-radius: 7px;
+    overflow: hidden;
+  }
+
+  .lang-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    padding: 6px 14px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .lang-btn.active {
+    background: var(--accent-blue);
+    color: #090d14;
+  }
+
+  /* Navigation Grid */
+  .nav-grid {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 6px;
+    padding: 12px 24px;
+    background: #0c1018;
+    border-bottom: 1px solid var(--border-neon);
+  }
+
+  @media (max-width: 1180px) { .nav-grid { grid-template-columns: repeat(5, 1fr); } }
+  @media (max-width: 640px) { .nav-grid { grid-template-columns: repeat(2, 1fr); } }
+
+  .tab-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-neon);
+    color: var(--text-muted);
+    padding: 6px 8px;
+    border-radius: 6px;
+    font-size: 0.73rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.18s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 38px;
+  }
+
+  .tab-btn:hover {
+    border-color: var(--accent-blue);
+    color: var(--text-main);
+    background: #161d2d;
+  }
+
+  .tab-btn.active {
+    background: rgba(56, 189, 248, 0.15);
+    border-color: var(--accent-blue);
+    color: var(--text-main);
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.22);
+  }
+
+  .tab-num {
+    background: var(--bg-panel);
+    color: var(--accent-blue);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    padding: 2px 5px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+
+  .tab-btn.active .tab-num {
+    background: var(--accent-blue);
+    color: #090d14;
+    font-weight: 700;
+  }
+
+  main {
+    flex: 1;
+    padding: 20px 24px;
+    max-width: 1460px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .tab-pane { display: none; animation: fadeIn 0.22s ease; }
+  .tab-pane.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .pane-header {
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-neon);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .pane-header h2 {
+    font-size: 1.32rem;
+    color: var(--accent-blue);
+    letter-spacing: 0.2px;
+  }
+
+  .pane-badge {
+    font-size: 0.74rem;
+    font-family: var(--font-mono);
+    padding: 4px 10px;
+    border-radius: 5px;
+    border: 1px solid var(--border-neon);
+    color: var(--text-muted);
+    background: var(--bg-card);
+  }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; align-items: stretch; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: stretch; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; align-items: stretch; }
+
+  @media (max-width: 980px) {
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-neon);
+    border-radius: 10px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+  }
+
+  .card-top { display: flex; flex-direction: column; }
+
+  .card h3 {
+    font-size: 0.98rem;
+    margin-bottom: 10px;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .card p, .card li {
+    font-size: 0.87rem;
+    color: #cbd5e1;
+  }
+
+  .card ul {
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  /* Info Tooltip Button & Floating Box (Style from Lecture 3) */
+  .info-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid var(--accent-blue);
+    color: var(--accent-blue);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: 0.18s;
+  }
+
+  /* Vintage Tuner Sliders (from Lecture 3) */
+  .tuner-housing {
+    background: linear-gradient(180deg, #161d2c 0%, #101522 100%);
+    border: 1px solid var(--border-neon);
+    border-radius: 8px;
+    padding: 11px 14px;
+    margin: 10px 0;
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.55);
+  }
+
+  .tuner-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.83rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    gap: 8px;
+  }
+
+  .tuner-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .tuner-readout {
+    font-family: var(--font-mono);
+    font-size: 0.86rem;
+    font-weight: 700;
+    background: #080b12;
+    padding: 2px 8px;
+    border-radius: 4px;
+    border: 1px solid #334155;
+  }
+
+  .tuner-track-wrap {
+    position: relative;
+    padding: 4px 0 10px 0;
+  }
+
+  input[type="range"].tuner-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 7px;
+    border-radius: 4px;
+    background: #090d14;
+    border: 1px solid #334155;
+    outline: none;
+    cursor: pointer;
+  }
+
+  input[type="range"].tuner-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 22px;
+    border-radius: 3px;
+    background: linear-gradient(180deg, #f8fafc 0%, #cbd5e1 100%);
+    border: 1px solid var(--accent-blue);
+    box-shadow: 0 0 10px var(--knob-glow, rgba(56, 189, 248, 0.75));
+    cursor: pointer;
+  }
+
+  .tuner-scale-ticks {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 4px;
+    padding: 0 2px;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: #64748b;
+    user-select: none;
+  }
+
+  .tuner-scale-ticks span::before {
+    content: "|";
+    display: block;
+    text-align: center;
+    font-size: 0.6rem;
+    line-height: 0.7;
+    color: #475569;
+  }
+
+  /* Formula & Note Boxes */
+  .formula-box {
+    background: var(--bg-inset);
+    border: 1px solid var(--border-glow);
+    border-left: 4px solid var(--accent-blue);
+    padding: 11px 14px;
+    border-radius: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: var(--text-main);
+    margin: 10px 0;
+  }
+
+  .formula-box.green { border-left-color: var(--accent-green); }
+  .formula-box.yellow { border-left-color: var(--accent-yellow); }
+  .formula-box.red { border-left-color: var(--accent-red); }
+
+  .explain-strip {
+    background: rgba(56, 189, 248, 0.07);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 0.81rem;
+    color: #cbd5e1;
+    margin-top: 10px;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.71rem;
+    font-weight: 700;
+    font-family: var(--font-mono);
+  }
+
+  .tag-blue { background: rgba(56, 189, 248, 0.15); color: var(--accent-blue); border: 1px solid var(--accent-blue); }
+  .tag-green { background: rgba(34, 197, 94, 0.15); color: var(--accent-green); border: 1px solid var(--accent-green); }
+  .tag-yellow { background: rgba(234, 179, 8, 0.15); color: var(--accent-yellow); border: 1px solid var(--accent-yellow); }
+  .tag-red { background: rgba(239, 68, 68, 0.15); color: var(--accent-red); border: 1px solid var(--accent-red); }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 0.83rem;
+  }
+
+  th, td {
+    border: 1px solid var(--border-neon);
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    background: var(--bg-panel);
+    color: var(--accent-blue);
+    font-weight: 700;
+  }
+
+  tr:nth-child(even) td { background: rgba(255, 255, 255, 0.015); }
+
+  
+
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .kpi-box {
+    background: var(--bg-inset);
+    border: 1px solid var(--border-neon);
+    border-radius: 6px;
+    padding: 10px;
+    text-align: center;
+  }
+
+  .kpi-title { font-size: 0.72rem; color: var(--text-muted); margin-bottom: 4px; }
+  .kpi-val { font-family: var(--font-mono); font-size: 1.08rem; font-weight: 700; }
+
+  svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: var(--bg-inset);
+    border: 1px solid var(--border-neon);
+    border-radius: 8px;
+  }
+
+  .btn-action {
+    background: var(--bg-panel);
+    border: 1px solid var(--accent-blue);
+    color: var(--accent-blue);
+    padding: 7px 13px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.18s;
+  }
+
+  .btn-action:hover, .btn-action.active {
+    background: var(--accent-blue);
+    color: #090d14;
+  }
+
+  .perspective-note {
+    margin-top: 12px;
+    min-height: 72px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .lambda-definition {
+    background: linear-gradient(135deg, rgba(56,189,248,0.12), rgba(34,197,94,0.07));
+    border-color: rgba(56,189,248,0.65) !important;
+    box-shadow: 0 0 18px rgba(56,189,248,0.10);
+  }
+  .th-blue { color: var(--accent-blue); }
+  .th-yellow { color: var(--accent-yellow); }
+  .th-green { color: var(--accent-green); }
+
+[hidden]{display:none!important;} .block {margin: 16px 0;} main>.tab-pane>.card{margin:16px 0;} .card{justify-content:flex-start; gap:6px;} .card p{margin:4px 0;} .card h3{margin-bottom:4px;} .source{color:var(--text-muted); font-size:.74rem; margin:12px 0 20px; border-top:1px solid var(--border-neon); padding-top:9px;} .table-scroll{overflow-x:auto;} .table-scroll table{min-width:280px;} .chartbox{margin:8px 0;overflow-x:auto;} .chart-title{font-size:.82rem;color:#cbd5e1;margin:6px 0;} svg{overflow:visible;} .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.74rem;color:var(--text-muted);margin:6px 0;min-height:16px;} .legend span{display:inline-flex;align-items:center;gap:5px;} .swatch{width:12px;height:8px;border-radius:2px;display:inline-block;} .choice select{background:var(--bg-inset);color:var(--text-main);border:1px solid var(--border-neon);border-radius:5px;padding:6px;margin:7px;} a{color:var(--accent-blue);} summary{cursor:pointer;color:var(--accent-blue);font-weight:600;padding:8px 0;} .kpi-row{grid-template-columns:repeat(3,minmax(0,1fr));}.kpi-val{overflow-wrap:anywhere; font-size:clamp(.86rem,1.5vw,1.05rem)} .reset{align-self:flex-start;margin:8px 0;} #brandFallback{font-weight:800;font-size:1rem;white-space:nowrap;color:#f1f5f9;letter-spacing:.4px;} #brandFallback small{font-size:.68rem;color:var(--accent-blue);margin-left:5px;} .footer-nav{display:flex;justify-content:space-between;gap:10px;margin-top:24px;border-top:1px solid var(--border-neon);padding-top:15px;} .nav-grid{grid-template-columns:repeat(10,minmax(0,1fr));} .tab-btn{word-break:normal;line-height:1.2;} button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent-yellow)!important;outline-offset:3px;} @media(max-width:1180px){.nav-grid{grid-template-columns:repeat(5,minmax(0,1fr));}} @media(max-width:640px){main{padding:12px;} header{position:relative;padding:10px 12px;} .nav-grid{padding:10px 12px;grid-template-columns:repeat(2,minmax(0,1fr));}.chartbox svg{min-width:540px;}.kpi-row{grid-template-columns:1fr;}.card{padding:12px;}.header-title h1{font-size:1rem;}.pane-header h2{font-size:1.12rem;}} @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}} @media print{body{background:white;color:black;}header,nav,.footer-nav,.reset,.lang-switch{display:none!important;}main{max-width:none;padding:0}.tab-pane{display:block!important;break-before:page;}.tab-pane:first-child{break-before:auto;}.card{break-inside:avoid;}}
+/* Lecture 6: data-linked colours, reliable navigation and paired chart controls. */
+:root{--accent-blue:#38bdf8;--accent-green:#40d98b;--accent-yellow:#fbbf24;--accent-red:#fb7185;--header-h:84px;}
+.nav-grid{grid-template-columns:repeat(10,minmax(0,1fr));align-items:stretch;grid-auto-rows:minmax(44px,auto);gap:7px;}
+.tab-btn{min-width:0;max-width:100%;width:100%;font-size:.78rem;white-space:normal;word-break:normal;overflow-wrap:anywhere;align-items:center;line-height:1.2; padding:7px 7px;}
+.tab-btn>span:last-child{flex:1;min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:normal;hyphens:none;}
+.tab-num{flex:0 0 auto;min-width:23px;text-align:center;}
+@media(max-width:1599px){.nav-grid{grid-template-columns:repeat(7,minmax(0,1fr));}}
+@media(max-width:1100px){.nav-grid{grid-template-columns:repeat(5,minmax(0,1fr));}}
+@media(max-width:760px){.nav-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media(max-width:480px){.nav-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+.pane-header h2{color:var(--section-color,var(--accent-blue));}
+.pane-badge{border-color:var(--section-color,var(--accent-blue));color:var(--section-color,var(--accent-blue));}
+.card{min-width:0;}
+.card:not(.control-panel):not(.plot-panel){border-top:3px solid var(--item-color,#475569);}
+.card:not(.control-panel):not(.plot-panel)>h3{color:var(--item-color,#e2e8f0);}
+.theory-wide{display:block;margin:16px 0;}
+.interactive-workbench{display:grid;grid-template-columns:minmax(270px,32%) minmax(0,1fr);gap:14px;align-items:start;margin:12px 0 20px;}
+.interactive-workbench>.card{margin:0;overflow:visible;border-top:3px solid var(--section-color,#38bdf8);}
+.control-panel{position:sticky;top:calc(var(--header-h,84px) + 8px);align-self:start;max-height:calc(100dvh - var(--header-h,84px) - 20px);overflow:auto!important;gap:5px;padding:14px;background:linear-gradient(145deg,#172335,#111827);}
+.control-panel .control-heading{font-size:1rem;color:var(--section-color,#38bdf8);margin:0 0 3px;}
+.control-panel .tuner-housing{margin:4px 0;padding:9px 11px 7px;border-left:3px solid var(--item-color,#38bdf8);}
+.tuner-header label{flex:1;min-width:0;overflow-wrap:anywhere;}
+.tuner-header{gap:6px;font-size:.8rem;}
+.tuner-readout{flex-shrink:0;color:var(--item-color,#e2e8f0);font-size:.88rem;font-variant-numeric:tabular-nums;}
+.slider-chips{display:inline-flex;gap:2px;flex:0 0 auto;align-items:center;}
+.slider-chips i{display:block;width:7px;height:7px;border-radius:50%;background:var(--item-color);box-shadow:0 0 4px var(--item-color);}
+input[type=range].tuner-slider{height:8px;background:var(--track-color,var(--item-color,#38bdf8));border:1px solid #334155;box-shadow:inset 0 1px 2px #ffffff25;}
+input[type=range].tuner-slider::-webkit-slider-thumb{border-color:var(--item-color,#38bdf8);box-shadow:0 0 8px var(--item-color,#38bdf8);background:#e2e8f0;}
+input[type=range].tuner-slider::-moz-range-thumb{width:15px;height:20px;border:2px solid var(--item-color,#38bdf8);border-radius:3px;box-shadow:0 0 8px var(--item-color,#38bdf8);background:#e2e8f0;}
+.control-panel .reset{margin-top:6px;}
+.plot-panel{gap:5px;padding:14px;}
+.plot-heading{color:#f1f5f9!important;min-height:auto;}
+.plot-panel .kpi-row{margin:0 0 5px;gap:8px;}
+.kpi-box{border-top:3px solid var(--item-color,#475569);background:linear-gradient(180deg,#172235,#101723);min-width:0;padding:9px;}
+.kpi-title{font-size:.75rem;color:#b9c5d4;}
+.kpi-val{color:var(--item-color,#e2e8f0);font-size:clamp(.95rem,1.65vw,1.3rem);line-height:1.25;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;}
+.plot-panel .chartbox{margin:0 0 2px;min-width:0;overflow-x:auto;}
+.plot-panel svg{display:block;width:100%;height:auto;max-height:328px;min-width:0;margin:0 auto;}
+.chartbox{padding:5px 7px 0;border:1px solid #2c3b50;border-radius:8px;background:#101827;}
+.chart-title{margin:4px 3px 1px;font-size:.9rem;color:#dce6f3;}
+.legend{font-size:.78rem;color:#cbd5e1;align-items:center;gap:6px 12px;padding:0 3px 4px;}
+.legend span{white-space:normal;overflow-wrap:anywhere;min-width:0;}
+.swatch{flex-shrink:0;}
+.threshold-summary{font-size:.82rem;color:#fbd38d;background:#332918;border:1px solid #7c5a22;border-left:3px solid #fbbf24;padding:9px 10px;border-radius:6px;line-height:1.4;}
+.formula-box .semantic-token,.semantic-word .semantic-token{font-weight:800;color:var(--token-color);}
+.formula-box{line-height:1.5;overflow-wrap:anywhere;}
+@media(max-width:1050px){.interactive-workbench{grid-template-columns:minmax(240px,34%) minmax(0,1fr);gap:10px;}.control-panel,.plot-panel{padding:10px;}.plot-panel .kpi-row{grid-template-columns:repeat(3,minmax(0,1fr));}.plot-panel svg{min-width:520px;max-height:none;}}
+@media(max-width:780px){.interactive-workbench{grid-template-columns:1fr;}.control-panel{position:static;max-height:none;}.plot-panel svg{min-width:520px;}.plot-panel .kpi-row{grid-template-columns:repeat(3,minmax(0,1fr));}.kpi-title{font-size:.69rem;}.kpi-val{font-size:1rem;}}
+@media(max-width:480px){.plot-panel .kpi-row{grid-template-columns:1fr;}.slider-chips{gap:2px;}}
+@media print{.control-panel{position:static;max-height:none;}.interactive-workbench{display:block;}.plot-panel svg{max-height:none;min-width:0;}.interactive-workbench>.card{margin-bottom:10px;}}
+/* Independent simulator: use Lecture 6's visual system, with more compact input panels. */
+.sim-header .header-left{min-width:0;flex:1}.header-title{min-width:0;overflow-wrap:anywhere;}
+.sim-nav{grid-template-columns:repeat(7,minmax(0,1fr));}
+.sim-nav .tab-btn{font-size:.83rem;min-height:46px;letter-spacing:.05px;}
+@media(max-width:1150px){.sim-nav{grid-template-columns:repeat(4,minmax(0,1fr));}}
+@media(max-width:650px){.sim-nav{grid-template-columns:repeat(2,minmax(0,1fr));}}
+.sim-live-header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#a5b5c9;font-size:.81rem;padding:8px 12px;margin:0 0 14px;border:1px solid #334155;background:#121b2b;border-radius:7px;}
+.status-dot{display:inline-block;width:8px;height:8px;background:#40d98b;border-radius:50%;margin-right:4px;}
+#globalStatus{font-variant-numeric:tabular-nums;font-weight:650;}
+.preset-bar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;background:#111a2b;border:1px solid #475569;padding:10px 12px;border-radius:7px;margin-bottom:13px;font-size:.85rem;}
+.preset-bar strong{margin-right:5px;color:#dce6f4;}
+.sim-board{grid-template-columns:minmax(295px,33%) minmax(0,1fr);}
+.sim-board .control-panel{padding:12px 13px;max-height:calc(100dvh - var(--header-h,84px) - 16px);gap:5px;}
+.param-box{margin:3px 0!important;padding:7px 9px 5px!important;}
+.param-num{flex:0 0 auto;display:flex;align-items:center;gap:4px}
+.param-num small{color:#9dacc0;white-space:nowrap;font-size:.68rem}
+.value-input{width:76px;max-width:100%;font-size:.9rem;background:#0b1220;border:1px solid #475569;color:var(--item-color,#e2e8f0);font-weight:700;border-radius:5px;padding:3px 4px;font-family:var(--font-mono);font-variant-numeric:tabular-nums;outline-offset:2px;}
+.param-box .tuner-header{margin-bottom:3px;font-size:.81rem}
+.param-box .tuner-scale-ticks{font-size:.67rem;}
+.param-details{border:1px solid #364761;background:#121c2b;border-radius:6px;padding:5px 8px;margin:4px 0}
+.param-details>summary{padding:4px 0;}
+.strategy-choice label,.choice label{font-size:.83rem;display:flex;flex-direction:column;gap:6px;font-weight:650;color:#c9d5e5;}
+.choice select{width:100%;margin:0 0 3px;white-space:normal;padding:7px;}
+.sim-kpis{grid-template-columns:repeat(3,minmax(0,1fr));}
+.sim-kpis .kpi-title{min-height:2em;}
+.sim-kpis .kpi-val{font-size:clamp(1.05rem,1.7vw,1.45rem);}
+.plot-panel .chartbox{margin-top:6px;}
+.sim-table{font-size:.79rem;font-variant-numeric:tabular-nums;}
+.sim-table td:nth-child(n+2),.sim-table th:nth-child(n+2){text-align:right;}
+.sim-table th{white-space:normal;}
+.sim-table tr:hover td{background:#1d293c;}
+.simstatus{color:#a9bfd8;font-size:.8rem;min-width:140px;}
+.task-list{padding-left:21px;line-height:1.65;color:#d5dfed;font-size:.88rem;}
+.formula-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;}
+.formula-list .formula-box{margin:0;}
+#chTornado{max-height:none;}
+@media(max-width:1050px){.sim-board{grid-template-columns:minmax(250px,34%) minmax(0,1fr);}}
+@media(max-width:780px){.sim-board{grid-template-columns:1fr;}.sim-board .control-panel{position:static;max-height:none;}.formula-list{grid-template-columns:1fr;}.value-input{width:85px;}}
+@media(max-width:480px){.sim-kpis{grid-template-columns:1fr;}.sim-header .header-controls{width:100%;justify-content:flex-end;}}
+@media print{.sim-header,.sim-nav,.preset-bar,.sim-live-header{display:none!important;}.sim-board{display:block;}.sim-board .control-panel{max-height:none;}}
+</style></head><body><header class="sim-header"><div class="header-left"><div class="brand-logo-box"><img id="brandLogo" src="gsb.logo.png" alt="AlmaU GSB" onerror="this.hidden=true;document.getElementById('brandFallback').hidden=false"><span id="brandFallback" hidden>AlmaU <small>GSB</small></span></div><div class="header-title"><h1 data-ru="Симулятор 1. Управление затратами и производительностью медицинской организации" data-en="Simulator 1. Healthcare cost and productivity management">Симулятор 1. Управление затратами и производительностью медицинской организации</h1><p data-ru="Экономика здравоохранения · Лекция 6 · Практическая модель MBA" data-en="Health Economics · Lecture 6 · MBA teaching model">Экономика здравоохранения · Лекция 6 · Практическая модель MBA</p></div></div><div class="header-controls"><button id="resetAll" class="btn-action" type="button"><span data-ru="Сброс модели" data-en="Reset model">Сброс модели</span></button><div class="lang-switch"><button class="lang-btn active" id="btnRu" type="button">RU</button><button class="lang-btn" id="btnEn" type="button">EN</button></div></div></header><nav class="nav-grid sim-nav" id="navGrid" aria-label="Simulator sections"></nav><main id="mainContent"><div class="sim-live-header"><div><span class="status-dot"></span> <span data-ru="Единая расчётная модель" data-en="Shared calculation model">Единая расчётная модель</span></div><div id="globalStatus" aria-live="polite"></div></div><section class="tab-pane active" id="tab1" style="--section-color:#38bdf8"><div class="pane-header"><h2 data-ru="1. Управленческая сводка диагностического центра" data-en="1. Diagnostic centre management overview">1. Управленческая сводка диагностического центра</h2><span class="pane-badge" data-ru="₸ / месяц" data-en="KZT / month">₸ / месяц</span></div><div class="preset-bar"><strong data-ru="Учебные ситуации" data-en="Teaching scenarios">Учебные ситуации</strong><button type="button" class="btn-action " data-action="preset:base"><span data-ru="Базовый кейс" data-en="Base case">Базовый кейс</span></button><button type="button" class="btn-action " data-action="preset:growth"><span data-ru="Рост спроса" data-en="Demand growth">Рост спроса</span></button><button type="button" class="btn-action " data-action="preset:complex"><span data-ru="Сложные пациенты" data-en="Complex case mix">Сложные пациенты</span></button><button type="button" class="btn-action " data-action="preset:payment"><span data-ru="Риск неоплаты" data-en="Reimbursement risk">Риск неоплаты</span></button><button type="button" class="btn-action " data-action="preset:cost"><span data-ru="Рост затрат" data-en="Cost shock">Рост затрат</span></button></div><div class="interactive-workbench sim-board"><article class="card control-panel"><h3 data-ru="Параметры" data-en="Parameters">Параметры</h3><div class="choice strategy-choice"><label><span data-ru="Стратегия расписания" data-en="Scheduling strategy">Стратегия расписания</span><select data-strategy><option value="base" data-ru="Базовый блок" data-en="Base schedule">Базовый блок</option><option value="open" data-ru="Заказать доп. блок" data-en="Book extra block">Заказать доп. блок</option><option value="auto" data-ru="Автовыбор из двух блоков" data-en="Auto: choose between two blocks">Автовыбор из двух блоков</option></select></label></div><div class="tuner-housing param-box" style="--item-color:#38bdf8"><div class="tuner-header"><label for="c-demand-1"><span data-ru="Спрос на эпизоды" data-en="Eligible episode demand">Спрос на эпизоды</span></label><div class="param-num"><input class="value-input" type="number" data-num="demand" id="c-demand-1-num" min="0" max="350" step="1" value="120" aria-label="Спрос на эпизоды" data-aria-ru="Спрос на эпизоды" data-aria-en="Eligible episode demand"><small><span data-ru="эп." data-en="episodes">эп.</span></small></div></div><input type="range" class="tuner-slider" data-key="demand" id="c-demand-1" min="0" max="350" step="1" value="120" style="--track-color:#38bdf8"><div class="tuner-scale-ticks"><span>0</span><span>350</span></div></div><div class="tuner-housing param-box" style="--item-color:#2dd4bf"><div class="tuner-header"><label for="c-fill-1"><span data-ru="Реализованная доля" data-en="Realized share">Реализованная доля</span></label><div class="param-num"><input class="value-input" type="number" data-num="fill" id="c-fill-1-num" min="0" max="100" step="1" value="100" aria-label="Реализованная доля" data-aria-ru="Реализованная доля" data-aria-en="Realized share"><small><span data-ru="%" data-en="%">%</span></small></div></div><input type="range" class="tuner-slider" data-key="fill" id="c-fill-1" min="0" max="100" step="1" value="100" style="--track-color:#2dd4bf"><div class="tuner-scale-ticks"><span>0</span><span>100</span></div></div><div class="tuner-housing param-box" style="--item-color:#40d98b"><div class="tuner-header"><label for="c-paid-1"><span data-ru="Доля оплаченных эпизодов" data-en="Reimbursed share">Доля оплаченных эпизодов</span></label><div class="param-num"><input class="value-input" type="number" data-num="paid" id="c-paid-1-num" min="0" max="100" step="1" value="100" aria-label="Доля оплаченных эпизодов" data-aria-ru="Доля оплаченных эпизодов" data-aria-en="Reimbursed share"><small><span data-ru="%" data-en="%">%</span></small></div></div><input type="range" class="tuner-slider" data-key="paid" id="c-paid-1" min="0" max="100" step="1" value="100" style="--track-color:#40d98b"><div class="tuner-scale-ticks"><span>0</span><span>100</span></div></div><div class="tuner-housing param-box" style="--item-color:#38bdf8"><div class="tuner-header"><label for="c-baseSlots-1"><span data-ru="Базовые слоты" data-en="Base slots">Базовые слоты</span></label><div class="param-num"><input class="value-input" type="number" data-num="baseSlots" id="c-baseSlots-1-num" min="0" max="250" step="1" value="100" aria-label="Базовые слоты" data-aria-ru="Базовые слоты" data-aria-en="Base slots"><small><span data-ru="эп." data-en="episodes">эп.</span></small></div></div><input type="range" class="tuner-slider" data-key="baseSlots" id="c-baseSlots-1" min="0" max="250" step="1" value="100" style="--track-color:#38bdf8"><div class="tuner-scale-ticks"><span>0</span><span>250</span></div></div><div class="tuner-housing param-box" style="--item-color:#a78bfa"><div class="tuner-header"><label for="c-complex-1"><span data-ru="Доля сложных случаев" data-en="Complex case share">Доля сложных случаев</span></label><div class="param-num"><input class="value-input" type="number" data-num="complex" id="c-complex-1-num" min="0" max="100" step="1" value="0" aria-label="Доля сложных случаев" data-aria-ru="Доля сложных случаев" data-aria-en="Complex case share"><small><span data-ru="%" data-en="%">%</span></small></div></div><input type="range" class="tuner-slider" data-key="complex" id="c-complex-1" min="0" max="100" step="1" value="0" style="--track-color:#a78bfa"><div class="tuner-scale-ticks"><span>0</span><span>100</span></div></div><details class="param-details"><summary><span data-ru="Тарифы и материалы" data-en="Tariffs and supplies">Тарифы и материалы</span></summary><div class="tuner-housing param-box" style="--item-color:#40d98b"><div class="tuner-header"><label for="c-tariffS-1"><span data-ru="Тариф: простой случай" data-en="Tariff: standard case">Тариф: простой случай</span></label><div class="param-num"><input class="value-input" type="number" data-num="tariffS" id="c-tariffS-1-num" min="0" max="100" step="1" value="30" aria-label="Тариф: простой случай" data-aria-ru="Тариф: простой случай" data-aria-en="Tariff: standard case"><small><span data-ru="тыс. ₸" data-en="KZT k">тыс. ₸</span></small></div></div><input type="range" class="tuner-slider" data-key="tariffS" id="c-tariffS-1" min="0" max="100" step="1" value="30" style="--track-color:#40d98b"><div class="tuner-scale-ticks"><span>0</span><span>100</span></div></div><div class="tuner-housing param-box" style="--item-color:#40d98b"><div class="tuner-header"><label for="c-tariffC-1"><span data-ru="Тариф: сложный случай" data-en="Tariff: complex case">Тариф: сложный случай</span></label><div class="param-num"><input class="value-input" type="number" data-num="tariffC" id="c-tariffC-1-num" min="0" max="150" step="1" value="45" aria-label="Тариф: сложный случай" data-aria-ru="Тариф: сложный случай" data-aria-en="Tariff: complex case"><small><span data-ru="тыс. ₸" data-en="KZT k">тыс. ₸</span></small></div></div><input type="range" class="tuner-slider" data-key="tariffC" id="c-tariffC-1" min="0" max="150" step="1" value="45" style="--track-color:#40d98b"><div class="tuner-scale-ticks"><span>0</span><span>150</span></div></div><div class="tuner-housing param-box" style="--item-color:#fbbf24"><div class="tuner-header"><label for="c-matS-1"><span data-ru="Материалы: простой случай" data-en="Supplies: standard case">Материалы: простой случай</span></label><div class="param-num"><input class="value-input" type="number" data-num="matS" id="c-matS-1-num" min="0" max="50" step="0.5" value="8" aria-label="Материалы: простой случай" data-aria-ru="Материалы: простой случай" data-aria-en="Supplies: standard case"><small><span data-ru="тыс. ₸" data-en="KZT k">тыс. ₸</span></small></div></div><input type="range" class="tuner-slider" data-key="matS" id="c-matS-1" min="0" max="50" step="0.5" value="8" style="--track-color:#fbbf24"><div class="tuner-scale-ticks"><span>0</span><span>50</span></div></div><div class="tuner-housing param-box" style="--item-color:#fbbf24"><div class="tuner-header"><label for="c-matC-1"><span data-ru="Материалы: сложный случай" data-en="Supplies: complex case">Материалы: сложный случай</span></label><div class="param-num"><input class="value-input" type="number" data-num="matC" id="c-matC-1-num" min="0" max="80" step="0.5" value="12" aria-label="Материалы: сложный случай" data-aria-ru="Материалы: сложный случай" data-aria-en="Supplies: complex case"><small><span data-ru="тыс. ₸" data-en="KZT k">тыс. ₸</span></small></div></div><input type="range" class="tuner-slider" data-key="matC" id="c-matC-1" min="0" max="80" step="0.5" value="12" style="--track-color:#fbbf24"><div class="tuner-scale-ticks"><span>0</span><span>80</span></div></div></details></article><article class="card plot-panel"><h3 data-ru="Результат месяца" data-en="Monthly result">Результат месяца</h3><div class="kpi-row sim-kpis"><div class="kpi-box" style="--item-color:#38bdf8"><div class="kpi-title" data-ru="Завершено, эп." data-en="Completed episodes">Завершено, эп.</div><div id="ovQ" class="kpi-val" aria-live="polite">—</div></div><div class="kpi-box" style="--item-color:#40d98b"><div class="kpi-title" data-ru="Ожид. выручка, тыс. ₸" data-en="Expected revenue, KZT k">Ожид. выручка, тыс. ₸</div><div id="ovRevenue" class="kpi-val" aria-live="polite">—</div></div><div class="kpi-box" style="--item-color:#fb7185"><div class="kpi-title" data-ru="Полные затраты, тыс. ₸" data-en="Full cost, KZT k">Полные затраты, тыс. ₸</div><div id="ovCost" class="kpi-val" aria-live="polite">—</div></div><div class="kpi-box" style="--item-color:#40d98b"><div class="kpi-title" data-ru="Фин. результат, тыс. ₸" data-en="Financial result, KZT k">Фин. результат, тыс. ₸</div><div id="ovResult" class="kpi-val" aria-live="polite">—</div></div><div class="kpi-box" style="--item-color:#38bdf8"><div class="kpi-title" data-ru="Себестоимость, тыс. ₸" data-en="Unit cost, KZT k">Себестоимость, тыс. ₸</div><div id="ovAC" class="kpi-val" aria-live="polite">—</div></div><div class="kpi-box" style="--item-color:#a78bfa"><div class="kpi-title" data-ru="Мощность, эп." data-en="Capacity, episodes">Мощность, эп.</div><div id="ovCap" class="kpi-val" aria-live="polite">—</div></div></div><div class="chartbox"><h4 class="chart-title" data-ru="Выручка → затраты → результат (waterfall), тыс. ₸" data-en="Revenue → costs → result (waterfall), KZT k">Выручка → затраты → результат (waterfall), тыс. ₸</h4><svg id="chWater" viewBox="0 0 760 315" role="img" aria-label="Выручка → затраты → результат (waterfall), тыс. ₸" data-aria-ru="Выручка → затраты → результат (waterfall), тыс. ₸" data-aria-en="Revenue → costs → result (waterfall), KZT k"></svg><div class="legend" id="chWater-legend"></div></div><div class="chartbox"><h4 class="chart-title" data-ru="Спрос, мощность и выполненный объём" data-en="Demand, capacity and completed volume">Спрос, мощность и выполненный объём</h4><svg id="chVolume" viewBox="0 0 760 315" role="img" aria-label="Спрос, мощность и выполненный объём" data-aria-ru="Спрос, мощность и выполненный объём" data-aria-en="Demand, capacity and completed volume"></svg><div class="legend" id="chVolume-legend"></div></div><div id="ovNote" class="explain-strip" aria-live="polite"></div></article></div><div class="grid-2 block"><article class="card "><h3 data-ru="Логика модели" data-en="Model logic">Логика модели</h3><p data-ru="Спрос задан числом клинически допустимых эпизодов. Мощность — минимум календарных слотов и доступного времени всех ресурсов. Фактический выпуск округляется вниз после применения ожидаемой доли реализации. Доля оплаты влияет на выручку, но не уменьшает выполненную помощь или использованные ресурсы." data-en="Demand is clinically eligible episodes. Capacity is the minimum of schedule slots and practical resource time. Completed output is rounded down after applying expected realization. Reimbursement share changes revenue, not delivered care or resources consumed.">Спрос задан числом клинически допустимых эпизодов. Мощность — минимум календарных слотов и доступного времени всех ресурсов. Фактический выпуск округляется вниз после применения ожидаемой доли реализации. Доля оплаты влияет на выручку, но не уменьшает выполненную помощь или использованные ресурсы.</p></article><article class="card "><h3 data-ru="Что означает финансовый результат" data-en="What financial result means">Что означает финансовый результат</h3><p data-ru="Это условный месячный операционный результат выделенного центра, а не прибыль всей больницы. В него не добавляются налоги, долг, инвестиционные денежные потоки и клинические исходы. Все суммы и тарифы — синтетические учебные данные, не тарифы ОСМС." data-en="This is a stylized monthly operating result of the allocated centre, not hospital-wide profit. Taxes, debt, investment cash flows and clinical outcomes are excluded. All amounts and tariffs are synthetic teaching data, not actual SHI tariffs.">Это условный месячный операционный результат выделенного центра, а не прибыль всей больницы. В него не добавляются налоги, долг, инвестиционные денежные потоки и клинические исходы. Все суммы и тарифы — синтетические учебные данные, не тарифы ОСМС.</p></article></div><div class="footer-nav"><span></span><button type="button" class="btn-action" data-go="2"><span data-ru="Далее →" data-en="Next →">Далее →</span></button></div></section><section class="tab-pane" id="tab2" style="--section-color:#fbbf24"><div class="pane-header"><h2 data-ru="2. Структура затрат, средние и предельные издержки" data-en="2. Cost structure, average and marginal costs">2. Структура затрат, средние и предельные издержки</h2><span class="pane-badge">FC · VC · TC · AC · MC</span></div><div class="interactive-workbench sim-board"><article class="card control-panel"><h3 data-ru="Параметры" data-en="Parameters">Параметры</h3><div class="choice"><label for="curveBasis"><span data-ru="Отображение затрат" data-en="Cost curve basis">Отображение затрат</span><select id="curveBasis"><option value="least" data-ru="До заказа блока (минимум затрат)" data-en="Before booking (lowest cost)">До заказа блока (минимум затрат)</option><option value="committed" data-ru="Выбранный договор" data-en="Selected commitment">Выбранный договор</option></select></label></div><div class="choice"><label for="curveZoom"><span data-ru="Масштаб AC/MC" data-en="AC/MC range">Масштаб AC/MC</span><select id="curveZoom"><option value="detail" data-ru="Рабочий диапазон" data-en="Operating range">Рабочий диапазон</option><option value="full" data-ru="Весь диапазон" data-en="Full range">Весь диапазон</option></select></label></div><div class="choice strategy-choice"><label><span data-ru="Стратегия расписания" data-en="Scheduling strategy">Стратегия расписания</span><select data-strategy><option value="base" data-ru="Базовый блок" data-en="Base schedule">Базовый блок</option><option value="open" data-ru="Заказать доп. блок" data-en="Book extra block">Заказать доп. блок</option><option value="auto" data-ru="Автовыбор из двух блоков" data-en="Auto: choose between two blocks">Автовыбор из двух блоков</option></select></label></div><div class="tuner-housing param-box" style="--item-color:#38bdf8"><div class="tuner-header"><label for="c-demand-2"><span data-ru="Спрос на эпизоды" data-en="Eligible episode demand">Спрос на эпизоды</span></label><div class="param-num"><input class="value-input" type="number" data-num="demand" id="c-demand-2-num" min="0" max="350" step="1" value="120" aria-label="Спрос на эпизоды" data-aria-ru="Спрос на эпизоды" data-aria-en="Eligible episode demand"><small><span data-ru="эп." data-en="episodes">эп.</span></small></div></div><input type="range" class="tuner-slider" data-key="demand" id="c-demand-2" min="0" max="350" step="1" value="120" style="--track-color:#38bdf8"><div class="tuner-scale-ticks"><span>0</span><span>350</span></div></div><div class="tuner-housing param-box" style="--item-color:#fbbf24"><div class="tuner-header"><label for="c-matS-2"><span data-ru="Материалы: простой случай" data-en="Supplies: standard case">Материалы: простой случай</span></label><div class="param-num"><input class="value-input" type="number" data-num="matS" id="c-matS-2-num" min="0" max="50" step="0.5" value="8" aria-label="Материалы: простой случай" data-aria-ru="Материалы: простой случай" data-aria-en="Supplies: standard case"><small><span data-ru="тыс. ₸" data-en="KZT k">тыс. ₸</span></small></div></div><input type="range" class="tuner-slider" data-key="matS" id="c-matS-2" min="0" max="50" step="0.5" value="8" style="--track-color:#fbbf24"><div class="tuner-scale-ticks"><span>0</span><span>50</span></div></div><div class="tuner-housing param-box" style="--item-color:#fbbf24"><div class="tuner-header"><label for="c-matC-2"><span data-ru="Материалы: сложный случай" data-en="Supplies: complex case">Материалы: сложный случай</span></label><div class="param-num"><input class="value-input" type="number" data-num="matC" id="c-matC-2-num" min="0" max="80" step="0.5" value="12" aria-label="Материалы: сложный случай" data-aria-ru="Материалы: сложный случай" data-aria-en="Supplies: complex case"><small><span data-ru="тыс. ₸" data-en="KZT k">тыс. ₸</span></small></div></div><input type="range" class="tuner-slider" data-key="matC" id="c-matC-2" min="0" max="80" step="0.5" value="12" style="--track-color:#fbbf24"><div class="tuner-scale-ticks"><span>0</span><span>80</span></div></div><div class="tuner-housing param-box" style="--item-color:#a78bfa"><div class="tuner-header"><label for="c-otherFixed-1"><span data-ru="Прочие фикс. расходы" data-en="Other fixed costs">Прочие фикс. расходы</span></label><div class="param-num"><input class="value-input" type="number" data-num="otherFixed" id="c-otherFixed-1-num" min="0" max="2500" step="10" value="0" aria-label="Прочие фикс. расходы" data-aria-ru="Прочие фикс. расходы" data-aria-en="Other fixed costs"><small><span data-ru="тыс. ₸" data-en="KZT k">тыс. ₸</span></small></div></div><input type="range" class="tuner-slider" data-key="otherFixed" id="c-otherFixed-1" min="0" max="2500" step="10" value="0" style="--track-color:#a78bfa"><div class="tuner-scale-ticks"><span>0</span><span>2500</span></div></div><div class="tuner-housing param-box" style="--item-color:#fb7185"><div class="tuner-header"><label for="c-blockFee-1"><span data-ru="Стоимость доп. блока" data-en="Extra block fee">Стоимость доп. блока</span></label><div class="param-num"><input class="value-input" type="number" data-num="blockFee" id="c-blockFee-1-num" min="0" max="1500" step="10" value="360" aria-label="Стоимость доп. блока" data-aria-ru="Стоимость доп. блока" data-aria-en="Extra block fee"><small><span data-ru="тыс. ₸" data-en="KZT k">тыс. ₸</span></small></div></div><input type="range" class="tuner-slider" data-key="blockFee" id="c-blockFee-1" min="0" max="1500" step="10" value="360" style="--track-color:#fb7185"><div class="tuner-scale-ticks"><span>0</span><span>1500</span></div></div><div class="tuner-housing param-box" style="--item-color:#38bdf8"><div class="tuner-header"><label for="c-baseSlots-2"><span data-ru="Базовые слоты" data-en="Base slots">Базовые слоты</span></label><div class="param-num"><input class="value-input" type="number" data-num="baseSlots" id="c-baseSlots-2-num" min="0" max="250" step="1" value="100" aria-label="Базовые слоты" data-aria-ru="Базовые слоты" data-aria-en="Base slots"><small><span data-ru="эп." data-en="episodes">эп.</span></small></div></div><input type="range" class="tuner-slider" data-key="baseSlots" id="c-baseSlots-2" min="0" max="250" step="1" value="100" style="--track-color:#38bdf8"><div class="tuner-scale-ticks"><span>0</span><span>250</span></div></div><div class="tuner-housing param-box" style="--item-color:#fb923c"><div class="tuner-header"><label for="c-blockSlots-1"><span data-ru="Дополнительные слоты" data-en="Extra slots">Дополнительные слоты</span></label><div class="param-num"><input class="value-input" type="number" data-num="blockSlots" id="c-blockSlots-1-num" min="0" max="100" step="1" value="20" aria-label="Дополнительные слоты" data-aria-ru="Дополнительные слоты" data-aria-en="Extra slots"><small><span data-ru="эп." data-en="episodes">эп.</span></small></div></div><input type="range" class="tuner-slider" data-key="blockSlots" id="c-blockSlots-1" min="0" max="100" step="1" value="20" style="--track-color:#fb923c"><div class="tuner-scale-ticks"><span>0</span><span>100</span></div></div><div class="tuner-housing param-box" style="--item-color:#a78bfa"><div class="tuner-header"><label for="c-complex-2"><span data-ru="Доля сложных случаев" data-en="Complex case share">Доля сложных случаев</span></label><div class="param-num"><input class="value-input" type="number" data-num="complex" id="c-complex-2-num" min="0" max="100" step="1" value="0" aria-label="Доля сложных случаев" data-aria-ru="Доля сложных случаев" data-aria-en="Complex case share"><small><span data-ru="%" data-en="%">%</span></small></div></div><input type="range" class="tuner-slider" data-key="complex" id="c-complex-2" min="0" max="100" step="1" value="0" style="--track-color:#a78bfa"><div class="tuner-scale-ticks"><span>0</span><span>100</span></div></div><details class="param-details"><summary><span data-ru="Оплата и тарифы" data-en="Payment and tariffs">Оплата и тарифы</span></summary><div class="tuner-housing param-box" style="--item-color:#40d98b"><div class="tuner-header"><label for="c-tariffS-2"><span data-ru="Тариф: простой случай" data-en="Tariff: standard case">Тариф: простой случай</span></label><div class="param-num"><input class="value-input" type="number" data-num="tariffS" id="c-tariffS-2-num" min="0" max="100" step="1" value="30" aria-label="Тариф: простой случай" data-aria-ru="Тариф: простой случай" data-aria-en="Tariff: standard case"><small><span data-ru="тыс. ₸" data-en="KZT k">тыс. ₸</span></small></div></div><input type="range" class="tuner-slider" data-key="tariffS" id="c-tariffS-2" min="0" max="100" step="1" value="30" style="--track-color:#40d98b"><div class="tuner-scale-ticks"><span>0</span><span>100</span></div></div><div class="tuner-housing param-box" style="--item-color:#40d98b"><div class="tuner-header"><label for="c-tariffC-2"><span data-ru="Тариф: сложный случай" data-en="Tariff: complex case">Тариф: сложный случай</span></label><div class="param-num"><input class="value-input" type="number" data-num="tariffC" id="c-tariffC-2-num" min="0" max="150" step="1" value="45" aria-label="Тариф: сложный случай" data-aria-ru="Тариф: сложный случай" data-aria-en="Tariff: complex case"><small><span data-ru="тыс. ₸" data-en="KZT k">тыс. ₸</span></small></div></div><input type="range" class="tuner-slider" data-key="tariffC" id="c-tariffC-2" min="0" max="150" step="1" value="45" style="--track-color:#40d98b"><div class="tuner-scale-ticks"><span>0</span><span>150</span></div></div><div class="tuner-housing param-box" style="--item-color:#40d98b"><div class="tuner-header"><label for="c-paid-2"><span data-ru="Доля оплаченных эпизодов" data-en="Reimbursed share">Доля оплаченных эпизодов</span></label><div class="param-num"><input class="value-input" type="number" data-num="paid" id="c-paid-2-num" min="0" max="100" step="1" value="100" aria-label="Доля оплаченных эпизодов" data-aria-ru="Доля оплаченных эпизодов" data-aria-en="Reimbursed share"><small><span data-ru="%" data-en="%">%</span></small></div></div><input type="range" class="tuner-slider" data-key="paid" id="c-paid-2" min="0" max="100" step="1" value="100" style="--track-color:#40d98b"><div class="tuner-scale-ticks"><span>0</span><span>100</span></div></div><div class="tuner-housing param-box" style="--item-color:#2dd4bf"><div class="tuner-header"><label for="c-fill-2"><span data-ru="Реализованная доля" data-en="Realized share">Реализованная доля</span></label><div class="param-num"><input class="value-input" type="number" data-num="fill" id="c-fill-2-num" min="0" max="100" step="1" value="100" aria-label="Реализованная доля" data-aria-ru="Реализованная доля" data-aria-en="Realized share"><small><span data-ru="%" data-en="%">%</span></small></div></div><input type="range" class="tuner-slider" data-key="fill" id="c-fill-2" min="0" max="100" step="1" value="100" style="--track-color:#2dd4bf"><div class="tuner-scale-ticks"><span>0</span><span>100</span></div></div></details></article><article class="card plot-panel"><h3 data-ru="Себестоимость и предельный прирост" data-en="Unit cost and marginal increment">Себестоимость и предельный прирост</h3><div class="kpi-row sim-kpis"><div class="kpi-box" style="--item-color:#a78bfa"><div class="kpi-title" data-ru="FC, тыс. ₸" data-en="FC, KZT k">FC, тыс. ₸</div><div id="ctFC" class="kpi-val" aria-live="polite">—</div></div><div class="kpi-box" style="--item-color:#fbbf24"><div class="kpi-title" data-ru="VC, тыс. ₸" data-en="VC, KZT k">VC, тыс. ₸</div><div id="ctVC" class="kpi-val" aria-live="polite">—</div></div><div class="kpi-box" style="--item-color:#fb7185"><div class="kpi-title" data-ru="TC, тыс. ₸" data-en="TC, KZT k">TC, тыс. ₸</div><div id="ctTC" class="kpi-val" aria-live="polite">—</div></div><div class="kpi-box" style="--item-color:#38bdf8"><div class="kpi-title" data-ru="AC, тыс. ₸/эп." data-en="AC, KZT k/episode">AC, тыс. ₸/эп.</div><div id="ctAC" class="kpi-val" aria-live="polite">—</div></div><div class="kpi-box" style="--item-color:#fbbf24"><div class="kpi-title" data-ru="MC в точке Q, тыс. ₸" data-en="MC at Q, KZT k">MC в точке Q, тыс. ₸</div><div id="ctMC" class="kpi-val" aria-live="polite">—</div></div><div class="kpi-box" style="--item-color:#40d98b"><div class="kpi-title" data-ru="Вклад/эп., тыс. ₸" data-en="Contribution/episode, KZT k">Вклад/эп., тыс. ₸</div><div id="ctCM" class="kpi-val" aria-live="polite">—</div></div></div><div class="chartbox"><h4 class="chart-title" data-ru="FC, VC, TC и ожидаемая выручка TR, тыс. ₸" data-en="FC, VC, TC and expected revenue TR, KZT k">FC, VC, TC и ожидаемая выручка TR, тыс. ₸</h4><svg id="chCost" viewBox="0 0 760 315" role="img" aria-label="FC, VC, TC и ожидаемая выручка TR, тыс. ₸" data-aria-ru="FC, VC, TC и ожидаемая выручка TR, тыс. ₸" data-aria-en="FC, VC, TC and expected revenue TR, KZT k"></svg><div class="legend" id="chCost-legend"></div></div><div class="chartbox"><h4 class="chart-title" data-ru="AC — средняя стоимость, тыс. ₸/эп." data-en="AC — average cost, KZT k/episode">AC — средняя стоимость, тыс. ₸/эп.</h4><svg id="chAC" viewBox="0 0 760 315" role="img" aria-label="AC — средняя стоимость, тыс. ₸/эп." data-aria-ru="AC — средняя стоимость, тыс. ₸/эп." data-aria-en="AC — average cost, KZT k/episode"></svg><div class="legend" id="chAC-legend"></div></div><div class="chartbox"><h4 class="chart-title" data-ru="MC — стоимость дополнительного эпизода, тыс. ₸/эп." data-en="MC — cost of the additional episode, KZT k/episode">MC — стоимость дополнительного эпизода, тыс. ₸/эп.</h4><svg id="chMC" viewBox="0 0 760 315" role="img" aria-label="MC — стоимость дополнительного эпизода, тыс. ₸/эп." data-aria-ru="MC — стоимость дополнительного эпизода, тыс. ₸/эп." data-aria-en="MC — cost of the additional episode, KZT k/episode"></svg><div class="legend" id="chMC-legend"></div></div><div id="ctNote" class="explain-strip" aria-live="polite"></div></article></div><div class="grid-2 block"><article class="card "><h3 data-ru="Два взгляда на предельные затраты" data-en="Two perspectives on marginal cost">Два взгляда на предельные затраты</h3><div class="formula-box">TC(Q) = Fbase + I(Q &gt; Cbase) × Fblock + vQ</div><p data-ru="До заказа дополнительного блока при выпуске сверх базовой мощности появляется ступенька. После безотзывного заказа этот платёж уже фиксирован; MC внутри доступной мощности равна материалам. Кривые показывают только физически достижимые объёмы, независимо от текущего спроса и доли реализации." data-en="Before booking, extra output beyond base capacity triggers a step. After non-cancellable booking, that payment is fixed and MC within capacity equals supplies. Curves cover physically attainable volume independently of current demand and realization.">До заказа дополнительного блока при выпуске сверх базовой мощности появляется ступенька. После безотзывного заказа этот платёж уже фиксирован; MC внутри доступной мощности равна материалам. Кривые показывают только физически достижимые объёмы, независимо от текущего спроса и доли реализации.</p></article><article class="card "><h3 data-ru="Нулевой выпуск" data-en="Zero output">Нулевой выпуск</h3><p data-ru="При Q=0 средние затраты не определены. MC(n) = TC(n) − TC(n−1) для целого n ≥ 1, поэтому скачок изображён отдельным столбиком, а не плавной кривой. При выборе открытого, но недозагруженного блока AC фактического договора может быть выше минимальной кривой." data-en="At Q=0 average cost is undefined. MC(n) = TC(n) − TC(n−1) for integer n≥1; the jump is displayed as a discrete stem. If an expanded block is booked but underfilled, committed AC can exceed the minimum-cost curve.">При Q=0 средние затраты не определены. MC(n) = TC(n) − TC(n−1) для целого n ≥ 1, поэтому скачок изображён отдельным столбиком, а не плавной кривой. При выборе открытого, но недозагруженного блока AC фактического договора может быть выше минимальной кривой.</p></article></div><div class="footer-nav"><button type="button" class="btn-action" data-go="1"><span data-ru="← Назад" data-en="← Previous">← Назад</span></button><button type="button" class="btn-action" data-go="3"><span data-ru="Далее →" data-en="Next →">Далее →</span></button></div></section><section class="tab-pane" id="tab3" style="--section-color:#2dd4bf"><div class="pane-header"><h2 data-ru="3. Калькуляция по деятельности и времени" data-en="3. Time-driven activity-based costing">3. Калькуляция по деятельности и времени</h2><span class="pane-badge" data-ru="CCR · практ. мощность" data-en="CCR · practical capacity">CCR · практ. мощность</span></div><div class="interactive-workbench sim-board"><article class="card control-panel"><h3 data-ru="Параметры" data-en="Parameters">Параметры</h3><div class="choice"><label for="resourceSelect"><span data-ru="Ресурс для изменения" data-en="Resource to edit">Ресурс для изменения</span><select id="resourceSelect"><option value="reg" data-ru="Регистратор" data-en="Registrar">Регистратор</option><option value="nurse" data-ru="Медсестра" data-en="Nurse">Медсестра</option><option value="doc" data-ru="Врач" data-en="Physician">Врач</option><option value="device" data-ru="Аппарат" data-en="Device">Аппарат</option></select></label></div><div class="resource-input" data-resource="reg" hidden><div class="tuner-housing param-box" style="--item-color:#38bdf8"><div class="tuner-header"><label for="c-regCost-1"><span data-ru="Регистратор: месячный пул" data-en="Registrar: monthly pool">Регистратор: месячный пул</span></label><div class="param-num"><input class="value-input" type="number" data-num="regCost" id="c-regCost-1-num" min="0" max="4000" step="10" value="360" aria-label="Регистратор: месячный пул" data-aria-ru="Регистратор: месячный пул" data-aria-en="Registrar: monthly pool"><small><span data-ru="тыс. ₸" data-en="KZT k">тыс. ₸</span></small></div></div><input type="range" class="tuner-slider" data-key="regCost" id="c-regCost-1" min="0" max="4000" step="10" value="360" style="--track-color:#38bdf8"><div class="tuner-scale-ticks"><span>0</span><span>4000</span></div></div><div class="tuner-housing param-box" style="--item-color:#38bdf8"><div class="tuner-header"><label for="c-regMin-1"><span data-ru="Регистратор: практическое время" data-en="Registrar: practical time">Регистратор: практическое время</span></label><div class="param-num"><input class="value-input" type="number" data-num="regMin" id="c-regMin-1-num" min="600" max="15000" step="60" value="7200" aria-label="Регистратор: практическое время" data-aria-ru="Регистратор: практическое время" data-aria-en="Registrar: practical time"><small><span data-ru="мин" data-en="min">мин</span></small></div></div><input type="range" class="tuner-slider" data-key="regMin" id="c-regMin-1" min="600" max="15000" step="60" value="7200" style="--track-color:#38bdf8"><div class="tuner-scale-ticks"><span>600</span><span>15000</span></div></div><div class="tuner-housing param-box" style="--item-color:#38bdf8"><div class="tuner-header"><label for="c-regTime-1"><span data-ru="Регистратор: мин. на простой эпизод" data-en="Registrar: min per standard episode">Регистратор: мин. на простой эпизод</span></label><div class="param-num"><input class="value-input" type="number" data-num="regTime" id="c-regTime-1-num" min="1" max="60" step="1" value="8" aria-label="Регистратор: мин. на простой эпизод" data-aria-ru="Регистратор: мин. на простой эпизод" data-aria-en="Registrar: min per standard episode"><small><span data-ru="мин" data-en="min">мин</span></small></div></div><input type="range" class="tuner-slider" data-key="regTime" id="c-regTime-1" min="1" max="60" step="1" value="8" style="--track-color:#38bdf8"><div class="tuner-scale-ticks"><span>1</span><span>60</span></div></div></div><div class="resource-input" data-resource="nurse" hidden><div class="tuner-housing param-box" style="--item-color:#2dd4bf"><div class="tuner-header"><label for="c-nurseCost-1"><span data-ru="Медсестра: месячный пул" data-en="Nurse: monthly pool">Медсестра: месячный пул</span></label><div class="param-num"><input class="value-input" type="number" data-num="nurseCost" id="c-nurseCost-1-num" min="0" max="4000" step="10" value="540" aria-label="Медсестра: месячный пул" data-aria-ru="Медсестра: месячный пул" data-aria-en="Nurse: monthly pool"><small><span data-ru="тыс. ₸" data-en="KZT k">тыс. ₸</span></small></div></div><input type="range" class="tuner-slider" data-key="nurseCost" id="c-nurseCost-1" min="0" max="4000" step="10" value="540" style="--track-color:#2dd4bf"><div class="tuner-scale-ticks"><span>0</span><span>4000</span></div></div><div class="tuner-housing param-box" style="--item-color:#2dd4bf"><div class="tuner-header"><label for="c-nurseMin-1"><span data-ru="Медсестра: практическое время" data-en="Nurse: practical time">Медсестра: практическое время</span></label><div class="param-num"><input class="value-input" type="number" data-num="nurseMin" id="c-nurseMin-1-num" min="600" max="15000" step="60" value="7200" aria-label="Медсестра: практическое время" data-aria-ru="Медсестра: практическое время" data-aria-en="Nurse: practical time"><small><span data-ru="мин" data-en="min">мин</span></small></div></div><input type="range" class="tuner-slider" data-key="nurseMin" id="c-nurseMin-1" min="600" max="15000" step="60" value="7200" style="--track-color:#2dd4bf"><div class="tuner-scale-ticks"><span>600</span><span>15000</span></div></div><div class="tuner-housing param-box" style="--item-color:#2dd4bf"><div class="tuner-header"><label for="c-nurseTime-1"><span data-ru="Медсестра: мин. на простой эпизод" data-en="Nurse: min per standard episode">Медсестра: мин. на простой эпизод</span></label><div class="param-num"><input class="value-input" type="number" data-num="nurseTime" id="c-nurseTime-1-num" min="1" max="60" step="1" value="12" aria-label="Медсестра: мин. на простой эпизод" data-aria-ru="Медсестра: мин. на простой эпизод" data-aria-en="Nurse: min per standard episode"><small><span data-ru="мин" data-en="min">мин</span></small></div></div><input type="range" class="tuner-slider" data-key="nurseTime" id="c-nurseTime-1" min="1" max="60" step="1" value="12" style="--track-color:#2dd4bf"><div class="tuner-scale-ticks"><span>1</span><span>60</span></div></div></div><div class="resource-input" data-resource="doc"><div class="tuner-housing param-box" style="--item-color:#a78bfa"><div class="tuner-header"><label for="c-docCost-1"><span data-ru="Врач: месячный пул" data-en="Physician: monthly pool">Врач: месячный пул</span></label><div class="param-num"><input class="value-input" type="number" data-num="docCost" id="c-docCost-1-num" min="0" max="4000" step="10" value="1080" aria-label="Врач: месячный пул" data-aria-ru="Врач: месячный пул" data-aria-en="Physician: monthly pool"><small><span data-ru="тыс. ₸" data-en="KZT k">тыс. ₸</span></small></div></div><input type="range" class="tuner-slider" data-key="docCost" id="c-docCost-1" min="0" max="4000" step="10" value="1080" style="--track-color:#a78bfa"><div class="tuner-scale-ticks"><span>0</span><span>4000</span></div></div><div class="tuner-housing param-box" style="--item-color:#a78bfa"><div class="tuner-header"><label for="c-docMin-1"><span data-ru="Врач: практическое время" data-en="Physician: practical time">Врач: практическое время</span></label><div class="param-num"><input class="value-input" type="number" data-num="docMin" id="c-docMin-1-num" min="600" max="15000" step="60" value="6000" aria-label="Врач: практическое время" data-aria-ru="Врач: практическое время" data-aria-en="Physician: practical time"><small><span data-ru="мин" data-en="min">мин</span></small></div></div><input type="range" class="tuner-slider" data-key="docMin" id="c-docMin-1" min="600" max="15000" step="60" value="6000" style="--track-color:#a78bfa"><div class="tuner-scale-ticks"><span>600</span><span>15000</span></div></div><div class="tuner-housing param-box" style="--item-color:#a78bfa"><div class="tuner-header"><label for="c-docTime-1"><span data-ru="Врач: мин. на простой эпизод" data-en="Physician: min per standard episode">Врач: мин. на простой эпизод</span></label><div class="param-num"><input class="value-input" type="number" data-num="docTime" id="c-docTime-1-num" min="1" max="60" step="1" value="20" aria-label="Врач: мин. на простой эпизод" data-aria-ru="Врач: мин. на простой эпизод" data-aria-en="Physician: min per standard episode"><small><span data-ru="мин" data-en="min">мин</span></small></div></div><input type="range" class="tuner-slider" data-key="docTime" id="c-docTime-1" min="1" max="60" step="1" value="20" style="--track-color:#a78bfa"><div class="tuner-scale-ticks"><span>1</span><span>60</span></div></div></div><div class="resource-input" data-resource="device" hidden><div class="tuner-housing param-box" style="--item-color:#fb923c"><div class="tuner-header"><label for="c-deviceCost-1"><span data-ru="Аппарат: месячный пул" data-en="Device: monthly pool">Аппарат: месячный пул</span></label><div class="param-num"><input class="value-input" type="number" data-num="deviceCost" id="c-deviceCost-1-num" min="0" max="4000" step="10" value="420" aria-label="Аппарат: месячный пул" data-aria-ru="Аппарат: месячный пул" data-aria-en="Device: monthly pool"><small><span data-ru="тыс. ₸" data-en="KZT k">тыс. ₸</span></small></div></div><input type="range" class="tuner-slider" data-key="deviceCost" id="c-deviceCost-1" min="0" max="4000" step="10" value="420" style="--track-color:#fb923c"><div class="tuner-scale-ticks"><span>0</span><span>4000</span></div></div><div class="tuner-housing param-box" style="--item-color:#fb923c"><div class="tuner-header"><label for="c-deviceMin-1"><span data-ru="Аппарат: практическое время" data-en="Device: practical time">Аппарат: практическое время</span></label><div class="param-num"><input class="value-input" type="number" data-num="deviceMin" id="c-deviceMin-1-num" min="600" max="15000" step="60" value="6000" aria-label="Аппарат: практическое время" data-aria-ru="Аппарат: практическое время" data-aria-en="Device: practical time"><small><span data-ru="мин" data-en="min">мин</span></small></div></div><input type="range" class="tuner-slider" data-key="deviceMin" id="c-deviceMin-1" min="600" max="15000" step="60" value="6000" style="--track-color:#fb923c"><div class="tuner-scale-ticks"><span>600</span><span>15000</span></div></div><div class="tuner-housing param-box" style="--item-color:#fb923c"><div class="tuner-header"><label for="c-deviceTime-1"><span data-ru="Аппарат: мин. на простой эпизод" data-en="Device: min per standard episode">Аппарат: мин. на простой эпизод</span></label><div class="param-num"><input class="value-input" type="number" data-num="deviceTime" id="c-deviceTime-1-num" min="1" max="60" step="1" value="15" aria-label="Аппарат: мин. на простой эпизод" data-aria-ru="Аппарат: мин. на простой эпизод" data-aria-en="Device: min per standard episode"><small><span data-ru="мин" data-en="min">мин</span></small></div></div><input type="range" class="tuner-slider" data-key="deviceTime" id="c-deviceTime-1" min="1" max="60" step="1" value="15" style="--track-color:#fb923c"><div class="tuner-scale-ticks"><span>1</span><span>60</span></div></div></div><div class="tuner-housing param-box" style="--item-color:#a78bfa"><div class="tuner-header"><label for="c-complex-3"><span data-ru="Доля сложных случаев" data-en="Complex case share">Доля сложных случаев</span></label><div class="param-num"><input class="value-input" type="number" data-num="complex" id="c-complex-3-num" min="0" max="100" step="1" value="0" aria-label="Доля сложных случаев" data-aria-ru="Доля сложных случаев" data-aria-en="Complex case share"><small><span data-ru="%" data-en="%">%</span></small></div></div><input type="range" class="tuner-slider" data-key="complex" id="c-complex-3" min="0" max="100" step="1" value="0" style="--track-color:#a78bfa"><div class="tuner-scale-ticks"><span>0</span><span>100</span></div></div><div class="tuner-housing param-box" style="--item-color:#fbbf24"><div class="tuner-header"><label for="c-mult-1"><span data-ru="Множитель времени сложного случая" data-en="Complex case time multiplier">Множитель времени сложного случая</span></label><div class="param-num"><input class="value-input" type="number" data-num="mult" id="c-mult-1-num" min="1" max="3" step="0.05" value="1.6" aria-label="Множитель времени сложного случая" data-aria-ru="Множитель времени сложного случая" data-aria-en="Complex case time multiplier"><small><span data-ru="×" data-en="×">×</span></small></div></div><input type="range" class="tuner-slider" data-key="mult" id="c-mult-1" min="1" max="3" step="0.05" value="1.6" style="--track-color:#fbbf24"><div class="tuner-scale-ticks"><span>1</span><span>3</span></div></div><div class="tuner-housing param-box" style="--item-color:#fbbf24"><div class="tuner-header"><label for="c-matS-3"><span data-ru="Материалы: простой случай" data-en="Supplies: standard case">Материалы: простой случай</span></label><div class="param-num"><input class="value-input" type="number" data-num="matS" id="c-matS-3-num" min="0" max="50" step="0.5" value="8" aria-label="Материалы: простой случай" data-aria-ru="Материалы: простой случай" data-aria-en="Supplies: standard case"><small><span data-ru="тыс. ₸" data-en="KZT k">тыс. ₸</span></small></div></div><input type="range" class="tuner-slider" data-key="matS" id="c-matS-3" min="0" max="50" step="0.5" value="8" style="--track-color:#fbbf24"><div class="tuner-scale-ticks"><span>0</span><span>50</span></div></div><div class="tuner-housing param-box" style="--item-color:#fbbf24"><div class="tuner-header"><label for="c-matC-3"><span data-ru="Материалы: сложный случай" data-en="Supplies: complex case">Материалы: сложный случай</span></label><div class="param-num"><input class="value-input" type="number" data-num="matC" id="c-matC-3-num" min="0" max="80" step="0.5" value="12" aria-label="Материалы: сложный случай" data-aria-ru="Материалы: сложный случай" data-aria-en="Supplies: complex case"><small><span data-ru="тыс. ₸" data-en="KZT k">тыс. ₸</span></small></div></div><input type="range" class="tuner-slider" data-key="matC" id="c-matC-3" min="0" max="80" step="0.5" value="12" style="--track-color:#fbbf24"><div class="tuner-scale-ticks"><span>0</span><span>80</span></div></div><details class="param-details"><summary><span data-ru="Расписание и прочие расходы" data-en="Schedule and other costs">Расписание и прочие расходы</span></summary><div class="choice strategy-choice"><label><span data-ru="Стратегия расписания" data-en="Scheduling strategy">Стратегия расписания</span><select data-strategy><option value="base" data-ru="Базовый блок" data-en="Base schedule">Базовый блок</option><option value="open" data-ru="Заказать доп. блок" data-en="Book extra block">Заказать доп. блок</option><option value="auto" data-ru="Автовыбор из двух блоков" data-en="Auto: choose between two blocks">Автовыбор из двух блоков</option></select></label></div><div class="tuner-housing param-box" style="--item-color:#38bdf8"><div class="tuner-header"><label for="c-demand-3"><span data-ru="Спрос на эпизоды" data-en="Eligible episode demand">Спрос на эпизоды</span></label><div class="param-num"><input class="value-input" type="number" data-num="demand" id="c-demand-3-num" min="0" max="350" step="1" value="120" aria-label="Спрос на эпизоды" data-aria-ru="Спрос на эпизоды" data-aria-en="Eligible episode demand"><small><span data-ru="эп." data-en="episodes">эп.</span></small></div></div><input type="range" class="tuner-slider" data-key="demand" id="c-demand-3" min="0" max="350" step="1" value="120" style="--track-color:#38bdf8"><div class="tuner-scale-ticks"><span>0</span><span>350</span></div></div><div class="tuner-housing param-box" style="--item-color:#38bdf8"><div class="tuner-header"><label for="c-baseSlots-3"><span data-ru="Базовые слоты" data-en="Base slots">Базовые слоты</span></label><div class="param-num"><input class="value-input" type="number" data-num="baseSlots" id="c-baseSlots-3-num" min="0" max="250" step="1" value="100" aria-label="Базовые слоты" data-aria-ru="Базовые слоты" data-aria-en="Base slots"><small><span data-ru="эп." data-en="episodes">эп.</span></small></div></div><input type="range" class="tuner-slider" data-key="baseSlots" id="c-baseSlots-3" min="0" max="250" step="1" value="100" style="--track-color:#38bdf8"><div class="tuner-scale-ticks"><span>0</span><span>250</span></div></div><div class="tuner-housing param-box" style="--item-color:#fb923c"><div class="tuner-header"><label for="c-blockSlots-2"><span data-ru="Дополнительные слоты" data-en="Extra slots">Дополнительные слоты</span></label><div class="param-num"><input class="value-input" type="number" data-num="blockSlots" id="c-blockSlots-2-num" min="0" max="100" step="1" value="20" aria-label="Дополнительные слоты" data-aria-ru="Дополнительные слоты" data-aria-en="Extra slots"><small><span data-ru="эп." data-en="episodes">эп.</span></small></div></div><input type="range" class="tuner-slider" data-key="blockSlots" id="c-blockSlots-2" min="0" max="100" step="1" value="20" style="--track-color:#fb923c"><div class="tuner-scale-ticks"><span>0</span><span>100</span></div></div><div class="tuner-housing param-box" style="--item-color:#fb7185"><div class="tuner-header"><label for="c-blockFee-2"><span data-ru="Стоимость доп. блока" data-en="Extra block fee">Стоимость доп. блока</span></label><div class="param-num"><input class="value-input" type="number" data-num="blockFee" id="c-blockFee-2-num" min="0" max="1500" step="10" value="360" aria-label="Стоимость доп. блока" data-aria-ru="Стоимость доп. блока" data-aria-en="Extra block fee"><small><span data-ru="тыс. ₸" data-en="KZT k">тыс. ₸</span></small></div></div><input type="range" class="tuner-slider" data-key="blockFee" id="c-blockFee-2" min="0" max="1500" step="10" value="360" style="--track-color:#fb7185"><div class="tuner-scale-ticks"><span>0</span><span>1500</span></div></div><div class="tuner-housing param-box" style="--item-color:#a78bfa"><div class="tuner-header"><label for="c-otherFixed-2"><span data-ru="Прочие фикс. расходы" data-en="Other fixed costs">Прочие фикс. расходы</span></label><div class="param-num"><input class="value-input" type="number" data-num="otherFixed" id="c-otherFixed-2-num" min="0" max="2500" step="10" value="0" aria-label="Прочие фикс. расходы" data-aria-ru="Прочие фикс. расходы" data-aria-en="Other fixed costs"><small><span data-ru="тыс. ₸" data-en="KZT k">тыс. ₸</span></small></div></div><input type="range" class="tuner-slider" data-key="otherFixed" id="c-otherFixed-2" min="0" max="2500" step="10" value="0" style="--track-color:#a78bfa"><div class="tuner-scale-ticks"><span>0</span><span>2500</span></div></div><div class="tuner-housing param-box" style="--item-color:#2dd4bf"><div class="tuner-header"><label for="c-fill-3"><span data-ru="Реализованная доля" data-en="Realized share">Реализованная доля</span></label><div class="param-num"><input class="value-input" type="number" data-num="fill" id="c-fill-3-num" min="0" max="100" step="1" value="100" aria-label="Реализованная доля" data-aria-ru="Реализованная доля" data-aria-en="Realized share"><small><span data-ru="%" data-en="%">%</span></small></div></div><input type="range" class="tuner-slider" data-key="fill" id="c-fill-3" min="0" max="100" step="1" value="100" style="--track-color:#2dd4bf"><div class="tuner-scale-ticks"><span>0</span><span>100</span></div></div></details></article><article class="card plot-panel"><h3 data-ru="Распределение ресурсных пулов" data-en="Resource pool allocation">Распределение ресурсных пулов</h3><div class="kpi-row sim-kpis"><div class="kpi-box" style="--item-color:#2dd4bf"><div class="kpi-title" data-ru="TDABC на эпизод, тыс. ₸" data-en="TDABC per episode, KZT k">TDABC на эпизод, тыс. ₸</div><div id="tdUnit" class="kpi-val" aria-live="polite">—</div></div><div class="kpi-box" style="--item-color:#a78bfa"><div class="kpi-title" data-ru="Незанятая мощность, тыс. ₸" data-en="Unused capacity, KZT k">Незанятая мощность, тыс. ₸</div><div id="tdIdle" class="kpi-val" aria-live="polite">—</div></div><div class="kpi-box" style="--item-color:#fb7185"><div class="kpi-title" data-ru="Полная AC, тыс. ₸" data-en="Full AC, KZT k">Полная AC, тыс. ₸</div><div id="tdFull" class="kpi-val" aria-live="polite">—</div></div><div class="kpi-box" style="--item-color:#2dd4bf"><div class="kpi-title" data-ru="Использовано пулов, тыс. ₸" data-en="Used pools, KZT k">Использовано пулов, тыс. ₸</div><div id="tdUse" class="kpi-val" aria-live="polite">—</div></div><div class="kpi-box" style="--item-color:#fbbf24"><div class="kpi-title" data-ru="Материалы, тыс. ₸" data-en="Supplies, KZT k">Материалы, тыс. ₸</div><div id="tdMat" class="kpi-val" aria-live="polite">—</div></div><div class="kpi-box" style="--item-color:#40d98b"><div class="kpi-title" data-ru="Ошибка сверки, ₸" data-en="Reconciliation gap, KZT">Ошибка сверки, ₸</div><div id="tdRecon" class="kpi-val" aria-live="polite">—</div></div></div><div class="chartbox"><h4 class="chart-title" data-ru="Использованные и незанятые ресурсные пулы, тыс. ₸" data-en="Used and unused resource pools, KZT k">Использованные и незанятые ресурсные пулы, тыс. ₸</h4><svg id="chPools" viewBox="0 0 760 315" role="img" aria-label="Использованные и незанятые ресурсные пулы, тыс. ₸" data-aria-ru="Использованные и незанятые ресурсные пулы, тыс. ₸" data-aria-en="Used and unused resource pools, KZT k"></svg><div class="legend" id="chPools-legend"></div></div><div class="table-scroll"><table class="sim-table"><thead><tr><th data-ru="Ресурс" data-en="Resource">Ресурс</th><th data-ru="Пул, тыс. ₸" data-en="Pool, KZT k">Пул, тыс. ₸</th><th data-ru="Практич. мин" data-en="Practical min">Практич. мин</th><th data-ru="₸/мин" data-en="KZT/min">₸/мин</th><th data-ru="Мин/эп." data-en="Min/episode">Мин/эп.</th><th data-ru="Занято, %" data-en="Utilized, %">Занято, %</th><th data-ru="Исп., тыс. ₸" data-en="Used, KZT k">Исп., тыс. ₸</th><th data-ru="Резерв, тыс. ₸" data-en="Unused, KZT k">Резерв, тыс. ₸</th></tr></thead><tbody id="resourceRows"></tbody></table></div><div class="chartbox"><h4 class="chart-title" data-ru="Себестоимость использованного ресурса: простой и сложный случай" data-en="Consumed resource cost per standard and complex episode">Себестоимость использованного ресурса: простой и сложный случай</h4><svg id="chUnit" viewBox="0 0 760 315" role="img" aria-label="Себестоимость использованного ресурса: простой и сложный случай" data-aria-ru="Себестоимость использованного ресурса: простой и сложный случай" data-aria-en="Consumed resource cost per standard and complex episode"></svg><div class="legend" id="chUnit-legend"></div></div><div id="tdNote" class="explain-strip" aria-live="polite"></div></article></div><div class="grid-2 block"><article class="card "><h3 data-ru="Сверка калькуляции с бухгалтерскими затратами" data-en="Reconcile costing to accounting cost">Сверка калькуляции с бухгалтерскими затратами</h3><div class="formula-box">CCRᵢ = Poolᵢ / Practical minutesᵢ</div><div class="formula-box">TDABC used = Σ(Q × t̄ᵢ × CCRᵢ) + Q × v</div><p data-ru="Незанятые минуты базовых ресурсных пулов учитываются отдельно. Прочие фиксированные затраты и платёж за расширенные слоты также учитываются отдельно. Их нельзя повторно добавлять в ставки CCR." data-en="Unused minutes of base resource pools are separate. Other fixed costs and booking extra slots are also separate. Do not add these amounts into CCR twice.">Незанятые минуты базовых ресурсных пулов учитываются отдельно. Прочие фиксированные затраты и платёж за расширенные слоты также учитываются отдельно. Их нельзя повторно добавлять в ставки CCR.</p></article><article class="card "><h3 data-ru="Экономический смысл" data-en="Interpretation">Экономический смысл</h3><p data-ru="TDABC — стоимость реально использованного ресурса на эпизод. Полная AC включает незанятые ресурсы и другие фиксированные расходы. Высвобождение минут не равно денежной экономии: она возникает только при уменьшении избегаемых платежей или продуктивном перераспределении." data-en="TDABC is consumed resource cost per episode. Full AC includes idle resources and other fixed expenditure. Freeing minutes is not cash saving; it requires avoidable spending or productive redeployment.">TDABC — стоимость реально использованного ресурса на эпизод. Полная AC включает незанятые ресурсы и другие фиксированные расходы. Высвобождение минут не равно денежной экономии: она возникает только при уменьшении избегаемых платежей или продуктивном перераспределении.</p></article></div><div class="footer-nav"><button type="button" class="btn-action" data-go="2"><span data-ru="← Назад" data-en="← Previous">← Назад</span></button><button type="button" class="btn-action" data-go="4"><span data-ru="Далее →" data-en="Next →">Далее →</span></button></div></section><section class="tab-pane" id="tab4" style="--section-color:#a78bfa"><div class="pane-header"><h2 data-ru="4. Производственная функция и эффективность ресурсов" data-en="4. Production function and resource productivity">4. Производственная функция и эффективность ресурсов</h2><span class="pane-badge">TP · AP · MP · case-mix</span></div><div class="interactive-workbench sim-board"><article class="card control-panel"><h3 data-ru="Параметры" data-en="Parameters">Параметры</h3><div class="choice strategy-choice"><label><span data-ru="Стратегия расписания" data-en="Scheduling strategy">Стратегия расписания</span><select data-strategy><option value="base" data-ru="Базовый блок" data-en="Base schedule">Базовый блок</option><option value="open" data-ru="Заказать доп. блок" data-en="Book extra block">Заказать доп. блок</option><option value="auto" data-ru="Автовыбор из двух блоков" data-en="Auto: choose between two blocks">Автовыбор из двух блоков</option></select></label></div><div class="tuner-housing param-box" style="--item-color:#a78bfa"><div class="tuner-header"><label for="c-docMin-2"><span data-ru="Врач: практическое время" data-en="Physician: practical time">Врач: практическое время</span></label><div class="param-num"><input class="value-input" type="number" data-num="docMin" id="c-docMin-2-num" min="600" max="15000" step="60" value="6000" aria-label="Врач: практическое время" data-aria-ru="Врач: практическое время" data-aria-en="Physician: practical time"><small><span data-ru="мин" data-en="min">мин</span></small></div></div><input type="range" class="tuner-slider" data-key="docMin" id="c-docMin-2" min="600" max="15000" step="60" value="6000" style="--track-color:#a78bfa"><div class="tuner-scale-ticks"><span>600</span><span>15000</span></div></div><div class="tuner-housing param-box" style="--item-color:#a78bfa"><div class="tuner-header"><label for="c-docTime-2"><span data-ru="Врач: мин. на простой эпизод" data-en="Physician: min per standard episode">Врач: мин. на простой эпизод</span></label><div class="param-num"><input class="value-input" type="number" data-num="docTime" id="c-docTime-2-num" min="1" max="60" step="1" value="20" aria-label="Врач: мин. на простой эпизод" data-aria-ru="Врач: мин. на простой эпизод" data-aria-en="Physician: min per standard episode"><small><span data-ru="мин" data-en="min">мин</span></small></div></div><input type="range" class="tuner-slider" data-key="docTime" id="c-docTime-2" min="1" max="60" step="1" value="20" style="--track-color:#a78bfa"><div class="tuner-scale-ticks"><span>1</span><span>60</span></div></div><div class="tuner-housing param-box" style="--item-color:#38bdf8"><div class="tuner-header"><label for="c-baseSlots-4"><span data-ru="Базовые слоты" data-en="Base slots">Базовые слоты</span></label><div class="param-num"><input class="value-input" type="number" data-num="baseSlots" id="c-baseSlots-4-num" min="0" max="250" step="1" value="100" aria-label="Базовые слоты" data-aria-ru="Базовые слоты" data-aria-en="Base slots"><small><span data-ru="эп." data-en="episodes">эп.</span></small></div></div><input type="range" class="tuner-slider" data-key="baseSlots" id="c-baseSlots-4" min="0" max="250" step="1" value="100" style="--track-color:#38bdf8"><div class="tuner-scale-ticks"><span>0</span><span>250</span></div></div><div class="tuner-housing param-box" style="--item-color:#fb923c"><div class="tuner-header"><label for="c-blockSlots-3"><span data-ru="Дополнительные слоты" data-en="Extra slots">Дополнительные слоты</span></label><div class="param-num"><input class="value-input" type="number" data-num="blockSlots" id="c-blockSlots-3-num" min="0" max="100" step="1" value="20" aria-label="Дополнительные слоты" data-aria-ru="Дополнительные слоты" data-aria-en="Extra slots"><small><span data-ru="эп." data-en="episodes">эп.</span></small></div></div><input type="range" class="tuner-slider" data-key="blockSlots" id="c-blockSlots-3" min="0" max="100" step="1" value="20" style="--track-color:#fb923c"><div class="tuner-scale-ticks"><span>0</span><span>100</span></div></div><div class="tuner-housing param-box" style="--item-color:#38bdf8"><div class="tuner-header"><label for="c-demand-4"><span data-ru="Спрос на эпизоды" data-en="Eligible episode demand">Спрос на эпизоды</span></label><div class="param-num"><input class="value-input" type="number" data-num="demand" id="c-demand-4-num" min="0" max="350" step="1" value="120" aria-label="Спрос на эпизоды" data-aria-ru="Спрос на эпизоды" data-aria-en="Eligible episode demand"><small><span data-ru="эп." data-en="episodes">эп.</span></small></div></div><input type="range" class="tuner-slider" data-key="demand" id="c-demand-4" min="0" max="350" step="1" value="120" style="--track-color:#38bdf8"><div class="tuner-scale-ticks"><span>0</span><span>350</span></div></div><div class="tuner-housing param-box" style="--item-color:#2dd4bf"><div class="tuner-header"><label for="c-fill-4"><span data-ru="Реализованная доля" data-en="Realized share">Реализованная доля</span></label><div class="param-num"><input class="value-input" type="number" data-num="fill" id="c-fill-4-num" min="0" max="100" step="1" value="100" aria-label="Реализованная доля" data-aria-ru="Реализованная доля" data-aria-en="Realized share"><small><span data-ru="%" data-en="%">%</span></small></div></div><input type="range" class="tuner-slider" data-key="fill" id="c-fill-4" min="0" max="100" step="1" value="100" style="--track-color:#2dd4bf"><div class="tuner-scale-ticks"><span>0</span><span>100</span></div></div><div class="tuner-housing param-box" style="--item-color:#a78bfa"><div class="tuner-header"><label for="c-complex-4"><span data-ru="Доля сложных случаев" data-en="Complex case share">Доля сложных случаев</span></label><div class="param-num"><input class="value-input" type="number" data-num="complex" id="c-complex-4-num" min="0" max="100" step="1" value="0" aria-label="Доля сложных случаев" data-aria-ru="Доля сложных случаев" data-aria-en="Complex case share"><small><span data-ru="%" data-en="%">%</span></small></div></div><input type="range" class="tuner-slider" data-key="complex" id="c-complex-4" min="0" max="100" step="1" value="0" style="--track-color:#a78bfa"><div class="tuner-scale-ticks"><span>0</span><span>100</span></div></div><div class="tuner-housing param-box" style="--item-color:#fbbf24"><div class="tuner-header"><label for="c-mult-2"><span data-ru="Множитель времени сложного случая" data-en="Complex case time multiplier">Множитель времени сложного случая</span></label><div class="param-num"><input class="value-input" type="number" data-num="mult" id="c-mult-2-num" min="1" max="3" step="0.05" value="1.6" aria-label="Множитель времени сложного случая" data-aria-ru="Множитель времени сложного случая" data-aria-en="Complex case time multiplier"><small><span data-ru="×" data-en="×">×</span></small></div></div><input type="range" class="tuner-slider" data-key="mult" id="c-mult-2" min="1" max="3" step="0.05" value="1.6" style="--track-color:#fbbf24"><div class="tuner-scale-ticks"><span>1</span><span>3</span></div></div><div class="tuner-housing param-box" style="--item-color:#2dd4bf"><div class="tuner-header"><label for="c-weight-1"><span data-ru="Вес сложного случая (case-mix)" data-en="Complex case weight">Вес сложного случая (case-mix)</span></label><div class="param-num"><input class="value-input" type="number" data-num="weight" id="c-weight-1-num" min="1" max="4" step="0.1" value="2" aria-label="Вес сложного случая (case-mix)" data-aria-ru="Вес сложного случая (case-mix)" data-aria-en="Complex case weight"><small><span data-ru="×" data-en="×">×</span></small></div></div><input type="range" class="tuner-slider" data-key="weight" id="c-weight-1" min="1" max="4" step="0.1" value="2" style="--track-color:#2dd4bf"><div class="tuner-scale-ticks"><span>1</span><span>4</span></div></div></article><article class="card plot-panel"><h3 data-ru="Физический выпуск и использование мощности" data-en="Physical output and resource use">Физический выпуск и использование мощности</h3><div class="kpi-row sim-kpis"><div class="kpi-box" style="--item-color:#38bdf8"><div class="kpi-title" data-ru="TP, эпизоды" data-en="TP, episodes">TP, эпизоды</div><div id="prQ" class="kpi-val" aria-live="polite">—</div></div><div class="kpi-box" style="--item-color:#40d98b"><div class="kpi-title" data-ru="AP врача, эп./час" data-en="Physician AP, episodes/h">AP врача, эп./час</div><div id="prAP" class="kpi-val" aria-live="polite">—</div></div><div class="kpi-box" style="--item-color:#fbbf24"><div class="kpi-title" data-ru="MP следующих 5 ч, эп./ч" data-en="MP next 5h, episodes/h">MP следующих 5 ч, эп./ч</div><div id="prMP" class="kpi-val" aria-live="polite">—</div></div><div class="kpi-box" style="--item-color:#2dd4bf"><div class="kpi-title" data-ru="Case-mix выпуск" data-en="Case-mix output">Case-mix выпуск</div><div id="prWeighted" class="kpi-val" aria-live="polite">—</div></div><div class="kpi-box" style="--item-color:#a78bfa"><div class="kpi-title" data-ru="Взвеш. эп./практ. час труда" data-en="Adjusted episodes/practical labour h">Взвеш. эп./практ. час труда</div><div id="prLabor" class="kpi-val" aria-live="polite">—</div></div><div class="kpi-box" style="--item-color:#fb7185"><div class="kpi-title" data-ru="Ограничения выпуска" data-en="Output constraints">Ограничения выпуска</div><div id="prLimit" class="kpi-val" aria-live="polite">—</div></div></div><div class="chartbox"><h4 class="chart-title" data-ru="TP: выпуск при изменении доступного времени врача" data-en="TP: output versus practical physician time">TP: выпуск при изменении доступного времени врача</h4><svg id="chTP" viewBox="0 0 760 315" role="img" aria-label="TP: выпуск при изменении доступного времени врача" data-aria-ru="TP: выпуск при изменении доступного времени врача" data-aria-en="TP: output versus practical physician time"></svg><div class="legend" id="chTP-legend"></div></div><div class="chartbox"><h4 class="chart-title" data-ru="AP и MP, эпизоды на час врача" data-en="AP and MP, episodes per physician hour">AP и MP, эпизоды на час врача</h4><svg id="chProd" viewBox="0 0 760 315" role="img" aria-label="AP и MP, эпизоды на час врача" data-aria-ru="AP и MP, эпизоды на час врача" data-aria-en="AP and MP, episodes per physician hour"></svg><div class="legend" id="chProd-legend"></div></div><div class="chartbox"><h4 class="chart-title" data-ru="Использование практического времени, %" data-en="Practical time utilization, %">Использование практического времени, %</h4><svg id="chUse" viewBox="0 0 760 315" role="img" aria-label="Использование практического времени, %" data-aria-ru="Использование практического времени, %" data-aria-en="Practical time utilization, %"></svg><div class="legend" id="chUse-legend"></div></div><div class="chartbox"><h4 class="chart-title" data-ru="Обычный выпуск и выпуск с поправкой case-mix" data-en="Raw output versus case-mix-adjusted output">Обычный выпуск и выпуск с поправкой case-mix</h4><svg id="chMix" viewBox="0 0 760 315" role="img" aria-label="Обычный выпуск и выпуск с поправкой case-mix" data-aria-ru="Обычный выпуск и выпуск с поправкой case-mix" data-aria-en="Raw output versus case-mix-adjusted output"></svg><div class="legend" id="chMix-legend"></div></div><div id="prNote" class="explain-strip" aria-live="polite"></div></article></div><div class="grid-2 block"><article class="card "><h3 data-ru="Производственная функция" data-en="Production function">Производственная функция</h3><div class="formula-box">Q(L) = floor(fill × min(D, S, Cother, floor(60 × L/t̄doc)))</div><p data-ru="График изменяет только практические минуты врача; остальные ресурсы, спрос, доля реализации и выбранный договор фиксированы. Это физическая производственная функция с ограничениями, а не прогноз прибыли при найме. MP₅ — конечная разность: прирост выпуска за следующие пять часов, делённый на 5; это не производная непрерывной функции." data-en="The curve changes physician practical minutes only; other resources, demand, realization and chosen commitment stay fixed. It is a constrained physical production function, not a profit forecast for hiring. MP₅ is a finite difference: additional output over the next five hours divided by 5, not a continuous derivative.">График изменяет только практические минуты врача; остальные ресурсы, спрос, доля реализации и выбранный договор фиксированы. Это физическая производственная функция с ограничениями, а не прогноз прибыли при найме. MP₅ — конечная разность: прирост выпуска за следующие пять часов, делённый на 5; это не производная непрерывной функции.</p></article><article class="card "><h3 data-ru="Сравнение организаций" data-en="Comparing providers">Сравнение организаций</h3><div class="formula-box">Qᵂ = Q × [(1−s) + w×s]</div><p data-ru="Вес w — независимый норматив сложности, не показатель здоровья и не способ автоматически присвоить больше тарифа. Используем практические часы выделенного регистратора, медсестры и врача; часы аппарата не считаются трудом. Не следует смешивать техническую производительность, качество и финансовую эффективность." data-en="Weight w is an independent case complexity norm, not a health outcome or automatic tariff uplift. Practical labour hours include registrar, nurse and physician, not equipment. Do not confuse physical productivity, quality and financial efficiency.">Вес w — независимый норматив сложности, не показатель здоровья и не способ автоматически присвоить больше тарифа. Используем практические часы выделенного регистратора, медсестры и врача; часы аппарата не считаются трудом. Не следует смешивать техническую производительность, качество и финансовую эффективность.</p></article></div><div class="footer-nav"><button type="button" class="btn-action" data-go="3"><span data-ru="← Назад" data-en="← Previous">← Назад</span></button><button type="button" class="btn-action" data-go="5"><span data-ru="Далее →" data-en="Next →">Далее →</span></button></div></section><section class="tab-pane" id="tab5" style="--section-color:#40d98b"><div class="pane-header"><h2 data-ru="5. Расширение мощности и точка безубыточности" data-en="5. Capacity expansion and break-even">5. Расширение мощности и точка безубыточности</h2><span class="pane-badge">ΔTR − ΔTC</span></div><div class="interactive-workbench sim-board"><article class="card control-panel"><h3 data-ru="Параметры" data-en="Parameters">Параметры</h3><div class="choice strategy-choice"><label><span data-ru="Стратегия расписания" data-en="Scheduling strategy">Стратегия расписания</span><select data-strategy><option value="base" data-ru="Базовый блок" data-en="Base schedule">Базовый блок</option><option value="open" data-ru="Заказать доп. блок" data-en="Book extra block">Заказать доп. блок</option><option value="auto" data-ru="Автовыбор из двух блоков" data-en="Auto: choose between two blocks">Автовыбор из двух блоков</option></select></label></div><div class="tuner-housing param-box" style="--item-color:#38bdf8"><div class="tuner-header"><label for="c-baseSlots-5"><span data-ru="Базовые слоты" data-en="Base slots">Базовые слоты</span></label><div class="param-num"><input class="value-input" type="number" data-num="baseSlots" id="c-baseSlots-5-num" min="0" max="250" step="1" value="100" aria-label="Базовые слоты" data-aria-ru="Базовые слоты" data-aria-en="Base slots"><small><span data-ru="эп." data-en="episodes">эп.</span></small></div></div><input type="range" class="tuner-slider" data-key="baseSlots" id="c-baseSlots-5" min="0" max="250" step="1" value="100" style="--track-color:#38bdf8"><div class="tuner-scale-ticks"><span>0</span><span>250</span></div></div><div class="tuner-housing param-box" style="--item-color:#fb923c"><div class="tuner-header"><label for="c-blockSlots-4"><span data-ru="Дополнительные слоты" data-en="Extra slots">Дополнительные слоты</span></label><div class="param-num"><input class="value-input" type="number" data-num="blockSlots" id="c-blockSlots-4-num" min="0" max="100" step="1" value="20" aria-label="Дополнительные слоты" data-aria-ru="Дополнительные слоты" data-aria-en="Extra slots"><small><span data-ru="эп." data-en="episodes">эп.</span></small></div></div><input type="range" class="tuner-slider" data-key="blockSlots" id="c-blockSlots-4" min="0" max="100" step="1" value="20" style="--track-color:#fb923c"><div class="tuner-scale-ticks"><span>0</span><span>100</span></div></div><div class="tuner-housing param-box" style="--item-color:#fb7185"><div class="tuner-header"><label for="c-blockFee-3"><span data-ru="Стоимость доп. блока" data-en="Extra block fee">Стоимость доп. блока</span></label><div class="param-num"><input class="value-input" type="number" data-num="blockFee" id="c-blockFee-3-num" min="0" max="1500" step="10" value="360" aria-label="Стоимость доп. блока" data-aria-ru="Стоимость доп. блока" data-aria-en="Extra block fee"><small><span data-ru="тыс. ₸" data-en="KZT k">тыс. ₸</span></small></div></div><input type="range" class="tuner-slider" data-key="blockFee" id="c-blockFee-3" min="0" max="1500" step="10" value="360" style="--track-color:#fb7185"><div class="tuner-scale-ticks"><span>0</span><span>1500</span></div></div><div class="tuner-housing param-box" style="--item-color:#38bdf8"><div class="tuner-header"><label for="c-demand-5"><span data-ru="Спрос на эпизоды" data-en="Eligible episode demand">Спрос на эпизоды</span></label><div class="param-num"><input class="value-input" type="number" data-num="demand" id="c-demand-5-num" min="0" max="350" step="1" value="120" aria-label="Спрос на эпизоды" data-aria-ru="Спрос на эпизоды" data-aria-en="Eligible episode demand"><small><span data-ru="эп." data-en="episodes">эп.</span></small></div></div><input type="range" class="tuner-slider" data-key="demand" id="c-demand-5" min="0" max="350" step="1" value="120" style="--track-color:#38bdf8"><div class="tuner-scale-ticks"><span>0</span><span>350</span></div></div><div class="tuner-housing param-box" style="--item-color:#2dd4bf"><div class="tuner-header"><label for="c-fill-5"><span data-ru="Реализованная доля" data-en="Realized share">Реализованная доля</span></label><div class="param-num"><input class="value-input" type="number" data-num="fill" id="c-fill-5-num" min="0" max="100" step="1" value="100" aria-label="Реализованная доля" data-aria-ru="Реализованная доля" data-aria-en="Realized share"><small><span data-ru="%" data-en="%">%</span></small></div></div><input type="range" class="tuner-slider" data-key="fill" id="c-fill-5" min="0" max="100" step="1" value="100" style="--track-color:#2dd4bf"><div class="tuner-scale-ticks"><span>0</span><span>100</span></div></div><div class="tuner-housing param-box" style="--item-color:#40d98b"><div class="tuner-header"><label for="c-paid-3"><span data-ru="Доля оплаченных эпизодов" data-en="Reimbursed share">Доля оплаченных эпизодов</span></label><div class="param-num"><input class="value-input" type="number" data-num="paid" id="c-paid-3-num" min="0" max="100" step="1" value="100" aria-label="Доля оплаченных эпизодов" data-aria-ru="Доля оплаченных эпизодов" data-aria-en="Reimbursed share"><small><span data-ru="%" data-en="%">%</span></small></div></div><input type="range" class="tuner-slider" data-key="paid" id="c-paid-3" min="0" max="100" step="1" value="100" style="--track-color:#40d98b"><div class="tuner-scale-ticks"><span>0</span><span>100</span></div></div><div class="tuner-housing param-box" style="--item-color:#40d98b"><div class="tuner-header"><label for="c-tariffS-3"><span data-ru="Тариф: простой случай" data-en="Tariff: standard case">Тариф: простой случай</span></label><div class="param-num"><input class="value-input" type="number" data-num="tariffS" id="c-tariffS-3-num" min="0" max="100" step="1" value="30" aria-label="Тариф: простой случай" data-aria-ru="Тариф: простой случай" data-aria-en="Tariff: standard case"><small><span data-ru="тыс. ₸" data-en="KZT k">тыс. ₸</span></small></div></div><input type="range" class="tuner-slider" data-key="tariffS" id="c-tariffS-3" min="0" max="100" step="1" value="30" style="--track-color:#40d98b"><div class="tuner-scale-ticks"><span>0</span><span>100</span></div></div><div class="tuner-housing param-box" style="--item-color:#fbbf24"><div class="tuner-header"><label for="c-matS-4"><span data-ru="Материалы: простой случай" data-en="Supplies: standard case">Материалы: простой случай</span></label><div class="param-num"><input class="value-input" type="number" data-num="matS" id="c-matS-4-num" min="0" max="50" step="0.5" value="8" aria-label="Материалы: простой случай" data-aria-ru="Материалы: простой случай" data-aria-en="Supplies: standard case"><small><span data-ru="тыс. ₸" data-en="KZT k">тыс. ₸</span></small></div></div><input type="range" class="tuner-slider" data-key="matS" id="c-matS-4" min="0" max="50" step="0.5" value="8" style="--track-color:#fbbf24"><div class="tuner-scale-ticks"><span>0</span><span>50</span></div></div><details class="param-details"><summary><span data-ru="Условия сложных случаев" data-en="Complex case assumptions">Условия сложных случаев</span></summary><div class="tuner-housing param-box" style="--item-color:#a78bfa"><div class="tuner-header"><label for="c-complex-5"><span data-ru="Доля сложных случаев" data-en="Complex case share">Доля сложных случаев</span></label><div class="param-num"><input class="value-input" type="number" data-num="complex" id="c-complex-5-num" min="0" max="100" step="1" value="0" aria-label="Доля сложных случаев" data-aria-ru="Доля сложных случаев" data-aria-en="Complex case share"><small><span data-ru="%" data-en="%">%</span></small></div></div><input type="range" class="tuner-slider" data-key="complex" id="c-complex-5" min="0" max="100" step="1" value="0" style="--track-color:#a78bfa"><div class="tuner-scale-ticks"><span>0</span><span>100</span></div></div><div class="tuner-housing param-box" style="--item-color:#40d98b"><div class="tuner-header"><label for="c-tariffC-3"><span data-ru="Тариф: сложный случай" data-en="Tariff: complex case">Тариф: сложный случай</span></label><div class="param-num"><input class="value-input" type="number" data-num="tariffC" id="c-tariffC-3-num" min="0" max="150" step="1" value="45" aria-label="Тариф: сложный случай" data-aria-ru="Тариф: сложный случай" data-aria-en="Tariff: complex case"><small><span data-ru="тыс. ₸" data-en="KZT k">тыс. ₸</span></small></div></div><input type="range" class="tuner-slider" data-key="tariffC" id="c-tariffC-3" min="0" max="150" step="1" value="45" style="--track-color:#40d98b"><div class="tuner-scale-ticks"><span>0</span><span>150</span></div></div><div class="tuner-housing param-box" style="--item-color:#fbbf24"><div class="tuner-header"><label for="c-matC-4"><span data-ru="Материалы: сложный случай" data-en="Supplies: complex case">Материалы: сложный случай</span></label><div class="param-num"><input class="value-input" type="number" data-num="matC" id="c-matC-4-num" min="0" max="80" step="0.5" value="12" aria-label="Материалы: сложный случай" data-aria-ru="Материалы: сложный случай" data-aria-en="Supplies: complex case"><small><span data-ru="тыс. ₸" data-en="KZT k">тыс. ₸</span></small></div></div><input type="range" class="tuner-slider" data-key="matC" id="c-matC-4" min="0" max="80" step="0.5" value="12" style="--track-color:#fbbf24"><div class="tuner-scale-ticks"><span>0</span><span>80</span></div></div><div class="tuner-housing param-box" style="--item-color:#fbbf24"><div class="tuner-header"><label for="c-mult-3"><span data-ru="Множитель времени сложного случая" data-en="Complex case time multiplier">Множитель времени сложного случая</span></label><div class="param-num"><input class="value-input" type="number" data-num="mult" id="c-mult-3-num" min="1" max="3" step="0.05" value="1.6" aria-label="Множитель времени сложного случая" data-aria-ru="Множитель времени сложного случая" data-aria-en="Complex case time multiplier"><small><span data-ru="×" data-en="×">×</span></small></div></div><input type="range" class="tuner-slider" data-key="mult" id="c-mult-3" min="1" max="3" step="0.05" value="1.6" style="--track-color:#fbbf24"><div class="tuner-scale-ticks"><span>1</span><span>3</span></div></div></details></article><article class="card plot-panel"><h3 data-ru="Сравнение до заключения дополнительного договора" data-en="Comparison before committing to extra capacity">Сравнение до заключения дополнительного договора</h3><div class="kpi-row sim-kpis"><div class="kpi-box" style="--item-color:#38bdf8"><div class="kpi-title" data-ru="Дополнительный выпуск, эп." data-en="Additional output, episodes">Дополнительный выпуск, эп.</div><div id="exQ" class="kpi-val" aria-live="polite">—</div></div><div class="kpi-box" style="--item-color:#40d98b"><div class="kpi-title" data-ru="Δ результата, тыс. ₸" data-en="Incremental result, KZT k">Δ результата, тыс. ₸</div><div id="exDelta" class="kpi-val" aria-live="polite">—</div></div><div class="kpi-box" style="--item-color:#fbbf24"><div class="kpi-title" data-ru="Порог блока, эп." data-en="Block threshold, episodes">Порог блока, эп.</div><div id="exNeed" class="kpi-val" aria-live="polite">—</div></div><div class="kpi-box" style="--item-color:#a78bfa"><div class="kpi-title" data-ru="Первый BE центра, эп." data-en="First centre BE, episodes">Первый BE центра, эп.</div><div id="exFull" class="kpi-val" aria-live="polite">—</div></div><div class="kpi-box" style="--item-color:#40d98b"><div class="kpi-title" data-ru="Средний тариф BE, тыс. ₸" data-en="Mean BE tariff, KZT k">Средний тариф BE, тыс. ₸</div><div id="exTariff" class="kpi-val" aria-live="polite">—</div></div><div class="kpi-box" style="--item-color:#2dd4bf"><div class="kpi-title" data-ru="Финансовый выбор" data-en="Financial choice">Финансовый выбор</div><div id="exChoice" class="kpi-val" aria-live="polite">—</div></div></div><div class="chartbox"><h4 class="chart-title" data-ru="Дополнительная выручка и дополнительные затраты, тыс. ₸" data-en="Incremental revenue and incremental cost, KZT k">Дополнительная выручка и дополнительные затраты, тыс. ₸</h4><svg id="chShift" viewBox="0 0 760 315" role="img" aria-label="Дополнительная выручка и дополнительные затраты, тыс. ₸" data-aria-ru="Дополнительная выручка и дополнительные затраты, тыс. ₸" data-aria-en="Incremental revenue and incremental cost, KZT k"></svg><div class="legend" id="chShift-legend"></div></div><div class="chartbox"><h4 class="chart-title" data-ru="Результат центра до заказа блока vs объём, тыс. ₸" data-en="Centre result before booking vs output, KZT k">Результат центра до заказа блока vs объём, тыс. ₸</h4><svg id="chProfit" viewBox="0 0 760 315" role="img" aria-label="Результат центра до заказа блока vs объём, тыс. ₸" data-aria-ru="Результат центра до заказа блока vs объём, тыс. ₸" data-aria-en="Centre result before booking vs output, KZT k"></svg><div class="legend" id="chProfit-legend"></div></div><div class="table-scroll"><table class="sim-table"><thead><tr><th data-ru="Показатель" data-en="Metric">Показатель</th><th data-ru="Базовый блок" data-en="Base schedule">Базовый блок</th><th data-ru="Расширенный блок" data-en="Expanded schedule">Расширенный блок</th><th data-ru="Изменение" data-en="Change">Изменение</th></tr></thead><tbody id="strategyRows"></tbody></table></div><div id="exNote" class="explain-strip" aria-live="polite"></div></article></div><div class="grid-2 block"><article class="card "><h3 data-ru="BE дополнительного блока" data-en="Extra block break-even">BE дополнительного блока</h3><div class="formula-box">ΔΠ = (p̄×paid − v̄) × ΔQ − Fblock</div><p data-ru="Минимальный целый дополнительный выпуск для неотрицательного вклада равен ceil(Fblock / margin) при положительной марже. Сравнивайте его с реально достижимым приростом при текущих спросе, реализации и общей доступности ресурсов." data-en="Minimum integer additional output for a non-negative contribution is ceil(Fblock/margin) if margin is positive. Compare with attainable uplift given demand, realization and resource availability.">Минимальный целый дополнительный выпуск для неотрицательного вклада равен ceil(Fblock / margin) при положительной марже. Сравнивайте его с реально достижимым приростом при текущих спросе, реализации и общей доступности ресурсов.</p></article><article class="card "><h3 data-ru="BE всего центра" data-en="Whole-centre break-even">BE всего центра</h3><p data-ru="Симулятор перебирает все достижимые целые объёмы с учётом скачка фиксированных расходов. Может существовать несколько раздельных интервалов безубыточности или ни одного. Порог среднего тарифа рассчитывается при текущем объёме, доле оплаты и смеси случаев. Экономический выбор не отменяет медицинскую необходимость и обязательства по доступу и качеству." data-en="The simulator enumerates all physically feasible integer output levels including the cost step. There may be disconnected break-even intervals or none. Mean break-even tariff uses current volume, reimbursement share and case mix. Financial choice does not override clinical need, access and quality obligations.">Симулятор перебирает все достижимые целые объёмы с учётом скачка фиксированных расходов. Может существовать несколько раздельных интервалов безубыточности или ни одного. Порог среднего тарифа рассчитывается при текущем объёме, доле оплаты и смеси случаев. Экономический выбор не отменяет медицинскую необходимость и обязательства по доступу и качеству.</p></article></div><div class="footer-nav"><button type="button" class="btn-action" data-go="4"><span data-ru="← Назад" data-en="← Previous">← Назад</span></button><button type="button" class="btn-action" data-go="6"><span data-ru="Далее →" data-en="Next →">Далее →</span></button></div></section><section class="tab-pane" id="tab6" style="--section-color:#f472b6"><div class="pane-header"><h2 data-ru="6. Сценарный анализ и чувствительность" data-en="6. Scenario comparison and sensitivity">6. Сценарный анализ и чувствительность</h2><span class="pane-badge">A · B · OWSA</span></div><div class="preset-bar"><button type="button" class="btn-action " data-action="save:A"><span data-ru="Зафиксировать A" data-en="Save A">Зафиксировать A</span></button><button type="button" class="btn-action " data-action="save:B"><span data-ru="Зафиксировать B" data-en="Save B">Зафиксировать B</span></button><button type="button" class="btn-action " data-action="load:A"><span data-ru="Загрузить A" data-en="Load A">Загрузить A</span></button><button type="button" class="btn-action " data-action="load:B"><span data-ru="Загрузить B" data-en="Load B">Загрузить B</span></button><button type="button" class="btn-action " data-action="export"><span data-ru="Экспорт CSV" data-en="Export CSV">Экспорт CSV</span></button><button type="button" class="btn-action " data-action="clear"><span data-ru="Очистить A/B" data-en="Clear A/B">Очистить A/B</span></button><span id="scenarioStatus" class="simstatus" aria-live="polite"></span></div><div class="card"><h3 data-ru="Текущий и сохранённые сценарии" data-en="Current and saved scenarios">Текущий и сохранённые сценарии</h3><div class="table-scroll"><table class="sim-table"><thead><tr><th data-ru="Показатель" data-en="Metric">Показатель</th><th data-ru="Текущий" data-en="Current">Текущий</th><th data-ru="A" data-en="A">A</th><th data-ru="B" data-en="B">B</th></tr></thead><tbody id="scenarioRows"></tbody></table></div><div class="chartbox"><h4 class="chart-title" data-ru="Финансовые результаты сценариев, тыс. ₸" data-en="Scenario financial results, KZT k">Финансовые результаты сценариев, тыс. ₸</h4><svg id="chScenarios" viewBox="0 0 760 315" role="img" aria-label="Финансовые результаты сценариев, тыс. ₸" data-aria-ru="Финансовые результаты сценариев, тыс. ₸" data-aria-en="Scenario financial results, KZT k"></svg><div class="legend" id="chScenarios-legend"></div></div></div><div class="interactive-workbench sim-board"><article class="card control-panel"><h3 data-ru="Параметры" data-en="Parameters">Параметры</h3><div class="tuner-housing" style="--item-color:#a78bfa"><div class="tuner-header"><label for="sensPct"><span data-ru="Диапазон изменения" data-en="Change range">Диапазон изменения</span></label><output id="sensOut" class="tuner-readout">10%</output></div><input type="range" class="tuner-slider" id="sensPct" min="5" max="30" step="5" value="10" style="--track-color:#a78bfa"><div class="tuner-scale-ticks"><span>5%</span><span>30%</span></div></div><div class="choice strategy-choice"><label><span data-ru="Стратегия расписания" data-en="Scheduling strategy">Стратегия расписания</span><select data-strategy><option value="base" data-ru="Базовый блок" data-en="Base schedule">Базовый блок</option><option value="open" data-ru="Заказать доп. блок" data-en="Book extra block">Заказать доп. блок</option><option value="auto" data-ru="Автовыбор из двух блоков" data-en="Auto: choose between two blocks">Автовыбор из двух блоков</option></select></label></div><div class="explain-strip" data-ru="Каждый параметр меняется отдельно; остальные фиксированы. Настройте общую модель на других вкладках." data-en="Change one parameter at a time, holding the others fixed. Adjust the common model on the other tabs.">Каждый параметр меняется отдельно; остальные фиксированы. Настройте общую модель на других вкладках.</div></article><article class="card plot-panel"><h3 data-ru="Однофакторная чувствительность результата (tornado)" data-en="One-way sensitivity of financial result (tornado)">Однофакторная чувствительность результата (tornado)</h3><div class="chartbox"><h4 class="chart-title" data-ru="Δ операционного результата, тыс. ₸ относительно текущего" data-en="Change in operating result, KZT k versus current">Δ операционного результата, тыс. ₸ относительно текущего</h4><svg id="chTornado" viewBox="0 0 760 315" role="img" aria-label="Δ операционного результата, тыс. ₸ относительно текущего" data-aria-ru="Δ операционного результата, тыс. ₸ относительно текущего" data-aria-en="Change in operating result, KZT k versus current"></svg><div class="legend" id="chTornado-legend"></div></div><div id="sensNote" class="explain-strip" aria-live="polite"></div></article></div><article class="card "><h3 data-ru="Как работать со сценариями" data-en="How to work with scenarios">Как работать со сценариями</h3><p data-ru="Зафиксируйте исходный вариант A. Измените параметры (например, сложность случаев, время врача, выплаты или цену дополнительного блока). Зафиксируйте B и объясните различие, затем вернитесь к A одной кнопкой. CSV содержит исходные параметры и расчётные показатели трёх вариантов. Сохранение в браузере локальное, если разрешено." data-en="Save the initial case as A. Change inputs (case mix, physician time, reimbursement or block fee), save B, explain differences and restore A with one button. CSV includes inputs and calculated outputs for all three. Persistence is local to the browser when allowed.">Зафиксируйте исходный вариант A. Измените параметры (например, сложность случаев, время врача, выплаты или цену дополнительного блока). Зафиксируйте B и объясните различие, затем вернитесь к A одной кнопкой. CSV содержит исходные параметры и расчётные показатели трёх вариантов. Сохранение в браузере локальное, если разрешено.</p></article><div class="footer-nav"><button type="button" class="btn-action" data-go="5"><span data-ru="← Назад" data-en="← Previous">← Назад</span></button><button type="button" class="btn-action" data-go="7"><span data-ru="Далее →" data-en="Next →">Далее →</span></button></div></section><section class="tab-pane" id="tab7" style="--section-color:#38bdf8"><div class="pane-header"><h2 data-ru="7. Учебный кейс MBA и методика расчётов" data-en="7. MBA teaching case and calculation method">7. Учебный кейс MBA и методика расчётов</h2><span class="pane-badge">AlmaU · Health Economics</span></div><div class="grid-2 block"><article class="card "><h3 data-ru="Кейс: диагностический центр" data-en="Case: diagnostic centre">Кейс: диагностический центр</h3><p data-ru="Начните с базового кейса (кнопка «Базовый кейс» на сводке). При спросе 120, 100 базовых слотах, 20 дополнительных, тарифе 30 тыс. ₸, материалах 8 тыс. ₸, пуле 2,4 млн ₸ и цене блока 360 тыс. ₸ оцените оба решения." data-en="Start with the base case via the Overview preset. With demand 120, 100 base slots, 20 extra, tariff KZT 30k, supplies KZT 8k, pool KZT 2.4m and fee KZT 360k, evaluate the two decisions.">Начните с базового кейса (кнопка «Базовый кейс» на сводке). При спросе 120, 100 базовых слотах, 20 дополнительных, тарифе 30 тыс. ₸, материалах 8 тыс. ₸, пуле 2,4 млн ₸ и цене блока 360 тыс. ₸ оцените оба решения.</p><ol class="task-list"><li data-ru="Рассчитайте AC, MC 101-го эпизода, TDABC и стоимость незанятых ресурсов." data-en="Calculate AC, MC of the 101st episode, TDABC and unused capacity.">Рассчитайте AC, MC 101-го эпизода, TDABC и стоимость незанятых ресурсов.</li><li data-ru="Сопоставьте расширение с ростом спроса и риском неоплаты. Найдите точку окупаемости дополнительного блока." data-en="Compare expansion against demand growth and reimbursement risk. Find incremental break-even.">Сопоставьте расширение с ростом спроса и риском неоплаты. Найдите точку окупаемости дополнительного блока.</li><li data-ru="Сохраните два сценария; объясните, какой параметр наиболее чувствителен." data-en="Save two scenarios and explain the most sensitive input.">Сохраните два сценария; объясните, какой параметр наиболее чувствителен.</li><li data-ru="Сформулируйте решение с условиями по качеству, доступности и клинической необходимости." data-en="Recommend a decision with conditions on quality, access and clinical need.">Сформулируйте решение с условиями по качеству, доступности и клинической необходимости.</li></ol><details class="param-details"><summary><span data-ru="Контрольные ответы для базового кейса" data-en="Worked answers for base case">Контрольные ответы для базового кейса</span></summary><p data-ru="При базовом расписании Q=100, TC=3 200 тыс. ₸, TR=3 000 тыс. ₸, результат −200 тыс. ₸, AC=32 тыс. ₸, TDABC=13,95 тыс. ₸, незанятые пулы 1 805 тыс. ₸. При открытии блока Q=120, TC=3 720, TR=3 600, результат −120, Δ=+80 тыс. ₸. MC 101-го до заказа = 368 тыс. ₸. Порог блока 17 дополнительно завершённых и полностью оплаченных эпизодов. Полная безубыточность при данных мощностях недоступна." data-en="Base Q=100, TC=3,200 KZT k, TR=3,000, result −200, AC=32, TDABC=13.95, unused pools=1,805. Open block Q=120, TC=3,720, TR=3,600, result −120, Δ=+80. MC of episode 101 before booking=368. Block break-even is 17 extra completed and fully reimbursed episodes. Whole-centre break-even is infeasible at these capacities.">При базовом расписании Q=100, TC=3 200 тыс. ₸, TR=3 000 тыс. ₸, результат −200 тыс. ₸, AC=32 тыс. ₸, TDABC=13,95 тыс. ₸, незанятые пулы 1 805 тыс. ₸. При открытии блока Q=120, TC=3 720, TR=3 600, результат −120, Δ=+80 тыс. ₸. MC 101-го до заказа = 368 тыс. ₸. Порог блока 17 дополнительно завершённых и полностью оплаченных эпизодов. Полная безубыточность при данных мощностях недоступна.</p></details></article><article class="card "><h3 data-ru="Допущения и ограничения" data-en="Assumptions &amp; limitations">Допущения и ограничения</h3><p data-ru="Месячная статическая модель. Автостратегия сравнивает только базовый и расширенный блок при заданном спросе и реализации; она не оптимизирует Q независимо, в том числе при отрицательной марже. Одинаковый состав случаев на обеих альтернативах, постоянный средний ресурсный расход на эпизод. Сложный случай имеет общий множитель времени для всех ресурсов, а материалы и тариф заданы отдельно. Доли и среднее время задают ожидаемый состав, а не гарантированную целочисленную комбинацию пациентов." data-en="Monthly static model. Auto strategy compares only base and expanded schedules at given demand and realization; it does not independently optimize Q, including under negative contribution. Same case mix in both alternatives, constant average resources per episode. Complex cases share a time multiplier across resources but have separate supplies and tariff. Shares and average times represent expected mix, not a guaranteed integer patient combination.">Месячная статическая модель. Автостратегия сравнивает только базовый и расширенный блок при заданном спросе и реализации; она не оптимизирует Q независимо, в том числе при отрицательной марже. Одинаковый состав случаев на обеих альтернативах, постоянный средний ресурсный расход на эпизод. Сложный случай имеет общий множитель времени для всех ресурсов, а материалы и тариф заданы отдельно. Доли и среднее время задают ожидаемый состав, а не гарантированную целочисленную комбинацию пациентов.</p><p data-ru="Дополнительный блок покупает календарные слоты в пределах уже выделенного практического фонда ресурсов. Не добавляет автоматически минуты или зарплаты в пулы. Если для расширения нужен новый сотрудник или оборудование, скорректируйте соответствующие минуты и месячный пул, не удваивая стоимость блока." data-en="The extra block buys calendar slots within allocated practical resources. It does not automatically add minutes or salaries to pools. If staffing or equipment is needed, adjust the relevant minutes and monthly pool without double-counting the block fee.">Дополнительный блок покупает календарные слоты в пределах уже выделенного практического фонда ресурсов. Не добавляет автоматически минуты или зарплаты в пулы. Если для расширения нужен новый сотрудник или оборудование, скорректируйте соответствующие минуты и месячный пул, не удваивая стоимость блока.</p><p data-ru="Число выполненных эпизодов не является клиническим результатом. Сокращение времени на эпизод допустимо лишь при сохранении качества и безопасности; это не рекомендация сократить необходимое время помощи." data-en="Completed episodes are not health outcomes. Time per episode can be reduced only while preserving quality and safety; this is not a recommendation to shorten needed care.">Число выполненных эпизодов не является клиническим результатом. Сокращение времени на эпизод допустимо лишь при сохранении качества и безопасности; это не рекомендация сократить необходимое время помощи.</p></article></div><article class="card "><h3 data-ru="Формулы и единицы" data-en="Formula reference and units">Формулы и единицы</h3><div class="formula-list"><div class="formula-box">t̄ᵢ = tᵢ × [(1−s) + s × k]</div><div class="formula-box">Cresource = minᵢ floor(Mᵢ / t̄ᵢ);   C = min(S, Cresource)</div><div class="formula-box">Q = floor(fill × min(D,C));   v̄ = (1−s)vS + s vC</div><div class="formula-box">p̄ = (1−s)pS + s pC;   TR = Q × paid × p̄</div><div class="formula-box">FC = Σpool + otherFixed + opened × Fblock;   VC = Q × v̄</div><div class="formula-box">TC = FC + VC;   Π = TR − TC;   AC = TC/Q (Q&gt;0)</div><div class="formula-box">TDABCunit = Σ(CCRᵢ × t̄ᵢ) + v̄;   unusedᵢ = poolᵢ − Q×CCRᵢ×t̄ᵢ</div><div class="formula-box">TC = Q×TDABCunit + Σunusedᵢ + otherFixed + opened×Fblock</div><div class="formula-box">AP = Q/L;   MP₅ = [Q(L+5h) − Q(L)]/5h</div></div><div class="explain-strip" data-ru="Денежные показатели формул — тыс. ₸, CCR — тыс. ₸/мин; в таблице CCR переведён в ₸/мин (×1000). fill, paid, s — доли от 0 до 1. M — минуты; L — часы; S — доступные слоты. Вся финансовая логика — авторская учебная адаптация лекции 6." data-en="Monetary formula values are KZT k and CCR is in KZT k/min; the table converts CCR to KZT/min (×1000). fill, paid and s are fractions 0–1. M is minutes; L hours; S schedule slots. Financial model is an original teaching adaptation of Lecture 6.">Денежные показатели формул — тыс. ₸, CCR — тыс. ₸/мин; в таблице CCR переведён в ₸/мин (×1000). fill, paid, s — доли от 0 до 1. M — минуты; L — часы; S — доступные слоты. Вся финансовая логика — авторская учебная адаптация лекции 6.</div></article><article class="card "><h3 data-ru="Источники" data-en="References">Источники</h3><ul class="task-list"><li>Street, A. &amp; Gutacker, N. <i>Health Economics</i> (2023), DOI 10.1017/9781009325974.</li><li>Musgrove, P. (ed.) <i>Health Economics in Development</i> (2004), Ch. 7.</li><li>Alwan et al. <i>Country-Led Priority Setting for Health</i> (2025), Ch. 16–17.</li><li>Öker &amp; Özyapıcı (2013), <a href="https://pubmed.ncbi.nlm.nih.gov/23364414/" target="_blank" rel="noopener noreferrer">TDABC in hospital management</a>.</li><li>OpenStax, <a href="https://openstax.org/books/principles-economics-3e/pages/7-key-concepts-and-summary" target="_blank" rel="noopener noreferrer">Principles of Economics 3e, Ch. 7</a>.</li></ul><div class="explain-strip" data-ru="Текущий файл — симулятор №1. Маршрут пациента, управление очередями и отдельная оптимизация распределения ресурсов остаются предметом симуляторов №2 и №3." data-en="This is Simulator 1. Patient pathway, queue management and separate resource allocation optimization are reserved for Simulators 2 and 3.">Текущий файл — симулятор №1. Маршрут пациента, управление очередями и отдельная оптимизация распределения ресурсов остаются предметом симуляторов №2 и №3.</div></article><div class="footer-nav"><button type="button" class="btn-action" data-go="6"><span data-ru="← Назад" data-en="← Previous">← Назад</span></button><button type="button" class="btn-action" data-go="1"><span data-ru="К началу" data-en="Back to start">К началу</span></button></div></section></main><script>const NAV=[["Сводка", "Overview"], ["Затраты · AC/MC", "Costs · AC/MC"], ["TDABC", "TDABC"], ["Производительность", "Productivity"], ["Расширение · BE", "Expansion · BE"], ["Сценарии", "Scenarios"], ["Кейс и методика", "Case & method"]];
+const SPEC={"demand": {"r": "Спрос на эпизоды", "e": "Eligible episode demand", "d": 120, "min": 0, "max": 350, "step": 1, "ur": "эп.", "ue": "episodes", "c": "#38bdf8"}, "fill": {"r": "Реализованная доля", "e": "Realized share", "d": 100, "min": 0, "max": 100, "step": 1, "ur": "%", "ue": "%", "c": "#2dd4bf"}, "paid": {"r": "Доля оплаченных эпизодов", "e": "Reimbursed share", "d": 100, "min": 0, "max": 100, "step": 1, "ur": "%", "ue": "%", "c": "#40d98b"}, "baseSlots": {"r": "Базовые слоты", "e": "Base slots", "d": 100, "min": 0, "max": 250, "step": 1, "ur": "эп.", "ue": "episodes", "c": "#38bdf8"}, "blockSlots": {"r": "Дополнительные слоты", "e": "Extra slots", "d": 20, "min": 0, "max": 100, "step": 1, "ur": "эп.", "ue": "episodes", "c": "#fb923c"}, "blockFee": {"r": "Стоимость доп. блока", "e": "Extra block fee", "d": 360, "min": 0, "max": 1500, "step": 10, "ur": "тыс. ₸", "ue": "KZT k", "c": "#fb7185"}, "tariffS": {"r": "Тариф: простой случай", "e": "Tariff: standard case", "d": 30, "min": 0, "max": 100, "step": 1, "ur": "тыс. ₸", "ue": "KZT k", "c": "#40d98b"}, "tariffC": {"r": "Тариф: сложный случай", "e": "Tariff: complex case", "d": 45, "min": 0, "max": 150, "step": 1, "ur": "тыс. ₸", "ue": "KZT k", "c": "#40d98b"}, "matS": {"r": "Материалы: простой случай", "e": "Supplies: standard case", "d": 8, "min": 0, "max": 50, "step": 0.5, "ur": "тыс. ₸", "ue": "KZT k", "c": "#fbbf24"}, "matC": {"r": "Материалы: сложный случай", "e": "Supplies: complex case", "d": 12, "min": 0, "max": 80, "step": 0.5, "ur": "тыс. ₸", "ue": "KZT k", "c": "#fbbf24"}, "otherFixed": {"r": "Прочие фикс. расходы", "e": "Other fixed costs", "d": 0, "min": 0, "max": 2500, "step": 10, "ur": "тыс. ₸", "ue": "KZT k", "c": "#a78bfa"}, "complex": {"r": "Доля сложных случаев", "e": "Complex case share", "d": 0, "min": 0, "max": 100, "step": 1, "ur": "%", "ue": "%", "c": "#a78bfa"}, "mult": {"r": "Множитель времени сложного случая", "e": "Complex case time multiplier", "d": 1.6, "min": 1, "max": 3, "step": 0.05, "ur": "×", "ue": "×", "c": "#fbbf24"}, "weight": {"r": "Вес сложного случая (case-mix)", "e": "Complex case weight", "d": 2, "min": 1, "max": 4, "step": 0.1, "ur": "×", "ue": "×", "c": "#2dd4bf"}, "regCost": {"r": "Регистратор: месячный пул", "e": "Registrar: monthly pool", "d": 360, "min": 0, "max": 4000, "step": 10, "ur": "тыс. ₸", "ue": "KZT k", "c": "#38bdf8"}, "regMin": {"r": "Регистратор: практическое время", "e": "Registrar: practical time", "d": 7200, "min": 600, "max": 15000, "step": 60, "ur": "мин", "ue": "min", "c": "#38bdf8"}, "regTime": {"r": "Регистратор: мин. на простой эпизод", "e": "Registrar: min per standard episode", "d": 8, "min": 1, "max": 60, "step": 1, "ur": "мин", "ue": "min", "c": "#38bdf8"}, "nurseCost": {"r": "Медсестра: месячный пул", "e": "Nurse: monthly pool", "d": 540, "min": 0, "max": 4000, "step": 10, "ur": "тыс. ₸", "ue": "KZT k", "c": "#2dd4bf"}, "nurseMin": {"r": "Медсестра: практическое время", "e": "Nurse: practical time", "d": 7200, "min": 600, "max": 15000, "step": 60, "ur": "мин", "ue": "min", "c": "#2dd4bf"}, "nurseTime": {"r": "Медсестра: мин. на простой эпизод", "e": "Nurse: min per standard episode", "d": 12, "min": 1, "max": 60, "step": 1, "ur": "мин", "ue": "min", "c": "#2dd4bf"}, "docCost": {"r": "Врач: месячный пул", "e": "Physician: monthly pool", "d": 1080, "min": 0, "max": 4000, "step": 10, "ur": "тыс. ₸", "ue": "KZT k", "c": "#a78bfa"}, "docMin": {"r": "Врач: практическое время", "e": "Physician: practical time", "d": 6000, "min": 600, "max": 15000, "step": 60, "ur": "мин", "ue": "min", "c": "#a78bfa"}, "docTime": {"r": "Врач: мин. на простой эпизод", "e": "Physician: min per standard episode", "d": 20, "min": 1, "max": 60, "step": 1, "ur": "мин", "ue": "min", "c": "#a78bfa"}, "deviceCost": {"r": "Аппарат: месячный пул", "e": "Device: monthly pool", "d": 420, "min": 0, "max": 4000, "step": 10, "ur": "тыс. ₸", "ue": "KZT k", "c": "#fb923c"}, "deviceMin": {"r": "Аппарат: практическое время", "e": "Device: practical time", "d": 6000, "min": 600, "max": 15000, "step": 60, "ur": "мин", "ue": "min", "c": "#fb923c"}, "deviceTime": {"r": "Аппарат: мин. на простой эпизод", "e": "Device: min per standard episode", "d": 15, "min": 1, "max": 60, "step": 1, "ur": "мин", "ue": "min", "c": "#fb923c"}};
+'use strict';
+const $ = id => document.getElementById(id);
+let lang='ru', active=1;
+const B='#38bdf8', G='#40d98b', R='#fb7185', Y='#fbbf24', V='#a78bfa', M='#94a3b8', T='#2dd4bf', O='#fb923c', P='#f472b6';
+const ROUTE_COLORS=[B,T,V,Y,O,G];
+const tr=(r,e)=>lang==='ru'?r:e;
+const fmt=(n,d=1)=>Number.isFinite(n)?new Intl.NumberFormat(lang==='ru'?'ru-RU':'en-US',{maximumFractionDigits:d}).format(Math.abs(n)<1e-9?0:n):'—';
+const val=id=>Number($(id).value);
+const put=(id,s,color)=>{const el=$(id);el.textContent=s;el.style.color=color||'';if(color&&el.parentElement?.classList.contains('kpi-box'))el.parentElement.style.setProperty('--item-color',color);};
+const sign=(n,d=1)=>(n>0?'+':'')+fmt(n,d);
+const col=n=>n>1e-9?G:n< -1e-9?R:M;
+const seq=(a,b,s=1)=>Array.from({length:Math.floor((b-a)/s+1e-8)+1},(_,i)=>a+i*s);
+const svgNS='http://www.w3.org/2000/svg';
+function E(tag,attrs={},txt){const el=document.createElementNS(svgNS,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);if(txt!==undefined)el.textContent=txt;return el;}
+function legend(id,entries){let p=$(id+'-legend');p.replaceChildren();entries.forEach(([label,c])=>{let s=document.createElement('span'),b=document.createElement('i');b.className='swatch';b.style.background=c;s.append(b,document.createTextNode(label));p.append(s);});}
+function extent(arr,forceZero=true){const min=Math.min(...arr),max=Math.max(...arr);const lo=forceZero?Math.min(0,min):min;const hi=max===lo?lo+1:max;return [lo,hi];}
+function niceMax(x){if(x<=0)return 1;const p=10**Math.floor(Math.log10(x)),k=x/p;return (k<=1?1:k<=2?2:k<=2.5?2.5:k<=3?3:k<=4?4:k<=5?5:10)*p;}
+function axes(svg,domain,range,xlabel,ylabel,opts={}){
+ const [xmin,xmax]=domain,[ymin,ymax]=range;const w=760,h=315,l=82,r=24,t=29,b=55;
+ const X=x=>l+(x-xmin)/(xmax-xmin)*(w-l-r),Yf=y=>h-b-(y-ymin)/(ymax-ymin)*(h-b-t);
+ svg.replaceChildren();svg.append(E('rect',{x:l,y:t,width:w-l-r,height:h-b-t,rx:4,fill:'#0b101b',stroke:'#334155'}));
+ const label=(x,y,s,anchor='middle',color='#bac9da',size=13)=>svg.append(E('text',{x,y,'text-anchor':anchor,fill:color,'font-size':size,'font-family':'Segoe UI,Arial,sans-serif'},s));
+ 
+ const zeroVisible=ymin<=0&&ymax>=0;
+ let yt=(opts.yticks||(ymin<0&&ymax>0?yTicks(range):seq(0,5).map(i=>ymin+(ymax-ymin)*i/5))).filter(y=>y>=ymin-1e-9&&y<=ymax+1e-9);
+ if(zeroVisible){yt=yt.filter(y=>Math.abs(Yf(y)-Yf(0))>=18);yt.push(0);}
+ yt=[...new Set(yt)].sort((a,b)=>a-b);
+ for(const y of yt){const zero=Math.abs(y)<1e-9;svg.append(E('line',{x1:l,y1:Yf(y),x2:w-r,y2:Yf(y),stroke:zero?'#94a3b8':'#263347','stroke-width':zero?1.8:1,...(zero?{'class':'zero-line'}:{})}));label(l-8,Yf(y)+4,fmt(y,2),'end',zero?'#e2e8f0':'#bac9da');}
+ const xt=opts.xticks||seq(0,5).map(i=>xmin+(xmax-xmin)*i/5);
+ for(const x of xt){svg.append(E('line',{x1:X(x),y1:t,x2:X(x),y2:h-b,stroke:'#263347','stroke-dasharray':'3 5'}));label(X(x),h-b+18,opts.xlabels?opts.xlabels[xt.indexOf(x)]:fmt(x,2));}
+ label((l+w-r)/2,h-11,xlabel,'middle','#cbd5e1',12);label(l,t-9,ylabel,'start','#cbd5e1',12);
+ return {X,Y:Yf,rect:[l,t,w-r,h-b]};
+}
+function plot(id,series,{x=[0,1],y=null,xlabel='',ylabel='',xticks=null,xlabels=null,yticks=null,marker=null,scatter=false,rules=[],markerColor=M,extraDots=[]}={}){
+ const svg=$(id),values=series.flatMap(s=>s.points.filter(p=>p&&Number.isFinite(p[1])).map(p=>p[1]));
+ if(!y){const [lo,hi]=extent(values.length?values:[0]);y=[lo<0?-niceMax(-lo):0,hi<=0&&lo<0?0:niceMax(hi)];if(y[1]<=y[0])y[1]=y[0]+1;}
+ const {X,Y:yy,rect}=axes(svg,x,y,xlabel,ylabel,{xticks,xlabels,yticks});
+ const [l,t,r,b]=rect;const defs=E('defs'),clip=E('clipPath',{id:'clip-'+id});clip.append(E('rect',{x:l-7,y:t-7,width:r-l+14,height:b-t+14}));defs.append(clip);svg.append(defs);
+ const group=E('g',{'clip-path':'url(#clip-'+id+')'});svg.append(group);
+ const ruleBoxes=[];
+ for(const rule of rules){
+  if(rule.x<x[0]||rule.x>x[1])continue;
+  group.append(E('line',{x1:X(rule.x),y1:t,x2:X(rule.x),y2:b,stroke:rule.color||R,'stroke-width':1.5,'stroke-dasharray':'5 5',opacity:.75}));
+
+  if(rule.label){
+   const bw=Math.max(46,rule.label.length*7.2+12),bh=20,bx=Math.max(l+3,Math.min(r-bw-3,X(rule.x)-bw/2)),by=t+4;
+   ruleBoxes.push({x:bx,y:by,w:bw,h:bh});
+   svg.append(E('rect',{class:'rule-label-bg',x:bx,y:by,width:bw,height:bh,rx:4,fill:'#101827',stroke:rule.color||R,'stroke-width':.85}));
+   svg.append(E('text',{class:'rule-label',x:bx+bw/2,y:by+14,'text-anchor':'middle',fill:rule.color||R,'font-size':12,'font-weight':700},rule.label));
+  }
+ }
+ for(const s of series){
+  if(!s.scatter&&!scatter&&!s.stem){let d='',open=false;for(const p of s.points){if(!p||!Number.isFinite(p[1])){open=false;continue;}d+=(open?' L':' M')+X(p[0])+' '+yy(p[1]);open=true;}if(d)group.append(E('path',{d,fill:'none',stroke:s.color,'stroke-width':s.width||3,'stroke-dasharray':s.dash||'none','stroke-linejoin':'round','stroke-linecap':'round'}));}
+  if(s.stem)for(const p of s.points){if(p&&Number.isFinite(p[1]))group.append(E('line',{x1:X(p[0]),y1:yy(Math.max(y[0],0)),x2:X(p[0]),y2:yy(p[1]),stroke:s.color,'stroke-width':4,'stroke-linecap':'round'}));}
+  if(s.dot||s.scatter||scatter||s.stem)for(const p of s.points){if(!p||!Number.isFinite(p[1]))continue;const c=E('circle',{cx:X(p[0]),cy:yy(p[1]),r:s.radius||3.8,fill:s.color,stroke:'#0b101b','stroke-width':1});c.append(E('title',{},s.label+': '+fmt(p[0],2)+' / '+fmt(p[1],2)));group.append(c);}
+ }
+ // Explicit endpoints for discrete cost jumps; no interpolation between 100 and 101.
+ for(const p of extraDots){if(p.x<x[0]||p.x>x[1])continue;const c=E('circle',{cx:X(p.x),cy:yy(p.y),r:4,fill:p.color||Y,stroke:'#0b101b','stroke-width':1});c.append(E('title',{},p.label||fmt(p.y,2)));group.append(c);}
+ // Values on a short discrete series (and optimum coordinates), separate from selected markers.
+ const annotationBoxes=[];
+ for(const ss of series){
+  if(!ss.pointLabels)continue;
+  for(const p of ss.points){
+   if(!p||!Number.isFinite(p[1]))continue;
+   const label=ss.pointLabels==='coordinates'?'('+fmt(p[0],0)+'; '+fmt(p[1],0)+')':fmt(p[1],1);
+   const px=X(p[0]),py=yy(p[1]),w=Math.max(24,label.length*7.2);
+   const tx=Math.max(l+w/2+1,Math.min(r-w/2-1,px));
+   const ideal=ss.pointLabels==='below'?py+17:py-10;
+   let ty=null;
+   for(const off of [0,-15,15,-30,30]){
+    const yy0=Math.max(t+12,Math.min(b-5,ideal+off));
+    if(!annotationBoxes.some(a=>Math.abs(a.x-tx)<(a.w+w)/2+4&&Math.abs(a.y-yy0)<15)&&!ruleBoxes.some(a=>tx+w/2+3>a.x&&tx-w/2-3<a.x+a.w&&yy0+3>a.y&&yy0-13<a.y+a.h)){ty=yy0;break;}
+   }
+   if(ty===null)continue;
+   annotationBoxes.push({x:tx,y:ty,w});
+   group.append(E('text',{x:tx,y:ty,'text-anchor':'middle',fill:ss.color,stroke:'#0b101b','stroke-width':3,'paint-order':'stroke','font-size':12,'font-weight':750},label));
+  }
+ }
+ let selected=[];
+ if(marker!==null){
+  const mx=typeof marker==='number'?marker:marker.x,px=X(mx);
+  if(mx>=x[0]&&mx<=x[1]){
+   group.append(E('line',{x1:px,y1:t,x2:px,y2:b,stroke:markerColor,'stroke-width':1.5,'stroke-dasharray':'4 4',opacity:.95}));
+   for(const ss of series){
+    if(ss.marker===false)continue;
+    const p=ss.points.find(p=>p&&p[0]===mx&&Number.isFinite(p[1]));if(!p)continue;
+    if(selected.some(a=>a.label===ss.label&&Math.abs(a.v-p[1])<1e-8))continue;
+    const c=E('circle',{cx:px,cy:yy(p[1]),r:5.8,fill:ss.color,stroke:'#fff','stroke-width':1.3});c.append(E('title',{},ss.label+': '+fmt(p[1],2)));group.append(c);
+    selected.push({label:ss.label,color:ss.color,v:p[1],px,py:yy(p[1])});
+   }
+  }
+ }
+ // Direct numerical badges, with simple collision avoidance and clamping inside the plotting box.
+ // Legend retains every exact selected value even if labels would be too crowded.
+ const used=[...ruleBoxes];
+ for(const a of selected){
+  const text=fmt(a.v,2),bw=Math.max(41,text.length*8+14),bh=22;
+  let bx=a.px+11;if(bx+bw>r-3)bx=a.px-bw-11;bx=Math.max(l+3,Math.min(r-bw-3,bx));
+  const target=a.py-29;let by=null;
+  for(const offset of [0,26,-26,52,-52,78,-78,104,-104]){
+   const y0=Math.max(t+3,Math.min(b-bh-3,target+offset));
+   if(!used.some(z=>bx<z.x+z.w+3&&bx+bw+3>z.x&&y0<z.y+z.h+3&&y0+bh+3>z.y)){by=y0;break;}
+  }
+  if(by===null)continue;
+  used.push({x:bx,y:by,w:bw,h:bh});
+  group.append(E('line',{x1:a.px,y1:a.py,x2:bx+bw/2,y2:by+bh/2,stroke:a.color,'stroke-width':1,opacity:.5}));
+  group.append(E('rect',{x:bx,y:by,width:bw,height:bh,rx:4,fill:'#101827',stroke:a.color,'stroke-width':1.1}));
+  group.append(E('text',{x:bx+bw/2,y:by+15,fill:a.color,'font-size':13,'font-weight':700,'text-anchor':'middle'},text));
+ }
+ legend(id,series.filter(s=>s.label&&s.legend!==false).map(s=>{
+  const a=selected.find(a=>a.label===s.label&&a.color===s.color);
+  return [s.label+(a?' · '+fmt(a.v,2):''),s.color];
+ }));
+}
+function bars(id,labels,groups,{max=null,ylabel='',stack=false,places=1,legendEntries=null,yticks=null}={}){
+ const svg=$(id),n=labels.length,all=groups.flatMap(g=>g.values.filter(Number.isFinite));const maxv=stack?Math.max(...labels.map((_,i)=>groups.reduce((a,g)=>a+(g.values[i]||0),0))):Math.max(...all,0);
+ const ymax=max||niceMax(Math.max(1,maxv*1.18));const {X,Y:yy,rect}=axes(svg,[-.5,n-.5],[0,ymax],'',ylabel,{xticks:seq(0,n-1),xlabels:labels,yticks:yticks||seq(0,5).map(i=>ymax*i/5)});
+ const pitch=(rect[2]-rect[0])/n,width=pitch*(stack?.60:.70);
+ labels.forEach((_,i)=>{
+  let sum=0;const small=[];
+  groups.forEach((g,j)=>{
+   let v=g.values[i];if(!Number.isFinite(v))return;
+   let bw=stack?width:width/groups.length*.86,center=stack?X(i):X(i)-width/2+(j+.5)*width/groups.length;
+   const before=stack?sum:0,after=before+v,color=g.colors?g.colors[i]:g.color,stroke=g.outlines?.[i]||'none',top=yy(after),height=Math.max(0,yy(before)-top),text=fmt(v,places);
+   const bar=E('rect',{x:center-bw/2,y:top,width:bw,height,fill:color,rx:3,opacity:.94,stroke,'stroke-width':stroke==='none'?0:2.4});
+   bar.append(E('title',{},labels[i]+' — '+g.label+': '+text));svg.append(bar);
+   if(!stack){
+    svg.append(E('text',{x:center,y:Math.max(rect[1]+12,top-6),fill:color,'text-anchor':'middle','font-size':13,'font-weight':700},text));
+   }else if(v>EPS){
+    if(height>=17)svg.append(E('text',{class:'stack-value',x:center,y:yy(before+v/2)+4,fill:'#0b101b','text-anchor':'middle','font-size':12,'font-weight':700},text));
+    else small.push({y:yy(before+v/2),text,color});
+   }
+   sum+=v;
+  });
+  if(stack&&sum>0)svg.append(E('text',{x:X(i),y:Math.max(rect[1]+12,yy(sum)-7),fill:'#e2e8f0','text-anchor':'middle','font-size':12,'font-weight':700},fmt(sum,places)));
+  // Tiny stack segments retain their numeric labels. Place the labels in an empty gutter
+  // with individual leaders and separated baselines rather than painting over adjoining slices.
+  if(small.length){
+   const edge=X(i)+width/2,tx=edge+7,available=Math.min(rect[2]-tx-2,pitch-width-10),top=rect[1]+13,bottom=rect[3]-5,gap=14;
+   small.sort((a,b)=>a.y-b.y);
+   const targets=small.map(z=>Math.max(top,Math.min(bottom,z.y+4)));
+   for(let j=1;j<targets.length;j++)targets[j]=Math.max(targets[j],targets[j-1]+gap);
+   if(targets.at(-1)>bottom){targets[targets.length-1]=bottom;for(let j=targets.length-2;j>=0;j--)targets[j]=Math.min(targets[j],targets[j+1]-gap);}
+   small.forEach((z,j)=>{
+    const ty=targets[j],font=Math.min(11,Math.max(8,Math.floor(available/(Math.max(1,z.text.length)*.60))));
+    svg.append(E('path',{d:'M'+edge+' '+z.y+' L'+(edge+3)+' '+z.y+' L'+(tx-2)+' '+(ty-4),fill:'none',stroke:z.color,'stroke-width':1.1,opacity:.9}));
+    svg.append(E('text',{class:'stack-callout',x:tx,y:ty,fill:z.color,'text-anchor':'start','font-size':font,'font-weight':700,stroke:'#0b101b','stroke-width':2.2,'paint-order':'stroke'},z.text));
+   });
+  }
+ });
+ legend(id,legendEntries||groups.map(g=>[g.label,g.color]));
+}
+const S=(label,color,points,extras={})=>({label,color,points,...extras});
+
+// One shared monthly accounting + physical-capacity model. Monetary values are KZT thousands.
+const RES=[
+ {k:'reg',r:'Регистратор',e:'Registrar',shortR:'Рег.',shortE:'Reg.',c:B},
+ {k:'nurse',r:'Медсестра',e:'Nurse',shortR:'Медсестра',shortE:'Nurse',c:T},
+ {k:'doc',r:'Врач',e:'Physician',shortR:'Врач',shortE:'Physician',c:V},
+ {k:'device',r:'Аппарат',e:'Device',shortR:'Аппарат',shortE:'Device',c:O}
+];
+const EPS=1e-8, sum=xs=>xs.reduce((a,b)=>a+b,0);
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const isFiniteN=x=>typeof x==='number'&&Number.isFinite(x);
+const BASE=Object.fromEntries(Object.entries(SPEC).map(([k,a])=>[k,a.d]));
+BASE.strategy='base';
+const PRESETS={
+ base:{},growth:{demand:170,blockSlots:40,blockFee:420,strategy:'auto'},
+ complex:{demand:150,complex:35,mult:1.8,docMin:4200,strategy:'auto'},
+ payment:{demand:140,paid:78,fill:85,strategy:'auto'},
+ cost:{demand:140,matS:12,matC:18,otherFixed:250,blockFee:500,strategy:'auto'}
+};
+function bounded(k,v,stepRound=true){
+ const a=SPEC[k]; if(v===''||v===null||!Number.isFinite(Number(v)))return a.d;
+ let x=clamp(Number(v),a.min,a.max);
+ if(stepRound)x=clamp(a.min+Math.round((x-a.min)/a.step)*a.step,a.min,a.max);
+ return Number(x.toFixed(8));
+}
+function sanitize(input){let out={};for(const [k,a] of Object.entries(SPEC))out[k]=bounded(k,input?.[k]??a.d);out.strategy=['base','open','auto'].includes(input?.strategy)?input.strategy:'base';return out;}
+const floor=(x)=>Math.max(0,Math.floor(x+EPS));
+function calc(s){
+ const mix=s.complex/100,fill=s.fill/100,paid=s.paid/100;
+ const v=(1-mix)*s.matS+mix*s.matC,tariff=(1-mix)*s.tariffS+mix*s.tariffC,p=tariff*paid,margin=p-v;
+ const res=RES.map(r=>{let pool=s[r.k+'Cost'],mins=s[r.k+'Min'],simple=s[r.k+'Time'],cx=simple*s.mult,t=(1-mix)*simple+mix*cx,rate=pool/mins;
+  return {...r,pool,mins,simple,cx,t,rate,cap:floor(mins/t)};
+ });
+ const pools=sum(res.map(r=>r.pool)),fbase=pools+s.otherFixed,phys=Math.min(...res.map(r=>r.cap));
+ const cbase=Math.min(s.baseSlots,phys),copen=Math.min(s.baseSlots+s.blockSlots,phys);
+ const standardUnit=sum(res.map(r=>r.simple*r.rate))+s.matS,complexUnit=sum(res.map(r=>r.cx*r.rate))+s.matC,unit=(1-mix)*standardUnit+mix*complexUnit;
+ function run(open){
+  const schedule=s.baseSlots+(open?s.blockSlots:0),cap=Math.min(schedule,phys),q=floor(Math.min(s.demand,cap)*fill);
+  const fc=fbase+(open?s.blockFee:0),vc=v*q,tc=fc+vc,tr=p*q,profit=tr-tc;
+  const rr=res.map(r=>{const time=q*r.t,used=time*r.rate,idle=Math.max(0,r.pool-used);return {...r,time,used,idle,util:100*time/r.mins};});
+  const used=sum(rr.map(r=>r.used)),idle=sum(rr.map(r=>r.idle)),adj=q*(1+mix*(s.weight-1)),laborHours=sum(res.filter(r=>r.k!=='device').map(r=>r.mins))/60;
+  return {open,schedule,cap,q,fc,vc,tc,tr,profit,ac:q?tc/q:null,tdUnit:unit,used,idle,resources:rr,recon:tc-(q*unit+idle+s.otherFixed+(open?s.blockFee:0)),adj,laborHours,prod:adj/laborHours};
+ }
+ const base=run(false),expanded=run(true),delta=expanded.profit-base.profit,dq=expanded.q-base.q;
+ const chosen=s.strategy==='open'?expanded:s.strategy==='base'?base:delta>EPS?expanded:base;
+ const exante=n=>fbase+v*n+(n>cbase?s.blockFee:0);
+ let be=[],inRange=null;
+ for(let n=0;n<=copen;n++){
+  const yes=p*n-exante(n)>=-EPS;
+  if(yes&&inRange===null)inRange=n;
+  if(inRange!==null&&(!yes||n===copen)){be.push([inRange,yes?n:n-1]);inRange=null;}
+ }
+ const threshold=margin>EPS?Math.ceil(Math.max(0,s.blockFee/margin-EPS)):null;
+ const tariffBE=chosen.q>0&&paid>0?chosen.tc/(chosen.q*paid):null;
+ return {s,mix,fill,paid,v,tariff,p,margin,res,pools,fbase,phys,cbase,copen,standardUnit,complexUnit,unit,base,expanded,chosen,delta,dq,exante,be,threshold,tariffBE};
+}
+function bottlenecks(m,run=m.chosen){
+ let labels=[];if(run.schedule===run.cap)labels.push(tr('Слоты','Slots'));
+ m.res.filter(r=>r.cap===run.cap).forEach(r=>labels.push(tr(r.shortR,r.shortE)));
+ return labels.join(' + ')||'—';
+}
+function effectiveConstraints(m,run=m.chosen){
+ const labels=[],potential=Math.min(m.s.demand,run.cap);
+ if(m.s.demand<=run.cap)labels.push(tr('Спрос','Demand'));
+ if(run.cap<=m.s.demand)labels.push(bottlenecks(m,run));
+ if(potential>0&&run.q<potential)labels.push(tr('Реализация','Realization'));
+ return labels.join(' · ')||'—';
+}
+function copy(o){return JSON.parse(JSON.stringify(o));}
+const STORE='almau-health-cost-productivity-v1';
+let state={...BASE},saved={A:null,B:null},sens=10,scenarioMsg=null;
+try{const v=JSON.parse(localStorage.getItem(STORE)||'null');if(v&&v.state){state=sanitize(v.state);saved={A:v.saved?.A?sanitize(v.saved.A):null,B:v.saved?.B?sanitize(v.saved.B):null};lang=v.lang==='en'?'en':'ru';}}catch(_){}
+function persist(){try{localStorage.setItem(STORE,JSON.stringify({state,saved,lang}));}catch(_){}}
+const disp=(x,d=1)=>x===null||x===undefined?'—':fmt(x,d);
+const sf=(x,d=1)=>x===null||x===undefined?'—':sign(x,d);
+const kzt=()=>tr('тыс. ₸','KZT k');
+const count=()=>tr('эпизоды','episodes');
+const rs=r=>tr(r.shortR,r.shortE);
+const money=(x,d=1)=>disp(x,d)+' '+kzt();
+function show(id,n,d=1,c){put(id,disp(n,d),c);}
+function changeKpi(id,v,d=1){put(id,sf(v,d),col(v));}
+function strategyName(open){return open?tr('Расширенный блок','Expanded schedule'):tr('Базовый блок','Base schedule');}
+function idxTicks(a,b){if(b<=a)return [a,b+1];const width=b-a,step=Math.max(1,Math.ceil(niceMax(width/6)));let xs=[a];for(let n=Math.ceil((a+1)/step)*step;n<b;n+=step)if(n-a>=step*.35&&b-n>=step*.35)xs.push(n);xs.push(b);return [...new Set(xs)];}
+function curveXs(n){return seq(0,n);}
+function disjoint(a,b,split,fun){const arr=[];for(let i=a;i<=b;i++){if(i===split&&i>a)arr.push(null);arr.push([i,fun(i)]);}return arr;}
+function domain(a,b){return b>a?[a,b]:[Math.max(0,a-1),Math.max(1,b)];}
+function rows(id,arr){
+ const body=$(id);body.replaceChildren();
+ for(const row of arr){const trE=document.createElement('tr');row.forEach(x=>{const td=document.createElement('td');if(Array.isArray(x)){td.textContent=x[0];td.style.color=x[1];}else td.textContent=String(x??'—');trE.append(td);});body.append(trE);}
+}
+function moneyRange(vals){
+ const lo=Math.min(0,...vals.filter(Number.isFinite)),hi=Math.max(0,...vals.filter(Number.isFinite));
+ if(lo===hi)return [0,1];
+ // Reserve headroom as a fraction of the full mixed-sign span, not of the smaller
+ // negative/positive extremum alone. This gives a real pixel margin for labels.
+ let low=lo<0?-niceMax(-lo):0,high=hi>0?niceMax(hi):0;
+ if(hi>0)high=niceMax(hi+(hi-low)*.12);
+ if(lo<0)low=-niceMax(-lo+(high-lo)*.14);
+ return [low,high];
+}
+function yTicks([lo,hi]){
+ const span=hi-lo,raw=span/5,p=10**Math.floor(Math.log10(raw)),step=[1,2,2.5,3,4,5,10].map(n=>n*p).reduce((a,b)=>Math.abs(a-raw)<=Math.abs(b-raw)?a:b);
+ const ticks=seq(Math.ceil((lo-EPS)/step),Math.floor((hi+EPS)/step)).map(i=>Number((i*step).toPrecision(12)));
+ return [...new Set([lo,...ticks,hi])].sort((a,b)=>a-b).filter((v,i,a)=>i===0||((v-a[i-1])/span*231>=16));
+}
+function financialLabel(svg,x,y1,y2,v,rect,color){
+ const t=rect[1],b=rect[3],font=14,top=y1-8,below=y2+17;
+ let yText=v>=0?top:below,inside=false;
+ if(yText<t+13||yText>b-5){
+  const alternate=v>=0?below:top;
+  if(alternate>=t+13&&alternate<=b-5)yText=alternate;
+  else if(y2-y1>=font+8){yText=(y1+y2)/2+5;inside=true;}
+  else yText=Math.max(t+13,Math.min(b-5,yText));
+ }
+ svg.append(E('text',{class:'financial-value',x,y:yText,fill:inside?'#0b101b':color,'text-anchor':'middle','font-size':font,'font-weight':700,stroke:inside?'none':'#0b101b','stroke-width':inside?0:3,'paint-order':'stroke'},v===null?'—':sf(v,1)));
+}
+function waterfall(m){
+ const r=m.chosen,labels=[tr('Выручка','Revenue'),'FC','VC',tr('Результат','Result')],items=[
+  {from:0,to:r.tr,v:r.tr,c:G},{from:r.tr,to:r.tr-r.fc,v:-r.fc,c:V},{from:r.tr-r.fc,to:r.profit,v:-r.vc,c:Y},{from:0,to:r.profit,v:r.profit,c:col(r.profit)}];
+ const svg=$('chWater'),yr=moneyRange(items.flatMap(x=>[x.from,x.to]));
+ const {X,Y:yy,rect}=axes(svg,[-.5,3.5],yr,'',kzt(),{xticks:[0,1,2,3],xlabels:labels,yticks:yTicks(yr)});
+ const width=95;
+ items.forEach((z,i)=>{
+  const top=Math.max(z.from,z.to),bot=Math.min(z.from,z.to),y1=yy(top),y2=yy(bot),c=z.c;
+  const rectEl=E('rect',{class:'financial-bar',x:X(i)-width/2,y:y1,width,height:Math.max(1,y2-y1),rx:3,fill:c,opacity:.90});
+  rectEl.append(E('title',{},labels[i]+': '+sf(z.v,1)));svg.append(rectEl);
+  financialLabel(svg,X(i),y1,y2,z.v,rect,c);
+  if(i<2)svg.append(E('line',{x1:X(i)+width/2,y1:yy(z.to),x2:X(i+1)-width/2,y2:yy(z.to),stroke:M,'stroke-dasharray':'4 4'}));
+ });
+ legend('chWater',[[tr('Выручка','Revenue'),G],[tr('Постоянные','Fixed'),V],[tr('Переменные','Variable'),Y],[tr('Финансовый результат','Financial result'),col(r.profit)]]);
+}
+function signedBars(id,labels,values,colors){
+ const svg=$(id),yr=moneyRange(values.filter(Number.isFinite));
+ const {X,Y:yy,rect}=axes(svg,[-.5,labels.length-.5],yr,'',kzt(),{xticks:seq(0,labels.length-1),xlabels:labels,yticks:yTicks(yr)});
+ const w=(rect[2]-rect[0])/labels.length*.60;
+ labels.forEach((s,i)=>{
+  const v=values[i];if(v===null){financialLabel(svg,X(i),yy(0),yy(0),null,rect,M);return;}
+  const c=colors[i],a=yy(Math.max(0,v)),b=yy(Math.min(0,v));const el=E('rect',{class:'financial-bar',x:X(i)-w/2,y:a,width:w,height:Math.max(1,b-a),fill:c,rx:4});el.append(E('title',{},s+': '+sf(v,1)));svg.append(el);
+  financialLabel(svg,X(i),a,b,v,rect,c);
+ });
+ legend(id,[[tr('Положительный результат','Positive result'),G],[tr('Дефицит','Deficit'),R],...(values.some(v=>v!==null&&Math.abs(v)<EPS)?[[tr('Нулевой результат','Zero result'),M]]:[])]);
+}
+function drawOverview(m){
+ const r=m.chosen;
+ show('ovQ',r.q,0);show('ovRevenue',r.tr,1);show('ovCost',r.tc,1);changeKpi('ovResult',r.profit);show('ovAC',r.ac,2);show('ovCap',r.cap,0);
+ waterfall(m);
+ let labels=[tr('Спрос','Demand'),tr('Слоты','Slots'),tr('Мощность','Capacity'),tr('Выпуск','Output')];
+ bars('chVolume',labels,[{label:tr('Эпизоды','Episodes'),color:B,colors:[M,V,O,B],values:[m.s.demand,r.schedule,r.cap,r.q]}],{ylabel:count(),places:0,legendEntries:labels.map((x,i)=>[x,[M,V,O,B][i]])});
+ put('ovNote',tr('Выбран: '+strategyName(r.open)+'. Ограничение мощности: '+bottlenecks(m)+'. Ограничения выпуска: '+effectiveConstraints(m)+'. Спрос сверх завершённого объёма: '+fmt(m.s.demand-r.q,0)+' эп. (не оценка очереди). Средний ожидаемый доход на выполненный эпизод = '+money(m.p,2)+'.','Selected: '+strategyName(r.open)+'. Capacity constraint: '+bottlenecks(m)+'. Output constraints: '+effectiveConstraints(m)+'. Demand beyond completed output: '+fmt(m.s.demand-r.q,0)+' episodes (not a backlog estimate). Expected revenue per completed episode = '+money(m.p,2)+'.')+(m.s.strategy==='auto'?tr(' Автовыбор сравнивает только два расписания и не оптимизирует объём Q.',' Auto compares only two schedules; it does not optimize Q independently.')+(m.margin<0?tr(' При отрицательной марже выпуск по-прежнему задан спросом, мощностью и реализацией.',' With negative contribution, output still follows demand, capacity and realization.'):''):''));
+}
+function drawCosts(m){
+ const r=m.chosen,s=m.s,least=$('curveBasis').value!=='committed',detail=$('curveZoom').value!=='full';
+ const cap=least?m.copen:r.cap,jump=least&&m.copen>m.cbase&&s.blockFee>EPS?m.cbase+1:null;
+ const fixed=n=>least?m.fbase+(n>m.cbase?s.blockFee:0):r.fc,tc=n=>fixed(n)+m.v*n;
+ const mismatch=Math.abs(tc(r.q)-r.tc)>EPS;
+ show('ctFC',r.fc);show('ctVC',r.vc);show('ctTC',r.tc);show('ctAC',r.ac,2);
+ show('ctMC',r.q>0?tc(r.q)-tc(r.q-1):null,2);changeKpi('ctCM',m.margin,2);
+ const rules=jump!==null?[{x:jump,color:R,label:'Q = '+jump}]:[];
+ const totalCurve=[S('FC',V,disjoint(0,cap,jump,fixed)),S('VC',Y,curveXs(cap).map(n=>[n,m.v*n])),S('TC',R,disjoint(0,cap,jump,tc)),S('TR',G,curveXs(cap).map(n=>[n,m.p*n]))];
+ if(mismatch)totalCurve.push(S(tr('TC выбранного договора','Committed TC'),P,[[r.q,r.tc]],{scatter:true,radius:6}));
+ let dots=[];
+ if(jump!==null)for(const n of [jump-1,jump]){dots.push({x:n,y:fixed(n),color:V},{x:n,y:tc(n),color:R});}
+ plot('chCost',totalCurve,{x:domain(0,cap),xticks:idxTicks(0,cap),xlabel:tr('Завершённые эпизоды Q','Completed episodes Q'),ylabel:kzt(),marker:r.q,rules,extraDots:dots});
+ if(cap===0){
+  for(const id of ['chAC','chMC']){const svg=$(id);axes(svg,[0,1],[0,1],'Q',kzt(),{xticks:[0,1]});svg.append(E('text',{x:408,y:148,fill:M,'font-size':17,'text-anchor':'middle'},tr('Нет достижимого положительного выпуска','No feasible positive output')));legend(id,[]);}
+ }else{
+  let start=detail?Math.max(1,Math.floor(cap*.50)):1;if(r.q>0)start=Math.min(start,r.q);
+  if(jump!==null)start=Math.min(start,Math.max(1,jump-1));const xx=domain(start,cap),ticks=idxTicks(xx[0],xx[1]);
+  const scope={x:xx,xticks:ticks,xlabel:tr('Номер эпизода Q','Episode number Q'),ylabel:tr('тыс. ₸/эп.','KZT k/episode'),marker:r.q>0?r.q:null,rules};
+  const acPts=disjoint(start,cap,jump,n=>tc(n)/n),acSeries=[S('AC',B,acPts,{dot:acPts.filter(Boolean).length===1})];
+  if(mismatch&&r.q>0)acSeries.push(S(tr('AC выбранного договора','Committed AC'),P,[[r.q,r.ac]],{scatter:true,radius:6}));
+  const extra=jump!==null?[jump-1,jump].filter(n=>n>=1).map(n=>({x:n,y:tc(n)/n,color:B})):[];
+  plot('chAC',acSeries,{...scope,extraDots:extra});
+  let mcPts=[];for(let n=start;n<=cap;n++){if(n===jump){if(mcPts.length)mcPts.push(null);continue;}mcPts.push([n,tc(n)-tc(n-1)]);}
+  const mcSeries=[S('MC',Y,mcPts,{dot:mcPts.filter(Boolean).length===1})];
+  if(jump!==null)mcSeries.push(S('MC',Y,[[jump,tc(jump)-tc(jump-1)]],{stem:true,dot:true,radius:5,legend:false,pointLabels:r.q!==jump?'above':null}));
+  plot('chMC',mcSeries,{...scope});
+ }
+ let msg=least?tr('Кривые до заказа: минимальные затраты при каждом достижимом Q.','Pre-booking curves: lowest cost at each feasible Q.'):tr('Кривые выбранного договора: плата за заказанный блок входит в FC при любом Q.','Selected commitment curves: booked fee is included in FC at any Q.');
+ if(jump!==null)msg+=' '+tr('Скачок ровно на Q='+jump+': MC = '+money(m.v+s.blockFee,2)+'.','Jump exactly at Q='+jump+': MC = '+money(m.v+s.blockFee,2)+'.');
+ if(mismatch)msg+=' '+tr('Розовая точка — фактическая стоимость уже заказанного блока при недозагрузке; KPI FC, TC, AC отражают именно её.','Pink point is the actual cost of an underfilled booked block; FC, TC and AC KPIs reflect that commitment.');
+ if(r.q===0)msg+=' '+tr('При Q=0 AC и MC в выбранной точке не определены.','At Q=0 AC and MC at the selected point are undefined.');
+ put('ctNote',msg+' '+tr('Обе кривые AC/MC используют одинаковую ось Q и самостоятельные шкалы Y.','AC/MC use a common Q axis and separate Y scales.'));
+}
+function drawTD(m){
+ const r=m.chosen;
+ show('tdUnit',m.unit,2);show('tdIdle',r.idle,2);show('tdFull',r.ac,2);show('tdUse',r.used,2);show('tdMat',r.vc,2);
+ show('tdRecon',Math.abs(r.recon)<EPS?0:r.recon*1000,4,Math.abs(r.recon)<EPS?G:R);
+ const lbl=r.resources.map(rs);
+ bars('chPools',lbl,[{label:tr('Использовано','Used'),color:T,values:r.resources.map(x=>x.used)},{label:tr('Незанято','Unused'),color:V,values:r.resources.map(x=>x.idle)}],{stack:true,ylabel:kzt(),places:1});
+ rows('resourceRows',r.resources.map(x=>[[tr(x.r,x.e),x.c],fmt(x.pool,1),fmt(x.mins,0),fmt(x.rate*1000,2),fmt(x.t,2),[fmt(x.util,1)+'%',x.util>=99.99?Y:G],fmt(x.used,2),fmt(x.idle,2)]));
+ let unitgroups=m.res.map(x=>({label:tr(x.r,x.e),color:x.c,values:[x.simple*x.rate,x.cx*x.rate]}));unitgroups.push({label:tr('Материалы','Supplies'),color:Y,values:[m.s.matS,m.s.matC]});
+ bars('chUnit',[tr('Простой','Standard'),tr('Сложный','Complex')],unitgroups,{stack:true,ylabel:tr('тыс. ₸/эп.','KZT k/episode'),places:2});
+ put('tdNote',tr('Сверка: использованная стоимость эпизодов '+money(r.q*m.unit,2)+' + незанятые пулы '+money(r.idle,2)+' + прочие фиксированные '+money(m.s.otherFixed,2)+' + доп. блок '+money(r.open?m.s.blockFee:0,2)+' = TC '+money(r.tc,2)+'. TDABC на эпизод — норматив выбранной смеси даже при Q=0.','Reconciliation: consumed episode cost '+money(r.q*m.unit,2)+' + unused pools '+money(r.idle,2)+' + other fixed '+money(m.s.otherFixed,2)+' + extra block '+money(r.open?m.s.blockFee:0,2)+' = TC '+money(r.tc,2)+'. TDABC per episode is the selected-mix standard even at Q=0.'));
+}
+function prodFn(m,h){
+ const doc=m.res.find(r=>r.k==='doc'),others=Math.min(...m.res.filter(r=>r.k!=='doc').map(r=>r.cap));
+ return floor(Math.min(m.s.demand,m.chosen.schedule,others,floor(h*60/doc.t))*m.fill);
+}
+function drawProductivity(m){
+ const r=m.chosen,hr=m.s.docMin/60,qAt=prodFn(m,hr),ap=hr>0?qAt/hr:null,mp=(prodFn(m,hr+5)-qAt)/5;
+ show('prQ',r.q,0);show('prAP',ap,2);show('prMP',mp,2);show('prWeighted',r.adj,2);show('prLabor',r.prod,3);put('prLimit',effectiveConstraints(m),R);$('prLimit').title=tr('Ограничение мощности: ','Capacity constraint: ')+bottlenecks(m);
+ const otherCap=Math.min(...m.res.filter(z=>z.k!=='doc').map(z=>z.cap));
+ const target=Math.ceil(Math.min(m.s.demand,r.schedule,otherCap)*m.res.find(z=>z.k==='doc').t/600)*10;
+ const hi=Math.max(60,Math.ceil((hr+5)/10)*10,Math.min(SPEC.docMin.max/60,target));
+ const hours=[...new Set([...seq(0,hi,5),hr,hi])].sort((a,b)=>a-b);
+ plot('chTP',[S('TP',B,hours.map(h=>[h,prodFn(m,h)]))],{x:[0,hi],xticks:idxTicks(0,hi),xlabel:tr('Практические часы врача','Practical physician hours'),ylabel:count(),marker:hr,markerColor:V});
+ plot('chProd',[S('AP',G,hours.filter(h=>h>0).map(h=>[h,prodFn(m,h)/h])),S('MP₅',Y,hours.map(h=>[h,(prodFn(m,h+5)-prodFn(m,h))/5]))],{x:[0,hi],xticks:idxTicks(0,hi),xlabel:tr('Практические часы врача','Practical physician hours'),ylabel:tr('эп./час','episodes/hour'),marker:hr,markerColor:V});
+ let labs=r.resources.map(rs);labs.push(tr('Слоты','Slots'));
+ bars('chUse',labs,[{label:tr('Занято','Used'),color:T,colors:[...r.resources.map(x=>x.c),B],values:[...r.resources.map(x=>x.util),r.schedule>0?100*r.q/r.schedule:null]}],{max:110,ylabel:'%',places:1,yticks:[0,25,50,75,100],legendEntries:labs.map((x,i)=>[x,[...r.resources.map(x=>x.c),B][i]])});
+ bars('chMix',[tr('Простой','Standard'),tr('Сложный','Complex')],[{label:tr('Обычные эпизоды','Raw episodes'),color:M,values:[r.q*(1-m.mix),r.q*m.mix]},{label:tr('Взвешенные единицы','Weighted units'),color:T,values:[r.q*(1-m.mix),r.q*m.mix*m.s.weight]}],{ylabel:tr('эпизоды / усл. ед.','episodes / weighted units'),places:1});
+ put('prNote',tr('Текущий фонд врача '+fmt(hr,0)+' ч; TP='+fmt(r.q,0)+', AP='+fmt(ap,2)+', MP следующих 5 ч='+fmt(mp,2)+'. MP₅ = конечная разность за следующие пять часов / 5, не производная. Ограничения выпуска: '+effectiveConstraints(m)+'. Физическое ограничение: '+bottlenecks(m)+'. Приращение времени без прироста выпуска может объясняться спросом, слотами, другими ресурсами или реализацией; это не вывод о качестве труда врача. Фонд труда всех трёх групп '+fmt(r.laborHours,1)+' ч.','Physician capacity '+fmt(hr,0)+' h; TP='+fmt(r.q,0)+', AP='+fmt(ap,2)+', MP next 5 h='+fmt(mp,2)+'. MP₅ is a five-hour finite difference divided by 5, not a derivative. Output constraints: '+effectiveConstraints(m)+'. Physical constraint: '+bottlenecks(m)+'. Extra time without additional output can reflect demand, slots, other inputs or realization, not physician quality. Combined practical labour capacity '+fmt(r.laborHours,1)+' h.'));
+}
+function beText(m){return m.be.length?m.be.map(([a,b])=>a===b?String(a):a+'–'+b).join('; '):tr('Недостижима','Unreachable');}
+function drawExpansion(m){
+ let {s,base:b,expanded:o,dq,delta,threshold}=m,r=m.chosen;
+ show('exQ',dq,0);changeKpi('exDelta',delta);put('exNeed',threshold===null?tr('Нет маржи','No margin'):fmt(threshold,0),threshold!==null&&threshold<=dq?G:Y);
+ put('exFull',m.be.length?fmt(m.be[0][0],0):tr('Нет','None'),m.be.length?G:R);
+ show('exTariff',m.tariffBE,2);put('exChoice',delta>EPS?tr('Расширить','Expand'):delta< -EPS?tr('Базовый','Base'):tr('Равны','Equal'),col(delta));
+ const maxd=m.copen-m.cbase,x=domain(0,maxd),dx=seq(0,maxd);
+ plot('chShift',[S(tr('Δ выручка','Δ revenue'),G,dx.map(n=>[n,m.p*n]),{dot:dx.length===1}),S(tr('Δ затраты','Δ cost'),R,dx.map(n=>[n,s.blockFee+m.v*n]),{dot:dx.length===1})],{x,xticks:idxTicks(x[0],x[1]),xlabel:tr('Дополнительные завершённые эпизоды','Additional completed episodes'),ylabel:kzt(),marker:dq,rules:threshold!==null&&threshold<=maxd?[{x:threshold,color:Y,label:'BE = '+threshold}]:[]});
+ const jump=m.copen>m.cbase&&s.blockFee>EPS?m.cbase+1:null,px=domain(0,m.copen),ps=[S(tr('До заказа','Before booking'),B,disjoint(0,m.copen,jump,n=>m.p*n-m.exante(n)),{dot:m.copen===0})];
+ if(Math.abs(r.profit-(m.p*r.q-m.exante(r.q)))>EPS)ps.push(S(tr('Выбранный договор','Selected commitment'),P,[[r.q,r.profit]],{scatter:true,radius:6}));
+ plot('chProfit',ps,{x:px,xticks:idxTicks(px[0],px[1]),xlabel:tr('Завершённые эпизоды Q','Completed episodes Q'),ylabel:kzt(),marker:r.q,rules:jump!==null?[{x:jump,color:R,label:'Q = '+jump}]:[],extraDots:jump!==null?[{x:jump-1,y:m.p*(jump-1)-m.exante(jump-1),color:B},{x:jump,y:m.p*jump-m.exante(jump),color:B}]:[]});
+ const metrics=[
+ [tr('Мощность, эп.','Capacity, episodes'),b.cap,o.cap,0],[tr('Выпуск, эп.','Output, episodes'),b.q,o.q,0],
+ [tr('Выручка, тыс. ₸','Revenue, KZT k'),b.tr,o.tr,1],[tr('Постоянные, тыс. ₸','Fixed, KZT k'),b.fc,o.fc,1],
+ [tr('Переменные, тыс. ₸','Variable, KZT k'),b.vc,o.vc,1],[tr('Всего затрат, тыс. ₸','Total cost, KZT k'),b.tc,o.tc,1],
+ [tr('Результат, тыс. ₸','Result, KZT k'),b.profit,o.profit,1],[tr('AC, тыс. ₸/эп.','AC, KZT k/episode'),b.ac,o.ac,2]
+ ];
+ rows('strategyRows',metrics.map(([n,a,z,d])=>[n,disp(a,d),disp(z,d),[a===null||z===null?'—':sf(z-a,d),n===tr('Результат, тыс. ₸','Result, KZT k')?col(z-a):M]]));
+ let msg=tr('Прирост выпуска '+fmt(dq,0)+' при максимальном физическом приросте мощности '+fmt(maxd,0)+'. Маржа на завершённый эпизод '+money(m.margin,2)+'. Прирост результата '+money(delta,2)+'. ','Output uplift '+fmt(dq,0)+' versus maximum physical capacity uplift '+fmt(maxd,0)+'. Contribution per completed episode '+money(m.margin,2)+'. Incremental result '+money(delta,2)+'. ');
+ msg+=threshold===null?tr('При неположительной марже нет положительного эффекта от увеличения объёма; бесплатный блок без прироста может дать равенство. ','With non-positive margin there is no positive gain from volume growth; a free block with no uplift may tie. '):tr('Порог '+fmt(threshold,0)+' эп.; '+(threshold<=dq?'достижим при текущих параметрах. ':'не достигнут при текущих параметрах. '),'Threshold '+fmt(threshold,0)+' episodes; '+(threshold<=dq?'attained with current inputs. ':'not attained with current inputs. '));
+ msg+=tr('Интервалы полного BE до заказа (по физической мощности, без ограничения спроса/реализации): '+beText(m)+'.','Whole-centre break-even intervals before booking (physical capacity only, no demand/realization restriction): '+beText(m)+'.');
+ put('exNote',msg+' '+tr('Авто сравнивает только базовое и расширенное расписание при заданной реализации; это не поиск оптимального Q, в том числе если маржа отрицательна.','Auto compares only base and expanded schedules at the given realization; it does not optimize Q, including when contribution is negative.'));
+}
+function sensitivity(s,pct){
+ const f=pct/100, defs=[
+  {r:'Тарифы',e:'Tariffs',keys:['tariffS','tariffC']},
+  {r:'Спрос',e:'Demand',keys:['demand']},
+  {r:'Доля оплаты',e:'Reimbursement',keys:['paid']},
+  {r:'Реализация',e:'Realization',keys:['fill']},
+  {r:'Материалы',e:'Supplies',keys:['matS','matC']},
+  {r:'Пулы ресурсов',e:'Resource pools',keys:RES.map(r=>r.k+'Cost')},
+  {r:'Цена блока',e:'Block fee',keys:['blockFee']},
+  {r:'Фонд времени врача',e:'Physician capacity (min)',keys:['docMin']},
+  {r:'Сложность ± п.п.',e:'Complexity ± p.p.',keys:['complex'],pp:true}
+ ];
+ const base=calc(s).chosen.profit;
+ return defs.map(d=>{
+  const shock=signum=>{let t={...s};for(const k of d.keys){let v=d.pp?t[k]+signum*pct:t[k]*(1+signum*f);
+    if(['demand','docMin','paid','fill','complex'].includes(k))v=Math.round(v);
+    t[k]=bounded(k,v,false);}
+   return calc(t).chosen.profit-base;};
+  return {...d,lo:shock(-1),hi:shock(1)};
+ }).sort((a,b)=>Math.max(Math.abs(b.lo),Math.abs(b.hi))-Math.max(Math.abs(a.lo),Math.abs(a.hi)));
+}
+function tornado(items){
+ const svg=$('chTornado');svg.setAttribute('viewBox','0 0 760 412');svg.replaceChildren();
+ const w=760,h=412,l=177,r=36,t=27,b=37;
+ const max=niceMax(Math.max(1,...items.flatMap(x=>[Math.abs(x.lo),Math.abs(x.hi)]))*1.28);
+ const X=v=>l+(v+max)/(2*max)*(w-l-r),center=X(0),rowH=(h-t-b)/items.length;
+ svg.append(E('rect',{x:l,y:t,width:w-l-r,height:h-t-b,fill:'#0b101b',stroke:'#334155',rx:4}));
+ for(let i=-2;i<=2;i++){const v=i*max/2;svg.append(E('line',{x1:X(v),y1:t,x2:X(v),y2:h-b,stroke:i===0?'#cbd5e1':'#263347','stroke-width':i===0?1.6:1,'stroke-dasharray':i===0?'none':'4 5'}));svg.append(E('text',{x:X(v),y:h-b+20,fill:M,'font-size':12,'text-anchor':'middle'},sf(v,1)));}
+ items.forEach((it,i)=>{
+  const y=t+(i+.5)*rowH;
+  svg.append(E('text',{x:l-8,y:y+4,fill:'#dce6f5','font-size':13,'text-anchor':'end'},tr(it.r,it.e)));
+  for(const [v,off,c] of [[it.lo,-8,V],[it.hi,7,T]]){
+   const end=X(v),x=Math.min(center,end),wid=Math.max(1,Math.abs(end-center));
+   let bar=E('rect',{x,y:y+off-5,width:wid,height:11,fill:c,rx:2,opacity:.95});bar.append(E('title',{},tr(it.r,it.e)+': '+sf(v,2)));svg.append(bar);
+   const txt=sf(v,1),tx=clamp(end+(v>=0?5:-5),l+5,w-r-5);
+   svg.append(E('text',{x:tx,y:y+off+4,fill:c,'font-size':11,'font-weight':700,'text-anchor':v>=0?'start':'end',stroke:'#0b101b','stroke-width':2.5,'paint-order':'stroke'},txt));
+  }
+ });
+ legend('chTornado',[[tr('Нижнее значение входа','Lower input value'),V],[tr('Верхнее значение входа','Upper input value'),T]]);
+}
+function drawScenarios(m){
+ const current=m,a=saved.A?calc(saved.A):null,b=saved.B?calc(saved.B):null,calcList=[current,a,b];
+ const metrics=[
+ [tr('Стратегия','Strategy'),m=>strategyName(m.chosen.open),'text'],
+ [tr('Спрос, эп.','Demand, episodes'),m=>m.s.demand,0],
+ [tr('Мощность, эп.','Capacity, episodes'),m=>m.chosen.cap,0],
+ [tr('Выпуск, эп.','Output, episodes'),m=>m.chosen.q,0],
+ [tr('Выручка, тыс. ₸','Revenue, KZT k'),m=>m.chosen.tr,1],
+ [tr('Затраты, тыс. ₸','Cost, KZT k'),m=>m.chosen.tc,1],
+ [tr('Фин. результат, тыс. ₸','Financial result, KZT k'),m=>m.chosen.profit,1,true],
+ [tr('AC, тыс. ₸/эп.','AC, KZT k/episode'),m=>m.chosen.ac,2],
+ [tr('TDABC, тыс. ₸/эп.','TDABC, KZT k/episode'),m=>m.unit,2],
+ [tr('Незанятые пулы, тыс. ₸','Unused pools, KZT k'),m=>m.chosen.idle,2],
+ [tr('Case-mix выпуск','Case-mix output'),m=>m.chosen.adj,2],
+ [tr('Δ расширения, тыс. ₸','Expansion increment, KZT k'),m=>m.delta,1,true]
+ ];
+ rows('scenarioRows',metrics.map(([label,fn,d,isResult])=>[label,...calcList.map(z=>{if(!z)return '—';const v=fn(z);return d==='text'?v:isResult?[sf(v,d),col(v)]:disp(v,d);})]));
+ const vals=calcList.map(z=>z?z.chosen.profit:null);signedBars('chScenarios',[tr('Текущий','Current'),'A','B'],vals,vals.map(v=>v===null?M:col(v)));
+ const items=sensitivity(state,sens);tornado(items);put('sensOut',fmt(sens,0)+'%');
+ const top=items[0];put('sensNote',tr('Диапазон ±'+sens+'% от текущих значений (сложность ±'+sens+' процентных пунктов). Параметры ограничены допустимыми диапазонами, дискретные объёмы округлены; при автостратегии решение может переключиться. Максимальный сдвиг в данном диапазоне: '+tr(top.r,top.e)+', '+money(Math.max(Math.abs(top.lo),Math.abs(top.hi)),2)+'. Это учебный анализ чувствительности, не вероятностный прогноз.','Range ±'+sens+'% of current inputs (complexity ±'+sens+' percentage points). Inputs are bounded, discrete quantities rounded; auto strategy can switch. Largest shift in this range: '+tr(top.r,top.e)+', '+money(Math.max(Math.abs(top.lo),Math.abs(top.hi)),2)+'. Teaching sensitivity analysis, not a probabilistic forecast.'));
+ renderScenarioStatus();
+}
+const RENDERS={1:drawOverview,2:drawCosts,3:drawTD,4:drawProductivity,5:drawExpansion,6:drawScenarios};
+function renderScenarioStatus(){put('scenarioStatus',scenarioMsg?tr(...scenarioMsg):tr('A: '+(saved.A?'сохранён':'пусто')+' · B: '+(saved.B?'сохранён':'пусто'),'A: '+(saved.A?'saved':'empty')+' · B: '+(saved.B?'saved':'empty')));}
+function sync(){
+ document.querySelectorAll('[data-key]').forEach(e=>{e.value=state[e.dataset.key];});
+ document.querySelectorAll('[data-num]').forEach(e=>{if(document.activeElement!==e)e.value=state[e.dataset.num];});
+ document.querySelectorAll('[data-strategy]').forEach(e=>e.value=state.strategy);
+ const matching=Object.keys(PRESETS).find(k=>{const ref=sanitize({...BASE,...PRESETS[k]});return Object.keys(ref).every(p=>ref[p]===state[p]);});
+ document.querySelectorAll('[data-action^="preset:"]').forEach(e=>{const selected=e.dataset.action==='preset:'+matching;e.classList.toggle('active',selected);e.setAttribute('aria-pressed',String(selected));});
+ document.querySelectorAll('[data-resource]').forEach(e=>e.hidden=e.dataset.resource!==$('resourceSelect').value);
+}
+function render(){
+ const m=calc(state),r=m.chosen;
+ put('globalStatus',strategyName(r.open)+' · Q='+fmt(r.q,0)+' · '+tr('результат ','result ')+money(r.profit,1),col(r.profit));
+ if(RENDERS[active])RENDERS[active](m);
+}
+function update(save=true){sync();render();if(save)persist();}
+function makeNav(){
+ const nav=$('navGrid');nav.replaceChildren();
+ NAV.forEach(([r,e],i)=>{const b=document.createElement('button');b.type='button';b.className='tab-btn'+(active===i+1?' active':'');b.setAttribute('aria-current',active===i+1?'page':'false');const num=document.createElement('span');num.className='tab-num';num.textContent=String(i+1).padStart(2,'0');const label=document.createElement('span');label.textContent=tr(r,e);b.append(num,label);b.addEventListener('click',()=>go(i+1));nav.append(b);});
+}
+function go(n){
+ if(!Number.isInteger(n)||n<1||n>NAV.length)return;active=n;
+ document.querySelectorAll('.tab-pane').forEach((el,i)=>{el.classList.toggle('active',i===n-1);el.setAttribute('aria-hidden',i===n-1?'false':'true');});makeNav();update(false);window.scrollTo({top:0,behavior:'instant'});
+}
+function colorTerms(){
+ const colors={TP:B,AP:G,MP:Y,FC:V,VC:Y,TC:R,AC:B,MC:Y,TR:G,TDABC:T,TDABCunit:T,CCR:T};
+ document.querySelectorAll('.formula-box').forEach(el=>{
+  const tokens=el.textContent.split(/\b(TDABCunit|TDABC|CCR|TP|AP|MP|FC|VC|TC|AC|MC|TR)\b/g);
+  el.replaceChildren(...tokens.map(v=>{if(!colors[v])return document.createTextNode(v);const n=document.createElement('span');n.className='semantic-token';n.style.setProperty('--token-color',colors[v]);n.textContent=v;return n;}));
+ });
+}
+function setLang(l){
+ lang=l==='en'?'en':'ru';document.documentElement.lang=lang;
+ document.querySelectorAll('[data-ru][data-en]').forEach(e=>e.textContent=e.dataset[lang]);
+ document.querySelectorAll('[data-aria-ru]').forEach(e=>e.setAttribute('aria-label',lang==='ru'?e.dataset.ariaRu:e.dataset.ariaEn));
+ $('btnRu').classList.toggle('active',lang==='ru');$('btnEn').classList.toggle('active',lang==='en');
+ $('btnRu').setAttribute('aria-pressed',String(lang==='ru'));$('btnEn').setAttribute('aria-pressed',String(lang==='en'));
+ document.title=tr('Симулятор 1. Управление затратами и производительностью медицинской организации — AlmaU GSB','Simulator 1. Healthcare cost and productivity management — AlmaU GSB');
+ colorTerms();makeNav();update();
+}
+function preset(key){if(!(key in PRESETS))return;state=sanitize({...BASE,...PRESETS[key]});scenarioMsg=null;update();}
+function metricsCSV(m){const r=m.chosen;return {selected_schedule:r.open?'open':'base',completed:r.q,capacity:r.cap,revenue_kzt_k:r.tr,fixed_kzt_k:r.fc,variable_kzt_k:r.vc,total_kzt_k:r.tc,result_kzt_k:r.profit,ac_kzt_k:r.ac,tdabc_kzt_k:m.unit,unused_pools_kzt_k:r.idle,weighted_output:r.adj,weighted_per_practical_labor_hour:r.prod,expansion_output:m.dq,expansion_result_kzt_k:m.delta,block_break_even:m.threshold,whole_centre_be_intervals:m.be.map(x=>x.join('-')).join('; '),break_even_tariff_kzt_k:m.tariffBE};}
+function exportCSV(){
+ const all=[['Current',state],['A',saved.A],['B',saved.B]].filter(x=>x[1]).map(([name,s])=>({scenario:name,...s,...metricsCSV(calc(s))}));
+ const keys=Object.keys(all[0]),quote=x=>'"'+String(x??'').replaceAll('"','""')+'"';
+ const csv='\uFEFF'+[keys.map(quote).join(','),...all.map(z=>keys.map(k=>quote(typeof z[k]==='number'?Number(z[k].toFixed(8)):z[k])).join(','))].join('\r\n');
+ const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='healthcare-cost-productivity-scenarios.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ scenarioMsg=['CSV подготовлен.','CSV prepared.'];renderScenarioStatus();
+}
+function action(key){
+ const [op,which]=key.split(':');
+ if(op==='preset'){preset(which);return;}
+ if(op==='save'&&['A','B'].includes(which)){saved[which]=copy(state);scenarioMsg=['Сценарий '+which+' зафиксирован.','Scenario '+which+' saved.'];update();return;}
+ if(op==='load'&&['A','B'].includes(which)){if(!saved[which]){scenarioMsg=['Сценарий '+which+' ещё пуст.','Scenario '+which+' is empty.'];renderScenarioStatus();return;}state=copy(saved[which]);scenarioMsg=['Сценарий '+which+' загружен.','Scenario '+which+' loaded.'];update();return;}
+ if(op==='export'){exportCSV();return;}
+ if(op==='clear'){saved={A:null,B:null};scenarioMsg=['Сравнения очищены.','Comparisons cleared.'];update();}
+}
+function init(){
+ document.querySelectorAll('[data-key]').forEach(el=>el.addEventListener('input',()=>{const k=el.dataset.key;state[k]=bounded(k,el.value);update();}));
+ document.querySelectorAll('[data-num]').forEach(el=>{
+  const commit=()=>{let k=el.dataset.num;if(el.value!==''&&Number.isFinite(Number(el.value)))state[k]=bounded(k,el.value);el.value=state[k];update();};
+  el.addEventListener('change',commit);el.addEventListener('keydown',ev=>{if(ev.key==='Enter'){commit();el.blur();}});
+ });
+ document.querySelectorAll('[data-strategy]').forEach(el=>el.addEventListener('change',()=>{state.strategy=el.value;update();}));
+ document.querySelectorAll('[data-go]').forEach(el=>el.addEventListener('click',()=>go(+el.dataset.go)));
+ document.querySelectorAll('[data-action]').forEach(el=>el.addEventListener('click',()=>action(el.dataset.action)));
+ $('btnRu').addEventListener('click',()=>setLang('ru'));$('btnEn').addEventListener('click',()=>setLang('en'));$('resetAll').addEventListener('click',()=>preset('base'));
+ $('curveBasis').addEventListener('change',render);$('curveZoom').addEventListener('change',render);$('resourceSelect').addEventListener('change',()=>update(false));
+ $('sensPct').addEventListener('input',()=>{sens=Number($('sensPct').value);render();});
+ if(typeof ResizeObserver!=='undefined'){const h=document.querySelector('header');if(h)new ResizeObserver(()=>document.documentElement.style.setProperty('--header-h',Math.ceil(h.getBoundingClientRect().height)+'px')).observe(h);}
+ window.addEventListener('beforeprint',()=>{const m=calc(state);Object.values(RENDERS).forEach(fn=>fn(m));});
+ setLang(lang);go(1);
+}
+init();
+</script></body></html>

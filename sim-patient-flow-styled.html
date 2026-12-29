@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Маршрут пациента и узкие места — AlmaU GSB</title>
+<style>:root{
+ --bg:#06191f;--panel:#102b34;--surface:#163640;--inset:#0a2129;--edge:#30505b;
+ --text:#effbff;--muted:#a9c9d0;--dim:#8baeb6;--grid:#2e505b;--violet:#cbabff;
+ --aqua:#36e4d4;--blue:#61baff;--pink:#ff9ac4;--amber:#ffd071;--green:#75e8a7;--red:#ff7389;
+ --shadow:0 10px 32px #030f1566;--header:73px;--sans:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+ --ref:#62bfff;--reg:#9aabff;--prep:#39e1d1;--diag:#cba7ff;--report:#ffbd70;--follow:#b5e782;
+ --done:#48e7a4;--repeat:#ff9ac4;--queue:#f7d36c;--drop:#ff7389
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 40% -20%,#14566a 0%,transparent 52%),var(--bg);color:var(--text);font:15px/1.55 var(--sans);min-height:100vh}
+body.light{--bg:#edf7f8;--panel:#fff;--surface:#f4fafb;--inset:#e8f3f5;--edge:#bdd7dd;--text:#10323c;--muted:#3f636d;--dim:#52727c;--grid:#cfe1e5;--shadow:0 10px 26px #164e6312;--violet:#7950b8;--aqua:#00756e;--blue:#166eb5;--pink:#a23873;--amber:#9c5f00;--green:#147746;--red:#b92848;--ref:#126fb8;--reg:#4c5fc0;--prep:#00756e;--diag:#8150bd;--report:#945115;--follow:#4b7015;--done:#0f7344;--repeat:#ad387a;--queue:#835d00;--drop:#b92848;background:var(--bg)}
+button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--aqua);outline-offset:3px}
+header{position:sticky;top:0;z-index:20;background:linear-gradient(120deg,#0c2b37,#103d48 55%,#102d41);color:#f4faff;border-bottom:1px solid #3e7481;box-shadow:0 6px 20px #03131966}
+.header-inner{display:flex;align-items:center;gap:22px;max-width:1640px;margin:auto;padding:14px 25px;min-height:73px}
+.logo{width:148px;height:67px;object-fit:contain;flex:0 0 auto}.brand-divider{height:47px;width:1px;background:#4c7480}.head-text{flex:1;min-width:0}.head-text h1{font-size:clamp(1rem,1.6vw,1.46rem);margin:0;font-weight:750;letter-spacing:-.025em;line-height:1.23}.head-text p{font-size:.77rem;color:#b6d8e1;margin:4px 0 0}
+.head-controls{display:flex;align-items:center;gap:8px}.seg{display:flex;align-items:center;border:1px solid #507a84;border-radius:9px;padding:3px;gap:3px}.head-controls button{border:0;background:transparent;color:#c5e4ec;border-radius:6px;padding:6px 10px;font-size:.83rem;font-weight:650}.head-controls button.active{background:#4fe4d2;color:#08282f}.head-controls button:hover:not(.active){background:#285765}
+.shell{max-width:1640px;margin:auto;padding:21px 25px 34px}.intro{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin:0 0 15px}.intro h2{font-size:clamp(1.32rem,2.5vw,2rem);line-height:1.2;font-weight:730;letter-spacing:-.04em;margin:0 0 6px}.intro p{color:var(--muted);margin:0;font-size:.88rem}.intro aside{color:var(--muted);font-size:.77rem;text-align:right;white-space:nowrap}
+.nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin-bottom:17px}.tab{border:1px solid var(--edge);background:linear-gradient(145deg,var(--surface),var(--panel));color:var(--muted);padding:13px 11px;border-radius:11px;font-weight:680;font-size:.83rem;min-width:0;display:flex;align-items:center;gap:9px;line-height:1.2;text-align:left;min-height:54px;transition:border-color .15s,box-shadow .15s}.tab svg{width:20px;height:20px;flex:none;color:var(--violet)}.tab.active{border-color:var(--violet);color:var(--text);background:color-mix(in srgb,var(--violet) 12%,var(--panel));box-shadow:inset 0 -2px var(--violet),0 0 12px color-mix(in srgb,var(--violet) 13%,transparent)}.tab:hover{border-color:var(--violet)}
+.nav .tab{--nav-accent:#36e4d4;border-color:color-mix(in srgb,var(--nav-accent) 32%,var(--edge));background:linear-gradient(145deg,color-mix(in srgb,var(--nav-accent) 8%,var(--surface)),var(--panel))}
+.nav .tab:nth-child(2){--nav-accent:#66c8ff}.nav .tab:nth-child(3){--nav-accent:#ffcf65}.nav .tab:nth-child(4){--nav-accent:#ff8e85}.nav .tab:nth-child(5){--nav-accent:#b39aff}.nav .tab:nth-child(6){--nav-accent:#72e5a9}
+.nav .tab svg{color:var(--nav-accent)}.nav .tab span{min-width:0;overflow-wrap:anywhere}.nav .tab.active{border-color:var(--nav-accent);background:color-mix(in srgb,var(--nav-accent) 18%,var(--panel));box-shadow:inset 0 -2px var(--nav-accent),0 0 13px color-mix(in srgb,var(--nav-accent) 20%,transparent)}.nav .tab:hover{border-color:var(--nav-accent)}
+.light .nav .tab{--nav-accent:#007f76}.light .nav .tab:nth-child(2){--nav-accent:#096aab}.light .nav .tab:nth-child(3){--nav-accent:#9c6900}.light .nav .tab:nth-child(4){--nav-accent:#b33e42}.light .nav .tab:nth-child(5){--nav-accent:#6c45b9}.light .nav .tab:nth-child(6){--nav-accent:#157747}
+
+.toolbar{display:flex;gap:13px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:15px;padding:11px 14px;background:var(--panel);border:1px solid var(--edge);border-radius:12px}.toolbar-cluster{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.toolbar label{font-size:.78rem;color:var(--muted)}.toolbar select,select.control-select{padding:7px 10px;border:1px solid var(--edge);background:var(--inset);color:var(--text);border-radius:7px;max-width:100%}.btn{background:var(--surface);border:1px solid var(--edge);color:var(--text);padding:8px 12px;white-space:normal;border-radius:8px;font-size:.83rem;font-weight:650}.btn:disabled{cursor:not-allowed;opacity:.5}.btn:hover:not(:disabled){border-color:var(--violet)}.btn.primary{background:color-mix(in srgb,var(--aqua) 15%,var(--panel));border-color:var(--aqua);color:var(--aqua)}.btn.subtle{color:var(--muted)}.status{color:var(--muted);font-size:.78rem}
+.global-kpi{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:16px}.kpi{border:1px solid var(--edge);border-top:3px solid var(--kc,var(--violet));border-radius:12px;background:linear-gradient(145deg,color-mix(in srgb,var(--kc,var(--violet)) 6%,var(--panel)),var(--panel));padding:12px 14px;min-width:0;box-shadow:var(--shadow)}.kpi small{display:block;color:var(--muted);font-size:.76rem;font-weight:600}.kpi b{display:block;color:var(--kc,var(--violet));font-weight:750;font-size:clamp(1.18rem,2.3vw,1.8rem);line-height:1.14;letter-spacing:-.035em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;margin:6px 0}.kpi .kdesc{font-size:.7rem;color:var(--dim);line-height:1.3;display:block}.pane[hidden]{display:none!important}.panel{background:var(--panel);border:1px solid var(--edge);border-radius:14px;padding:18px;min-width:0;box-shadow:var(--shadow)}.panel h3{font-size:1.03rem;font-weight:740;letter-spacing:-.012em;margin:0 0 5px}.panel h4{font-size:.88rem;margin:0 0 8px}.panel p{margin:6px 0;color:var(--muted);font-size:.88rem}.panel + .panel{margin-top:13px}.panel-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:8px}.panel-top small{color:var(--dim);font-size:.74rem}.pill{border:1px solid color-mix(in srgb,var(--violet) 60%,var(--edge));color:var(--violet);border-radius:100px;padding:3px 9px;font-size:.72rem;white-space:nowrap}.workbench{display:grid;grid-template-columns:minmax(270px,29%) minmax(0,1fr);gap:14px;align-items:start;margin-top:14px}.workbench>.controls{position:sticky;top:calc(var(--header) + 12px);max-height:calc(100dvh - var(--header) - 26px);overflow:auto;scrollbar-width:thin}.workbench .plots{min-width:0;display:grid;gap:14px}.control-group{padding:10px 0;border-top:1px solid var(--edge)}.control-group:first-child{border-top:0}.control-group summary{font-size:.85rem;font-weight:680;color:var(--text);cursor:pointer;margin:2px 0 8px}.control-group summary::marker{color:var(--violet)}.control{margin:10px 0 14px;padding:9px 10px 8px;border-radius:9px;background:var(--surface);border:1px solid color-mix(in srgb,var(--cc) 18%,var(--edge));transition:box-shadow .2s,border-color .2s}
+.control.active{border-color:var(--cc);box-shadow:0 0 11px color-mix(in srgb,var(--cc) 18%,transparent)}.control-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.control label{font-size:.79rem;color:var(--text);font-weight:600;min-width:0;line-height:1.25}.control output{color:var(--cc);font-weight:750;font-size:.83rem;min-width:38px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.control input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:6px;border-radius:8px;display:block;background:linear-gradient(to right,var(--cc) 0 var(--pct,0%),var(--edge) var(--pct,0%) 100%);margin:15px 0 9px;cursor:pointer}
+.control input[type=range]::-webkit-slider-thumb{appearance:none;width:18px;height:18px;border:2px solid var(--panel);border-radius:50%;background:var(--cc);box-shadow:0 0 9px color-mix(in srgb,var(--cc) 60%,transparent)}.control input[type=range]::-moz-range-thumb{width:15px;height:15px;border:2px solid var(--panel);border-radius:50%;background:var(--cc);box-shadow:0 0 9px color-mix(in srgb,var(--cc) 60%,transparent)}.range-bounds{display:flex;justify-content:space-between;color:var(--dim);font-size:.7rem;font-variant-numeric:tabular-nums}.control-note{font-size:.73rem;color:var(--dim);margin-bottom:5px}.panel-scroll{overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin}.route-svg{width:100%;height:auto;display:block;min-width:1000px}.sankey-svg{width:100%;height:auto;display:block;min-width:850px}
+.route-card{cursor:pointer;outline:none}.route-card>rect:first-child{transition:stroke .18s,fill .18s,filter .18s;fill:var(--surface);stroke:var(--edge);stroke-width:1.5}.route-card:hover>rect:first-child,.route-card:focus-visible>rect:first-child,.route-card.selected>rect:first-child{stroke:var(--node);stroke-width:2.5;fill:color-mix(in srgb,var(--node) 12%,var(--surface));filter:drop-shadow(0 0 6px color-mix(in srgb,var(--node) 36%,transparent))}.route-card.related>rect:first-child{stroke:var(--node);stroke-width:1.8}.route-card .node-color{fill:var(--node)}.route-card .node-icon{fill:none;stroke:var(--node);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.route-card text{pointer-events:none;fill:var(--text);font-family:var(--sans);font-weight:660;font-size:13px}.route-card .node-num{fill:var(--node);font-size:21px;font-weight:750;font-variant-numeric:tabular-nums}.route-card .node-sub{fill:var(--dim);font-size:11px;font-weight:500}.route-arrow{fill:none;stroke:var(--edge);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.route-arrow.glow{stroke:var(--arc);stroke-width:3;filter:drop-shadow(0 0 4px var(--arc))}.route-arrow.branch{stroke-dasharray:5 4}.route-detail{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:10px;margin-top:10px}.route-detail>div{border:1px solid var(--edge);border-top:2px solid var(--rc,var(--violet));background:var(--surface);border-radius:10px;padding:10px 12px}.route-detail strong{font-size:.82rem;color:var(--rc,var(--violet))}.route-detail p{font-size:.79rem;color:var(--muted);margin:3px 0}.note{border-left:3px solid var(--violet);background:color-mix(in srgb,var(--violet) 6%,var(--surface));padding:10px 13px;border-radius:0 8px 8px 0;font-size:.8rem;color:var(--muted);margin:12px 0 0}.note strong{color:var(--text)}.note.warn{border-color:var(--amber)}.note.danger{border-color:var(--red)}.note.good{border-color:var(--aqua)}
+.chart{display:block;width:100%;height:auto;min-width:480px;max-height:430px}.chart .axis{stroke:var(--grid);stroke-width:1}.chart .tick{fill:var(--muted);font:12px var(--sans)}.chart .axis-title{fill:var(--muted);font:12px var(--sans)}.chart .value-label{font:700 12px var(--sans);paint-order:stroke;stroke:var(--inset);stroke-width:3;stroke-linejoin:round}.chart .plot-bg{fill:var(--inset);stroke:var(--edge)}.chart .bar{transition:opacity .15s}.chart .bar:hover{opacity:1!important}.legend{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:8px 0 2px;color:var(--muted);font-size:.77rem}.legend span{display:inline-flex;gap:5px;align-items:center}.legend i{display:inline-block;width:11px;height:9px;border-radius:3px;background:var(--lc);flex:0 0 auto}.mini-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}.mini-kpi{background:var(--surface);border:1px solid var(--edge);border-radius:9px;padding:10px;min-width:0}.mini-kpi small{display:block;font-size:.73rem;color:var(--muted)}.mini-kpi b{display:block;color:var(--mc,var(--text));font-size:clamp(.95rem,1.5vw,1.3rem);margin-top:4px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:13px}.tabular{overflow:auto;scrollbar-width:thin}table{border-collapse:collapse;width:100%;font-size:.8rem;min-width:540px;line-height:1.35}th,td{padding:10px 9px;border-bottom:1px solid var(--edge);text-align:right;font-variant-numeric:tabular-nums}th{color:var(--muted);font-weight:600;font-size:.73rem;vertical-align:bottom;background:var(--inset)}td:first-child,th:first-child{text-align:left}td .swatch{display:inline-block;width:8px;height:8px;background:var(--cc);border-radius:2px;margin-right:7px}tr.sel td{background:color-mix(in srgb,var(--rc,var(--violet)) 8%,var(--panel))}tr.selectable{cursor:pointer}tr.selectable:hover td{background:var(--surface)}.table-total td{font-weight:730;background:var(--inset)}.formula{font-family:ui-monospace,Consolas,monospace;border:1px solid var(--edge);background:var(--inset);border-left:3px solid var(--violet);padding:12px 14px;overflow-wrap:anywhere;font-size:.82rem;margin:10px 0;color:var(--aqua)}
+.sankey-svg text{font-family:var(--sans);fill:var(--muted);font-size:12px}.sankey-svg .s-title{fill:var(--text);font-weight:670;font-size:14px}.sankey-svg .s-amount{fill:var(--text);font-size:16px;font-weight:730}.sankey-svg .ribbon{transition:opacity .18s;cursor:pointer}.sankey-svg .ribbon:hover{opacity:.95!important}.sankey-svg .s-node{cursor:pointer}.sankey-svg .s-node:hover .s-amount{text-decoration:underline}.sankey-svg .s-node:focus-visible rect{stroke:var(--text);stroke-width:2}.sankey-svg .s-branch{font-size:12px}.sankey-svg .s-value{font-size:13px;font-weight:700}.sankey-svg .s-flowvalue{font-size:14px;font-weight:720;fill:var(--text);paint-order:stroke;stroke:var(--inset);stroke-width:2px}
+.progress{height:12px;display:flex;border-radius:12px;overflow:hidden;background:var(--edge);margin:12px 0}.progress div{height:100%;transition:width .2s}.bar-track{height:7px;background:var(--edge);border-radius:8px;overflow:hidden;min-width:50px;margin-top:5px}.bar-track i{display:block;height:100%;background:var(--cc);border-radius:8px}
+.glossary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}.glossary-item{border:1px solid var(--edge);border-radius:9px;background:var(--surface);padding:12px;display:grid;gap:5px;min-width:0}.glossary-item strong{color:var(--aqua);font-size:.9rem;letter-spacing:.015em}.glossary-item b{font-size:.84rem;color:var(--text)}.glossary-item p{font-size:.8rem;margin:5px 0 0}@media(max-width:760px){.glossary{grid-template-columns:1fr}}.scenario-actions{display:flex;gap:8px;flex-wrap:wrap;margin:9px 0}.case-list{margin:8px 0;color:var(--muted);padding-left:22px;font-size:.88rem}.case-list li{padding:5px 0}.source-list{font-size:.82rem;color:var(--muted);padding-left:20px}.source-list li{margin:7px 0}.source-list a{color:var(--blue)}details.method{margin:12px 0;border:1px solid var(--edge);padding:8px 12px;border-radius:8px}details.method summary{cursor:pointer;font-weight:650;color:var(--violet)}.foot{border-top:1px solid var(--edge);margin-top:20px;padding-top:12px;color:var(--dim);font-size:.75rem;display:flex;justify-content:space-between;gap:10px}
+@media(max-width:1480px){.twocol{grid-template-columns:1fr}}
+@media(max-width:1250px){.nav{grid-template-columns:repeat(3,minmax(0,1fr))}.workbench{grid-template-columns:minmax(245px,30%) minmax(0,1fr)}.global-kpi{grid-template-columns:repeat(5,minmax(0,1fr))}.kpi{padding:11px}.twocol{grid-template-columns:1fr}.route-detail{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.header-inner{padding:10px 15px;gap:12px}.logo{width:114px;height:55px}.shell{padding:15px}.intro{align-items:flex-start}.intro aside{display:none}.global-kpi{grid-template-columns:repeat(3,minmax(0,1fr))}.workbench{grid-template-columns:1fr}.workbench>.controls{position:static;max-height:none;overflow:visible}.control-group .control-wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}.route-detail{grid-template-columns:1fr 1fr}.panel{padding:13px}}
+@media(max-width:560px){header{position:relative}.header-inner{flex-wrap:wrap;gap:8px}.logo{width:88px;height:48px}.brand-divider{display:none}.head-text{flex:1 1 70%}.head-controls{width:100%;justify-content:flex-end}.head-text h1{font-size:1rem}.head-text p{font-size:.66rem}.shell{padding:10px}.nav{grid-template-columns:repeat(2,minmax(0,1fr))}.tab{font-size:.75rem;padding:9px 8px;min-height:47px}.tab svg{width:16px;height:16px}.global-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.route-detail,.mini-grid{grid-template-columns:1fr}.control-group .control-wrap{grid-template-columns:1fr}.toolbar{padding:9px;gap:7px}.toolbar select{max-width:210px}.intro h2{font-size:1.35rem}.foot{flex-direction:column}.panel-top{flex-direction:column}.kpi b{font-size:1.35rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important;animation:none!important}}
+@media print{header,.nav,.toolbar,.controls,.head-controls,.scenario-actions{display:none!important}.shell{padding:0}.workbench{display:block}.panel,.kpi{box-shadow:none;break-inside:avoid}.pane[hidden]{display:none!important}body{background:white}}
+.logo[hidden],.logo-fallback[hidden]{display:none!important}.logo-fallback{width:148px;flex:0 0 auto;font-weight:700;font-size:.8rem;color:white;line-height:1.3;letter-spacing:.01em}
+.route-svg{min-width:1150px}.route-card .node-title{font-size:12px;font-weight:700}.route-svg .route-flow-num{font:650 11px var(--sans);paint-order:stroke;stroke:var(--inset);stroke-width:2.5px}
+.chart .bar-number{font-weight:700;font-family:var(--sans);paint-order:stroke;stroke:var(--inset);stroke-width:2.5;stroke-linejoin:round}
+.chart .bar-number.inside{fill:var(--inset);stroke:none}
+.chart .axis-zero{stroke:var(--muted);stroke-width:1.6}.chart .point-label-bg{fill:var(--panel);stroke:var(--edge);stroke-width:.8px}
+@media(max-width:900px){.logo-fallback{width:114px}}@media(max-width:560px){.logo-fallback{width:88px;font-size:.68rem}}
+</style>
+</head>
+<body>
+<header><div class="header-inner">
+<img class="logo" src="gsb.logo.png" alt="AlmaU Graduate School of Business" onerror="this.hidden=true;document.getElementById('logoFallback').hidden=false"><span class="logo-fallback" id="logoFallback" hidden>AlmaU<br>Graduate School of Business</span>
+<div class="brand-divider" aria-hidden="true"></div>
+<div class="head-text"><h1 data-ru="Экономика здравоохранения · Симулятор 2" data-en="Health Economics · Simulator 2">Экономика здравоохранения · Симулятор 2</h1><p data-ru="MBA · Тема 6 · Управление затратами, производительностью и созданием ценности" data-en="MBA · Topic 6 · Costs, productivity and value management">MBA · Тема 6 · Управление затратами, производительностью и созданием ценности</p></div>
+<div class="head-controls"><div class="seg" aria-label="RU / EN"><button id="langRu" class="active" type="button" aria-pressed="true">RU</button><button id="langEn" type="button" aria-pressed="false">EN</button></div><div class="seg"><button id="themeBtn" type="button">Светлая</button></div></div>
+</div></header>
+<main class="shell">
+<div class="intro"><div><h2 data-ru="Маршрут пациента и узкие места" data-en="Patient Flow & Healthcare Capacity Simulator">Маршрут пациента и узкие места</h2><p data-ru="Мощности · потоки · очереди · себестоимость завершённого эпизода" data-en="Capacity · flows · queues · cost per completed episode">Мощности · потоки · очереди · себестоимость завершённого эпизода</p></div><aside data-ru="Учебная модель диагностического центра" data-en="Illustrative diagnostic centre">Учебная модель диагностического центра</aside></div>
+<nav class="nav" id="nav" aria-label="Sections"></nav>
+<div class="toolbar"><div class="toolbar-cluster">
+<label for="presetSelect" data-ru="Сценарий" data-en="Scenario">Сценарий</label><select id="presetSelect"></select>
+<button type="button" class="btn" data-action="reset" data-ru="Сбросить параметры" data-en="Reset parameters">Сбросить параметры</button>
+</div><div class="toolbar-cluster"><label for="monthSelect" data-ru="Расчётный месяц" data-en="Analysis month">Расчётный месяц</label><select id="monthSelect"></select></div>
+<span id="status" class="status" role="status" aria-live="polite"></span>
+</div>
+<section id="kpis" class="global-kpi" aria-label="Key indicators"></section>
+<section data-pane="0" class="pane"><div id="routeMap" class="panel"></div><div class="workbench"><aside class="panel controls" id="controls0"></aside><div class="plots" id="plots0"></div></div></section>
+<section data-pane="1" class="pane" hidden><div class="workbench"><aside class="panel controls" id="controls1"></aside><div class="plots" id="plots1"></div></div></section>
+<section data-pane="2" class="pane" hidden><div class="workbench"><aside class="panel controls" id="controls2"></aside><div class="plots" id="plots2"></div></div></section>
+<section data-pane="3" class="pane" hidden><div class="workbench"><aside class="panel controls" id="controls3"></aside><div class="plots" id="plots3"></div></div></section>
+<section data-pane="4" class="pane" hidden><div class="workbench"><aside class="panel controls" id="controls4"></aside><div class="plots" id="plots4"></div></div></section>
+<section data-pane="5" class="pane" hidden><div id="caseContent"></div></section>
+<footer class="foot"><span>AlmaU GSB · MBA · Health Economics</span><span data-ru="Симулятор 2 · Авторские учебные сценарии" data-en="Simulator 2 · Illustrative teaching scenarios">Симулятор 2 · Авторские учебные сценарии</span></footer>
+</main>
+<noscript>Для работы симулятора необходимо включить JavaScript. / JavaScript is required.</noscript>
+<script>"use strict";
+const STAGES=[
+ {key:"reg",ru:"Регистрация",en:"Registration",shortRu:"Рег.",shortEn:"Reg.",cap:160,fc:300,vc:.5,desc:["Запись пациента, проверка направления и контактных данных.","Appointment, referral validation and contact details."],metric:["Срок до записи; число заявок без слота.","Time to booking; requests without a slot."]},
+ {key:"prep",ru:"Подготовка",en:"Preparation",shortRu:"Подг.",shortEn:"Prep.",cap:140,fc:450,vc:1,desc:["Подготовка к обследованию, проверка документации и готовности.","Examination preparation, documentation and readiness."],metric:["Готовность к процедуре; очередь на подготовку.","Procedure readiness; preparation backlog."]},
+ {key:"diag",ru:"Диагностика",en:"Diagnostics",shortRu:"Диагн.",shortEn:"Diag.",cap:100,fc:1080,vc:5,desc:["Исследование. Повторная процедура использует дополнительный слот, но не создаёт нового пациента.","Examination. A repeat consumes another slot but creates no new patient."],metric:["Повторы по причинам, загрузка аппарата, срок ожидания.","Repeats by cause, device utilization, waiting time."]},
+ {key:"report",ru:"Заключение врача",en:"Clinical report",shortRu:"Закл.",shortEn:"Report",cap:130,fc:330,vc:1,desc:["Интерпретация результата и выдача заключения.","Interpretation and release of the report."],metric:["Срок готовности; исправления и задержки.","Report turnaround; corrections and delays."]},
+ {key:"follow",ru:"Обратная связь",en:"Follow-up",shortRu:"Связь",shortEn:"Follow-up",cap:120,fc:240,vc:.5,desc:["Заключение объяснено, план согласован, информация передана направившему врачу.","Results explained, plan agreed and information returned to the referrer."],metric:["Доля пациентов с подтверждённым планом; доступность контакта.","Confirmed care-plan share; accessibility of follow-up."]}];
+const COLOR=k=>"var(--"+k+")";
+const navs=[["Маршрут и потоки","Pathway & flows","route"],["Мощность и узкие места","Capacity & bottlenecks","capacity"],["Очереди и ожидание","Queues & waiting","queue"],["Затраты и ценность","Costs & value","cost"],["Сценарии","Scenarios","scenario"],["Кейс MBA и глоссарий","MBA case & glossary","case"]];
+const icons={route:'<circle cx="4" cy="12" r="2"/><circle cx="20" cy="5" r="2"/><circle cx="20" cy="19" r="2"/><path d="M6 12h5a4 4 0 0 0 4-4V5h3M11 12a4 4 0 0 1 4 4v3h3"/>',capacity:'<path d="M3 20h18M6 17V9m6 8V4m6 13v-5"/>',queue:'<circle cx="12" cy="12" r="9"/><path d="M12 7v6l4 2"/>',cost:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2m4 0h2M8 15h2m4 0h2"/>',scenario:'<path d="M3 6h14l-3-3m3 3-3 3M21 18H7l3-3m-3 3 3 3M4 12h16"/>',case:'<path d="M7 3h10v4H7zM6 5H4v16h16V5h-2M8 11h8m-8 4h8"/>',
+ ref:'<path d="M4 6h16v12H4zM8 10h8M8 14h5"/>',reg:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h4"/>',prep:'<path d="M7 4h10v16H7zM10 8h4m-4 4h4m-4 4h4"/>',diag:'<circle cx="11" cy="10" r="5"/><path d="M15 14l5 5M3 19h7"/>',report:'<path d="M6 3h9l4 4v14H6zM15 3v5h4M9 12h7m-7 4h7"/>',follow:'<path d="M4 5h16v12H11l-5 4v-4H4zM8 10h8"/>',done:'<circle cx="12" cy="12" r="9"/><path d="m7 12 3 3 7-7"/>',repeat:'<path d="M5 8a8 8 0 0 1 14 0l1 3m0-6v6h-6M19 16a8 8 0 0 1-14 0l-1-3m0 6v-6h6"/>',drop:'<path d="M5 5l14 14M5 19 19 5"/>'
+};
+const SPEC={
+ demand:{min:0,max:300,step:5,def:150,c:"ref",ru:"Новые направления в месяц",en:"New referrals per month"},
+ initial:{min:0,max:200,step:5,def:0,c:"queue",ru:"Начальная очередь на регистрацию",en:"Opening registration backlog"},
+ horizon:{min:1,max:12,step:1,def:6,c:"queue",ru:"Горизонт, месяцев",en:"Horizon, months"},
+ repeat:{min:0,max:60,step:5,def:0,c:"repeat",ru:"Пациенты с одним повтором, %",en:"Patients needing one repeat, %",unit:"%"},
+ rho:{min:10,max:99,step:1,def:80,c:"diag",ru:"Предлагаемая загрузка ρ, %",en:"Offered utilization ρ, %",unit:"%"},
+ service:{min:5,max:60,step:1,def:10,c:"blue",ru:"Среднее обслуживание, мин.",en:"Mean service time, min"},
+ slotprice:{min:0,max:20,step:.5,def:3,c:"amber",ru:"Доплата за доп. слот / мес., тыс. ₸",en:"Monthly cost per added slot, KZT k"},
+ tariff:{min:0,max:70,step:1,def:30,c:"done",ru:"Тариф за завершение, тыс. ₸",en:"Tariff per completion, KZT k"},
+ paid:{min:0,max:100,step:1,def:100,c:"green",ru:"Доля оплаченных завершений, %",en:"Paid share of completions, %",unit:"%"}
+};
+STAGES.forEach(s=>{
+ SPEC["cap_"+s.key]={min:0,max:300,step:5,def:s.cap,c:s.key,stage:s.key,ru:s.ru+" — слоты/мес.",en:s.en+" — slots/month"};
+ SPEC["loss_"+s.key]={min:0,max:40,step:1,def:0,c:s.key,stage:s.key,ru:s.ru+" — выбытие, %",en:s.en+" — exits, %",unit:"%"};
+ SPEC["fc_"+s.key]={min:0,max:1800,step:10,def:s.fc,c:s.key,stage:s.key,ru:s.ru+" — FC, тыс. ₸",en:s.en+" — FC, KZT k"};
+ SPEC["vc_"+s.key]={min:0,max:15,step:.5,def:s.vc,c:s.key,stage:s.key,ru:s.ru+" — VC/операцию, тыс. ₸",en:s.en+" — VC/activity, KZT k"};
+});
+const defaults=()=>Object.fromEntries(Object.entries(SPEC).map(([k,s])=>[k,s.def]));
+let state=defaults(), lang="ru", pane=0, month=1, selected="diag", saved={A:null,B:null}, choice="";
+const $=id=>document.getElementById(id);
+const T=(r,e)=>lang==="ru"?r:e;
+const tx=x=>T(...x);
+const eps=1e-9, clamp=(x,a,b)=>Math.max(a,Math.min(b,x)), sum=a=>a.reduce((s,x)=>s+x,0);
+const clean=n=>Math.abs(n)<eps?0:n;
+const fmt=(x,d=1)=>typeof x==="number"&&Number.isFinite(x)?new Intl.NumberFormat(lang==="ru"?"ru-RU":"en-US",{maximumFractionDigits:d}).format(clean(x)):"—";
+const pct=(x,d=1)=>x===null?"—":fmt(x*100,d)+"%";
+const money=x=>fmt(x,1)+(lang==="ru"?" тыс. ₸":" KZT k");
+const short=s=>T(s.shortRu,s.shortEn), name=s=>T(s.ru,s.en);
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const icon=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(icons[k]||icons.route)+'</svg>';
+function normalize(s){
+ let next=defaults();
+ for(const [k,c] of Object.entries(SPEC)){let n=Number(s?.[k]);if(Number.isFinite(n)&&s?.[k]!==null&&s?.[k]!==undefined) next[k]=clamp(Math.round((n-c.min)/c.step)*c.step+c.min,c.min,c.max);}
+ return next;
+}
+function compute(raw){
+ const s=normalize(raw), caps=STAGES.map(x=>s["cap_"+x.key]), loss=STAGES.map(x=>s["loss_"+x.key]/100), factor=STAGES.map(x=>x.key==="diag"?1+s.repeat/100:1),
+  effective=caps.map((c,i)=>c/factor[i]),surv=loss.map((_,i)=>loss.slice(i).reduce((v,x)=>v*(1-x),1)),bounds=effective.map((c,i)=>c*surv[i]),
+  bound=Math.min(...bounds), bottlenecks=STAGES.filter((_,i)=>Math.abs(bounds[i]-bound)<eps).map(x=>x.key),
+  ceiling=Math.min(bound,s.demand*surv[0]), months=[];
+ let stock=[s.initial,0,0,0,0],cumIn=s.initial,cumDone=0,cumDrop=0,cumCost=0,cumRev=0;
+ for(let m=1;m<=s.horizon;m++){
+  let incoming=s.demand,steps=[],opening=sum(stock);
+  for(let i=0;i<STAGES.length;i++){
+   const x=STAGES[i],open=stock[i],available=incoming+open,processed=Math.min(available,effective[i]),visits=processed*factor[i],
+    exits=processed*loss[i],onward=processed-exits,queue=clean(available-processed),repeat=visits-processed,
+    fc=s["fc_"+x.key],expansion=Math.max(0,caps[i]-x.cap)*s.slotprice,vc=visits*s["vc_"+x.key];
+   steps.push({key:x.key,index:i,cap:caps[i],effective:effective[i],open,incoming,available,processed,visits,repeat,exits,onward,queue,fc,expansion,vc,cost:fc+expansion+vc,used:caps[i]>0?visits/caps[i]:null,spare:Math.max(0,caps[i]-visits),unservedWork:queue*factor[i]});
+   stock[i]=queue;incoming=onward;
+  }
+  const done=incoming,exits=sum(steps.map(x=>x.exits)),closing=sum(stock),repeats=sum(steps.map(x=>x.repeat)),cost=sum(steps.map(x=>x.cost)),fc=sum(steps.map(x=>x.fc)),expansion=sum(steps.map(x=>x.expansion)),vc=sum(steps.map(x=>x.vc)),rev=done*s.paid/100*s.tariff,available=opening+s.demand;
+  cumIn+=s.demand;cumDone+=done;cumDrop+=exits;cumCost+=cost;cumRev+=rev;
+  months.push({m,opening,referrals:s.demand,available,steps,done,exits,closing,repeats,cost,fc,expansion,vc,rev,result:rev-cost,unit:done>eps?cost/done:null,completion:available>eps?done/available:null,cumIn,cumDone,cumDrop,cumCost,cumRev,cumResult:cumRev-cumCost,cumCompletion:cumIn>eps?cumDone/cumIn:null,cumUnit:cumDone>eps?cumCost/cumDone:null,balance:available-done-exits-closing});
+ }
+ return {s,caps,effective,loss,factor,surv,bounds,bound,bottlenecks,ceiling,months};
+}
+function mm1(rho,service){return rho>=1?{wait:Infinity,total:Infinity,Lq:Infinity}:rho<0?{wait:null,total:null,Lq:null}:{wait:service*rho/(1-rho),total:service/(1-rho),Lq:rho*rho/(1-rho)};}
+const PRESETS={
+ baseline:{ru:"Базовый сценарий",en:"Baseline",patch:{}},
+ register:{ru:"Регистрация → 200",en:"Registration → 200",patch:{cap_reg:200}},
+ diagnostic:{ru:"Диагностика → 125",en:"Diagnostics → 125",patch:{cap_diag:125}},
+ pressure:{ru:"Рост спроса и повторов",en:"Demand & repeat pressure",patch:{demand:180,repeat:20,loss_prep:3,loss_diag:5,loss_follow:4}},
+ pathway:{ru:"Согласованное расширение",en:"Coordinated expansion",patch:{demand:180,cap_prep:180,cap_diag:180,cap_report:170,cap_follow:165,cap_reg:190,repeat:5,loss_follow:1}}
+};
+const group=(r,e,keys,open=true)=>({r,e,keys,open});
+const caps=STAGES.map(s=>"cap_"+s.key), losses=STAGES.map(s=>"loss_"+s.key), fcs=STAGES.map(s=>"fc_"+s.key), vcs=STAGES.map(s=>"vc_"+s.key);
+const cgDemand=group("Поток направлений","Patient inflow",["demand","initial","horizon"]);
+const cgCap=group("Мощность подразделений","Department capacity",caps);
+const cgRepeat=group("Повторы диагностики","Diagnostic repeats",["repeat"]);
+const cgLoss=group("Выбытие после этапа","Exits after each stage",losses,false);
+const controlsByPane={
+ 0:[cgCap,cgDemand,cgRepeat,cgLoss],
+ 1:[cgCap,cgDemand,cgRepeat,cgLoss],
+ 2:[group("Условная модель M/M/1","Illustrative M/M/1",["rho","service"]),cgDemand,cgCap,cgRepeat,cgLoss],
+ 3:[group("Оплата и цена мощности","Payment & capacity fee",["tariff","paid","slotprice"]),group("Постоянные затраты в месяц","Monthly fixed cost",fcs,false),group("Переменные затраты на операцию","Variable cost per activity",vcs,false),cgCap,cgRepeat,cgLoss],
+ 4:[cgDemand,cgCap,cgRepeat,cgLoss,group("Экономические параметры","Financial parameters",["tariff","paid","slotprice"])]
+};
+function control(key,p){
+ const s=SPEC[key],id="ctl-"+p+"-"+key;
+ return '<div class="control" data-control="'+key+'" style="--cc:'+COLOR(s.c)+'"><div class="control-head"><label for="'+id+'">'+esc(T(s.ru,s.en))+'</label><output data-out="'+key+'" for="'+id+'"></output></div><input type="range" id="'+id+'" data-key="'+key+'" min="'+s.min+'" max="'+s.max+'" step="'+s.step+'" value="'+state[key]+'"><div class="range-bounds"><span>'+fmt(s.min,1)+(s.unit||"")+'</span><span>'+fmt(s.max,1)+(s.unit||"")+'</span></div></div>';
+}
+function makeControls(){
+ for(const [p,groups] of Object.entries(controlsByPane)){
+  const host=$("controls"+p); if(!host)continue;
+  host.innerHTML='<h3>'+T("Параметры модели","Model parameters")+'</h3><p class="control-note">'+T("Все вкладки связаны. Цвет ползунка соответствует этапу или показателю.","All tabs share one model. Slider color matches its stage or metric.")+'</p>'+groups.map(g=>'<details class="control-group" '+(g.open?"open":"")+'><summary>'+T(g.r,g.e)+'</summary><div class="control-wrap">'+g.keys.map(k=>control(k,p)).join("")+'</div></details>').join("");
+ }
+}
+function syncControls(){
+ document.querySelectorAll("[data-key]").forEach(el=>{const k=el.dataset.key;if(!SPEC[k])return;el.value=state[k];el.style.setProperty("--pct",100*(state[k]-SPEC[k].min)/(SPEC[k].max-SPEC[k].min)+"%");});
+ document.querySelectorAll("[data-out]").forEach(el=>{const k=el.dataset.out;el.textContent=fmt(state[k],1)+(SPEC[k].unit||"");});
+ document.querySelectorAll("[data-control]").forEach(el=>el.classList.toggle("active",SPEC[el.dataset.control].stage===selected||(selected==="repeat"&&el.dataset.control==="repeat")||(selected==="drop"&&el.dataset.control.startsWith("loss_"))||(selected==="queue"&&el.dataset.control==="initial")));
+ $("monthSelect").value=String(month);$("presetSelect").value=choice;
+}
+function kpi(label,value,color,desc=""){return '<div class="kpi" style="--kc:'+COLOR(color)+'"><small>'+esc(label)+'</small><b>'+esc(value)+'</b><span class="kdesc">'+esc(desc)+'</span></div>';}
+function mini(label,value,color){return '<div class="mini-kpi" style="--mc:'+COLOR(color)+'"><small>'+esc(label)+'</small><b>'+esc(value)+'</b></div>';}
+function note(text,cls=""){return '<div class="note '+cls+'">'+text+'</div>';}
+const header=(title,desc="")=>'<div class="panel-top"><div><h3>'+esc(title)+'</h3>'+(desc?'<p>'+esc(desc)+'</p>':"")+'</div></div>';
+const panel=(title,content,desc="")=>'<section class="panel">'+header(title,desc)+content+'</section>';
+const chartWrap=s=>'<div class="panel-scroll">'+s+'</div>';
+const legend=series=>'<div class="legend">'+series.map(s=>{
+ const colors=[...new Set(s.colors||[s.color])],swatch=colors.length>1?'linear-gradient(90deg,'+colors.flatMap((c,i)=>[COLOR(c)+' '+(100*i/colors.length)+'%',COLOR(c)+' '+(100*(i+1)/colors.length)+'%']).join(',')+')':COLOR(colors[0]);
+ return '<span><i style="--lc:'+swatch+'"></i>'+esc(s.label)+(colors.length>1?' · '+T("цвета столбцов","bar colors"):"")+'</span>';
+}).join("")+'</div>';
+const seq=(a,b,step=1)=>Array.from({length:Math.max(0,Math.floor((b-a)/step+1e-8)+1)},(_,i)=>a+i*step);
+function nice(n){if(n<=eps)return 1;const p=10**Math.floor(Math.log10(n)),a=n/p;return (a<=1?1:a<=2?2:a<=2.5?2.5:a<=5?5:10)*p;}
+function chartAxes({w=800,h=310,lo=0,hi=1,xlabels=[],positions=[],ytitle="",xtitle="",ticks=5,yTicks=null}){
+ const l=72,r=w-19,t=32,b=h-(xtitle?55:36), X=x=>l+(r-l)*x,Y=y=>b-(b-t)*(y-lo)/(hi-lo);
+ let svg='<svg class="chart" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+esc(ytitle)+'"><rect class="plot-bg" x="'+l+'" y="'+t+'" width="'+(r-l)+'" height="'+(b-t)+'" rx="5"/>';
+ // Round ticks independent of asymmetric plotting limits. Zero is always labelled when visible.
+ const raw=(hi-lo)/ticks,power=10**Math.floor(Math.log10(raw)),step=[1,2,2.5,5,10].map(n=>n*power).reduce((a,b)=>Math.abs(a-raw)<=Math.abs(b-raw)?a:b),yt=yTicks||seq(Math.ceil((lo-eps)/step),Math.floor((hi+eps)/step)).map(i=>clean(i*step));
+ const values=[...new Set([...yt.filter(v=>v>=lo-eps&&v<=hi+eps),...(lo<=0&&hi>=0?[0]:[])])];
+ if(!yTicks)for(const edge of [lo,hi])if(values.every(v=>Math.abs(Y(v)-Y(edge))>=19))values.push(edge);values.sort((a,b)=>a-b);
+ for(const v of values){let y=Y(v);svg+='<line class="'+(Math.abs(v)<eps?'axis-zero':'axis')+'" x1="'+l+'" y1="'+y+'" x2="'+r+'" y2="'+y+'"/><text class="tick" x="'+(l-9)+'" y="'+(y+4)+'" text-anchor="end">'+esc(fmt(v,hi-lo<10?2:1))+'</text>';}
+ xlabels.forEach((s,i)=>{let x=X(positions[i]);svg+='<line class="axis" stroke-dasharray="3 5" x1="'+x+'" y1="'+t+'" x2="'+x+'" y2="'+b+'"/><text class="tick" x="'+x+'" y="'+(b+19)+'" text-anchor="middle">'+esc(s)+'</text>';});
+ svg+='<text class="axis-title" x="'+l+'" y="19">'+esc(ytitle)+'</text>';
+ if(xtitle)svg+='<text class="axis-title" x="'+(l+r)/2+'" y="'+(h-8)+'" text-anchor="middle">'+esc(xtitle)+'</text>';
+ return {svg,X,Y,l,r,t,b,w,h};
+}
+function lines(series,{xMin=1,xMax=6,xTicks=null,selectedX=null,ytitle="",xtitle="",hi=null,lo=null,w=800,h=310}={}){
+ if(xMax<=xMin){xMin-=.5;xMax+=.5;}
+ const points=series.flatMap(s=>s.points.filter(p=>Number.isFinite(p[1])).map(p=>p[1]));
+ if(hi===null){const mx=Math.max(0,...points);hi=mx>eps?nice(mx*1.14):0;}
+ if(lo===null)lo=Math.min(0,...points)<0?-nice(-Math.min(0,...points)*1.12):0;
+ if(hi<=lo)hi=lo+1;
+ let ticks=xTicks||seq(Math.ceil(xMin),Math.floor(xMax)); const ratio=x=>(x-xMin)/(xMax-xMin);
+ const a=chartAxes({w,h,lo,hi,xlabels:ticks.map(x=>fmt(x,1)),positions:ticks.map(ratio),ytitle,xtitle}),X=x=>a.X(ratio(x)),Y=a.Y;
+ let svg=a.svg;
+ if(selectedX!==null)svg+='<line x1="'+X(selectedX)+'" y1="'+a.t+'" x2="'+X(selectedX)+'" y2="'+a.b+'" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 4"/>';
+ const labels=[];
+ for(const s of series){
+  let d="",open=false;for(const p of s.points){if(!Number.isFinite(p[1])){open=false;continue;}d+=(open?" L":" M")+X(p[0])+" "+Y(p[1]);open=true;}
+  svg+='<path d="'+d+'" fill="none" stroke="'+COLOR(s.color)+'" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" '+(s.dash?'stroke-dasharray="7 5"':'')+'/>';
+  for(const p of s.points){if(!Number.isFinite(p[1]))continue;const sel=selectedX!==null&&Math.abs(p[0]-selectedX)<eps;
+   if(s.points.length<24||sel)svg+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="'+(sel?5:2.6)+'" fill="'+COLOR(s.color)+'" stroke="var(--inset)" stroke-width="1.2"><title>'+esc(s.label+": "+fmt(p[0])+" / "+fmt(p[1],2))+'</title></circle>';
+   if(sel)labels.push({x:X(p[0]),y:Y(p[1]),v:p[1],c:s.color});
+  }
+ }
+
+ const occupied=[],unique=[];
+ for(const p of labels){
+  const same=unique.find(z=>Math.abs(z.x-p.x)<eps&&Math.abs(z.v-p.v)<eps);
+  if(same){same.c="muted";continue;}unique.push({...p});
+ }
+ for(const p of unique){
+  const text=fmt(p.v,2),bw=Math.max(34,text.length*7+12),bh=20;
+  let x=p.x+10;if(x+bw>a.r-2)x=p.x-bw-10;x=clamp(x,a.l+3,a.r-bw-3);
+  const ideal=p.y-27;let y=null;
+  for(const off of [0,24,-24,48,-48,72,-72,96,-96]){
+   const yy=clamp(ideal+off,a.t+3,a.b-bh-3);
+   if(!occupied.some(z=>x<z.x+z.w+3&&x+bw+3>z.x&&yy<z.y+z.h+3&&yy+bh+3>z.y)){y=yy;break;}
+  }
+  if(y===null)continue;occupied.push({x,y,w:bw,h:bh});
+  svg+='<line x1="'+p.x+'" y1="'+p.y+'" x2="'+(x+bw/2)+'" y2="'+(y+bh/2)+'" stroke="'+COLOR(p.c)+'" opacity=".65"/><rect class="point-label-bg" x="'+x+'" y="'+y+'" width="'+bw+'" height="'+bh+'" rx="4"/><text class="value-label" x="'+(x+bw/2)+'" y="'+(y+14)+'" fill="'+COLOR(p.c)+'" text-anchor="middle">'+esc(text)+'</text>';
+ }
+ return chartWrap(svg+'</svg>')+legend(series);
+}
+function bars(labels,series,{stack=false,ytitle="",hi=null,lo=null,selectedIndex=-1,places=1,h=315,yTicks=null,legendEntries=null}={}){
+ const n=labels.length,values=series.flatMap(s=>s.values.filter(Number.isFinite));
+ if(lo===null)lo=stack?0:Math.min(0,...values)<0?-nice(-Math.min(...values)*1.15):0;
+ if(hi===null){const mx=Math.max(0,...(stack?labels.map((_,i)=>sum(series.map(s=>s.values[i]||0))):values));hi=mx>eps?nice(mx*1.15):0;}
+ if(hi<=lo)hi=lo+1;
+ const a=chartAxes({h,lo,hi,ytitle,yTicks,xlabels:labels,positions:labels.map((_,i)=>(i+.5)/n)}),w=(a.r-a.l)/n*.72,Y=a.Y;
+ let svg=a.svg;
+ for(let i=0;i<n;i++){
+  let pos=0,center=a.X((i+.5)/n);
+  if(i===selectedIndex)svg+='<rect x="'+(center-(a.r-a.l)/n/2+2)+'" y="'+a.t+'" width="'+((a.r-a.l)/n-4)+'" height="'+(a.b-a.t)+'" rx="4" fill="var(--violet)" opacity=".08"/>';
+  series.forEach((s,j)=>{let v=s.values[i];if(!Number.isFinite(v))return;
+   const c=s.colors?s.colors[i]:s.color,bw=stack?w:w/series.length*.87,x=stack?center-bw/2:center-w/2+(j+.5)*w/series.length-bw/2,base=stack?pos:0,end=base+v,y=Math.min(Y(base),Y(end)),height=Math.abs(Y(base)-Y(end));
+   if(height>0)svg+='<rect class="bar" x="'+x+'" y="'+y+'" width="'+bw+'" height="'+height+'" rx="2.5" fill="'+COLOR(c)+'" opacity=".92"><title>'+esc(labels[i]+" · "+s.label+" = "+fmt(v,places))+'</title></rect>';
+   
+   if(Math.abs(v)>eps&&(!stack&&n<=9||stack&&height>21)){
+    const font=(!stack&&series.length>1)?Math.min(12,Math.max(9,Math.floor(bw/(Math.max(3,fmt(v,places).length)*.59)))):12;
+    let ty,inside=stack;
+    if(stack)ty=y+height/2+4;
+    else if(v>=0){ty=y-7;if(ty<a.t+12){ty=y+font+3;inside=true;}}
+    else if(y+height+font+7<=a.b-3)ty=y+height+font+5;
+    else if(Y(0)-7>=a.t+12)ty=Y(0)-7;
+    else {ty=Math.min(a.b-6,y+font+5);inside=true;}
+    svg+='<text class="bar-number '+(inside?'inside':'')+'" x="'+(x+bw/2)+'" y="'+ty+'" font-size="'+font+'" fill="'+(inside?'var(--text)':COLOR(c))+'" text-anchor="middle">'+esc(fmt(v,places))+'</text>';
+   }
+   if(stack)pos=end;
+  });
+  if(stack&&pos>eps)svg+='<text class="value-label" x="'+center+'" y="'+Math.max(a.t+12,Y(pos)-6)+'" fill="var(--text)" text-anchor="middle">'+esc(fmt(pos,places))+'</text>';
+ }
+ return chartWrap(svg+'</svg>')+legend(legendEntries||series);
+}
+function makeTable(head,rows,total=null){return '<div class="tabular"><table><thead><tr>'+head.map(x=>'<th scope="col">'+esc(x)+'</th>').join("")+'</tr></thead><tbody>'+rows.map(r=>'<tr'+(r.key?' class="selectable '+(selected===r.key?'sel':'')+'" data-node="'+r.key+'" tabindex="0" style="--rc:'+COLOR(r.key)+'"':'')+'>'+r.cells.map((v,i)=>'<td>'+(i===0&&r.key?'<span class="swatch" style="--cc:'+COLOR(r.key)+'"></span>':'')+esc(v)+'</td>').join("")+'</tr>').join("")+(total?'<tr class="table-total">'+total.map(v=>'<td>'+esc(v)+'</td>').join("")+'</tr>':'')+'</tbody></table></div>';}
+const nodeNames={ref:["Направление","Referral"],done:["Завершённый эпизод","Completed episode"],repeat:["Повтор","Repeat"],queue:["Незавершённый маршрут","Unfinished pathway"],drop:["Выбытие","Exit"]};
+function nodeName(k){return STAGES.find(x=>x.key===k)?name(STAGES.find(x=>x.key===k)):tx(nodeNames[k]);}
+const routeWords={
+ ref:[["Направление","пациента"],["Patient","referral"]],reg:[["Регистрация"],["Registration"]],prep:[["Подготовка"],["Preparation"]],diag:[["Диагностика"],["Diagnostics"]],report:[["Заключение","врача"],["Clinical","report"]],follow:[["Обратная","связь"],["Follow-up"]],done:[["Завершённый","эпизод"],["Completed","episode"]],repeat:[["Повтор"],["Repeat"]],queue:[["Незавершённый","маршрут"],["Unfinished","pathway"]],drop:[["Выбытие"],["Exit"]]
+};
+function routeFlow(m,sim){
+ const nodes=["ref",...STAGES.map(x=>x.key),"done"],x=i=>17+i*218,w=166,h=124,y=34,center=i=>x(i)+w/2,diagX=center(3);
+ const stageIdx=STAGES.findIndex(z=>z.key===selected),row=stageIdx>=0?m.steps[stageIdx]:null;
+ const v={ref:m.referrals,done:m.done,repeat:m.repeats,queue:row?row.queue:m.closing,drop:row?row.exits:m.exits,...Object.fromEntries(m.steps.map(z=>[z.key,z.processed]))};
+ const sub={ref:T("новые заявки","new referrals"),done:T("закрыто","completed"),repeat:T("доп. процедур","extra procedures"),
+ queue:row?T("очередь этапа","stage backlog"):T("по всем этапам","all stages"),drop:row?T("выбытие этапа","stage exits"):T("по всем этапам","all stages"),
+ ...Object.fromEntries(m.steps.map(z=>[z.key,T("обслужены","served")+" / "+fmt(z.effective)]))};
+ const related=new Set([selected]);
+ if(nodes.includes(selected)){const i=nodes.indexOf(selected);if(i>0)related.add(nodes[i-1]);if(i<6)related.add(nodes[i+1]);if(i>0&&i<6){related.add("queue");related.add("drop");if(selected==="diag")related.add("repeat");}}
+ else if(selected==="repeat")related.add("diag");else if(selected==="queue"||selected==="drop")STAGES.forEach(z=>related.add(z.key));
+ const arrow=(d,col,glow,branch=false,marker=true)=>'<path class="route-arrow '+(glow?"glow ":"")+(branch?"branch":"")+'" style="--arc:'+COLOR(col)+'" d="'+d+'"'+(marker?' marker-end="url(#arrow-'+(glow?col:"muted")+')"':'')+'/>';
+ const card=(k,cx,cy,cw=w,ch=h)=>{
+  const txt=tx(routeWords[k]),classes="route-card "+(selected===k?"selected":related.has(k)?"related":""),step=m.steps.find(z=>z.key===k);
+  return '<g class="'+classes+'" data-node="'+k+'" tabindex="0" role="button" aria-pressed="'+(selected===k)+'" aria-label="'+esc(nodeName(k)+", "+fmt(v[k],2)+(step?T(", начальная очередь ",", opening backlog ")+fmt(step.open):""))+'" style="--node:'+COLOR(k)+'"><rect x="'+cx+'" y="'+cy+'" width="'+cw+'" height="'+ch+'" rx="13"/><rect class="node-color" x="'+(cx+8)+'" y="'+(cy+9)+'" width="4" height="'+(ch-18)+'" rx="2" stroke="none"/><g class="node-icon" transform="translate('+(cx+19)+','+(cy+12)+')">'+(icons[k]||icons.queue)+'</g>'+txt.map((s,i)=>'<text class="node-title" x="'+(cx+49)+'" y="'+(cy+24+15*i)+'">'+esc(s)+'</text>').join("")+'<text class="node-num" x="'+(cx+cw/2)+'" y="'+(cy+71)+'" text-anchor="middle">'+fmt(v[k],1)+'</text><text class="node-sub" x="'+(cx+cw/2)+'" y="'+(cy+91)+'" text-anchor="middle">'+esc(sub[k])+'</text>'+(step&&step.open>eps?'<text class="node-sub" style="fill:var(--queue)" x="'+(cx+cw/2)+'" y="'+(cy+110)+'" text-anchor="middle">'+esc(T("С нач. очереди: ","Opening backlog: ")+fmt(step.open))+'</text>':"")+((sim.bottlenecks.includes(k))?'<circle cx="'+(cx+cw-12)+'" cy="'+(cy+11)+'" r="4" fill="var(--red)"><title>'+T("Ограничивает предельный выпуск","Limits maximum throughput")+'</title></circle>':"")+'</g>';
+ };
+ const all=[...nodes,"repeat","queue","drop","muted"],W=1508,by=250,bw=184,bh=116;
+ let svg='<svg class="route-svg" viewBox="0 0 '+W+' 407" role="group" aria-label="'+T("Интерактивная схема маршрута","Interactive patient pathway")+'"><defs>'+all.map(k=>'<marker id="arrow-'+k+'" markerWidth="8" markerHeight="8" refX="6.5" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L7 3.5L0 7Z" fill="'+(k==="muted"?'var(--edge)':COLOR(k))+'"/></marker>').join("")+'</defs>';
+ for(let i=0;i<6;i++){
+  const k=nodes[i+1],a=nodes[i],f=i===0?m.referrals:m.steps[i-1].onward,glow=selected===k||selected===a;
+  svg+=arrow('M'+(x(i)+w+3)+' '+(y+63)+' H'+(x(i+1)-5),glow?(selected===a?a:k):k,glow);
+  svg+='<text class="route-flow-num" x="'+((x(i)+w+x(i+1))/2)+'" y="'+(y+50)+'" text-anchor="middle" fill="'+(glow?COLOR(selected):"var(--muted)")+'">'+fmt(f,1)+'</text>';
+ }
+ // Dedicated repeat loop: two parallel paths below diagnostic card, never crossed by branches.
+ const repeatGlow=selected==="diag"||selected==="repeat",repeatLeft=diagX-28,repeatRight=diagX+28;
+ svg+=arrow('M'+repeatLeft+' '+(y+h+3)+' V'+(by-6),"repeat",repeatGlow,true);
+ svg+=arrow('M'+repeatRight+' '+(by-2)+' V'+(y+h+6),"repeat",repeatGlow,true);
+ // Selected-stage branches share an unobstructed bus on the corresponding side of the repeat loop.
+ const left=row&&stageIdx<2,queueX=left?114:1055,dropX=left?350:1320,anchor=row?(selected==="diag"?diagX+65:center(stageIdx+1)):null,bus=207;
+ if(row){
+  svg+=arrow('M'+anchor+' '+(y+h+3)+' V'+bus+' M'+Math.min(anchor,queueX,dropX)+' '+bus+' H'+Math.max(anchor,queueX,dropX),"muted",false,true,false);
+  svg+=arrow('M'+queueX+' '+bus+' V'+(by-6),"queue",true,true);
+  svg+=arrow('M'+dropX+' '+bus+' V'+(by-6),"drop",true,true);
+ }
+ svg+=nodes.map((k,i)=>card(k,x(i),y)).join("")+card("repeat",diagX-bw/2,by,bw,bh)+card("queue",queueX-bw/2,by,bw,bh)+card("drop",dropX-bw/2,by,bw,bh);
+ svg+='<text x="17" y="386" font-size="12" fill="var(--muted)">'+esc(row?T("Очередь и выбытие: только выбранный этап — ","Queue and exits: selected stage only — ")+nodeName(selected):T("Очередь и выбытие: суммарно по всем этапам","Queue and exits: totals across all stages"))+'</text>';
+ svg+='<text x="17" y="401" font-size="11" fill="var(--dim)">'+T("Повтор — дополнительная операция; не новый пациент. Перенос начальной очереди указан внутри карточек.","Repeat = an additional activity, not a new patient. Opening backlogs are shown within stage cards.")+'</text>';
+ return chartWrap(svg+"</svg>");
+}
+function stageDetail(sim,m){
+ const i=STAGES.findIndex(s=>s.key===selected),stage=i>=0?STAGES[i]:null,row=m.steps[i];
+ let title=nodeName(selected),a,b,c;
+ if(stage){a=tx(stage.desc);b=T("На входе "+fmt(row.available)+"; обработано "+fmt(row.processed)+"; передано дальше "+fmt(row.onward)+".","Available "+fmt(row.available)+"; served "+fmt(row.processed)+"; forwarded "+fmt(row.onward)+".");c=T("Очередь "+fmt(row.queue)+"; выбытие "+fmt(row.exits)+"; загрузка "+pct(row.used)+". ","Queue "+fmt(row.queue)+"; exits "+fmt(row.exits)+"; utilization "+pct(row.used)+". ")+tx(stage.metric);}
+ else if(selected==="ref"){a=T("Новые направления — уникальные пациенты; очередь предыдущего месяца добавляется только на своём этапе.","New referrals are unique patients; previous backlog is added only at its own stage.");b=T("Новые: "+fmt(m.referrals)+", открыто с прошлого месяца: "+fmt(m.opening)+".","New "+fmt(m.referrals)+", carried from previous month "+fmt(m.opening)+".");c=T("Учитывать людей, которые вообще не получили направление, нужно отдельным исследованием доступности.","People who never receive a referral require separate access analysis.");}
+ else if(selected==="done"){a=T("Эпизод закрывается только после последнего этапа и при отсутствии выбытия.","An episode closes only after the final stage and no exit.");b=T("За месяц "+fmt(m.done)+"; за горизонт до месяца "+month+" — "+fmt(m.cumDone)+".","This month "+fmt(m.done)+"; through month "+month+" — "+fmt(m.cumDone)+".");c=T("Доля завершений среди уникальных доступных за месяц: "+pct(m.completion)+". Это не показатель клинического результата.","Completion among all unique patients available this month: "+pct(m.completion)+". This is not a clinical outcome.");}
+ else if(selected==="repeat"){a=T("Доля пациентов проходит ровно одно дополнительное исследование в этом же месяце.","A share has exactly one extra examination within the same month.");b=T("Доп. процедур: "+fmt(m.repeats)+". Всего диагностических операций: "+fmt(m.steps[2].visits)+".","Extra procedures "+fmt(m.repeats)+". Total diagnostic activities "+fmt(m.steps[2].visits)+".");c=T("Повтор уменьшает эффективную мощность до "+fmt(sim.effective[2])+" уникальных пациентов. Клинически необходимые повторы не следует считать браком.","Repeats reduce effective capacity to "+fmt(sim.effective[2])+" unique patients. Clinically necessary repeats are not defects.");}
+ else if(selected==="queue"){a=T("Пациент не выбыл: остаётся на том этапе, где не хватило мощности, и переносится на следующий месяц.","The patient remains at the constrained stage and carries to next month; not an exit.");b=T("Осталось "+fmt(m.closing)+"; начало месяца "+fmt(m.opening)+".","Closing backlog "+fmt(m.closing)+"; opening "+fmt(m.opening)+".");c=T("Незавершение в месяце не означает отказ в помощи. Контролировать длительность ожидания отдельно.","Not completed within month does not mean denied care. Monitor waiting duration separately.");}
+ else {a=T("Выбытие после оказанной операции: пациент не переходит на следующий этап и больше не входит в модель.","Exit after a served activity: patient does not forward and leaves this model.");b=T("Выбыло за месяц "+fmt(m.exits)+"; накопленно "+fmt(m.cumDrop)+".","Exits this month "+fmt(m.exits)+"; cumulative "+fmt(m.cumDrop)+".");c=T("Причины могут быть различны; модель не отличает клинически обоснованное прекращение и потерю контакта.","Exit reasons differ; this model does not distinguish appropriate closure from lost follow-up.");}
+ return '<div class="route-detail" style="--rc:'+COLOR(selected)+'"><div><strong>'+esc(title)+'</strong><p>'+esc(a)+'</p></div><div><strong>'+T("Поток и состояние","Flow & status")+'</strong><p>'+esc(b)+'</p></div><div><strong>'+T("Управленческий акцент","Management focus")+'</strong><p>'+esc(c)+'</p></div></div>';
+}
+function sankey(m){
+ const W=1250,xs=[180,385,590,795,1000],barW=15,sourceX=17,lastX=1212,
+  scale=142/Math.max(1,m.referrals,m.done,...m.steps.map(z=>z.available)),h=n=>Math.max(0,n)*scale;
+ const main=[],ribbons=[],extra=[];
+ const maxOpen=Math.max(0,...m.steps.map(z=>h(z.open))),maxMain=Math.max(h(m.referrals),h(m.done),...m.steps.map(z=>h(z.available))),maxBranch=Math.max(0,...m.steps.flatMap(z=>[h(z.queue),h(z.exits)]));
+ const Y=maxOpen>eps?maxOpen+84:58,branchY=Y+maxMain+38,H=branchY+maxBranch+44;
+ function flow(x1,y1,x2,y2,val,color,key,tag,related=[],port=x2){
+  if(val<eps)return;const a=h(val),d=(port-x1)*.52,active=key===selected||related.includes(selected),op=active?.83:.40;
+  // A port before the destination keeps the main incoming ribbon in the lower band
+  // before the opening-stock ribbon joins the upper band, so they cannot cross.
+  const path='M'+x1+' '+y1+' C'+(x1+d)+' '+y1+' '+(port-d)+' '+y2+' '+port+' '+y2+(port!==x2?' H'+x2:'')+' L'+x2+' '+(y2+a)+(port!==x2?' H'+port:'')+' C'+(port-d)+' '+(y2+a)+' '+(x1+d)+' '+(y1+a)+' '+x1+' '+(y1+a)+' Z';
+  ribbons.push('<path class="ribbon" data-node="'+key+'" fill="'+COLOR(color)+'" opacity="'+op+'" d="'+path+'"><title>'+esc(tag)+': '+fmt(val,2)+'</title></path>');
+ }
+ function rect(x,y,v,color,key){
+  if(v>eps)main.push('<rect data-node="'+key+'" x="'+x+'" y="'+y+'" width="'+barW+'" height="'+h(v)+'" rx="2" fill="'+COLOR(color)+'" stroke="'+(key===selected?'var(--text)':'none')+'" stroke-width="1.5"/>');
+  else main.push('<line x1="'+x+'" x2="'+(x+barW)+'" y1="'+y+'" y2="'+y+'" stroke="var(--edge)" stroke-width="1"/>');
+ }
+ function label(x,y,text,cls="",color=null,anchor="middle"){return '<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" class="'+cls+'" '+(color?'style="fill:'+COLOR(color)+'"':'')+'>'+esc(text)+'</text>';}
+ function groupNode(k,content){return '<g class="s-node" data-node="'+k+'" tabindex="0" role="button" aria-label="'+esc(nodeName(k))+'">'+content+'</g>';}
+ function incoming(x1,x2,v,color,key,tag,next){
+  const open=next?next.open:0,port=open>eps?x2-78:x2,target=Y+h(open);
+  flow(x1,Y,x2,target,v,color,key,tag,next?[next.key]:["done"],port);
+  if(h(v)>=17){
+   const lx=open>eps?(port+x2)/2:(x1+x2)/2,ly=open>eps?target+h(v)/2+4:Y+h(v)/2+4;
+   extra.push(label(lx,ly,fmt(v),"s-flowvalue"));
+  }
+ }
+ rect(sourceX,Y,m.referrals,"ref","ref");extra.push(groupNode("ref",label(sourceX,Y-27,T("Новые","New"),"s-title",null,"start")+label(sourceX,Y-10,fmt(m.referrals),"s-amount","ref","start")));
+ incoming(sourceX+barW,xs[0],m.referrals,"ref","ref",T("Новые направления","New referrals"),m.steps[0]);
+ m.steps.forEach((z,i)=>{
+  const x=xs[i],k=z.key,xx=i===4?lastX:xs[i+1],next=m.steps[i+1];
+  incoming(x+barW,xx,z.onward,k,k,T("Передано дальше","Forwarded"),next);
+  if(z.open>eps){
+   const sx=x-78,sy=36;
+   rect(sx,sy,z.open,"queue","queue");flow(sx+barW,sy,x,Y,z.open,"queue","queue",T("Очередь на начало","Opening backlog"),[k]);
+   extra.push(groupNode("queue",label(sx+7,18,T("Из очереди","From backlog"),"s-branch","queue")+label(sx+7,32,fmt(z.open),"s-value","queue")));
+  }
+  const qx=x+50,dx=x+127,qy=branchY,dy=branchY;
+  flow(x+barW,Y+h(z.onward),qx,qy,z.queue,"queue","queue",name(STAGES[i])+" · "+T("очередь","queue"),[k]);
+  flow(x+barW,Y+h(z.onward+z.queue),dx,dy,z.exits,"drop","drop",name(STAGES[i])+" · "+T("выбытие","exit"),[k]);
+  rect(x,Y,z.available,k,k);
+  extra.push(groupNode(k,label(x+20,Y-30,short(STAGES[i]),"s-title",k,"start")+label(x+20,Y-13,fmt(z.available),"s-amount",k,"start")));
+  if(z.queue>eps){rect(qx,qy,z.queue,"queue","queue");extra.push(groupNode("queue",label(qx+7,qy+h(z.queue)+28,T("Очередь","Queue"),"s-branch","queue")+label(qx+7,qy+h(z.queue)+14,fmt(z.queue),"s-value","queue")));}
+  if(z.exits>eps){rect(dx,dy,z.exits,"drop","drop");extra.push(groupNode("drop",label(dx+7,dy+h(z.exits)+28,T("Выбытие","Exit"),"s-branch","drop")+label(dx+7,dy+h(z.exits)+14,fmt(z.exits),"s-value","drop")));}
+ });
+ rect(lastX,Y,m.done,"done","done");extra.push(groupNode("done",label(lastX+15,Y-30,T("Завершено","Complete"),"s-title","done","end")+label(lastX+15,Y-13,fmt(m.done),"s-amount","done","end")));
+ const svg='<svg class="sankey-svg" viewBox="0 0 '+W+' '+H+'" role="group" aria-label="'+T("Диаграмма Sankey с балансом пациентов","Patient balance Sankey diagram")+'">'+ribbons.join("")+main.join("")+extra.join("")+'</svg>';
+ return chartWrap(svg)+legend([{label:T("Последовательный поток","Forward flow"),color:"prep"},{label:T("Перенос очереди","Backlog carryover"),color:"queue"},{label:T("Выбытие","Exits"),color:"drop"}]);
+}
+function bottleneck(sim){return sim.bottlenecks.map(k=>nodeName(k)).join(" · ");}
+function monthlyBalance(m){return T("Баланс месяца: ","Monthly balance: ")+fmt(m.referrals)+" + "+fmt(m.opening)+" = "+fmt(m.done)+" + "+fmt(m.closing)+" + "+fmt(m.exits);}
+function routePane(sim,m){
+ const table=makeTable([T("Этап","Stage"),T("Нач. очередь","Opening"),T("Вход","Inflow"),T("Обслужены","Served"),T("Далее","Forward"),T("Выбытие","Exits"),T("Кон. очередь","Closing")],m.steps.map(z=>({key:z.key,cells:[nodeName(z.key),fmt(z.open),fmt(z.incoming),fmt(z.processed),fmt(z.onward),fmt(z.exits),fmt(z.queue)]})));
+ const b=monthlyBalance(m);
+ $("routeMap").innerHTML=header(T("Схема маршрута пациента","Patient pathway map"),T("Выберите этап или исход — карточка, стрелки и связанные показатели подсветятся.","Select a stage or outcome to highlight its card, arrows and linked indicators."))+routeFlow(m,sim)+stageDetail(sim,m);
+ $("plots0").innerHTML=
+ panel(T("Sankey · баланс уникальных пациентов","Sankey · unique patient balance"),sankey(m)+note('<strong>'+esc(b)+'</strong><br>'+T("Новые + остаток на начало = завершённые + незавершённые + выбывшие. Толщина лент пропорциональна ожидаемому потоку. Повторы ("+fmt(m.repeats)+") не создают новых пациентов.","New + opening backlog = completed + unfinished + exits. Ribbon widths are proportional to expected flows. Repeats ("+fmt(m.repeats)+") do not create new patients."),"good"),T("Месяц "+month+" · на каждом этапе учитывается и собственная очередь","Month "+month+" · each stage also receives its own opening backlog"))+
+ panel(T("Детальный баланс по этапам","Detailed stage balance"),table+note(T("Числа являются ожидаемыми значениями и округлены только при выводе. Обработанные на разных этапах — не независимые пациенты, их нельзя складывать как число людей.","Values are expectations, rounded only for display. People served at different stages are not independent patients; do not add them as unique people.")));
+}
+function selectedStage(){return STAGES.findIndex(s=>s.key===selected)>=0?STAGES.findIndex(s=>s.key===selected):2;}
+function capacityPane(sim,m){
+ const labels=STAGES.map(short),ii=selectedStage(),z=m.steps[ii],colors=STAGES.map(s=>s.key);
+ const loads=bars(labels,[{label:T("Номинальные слоты","Nominal slots"),color:"violet",values:sim.caps},{label:T("Эффективно: уникальные","Effective: unique"),color:"blue",values:sim.effective},{label:T("Фактически обслужены","Actually served"),color:"aqua",values:m.steps.map(x=>x.processed),colors}],{ytitle:T("Слоты / пациенты за месяц","Slots / patients per month"),selectedIndex:ii});
+ const utilization=bars(labels,[{label:T("Загрузка","Utilization"),color:"aqua",colors,values:m.steps.map(x=>x.used===null?null:100*x.used)}],{ytitle:"%",hi:120,yTicks:[0,20,40,60,80,100,120],selectedIndex:ii});
+ const demandBound=bars(labels,[{label:T("Предел завершений с учётом последующих потерь","Completion limit after downstream exits"),color:"violet",colors,values:sim.bounds}],{ytitle:T("Завершения / месяц","Completions / month"),selectedIndex:ii});
+ const xKey="cap_"+z.key,cPoints=seq(0,SPEC[xKey].max,5),baseCap=sim.caps[ii],series=[
+  {label:T("Предельная мощность цепи","Chain capacity limit"),color:"aqua",points:cPoints.map(n=>[n,Math.min(...sim.bounds.map((b,i)=>i===ii?n/sim.factor[i]*sim.surv[i]:b))])},
+  {label:T("Завершения в выбранном месяце","Completions in selected month"),color:"violet",points:cPoints.map(n=>[n,compute({...sim.s,horizon:month,[xKey]:n}).months[month-1].done])}
+ ];
+ const add=compute({...sim.s,horizon:month,[xKey]:Math.min(300,baseCap+25)}).months[month-1].done-m.done;
+ const table=makeTable([T("Подразделение","Department"),T("Слоты","Slots"),T("Операции","Activities"),T("Загрузка","Load"),T("Свободно слотов","Unused slots"),T("Очередь","Backlog"),T("Предел завершений","Completion limit")],m.steps.map((s,i)=>({key:s.key,cells:[nodeName(s.key),fmt(s.cap),fmt(s.visits),pct(s.used),fmt(s.spare),fmt(s.queue),fmt(sim.bounds[i])]})));
+ $("plots1").innerHTML=
+ panel(T("Пропускная способность и выпуск","Capacity & throughput"),'<div class="mini-grid">'+mini(T("Предел цепи при достаточном спросе","Chain limit with sufficient demand"),fmt(sim.bound),"aqua")+mini(T("Ограничивающий этап","Limiting stage"),bottleneck(sim),"red")+mini(T("С учётом нового спроса","With new demand"),fmt(sim.ceiling),"blue")+'</div>'+loads+note(T("Номинальная мощность — число операций, эффективная — уникальные пациенты после учёта требуемых повторов. Узкое место определяется по предельному числу завершений в устойчивой цепи без начальной очереди. Запасы между этапами могут временно менять фактический выпуск.","Nominal capacity counts activities; effective capacity counts unique patients after repeats. The limiting stage is defined by maximum completions in a steady chain without opening backlog. Intermediate queues may temporarily change observed output.")))+
+ '<div class="twocol">'+panel(T("Фактическая загрузка","Actual utilization"),utilization+note(T("При нулевой мощности загрузка не определена (—). 100% в пакетной модели не означает стационарную очередь M/M/1.","Utilization is undefined (—) for zero capacity. 100% in the batch model does not imply a stationary M/M/1 queue.")))+panel(T("Сопоставимые ограничения","Comparable completion limits"),demandBound)+'</div>'+
+ panel(T("Что произойдёт при расширении выбранного этапа?","What if the selected stage expands?"),'<label>'+T("Этап","Stage")+' <select id="sweepStage" class="control-select" aria-label="'+T("Этап для анализа","Stage for analysis")+'">'+STAGES.map(s=>'<option value="'+s.key+'" '+(z.key===s.key?"selected":"")+'>'+esc(name(s))+'</option>').join("")+'</select></label><div class="mini-grid">'+mini(T("Текущая мощность","Current capacity"),fmt(baseCap),z.key)+mini(T("Фактический выпуск","Current completions"),fmt(m.done),"done")+mini(T("Доп. выпуск при +25 слотах (до 300)","Extra completions with +25 slots (up to 300)"),(add>=0?"+":"")+fmt(add),"aqua")+'</div>'+lines(series,{xMin:0,xMax:300,xTicks:[0,50,100,150,200,250,300],selectedX:baseCap,ytitle:T("Завершения за месяц","Completions/month"),xtitle:T("Слоты выбранного этапа","Slots at selected stage")})+note(T("При расчёте линии фактического выпуска заново симулируются все месяцы от начала при изменённой мощности. Горизонтальная часть показывает, что расширение уже не увеличивает выпуск.","The actual-output curve reruns all months from the start with changed capacity. A plateau indicates that expansion no longer raises throughput.")))+
+ panel(T("Диагностика ограничений","Bottleneck diagnostics"),table);
+}
+let waitingView="full";
+function queuePane(sim,m){
+ const mm=mm1(sim.s.rho/100,sim.s.service),lastRho=waitingView==="detail"?95:99,rhos=seq(10,lastRho),months=sim.months.map(z=>z.m);
+ const backlog=bars(months.map(x=>fmt(x)),STAGES.map((s,i)=>({label:name(s),color:s.key,values:sim.months.map(m=>m.steps[i].queue)})),{stack:true,ytitle:T("Пациентов в конце месяца","Patients at month end"),selectedIndex:month-1});
+ const curves=lines([{label:T("Незавершённые на конец","Closing backlog"),color:"queue",points:[[0,sim.s.initial],...sim.months.map(z=>[z.m,z.closing])]},
+ {label:T("Завершено за месяц","Completed this month"),color:"done",points:sim.months.map(z=>[z.m,z.done])},
+ {label:T("Новые направления за месяц","Monthly referrals"),color:"ref",dash:true,points:sim.months.map(z=>[z.m,z.referrals])}],{xMin:0,xMax:sim.s.horizon,xTicks:seq(0,sim.s.horizon),selectedX:month,ytitle:T("Пациенты (запас / поток за месяц)","Patients (stock / monthly flow)"),xtitle:T("Месяц","Month")});
+ const waiting=lines([{label:"Wq · "+T("ожидание","waiting"),color:"pink",points:rhos.map(r=>[r,mm1(r/100,sim.s.service).wait])},{label:"W · "+T("в системе","in system"),color:"blue",points:rhos.map(r=>[r,mm1(r/100,sim.s.service).total])}],{xMin:10,xMax:lastRho,xTicks:[10,20,40,60,80,90,lastRho],selectedX:sim.s.rho<=lastRho?sim.s.rho:null,ytitle:T("Минуты","Minutes"),xtitle:T("Предлагаемая загрузка ρ, %","Offered utilization ρ, %")});
+ const rowTable=makeTable([T("Загрузка","Utilization"),T("Wq, мин.","Wq, min"),T("W, мин.","W, min"),"Lq"],[50,80,90,95,99].map(r=>{const a=mm1(r/100,sim.s.service);return {cells:[fmt(r)+"%",fmt(a.wait),fmt(a.total),fmt(a.Lq,2)]};}));
+ $("plots2").innerHTML=
+ panel(T("Нелинейная цена полной загрузки · M/M/1","Nonlinear cost of utilization · M/M/1"),
+ '<div class="mini-grid">'+mini(T("Ожидание Wq","Waiting Wq"),fmt(mm.wait)+" "+T("мин","min"),"pink")+mini(T("Время в системе W","System time W"),fmt(mm.total)+" "+T("мин","min"),"blue")+mini(T("Очередь Lq, человек","Mean queue Lq, people"),fmt(mm.Lq,2),"queue")+'</div><label>'+T("Масштаб кривой: ","Curve view: ")+'<select id="waitingView" class="control-select"><option value="full" '+(waitingView==="full"?"selected":"")+'>'+T("Полный · 10–99%","Full · 10–99%")+'</option><option value="detail" '+(waitingView==="detail"?"selected":"")+'>'+T("Детальный · 10–95%","Detail · 10–95%")+'</option></select></label>'+waiting+(sim.s.rho>lastRho?note(T("Текущая загрузка за пределами детального графика; KPI и таблица сохраняют точные значения.","Current utilization is outside the detailed chart; KPIs and table retain exact values.")):"")+rowTable+note(T("Это отдельная условная стационарная модель одного канала (M/M/1): пуассоновский вход, экспоненциальное обслуживание, ρ<1. Ползунок ρ — предлагаемая загрузка, а не фактическая месячная загрузка подразделения. При ρ≥1 стационарного среднего ожидания нет. Закон Литтла применяем к устойчивой системе, не к растущему остатку.","This is a separate illustrative stationary single-server model (M/M/1): Poisson arrivals, exponential service, ρ<1. ρ is offered utilization, not measured monthly departmental utilization. At ρ≥1 no stationary mean waiting exists. Little’s law applies to stable systems, not a growing backlog."),"warn"))+
+ panel(T("Динамика очереди и выпуска","Backlog & throughput over time"),curves+note(T("Очередь — запас на конец месяца, новые направления и завершения — потоки за месяц. Оси имеют одну единицу (пациенты), но разные временные определения.","Backlog is an end-of-month stock; referrals and completions are monthly flows. Units are people, but the time meanings differ.")))+
+ panel(T("Где накапливается очередь?","Where does the backlog accumulate?"),backlog+makeTable([T("Месяц","Month"),T("На начало","Opening"),T("Новые","New"),T("Закрыто","Complete"),T("Выбыло","Exits"),T("На конец","Closing")],sim.months.map(z=>({cells:[fmt(z.m),fmt(z.opening),fmt(z.referrals),fmt(z.done),fmt(z.exits),fmt(z.closing)]}))));
+}
+function costPane(sim,m){
+ const costs=bars(STAGES.map(short),[{label:"FC",color:"violet",values:m.steps.map(x=>x.fc)},{label:T("Доп. мощности","Extra capacity"),color:"amber",values:m.steps.map(x=>x.expansion)},{label:"VC",color:"aqua",values:m.steps.map(x=>x.vc)}],{stack:true,ytitle:T("тыс. ₸ за месяц","KZT k/month")});
+ const cash=bars([T("Выручка","Revenue"),T("FC","FC"),T("Мощность +","Extra cap."),T("VC","VC"),T("Результат","Result")],[{label:T("Денежные показатели","Financial amounts"),color:"violet",values:[m.rev,m.fc,m.expansion,m.vc,m.result],colors:["done","violet","amber","aqua",m.result<0?"red":"green"]}],{ytitle:T("тыс. ₸","KZT k"),legendEntries:[{label:T("Выручка","Revenue"),color:"done"},{label:"FC",color:"violet"},{label:T("Мощность +","Extra capacity"),color:"amber"},{label:"VC",color:"aqua"},{label:T("Результат","Result"),color:m.result<0?"red":"green"}]});
+ const cLine=lines([{label:T("Себестоимость завершения","Cost per completion"),color:"diag",points:sim.months.map(z=>[z.m,z.unit])},{label:T("Ожидаемая выручка на завершение","Expected revenue per completion"),color:"done",dash:true,points:sim.months.map(z=>[z.m,sim.s.tariff*sim.s.paid/100])}],{xMin:1,xMax:sim.s.horizon,xTicks:seq(1,sim.s.horizon),selectedX:month,ytitle:T("тыс. ₸ / завершение","KZT k / completion"),xtitle:T("Месяц","Month")});
+ const balance=[{label:T("Завершены","Completed"),color:"done",v:m.cumDone},{label:T("Незавершены","Unfinished"),color:"queue",v:m.closing},{label:T("Выбыли","Exited"),color:"drop",v:m.cumDrop}];
+ const prog='<div class="progress">'+balance.map(x=>'<div style="background:'+COLOR(x.color)+';width:'+(m.cumIn>0?100*x.v/m.cumIn:0)+'%" title="'+esc(x.label+" "+fmt(x.v))+'"></div>').join("")+'</div>'+legend(balance)+makeTable([T("Исход","Outcome"),T("Пациенты","Patients"),T("Доля","Share")],balance.map(x=>({cells:[x.label,fmt(x.v),m.cumIn>0?pct(x.v/m.cumIn):"—"]})),[T("Всего (вкл. начальную очередь)","Total incl. initial backlog"),fmt(m.cumIn),m.cumIn>0?"100%":"—"]);
+ const table=makeTable([T("Этап","Stage"),T("FC","FC"),T("Мощность +","Extra cap."),T("VC","VC"),"TC"],m.steps.map(z=>({key:z.key,cells:[nodeName(z.key),fmt(z.fc),fmt(z.expansion),fmt(z.vc),fmt(z.cost)]})),[T("Всего","Total"),fmt(m.fc),fmt(m.expansion),fmt(m.vc),fmt(m.cost)]);
+ $("plots3").innerHTML=
+ panel(T("Экономика завершённого маршрута","Economics of a completed pathway"),'<div class="mini-grid">'+mini(T("Полная себестоимость завершения","Full cost per completion"),m.unit===null?"—":money(m.unit),"diag")+mini(T("Результат месяца","Monthly result"),money(m.result),m.result<0?"red":"green")+mini(T("Накопленная себестоимость завершения","Cumulative cost per completion"),m.cumUnit===null?"—":money(m.cumUnit),"blue")+'</div>'+cash+note(T("Тариф полной безубыточности при текущем выпуске: ","Break-even tariff at current output: ")+(m.done>eps&&sim.s.paid>0?money(m.cost/(m.done*sim.s.paid/100)):"—")+". "+T("Учитывается доля оплаченных завершений.","Accounts for the paid share of completions."))+note(T("TC включает фиксированные пулы, плату за прирост слотов сверх базовой мощности и переменные расходы всех фактически обработанных операций, в том числе повторных и по незавершённым маршрутам. При сокращении мощности фиксированные пулы не уменьшаются автоматически. В отличие от симулятора № 1 здесь применяется самостоятельная пооперационная модель затрат: базовые 3 265 тыс. ₸ не должны совпадать с 3 200 тыс. ₸ в первом симуляторе.","TC includes fixed pools, added-slot fees above baseline capacity and variable costs of all performed activities, including repeats and unfinished pathways. Reducing capacity does not automatically reduce fixed pools. Unlike simulator 1, this uses a separate activity-level costing model: baseline KZT 3,265k need not equal KZT 3,200k in simulator 1.")))+
+ panel(T("Затраты по подразделениям","Cost by department"),costs+table)+
+ panel(T("Себестоимость завершения по месяцам","Cost per completion by month"),cLine+note(T("Это затраты месяца / число завершений месяца, а не индивидуальная costing-оценка конкретного пациента. Нулевой выпуск — показатель не определён; накопленный показатель сглаживает перенос между месяцами.","Monthly cost divided by monthly completions, not an individual patient costing estimate. With zero completions the ratio is undefined; the cumulative ratio smooths carryover between months.")))+
+ panel(T("Создание ценности: завершение и доступность","Value creation: completion & access"),'<div class="mini-grid">'+mini(T("Завершено из доступных за месяц","Completed from monthly available pool"),pct(m.completion),"done")+mini(T("Накопленная доля завершений","Cumulative completion share"),pct(m.cumCompletion),"aqua")+mini(T("Выбытие накопленно","Cumulative exits"),fmt(m.cumDrop),"drop")+'</div>'+prog+note(T("Завершение маршрута — процессный показатель, не доказательство улучшения здоровья. Для оценки ценности дополнить клиническими результатами, PROMs/PREMs, сроками ожидания и доступностью. Учитывайте тех, кто не смог даже получить направление.","Completion is a process indicator, not evidence of better health. Add clinical outcomes, PROMs/PREMs, waiting times and equitable access. Include people unable even to obtain a referral."),"warn"));
+}
+function commonMonth(s){return compute({...s,horizon:Math.max(month,s.horizon||1)});}
+function scenarioPane(sim,m){
+ const baseline=commonMonth(defaults()),reg=commonMonth({...defaults(),cap_reg:200}),diag=commonMonth({...defaults(),cap_diag:125});
+ const cases=[{label:T("База","Base"),sim:baseline},{label:T("Рег. 200","Reg. 200"),sim:reg},{label:T("Диагн. 125","Diag. 125"),sim:diag},{label:T("Текущий","Current"),sim},...(saved.A?[{label:"A",sim:commonMonth(saved.A)}]:[]),...(saved.B?[{label:"B",sim:commonMonth(saved.B)}]:[])].map(x=>({...x,m:x.sim.months[month-1]}));
+ const actions='<div class="scenario-actions"><button class="btn primary" data-action="saveA">'+T("Сохранить как A","Save as A")+'</button><button class="btn primary" data-action="saveB">'+T("Сохранить как B","Save as B")+'</button><button class="btn" data-action="loadA" '+(!saved.A?"disabled":"")+'>'+T("Загрузить A","Load A")+'</button><button class="btn" data-action="loadB" '+(!saved.B?"disabled":"")+'>'+T("Загрузить B","Load B")+'</button><button class="btn subtle" data-action="clearSaved">'+T("Очистить A/B","Clear A/B")+'</button><button class="btn" data-action="export">'+T("Экспорт CSV","Export CSV")+'</button></div>';
+ const labels=cases.map(x=>x.label);
+ const completion=bars(labels,[{label:T("Завершено","Completed"),color:"done",values:cases.map(x=>x.m.done)},{label:T("Очередь на конец","Closing backlog"),color:"queue",values:cases.map(x=>x.m.closing)}],{ytitle:T("Пациенты (месячный выпуск / остаток)","Patients (monthly output / stock)"),selectedIndex:3});
+ const profit=bars(labels,[{label:T("Результат месяца","Monthly result"),color:"violet",colors:cases.map(x=>x.m.result<0?"red":"green"),values:cases.map(x=>x.m.result)}],{ytitle:T("тыс. ₸","KZT k"),selectedIndex:3,legendEntries:[{label:T("Неотрицательный результат","Non-negative result"),color:"green"},{label:T("Убыток","Loss"),color:"red"}]});
+ const table=makeTable([T("Сценарий","Scenario"),T("Предел","Limit"),T("Закрыто","Complete"),T("Очередь","Backlog"),T("Доп. процедуры","Repeats"),T("Доля накопл.","Cum. share"),T("AC, тыс. ₸","AC, KZT k"),T("Результат, тыс. ₸","Result, KZT k")],cases.map(x=>({cells:[x.label,fmt(x.sim.bound),fmt(x.m.done),fmt(x.m.closing),fmt(x.m.repeats),pct(x.m.cumCompletion),fmt(x.m.unit,2),fmt(x.m.result)]})));
+ $("plots4").innerHTML=panel(T("Сравнение управленческих решений · месяц "+month,"Management choice comparison · month "+month),actions+table+note(T("База и два контрольных сценария используют неизменные базовые настройки. A/B сохраняют весь набор параметров. Все решения сравниваются в одном и том же месяце; для сохранённых сценариев при необходимости горизонт продлевается без изменения параметров.","Base and two reference scenarios use their original settings. A/B retain all model parameters. All decisions are compared at the same month; saved horizons are extended if necessary without changing inputs.")))+
+ panel(T("Выпуск и накопленный остаток","Output and backlog"),completion)+
+ panel(T("Финансовый результат","Financial result"),profit+note(T("Не увеличивайте мощность отдельного этапа только из-за его загрузки. Сравнивайте предельный выпуск, очередь, расходы и причины выбытия; низкий финансовый результат сам по себе не оправдывает отказ в необходимой помощи.","Do not expand a single stage only because it is busy. Compare marginal output, queue, costs and reasons for exit; a poor financial result alone does not justify denying necessary care.")));
+}
+function casePane(sim,m){
+ const b=compute(defaults()).months[0],r=compute({...defaults(),cap_reg:200}).months[0],d=compute({...defaults(),cap_diag:125}).months[0];
+ $("caseContent").innerHTML=panel(T("Практический кейс · директор диагностического центра","Case · diagnostic centre director"),
+ '<p>'+T("Центр получает 150 новых направлений ежемесячно. Пять подразделений работают с ограниченными мощностями. Задача руководителя — повысить завершение эпизодов и доступность без необоснованного роста затрат.","A centre receives 150 new referrals each month. Five departments have limited capacity. The director must increase completions and access without unjustified expenditure.")+'</p><ol class="case-list"><li>'+T("Сравните базу, расширение регистрации до 200 и диагностики до 125. Объясните перемещение узкого места и изменение финансового результата; сохраните два решения A/B.","Compare baseline, registration to 200 and diagnostics to 125. Explain the bottleneck shift and financial change; save two A/B scenarios.")+'</li><li>'+T("Включите 20% повторов и 5% выбытия после диагностики. Проследите изменение Sankey, нагрузки, очередей и себестоимости. Сравните снижение повторов с увеличением мощности.","Set repeats to 20% and exits after diagnostics to 5%. Observe Sankey, workload, queues and costs. Compare repeat reduction with capacity expansion.")+'</li><li>'+T("Сравните условное M/M/1 при 80%, 95% и 99% загрузки. Объясните, почему полная загрузка не равна эффективности.","Compare illustrative M/M/1 at 80%, 95% and 99%. Explain why full utilization is not efficiency.")+'</li><li>'+T("Подготовьте рекомендацию на 80–120 слов: приоритетное действие, расчёт прироста, влияние на очередь и доступность, критерии качества, условие пересмотра.","Write an 80–120-word recommendation: priority action, incremental calculation, effect on backlog and access, quality criteria and revision trigger.")+'</li></ol>'+
+ '<details class="method"><summary>'+T("Контрольный расчёт для первого задания","Worked check for task 1")+'</summary>'+makeTable([T("Сценарий","Scenario"),T("Завершено","Complete"),T("Очередь","Backlog"),T("TC, тыс. ₸","TC, KZT k"),T("Результат, тыс. ₸","Result, KZT k")],[{cells:[T("База","Base"),fmt(b.done),fmt(b.closing),fmt(b.cost),fmt(b.result)]},{cells:[T("Рег. 200","Reg. 200"),fmt(r.done),fmt(r.closing),fmt(r.cost),fmt(r.result)]},{cells:[T("Диагн. 125","Diag. 125"),fmt(d.done),fmt(d.closing),fmt(d.cost),fmt(d.result)]}])+note(T("Расширение регистрации не повышает выпуск; диагностика 125 переносит предел на обратную связь (120). Результат зависит от всех понесённых операций и доплаты за слоты; сравнивать нужно с текущей базой.","Registration expansion does not raise output; diagnostics 125 shifts the limit to follow-up (120). Results reflect all performed activities and added-slot fees; compare against baseline."))+'</details>')+
+ panel(T("Границы применения модели","Model limitations"),
+ '<ul class="case-list"><li>'+T("Месячные потоки детерминированы: дробные значения — математические ожидания, а не части людей. Предел цепи предполагает достаточный спрос, неизменные параметры и отсутствие временного использования начальных очередей; фактический выпуск учитывает все запасы пациентов.","Monthly flows are deterministic: fractional figures are expectations, not fractional patients. The chain limit assumes sufficient demand, constant parameters and no temporary use of opening backlog; actual output accounts for all patient stocks.")+'</li><li>'+T("Все этапы могут быть пройдены за один месяц. Незавершённые пациенты остаются в очередях своих этапов. Повтор диагностики — одна дополнительная операция, а не новый пациент. Медицинские приоритеты, клинические исходы и дефицит материалов отдельно не моделируются.","All stages may be completed in one month. Unfinished patients remain in the respective stage queues. A diagnostic repeat is one extra activity, not a new patient. Clinical priorities, health outcomes and material shortages are not separately modelled.")+'</li><li>'+T("Фиксированные затраты относятся к данному маршруту. Доплата за расширение мощности — учебное допущение. Оплата влияет на выручку, но не меняет объём оказанной помощи.","Fixed costs belong to this pathway. Added-capacity fees are teaching assumptions. Payment affects revenue, not care volume.")+'</li><li>'+T("M/M/1 — отдельная условная модель стационарного ожидания одного канала, а не прогноз месячной очереди.","M/M/1 is a separate illustrative stationary single-channel waiting model, not a forecast of monthly backlog.")+'</li></ul>')+
+ panel(T("Методологические источники шестой лекции","Methodological sources from lecture 6"),'<ul class="source-list"><li>Street, A., Gutacker, N. <em>Health Economics.</em> Cambridge University Press, 2023. DOI: <a href="https://doi.org/10.1017/9781009325974" target="_blank" rel="noopener noreferrer">10.1017/9781009325974</a>. '+T("Производительность, стоимость и качество.","Productivity, costs and quality.")+'</li><li>Musgrove, P. (ed.). <em>Health Economics in Development.</em> World Bank, 2004. '+T("Главы 4 и 7: ресурсные ограничения, организация помощи и затраты.","Chapters 4 and 7: resource constraints, care organization and cost.")+'</li><li>Alwan et al. (eds.). <em>Country-Led Priority Setting for Health.</em> DCP4, Vol. 1. World Bank, 2025. '+T("Глава 17: маршрут и оказание медицинской помощи.","Chapter 17: pathways and care delivery.")+'</li><li>WHO &amp; World Bank. <em>Tracking Universal Health Coverage: 2025 Global Monitoring Report.</em> '+T("Раздел 2.3: неудовлетворённая потребность и барьеры доступа.","Section 2.3: unmet need and access barriers.")+'</li><li>MIT OpenCourseWare. <em>Introduction to Manufacturing Systems.</em> M/M/1.</li></ul>'+note(T("Источники и методологические ориентиры перенесены из лекции 6. Все числовые параметры симулятора — синтетические учебные значения, не эмпирическая оценка медицинской организации.","Sources and methodological pointers follow lecture 6. All simulator inputs are synthetic teaching values, not empirical estimates for a medical organization.")))+
+ panel(T("Глоссарий","Glossary"),'<div class="glossary">'+[
+ ["Throughput",T("Пропускная способность и выпуск","Capacity and throughput"),T("Пропускная способность — предельно возможное число завершений; выпуск — фактически завершённые эпизоды за период.","Capacity is the maximum possible completions; throughput is actual completed episodes per period.")],
+ ["Bottleneck",T("Узкое место","Bottleneck"),T("Этап, ограничивающий предельный выпуск всей цепи с учётом повторов и последующего выбытия. Дополнительная мощность других этапов может не повысить выпуск.","Stage limiting maximum chain output after repeats and downstream exits. Expanding other stages may not increase output.")],
+ ["Backlog",T("Накопленная очередь","Backlog"),T("Число пациентов, не обслуженных на конкретном этапе к концу периода. Это запас, а не время ожидания.","Patients not served at a stage by the end of a period. This is a stock, not waiting time.")],
+ ["Utilization / ρ",T("Загрузка мощности","Capacity utilization"),T("Фактическая загрузка — доля использованных слотов. В модели M/M/1 символ ρ означает предлагаемую нагрузку относительно интенсивности обслуживания; эти показатели не тождественны.","Actual utilization is the share of slots used. In M/M/1, ρ is offered load relative to service rate; these measures are not identical.")],
+ ["Sankey",T("Диаграмма потоков","Flow diagram"),T("Ширина лент отражает объём потока. В модели раздельно показаны завершения, незавершённые маршруты и выбытие; повтор не создаёт нового пациента.","Ribbon width represents flow volume. Completions, unfinished pathways and exits are shown separately; repeats do not create new patients.")],
+ ["M/M/1",T("Одноканальная модель очереди","Single-server queueing model"),T("Модель случайных поступлений по пуассоновскому процессу, экспоненциального времени обслуживания и одного канала. При нагрузке, близкой к полной, ожидание резко возрастает.","A model with Poisson arrivals, exponential service times and one server. Waiting grows sharply near full utilization.")],
+ ["Wq · W · Lq",T("Ожидание, время в системе, длина очереди","Waiting, system time, queue length"),T("Wq — среднее время до начала обслуживания; W — ожидание вместе с обслуживанием; Lq — среднее число людей в очереди. В стационарной M/M/1 эти показатели определены при ρ меньше 1.","Wq is mean time before service; W includes waiting and service; Lq is the mean number waiting. In stationary M/M/1 these measures are defined when ρ is below 1.")],
+ ["FC / VC / TC",T("Постоянные / переменные / общие затраты","Fixed / variable / total costs"),T("FC — постоянные затраты маршрута; VC — расходы на фактически выполненные операции; TC объединяет эти затраты и доплату за дополнительную мощность.","FC is fixed pathway cost; VC covers actual activities; TC combines both plus added-capacity charges.")],
+ ["AC",T("Средние затраты (Average Cost)","Average cost"),T("Полные затраты периода в расчёте на одно завершение маршрута. При отсутствии завершений показатель не определён.","Total period cost per completed pathway. Undefined when there are no completions.")],
+ ["PROMs / PREMs",T("Результаты и опыт по оценке пациента","Patient-reported outcomes and experience measures"),T("PROMs отражают состояние здоровья, а PREMs — опыт получения помощи. Они дополняют показатели выпуска и доступности; завершение само по себе не подтверждает клинический результат.","PROMs capture health outcomes and PREMs capture care experience. They complement throughput and access measures; completion alone does not establish a clinical outcome.")],
+ ["UHC",T("Всеобщий охват услугами здравоохранения (Universal Health Coverage)","Universal health coverage"),T("Доступ к необходимым качественным услугам без финансовых трудностей.","Access to needed quality health services without financial hardship.")]
+ ].map(([term,title,desc])=>'<div class="glossary-item"><strong>'+esc(term)+'</strong><div><b>'+esc(title)+'</b><p>'+esc(desc)+'</p></div></div>').join("")+'</div>');
+}
+function globalKpis(sim,m){
+ $("kpis").innerHTML=kpi(T("Завершено за месяц","Completed this month"),fmt(m.done),"done",T("Уникальных пациентов","Unique patients"))+
+ kpi(T("Предел цепи","Chain capacity limit"),fmt(sim.bound),"diag",bottleneck(sim))+
+ kpi(T("Незавершённые на конец","Closing backlog"),fmt(m.closing),"queue",T("На начало: "+fmt(m.opening),"Opening: "+fmt(m.opening)))+
+ kpi(T("Накопленная доля завершений","Cumulative completion share"),pct(m.cumCompletion),"aqua",T("Из "+fmt(m.cumIn)+" уникальных пациентов","Of "+fmt(m.cumIn)+" unique patients"))+
+ kpi(T("Себестоимость завершения","Cost per completion"),m.unit===null?"—":fmt(m.unit,2),"violet",T("тыс. ₸ · выбранный месяц","KZT k · selected month"));
+}
+function setStatic(){
+ document.documentElement.lang=lang;document.title=T("Маршрут пациента и узкие места — AlmaU GSB","Patient Flow & Healthcare Capacity Simulator — AlmaU GSB");
+ document.querySelectorAll("[data-ru][data-en]").forEach(e=>e.textContent=e.dataset[lang]);
+ $("langRu").classList.toggle("active",lang==="ru");$("langRu").setAttribute("aria-pressed",lang==="ru");
+ $("langEn").classList.toggle("active",lang==="en");$("langEn").setAttribute("aria-pressed",lang==="en");
+ $("themeBtn").textContent=document.body.classList.contains("light")?T("Тёмная","Dark"):T("Светлая","Light");
+ $("nav").innerHTML=navs.map(([r,e,k],i)=>'<button type="button" class="tab '+(pane===i?"active":"")+'" data-tab="'+i+'" aria-current="'+(pane===i?"page":"false")+'">'+icon(k)+'<span>'+esc(T(r,e))+'</span></button>').join("");
+ $("presetSelect").innerHTML='<option value="">'+T("Пользовательский","Custom")+'</option>'+Object.entries(PRESETS).map(([k,s])=>'<option value="'+k+'">'+esc(T(s.ru,s.en))+'</option>').join("");
+ makeControls();
+}
+let monthOptionsKey="";
+function render(){
+ const sweepFocused=document.activeElement?.id==="sweepStage",waitingFocused=document.activeElement?.id==="waitingView";
+ const sim=compute(state);state=sim.s;month=clamp(month,1,state.horizon);const m=sim.months[month-1];
+ const nextMonthKey=lang+":"+state.horizon;if(monthOptionsKey!==nextMonthKey){$("monthSelect").innerHTML=seq(1,state.horizon).map(n=>'<option value="'+n+'">'+T("Месяц "+n,"Month "+n)+'</option>').join("");monthOptionsKey=nextMonthKey;}
+ document.querySelectorAll("[data-pane]").forEach(e=>e.hidden=+e.dataset.pane!==pane);
+ document.querySelectorAll("[data-tab]").forEach(e=>{e.classList.toggle("active",+e.dataset.tab===pane);e.setAttribute("aria-current",+e.dataset.tab===pane?"page":"false");});
+ globalKpis(sim,m);
+ if(pane===0)routePane(sim,m);else if(pane===1)capacityPane(sim,m);else if(pane===2)queuePane(sim,m);else if(pane===3)costPane(sim,m);else if(pane===4)scenarioPane(sim,m);else casePane(sim,m);
+ syncControls();if(sweepFocused&&pane===1)$("sweepStage")?.focus({preventScroll:true});if(waitingFocused&&pane===2)$("waitingView")?.focus({preventScroll:true});
+}
+function reportStatus(ru,en){$("status").textContent=T(ru,en);}
+function persist(){try{localStorage.setItem("patientFlowMBA2-scenarios",JSON.stringify(saved));return true;}catch(e){return false;}}
+function restore(){try{const x=JSON.parse(localStorage.getItem("patientFlowMBA2-scenarios")||"null");if(x&&typeof x==="object"){saved.A=x.A&&typeof x.A==="object"?normalize(x.A):null;saved.B=x.B&&typeof x.B==="object"?normalize(x.B):null;}}catch(e){}}
+function exportCsv(){
+ const sim=compute(state), h=["Month","New referrals","Opening backlog","Completed","Exits","Closing backlog","Repeat procedures","Total cost KZT k","Revenue KZT k","Result KZT k","Cost per completion KZT k","Cumulative completion share",...STAGES.flatMap(s=>[s.key+"_capacity",s.key+"_activities",s.key+"_processed",s.key+"_closing",s.key+"_exits"])];
+ const rows=sim.months.map(m=>[m.m,m.referrals,m.opening,m.done,m.exits,m.closing,m.repeats,m.cost,m.rev,m.result,m.unit,m.cumCompletion,...m.steps.flatMap(z=>[z.cap,z.visits,z.processed,z.queue,z.exits])]);
+ const line=a=>a.map(v=>v===null?"":typeof v==="number"?Number(v.toFixed(6)):('"'+String(v).replace(/"/g,'""')+'"')).join(",");
+ const params=Object.entries(sim.s).map(([k,v])=>[k,v]);
+ const data=[line(h),...rows.map(line),"",line(["Parameter","Value"]),...params.map(line)].join("\r\n");
+ const url=URL.createObjectURL(new Blob(["\uFEFF"+data],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");a.href=url;a.download="patient-flow-scenario.csv";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);reportStatus("CSV сформирован","CSV generated");
+}
+function applyPreset(k,reset=false){if(!PRESETS[k])return;const h=state.horizon;state=normalize({...defaults(),...PRESETS[k].patch,...(!reset?{horizon:h}:{})});choice=k;if(reset){month=1;selected="diag";}render();reportStatus("Сценарий загружен","Scenario loaded");}
+function action(k){
+ if(k==="reset"){applyPreset("baseline",true);return;}
+ if(k==="export"){exportCsv();return;}
+ if(k==="clearSaved"){saved={A:null,B:null};persist();render();reportStatus("Сценарии A/B очищены","A/B cleared");return;}
+ if(k==="saveA"||k==="saveB"){saved[k.slice(-1)]={...state};const ok=persist();render();reportStatus(ok?"Сценарий сохранён":"Сценарий сохранён в текущей сессии",ok?"Scenario saved":"Scenario saved in this session");return;}
+ if(k==="loadA"||k==="loadB"){const s=saved[k.slice(-1)];if(s){state=normalize(s);choice="";render();reportStatus("Сценарий загружен","Scenario loaded");}}
+}
+function selectNode(k,restoreFocus=false){
+ if(!STAGES.some(s=>s.key===k)&&!nodeNames[k])return;
+ selected=k;render();
+ if(restoreFocus){const el=document.querySelector('.pane:not([hidden]) [data-node="'+k+'"][tabindex]');if(el)el.focus({preventScroll:true});}
+}
+document.addEventListener("input",e=>{
+ const k=e.target.dataset?.key;if(!SPEC[k])return;
+ state[k]=Number(e.target.value);choice="";render();
+});
+document.addEventListener("change",e=>{
+ if(e.target.id==="monthSelect"){month=Number(e.target.value);render();}
+ else if(e.target.id==="presetSelect"){if(e.target.value)applyPreset(e.target.value);else choice="";}
+ else if(e.target.id==="sweepStage"){selected=e.target.value;render();}
+ else if(e.target.id==="waitingView"){waitingView=e.target.value==="detail"?"detail":"full";render();}
+});
+document.addEventListener("click",e=>{
+ const node=e.target.closest("[data-node]");if(node){selectNode(node.dataset.node);return;}
+ const tab=e.target.closest("[data-tab]");if(tab){pane=Number(tab.dataset.tab);render();window.scrollTo({top:0,behavior:"instant"});return;}
+ const btn=e.target.closest("[data-action]");if(btn){action(btn.dataset.action);return;}
+});
+document.addEventListener("keydown",e=>{
+ const node=e.target.closest?.("[data-node][tabindex]");if(node&&(e.key==="Enter"||e.key===" ")){e.preventDefault();selectNode(node.dataset.node,true);}
+});
+$("langRu").addEventListener("click",()=>{lang="ru";setStatic();render();reportStatus("","");});
+$("langEn").addEventListener("click",()=>{lang="en";setStatic();render();reportStatus("","");});
+$("themeBtn").addEventListener("click",()=>{document.body.classList.toggle("light");$("themeBtn").textContent=document.body.classList.contains("light")?T("Тёмная","Dark"):T("Светлая","Light");});
+if(typeof ResizeObserver!=="undefined")new ResizeObserver(()=>document.documentElement.style.setProperty("--header",Math.ceil(document.querySelector("header").getBoundingClientRect().height)+"px")).observe(document.querySelector("header"));
+restore();choice="baseline";setStatic();render();
+</script>
+</body>
+</html>
