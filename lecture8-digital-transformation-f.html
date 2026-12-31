@@ -1,0 +1,3000 @@
+<!doctype html>
+<html lang="ru" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Лекция 8. Цифровая трансформация и устойчивое развитие | AlmaU GSB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #070d17;
+      --card: #0f172a;
+      --surface: #141d2e;
+      --inset: #070d17;
+      --border: #1e293b;
+      --border-strong: #2d3748;
+      --text: #f1f5f9;
+      --muted: #cbd5e1;
+      --subtle: #94a3b8;
+      --grid: rgba(148, 163, 184, 0.14);
+      --axis: #64748b;
+      --blue: #0052ff;
+      --blue-soft: rgba(0, 82, 255, 0.18);
+      --blue-border: rgba(0, 82, 255, 0.42);
+      --sky: #38bdf8;
+      --sky-soft: rgba(56, 189, 248, 0.14);
+      --green: #00c853;
+      --green-soft: rgba(0, 200, 83, 0.14);
+      --green-border: rgba(0, 200, 83, 0.34);
+      --red: #ff1744;
+      --red-soft: rgba(255, 23, 68, 0.12);
+      --red-border: rgba(255, 23, 68, 0.35);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.12);
+      --amber-border: rgba(245, 158, 11, 0.38);
+      --burgundy: #800020;
+      --violet: #a78bfa;
+      --teal: #14b8a6;
+      --gray: #94a3b8;
+      --shadow: 0 20px 35px -15px rgba(0, 0, 0, 0.55);
+      --shadow-sm: 0 8px 20px -10px rgba(0, 0, 0, 0.45);
+      --track-bg: #141d2e;
+      --track-border: #2d3748;
+      --needle-shaft: #f8fafc;
+      --header-h: 96px;
+      --radius-xl: 16px;
+      --radius-lg: 12px;
+      --radius-md: 10px;
+    }
+
+    body.light {
+      color-scheme: light;
+      --bg: #eef2f7;
+      --card: #ffffff;
+      --surface: #f1f5f9;
+      --inset: #f8fafc;
+      --border: #cbd5e1;
+      --border-strong: #94a3b8;
+      --text: #0f172a;
+      --muted: #334155;
+      --subtle: #475569;
+      --grid: rgba(51, 65, 85, 0.14);
+      --axis: #475569;
+      --blue: #0047e1;
+      --blue-soft: rgba(0, 71, 225, 0.1);
+      --blue-border: rgba(0, 71, 225, 0.3);
+      --sky: #0284c7;
+      --sky-soft: rgba(2, 132, 199, 0.1);
+      --green: #009e40;
+      --green-soft: rgba(0, 158, 64, 0.1);
+      --green-border: rgba(0, 158, 64, 0.3);
+      --red: #d9143a;
+      --red-soft: rgba(217, 20, 58, 0.08);
+      --red-border: rgba(217, 20, 58, 0.3);
+      --amber: #b45309;
+      --amber-soft: rgba(180, 83, 9, 0.1);
+      --amber-border: rgba(180, 83, 9, 0.32);
+      --violet: #6d28d9;
+      --teal: #0f766e;
+      --gray: #64748b;
+      --shadow: 0 10px 25px -12px rgba(15, 23, 42, 0.12);
+      --shadow-sm: 0 4px 12px -6px rgba(15, 23, 42, 0.08);
+      --track-bg: #e2e8f0;
+      --track-border: #94a3b8;
+      --needle-shaft: #0f172a;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 14px 16px 36px;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono-font {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    button:disabled { opacity: 0.4; cursor: not-allowed; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--sky);
+      outline-offset: 2px;
+    }
+    a { color: var(--sky); text-decoration: none; overflow-wrap: anywhere; }
+    a:hover { text-decoration: underline; }
+    [hidden] { display: none !important; }
+
+    .shell {
+      width: 100%;
+      max-width: 1680px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Header in exact cea_cba_simulator_corrected.html aesthetic */
+    header.site-header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 18px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      min-width: 0;
+      flex: 1 1 560px;
+    }
+    .gsb-logo-pad {
+      background: transparent;
+      border: none;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+    }
+    .gsb-logo-pad img {
+      max-height: 54px;
+      max-width: 220px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .brand-fallback {
+      font-weight: 900;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      padding-right: 16px;
+      border-right: 1px solid var(--border-strong);
+      line-height: 1.1;
+    }
+    .brand-fallback small {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--sky);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .header-title-wrap { min-width: 0; }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 6px;
+    }
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 6px;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    .pill-burgundy { background: var(--burgundy); color: #fff; }
+    .pill-blue { background: var(--blue-soft); border: 1px solid var(--blue-border); color: var(--sky); }
+    .pill-emerald { background: var(--green-soft); border: 1px solid var(--green-border); color: var(--green); }
+    header h1 {
+      margin: 0;
+      font-size: clamp(1.2rem, 1.9vw, 1.68rem);
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      color: var(--text);
+    }
+    header .header-sub {
+      margin: 4px 0 0;
+      font-size: 12.5px;
+      color: var(--subtle);
+      font-weight: 500;
+    }
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: none;
+    }
+    .segmented-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--inset);
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--subtle);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .seg-btn:hover { color: var(--text); }
+    .seg-btn.active { background: var(--blue); color: #ffffff; }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--inset);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: 12px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .theme-btn:hover { border-color: var(--blue); }
+
+    /* Navigation bar in reference rounded card style */
+    nav.nav-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 10px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 7px;
+    }
+    .tab-btn {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 12px;
+      min-height: 46px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      text-align: left;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.25;
+      transition: all 0.16s ease;
+      min-width: 0;
+    }
+    .tab-btn:hover {
+      border-color: var(--tab-color, var(--blue));
+      color: var(--text);
+    }
+    .tab-btn.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #ffffff;
+      box-shadow: 0 6px 16px -6px rgba(0, 82, 255, 0.55);
+    }
+    .tab-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--tab-color, var(--sky));
+      background: var(--inset);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 6px;
+      flex: none;
+    }
+    .tab-btn.active .tab-num {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+    .tab-label {
+      min-width: 0;
+      overflow-wrap: break-word;
+    }
+
+    /* Main content & cards */
+    main { width: 100%; }
+    .tab-pane {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .pane-header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--section-color, var(--blue));
+      border-radius: var(--radius-xl);
+      padding: 14px 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .pane-header h2 {
+      margin: 0;
+      font-size: clamp(1.15rem, 1.9vw, 1.5rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .pane-header .pane-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--section-color, var(--sky));
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .card h3 {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text);
+    }
+    .card-sub-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--subtle);
+    }
+    .card p {
+      margin: 6px 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.58;
+    }
+    .intro-card {
+      border-left: 3px solid var(--section-color, var(--sky));
+      padding: 14px 18px;
+    }
+    .intro-card p {
+      margin: 0;
+      color: var(--text);
+      font-size: 13.8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    /* Workbench: 4/8 split mirroring cea_cba_simulator_corrected.html */
+    .workbench {
+      display: grid;
+      grid-template-columns: minmax(290px, 31%) minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .control-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+    .control-panel .card-head { margin-bottom: 2px; }
+    .work-main {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    /* Vintage metallic slider with narrow crimson center stripe (exact reference!) */
+    .slider-block {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .slider-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .slider-label-row strong {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--item-color, var(--sky));
+      white-space: nowrap;
+    }
+    input[type="range"].vintage-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 4px;
+      outline: none;
+      border: 1px solid var(--track-border);
+      background: linear-gradient(
+        to right,
+        var(--item-color, var(--blue)) 0%,
+        var(--item-color, var(--blue)) var(--pct, 0%),
+        var(--track-bg) var(--pct, 0%),
+        var(--track-bg) 100%
+      );
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.55);
+      cursor: pointer;
+      margin: 4px 0 2px;
+    }
+    input[type="range"].vintage-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 24px;
+      border-radius: 2px;
+      background: linear-gradient(
+        to right,
+        #2a2a2a 0%,
+        #a2a2a2 15%,
+        #ffffff 45%,
+        #ff1744 46%,
+        #ff1744 54%,
+        #ffffff 55%,
+        #a2a2a2 85%,
+        #2a2a2a 100%
+      );
+      border: 1px solid #111;
+      cursor: pointer;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.6);
+      transition: transform 0.1s ease;
+    }
+    input[type="range"].vintage-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.08);
+    }
+    input[type="range"].vintage-slider::-moz-range-thumb {
+      width: 14px;
+      height: 24px;
+      border-radius: 2px;
+      background: linear-gradient(
+        to right,
+        #2a2a2a 0%,
+        #a2a2a2 15%,
+        #ffffff 45%,
+        #ff1744 46%,
+        #ff1744 54%,
+        #ffffff 55%,
+        #a2a2a2 85%,
+        #2a2a2a 100%
+      );
+      border: 1px solid #111;
+      cursor: pointer;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.6);
+    }
+    .slider-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--subtle);
+    }
+
+    .input-select {
+      width: 100%;
+      background: var(--inset);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12px;
+      color: var(--text);
+      outline: none;
+    }
+    .input-select:focus { border-color: var(--blue); }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 2px;
+    }
+    .btn-action {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 10px;
+      transition: all 0.14s ease;
+    }
+    .btn-action:hover:not(:disabled) {
+      border-color: var(--blue);
+      color: var(--sky);
+    }
+    .btn-action.primary {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+    .btn-action.primary:hover { filter: brightness(1.08); color: #fff; }
+    .btn-action.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+
+    /* Data provenance tags */
+    .data-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--inset);
+      color: var(--subtle);
+      width: fit-content;
+    }
+    .data-label.real { color: var(--green); border-color: var(--green-border); background: var(--green-soft); }
+    .data-label.study { color: var(--sky); border-color: var(--blue-border); background: var(--blue-soft); }
+    .data-label.model { color: var(--amber); border-color: var(--amber-border); background: var(--amber-soft); }
+
+    /* KPI cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(var(--k, 3), minmax(0, 1fr));
+      gap: 12px;
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 15px 16px;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .kpi-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--subtle);
+      line-height: 1.3;
+    }
+    .kpi-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(1.2rem, 2vw, 1.65rem);
+      font-weight: 800;
+      color: var(--item-color, var(--text));
+      margin-top: 6px;
+      line-height: 1.18;
+      overflow-wrap: anywhere;
+    }
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--subtle);
+      margin-top: 5px;
+      line-height: 1.35;
+    }
+
+    /* Callouts & verdicts */
+    .insight-box {
+      background: var(--inset);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--c, var(--sky));
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .insight-box.warn {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      border-left-color: var(--amber);
+    }
+    .insight-box.good {
+      background: var(--green-soft);
+      border-color: var(--green-border);
+      border-left-color: var(--green);
+    }
+    .insight-box.bad {
+      background: var(--red-soft);
+      border-color: var(--red-border);
+      border-left-color: var(--red);
+    }
+    .formula-box {
+      background: var(--inset);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--sky);
+      overflow-wrap: anywhere;
+    }
+    .linked-badge {
+      font-size: 11px;
+      color: var(--sky);
+      background: var(--sky-soft);
+      border: 1px solid var(--blue-border);
+      border-radius: 8px;
+      padding: 6px 10px;
+    }
+
+    /* Chart containers */
+    .chart-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+    .chart-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .chart-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text);
+    }
+    .chart-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      color: var(--subtle);
+    }
+    .svg-wrap {
+      width: 100%;
+      position: relative;
+    }
+    .svg-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+    .svg-wrap svg text {
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .svg-wrap svg text.mono {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 11px;
+      color: var(--subtle);
+    }
+    .chart-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+      flex: none;
+    }
+    .chart-note {
+      font-size: 11.5px;
+      color: var(--subtle);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    /* Analog gauge tile */
+    .gauge-row {
+      display: grid;
+      grid-template-columns: repeat(var(--g, 2), minmax(0, 1fr));
+      gap: 10px;
+    }
+    .gauge-tile {
+      background: var(--inset);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 10px 12px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-width: 0;
+    }
+    .gauge-tile-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--subtle);
+      margin-bottom: 4px;
+      line-height: 1.25;
+    }
+    .gauge-tile svg {
+      width: 100%;
+      max-width: 185px;
+      height: auto;
+      display: block;
+    }
+    .gauge-tile-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 2px;
+    }
+    .gauge-tile-sub {
+      font-size: 10px;
+      color: var(--subtle);
+      margin-top: 2px;
+    }
+
+    /* 2x2 Confusion matrix heat-grid */
+    .cm-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .cm-card {
+      background: var(--inset);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .cm-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .cm-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+    .cm-cell {
+      border-radius: 9px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .cm-cell small {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--subtle);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .cm-cell strong {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .cm-cell span {
+      font-size: 10px;
+      color: var(--subtle);
+    }
+
+    /* Process Flow diagrams */
+    .flowline {
+      display: grid;
+      grid-template-columns: repeat(var(--count, 4), minmax(0, 1fr));
+      gap: 18px;
+      margin: 6px 0 12px;
+    }
+    .flow-node {
+      background: var(--inset);
+      border: 1px solid var(--border-strong);
+      border-top: 3px solid var(--c, var(--sky));
+      border-radius: 12px;
+      padding: 13px 10px;
+      text-align: center;
+      position: relative;
+      transition: all 0.16s ease;
+      min-width: 0;
+    }
+    .flow-node b {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--c, var(--sky));
+      margin-bottom: 3px;
+    }
+    .flow-node small {
+      display: block;
+      font-size: 11px;
+      color: var(--subtle);
+    }
+    .flow-node:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      right: -16px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--subtle);
+      width: 14px;
+      text-align: center;
+    }
+    .flow-node[aria-pressed="true"] {
+      background: var(--surface);
+      border-color: var(--c, var(--sky));
+      box-shadow: 0 0 0 1px var(--c, var(--sky)), 0 8px 20px -10px var(--c, var(--sky));
+    }
+
+    /* Timeline */
+    .timeline { display: flex; flex-direction: column; gap: 9px; }
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 165px 1fr;
+      gap: 14px;
+      padding: 11px 14px;
+      background: var(--inset);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--c, var(--sky));
+      border-radius: 10px;
+      align-items: baseline;
+    }
+    .timeline-row strong {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--c, var(--sky));
+    }
+    .timeline-row p { margin: 0; font-size: 13px; color: var(--muted); }
+
+    /* AI 3-class cards */
+    .ai-class-card {
+      background: var(--inset);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--c, var(--sky));
+      border-radius: 12px;
+      padding: 13px 14px;
+    }
+    .ai-class-card h4 {
+      margin: 0 0 5px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--c, var(--sky));
+    }
+    .ai-class-card p { margin: 0; font-size: 12.5px; color: var(--muted); }
+
+    /* Tables */
+    .table-scroll { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      min-width: 480px;
+    }
+    thead tr {
+      background: var(--inset);
+      border-bottom: 1px solid var(--border-strong);
+    }
+    th {
+      text-align: left;
+      padding: 9px 11px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--subtle);
+    }
+    td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+      vertical-align: top;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: rgba(148, 163, 184, 0.05); }
+    td.num, th.num {
+      text-align: right;
+      font-family: 'JetBrains Mono', monospace;
+      white-space: nowrap;
+    }
+
+    /* Quiz / details */
+    details.quiz {
+      background: var(--inset);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+    details.quiz summary {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+    details.quiz p {
+      margin: 7px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Sources & memo */
+    .source-strip {
+      font-size: 11.5px;
+      color: var(--subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .source-strip a {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--inset);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+    ol.sources-list {
+      margin: 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    ol.sources-list .src-more {
+      font-size: 11px;
+      color: var(--subtle);
+      margin-top: 2px;
+    }
+    textarea.memo-box {
+      width: 100%;
+      min-height: 110px;
+      padding: 12px;
+      margin-top: 8px;
+      background: var(--inset);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      color: var(--text);
+      font-size: 13px;
+      resize: vertical;
+    }
+    textarea.memo-box:focus { border-color: var(--blue); outline: none; }
+    .note-flex {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    /* Footer nav */
+    .footer-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .page-count {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--subtle);
+    }
+
+    /* Proportional ribbon bar */
+    .ribbon-track {
+      display: flex;
+      width: 100%;
+      height: 28px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--inset);
+      border: 1px solid var(--border);
+    }
+    .ribbon-seg {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+      transition: width 0.2s ease;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    @media (max-width: 1180px) {
+      nav.nav-bar { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .workbench { grid-template-columns: minmax(270px, 34%) minmax(0, 1fr); }
+    }
+    @media (max-width: 960px) {
+      nav.nav-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .workbench { grid-template-columns: 1fr; }
+      .grid-2, .grid-3, .cm-pair { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .flowline { gap: 10px; }
+    }
+    @media (max-width: 680px) {
+      body { padding: 10px 10px 28px; }
+      .flowline { grid-template-columns: 1fr; gap: 22px; }
+      .flow-node:not(:last-child)::after {
+        content: "↓";
+        right: auto;
+        left: calc(50% - 7px);
+        top: auto;
+        bottom: -20px;
+        transform: none;
+      }
+      .timeline-row { grid-template-columns: 1fr; gap: 4px; }
+      .gauge-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kpi-grid { grid-template-columns: 1fr 1fr; }
+      header.site-header { padding: 14px 16px; }
+    }
+    @media (max-width: 440px) {
+      .kpi-grid, .gauge-row, nav.nav-bar { grid-template-columns: 1fr; }
+    }
+    @media print {
+      body, body.light {
+        background: #fff !important;
+        color: #0f172a !important;
+        --card: #fff;
+        --inset: #f8fafc;
+        --surface: #f1f5f9;
+        --border: #cbd5e1;
+        --border-strong: #94a3b8;
+        --text: #0f172a;
+        --muted: #334155;
+        --subtle: #475569;
+        --grid: rgba(51, 65, 85, 0.14);
+        --axis: #475569;
+        --shadow: none;
+        --shadow-sm: none;
+        --needle-shaft: #0f172a;
+      }
+      nav.nav-bar, .header-controls, .footer-nav, .control-panel .btn-row, .source-strip button { display: none !important; }
+      .workbench { display: block; }
+      .card, .chart-card, .kpi-card { break-inside: avoid; }
+    }
+  
+/* Final hybrid: maintain Gemini palette and visual structure; responsive and chart corrections. */
+body{overflow-x:clip}
+.control-panel{position:sticky;top:12px;max-height:calc(100dvh - 24px);overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:var(--border-strong) transparent;overscroll-behavior:contain;min-width:0}
+.slider-label-row label{min-width:0;overflow-wrap:normal;hyphens:auto}
+.tab-label{overflow-wrap:normal;word-break:normal;hyphens:auto}
+.vintage-slider::-webkit-slider-thumb{background:linear-gradient(to right,#2a2a2a 0%,#a2a2a2 15%,#fff 45%,var(--item-color) 46%,var(--item-color) 54%,#fff 55%,#a2a2a2 85%,#2a2a2a 100%)!important}
+.vintage-slider::-moz-range-thumb{background:linear-gradient(to right,#2a2a2a 0%,#a2a2a2 15%,#fff 45%,var(--item-color) 46%,var(--item-color) 54%,#fff 55%,#a2a2a2 85%,#2a2a2a 100%)!important}
+.svg-wrap{overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;padding:3px 1px;min-width:0}
+.svg-wrap svg{overflow:visible}
+.svg-wrap svg[viewBox^="0 0 720"],.svg-wrap svg[viewBox^="0 0 740"],.svg-wrap svg[viewBox^="0 0 680"],.svg-wrap svg[viewBox^="0 0 540"]{min-width:560px}
+.svg-wrap svg[viewBox^="0 0 470"]{min-width:430px}
+.svg-wrap .label-halo{paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round}
+.line-swatch{display:inline-block;width:24px;height:0;border-top:3px solid var(--legend-color);flex:none}
+.line-swatch.dashed{border-top-style:dashed}
+.point-key{display:inline-block;width:10px;height:10px;border:2px solid var(--sky);border-radius:50%}
+.point-key.filled{background:var(--sky)}
+.point-key.hollow{background:var(--inset)}
+.cm-caption{margin-top:8px;padding-top:7px;border-top:1px solid var(--border)}
+.uhc-breakdown{max-width:720px;margin:12px auto 0}
+.ribbon-seg{min-width:0;white-space:nowrap;overflow:hidden}
+.data-label.plan{color:var(--amber);border-color:var(--amber-border);background:var(--amber-soft)}
+.print-memo{display:none}
+@media(min-width:1001px){.workbench{grid-template-columns:minmax(275px,29%) minmax(0,1fr)}}
+@media(min-width:1181px){.work-main .grid-2{grid-template-columns:minmax(0,1.45fr) minmax(0,.75fr)}}
+@media(max-width:1180px){.work-main .grid-2{grid-template-columns:1fr}}
+@media(max-width:1000px){nav.nav-bar{grid-template-columns:repeat(2,minmax(0,1fr))}.workbench{grid-template-columns:1fr}.control-panel{position:static;max-height:none;overflow:visible;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 20px}.control-panel>.card-head,.control-panel>.linked-badge,.control-panel>.btn-row,.control-panel:has(#adoptPath)>.slider-block:has(#adoptPath){grid-column:1/-1}}
+@media(max-width:680px){.control-panel{display:flex}.header-left{flex:1 1 100%;gap:10px;min-width:0}.gsb-logo-pad img{max-width:86px;max-height:47px}.brand-fallback{width:76px;min-width:76px;padding-right:8px;font-size:.88rem}.brand-fallback small{font-size:.62rem;letter-spacing:0}.badge-row{gap:4px}.pill-badge{white-space:normal;padding:3px 6px;font-size:9px}.header-title-wrap{min-width:0}.header-sub{overflow-wrap:break-word}.chart-card{padding:12px}.tab-btn{padding:8px;gap:6px}.tab-num{padding:2px 4px}}
+@media(max-width:440px){nav.nav-bar{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi-grid{grid-template-columns:1fr 1fr}.kpi-card{padding:12px}.kpi-val{font-size:1.1rem}.gauge-row{grid-template-columns:1fr}.tab-btn{font-size:11px}.header-controls{width:100%;justify-content:flex-end}}
+@media(max-width:360px){.kpi-grid{grid-template-columns:1fr}}
+@media print{body{overflow:visible}header.site-header{break-inside:avoid}.control-panel{position:static;max-height:none;overflow:visible;display:block;box-shadow:none;break-inside:auto}.control-panel .slider-block{padding:5px 0}.control-panel input[type="range"],.control-panel .slider-ticks,.memo-box,#copyNote,.note-flex{display:none!important}.print-memo{display:block;white-space:pre-wrap;overflow-wrap:anywhere}.svg-wrap{overflow:visible}.svg-wrap svg{min-width:0!important}.chart-card{print-color-adjust:exact}.work-main{gap:9px}}
+
+
+    /* Compact 2026 update, retaining the Gemini palette */
+    .news-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:13px 0}
+    .news-item{min-width:0;border:1px solid var(--border);border-top:3px solid var(--c);border-radius:12px;background:var(--inset);padding:14px;display:flex;flex-direction:column;gap:8px}
+    .news-item h4{margin:0;color:var(--text);font-size:15px;line-height:1.3;overflow-wrap:break-word}
+    .news-item p{margin:0;color:var(--muted);font-size:13px;line-height:1.45}
+    .news-item span{color:var(--c);font-weight:700;font-size:11px;margin-top:auto;border-top:1px solid var(--border);padding-top:7px}
+    .news-status{font-size:10px;font-weight:800;letter-spacing:.035em;text-transform:uppercase;color:var(--c)}
+    .oxford-steps .news-item{border-top-width:2px}
+    @media(max-width:1250px){#result-oxford .kpi-grid,#result-robot .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:360px){#result-oxford .kpi-grid,#result-robot .kpi-grid{grid-template-columns:1fr}}
+    @media(max-width:800px){.news-grid{grid-template-columns:1fr}}
+    @media print{.news-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.news-item{break-inside:avoid}}
+
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <header class="site-header" id="topHeader">
+    <div class="header-left">
+      <div class="gsb-logo-pad">
+        <img src="gsb.logo.png" alt="Almaty GSB — AlmaU Graduate School of Business" onerror="this.hidden=true;document.getElementById('brandFallback').hidden=false">
+        <span class="brand-fallback" id="brandFallback" hidden>AlmaU<small>Almaty GSB</small></span>
+      </div>
+      <div class="header-title-wrap">
+        <div class="badge-row">
+          <span class="pill-badge pill-burgundy" id="badgeCourse"></span>
+          <span class="pill-badge pill-blue" id="badgeModule"></span>
+          <span class="pill-badge pill-emerald" id="badgeTags"></span>
+        </div>
+        <h1 id="headerTitle"></h1>
+        <p class="header-sub" id="headerSub"></p>
+      </div>
+    </div>
+    <div class="header-controls">
+      <div class="segmented-group" role="group" aria-label="Language">
+        <button type="button" class="seg-btn" id="btnRu">RU</button>
+        <button type="button" class="seg-btn" id="btnEn">EN</button>
+      </div>
+      <button type="button" class="theme-btn" id="themeBtn"></button>
+    </div>
+  </header>
+
+  <nav class="nav-bar" id="navGrid" aria-label="Разделы лекции"></nav>
+  <main id="mainContent"></main>
+  <noscript>Включите JavaScript для работы графиков и расчётов. / JavaScript required.</noscript>
+</div>
+
+<script>
+'use strict';
+
+const SOURCES = [
+  [1, "Street A., Gutacker N. Health Economics. Cambridge University Press, 2023.", "https://doi.org/10.1017/9781009325974", "Предоставленный PDF: §2–4, §6; печатные стр. 1–19, 20–22 (PDF 7–28)."],
+  [2, "Alwan A., Mirutse M. K., Twea P. D., Norheim O. F., eds. Country-Led Priority Setting for Health. DCP4, Vol. 1. World Bank, 2025.", "https://dcp4.w.uib.no/volumes/volume-1-country-led-priority-setting-for-health", "Предоставленный PDF: гл. 13 (230, 233; PDF 262, 265); 16 (291–306); 17 (307–322); 19 (339–354)."],
+  [3, "WHO and World Bank. Tracking universal health coverage: 2025 global monitoring report. 2025.", "https://www.who.int/teams/health-financing-and-economics/global-monitoring-report/2025", "Предоставленный PDF: executive summary, PDF 16–21; PDF 55, 68, 71–72. Показатели пересмотрены в марте 2025 г."],
+  [4, "WHO. Digital Implementation Investment Guide (DIIG): Integrating Digital Interventions into Health Programmes. 2020.", "https://www.who.int/publications/i/item/9789240010567"],
+  [5, "WHO. Global Strategy on Digital Health 2020–2027. 2025.", "https://www.who.int/publications/i/item/9789240116870"],
+  [6, "World Bank. Digital-in-Health: Unlocking the Value for Everyone. 2023.", "https://www.worldbank.org/en/news/press-release/2023/08/19/investments-in-digital-can-accelerate-improvements-in-health-care"],
+  [7, "МЗ РК. Запуск единой государственной медицинской информационной системы. 25.12.2026.", "https://www.gov.kz/org/dsm/press/news/details/1356194?lang=ru"],
+  [8, "МЗ РК. Единое расписание приёма врачей. 29.12.2026.", "https://www.gov.kz/org/dsm/press/news/details/1358020?lang=ru"],
+  [9, "МЗ РК. Переход к электронным рецептам. 29.12.2026.", "https://www.gov.kz/org/dsm/press/news/details/1358064?lang=ru"],
+  [10, "Profit.kz. Единая медицинская система и потенциальная экономия. 30.12.2026.", "https://profit.kz/news/76804/Edinaya-medsistema-mozhet-sekonomit-klinikam-v-RK-okolo-12-mlrd-tenge-v-god/"],
+  [11, "Правительство РК. В Казахстане внедрят Единую медицинскую систему. 29.12.2026.", "https://primeminister.kz/ru/news/v-kazahstane-vnedryat-edinuyu-medicinskuyu-sistemu-vracham-stanet-dostupna-polnaya-istoriya-bolezni-pacienta-32273"],
+  [12, "МЗ РК. Интеграция 23 информационных систем в цифровой контур. 01.09.2026.", "https://www.gov.kz/org/dsm/press/news/details/1283869?lang=ru"],
+  [13, "WHO. World Health Assembly endorses the extension of the Global Strategy on Digital Health to 2027. 23.05.2025.", "https://www.who.int/news/item/23-05-2025-world-health-assembly-endorses-extension-of-the-global-digital-health-strategy-to-2027"],
+  [14, "МЗ РК. ИИ помог выявить 13 тыс. пациентов группы риска в инсультных центрах. 29.12.2026.", "https://www.gov.kz/org/dsm/press/news/details/1357992?lang=ru"],
+  [15, "MASAI trial: screening performance, Lancet Digital Health 2025; interval cancer and screening accuracy, Lancet 2026.", "https://pubmed.ncbi.nlm.nih.gov/39904652/", "2025: DOI 10.1016/S2589-7500(24)00267-X; 2026: DOI 10.1016/S0140-6736(25)02464-X, PMID 41620232."],
+  [16, "Wolf R.M. et al. Autonomous artificial intelligence increases screening and follow-up for diabetic retinopathy in youth: ACCESS randomized control trial. Nature Communications 15, 421 (2024).", "https://doi.org/10.1038/s41467-023-44676-z"],
+  [17, "Lukac P.J. et al. Ambient AI Scribes in Clinical Practice: A Randomized Trial. NEJM AI 2(12), 2025.", "https://doi.org/10.1056/AIoa2501000"],
+  [18, "WHO. Operational framework for building climate resilient and low carbon health systems. 2023.", "https://www.who.int/southeastasia/publications/i/item/9789240081888", "Дополнительно: WHO guidance for climate resilient and environmentally sustainable health care facilities (2020), ISBN 9789240012226."],
+  [19, "WHO. Recommendations on digital interventions for health system strengthening. 2019.", "https://www.who.int/publications/i/item/9789241550505"],
+  [20, "NHS England. NHS backs AI notetaking to free up more face-to-face care. 2026.", "https://www.england.nhs.uk/2026/01/nhs-backs-ai-notetaking-free-up-more-face-to-face-care/"],
+  [21, "DKNews.kz. Как в Алматы повышают доступность специализированной медпомощи. 27.12.2026.", "https://dknews.kz/ru/v-strane/414890-kak-v-almaty-povyshayut-dostupnost-specializirovannoy"],
+  [22, "WHO. Ethics and governance of artificial intelligence for health: large multi-modal models. 2024.", "https://www.who.int/publications/b/70584"],
+  [23, "European Commission. European Health Data Space Regulation (EHDS).", "https://health.ec.europa.eu/ehealth-digital-health-and-care/european-health-data-space-regulation-ehds_en"],
+  [24, "Euronews. From longevity mirrors to robotic surgeons: the new tech changing healthcare in 2026. 28.12.2026.", "https://ru.euronews.com/2026/12/28/from-longevity-mirrors-to-robotic-surgeons-the-new-tech-changing-healthcare-in-2026", "Обзор СМИ / media review; коммерческие заявления не являются клинической валидацией."],
+  [25, "Chan K., Gissler M.C., Sobirov I., et al. Assessment of Coronary Inflammatory Risk From Noncontrast Cardiac Computed Tomography. JAMA Cardiology. 11.11.2026.", "https://doi.org/10.1001/jamacardio.2026.5006", "ORFAN: когортное исследование, внешняя валидация / cohort study with external validation."],
+  [26, "University of Oxford. AI technology that predicts heart attack risk approved for NHS use. 02.12.2026.", "https://www.ox.ac.uk/news/2026-12-02-ai-technology-that-predicts-heart-attack-risk-approved-for-nhs-use", "Контекст рекомендаций NICE для CaRi-Heart при CCTA; не всеобщее профилактическое обследование."],
+  [27, "Policlinico di Milano. Al Policlinico di Milano arrivano due nuovi robot chirurgici made in China. 04.08.2026.", "https://www.policlinico.mi.it/news/2026-08-04/5622/al-policlinico-di-milano-arrivano-due-nuovi-robot-chirurgici-made-in-china-il-padiglione-sforza-diventa-un-hub-della-chirurgia-di-precisione", "Сообщение клиники об оборудовании и проекте центра / hospital release on platforms and hub."],
+  [28, "Euronews. Oxford researchers develop AI tool to predict heart attack risk years ahead. 30.12.2026.", "https://ru.euronews.com/2026/12/30/oxford-researchers-develop-an-ai-tool-to-predict-the-risk-of-heart-attacks-years-in-advanc", "Новостной контекст / media context; первичная публикация [25]."]
+];
+
+const $ = id => document.getElementById(id);
+let lang = 'ru', active = 0, theme = 'dark';
+const T = (r, e) => (lang === 'ru' ? r : e);
+const tr = v => (Array.isArray(v) ? T(...v) : v);
+
+const BLUE = 'var(--blue)';
+const SKY = 'var(--sky)';
+const G = 'var(--green)';
+const R = 'var(--red)';
+const Y = 'var(--amber)';
+const C = 'var(--teal)';
+const V = 'var(--violet)';
+const M = 'var(--gray)';
+
+const F = (v, d = 2) => {
+  if (v == null || !Number.isFinite(v)) return '—';
+  return new Intl.NumberFormat(lang === 'ru' ? 'ru-RU' : 'en-US', {
+    maximumFractionDigits: d,
+    minimumFractionDigits: 0
+  }).format(Math.abs(v) < 1e-10 ? 0 : v);
+};
+const Fx = (v, d = 2) => {
+  if (v == null || !Number.isFinite(v)) return '—';
+  return new Intl.NumberFormat(lang === 'ru' ? 'ru-RU' : 'en-US', {
+    minimumFractionDigits: d,
+    maximumFractionDigits: d
+  }).format(Math.abs(v) < 1e-10 ? 0 : v);
+};
+const signed = (v, d = 2) => (v > 1e-10 ? '+' + F(v, d) : F(v, d));
+const pct = (v, d = 1) => (v == null || !Number.isFinite(v) ? '—' : F(v, d) + '%');
+const ml = v => F(v, 3) + ' ' + T('млн ₸', 'm KZT');
+const ml2 = v => Fx(v, 2) + ' ' + T('млн ₸', 'm KZT');
+const bn = v => F(v, 2) + ' ' + T('млрд ₸', 'bn KZT');
+const colorSign = v => (v > 1e-9 ? G : v < -1e-9 ? R : SKY);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+
+const tabs = [
+  ['Стратегия', 'Strategy', SKY, 'От технологии к трансформации', 'From technology to transformation'],
+  ['Архитектура', 'Architecture', C, 'Цифровая архитектура здравоохранения', 'Digital health architecture'],
+  ['Казахстан · ЕГМИС', 'Kazakhstan · UHIS', Y, 'Единая медицинская система Казахстана', 'Kazakhstan unified health information system'],
+  ['Цифровые услуги', 'Digital services', G, 'Пациент, электронная запись и рецепт', 'Patients, online appointments and e-prescriptions'],
+  ['ИИ и скрининг', 'AI & screening', R, 'Искусственный интеллект и клиническая ценность', 'Artificial intelligence and clinical value'],
+  ['Время и доступ', 'Time & access', Y, 'Время врача и экономика гибридной помощи', 'Physician time and hybrid care economics'],
+  ['TCO и роботизация', 'TCO & robotics', SKY, 'Полная стоимость владения (TCO) и роботизация', 'Total cost of ownership (TCO) and robotics'],
+  ['NPV · Инвестиции', 'NPV · Investment', G, 'Чистая приведённая стоимость (NPV)', 'Net present value (NPV)'],
+  ['Устойчивость', 'Sustainability', C, 'Устойчивость, риски и безопасность', 'Sustainability, risks and safety'],
+  ['Реализация эффекта', 'Benefits realization', R, 'От внедрения к подтверждённому эффекту', 'From deployment to verified benefits']
+];
+
+const defaults = {
+  realize: { share: 60 },
+  screen: { prev: 2, se: 90, sp: 95, price: 1200 },
+  time: { mins: 2, adopt: 65, cash: 25, annual: 5 },
+  tele: { sub: 70, platform: 0.5 },
+  invest: { initial: 22, old: 12, opex: 8.5, exit: 3, rate: 10, benefit: 8, path: 'base' },
+  carbon: { trips: 800, km: 20, energy: 4000 },
+  mirror: { years: 3 },
+  oxford: { flag: 20, uptake: 65, arr: 3, price: 6000 },
+  robot: { volume: 600, capex: 500, service: 30, extra: 120, savings: 300 }
+};
+const state = JSON.parse(JSON.stringify(defaults));
+const paths = {
+  base: [0.4, 0.7, 0.9, 1, 1],
+  slow: [0, 0.4, 0.7, 0.9, 1],
+  fast: [0.5, 0.8, 1, 1, 1]
+};
+let notes='',flowChoice={},renderedTab=null;
+const expandedQuestions={};
+
+// Core UI helpers
+const card = (heading, body, meta = '', cls = '') =>
+  `<section class="card ${cls}"><div class="card-head"><h3>${heading}</h3>${meta ? `<span class="card-sub-meta">${meta}</span>` : ''}</div>${body}</section>`;
+const para = (r, e) => `<p>${T(r, e)}</p>`;
+const intro = (r, e) => `<div class="card intro-card"><p>${T(r, e)}</p></div>`;
+const cap = (r, e) => `<p class="chart-note">${T(r, e)}</p>`;
+const insight = (r, e, variant = '', c = SKY) =>
+  `<div class="insight-box ${variant}" style="--c:${c}">${T(r, e)}</div>`;
+const formula = s => `<div class="formula-box">${s}</div>`;
+const mark = type => `<span class="data-label ${type}">${({
+  real: T('Официальные данные · 2026', 'Official data · 2026'),
+  study: T('Опубликованное исследование', 'Published study'),
+  model: T('Учебная модель · условные данные', 'Teaching model · illustrative data'),
+  plan:T('План / цель · не достигнутый результат','Plan / target · not achieved outcome')
+})[type]}</span>`;
+const table = (headers, rows, numCols = []) =>
+  `<div class="table-scroll"><table><thead><tr>${headers.map((x, i) => `<th class="${numCols.includes(i) ? 'num' : ''}">${tr(x)}</th>`).join('')}</tr></thead><tbody>${rows.map(row => `<tr>${row.map((x, i) => `<td class="${numCols.includes(i) ? 'num' : ''}">${tr(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const kpi = arr =>
+  `<div class="kpi-grid" style="--k:${arr.length}">${arr.map(([l, v, c, n]) =>
+    `<div class="kpi-card" style="--item-color:${c}"><div class="kpi-label">${tr(l)}</div><div class="kpi-val">${v}</div>${n ? `<div class="kpi-sub">${tr(n)}</div>` : ''}</div>`
+  ).join('')}</div>`;
+const legends = items =>
+  `<div class="chart-legend">${items.map(([l,c,dash]) => `<span><i class="${dash===undefined?'swatch':'line-swatch'+(dash?' dashed':'')}" style="--legend-color:${c};${dash===undefined?'background:'+c:''}"></i>${tr(l)}</span>`).join('')}</div>`;
+const source = ids =>
+  `<div class="source-strip">${T('Источники:', 'Sources:')} ${ids.map(i => `<a href="#ref${i}" data-ref="${i}">[${i}]</a>`).join('')}</div>`;
+const chartBox = (title, meta, svgStr, legend = '', note = '') =>
+  `<div class="chart-card"><div class="chart-head"><span class="chart-title">${title}</span>${meta ? `<span class="chart-meta">${meta}</span>` : ''}</div><div class="svg-wrap">${svgStr}</div>${legend}${note ? `<p class="chart-note">${note}</p>` : ''}</div>`;
+const svgWrap = (w, h, content, title = '') =>
+  `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${esc(title)}" xmlns="http://www.w3.org/2000/svg">${content}</svg>`;
+const sLine = (x1, y1, x2, y2, stroke = 'var(--grid)', sw = 1, dash = '') =>
+  `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="${sw}" ${dash ? `stroke-dasharray="${dash}"` : ''}/>`;
+const sTxt = (x, y, s, anchor = 'middle', fill = 'var(--subtle)', size = 11, cls = '', weight = 500) =>
+  `<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${fill}" font-size="${size}" font-weight="${weight}" class="${cls}">${esc(s)}</text>`;
+const niceStep = (span, n = 4) => {
+  const raw = span / n;
+  if (!(raw > 0)) return 1;
+  const p = 10 ** Math.floor(Math.log10(raw));
+  return [1, 2, 2.5, 5, 10].map(x => x * p).find(x => x >= raw - 1e-12 * p) || 10 * p;
+};
+// Precision is determined by the tick interval, not an arbitrary display rounding.
+function tickPrecision(step) {
+  if (!(step > 0)) return 0;
+  for(let d=0;d<=10;d++) if(Math.abs(step*10**d-Math.round(step*10**d))<1e-7 && step*10**d>=1-1e-7) return d;
+  return 10;
+}
+function axisScale(values, count=5, padding=0){
+  const vs=values.filter(Number.isFinite);
+  let lo=Math.min(0,...vs),hi=Math.max(0,...vs);
+  if(hi===lo) hi=lo+1;
+  const step=niceStep(hi-lo,count);
+  const i0=Math.floor(lo/step+1e-9),i1=Math.max(i0+1,Math.ceil(hi/step-1e-9));
+  const ticks=Array.from({length:i1-i0+1},(_,i)=>(i0+i)*step);
+  lo=i0*step;hi=i1*step;
+  return {lo:lo-padding*step,hi:hi+padding*step,ticks,step,digits:tickPrecision(step)};
+}
+function tickFmt(v,d){return Math.abs(v)<1e-10?'0':F(v,d);}
+const close0 = x=>Math.abs(x)<1e-9;
+const chartUnit =()=>T('млн ₸','m KZT');
+
+// ===== SIGNATURE VISUALIZATIONS (NO BORING BAR-CHART WALLS!) =====
+
+// 1. Analog Semicircular Spear-Needle Gauge (from cea_cba_simulator_corrected.html!)
+function gaugeTile(id,label,value,minVal,maxVal,color,readout,sub='',invertGrad=false,markerVal=null,markerLabel='') {
+  const defined=Number.isFinite(value);
+  const clamped=defined?Math.max(minVal,Math.min(maxVal,value)):minVal;
+  const norm=(clamped-minVal)/((maxVal-minVal)||1);
+  const angle=-90+norm*180;
+  const threshold=(markerVal==null?.5:(markerVal-minVal)/(maxVal-minVal));
+  const c0=invertGrad?'#00c853':'#ff1744',c2=invertGrad?'#ff1744':'#00c853';
+  const a=Math.max(0,Math.min(100,threshold*100));
+  const marker=markerVal==null?'':(()=>{
+    const ma=(-90+threshold*180)*Math.PI/180;
+    const x1=90+Math.sin(ma)*60,y1=94-Math.cos(ma)*60,x2=90+Math.sin(ma)*76,y2=94-Math.cos(ma)*76;
+    return sLine(x1,y1,x2,y2,'var(--sky)',2.5)+sTxt(90,12,markerLabel,'middle','var(--sky)',10,'mono',700);
+  })();
+  return `<div class="gauge-tile"><div class="gauge-tile-label">${tr(label)}</div>
+  <svg viewBox="0 0 180 121" role="img" aria-label="${esc(tr(label)+' '+readout)}">
+  <defs><linearGradient id="gGrad_${id}"><stop offset="0%" stop-color="${c0}"/><stop offset="${Math.max(0,a-7)}%" stop-color="${c0}"/><stop offset="${a}%" stop-color="#f59e0b"/><stop offset="${Math.min(100,a+7)}%" stop-color="${c2}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs>
+  <path d="M 20 94 A 70 70 0 0 1 160 94" fill="none" stroke="var(--border-strong)" stroke-width="11" stroke-linecap="round"/>
+  <path d="M 20 94 A 70 70 0 0 1 160 94" fill="none" stroke="url(#gGrad_${id})" stroke-width="7" stroke-linecap="round" opacity="${defined?'.92':'.32'}"/>
+  ${marker}${sTxt(20,112,F(minVal,0)+'×','middle','var(--subtle)',10,'mono')}${sTxt(160,112,F(maxVal,0)+'×','middle','var(--subtle)',10,'mono')}
+  ${defined?`<g transform="translate(90,94) rotate(${angle.toFixed(2)})"><polygon points="0,-64 -4,-14 0,-20 4,-14" fill="${color}"/><rect x="-1.5" y="-16" width="3" height="22" fill="var(--needle-shaft)"/><circle cx="0" cy="0" r="6" fill="var(--inset)" stroke="var(--needle-shaft)" stroke-width="2"/></g>`:''}
+  </svg><div class="gauge-tile-val" style="color:${color}">${readout}</div>${sub?`<div class="gauge-tile-sub">${tr(sub)}</div>`:''}</div>`;
+}
+
+function ringTile(label, sharePct, color, mainTxt, subTxt = '', secPct = null, secColor = 'var(--amber)') {
+  const r = 42, circ = 2 * Math.PI * r;
+  const p1 = Math.max(0, Math.min(100, sharePct));
+  const dash1 = (p1 / 100) * circ;
+  let extraArc = '';
+  if (secPct != null && secPct > 0) {
+    const p2 = Math.max(0, Math.min(100 - p1, secPct));
+    const dash2 = (p2 / 100) * circ;
+    extraArc = `<circle cx="56" cy="56" r="${r}" fill="none" stroke="${secColor}" stroke-width="11" stroke-dasharray="${dash2.toFixed(1)} ${circ.toFixed(1)}" stroke-dashoffset="${(-dash1).toFixed(1)}" transform="rotate(-90 56 56)"/>`;
+  }
+  const svg = `
+    <svg viewBox="0 0 112 112" style="max-width:128px" role="img" aria-label="${esc(tr(label) + ' ' + mainTxt)}">
+      <circle cx="56" cy="56" r="${r}" fill="none" stroke="var(--border)" stroke-width="11"/>
+      <circle cx="56" cy="56" r="${r}" fill="none" stroke="${color}" stroke-width="11" stroke-linecap="${secPct ? 'butt' : 'round'}" stroke-dasharray="${dash1.toFixed(1)} ${circ.toFixed(1)}" transform="rotate(-90 56 56)"/>
+      ${extraArc}
+      <text x="56" y="61" text-anchor="middle" fill="${color}" font-size="18" font-weight="800" class="mono">${esc(mainTxt)}</text>
+    </svg>`;
+  return `<div class="gauge-tile"><div class="gauge-tile-label">${tr(label)}</div>${svg}${subTxt ? `<div class="gauge-tile-sub">${tr(subTxt)}</div>` : ''}</div>`;
+}
+
+// 3. SVG Segmented Donut Chart (with legend side panel)
+function donutChart(title, meta, segments, totalVal, centerMain, centerSub, note = '') {
+  const r = 64, cx = 92, cy = 88, circ = 2 * Math.PI * r;
+  let offset = 0, arcs = '';
+  segments.forEach(seg => {
+    const frac = totalVal > 0 ? Math.max(0, seg.val / totalVal) : 0;
+    const len = frac * circ;
+    if (len > 0.3) {
+      arcs += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${seg.color}" stroke-width="20" stroke-dasharray="${len.toFixed(2)} ${circ.toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 ${cx} ${cy})"><title>${esc(tr(seg.label) + ': ' + seg.txt)}</title></circle>`;
+      offset += len;
+    }
+  });
+  let legRows = '';
+  segments.forEach((seg, i) => {
+    const ly = 44 + i * 38;
+    const share = totalVal > 0 ? (seg.val / totalVal) * 100 : 0;
+    legRows += `
+      <rect x="200" y="${ly - 10}" width="11" height="11" rx="3" fill="${seg.color}"/>
+      <text x="219" y="${ly}" fill="var(--text)" font-size="12.5" font-weight="700">${esc(tr(seg.label))}</text>
+      <text x="219" y="${ly + 16}" fill="${seg.color}" font-size="12" font-weight="700" class="mono">${esc(seg.txt)}${/%$/.test(seg.txt)?'':' · '+F(share,1)+'%'}</text>`;
+  });
+  const s = `
+    <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--border)" stroke-width="20"/>
+    ${arcs}
+    ${sTxt(cx, cy - 2, centerMain, 'middle', 'var(--text)', 18, 'mono', 800)}
+    ${sTxt(cx, cy + 16, centerSub, 'middle', 'var(--subtle)', 10.5, '', 600)}
+    ${legRows}`;
+  return chartBox(title, meta, svgWrap(470, 176, s, title), '', note);
+}
+
+// 4. Lollipop Sensitivity Ladder (Tab 3: 40/60/80/100% landmarks vs live slider)
+function sensitivityLadder(title, meta, currentShare) {
+  const W = 680, H = 180, L = 56, R_ = 640, B = 132, Tp = 34;
+  const xOf = p => L + (p / 100) * (R_ - L);
+  const yOf = val => B - (val / 12) * (B - Tp);
+  let s = '';
+  [0, 4, 8, 12].forEach(v => {
+    const y = yOf(v);
+    s += sLine(L, y, R_, y, v === 0 ? 'var(--axis)' : 'var(--grid)', v === 0 ? 1.4 : 1, v === 0 ? '' : '3,3');
+    s += sTxt(L - 10, y + 4, F(v, 0), 'end', 'var(--subtle)', 11, 'mono');
+  });
+  s += sTxt(L, 18, T('млрд ₸ / год', 'bn KZT / year'), 'start', 'var(--subtle)', 10.5, 'mono', 700);
+  // Diagonal reference line 0 -> 12 bn
+  s += sLine(xOf(0), yOf(0), xOf(100), yOf(12), 'var(--blue)', 2, '5,4');
+  // Shaded triangle under current share
+  const curVal = 12 * currentShare / 100;
+  s += `<polygon points="${xOf(0)},${yOf(0)} ${xOf(currentShare)},${yOf(0)} ${xOf(currentShare)},${yOf(curVal)}" fill="rgba(0,200,83,0.16)"/>`;
+  // Landmark lollipops 40, 60, 80, 100
+  [40, 60, 80, 100].forEach(p => {
+    const x = xOf(p), v = 12 * p / 100, y = yOf(v);
+    const activePin = p === currentShare;
+    s += sLine(x, B, x, y, activePin ? G : 'var(--border-strong)', activePin ? 3 : 2);
+    s += `<circle cx="${x}" cy="${y}" r="${activePin ? 7 : 5}" fill="${activePin ? G : 'var(--sky)'}" stroke="var(--inset)" stroke-width="2"/>`;
+    s += sTxt(x, y - 12, F(v, 1), 'middle', activePin ? G : 'var(--muted)', 11, 'mono', 700);
+    s += sTxt(x, B + 20, p + '%', 'middle', activePin ? G : 'var(--subtle)', 11, 'mono', activePin ? 800 : 500);
+  });
+  // Live slider marker if not exact landmark
+  if (![40, 60, 80, 100].includes(currentShare)) {
+    const x = xOf(currentShare), y = yOf(curVal);
+    s += sLine(x, B, x, y, G, 2.5, '3,2');
+    s += `<circle cx="${x}" cy="${y}" r="6.5" fill="${G}" stroke="#fff" stroke-width="2"/>`;
+    s += `<circle cx="${x}" cy="${y}" r="10" fill="none" stroke="${G}" stroke-width="1.2"><title>${esc(currentShare+'% · '+bn(curVal))}</title></circle>`;
+  }
+  s += sTxt(xOf(0), B + 20, '0%', 'middle', 'var(--subtle)', 10.5, 'mono');
+  return chartBox(title, meta, svgWrap(W, H, s, title),legends([[T('Текущий сценарий: ','Current scenario: ')+currentShare+'% · '+bn(curVal),G]]),T('Опорные сценарии 40%, 60%, 80%, 100%; положение зелёной точки соответствует ползунку.','Reference cases 40%, 60%, 80%, 100%; the green point follows the slider.'));
+}
+
+// 5. Horizontal Lollipop Plot with ">" lower-bound indicators (Tab 5: KZ AI adoption)
+function aiLollipopChart(title, meta, items, maxVal, note = '') {
+  const W = 740, L = 128, R_ = 570, H = 50 + items.length * 42;
+  const xOf = v => L + (v / maxVal) * (R_ - L);
+  let s = '';
+  [0, 200, 400, 600, 800].filter(t=>t<=maxVal).forEach(t => {
+    const x = xOf(t);
+    s += sLine(x, 22, x, H - 24, t === 0 ? 'var(--axis)' : 'var(--grid)', t === 0 ? 1.4 : 1, t === 0 ? '' : '3,3');
+    s += sTxt(x, H - 8, String(t), 'middle', 'var(--subtle)', 10.5, 'mono');
+  });
+  items.forEach((it, i) => {
+    const y = 44 + i * 42, x = xOf(it.val);
+    s += sTxt(L - 12, y + 4, it.name, 'end', 'var(--text)', 12, '', 700);
+    s += sLine(L, y, x, y, it.color, 3);
+    s += `<circle cx="${x}" cy="${y}" r="${it.lower ? 6 : 6.5}" fill="${it.lower ? 'var(--inset)' : it.color}" stroke="${it.color}" stroke-width="2.6"/>`;
+    if (it.lower) {
+      s += `<path d="M ${x + 11} ${y - 4.5} L ${x + 18} ${y} L ${x + 11} ${y + 4.5}" fill="none" stroke="${it.color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+    }
+    const label = it.val + (it.tag ? ' · ' + tr(it.tag) : '');
+    s += sTxt(x + (it.lower ? 24 : 13), y + 4, label, 'start', it.color, 11.5, 'mono', 700);
+  });
+  return chartBox(title, meta, svgWrap(W, H, s, title), '<div class="chart-legend"><span><i class="point-key filled"></i>'+T('Заявленное число','Reported count')+'</span><span><i class="point-key hollow"></i>'+T('Открытая точка и стрелка: более N','Open marker and arrow: more than N')+'</span></div>', note);
+}
+
+// 6. Dumbbell Comparison Chart + Forest Plot for MASAI (Tab 5)
+function masaiVisuals() {
+  // Dumbbell: Standard -> AI per 1,000 screened
+  const W = 720, H = 175, L = 195, R_ = 655, maxV = 7.5;
+  const xOf = v => L + (v / maxV) * (R_ - L);
+  let s = '';
+  [0, 1.5, 3, 4.5, 6, 7.5].forEach(t => {
+    const x = xOf(t);
+    s += sLine(x, 28, x, 130, t === 0 ? 'var(--axis)' : 'var(--grid)', t === 0 ? 1.4 : 1, t === 0 ? '' : '3,3');
+    s += sTxt(x, 148, F(t, 1), 'middle', 'var(--subtle)', 10.5, 'mono');
+  });
+  s += sTxt(R_, 166, T('на 1 000 обследованных', 'per 1,000 screened'), 'end', 'var(--subtle)', 10, 'mono');
+  const rows = [
+    { lbl: T('Обнаружено раков', 'Detected cancers'), std: 5.0, ai: 6.4, delta: T('+1,4', '+1.4'), dc: G },
+    { lbl: T('Интервальные раки', 'Interval cancers'), std: 1.76, ai: 1.55, delta: T('−0,21', '−0.21'), dc: C }
+  ];
+  rows.forEach((rw, i) => {
+    const y = 58 + i * 50, x1 = xOf(rw.std), x2 = xOf(rw.ai);
+    s += sTxt(L - 14, y + 4, rw.lbl, 'end', 'var(--text)', 12.5, '', 700);
+    s += sLine(x1, y, x2, y, rw.dc, 4);
+    s += `<circle cx="${x1}" cy="${y}" r="7" fill="var(--sky)" stroke="var(--inset)" stroke-width="2"/>`;
+    s += `<circle cx="${x2}" cy="${y}" r="7" fill="${G}" stroke="var(--inset)" stroke-width="2"/>`;
+    const leftX = Math.min(x1, x2), rightX = Math.max(x1, x2);
+    s += sTxt(x1, y - 13, F(rw.std, 2), 'middle', SKY, 11, 'mono', 700);
+    s += sTxt(x2, y + 21, F(rw.ai, 2), 'middle', G, 11, 'mono', 700);
+    s += sTxt(rightX + 26, y + 4, `Δ ${rw.delta}`, 'start', rw.dc, 11.5, 'mono', 800);
+  });
+
+  // Mini Forest Plot for RR 0.88 (95% CI 0.65 - 1.18)
+  const fW = 720, fH = 138, fL = 165, fR = 665, fMin = 0.5, fMax = 1.4;
+  const fx = v => fL + ((v - fMin) / (fMax - fMin)) * (fR - fL);
+  let fs = '';
+  [0.6,0.8,1.0,1.2,1.4].forEach(v=>{
+    const x=fx(v),nullLine=v===1,margin=v===1.2;
+    fs+=sLine(x,36,x,99,nullLine?Y:margin?R:'var(--grid)',nullLine||margin?2:1,nullLine?'5,4':margin?'3,3':'2,3');
+    fs+=sTxt(x,116,Fx(v,1),'middle',nullLine?Y:margin?R:'var(--subtle)',11,'mono',nullLine||margin?800:500);
+  });
+  fs+=sTxt(fx(1),18,T('Равенство: 1,00','Equality: 1.00'),'end',Y,10.5,'mono',700);
+  fs+=sTxt(fx(1.2)+6,31,T('Предел: 1,20','Margin: 1.20'),'start',R,10.5,'mono',700);
+  fs+=sTxt(fL-12,72,T('Интерв. рак (RR)','Interval cancer (RR)'),'end','var(--text)',11.5,'',700);
+  fs+=sLine(fx(.65),70,fx(1.18),70,C,3.2)+sLine(fx(.65),63,fx(.65),77,C,2.2)+sLine(fx(1.18),63,fx(1.18),77,C,2.2);
+  fs+=`<polygon points="${fx(.88)},61 ${fx(.88)+8},70 ${fx(.88)},79 ${fx(.88)-8},70" fill="${C}" stroke="var(--inset)" stroke-width="1.5"/>`;
+  fs+=sTxt(fx(.88),56,T('RR 0,88 [0,65–1,18]','RR 0.88 [0.65–1.18]'),'middle',C,11,'mono label-halo',800);
+  fs+=sTxt(fR,133,T('Отношение частот (ИИ / стандарт)','Rate ratio (AI / standard)'),'end','var(--subtle)',10.5);
+  return chartBox(
+    T('MASAI: сравнение частот и 95% ДИ','MASAI: rate comparison and 95% CI'),
+    'Lancet 2025 / 2026',
+    svgWrap(W, H, s, 'MASAI dumbbell') + '<div style="margin-top:8px;border-top:1px solid var(--border);padding-top:8px">' + svgWrap(fW, fH, fs, 'MASAI RR forest plot') + '</div>',
+    legends([[T('Стандартное двойное чтение', 'Standard double reading'), SKY], [T('Поддержка ИИ', 'AI-supported'), G], [T('Равенство: RR = 1,00','Equality: RR = 1.00'),Y,true],[T('Предел не меньшей эффективности: 1,20','Non-inferiority margin: 1.20'),R,true]]),
+    T('Не меньшая эффективность: верхняя граница 95% ДИ 1,18 ниже заранее заданной границы 1,20 (допустимое относительное увеличение на 20%). ДИ включает 1,00: превосходство не доказано. Источник: Gommers et al., Lancet 2026, PMID 41620232 [15].','Non-inferiority: the upper 95% CI bound 1.18 is below the prespecified 1.20 margin (20% relative increase). The CI includes 1.00: superiority is not established. Source: Gommers et al., Lancet 2026, PMID 41620232 [15].')
+  );
+}
+
+// 7. 2D Cost-Effectiveness-style Plane (ΔTP vs ΔTotal Cost) — straight from cea_cba_simulator_corrected.html!
+function screenPlane(m) {
+  const W=740,H=328,L=93,R_=708,Tp=38,B=257,cx=(L+R_)/2,cy=(Tp+B)/2,hw=(R_-L)/2,hh=(B-Tp)/2;
+  const ex=2*niceStep(Math.max(40,Math.abs(m.dt)*1.16),2),co=2*niceStep(Math.max(6,Math.abs(m.dc)*1.16),2);
+  const X=v=>cx+v/ex*hw,Yp=v=>cy-v/co*hh;
+  const tol=1e-8,more=m.dt>tol,fewer=m.dt<-tol,costUp=m.dc>tol,costDown=m.dc<-tol;
+  const positive=more&&!costUp,negative=fewer&&!costDown;
+  const col=positive?G:negative?R:more&&costUp?Y:SKY;
+  const comment=positive?T('Больше истинных выявлений, затраты не выше.','More true detections, no increase in cost.'):
+    negative?T('Меньше истинных выявлений, затраты не ниже.','Fewer true detections, no cost reduction.'):
+    !more&&!fewer?T('Число истинных выявлений не изменилось; сравните затраты.','True detections unchanged; compare cost.'):
+    T('Компромисс между затратами и числом истинных выявлений.','Trade-off between cost and true detections.');
+  let s=`<rect x="${cx}" y="${cy}" width="${hw}" height="${hh}" fill="${G}" opacity=".065"/><rect x="${L}" y="${Tp}" width="${hw}" height="${hh}" fill="${R}" opacity=".065"/>`;
+  [-1,-.5,0,.5,1].forEach(k=>{
+    const x=X(k*ex),y=Yp(k*co);
+    s+=sLine(x,Tp,x,B,k===0?'var(--axis)':'var(--grid)',k===0?1.7:1);
+    s+=sLine(L,y,R_,y,k===0?'var(--axis)':'var(--grid)',k===0?1.7:1);
+    s+=sTxt(x,B+21,tickFmt(k*ex,tickPrecision(ex/2)),'middle','var(--muted)',11,'mono');
+    s+=sTxt(L-9,y+4,tickFmt(k*co,tickPrecision(co/2)),'end','var(--muted)',11,'mono');
+  });
+  s+=sTxt(L,18,T('Δ затрат, млн ₸','ΔCost, m KZT'),'start','var(--text)',11.5,'mono',700);
+  s+=sTxt(R_,302,T('Δ истинных выявлений (TP), человек','Δ true detections (TP), people'),'end','var(--text)',11.5,'mono',700);
+  s+=sTxt(L+9,Tp+16,T('Меньше TP · дороже','Fewer TP · costlier'),'start',R,11,'',700);
+  s+=sTxt(R_-9,Tp+16,T('Больше TP · дороже','More TP · costlier'),'end','var(--muted)',11);
+  s+=sTxt(L+9,B-10,T('Меньше TP · дешевле','Fewer TP · cheaper'),'start','var(--muted)',11);
+  s+=sTxt(R_-9,B-10,T('Больше TP · дешевле','More TP · cheaper'),'end',G,11,'',700);
+  s+=`<circle cx="${X(m.dt).toFixed(2)}" cy="${Yp(m.dc).toFixed(2)}" r="8" fill="${col}" stroke="var(--text)" stroke-width="2"><title>${esc('ΔTP: '+signed(m.dt,1)+'; ΔCost: '+signed(m.dc,3)+' '+chartUnit())}</title></circle>`;
+  return chartBox(T('Плоскость «Δзатрат — ΔTP» (ИИ против стандарта)','ΔCost–ΔTP plane (AI vs standard)'),T('Учебный сценарий','Teaching scenario'),svgWrap(W,H,s,'ΔCost–ΔTP'),legends([[T('Текущий сценарий: ','Current scenario: ')+'ΔTP '+signed(m.dt,1)+' · '+signed(m.dc,3)+' '+chartUnit(),col]]),comment+' '+T('Это не оценка QALY или клинического превосходства.','Not a QALY or clinical-superiority assessment.'));
+}
+
+function confusionMatrices(m) {
+  const mk = (title, obj, badgeColor) => `
+    <div class="cm-card">
+      <div class="cm-title"><span>${title}</span><span class="mono-font" style="color:${badgeColor}">PPV ${pct(obj.ppv)}</span></div>
+      <div class="cm-grid">
+        <div class="cm-cell" style="background:rgba(0,200,83,0.14);border-color:rgba(0,200,83,0.35)">
+          <small>TP · ${T('Ист.+', 'True+')}</small>
+          <strong style="color:${G}">${F(obj.tp, 1)}</strong>
+          <span>${T('выявлено верно', 'detected')}</span>
+        </div>
+        <div class="cm-cell" style="background:rgba(255,23,68,0.13);border-color:rgba(255,23,68,0.35)">
+          <small>FP · ${T('Ложн.+', 'False+')}</small>
+          <strong style="color:${R}">${F(obj.fp, 1)}</strong>
+          <span>${T('лишнее подтв.', 'extra confirm')}</span>
+        </div>
+        <div class="cm-cell" style="background:rgba(245,158,11,0.11);border-color:rgba(245,158,11,0.32)">
+          <small>FN · ${T('Ложн.−', 'False−')}</small>
+          <strong style="color:${Y}">${F(obj.fn, 1)}</strong>
+          <span>${T('пропущено', 'missed')}</span>
+        </div>
+        <div class="cm-cell" style="background:rgba(56,189,248,0.1);border-color:rgba(56,189,248,0.28)">
+          <small>TN · ${T('Ист.−', 'True−')}</small>
+          <strong style="color:${SKY}">${F(obj.tn, 1)}</strong>
+          <span>${T('верно норма', 'true negative')}</span>
+        </div>
+      </div><p class="chart-note cm-caption">${T("Строки: тест + / −; столбцы: состояние есть / нет.","Rows: positive / negative test; columns: condition present / absent.")}</p>
+    </div>`;
+  return `<div class="cm-pair">${mk(T('Стандарт (Se 80% / Sp 97%)', 'Standard (Se 80% / Sp 97%)'), m.a, SKY)}${mk(T('Модель ИИ', 'AI model') + ` (Se ${state.screen.se}% / Sp ${state.screen.sp}%)`, m.b, G)}</div>`;
+}
+
+// 9. Executive Waterfall Bridge Chart (Tab 6 Time, Tab 7 TCO, Tab 9 Carbon!)
+function waterfallChart(title,meta,steps,unit,note='',d=2) {
+  const W=720,H=282,L=72,R_=694,Tp=35,B=204;
+  let running=0;
+  const bars=steps.map(st=>{
+    const start=st.type==='delta'?running:0,end=st.type==='delta'?running+st.val:st.val;
+    running=end;return {...st,lo:Math.min(start,end),hi:Math.max(start,end),end};
+  });
+  const sc=axisScale(bars.flatMap(b=>[b.lo,b.hi]),4,.13);
+  const yOf=v=>B-(v-sc.lo)/(sc.hi-sc.lo)*(B-Tp);
+  const gridY=sc.ticks.map(yOf);
+  let s='';
+  sc.ticks.forEach(v=>{
+    let y=yOf(v),zero=close0(v);
+    s+=sLine(L,y,R_,y,zero?'var(--axis)':'var(--grid)',zero?1.6:1,zero?'':'3,3');
+    s+=sTxt(L-9,y+4,tickFmt(v,sc.digits),'end','var(--muted)',10.5,'mono');
+  });
+  s+=sTxt(L,15,unit,'start','var(--muted)',11,'mono',700);
+  const colW=(R_-L)/bars.length,bw=Math.min(72,colW*.56);
+  bars.forEach((b,i)=>{
+    const cx=L+colW*(i+.5),yt=yOf(b.hi),yb=yOf(b.lo),bh=yb-yt;
+    if(bh>1e-7) s+=`<rect x="${(cx-bw/2).toFixed(2)}" y="${yt.toFixed(2)}" width="${bw.toFixed(2)}" height="${bh.toFixed(2)}" rx="${Math.min(4,bh/2).toFixed(2)}" fill="${b.color}" opacity=".94"><title>${esc(F(b.val,d)+' '+unit)}</title></rect>`;
+    else s+=sLine(cx-bw*.24,yt,cx+bw*.24,yt,b.color,1.7);
+    if(i<bars.length-1 && bars[i+1].type!=='start') s+=sLine(cx+bw/2,yOf(b.end),L+colW*(i+1.5)-bw/2,yOf(b.end),'var(--subtle)',1.2,'4,3');
+    let lblY=b.val<0?yb+15:yt-9;
+    const direction=b.val<0?1:-1;
+    for(let k=0;k<3;k++){if(gridY.some(gy=>Math.abs(gy-lblY)<5))lblY+=direction*6;else break;}
+    lblY=Math.max(24,Math.min(226,lblY));
+    const value=b.type==='delta'?signed(b.val,d):F(b.val,d),labelCol=b.color===BLUE?SKY:b.color;
+    s+=sTxt(cx,lblY,value,'middle',labelCol,12,'mono label-halo',800);
+    (Array.isArray(b.label)?b.label:[b.label]).forEach((part,j)=>s+=sTxt(cx,246+j*15,part,'middle','var(--muted)',11,'',b.type==='total'?700:500));
+  });
+  return chartBox(title,meta,svgWrap(W,H,s,title),'',note);
+}
+
+function teleSankey(m) {
+  const W = 740, H = 204;
+  const totalH = 112, y0 = 44;
+  const subH = (m.sub / 1000) * totalH;
+  const addH = totalH - subH;
+  const xL = 148, wBar = 22, xR = 490;
+  const gap = 16;
+  const rTopY = 36, rBotY = rTopY + subH + (addH > 0 ? gap : 0);
+  const pathSub = subH > 0
+    ? `<path d="M ${xL + wBar} ${y0} C 310 ${y0}, 350 ${rTopY}, ${xR} ${rTopY} L ${xR} ${rTopY + subH} C 350 ${rTopY + subH}, 310 ${y0 + subH}, ${xL + wBar} ${y0 + subH} Z" fill="${SKY}" opacity="0.34"/>`
+    : '';
+  const pathAdd = addH > 0
+    ? `<path d="M ${xL + wBar} ${y0 + subH} C 310 ${y0 + subH}, 350 ${rBotY}, ${xR} ${rBotY} L ${xR} ${rBotY + addH} C 350 ${rBotY + addH}, 310 ${y0 + totalH}, ${xL + wBar} ${y0 + totalH} Z" fill="${Y}" opacity="0.34"/>`
+    : '';
+  let s = `
+    <rect x="${xL}" y="${y0}" width="${wBar}" height="${totalH}" rx="4" fill="var(--blue)"/>
+    ${sTxt(xL - 12, y0 + totalH / 2 - 4, '1 000', 'end', 'var(--text)', 17, 'mono', 800)}
+    ${sTxt(xL - 12, y0 + totalH / 2 + 14, T('онлайн-контактов', 'remote contacts'), 'end', 'var(--subtle)', 11)}
+    ${pathSub}
+    ${pathAdd}
+    ${subH > 0 ? `<rect x="${xR}" y="${rTopY}" width="${wBar}" height="${subH}" rx="4" fill="${SKY}"/>` : ''}
+    ${sTxt(xR + wBar + 12, rTopY + Math.max(12, subH / 2) - 3, `${F(m.sub, 0)} (${F(state.tele.sub, 0)}%)`, 'start', SKY, 13.5, 'mono', 800)}
+    ${sTxt(xR + wBar + 12, rTopY + Math.max(12, subH / 2) + 13, T('Замещение очных', 'Replaced in-person'), 'start', 'var(--muted)', 11.5)}
+    ${addH > 0 ? `<rect x="${xR}" y="${rBotY}" width="${wBar}" height="${addH}" rx="4" fill="${Y}"/>` : ''}
+    ${sTxt(xR + wBar + 12, rBotY + Math.max(12, addH / 2) - 3, `${F(m.add, 0)} (${F(100 - state.tele.sub, 0)}%)`, 'start', Y, 13.5, 'mono', 800)}
+    ${sTxt(xR + wBar + 12, rBotY + Math.max(12, addH / 2) + 13, T('Новый / скрытый спрос', 'New / unmet demand'), 'start', 'var(--muted)', 11.5)}`;
+  return chartBox(
+    T('Поток 1 000 дистанционных консультаций в год (Sankey)', 'Allocation of 1,000 annual remote consultations (Sankey)'),
+    T('замещение vs расширение', 'substitution vs expansion'),
+    svgWrap(W, H, s, 'Telemedicine Sankey')
+  );
+}
+
+// 11. Slopegraph: Before -> After Costs (Tab 6 Telemedicine)
+function teleSlopeChart(m) {
+  const W=720,H=236,x1=190,x2=520,Tp=44,B=186;
+  const hi=Math.max(1,m.old,m.newc,m.oldPatient,m.newPatient)*1.15;
+  const Yp=v=>B-v/hi*(B-Tp);
+  const ds=[{lbl:T('Клиника','Clinic'),v1:m.old,v2:m.newc,c:m.delta>1e-9?R:m.delta<-1e-9?G:M},
+    {lbl:T('Пациент','Patient'),v1:m.oldPatient,v2:m.newPatient,c:SKY}];
+  const place=key=>{
+    const yy=ds.map(a=>Yp(a[key])+4),order=[0,1].sort((i,j)=>yy[i]-yy[j]);
+    if(yy[order[1]]-yy[order[0]]<21){
+      let avg=(yy[0]+yy[1])/2;yy[order[0]]=avg-10.5;yy[order[1]]=avg+10.5;
+      if(yy[order[1]]>207){let shift=yy[order[1]]-207;yy[0]-=shift;yy[1]-=shift;}
+    }
+    return yy;
+  };
+  const yl=place('v1'),yr=place('v2');
+  let s=sLine(x1,Tp-6,x1,B,'var(--border-strong)',1.5,'3,3')+sLine(x2,Tp-6,x2,B,'var(--border-strong)',1.5,'3,3')
+    +sTxt(x1,22,T('ДО (заменённые очные)','BEFORE (replaced in-person)'),'middle','var(--muted)',11,'',700)
+    +sTxt(x2,22,T('ПОСЛЕ (1 000 онлайн)','AFTER (1,000 remote)'),'middle','var(--muted)',11,'',700);
+  ds.forEach((a,i)=>{
+    let y1=Yp(a.v1),y2=Yp(a.v2);
+    s+=sLine(x1,y1,x2,y2,a.c,3.1)+`<circle cx="${x1}" cy="${y1}" r="6" fill="var(--inset)" stroke="${a.c}" stroke-width="2.4"/><circle cx="${x2}" cy="${y2}" r="6.5" fill="${a.c}" stroke="var(--inset)" stroke-width="1.7"/>`;
+    if(Math.abs(yl[i]-(y1+4))>2)s+=sLine(x1-6,y1,x1-13,yl[i]-4,a.c,1);
+    if(Math.abs(yr[i]-(y2+4))>2)s+=sLine(x2+6,y2,x2+13,yr[i]-4,a.c,1);
+    s+=sTxt(x1-16,yl[i],a.lbl+': '+F(a.v1,2),'end','var(--text)',11.5,'mono label-halo',700);
+    s+=sTxt(x2+16,yr[i],F(a.v2,2)+' ('+signed(a.v2-a.v1,2)+')','start',a.c,11.5,'mono label-halo',800);
+  });
+  return chartBox(T('Расходы «до → после» по перспективам','Cost shift before → after by perspective'),T('млн ₸ / год','m KZT / year'),svgWrap(W,H,s,'Telemedicine slopegraph'),legends(ds.map(a=>[a.lbl,a.c,false])),
+    T('До: только очные контакты, которые были бы проведены. После: все 1 000 дистанционных за год. Клиника: 4 500 ₸ / очный, 3 500 ₸ / онлайн + платформа; пациент: 2 500 ₸ / очный, 500 ₸ / онлайн.','Before: only in-person contacts that would have taken place. After: all 1,000 remote contacts per year. Provider: KZT 4,500 in person, 3,500 remote plus platform; patient: KZT 2,500 in person, 500 remote.'));
+}
+
+function trajectoryChart(title, meta, series, opt = {}) {
+  const W = 740, H = opt.h || 280, L = 66, R_ = 708, Tp = 28, B = H - 42;
+  const vals = series.flatMap(s => s.values);
+  const sc=axisScale(vals,5,.17);
+  const yOf=v=>B-((v-sc.lo)/(sc.hi-sc.lo))*(B-Tp);
+  const n = series[0].values.length;
+  const xOf = i => L + (i * (R_ - L)) / Math.max(1, n - 1);
+  let s = '';
+  for (const v of sc.ticks) {
+    const y = yOf(v);
+    const isZero = Math.abs(v) < 1e-8;
+    s += sLine(L, y, R_, y, isZero ? (opt.zeroAmber ? Y : 'var(--axis)') : 'var(--grid)', isZero ? 1.8 : 1, isZero && opt.zeroAmber ? '6,4' : isZero ? '' : '3,3');
+    s += sTxt(L - 10, y + 4, tickFmt(v,sc.digits), 'end', isZero && opt.zeroAmber ? Y : 'var(--subtle)', 10.5, 'mono', isZero && opt.zeroAmber ? 700 : 500);
+  }
+  s += sTxt(L, 15, opt.unit || '', 'start', 'var(--subtle)', 10.5, 'mono', 700);
+  for (let i = 0; i < n; i++) {
+    s += sLine(xOf(i), Tp, xOf(i), B, 'var(--grid)', 0.8);
+    s += sTxt(xOf(i), B + 20, String(opt.labels?.[i] ?? i), 'middle', 'var(--subtle)', 11, 'mono');
+  }
+  if (opt.areaFirst && series[0]) {
+    const z=yOf(0),vs=series[0].values;
+    const polygon=(x0,v0,x1,v1)=>{
+      const sign=(v0+v1)>=0;
+      return `<polygon points="${x0.toFixed(2)},${z.toFixed(2)} ${x0.toFixed(2)},${yOf(v0).toFixed(2)} ${x1.toFixed(2)},${yOf(v1).toFixed(2)} ${x1.toFixed(2)},${z.toFixed(2)}" fill="${sign?G:R}" opacity=".14"/>`;
+    };
+    for(let i=1;i<vs.length;i++){
+      let x0=xOf(i-1),x1=xOf(i),v0=vs[i-1],v1=vs[i];
+      if(v0*v1<0){
+        const xc=x0+(x1-x0)*(-v0)/(v1-v0);
+        s+=polygon(x0,v0,xc,0)+polygon(xc,0,x1,v1);
+      }else if(!close0(v0)||!close0(v1))s+=polygon(x0,v0,x1,v1);
+    }
+  }
+  series.forEach((ser, j) => {
+    const pts = ser.values.map((v, i) => `${xOf(i).toFixed(1)},${yOf(v).toFixed(1)}`).join(' ');
+    s += `<polyline points="${pts}" fill="none" stroke="${ser.color}" stroke-width="${ser.sw || (j === 0 ? 3 : 2.1)}" ${ser.dash ? `stroke-dasharray="${ser.dash}"` : ''}/>`;
+    ser.values.forEach((v, i) => {
+      const dotCol = opt.signDots && j === 0 ? (v >= 0 ? G : R) : ser.color;
+      s += `<circle cx="${xOf(i).toFixed(1)}" cy="${yOf(v).toFixed(1)}" r="${j === 0 ? 4.5 : 3.2}" fill="${dotCol}" stroke="var(--inset)" stroke-width="1.4"><title>${esc(tr(ser.name) + ' · ' + (opt.labels?.[i] ?? i) + ': ' + F(v, 2))}</title></circle>`;
+      if (j === 0 && opt.labelFirst) {
+        const anchor=i===0?'start':i===n-1?'end':'middle';
+        const dx=i===0?7:i===n-1?-7:0,yy=yOf(v);
+        let labelY=yy-13;
+        if(labelY<Tp+4)labelY=yy+20;
+        labelY=Math.max(25,Math.min(B+2,labelY));
+        s+=sTxt(xOf(i)+dx,labelY,F(v,2),anchor,dotCol,11,'mono label-halo',800);
+      }
+    });
+  });
+  return chartBox(title, meta, svgWrap(W, H, s, title), legends(series.map(x => [x.name,x.color,!!x.dash])), opt.note || '');
+}
+
+// 13. Combo Annual Cash Flow Chart (Bars + PV Line — echoes Chart 1 of cea_cba_simulator_corrected.html!)
+function annualCfCombo(m) {
+  const W=740,H=266,L=72,R_=710,Tp=33,B=213,p=state.invest;
+  const rows=m.cf.map((cf,i)=>({sav:p.old-p.opex,ben:p.benefit*m.a[i],ex:i===4?-p.exit:0,pv:m.pv[i]}));
+  const sc=axisScale([-p.initial,...rows.flatMap(r=>[r.sav,r.ben,r.ex,r.pv])],5,.16);
+  const Yp=v=>B-(v-sc.lo)/(sc.hi-sc.lo)*(B-Tp),z=Yp(0),n=6,stepX=(R_-L)/n,bw=Math.min(21,stepX*.20);
+  let s='';sc.ticks.forEach(v=>{
+    const y=Yp(v),zero=close0(v);
+    s+=sLine(L,y,R_,y,zero?'var(--axis)':'var(--grid)',zero?1.5:1,zero?'':'3,3');
+    s+=sTxt(L-9,y+4,tickFmt(v,sc.digits),'end','var(--muted)',10.5,'mono');
+  });
+  s+=sTxt(L,15,chartUnit(),'start','var(--muted)',11,'mono',700);
+  const pvPts=[],bar=(cx,val,width,col,label)=>{
+    const y=Yp(val),height=Math.abs(y-z);
+    return height<1e-7?'':`<rect x="${(cx-width/2).toFixed(2)}" y="${Math.min(y,z).toFixed(2)}" width="${width.toFixed(2)}" height="${height.toFixed(2)}" rx="${Math.min(3,height/2).toFixed(2)}" fill="${col}" opacity=".90"><title>${esc(label+': '+ml(val))}</title></rect>`;
+  };
+  for(let t=0;t<=5;t++){
+    const cx=L+stepX*(t+.5);
+    if(t===0){s+=bar(cx,-p.initial,bw*1.65,R,T('Начальные инвестиции','Initial investment'));pvPts.push([cx,Yp(-p.initial),-p.initial]);}
+    else {
+      const r=rows[t-1],gap=bw+3;
+      s+=bar(cx-gap,r.sav,bw,SKY,T('Экономия МИС','IT savings'))+bar(cx,r.ben,bw,G,T('Доп. выгода','Incremental benefit'))+bar(cx+gap,r.ex,bw,Y,T('Выход','Exit'));
+      pvPts.push([cx,Yp(r.pv),r.pv]);
+    }
+    s+=sTxt(cx,B+25,T('Год ','Yr ')+t,'middle','var(--muted)',10.7,'mono');
+  }
+  s+=`<polyline points="${pvPts.map(p=>p[0].toFixed(2)+','+p[1].toFixed(2)).join(' ')}" fill="none" stroke="var(--text)" stroke-width="2.4"/>`;
+  pvPts.forEach(([x,y,val],i)=>{
+    s+=`<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="4" fill="${colorSign(val)}" stroke="var(--inset)" stroke-width="1.3"><title>${esc('PV · '+T('Год ','Year ')+i+': '+ml(val))}</title></circle>`;
+  });
+  return chartBox(T('Годовые денежные потоки и дисконтированный PV','Annual cash flow components and discounted PV'),T('Столбцы · линия PV','Bars · PV line'),svgWrap(W,H,s,'Annual CF combo'),legends([
+    [T('Начальные инвестиции','Initial investment'),R],[T('Экономия МИС','IT savings'),SKY],[T('Доп. выгода','Incremental benefit'),G],[T('Выход (год 5)','Exit (yr 5)'),Y],[T('PV годового чистого потока','PV of annual net flow'),'var(--text)',false]
+  ]),T('Столбцы — недисконтированные компоненты, линия — приведённый чистый годовой поток (не накопленный).','Bars are undiscounted components; the line is the discounted annual net cash flow (not cumulative).'));
+}
+
+function flow(id, arr) {
+  const sel = flowChoice[id] ?? 0;
+  return `<div class="flowline" style="--count:${arr.length}">${arr.map(([r, e, rr, ee, c], i) =>
+    `<button type="button" class="flow-node" data-flow="${id}" data-i="${i}" style="--c:${c}" aria-pressed="${i === sel}"><b>${T(r, e)}</b><small>${T(rr, ee)}</small></button>`
+  ).join('')}</div>`;
+}
+const flowDetail = (id, arr) => { const a = arr[flowChoice[id] ?? 0]; return insight(a[0], a[1]); };
+const questions = items => items.map(([r, e, rr, ee]) => `<details class="quiz"><summary>${T(r, e)}</summary><p>${T(rr, ee)}</p></details>`).join('');
+
+const slider = (key, r, e, min, max, step, unit, c) => ({ key, r, e, min, max, step, unit, c });
+const configs = {
+  realize: [slider('share', 'Реализация потенциала', 'Potential realized', 0, 100, 5, '%', G)],
+  screen: [
+    slider('prev', 'Распространённость', 'Prevalence', 0.1, 15, 0.1, '%', Y),
+    slider('se', 'Чувствительность ИИ (Se)', 'AI sensitivity (Se)', 50, 100, 1, '%', G),
+    slider('sp', 'Специфичность ИИ (Sp)', 'AI specificity (Sp)', 80, 100, 1, '%', R),
+    slider('price', 'Цена первичного теста ИИ', 'AI primary test cost', 500, 3000, 100, ' ₸', SKY)
+  ],
+  time: [
+    slider('mins', 'Чистая экономия на приём', 'Net minutes saved per visit', 0, 8, 0.5, [' мин', ' min'], SKY),
+    slider('adopt', 'Использование на приёмах', 'Adoption across visits', 0, 100, 5, '%', C),
+    slider('cash', 'Доля денежной реализации', 'Cash conversion', 0, 100, 5, '%', G),
+    slider('annual', 'Годовые расходы проекта', 'Annual project cost', 0, 12, 0.5, [' млн ₸', ' m KZT'], R)
+  ],
+  tele: [
+    slider('sub', 'Замещение очных визитов', 'In-person substitution', 0, 100, 5, '%', SKY),
+    slider('platform', 'Годовые расходы платформы', 'Annual platform cost', 0, 2, 0.1, [' млн ₸', ' m KZT'], R)
+  ],
+  invest: [
+    slider('initial', 'Начальные инвестиции (год 0)', 'Initial investment (year 0)', 0, 45, 1, [' млн ₸', ' m KZT'], SKY),
+    slider('old', 'Старая МИС в год', 'Legacy system / year', 4, 20, 0.5, [' млн ₸', ' m KZT'], M),
+    slider('opex', 'Новая МИС в год', 'New system / year', 3, 20, 0.5, [' млн ₸', ' m KZT'], C),
+    slider('exit', 'Выход (год 5)', 'Exit (year 5)', 0, 10, 0.5, [' млн ₸', ' m KZT'], Y),
+    slider('rate', 'Ставка дисконтирования', 'Discount rate', 0, 25, 1, '%', V),
+    slider('benefit', 'Полная годовая доп. выгода', 'Full annual additional benefit', 0, 18, 0.5, [' млн ₸', ' m KZT'], G)
+  ],
+  carbon: [
+    slider('trips', 'Предотвращённые поездки', 'Avoided trips', 0, 2000, 50, '', G),
+    slider('km', 'Километры на поездку', 'Km per trip', 0, 80, 5, [' км', ' km'], C),
+    slider('energy', 'Дополнительная электроэнергия', 'Additional electricity', 0, 10000, 100, [' кВт·ч', ' kWh'], Y)
+  ],
+  mirror:[slider('years','Горизонт владения','Ownership horizon',1,10,1,[' г.',' yr'],Y)],
+  oxford:[
+    slider('flag','Доп. переклассифицировано','Additional actionable reclassification',0,40,5,'%',SKY),
+    slider('uptake','Участие в программе','Program participation',0,100,5,'%',C),
+    slider('arr','Абсолютное снижение риска за 5 лет (сценарий)','Five-year absolute risk reduction (scenario)',0,12,.5,[' п.п.',' pp'],G),
+    slider('price','Цена анализа КТ с ИИ','Cost of AI analysis per CT',1000,15000,500,' ₸',R)
+  ],
+  robot:[
+    slider('volume','Операций за год','Operations per year',100,2000,50,'',SKY),
+    slider('capex','Начальные доп. инвестиции','Incremental capital investment',200,1000,25,[' млн ₸',' m KZT'],C),
+    slider('service','Доп. обслуживание в год','Additional annual service',10,80,5,[' млн ₸',' m KZT'],Y),
+    slider('extra','Доп. переменные затраты на операцию','Incremental variable cost per operation',0,300,10,[' тыс. ₸',' k KZT'],R),
+    slider('savings','Предполагаемая экономия на операцию','Assumed savings per operation',0,600,10,[' тыс. ₸',' k KZT'],G)
+  ]
+};
+
+const controls = (id, list = configs[id], extra = '') =>
+  `<aside class="control-panel">
+    <div class="card-head"><h3>${T('Параметры расчёта', 'Model inputs')}</h3></div>
+    ${list.map(s => {
+      const pctPos = ((state[id][s.key] - s.min) / (s.max - s.min)) * 100;
+      return `<div class="slider-block" style="--item-color:${s.c}">
+        <div class="slider-label-row"><label for="${id}-${s.key}">${T(s.r, s.e)}</label><strong id="out-${id}-${s.key}">${F(state[id][s.key]) + tr(s.unit)}</strong></div>
+        <input class="vintage-slider" id="${id}-${s.key}" type="range" min="${s.min}" max="${s.max}" step="${s.step}" value="${state[id][s.key]}" style="--pct:${pctPos}%" data-model="${id}" data-key="${s.key}">
+        <div class="slider-ticks"><span>${F(s.min) + tr(s.unit)}</span><span>${F(s.max) + tr(s.unit)}</span></div>
+      </div>`;
+    }).join('')}
+    ${extra}
+    <div class="btn-row"><button type="button" class="btn-action" data-reset="${id}">${T('Сбросить параметры', 'Reset inputs')}</button></div>
+  </aside>`;
+
+const workbench = (id, inner, list, extra = '') =>
+  `<div class="workbench">${controls(id, list, extra)}<div class="work-main" id="result-${id}">${inner}</div></div>`;
+
+// ===== CALCULATIONS (EXACT MATCH TO ORIGINAL & PDF) =====
+function screenCalc(p) {
+  const N = 10000, positive = N * p.prev / 100, negative = N - positive;
+  const calc = (se, sp, price) => {
+    const tp = positive * se / 100, fp = negative * (1 - sp / 100), fn = positive - tp, tn = negative - fp, follow = tp + fp;
+    return { tp, fp, fn, tn, follow, ppv: follow ? 100 * tp / follow : null, primary: N * price / 1e6, confirm: follow * 15000 / 1e6, total: (N * price + follow * 15000) / 1e6 };
+  };
+  const a = calc(80, 97, 1000), b = calc(p.se, p.sp, p.price), dt = b.tp - a.tp, dc = b.total - a.total;
+  return { a, b, dt, dc, per: dt > 1e-9 ? dc * 1e6 / dt : null };
+}
+function timeCalc(p) {
+  const total = 30 * 18 * 220 * p.adopt / 100 * p.mins / 60, cash = total * p.cash / 100, saving = cash * 6000 / 1e6;
+  return { total, cash, non: total - cash, saving, net: saving - p.annual };
+}
+function teleCalc(p) {
+  const sub = 1000 * p.sub / 100, old = sub * 4500 / 1e6, newc = 1000 * 3500 / 1e6 + p.platform, oldPatient = sub * 2500 / 1e6, newPatient = 1000 * 500 / 1e6;
+  return { sub, add: 1000 - sub, old, newc, delta: newc - old, oldPatient, newPatient, patient: oldPatient - newPatient };
+}
+function investCalc(p) {
+  const a = paths[p.path], r = p.rate / 100, df = a.map((_, i) => 1 / (1 + r) ** (i + 1));
+  const old = p.old * 5, newc = p.initial + p.opex * 5 + p.exit;
+  const oldPV = p.old * df.reduce((x, y) => x + y, 0), newPV = p.initial + p.opex * df.reduce((x, y) => x + y, 0) + p.exit * df[4];
+  const cf = a.map((x, i) => p.old - p.opex + p.benefit * x - (i === 4 ? p.exit : 0));
+  const pv = cf.map((x, i) => x * df[i]);
+  const cum = [-p.initial]; pv.forEach(v => cum.push(cum.at(-1) + v));
+  const npv = cum.at(-1), factor = a.reduce((sum, x, i) => sum + x * df[i], 0);
+  const threshold = factor ? Math.max(0, (newPV - oldPV) / factor) : null;
+  const pay = cum.findIndex((v, i) => v >= -1e-9 && cum.slice(i).every(y => y >= -1e-9));
+  // Cumulative TCO series (undiscounted & PV)
+  const oldCum = [0], newCum = [p.initial], oldPvCum = [0], newPvCum = [p.initial];
+  for (let i = 0; i < 5; i++) {
+    oldCum.push(oldCum.at(-1) + p.old);
+    newCum.push(newCum.at(-1) + p.opex + (i === 4 ? p.exit : 0));
+    oldPvCum.push(oldPvCum.at(-1) + p.old * df[i]);
+    newPvCum.push(newPvCum.at(-1) + (p.opex + (i === 4 ? p.exit : 0)) * df[i]);
+  }
+  return { a, r, df, old, newc, oldPV, newPV, cf, pv, cum, npv, threshold, pay, oldCum, newCum, oldPvCum, newPvCum };
+}
+function carbonCalc(p) {
+  const avoid = p.trips * p.km * 0.16, extra = p.energy * 0.45;
+  return { avoid, extra, net: extra - avoid };
+}
+
+// ===== DYNAMIC SIMULATOR RESULTS =====
+const result = {
+  mirror(){
+    const p=state.mirror,m=mirrorCalc(p);
+    const usd=x=>'$'+F(x,0);
+    return mark('model')+
+      kpi([[['Цена устройства','Device price'],usd(m.purchase),SKY],[['Подписки за период','Subscriptions'],usd(m.subscription),Y],[['Номинальные платежи','Nominal payments'],usd(m.total),G]])+
+      mirrorChart(p,m);
+  },
+  oxford(){
+    const p=state.oxford,m=oxfordCalc(p);
+    const th=m.threshold==null?T('Нет участия','No participation'):F(m.threshold,2)+T(' п.п.',' pp');
+    return mark('model')+
+      kpi([
+        [['Участвуют в программе','Program participants'],F(m.participating,1),C,T('из '+F(m.flagged,0)+' доп. переклассифицированных','of '+F(m.flagged,0)+' additionally reclassified')],
+        [['Ожид. предотвращено событий','Expected events avoided'],F(m.prevented,2),G],
+        [['Чистый денежный эффект (PV)','Net cash impact (PV)'],ml(m.net),colorSign(m.net)],
+        [['Порог снижения риска','Break-even risk reduction'],th,m.threshold!=null&&p.arr>=m.threshold-1e-9?G:Y]
+      ])+
+      waterfallChart(T('Мост финансового эффекта: от затрат к гипотетической экономии','Cash impact bridge: costs and hypothetical savings'),T('PV 5 лет, млн ₸','5-year PV, m KZT'),[
+        {label:[T('Анализ','AI'),T('КТ с ИИ','analysis')],val:-m.ai,type:'start',color:R},
+        {label:[T('Доп.','Additional'),T('оценка','assessment')],val:-m.assessment,type:'delta',color:R},
+        {label:[T('Программа','Prevention'),T('профилактики','program')],val:-m.prevention,type:'delta',color:Y},
+        {label:[T('Избежано','Avoided'),T('расходов','costs')],val:m.avoided,type:'delta',color:G},
+        {label:T('Чистый PV','Net PV'),val:m.net,type:'total',color:colorSign(m.net)}
+      ],chartUnit(),'',2)+
+      formula(T('Ожидаемые предотвращённые события = участники × условное абсолютное снижение риска.','Expected events avoided = participants × assumed absolute risk reduction.')+' '+F(m.participating,1)+' × '+F(p.arr,1)+'% = '+F(m.prevented,2))+
+      insight(
+        'Фиксированные допущения: 15 000 ₸ дополнительная оценка на переклассифицированного, 50 000 ₸ чистые дополнительные расходы программы на участника, 2 млн ₸ избегаемых расходов на предотвращённое событие (все в PV за 5 лет). '+(m.threshold==null?'При нулевом участии экономического порога нет.':m.threshold>100?'Порог выше 100 п.п., недостижим при заданных условиях.':m.threshold>12?'Порог вне диапазона учебного ползунка.':'Порог показывает, какое абсолютное снижение риска необходимо для покрытия затрат.'),
+        'Fixed assumptions: KZT 15,000 per reclassified person for added assessment, KZT 50,000 additional net prevention cost per participant, KZT 2m avoidable expenditures per event (all five-year PV). '+(m.threshold==null?'No participation means no break-even effect.':m.threshold>100?'Threshold exceeds 100 pp and is unattainable.':m.threshold>12?'Threshold is beyond the teaching slider range.':'Threshold is the absolute risk reduction needed to cover costs.'),'warn')+
+      cap('Не прогноз Oxford, не клиническая рекомендация и не оценка QALY. Абсолютный эффект задаётся только как гипотеза и не должен превышать исходный риск в реальной программе. Порог не доказывает клиническую достижимость.','Not an Oxford forecast, clinical recommendation or QALY assessment. Absolute effect is only a hypothesis and cannot exceed baseline risk in a real program. Break-even does not establish clinical feasibility.');
+  },
+  robot(){
+    const p=state.robot,m=robotCalc(p);
+    const unit=T(' тыс. ₸',' k KZT'),threshold=m.threshold==null?T('Нет','None'):F(m.threshold,0);
+    return mark('model')+
+      kpi([
+        [['Доп. постоянные в год','Additional annual fixed costs'],ml(m.fixed),C],
+        [['Доп. стоимость операции','Incremental cost per operation'],F(m.costPer,1)+unit,SKY],
+        [['Годовой эквивалент чистого эффекта','Annual-equivalent net impact'],ml(m.netAnnual),colorSign(m.netAnnual)],
+        [['Безубыточность · операций/год','Break-even · cases/year'],threshold,m.threshold==null?R:p.volume>=m.threshold?G:Y]
+      ])+
+      robotScaleChart(p,m)+
+      formula(T('Доп. стоимость операции (тыс. ₸) = 1 000 × (CAPEX / 5 + сервис) / объём + доп. переменные затраты (тыс. ₸).','Incremental cost per case (k KZT) = 1,000 × (CAPEX / 5 + service) / volume + incremental variable costs (k KZT).'))+
+      insight(
+        'Дополнительный TCO за 5 лет без дисконтирования: '+ml(m.tco5)+'. Ежегодный эквивалент CAPEX условный (линейно на 5 лет), нулевая остаточная стоимость, стабильный объём. В предполагаемой экономии нет гарантии снижения осложнений; проверять локальные расходы, результаты и загрузку. Для инвестиционного решения с учётом времени используйте NPV. Сценарий не влияет на связанную модель МИС.',
+        'Five-year incremental undiscounted TCO: '+ml(m.tco5)+'. Capital is spread over five years for simple annual-equivalent cost, zero residual, constant volume. Assumed savings do not guarantee fewer complications; verify local costs, outcomes and utilization. Use NPV for a time-valued investment decision. This scenario is independent of the linked MIS model.','warn');
+  },
+  realize() {
+    const p = state.realize.share, real = 12 * p / 100, rem = 12 - real;
+    const ribbon = `
+      <div class="card">
+        <div class="card-head"><h3>${T('Структура объявленного потенциала', 'Allocation of announced potential')}</h3><span class="card-sub-meta">${Fx(12,1)} ${T('млрд ₸ / год', 'bn KZT / yr')}</span></div>
+        <div class="ribbon-track">
+          ${real > 0 ? `<div class="ribbon-seg" style="width:${p}%;background:#00a846">${p >= 18 ? F(real, 1) + ' ' + T('млрд ₸', 'bn KZT') : ''}</div>` : ''}
+          ${rem > 0 ? `<div class="ribbon-seg" style="width:${100 - p}%;background:#d97706">${(100 - p) >= 18 ? F(rem, 1) + ' ' + T('млрд ₸', 'bn KZT') : ''}</div>` : ''}
+        </div>
+        ${legends([[T('Реализовано', 'Realized') + ' · ' + bn(real), G], [T('Не реализовано', 'Unrealized') + ' · ' + bn(rem), Y]])}
+      </div>`;
+    return mark('model') +
+      kpi([
+        [['Объявленный потенциал', 'Announced potential'], bn(12), SKY],
+        [['Сценарно реализовано', 'Illustrative realized'], bn(real), G],
+        [['Остаток потенциала', 'Unrealized potential'], bn(rem), Y]
+      ]) +
+      ribbon +
+      sensitivityLadder(T('Сценарные ориентиры (40 / 60 / 80 / 100%)', 'Sensitivity landmarks (40 / 60 / 80 / 100%)'), T('Доля и оценка','Share and estimate'), p) +
+      formula(`12 × ${F(p, 0)}% = ${bn(real)}`) +
+      insight(
+        'Это условный пересчёт предварительной оценки. Не фактическая экономия и не NPV. Состав исходной суммы не опубликован: расходы проекта нельзя автоматически вычитать повторно.',
+        'This is a sensitivity calculation of a preliminary estimate, not realized savings or NPV. The composition of the estimate is not published; avoid subtracting project costs twice.',
+        'warn'
+      );
+  },
+
+  screen() {
+    const m = screenCalc(state.screen), a = m.a, b = m.b;
+    const perLabel = m.dt > 1e-9
+      ? (m.dc < 0 ? T('Доминирует', 'Dominates') : F(m.per, 0) + ' ₸')
+      : '—';
+    const perCol = m.dt > 1e-9 ? (m.dc < 0 ? G : Y) : M;
+    return mark('model') +
+      kpi([
+        [['Доп. истинные выявления', 'Additional true detections'], signed(m.dt, 1), colorSign(m.dt)],
+        [['Доп. подтверждения', 'Additional confirmations'], signed(b.follow - a.follow, 1), Y],
+        [['Доп. затраты', 'Additional cost'], ml(m.dc), colorSign(-m.dc)],
+        [['На 1 доп. выявление', 'Per additional detection'], perLabel, perCol]
+      ]) +
+      confusionMatrices(m) +
+      screenPlane(m) +
+      table(
+        [T('Показатель', 'Indicator'), T('Стандарт', 'Standard'), T('ИИ','AI')],
+        [
+          [['Истинно положительные (TP)', 'True positive (TP)'], F(a.tp, 1), F(b.tp, 1)],
+          [['Ложноотрицательные (FN)', 'False negative (FN)'], F(a.fn, 1), F(b.fn, 1)],
+          [['Ложноположительные (FP)', 'False positive (FP)'], F(a.fp, 1), F(b.fp, 1)],
+          [['Истинно отрицательные (TN)', 'True negative (TN)'], F(a.tn, 1), F(b.tn, 1)],
+          [['Все направления на подтверждение', 'All confirmation referrals'], F(a.follow, 1), F(b.follow, 1)],
+          [['Доля истинных среди положительных (PPV)', 'Positive predictive value (PPV)'], pct(a.ppv), pct(b.ppv)],
+          [['Первичное обследование', 'Primary screening'], ml(a.primary), ml(b.primary)],
+          [['Подтверждение', 'Confirmatory testing'], ml(a.confirm), ml(b.confirm)],
+          [['Итого', 'Total'], ml(a.total), ml(b.total)]
+        ],
+        [1, 2]
+      ) +
+      formula(T('TP = N × распространённость × чувствительность; FP = N × (1 − распространённость) × (1 − специфичность).', 'TP = N × prevalence × sensitivity; FP = N × (1 − prevalence) × (1 − specificity).')) +
+      insight(
+        m.dt > 1e-9
+          ? (m.dc < 0 ? 'Дополнительные истинные выявления при меньших затратах в пределах этой модели (доминирование).' : 'Проверяйте наличие ресурсов для подтверждения и клиническую значимость дополнительных выявлений.')
+          : 'Дополнительных истинных выявлений нет; показатель затрат на дополнительное выявление неприменим.',
+        m.dt > 1e-9
+          ? (m.dc < 0 ? 'Additional true detections at lower cost within this model (dominance).' : 'Check confirmatory capacity and the clinical value of additional detections.')
+          : 'No additional true detections; cost per additional detection is not applicable.',
+        m.dt > 1e-9 && m.dc < 0 ? 'good' : m.dt > 1e-9 ? '' : 'warn'
+      ) +
+      cap('10 000 пациентов, стандарт Se=80%, Sp=97%, цена 1 000 ₸; подтверждение 15 000 ₸. Все положительные подтверждаются. Ожидаемые, а не наблюдаемые числа. Это не ICER на QALY.', '10,000 patients, standard Se=80%, Sp=97%, price KZT 1,000; confirmation KZT 15,000. Every positive is confirmed. Expected, not observed counts. Not an ICER per QALY.');
+  },
+
+  time() {
+    const p = state.time, m = timeCalc(p);
+    const covRatio=p.annual>0?m.saving/p.annual:null;
+    const covRead=covRatio==null?(m.saving>0?T('Расходы 0','No costs'):T('Не определено','Undefined')):Fx(covRatio,2)+'×';
+    const covNote=covRatio==null?T('Отношение не определено при нулевых расходах.','Ratio is undefined when costs are zero.'):covRatio>2?T('Стрелка на границе шкалы: значение выше 2×.','Needle at scale limit: value above 2×.'):T('1× — покрытие затрат проекта.','1× — project cost break-even.');
+    return mark('model') +
+      kpi([
+        [['Высвобождено', 'Released hours'], `${F(m.total, 1)} ${T('ч', 'h')}`, SKY],
+        [['Денежная экономия', 'Cash savings'], ml(m.saving), G],
+        [['Чистый денежный эффект', 'Net cash impact'], ml(m.net), colorSign(m.net)]
+      ]) +
+      `<div class="grid-2">
+        ${donutChart(
+          T('Структура высвобождённых часов', 'Allocation of released hours'),
+          F(m.total, 1) + ' ' + T('ч/год', 'h/yr'),
+          [
+            { label: ['Монетизировано', 'Monetized'], val: m.cash, color: G, txt: `${F(m.cash, 1)} ${T('ч', 'h')}` },
+            { label: ['Прочая ценность времени', 'Non-cash time value'], val: m.non, color: SKY, txt: `${F(m.non, 1)} ${T('ч', 'h')}` }
+          ],
+          m.total,
+          m.total>0?`${F(p.cash,0)}%`:'—',
+          m.total>0?T('в деньги','cash'):T('0 часов','0 hours')
+        )}
+        <div class="chart-card">
+          <div class="chart-head"><span class="chart-title">${T('Покрытие годовых затрат проекта', 'Project cost coverage ratio')}</span><span class="chart-meta">1× = ${T('безубыточность', 'break-even')}</span></div>
+          <div class="gauge-row" style="--g:1">
+            ${gaugeTile('timeCov', ['Экономия / затраты проекта','Savings / project cost'],covRatio,0,2,covRatio==null?M:covRatio>=1?G:R,covRead,`${ml(m.saving)} / ${ml(p.annual)}`,false,1,'1×')}
+          </div><p class="chart-note">${covNote}</p>
+        </div>
+      </div>` +
+      waterfallChart(
+        T('Денежный мост: от экономии к чистому эффекту (Waterfall)', 'Cash bridge: savings to net effect (Waterfall)'),
+        T('млн ₸ / год', 'm KZT / year'),
+        [
+          { label: T('Экономия', 'Savings'), val: m.saving, type: 'start', color: G },
+          { label: T('Затраты проекта', 'Project cost'), val: -p.annual, type: 'delta', color: R },
+          { label: T('Чистый эффект', 'Net effect'), val: m.net, type: 'total', color: colorSign(m.net) }
+        ],
+        T('млн ₸', 'm KZT'),
+        '',
+        3
+      ) +
+      formula(`118 800 × ${F(p.adopt, 0)}% × ${F(p.mins, 1)} / 60 = ${F(m.total, 1)} ${T('ч', 'h')}`) +
+      insight(
+        'Высвобождённое время не автоматически превращается в деньги. Не суммировать денежную стоимость всех часов и доход от новых приёмов: один и тот же час нельзя использовать дважды.',
+        'Released time does not automatically become cash. Do not add the cash value of all hours to revenue from extra visits: the same hour cannot be used twice.',
+        'warn'
+      ) +
+      cap('30 врачей × 18 приёмов × 220 дней; 6 000 ₸ чистой денежной выгоды на реально монетизированный час.', '30 physicians × 18 visits × 220 days; KZT 6,000 net cash benefit per actually monetized hour.');
+  },
+
+  tele() {
+    const m = teleCalc(state.tele);
+    return mark('model') +
+      kpi([
+        [['Заменено очных', 'In-person replaced'], F(m.sub, 0), SKY],
+        [['Δ затрат клиники', 'Δ provider costs'], ml(m.delta), colorSign(-m.delta)],
+        [['Выигрыш пациентов', 'Patient savings'], ml(m.patient), colorSign(m.patient)]
+      ]) +
+      teleSankey(m) +
+      teleSlopeChart(m) +
+      insight(
+        'Рост затрат клиники не обязательно означает неэффективность: удовлетворяется ранее скрытый спрос. Выигрыш пациента не является денежной экономией клиники.',
+        'Higher provider costs do not necessarily mean inefficiency: unmet demand may be served. Patient savings are not provider cash savings.',
+        'warn'
+      );
+  },
+
+  invest() { return active === 6 ? tcoResult() : npvResult(); },
+
+  carbon() {
+    const m = carbonCalc(state.carbon);
+    return mark('model') +
+      kpi([
+        [['Избежано поездками', 'Avoided travel'], `${F(m.avoid, 0)} ${T('кг', 'kg')}`, G],
+        [['Добавлено энергией', 'Added electricity'], `${F(m.extra, 0)} ${T('кг', 'kg')}`, Y],
+        [['Чистое изменение', 'Net change'], `${signed(m.net, 0)} ${T('кг', 'kg')}`, colorSign(-m.net)]
+      ]) +
+      waterfallChart(
+        T('Углеродный мост (частичная граница)','Carbon balance bridge (partial boundary)'),
+        T('кг CO₂e','kg CO₂e'),
+        [
+          {label:[T('Поездки','Travel'),T('избежано','avoided')],val:-m.avoid,type:'start',color:G},
+          {label:[T('Энергия','Electricity'),T('добавлено','added')],val:m.extra,type:'delta',color:Y},
+          {label:T('Нетто','Net'),val:m.net,type:'total',color:colorSign(-m.net)}
+        ],
+        T('кг CO₂e','kg CO₂e'),
+        T('Отрицательный итог — снижение выбросов; положительный — рост.','Negative total means a reduction; positive means an increase.'),
+        0
+      ) +
+      formula(T('Чистое изменение = электроэнергия × 0,45 − поездки × км × 0,16', 'Net change = electricity × 0.45 − trips × km × 0.16')) +
+      cap('Коэффициенты условные: 0,16 кг CO₂e/км и 0,45 кг CO₂e/кВт·ч. Не весь жизненный цикл: исключены производство, серверы вне учтённой энергии, утилизация и индуцированный спрос.', 'Illustrative factors: 0.16 kg CO₂e/km and 0.45 kg CO₂e/kWh. Not a full lifecycle: equipment, uncounted servers, disposal and induced demand excluded.');
+  }
+};
+
+const investCosts = configs.invest.filter(s => s.key !== 'benefit');
+
+function tcoResult() {
+  const p = state.invest, m = investCalc(p);
+  return mark('model') +
+    kpi([
+      [['Старая МИС · TCO', 'Legacy TCO'], ml(m.old), M],
+      [['Новая МИС · TCO', 'New TCO'], ml(m.newc), SKY],
+      [['Разница приведённых TCO', 'PV cost difference'], ml(m.newPV - m.oldPV), colorSign(m.oldPV - m.newPV)]
+    ]) +
+    waterfallChart(
+      T('Декомпозиция 5-летнего TCO новой МИС (Waterfall)', '5-year New MIS TCO breakdown (Waterfall)'),
+      T('недисконт., млн ₸', 'undiscounted, m KZT'),
+      [
+        { label: T('Год 0', 'Year 0'), val: p.initial, type: 'start', color: SKY },
+        { label: T('Эксплуатация ×5', 'Opex ×5'), val: 5 * p.opex, type: 'delta', color: C },
+        { label: T('Выход (год 5)', 'Exit (yr 5)'), val: p.exit, type: 'delta', color: Y },
+        { label: T('Итого новый TCO', 'Total new TCO'), val: m.newc, type: 'total', color: BLUE }
+      ],
+      T('млн ₸', 'm KZT'),
+      `${T('Для сравнения: старая МИС (5 × ', 'Compare legacy (5 × ')}${F(p.old, 1)}) = ${ml2(m.old)}; ${T('приведённый TCO: старая ', 'PV TCO: legacy ')}${ml2(m.oldPV)} vs ${T('новая ', 'new ')}${ml2(m.newPV)}.`,
+      2
+    ) +
+    trajectoryChart(
+      T('Накопленная стоимость владения (годы 0–5)', 'Cumulative cost of ownership (years 0–5)'),
+      T('без дисконтирования и PV','undiscounted & PV'),
+      [
+        { name: T('Новая МИС (PV)', 'New MIS (PV)'), color: SKY, values: m.newPvCum, sw: 3 },
+        { name: T('Старая МИС (PV)', 'Legacy MIS (PV)'), color: G, values: m.oldPvCum, sw: 2.5 },
+        { name: T('Новая (без диск.)', 'New (undisc.)'), color: SKY, values: m.newCum, dash: '5,4', sw: 1.8 },
+        { name: T('Старая (без диск.)', 'Legacy (undisc.)'), color: G, values: m.oldCum, dash: '5,4', sw: 1.8 }
+      ],
+      { unit: T('Накопленные затраты, млн ₸', 'Cumulative cost, m KZT'), labels: [0, 1, 2, 3, 4, 5], h: 270 }
+    ) +
+    formula(T('TCO = первоначальные + 5 × ежегодные + выход / миграция', 'TCO = initial + 5 × annual + exit / migration')) +
+    insight(
+      'Более дорогая технология по TCO может иметь положительную NPV. Дополнительные выгоды оцениваются на следующей вкладке.',
+      'A higher-TCO solution can have positive NPV. Evaluate incremental benefits on the next tab.'
+    ) +
+    `<div class="btn-row"><button type="button" class="btn-action primary" data-go="7">${T('Перейти к NPV с этими параметрами →', 'Continue to NPV with these inputs →')}</button></div>`;
+}
+
+const pathInput = () =>
+  `<div class="linked-badge">${T('Общие параметры с вкладкой TCO.', 'Shared parameters with the TCO tab.')}</div>
+   <div class="slider-block">
+     <div class="slider-label-row"><label for="adoptPath">${T('Профиль внедрения', 'Adoption profile')}</label></div>
+     <select id="adoptPath" class="input-select">${[['base', 'Базовый (40/70/90/100/100%)', 'Base (40/70/90/100/100%)'], ['slow', 'С задержкой (0/40/70/90/100%)', 'Delayed (0/40/70/90/100%)'], ['fast', 'Ускоренный (50/80/100/100/100%)', 'Faster (50/80/100/100/100%)']].map(([v, r, e]) => `<option value="${v}" ${state.invest.path === v ? 'selected' : ''}>${T(r, e)}</option>`).join('')}</select>
+   </div>
+   <div class="btn-row">
+     <button type="button" class="btn-action" data-preset="cautious">${T('Осторожный', 'Cautious')}</button>
+     <button type="button" class="btn-action primary" data-preset="base">${T('Базовый', 'Base')}</button>
+     <button type="button" class="btn-action" data-preset="favorable">${T('Благоприятный', 'Favorable')}</button>
+   </div>`;
+
+function npvResult() {
+  const p = state.invest, m = investCalc(p);
+  const refBase = investCalc(defaults.invest);
+  const caut = investCalc({ ...defaults.invest, initial: 25, opex: 10, benefit: 4 });
+  const fav = investCalc({ ...defaults.invest, initial: 19, opex: 8, benefit: 10, path: 'fast' });
+  const thresh = m.threshold;
+  const perYear = m.cf.map((v, i) => [
+    i + 1, pct(m.a[i] * 100, 0), ml(p.old - p.opex), ml(p.benefit * m.a[i]), ml(i === 4 ? -p.exit : 0), ml(v), ml(m.pv[i])
+  ]);
+  return mark('model') +
+    kpi([
+      ['NPV', ml(m.npv), colorSign(m.npv)],
+      [['Дисконтированная окупаемость', 'Discounted payback'], m.pay<0?T('Нет за 5 лет','Not in 5 years'):m.pay===0?T('Сразу (год 0)','Immediate (year 0)'):T('Год ','Year ')+m.pay, m.pay < 0 ? R : G],
+      [['Порог годовой доп. выгоды', 'Break-even annual benefit'], ml(thresh), Y]
+    ]) +
+    insight(
+      thresh<=1e-9?'Дополнительная денежная выгода для NPV ≥ 0 не требуется при заданных затратах.': 'Текущая годовая выгода при полном внедрении: '+ml(p.benefit)+'. Порог: '+ml(thresh)+'. '+(p.benefit>=thresh-1e-9?'Порог достигнут.':'До порога не хватает '+ml(thresh-p.benefit)+'.'),
+      thresh<=1e-9?'No additional cash benefit is required for NPV ≥ 0 under these costs.':'Current annual benefit at full adoption: '+ml(p.benefit)+'. Threshold: '+ml(thresh)+'. '+(p.benefit>=thresh-1e-9?'Threshold met.':'Shortfall: '+ml(thresh-p.benefit)+'.'),
+      m.npv>=-1e-9?'good':'warn'
+    ) +
+    annualCfCombo(m) +
+    trajectoryChart(
+      T('Траектория накопленных дисконтированных потоков (NPV)', 'Cumulative discounted cash flows (NPV)'),
+      T('Дисконт. окупаемость', 'Discounted payback'),
+      [{ name: T('Текущий сценарий', 'Current scenario'), color: SKY, values: m.cum }],
+      { unit: T('млн ₸', 'm KZT'), labels: [0, 1, 2, 3, 4, 5], zeroAmber: true, areaFirst: true, signDots: true, labelFirst: true, h: 270, note:T('Красная/зелёная область — отрицательный/положительный накопленный PV. Окупаемость определяется по концам года, не по интерполяции линии.','Red/green area: negative/positive cumulative PV. Payback is evaluated at year-end, not by line interpolation.') }
+    ) +
+    table(
+      [T('Год', 'Year'), T('Внедрение', 'Adoption'), T('Экономия МИС', 'IT savings'), T('Доп. выгода', 'Additional benefit'), T('Выход', 'Exit'), T('Поток', 'Cash flow'), 'PV'],
+      [
+        [0, '—', '—', '—', '—', ml(-p.initial), ml(-p.initial)],
+        ...perYear,
+        [T('Итого', 'Total'), '—', ml(5 * (p.old - p.opex)), ml(m.a.reduce((x, y) => x + y, 0) * p.benefit), ml(-p.exit), ml(-p.initial + m.cf.reduce((x, y) => x + y, 0)), ml(m.npv)]
+      ],
+      [1, 2, 3, 4, 5, 6]
+    ) +
+    formula(`NPV = −I₀ + Σ CFₜ / (1 + r)ᵗ = ${ml(m.npv)}`) +
+    trajectoryChart(
+      T('Сравнение трёх исходных сценариев (ставка 10%)', 'Comparison of three reference scenarios (10% rate)'),
+      T('сценарии не вероятности', 'not probabilities'),
+      [
+        { name: `${T('Благоприятный', 'Favorable')} · ${ml(fav.npv)}`, color: G, values: fav.cum, sw: 2.6 },
+        { name: `${T('Базовый', 'Base')} · ${ml(refBase.npv)}`, color: SKY, values: refBase.cum, sw: 2.8 },
+        { name: `${T('Осторожный', 'Cautious')} · ${ml(caut.npv)}`, color: R, values: caut.cum, sw: 2.6 }
+      ],
+      { unit: T('Накопленный PV, млн ₸', 'Cumulative PV, m KZT'), labels: [0, 1, 2, 3, 4, 5], zeroAmber: true, h: 268,
+        note: T('Осторожный: I₀=25, расходы 10/год, выгода 4/год; базовый: 22, 8,5, 8; благоприятный: 19, 8, 10 и ускоренное внедрение. Старая МИС 12/год, выход 3; в млн ₸. Нажмите пресет, чтобы перенести параметры в текущий расчёт.', 'Cautious: I₀=25, operating costs 10/year, benefit 4/year; base: 22, 8.5, 8; favorable: 19, 8, 10 and faster adoption. Legacy 12/year, exit 3; in m KZT. Select a preset to load its parameters.') }
+    ) +
+    insight(
+      'Порог — минимальная неотрицательная дополнительная денежная выгода в год при полном внедрении для NPV ≥ 0. Экономия МИС уже включена в поток. Задержка реализации на год при сохранении горизонта (0/40/70/90/100% вместо 40/70/90/100/100%) снижает приведённую стоимость выгод. Нельзя автоматически продлевать горизонт только для того, чтобы показать положительный NPV: при изменении горизонта одновременно изменяются расходы на обслуживание и выход. Окупаемость — первый конец года, после которого накопленный PV не становится отрицательным до конца горизонта.',
+      'Threshold is the minimum nonnegative additional annual cash benefit at full adoption for NPV ≥ 0. IT savings are already included. A one-year adoption delay with a fixed horizon (0/40/70/90/100% vs 40/70/90/100/100%) lowers present-value benefits. Do not automatically extend the horizon just to turn NPV positive: operating and exit costs also change. Payback is the first year-end after which cumulative PV remains nonnegative through the horizon.',
+      'warn'
+    );
+}
+
+// ===== 2026 UPDATE: ORIGINAL TEACHING TOOLS =====
+// Prices and outcomes used in illustrative scenarios are independent of the studies.
+function mirrorCalc(p) {
+  const purchase=1699, subscription=199*p.years;
+  return {purchase,subscription,total:purchase+subscription};
+}
+function oxfordCalc(p) {
+  const N=1000, flagged=N*p.flag/100, participating=flagged*p.uptake/100;
+  const prevented=participating*p.arr/100;
+  const ai=N*p.price/1e6, assessment=flagged*15000/1e6, prevention=participating*50000/1e6;
+  const cost=ai+assessment+prevention, avoided=prevented*2, net=avoided-cost;
+  const threshold=participating>0?100*cost/(participating*2):null;
+  return {N,flagged,participating,prevented,ai,assessment,prevention,cost,avoided,net,threshold};
+}
+function robotCalc(p) {
+  // Simple undiscounted annual-equivalent fixed cost; not a discounted investment decision.
+  const fixed=p.capex/5+p.service;
+  const costPer=p.extra+1000*fixed/p.volume;
+  const netPer=p.savings-costPer;
+  const margin=p.savings-p.extra;
+  const netAnnual=p.volume*margin/1000-fixed;
+  const threshold=margin>0?Math.ceil(1000*fixed/margin-1e-9):null;
+  return {fixed,costPer,netPer,margin,netAnnual,threshold,tco5:p.capex+5*p.service+5*p.volume*p.extra/1000};
+}
+function mirrorChart(p,m){
+  const W=740,H=235,L=78,R_=700,Tp=28,B=184;
+  const X=x=>L+x/10*(R_-L),Yp=y=>B-y/4000*(B-Tp);
+  let s='';
+  for(let v=0;v<=4000;v+=1000){
+    const y=Yp(v);s+=sLine(L,y,R_,y,v===0?'var(--axis)':'var(--grid)',v===0?1.4:1,v===0?'':'3,3')+sTxt(L-10,y+4,F(v,0),'end','var(--muted)',11,'mono');
+  }
+  s+=sTxt(L,14,'USD','start','var(--muted)',11,'mono',700);
+  for(let y=0;y<=10;y+=2){s+=sLine(X(y),Tp,X(y),B,'var(--grid)',.8)+sTxt(X(y),B+23,String(y),'middle','var(--muted)',11,'mono');}
+  s+=sTxt(R_,H-9,T('Годы владения','Years of ownership'),'end','var(--muted)',11);
+  s+=`<rect x="${L}" y="${Yp(m.purchase)}" width="${R_-L}" height="${B-Yp(m.purchase)}" fill="${SKY}" opacity=".10"/><polygon points="${L},${Yp(m.purchase)} ${R_},${Yp(m.purchase+1990)} ${R_},${Yp(m.purchase)}" fill="${Y}" opacity=".20"/>`;
+  s+=sLine(L,Yp(m.purchase),R_,Yp(m.purchase),SKY,2.1,'5,4')+sLine(L,Yp(m.purchase),R_,Yp(m.purchase+1990),Y,3);
+  const x=X(p.years),y=Yp(m.total),anchor=p.years>=8?'end':'start';
+  s+=sLine(x,B,x,y,'var(--muted)',1.3,'3,3')+`<circle cx="${x}" cy="${y}" r="6.5" fill="${Y}" stroke="var(--text)" stroke-width="1.7"/>`;
+  s+=sTxt(x+(anchor==='end'?-9:10),y-13,'$'+F(m.total,0),anchor,Y,13,'mono label-halo',800);
+  return chartBox(T('Цена сегодня и полная сумма платежей','Purchase and cumulative payments'),T('ежегодная подписка','annual subscription'),svgWrap(W,H,s,'Mirror cumulative subscription cost'),
+    legends([[T('Разовая покупка','Purchase'),SKY,true],[T('Покупка + подписка','Purchase + subscription'),Y,false]]),
+    T('Год 0 — покупка; в конце каждого года — одна подписка. Без налогов, ремонтов, изменения цены и дисконтирования.','Year 0: purchase; one subscription payment each year-end. Excludes taxes, repairs, price changes and discounting.'));
+}
+function oxfordEvidencePlot(){
+  const W=740,H=178,L=95,R_=704,bw=R_-L;
+  let s='';
+  const rows=[{label:T('Сердечно-сосудистые смерти','Cardiovascular deaths'),p:42,y:43},{label:T('Тяжёлые сердечно-сосудистые события (MACE)','Major adverse cardiovascular events (MACE)'),p:51,y:108}];
+  for(const a of rows){
+    const w=bw*a.p/100;
+    s+=sTxt(L,a.y-9,a.label,'start','var(--text)',12,'',700);
+    s+=`<rect x="${L}" y="${a.y}" width="${w}" height="27" rx="3" fill="#f59e0b"/><rect x="${L+w}" y="${a.y}" width="${bw-w}" height="27" rx="3" fill="#64748b"/>`;
+    s+=sTxt(L+w/2,a.y+19,a.p+'%','middle','#101827',12,'mono',800)+sTxt(L+w+(bw-w)/2,a.y+19,(100-a.p)+'%','middle','#fff',12,'mono',800);
+  }
+  s+=sTxt(L,166,'0%','middle','var(--muted)',10,'mono')+sTxt(R_,166,'100%','end','var(--muted)',10,'mono');
+  return chartBox(T('В каких группах произошли события?','Where did the events occur?'), 'JAMA Cardiology · 2026',
+    svgWrap(W,H,s,'ORFAN events by CAC'),legends([[T('CAC < 100','CAC < 100'),'#f59e0b'],[T('CAC ≥ 100','CAC ≥ 100'),'#64748b']]),
+    T('Доли всех зарегистрированных событий каждого типа, а не индивидуальные вероятности. MACE включает сердечно-сосудистую смерть; 536 смертей и 1 727 MACE нельзя складывать. Доли округлены.','Share of each type of observed event, not individual risks. MACE includes cardiovascular death; do not add 536 deaths to 1,727 MACE. Shares are rounded.'));
+}
+function robotScaleChart(p,m){
+  const W=740,H=290,L=76,R_=700,Tp=36,B=230,min=100,max=2000;
+  const X=q=>L+(q-min)/(max-min)*(R_-L);
+  const value=q=>p.extra+1000*m.fixed/q;
+  const sc=axisScale([value(min),p.savings],5,.16);
+  const Yp=y=>B-(y-sc.lo)/(sc.hi-sc.lo)*(B-Tp);
+  let s=sTxt(L,17,T('тыс. ₸ / операция','k KZT / operation'),'start','var(--muted)',11,'mono',700);
+  sc.ticks.forEach(v=>{let y=Yp(v);s+=sLine(L,y,R_,y,close0(v)?'var(--axis)':'var(--grid)',close0(v)?1.5:1,'3,3')+sTxt(L-9,y+4,tickFmt(v,sc.digits),'end','var(--muted)',11,'mono');});
+  [100,500,1000,1500,2000].forEach(q=>{let x=X(q);s+=sLine(x,Tp,x,B,'var(--grid)',.8)+sTxt(x,B+22,F(q,0),'middle','var(--muted)',11,'mono');});
+  s+=sTxt(R_,H-13,T('операций / год','operations / year'),'end','var(--muted)',11);
+  const pts=Array.from({length:191},(_,i)=>{const q=min+i*10;return X(q).toFixed(2)+','+Yp(value(q)).toFixed(2)}).join(' ');
+  s+=sLine(L,Yp(p.savings),R_,Yp(p.savings),G,2.1,'5,4');
+  s+=`<polyline points="${pts}" stroke="${SKY}" stroke-width="3" fill="none"/>`;
+  if(m.threshold!=null&&m.threshold>=min&&m.threshold<=max){
+    const exact=1000*m.fixed/m.margin,x=X(Math.max(min,Math.min(max,exact)));
+    s+=sLine(x,Tp,x,B,Y,1.6,'3,4')+`<circle cx="${x}" cy="${Yp(p.savings)}" r="5.5" fill="var(--inset)" stroke="${Y}" stroke-width="2"><title>${esc(T('Порог ','Threshold ')+F(m.threshold,0))}</title></circle>`;
+  }
+  const x=X(p.volume),y=Yp(m.costPer),c=m.netPer>=-1e-9?G:R;
+  s+=sLine(x,B,x,y,'var(--muted)',1.1,'3,3')+`<circle cx="${x}" cy="${y}" r="6.2" fill="${c}" stroke="var(--text)" stroke-width="1.5"/>`;
+  const nearRight=p.volume>1450,labY=y<Tp+18?y+21:y-12;
+  s+=sTxt(x+(nearRight?-11:11),labY,F(m.costPer,1),nearRight?'end':'start',c,12,'mono label-halo',800);
+  const note=m.threshold==null?T('При заданных выгоде и переменных затратах положительный фиксированный расход не окупается при любом объёме.','With these savings and variable costs, positive fixed costs cannot be recovered at any volume.'):m.threshold>max?T('Порог выше шкалы: ','Threshold beyond axis: ')+F(m.threshold,0):m.threshold<min?T('Порог ниже шкалы: ','Threshold below axis: ')+F(m.threshold,0):T('Минимум целых операций: ','Minimum whole operations: ')+F(m.threshold,0);
+  return chartBox(T('Как загрузка меняет дополнительную стоимость операции','How utilization changes incremental cost per operation'),T('чувствительность к объёму','volume sensitivity'),
+    svgWrap(W,H,s,'Robot incremental cost per operation'),legends([[T('Доп. стоимость / операция','Incremental cost / case'),SKY,false],[T('Предполагаемая экономия / операция','Assumed savings / case'),G,true],[T('Порог окупаемости по объёму','Break-even volume'),Y,true]]),note);
+}
+function news2026Pane(){
+  return card(T('Медицина 2026: от нового устройства к экономической ценности','Healthcare 2026: from device to economic value'),
+    para('Euronews, 28.12.2026: новые медицинские и потребительские технологии находятся на разных стадиях развития. Ниже — примеры, полезные для курса; стадия не является рейтингом эффективности.','Euronews, 28 Dec 2026: medical and consumer technologies are at different stages of development. These teaching examples are not effectiveness rankings.')+
+    `<div class="news-grid">
+      <article class="news-item" style="--c:${SKY}"><div class="news-status">${T('Потребительский продукт','Consumer product')}</div><h4>NuraLogix Longevity Mirror</h4><p>${T('Предзаказ: камера и анализ показателей, подписка. Проверить достоверность заявлений; не заменяет диагностику.','Pre-order: camera-based wellness insight plus subscription. Validate claims; not a replacement for diagnosis.')}</p><span>${T('Экономика подписки','Subscription economics')}</span></article>
+      <article class="news-item" style="--c:${Y}"><div class="news-status">${T('Исследования / прототип','Research / prototype')}</div><h4>${T('Нейроинтерфейс и протез E-Redi','Brain interface and E-Redi prosthesis')}</h4><p>${T('Разработка и испытания. Возможная ценность для функций и качества жизни требует подтверждения.','Development and testing. Potential functional and quality-of-life value requires evidence.')}</p><span>${T('Риск инвестиций','Investment risk')}</span></article>
+      <article class="news-item" style="--c:${C}"><div class="news-status">${T('Клиническое внедрение','Clinical deployment')}</div><h4>${T('Роботизированная хирургия','Robotic surgery')}</h4><p>${T('Две новые платформы в Policlinico, Милан; новый центр с 26 операционными — план, а не число роботов.','Two new platforms at Policlinico, Milan; a 26-theatre hub is a plan, not a robot count.')}</p><span>${T('TCO и загрузка','TCO & utilization')}</span></article>
+    </div>`+
+    para('Заявленная цена зеркала на дату статьи — $1 699 и $199 в год. Умные весы, домашние анализаторы и LED-маски также обсуждаются в обзоре; потребительские заявления не равны доказанной клинической ценности.','Reported mirror price at publication: $1,699 and $199 per year. The review also covers smart scales, home testing and LED masks; consumer claims are not proof of clinical value.')+
+    source([24,27]),T('28.12.2026 · обзор СМИ','28 Dec 2026 · media review'))+
+    workbench('mirror',result.mirror());
+}
+function oxfordPane(){
+  return card(T('Oxford · ИИ для прогнозирования сердечно-сосудистого риска','Oxford · AI for cardiovascular risk prediction'),
+    mark('study')+
+    kpi([[['Обучение модели','Derivation cohort'],'6 818',SKY],[['Внешняя валидация','External validation'],'19 110',G],[['Медиана наблюдения','Median follow-up'],T('6,7 года','6.7 years'),Y]])+
+    para('Chan et al., JAMA Cardiology, 11.11.2026: в многоцентровой когорте алгоритм оценивал коронарное воспаление (FAI — индекс ослабления сигнала околососудистой жировой ткани) на КТ. Дополнительный прогностический сигнал выявлен и при низком или нулевом кальциевом индексе (CAC). Это исследование прогноза, не испытание по предотвращению инфарктов.','Chan et al., JAMA Cardiology, 11 Nov 2026: a multicentre cohort study used AI to assess coronary inflammation (FAI, perivascular fat attenuation index) on CT. Additional prognostic information was identified even with low or zero coronary artery calcium (CAC). This is a prognostic study, not a trial of heart attacks prevented.')+
+    oxfordEvidencePlot()+
+    `<div class="news-grid oxford-steps">
+       <article class="news-item" style="--c:${SKY}"><h4>${T('1. Уже выполненная КТ','1. Existing CT')}</h4><p>${T('Данные, дополнительный алгоритм и проверка качества.','Data, additional analysis and quality review.')}</p></article>
+       <article class="news-item" style="--c:${Y}"><h4>${T('2. Изменение решения','2. Change in decision')}</h4><p>${T('Врач подтверждает новый риск; часть пациентов получает дополнительную профилактическую помощь.','Clinician validates risk; some receive incremental preventive care.')}</p></article>
+       <article class="news-item" style="--c:${G}"><h4>${T('3. Реализация эффекта','3. Realized benefit')}</h4><p>${T('Сравнить исходы и расходы с текущей практикой. Прогноз сам по себе не гарантирует предотвращения событий.','Compare outcomes and costs with current care. Prediction alone does not guarantee event prevention.')}</p></article>
+     </div>`+
+    insight('Отдельный международный контекст: 2.12.2026 Oxford сообщил о рекомендации NICE для CaRi-Heart при коронарной КТ-ангиографии после боли в груди; по части групп требуется дальнейшая доказательность. Это не то же самое, что новое исследование бесконтрастной КТ, и не рекомендация массового скрининга бессимптомных людей.','Separate context: Oxford reported NICE guidance for CaRi-Heart on coronary CT angiography for chest pain on 2 Dec 2026, with further evidence needed for some groups. This is distinct from the new noncontrast-CT research and not a recommendation for population-wide asymptomatic screening.','warn')+source([25,26,28]),
+    T('ORFAN · опубликованное исследование','ORFAN · published study'))+
+    card(T('Учебный финансовый сценарий: от прогноза к профилактике','Teaching financial scenario: prediction to prevention'),
+      para('1 000 человек с уже выполненной КТ. Сравнение с обычной практикой: дополнительная клиническая переклассификация, подтверждение, участие в программе и гипотетическое уменьшение риска. Все цены и эффекты условные, денежные суммы — приведённые за пять лет.','1,000 people with an existing CT. Compare with usual care: additional actionable reclassification, confirmation, participation and hypothetical risk reduction. All prices and effects are illustrative, monetary inputs are five-year present values.'))+
+    workbench('oxford',result.oxford());
+}
+function robotPane(){
+  return card(T('Policlinico, Милан: экономика роботизированной хирургии','Policlinico, Milan: robotic-surgery economics'),
+    para('4 августа 2026 г. клиника сообщила о двух новых роботизированных платформах китайского производства. В новом хирургическом центре предусмотрены 26 операционных. Это факт внедрения и план инфраструктуры, не доказательство снижения затрат или превосходства операций.','On 4 Aug 2026 the hospital reported two new Chinese robotic platforms. Its new surgical hub envisages 26 theatres. These are deployment and infrastructure plans, not evidence of lower costs or superior outcomes.')+
+    table([T('Компонент','Component'),T('Что учитываем в решении','Decision input')],[
+      [[ 'CAPEX / сервис','CAPEX / service'],['Покупка, обслуживание, интеграция, обучение, простой','Acquisition, service, integration, training, downtime']],
+      [['Переменные издержки','Variable costs'],['Расходные материалы, время операционной, персонал (разница со стандартом)','Supplies, operating time, staff (difference vs standard)']],
+      [['Клиническая и финансовая выгода','Clinical and cash benefit'],['Сопоставимые осложнения, пребывание, подтверждённые предотвращаемые расходы','Comparable complications, length of stay, verified avoided expenditures']]
+    ])+source([24,27]),T('Реальный кейс · учебные параметры ниже','Real case · illustrative inputs below'))+
+    workbench('robot',result.robot());
+}
+
+// ===== 10 LECTURE PANELS =====
+const panels = [
+  // 1. Strategy
+  function strategy() {
+    const a = [
+      ['Потребность', 'Need', 'Пациент и система', 'Patient & system', SKY],
+      ['Цифровое решение', 'Digital solution', 'Технология', 'Technology', C],
+      ['Изменение процесса', 'Process change', 'Реальный рабочий процесс', 'Actual workflow', Y],
+      ['Ценность', 'Value', 'Результат и устойчивость', 'Outcome & sustainability', G]
+    ];
+    const d = [
+      ['Начинаем с проблемы доступности, качества или затрат.', 'Start with an access, quality or cost problem.'],
+      ['Технология — средство, не самостоятельная цель.', 'Technology is a means, not the objective.'],
+      ['Перестраиваем ответственность и последовательность работы.', 'Redesign responsibility and workflow.'],
+      ['Подтверждаем результаты, экономические эффекты и их сохранение.', 'Verify outcomes, economic effects and their persistence.']
+    ];
+    return intro('Финальная лекция курса: цифровая трансформация — не перечень приложений, а изменение способа оказания помощи и управления ресурсами. Экономическая задача — создать ценность для пациента, организации и системы.', 'The final lecture connects digital transformation with how care is delivered and resources are managed. The economic aim is value for patients, organizations and the system.') +
+      card(T('Логика цифровой трансформации', 'Digital transformation logic'), flow('strategy', a) + flowDetail('strategy', d), T('интерактивная схема', 'interactive chain')) +
+      `<div class="grid-2">
+        ${card(T('Результаты обучения', 'Learning outcomes'), para('Различать оцифровку и трансформацию; формировать цифровую инвестиционную программу; оценивать TCO и NPV; читать доказательства по ИИ; планировать реализацию выгод и устойчивость.', 'Distinguish digitization from transformation; shape a digital investment program; calculate TCO and NPV; interpret AI evidence; plan benefit realization and sustainability.'))}
+        ${card(T('Связь с предыдущими темами', 'Link to previous lectures'), para('Тема 6: затраты, мощность и маршрут — теперь цифровое перепроектирование. Тема 7: аналитика и причинность — теперь перевод подтверждённого эффекта в инвестиционное решение. Не повторяем ICER, модели очередей или RCT.', 'Topic 6: cost, capacity and patient flow — now digital redesign. Topic 7: analytics and causality — now translating verified effects into investment decisions. No repeat of ICER, queueing or RCT models.'))}
+      </div>` +
+      card(T('Три базовых источника и предметные дополнения', 'Three core sources and specialist additions'),
+        table(
+          [T('Источник', 'Source'), T('Что берём в тему 8', 'Use in topic 8'), T('Граница', 'Limit')],
+          [
+            ['Street & Gutacker (2023), §2–4, §6', ['Ценность, стимулы, экономическая оценка изменений', 'Value, incentives, economic evaluation of change'], ['Не модель TCO цифрового продукта', 'Not a digital-product TCO model']],
+            ['DCP4 (2025), ch. 13, 16, 17, 19', ['Приоритеты инвестиций, реализуемость, мониторинг', 'Investment priorities, feasibility, monitoring'], ['Не отдельная теория ИИ', 'Not a stand-alone AI theory']],
+            ['WHO/WB UHC (2025)', ['Доступ и финансовая защита', 'Access and financial protection'], ['Не причинный эффект цифровизации', 'Not the causal effect of digitization']],
+            ['WHO DIIG / Global Strategy; World Bank Digital-in-Health', ['Жизненный цикл внедрения, интеграция и масштабирование', 'Implementation, integration and scale'], ['Нужна локальная проверка затрат и результатов', 'Local cost and outcome validation needed']]
+          ]
+        ) + source([1, 2, 3, 4, 5, 6, 13])
+      ) +
+      news2026Pane() +
+      questions([['Почему купить ПО недостаточно?', 'Why is buying software insufficient?', 'Пока рабочий процесс, доступ, качество и ресурсы не изменились, покупка не означает трансформацию.', 'Until workflow, access, quality and resources change, procurement is not transformation.']]);
+  },
+
+  // 2. Architecture
+  function architecture() {
+    const a = [
+      ['Пациент', 'Patient', 'Портал / запись', 'Portal / booking', SKY],
+      ['Клиника', 'Clinic', 'МИС / EHR', 'MIS / EHR', C],
+      ['Обмен', 'Exchange', 'API / FHIR / DICOM', 'API / FHIR / DICOM', Y],
+      ['Система', 'System', 'Аналитика / оплата', 'Analytics / payment', G]
+    ];
+    const d = [
+      ['Единая точка взаимодействия при сохранении альтернативных каналов для пациентов.', 'Unified access while preserving alternative channels.'],
+      ['Рабочая система клиники, достоверные данные, ответственность за внесение записей.', 'Clinic workflow, valid records and data-entry responsibility.'],
+      ['Не только техническая передача: согласованные значения, идентификаторы и правила доступа.', 'Not just technical exchange: agreed semantics, identifiers and access rules.'],
+      ['Управленческая аналитика, финансирование и контроль результатов, с защитой данных.', 'Analytics, financing and outcomes monitoring, with data protection.']
+    ];
+    return intro('Оцифровка переводит запись в цифровой вид. Цифровизация автоматизирует отдельный процесс. Трансформация меняет всю модель помощи и финансирования.', 'Digitization converts records to digital form. Digitalization automates a process. Transformation changes the care and financing model.') +
+      card(T('Три уровня изменений', 'Three levels of change'),
+        table(
+          [T('Уровень', 'Level'), T('Пример', 'Example'), T('Экономический тест', 'Economic test')],
+          [
+            [['Оцифровка', 'Digitization'], ['Электронная выписка', 'Digital discharge summary'], ['Меньше ручного поиска?', 'Less manual searching?']],
+            [['Цифровизация', 'Digitalization'], ['Онлайн-запись', 'Online appointments'], ['Меньше повторных действий?', 'Fewer repeated tasks?']],
+            [['Трансформация', 'Transformation'], ['Связь записи, диагностики, назначения, оплаты', 'Linked booking, diagnosis, prescribing, payment'], ['Изменились доступ, затраты, исход?', 'Changed access, cost and outcome?']]
+          ]
+        )
+      ) +
+      card(T('Архитектура цифрового здравоохранения', 'Digital health architecture'),
+        flow('arch', a) + flowDetail('arch', d) + cap('Концептуальная схема, не техническая топология. EHR — электронная медицинская запись; API — интерфейс обмена; FHIR и DICOM — стандарты обмена медицинской информацией и изображениями.', 'Conceptual map, not a technical topology. EHR — electronic health record; API — application programming interface; FHIR and DICOM — health data and imaging standards.'),
+        'EHR · API · FHIR · DICOM'
+      ) +
+      `<div class="grid-2">
+        ${card(T('Экономика общей платформы', 'Shared-platform economics'), para('Единое ядро уменьшает повторную разработку интерфейсов и может снизить предельную стоимость подключения.', 'A common core reduces duplicated integration work and may lower the marginal cost of connecting new providers.'))}
+        ${card(T('Концентрация риска', 'Risk concentration'), para('Сбой общей инфраструктуры затрагивает многих участников. Резервирование, переносимость и стандарты — инвестиции в устойчивость, а не только технические расходы.', 'A shared infrastructure failure affects many organizations. Redundancy, portability and standards are resilience investments, not merely IT costs.'))}
+      </div>` +
+      source([4, 5, 6, 19]);
+  },
+
+  // 3. Kazakhstan
+  function kazakhstan() {
+    const a = [
+      ['МИС клиник', 'Clinic MIS', 'Данные и работа', 'Data & workflow', SKY],
+      ['ЕГМИС', 'Unified MIS', 'Единый контур', 'Shared environment', C],
+      ['Smart Data', 'Smart Data', 'Аналитика', 'Analytics', Y],
+      ['ФСМС / eGov', 'SHIF / eGov', 'Оплата и отчёты', 'Payments & reporting', G]
+    ];
+    const d = [
+      ['Интеграция клинических систем, без механического сложения числа подключений.', 'Integrating clinical systems; connection counts must not be added indiscriminately.'],
+      ['ЕГМИС объединяет восемь систем по сообщениям МЗ; это другой уровень, чем 23 → 7.', 'UHIS combines eight systems according to the ministry; a different scope from 23 → 7.'],
+      ['Единая трактовка и верификация данных.', 'Consistent data semantics and verification.'],
+      ['Проверка фактически оказанной помощи и преемственность.', 'Verification of services and continuity of care.']
+    ];
+    const timeline = [
+      ['Сентябрь 2026', 'September 2026', '23 гос. ИС → 7 компонентов экосистемы e-Densaulyq; 5 работали; 12 частных МИС подключены к хранилищу.', '23 state systems → 7 e-Densaulyq ecosystem components; 5 operational; 12 private MIS connected to repository.', G],
+      ['1 декабря 2026', '1 December 2026', 'Пилот в трёх организациях Астаны, Акмолинской и Жамбылской областей.', 'Pilot in three organizations in Astana, Akmola and Zhambyl regions.', SKY],
+      ['11 января 2027', '11 January 2027', 'План начала регионального внедрения.', 'Planned start of regional rollout.', Y],
+      ['1 марта 2027', '1 March 2027', 'План перехода ПМСП в рамках ГОБМП и ОСМС.', 'Planned primary care transition for public and insured benefits.', Y],
+      ['2028', '2028', 'Цели: 95% организаций интегрированы; ИИ поддерживает 80% клинических решений; 20% населения использует сервисы самообслуживания.', 'Targets: 95% of organizations integrated; AI support for 80% of clinical decisions; 20% of population using self-service.', V]
+    ];
+    return intro('Республика Казахстан: переход от фрагментированных систем к общему цифровому контуру. Данные на 31.12.2026. Будущие сроки и цели не являются достигнутыми результатами.', 'Kazakhstan is moving from fragmented systems to a shared digital environment. Information as of 31 Dec 2026; future milestones and targets are not achieved results.') +
+      mark('real') +
+      kpi([
+        [['Гос. ИС → e-Densaulyq', 'State systems → e-Densaulyq'], '23 → 7', SKY, ['компоненты экосистемы [11]', 'ecosystem components [11]']],
+        [['Систем объединены в ЕГМИС', 'Systems merged in UHIS'], '8', C, ['отдельный уровень от 23 → 7', 'distinct scope from 23 → 7']],
+        [['Цифровые паспорта здоровья', 'Digital health passports'], T('20 млн', '20m'), G, ['по докладу [11]', 'reported [11]']]
+      ]) +
+      card(T('Хронология реформы', 'Reform timeline'),
+        `<div class="timeline">${timeline.map(([r, e, rr, ee, c]) => `<div class="timeline-row" style="--c:${c}"><strong>${T(r, e)}</strong><p>${T(rr, ee)}</p></div>`).join('')}</div>` + source([7, 11, 12]),
+        '2026–2028'
+      ) +
+      card(T('Единый цифровой контур (схематично)', 'Unified digital environment (conceptual)'),
+        flow('kz', a) + flowDetail('kz', d) + cap('ЕГМИС — единая государственная медицинская информационная система; ФСМС — Фонд социального медицинского страхования; ПМСП — первичная медико-санитарная помощь.', 'UHIS — unified state medical information system; SHIF — Social Health Insurance Fund; PHC — primary healthcare.')
+      ) +
+      card(T('Кейс: заявленный потенциал 12 млрд ₸ в год', 'Case: announced KZT 12 billion annual potential'),
+        para('Правительство 29.12.2026 сообщило предварительную оценку; Profit.kz 30.12 повторил её. Это один прогноз. Детальная смета и распределение не опубликованы.', 'The government announced a preliminary estimate on 29 Dec 2026; Profit.kz repeated it on 30 Dec. One forecast, not two independent estimates. Detailed costing and allocation are unpublished.') +
+        table(
+          [T('Возможный канал', 'Potential channel'), T('Проверка', 'Verification')],
+          [
+            [['Лицензии и интеграции', 'Licenses and integrations'], ['Старые договоры прекращены', 'Legacy contracts terminated']],
+            [['Ручная работа', 'Manual work'], ['Время после обучения и проверок', 'Net time after training and review']],
+            [['Повторные услуги', 'Repeated services'], ['Контроль клинических оснований', 'Clinical justification']],
+            [['Необоснованные выплаты', 'Unjustified payments'], ['Корректировки и контроль ложных отказов', 'Actual adjustments and false-rejection checks']]
+          ]
+        ) + source([10, 11]),
+        T('один прогноз', 'single forecast')
+      ) +
+      workbench('realize', result.realize()) +
+      insight('Экономия ФСМС может означать потерю выручки провайдера. Для общественной перспективы денежный трансферт не равен экономии ресурсов.', 'Payer savings may reduce provider revenue. A monetary transfer is not resource savings from a societal perspective.', 'warn');
+  },
+
+  // 4. Digital services
+  function services() {
+    const a = [
+      ['Назначение', 'Prescribing', 'Клиническое решение', 'Clinical decision', SKY],
+      ['Планирование', 'Planning', 'Потребность и закупки', 'Demand & procurement', C],
+      ['Выдача', 'Dispensing', 'Социальный кошелёк', 'Social wallet', G],
+      ['Контроль', 'Monitoring', 'Остатки и доступ', 'Stocks & access', Y]
+    ];
+    const d = [
+      ['Цифровой рецепт подтверждает назначение, не выдачу препарата.', 'A digital prescription establishes prescribing, not dispensing.'],
+      ['Прогнозирование спроса и адресное планирование могут уменьшать списания и дефицит.', 'Demand forecasting and personalized planning may reduce waste and shortages.'],
+      ['Критерий — фактическая своевременная выдача, не оформление рецепта.', 'Measure actual timely dispensing, not just prescription generation.'],
+      ['Сверяем остатки, доступность, закупочные цены, качество данных и выполнение назначения.', 'Reconcile stocks, access, purchase prices, data quality and adherence.']
+    ];
+    return intro('Цифровой канал ценен, если повышает доступность и завершение помощи. Количество событий в системе не тождественно числу уникальных пациентов.', 'Digital channels create value when they improve access and completed care. Recorded events are not unique patients.') +
+      mark('real') +
+      kpi([
+        [['Онлайн-записей', 'Online booking events'], T('7+ млн', '7m+'), SKY],
+        [['Пользователи паспорта (eGov)', 'Passport users (eGov)'], T('4 млн', '4m'), C],
+        [['Электронные справки, 17 видов', 'Digital certificates, 17 types'], T('19 млн', '19m'), G],
+        [['Уведомления о скрининге', 'Screening notifications'], T('137,8 тыс.', '137.8k'), Y]
+      ]) +
+      card(T('Онлайн-запись и электронные документы', 'Online appointments and digital documents'),
+        table(
+          [T('Сервис', 'Service'), T('Единица', 'Unit'), T('Результат для контроля', 'Outcome to monitor')],
+          [
+            [['Запись', 'Booking'], ['События записи', 'Booking events'], ['Доля состоявшихся визитов, доступ офлайн', 'Completed visits and offline access']],
+            [['Паспорт здоровья', 'Health passport'], ['Пользователи сервиса', 'Service users'], ['Доступность результатов и преемственность', 'Accessible results and continuity']],
+            [['Уведомления', 'Notifications'], ['Отправленные сообщения', 'Messages sent'], ['Завершение скрининга и последующей помощи', 'Screening and follow-up completion']]
+          ]
+        ) + para('Единое расписание врачей планируется на I квартал 2027 г.', 'A unified physician schedule is planned for Q1 2027.') + source([8, 11])
+      ) +
+      card(T('Электронный рецепт: от назначения к выдаче', 'E-prescriptions: from prescribing to dispensing'),
+        flow('rx', a) + flowDetail('rx', d) +
+        `<div class="grid-2" style="margin-top:10px">
+          ${donutChart(
+            T('Бесплатные амбулаторные рецепты', 'Free outpatient prescriptions'),
+            T('Социальный кошелёк', 'Social wallet'),
+            [
+              { label: ['Через «Социальный кошелёк»', 'Handled via social wallet'], val: 80, color: G, txt: '80%' },
+              { label: ['Остальные каналы', 'Other channels'], val: 20, color: M, txt: '20%' }
+            ],
+            100,
+            '80%',
+            T('кошелёк', 'wallet')
+          )}
+          <div class="kpi-grid" style="--k:1;align-content:stretch">
+            <div class="kpi-card" style="--item-color:${C}"><div class="kpi-label">${T('Персональное планирование', 'Personalized planning')}</div><div class="kpi-val">${T('2,1 млн', '2.1m')}</div><div class="kpi-sub">${T('пациентов охвачено [9]', 'patients covered [9]')}</div></div>
+            <div class="kpi-card" style="--item-color:${Y}"><div class="kpi-label">${T('Экономия по отдельным препаратам', 'Savings on selected drugs')}</div><div class="kpi-val">13–14%</div><div class="kpi-sub">${T('не переносится на весь бюджет', 'do not extrapolate to whole budget')}</div></div>
+            <div class="kpi-card" style="--item-color:${SKY}"><div class="kpi-label">${T('Маркировано упаковок', 'Packages labelled')}</div><div class="kpi-val">${T('1,3+ млрд', '1.3bn+')}</div></div>
+          </div>
+        </div>` +
+        para('Полный переход, включая оплачиваемые пациентами рецепты, заявлен на 2027 год. Снижение расходов по отдельным лекарствам не переносится на весь бюджет.', 'Full transition, including patient-paid prescriptions, is planned for 2027. Savings on selected products must not be extrapolated to the entire drug budget.') +
+        source([9])
+      ) +
+      questions([['Почему точное планирование может увеличить закупки?', 'Why might better planning increase purchases?', 'Ранее неудовлетворённая потребность становится видимой. Рост расходов может отражать улучшение доступа, а не ухудшение эффективности.', 'Previously unmet need becomes visible. More expenditure can reflect improved access rather than decreased efficiency.']]);
+  },
+
+  // 5. AI & screening
+  function ai() {
+    return intro('ИИ может повысить точность, скорость и доступность, но создаёт расходы на подтверждение, проверку, лицензии, интеграцию и мониторинг. Оцениваем клиническую полезность, не количество внедрений.', 'AI can improve accuracy, speed and access while creating confirmation, review, licensing, integration and monitoring costs. Evaluate clinical utility, not deployment counts.') +
+      card(T('Три класса ИИ и разные экономические вопросы', 'Three AI classes and distinct economic questions'),
+        `<div class="grid-3">
+          <div class="ai-class-card" style="--c:${SKY}"><h4>${T('Предиктивный ИИ', 'Predictive AI')}</h4><p>${T('Риск и приоритизация: точность, своевременность, последствия ложных сигналов.', 'Risk and prioritization: accuracy, timeliness, consequences of false alarms.')}</p></div>
+          <div class="ai-class-card" style="--c:${G}"><h4>${T('Диагностический ИИ', 'Diagnostic AI')}</h4><p>${T('Анализ снимков, скрининг: внешняя валидация, безопасность, подтверждающие обследования.', 'Imaging and screening: external validation, safety, confirmatory testing.')}</p></div>
+          <div class="ai-class-card" style="--c:${V}"><h4>${T('Генеративный ИИ', 'Generative AI')}</h4><p>${T('Документация, коммуникации и черновики: точность текста, время редактирования, конфиденциальность.', 'Documentation, communications and drafts: text accuracy, editing time, privacy.')}</p></div>
+        </div>`,
+        T('Слайд 7 лекции', 'Lecture slide 7')
+      ) +
+      card(T('ИИ в Казахстане: официально заявленное внедрение', 'AI in Kazakhstan: reported adoption'),
+        mark('real') +
+        aiLollipopChart(
+          T('Масштаб по решениям (организации / центры)', 'Adoption by solution (organizations / centres)'),
+          T('Число организаций / центров','Organizations / centres'),
+          [
+            { name: 'Alima', val: 850, color: SKY, lower: true, tag: ['20% офор.', '20% doc.'] },
+            { name: 'WDSoft', val: 390, color: C, lower: false, tag: ['15 рег.', '15 reg.'] },
+            { name: 'Aidentis', val: 80, color: Y, lower: true, tag: ['стомат.', 'dental'] },
+            { name: 'Akylmed AI', val: 69, color: V, lower: false, tag: ['16 рег.', '16 reg.'] },
+            { name: 'Cerebra', val: 17, color: R, lower: false, tag: ['инсульт', 'stroke'] }
+          ],
+          960,
+          T('Alima и Aidentis: нижние границы (> 850 и > 80); организации могут пересекаться. Эти числа нельзя складывать.', 'Alima and Aidentis: lower bounds (> 850 and > 80); organizations may overlap. Do not add these counts.')
+        ) +
+        table(
+          [T('Решение', 'Solution'), T('Заявление', 'Reported claim'), T('Что проверить', 'What to verify')],
+          [
+            ['Cerebra', ['~13 тыс. пациентов группы риска в 17 центрах', '~13,000 at-risk patients across 17 centres'], ['Своевременность, пропуски, исходы', 'Timeliness, misses, outcomes']],
+            ['WDSoft', ['15 регионов', '15 regions'], ['Точность и подтверждение', 'Accuracy and confirmation']],
+            ['Alima', ['20% сокращение оформления (заявлено)', '20% less documentation time (reported)'], ['Чистое время с учётом проверки', 'Net time after review']],
+            ['Aidentis / Akylmed AI', ['Стоматология / помощь и коммуникации', 'Dentistry / care and communications'], ['Точность, доступ, завершение', 'Accuracy, access, completion']]
+          ]
+        ) +
+        insight(
+          '13 тыс. выявленных пациентов группы риска — не число предотвращённых инсультов. 20% экономии времени оформления — не 20% сокращения фонда оплаты труда. 80% клинических решений к 2028 г. — план поддержки врачей, не автономное принятие решений.',
+          '13,000 at-risk patients detected is not strokes prevented. 20% less documentation time is not a 20% payroll cut. 80% clinical decisions by 2028 is a decision-support target, not autonomous decision-making.',
+          'warn'
+        ) + source([14])
+      ) +
+      card(T('Мировые исследования', 'International evidence'),
+        mark('study') +
+        masaiVisuals() +
+        kpi([
+          [['Чтения снимков (2025)', 'Screen readings (2025)'], T('−44,2%', '−44.2%'), C],
+          [['Чувствительность ИИ / стандарт', 'Sensitivity AI / standard'], T('80,5 / 73,8%', '80.5 / 73.8%'), G],
+          [['Специфичность обеих групп', 'Specificity in both arms'], T('98,5%', '98.5%'), SKY]
+        ]) +
+        para('MASAI: 105 915 участниц анализа 2025 г.; интервальный рак (2026): RR 0,88; 95% ДИ 0,65–1,18.', 'MASAI: 105,915 in the 2025 analysis; interval cancer (2026): RR 0.88; 95% CI 0.65–1.18.') +
+        `<div class="gauge-row" style="--g:3;margin-top:8px">
+          ${ringTile(['ACCESS: обычное направление', 'ACCESS: usual referral'], 22, SKY, '22%', ['завершили скрининг за 6 мес.', 'screened within 6 months'])}
+          ${ringTile(['ACCESS: ИИ на месте', 'ACCESS: point-of-care AI'], 100, G, '100%', ['завершили скрининг за 6 мес.', 'screened within 6 months'])}
+          ${ringTile(['Последующий визит (ИИ+)', 'Follow-up (AI positives)'], 64, Y, '64%', ['16 из 25 пришли на приём', '16 of 25 attended follow-up'])}
+        </div>` +
+        para('164 рандомизированных участника; исследование ACCESS (2024) не доказывает предотвращение слепоты.', '164 randomized participants; ACCESS (2024) does not demonstrate prevention of blindness.') +
+        source([15, 16])
+      ) +
+      card(T('Экономика скрининга (интерактивная модель)', 'Screening economics (interactive model)'),
+        para('Чувствительность (Se) — доля выявленных среди имеющих состояние; специфичность (Sp) — доля правильно отрицательных среди не имеющих состояния. Даже повышение Se при падении Sp может перегрузить подтверждающую диагностику.', 'Sensitivity (Se) is the share detected among those with the condition; specificity (Sp) is the true-negative share without it. Higher Se with lower Sp can overload confirmation capacity.')
+      ) +
+      workbench('screen', result.screen()) +
+      oxfordPane() +
+      insight('Параметры учебного примера не являются точностью реальных продуктов или исследования MASAI. ИИ требует локальной валидации, контроля версий, ошибок и клинического маршрута.', 'Teaching parameters do not represent real products or MASAI accuracy. AI requires local validation, version control, error monitoring and clinical follow-up.', 'warn');
+  },
+
+  // 6. Time & access
+  function timeAccess() {
+    return intro('Цифровая эффективность зависит от реального использования и преобразования высвобождённого ресурса в результат. Экономия минут и экономия бюджета — разные показатели.', 'Digital efficiency depends on real adoption and conversion of released resources into outcomes. Minutes saved and budget saved are different metrics.') +
+      card(T('ИИ-ассистенты документации', 'AI documentation assistants'),
+        mark('study') +
+        para('UCLA, 2025: 238 врачей 14 специальностей. Nabla снизил время документации на 9,5% относительно обычной практики; для DAX значимое преимущество по основному исходу не показано. Черновики требуют проверки. NHS (2026) рассматривает ИИ-записи при контроле безопасности.', 'UCLA, 2025: 238 physicians across 14 specialties. Nabla reduced documentation time by 9.5% versus usual care; DAX did not show a significant advantage on the primary outcome. Drafts require checking. NHS (2026) considers AI notes with safety controls.') +
+        source([17, 20])
+      ) +
+      workbench('time', result.time()) +
+      card(T('Телемедицина и скрытый спрос', 'Telemedicine and unmet demand'),
+        para('В учебном расчёте 1 000 дистанционных контактов за год. Контакт может заменить очный или создать новый. Правительство РК сообщает о доступности телемедицины в 500 школах. Алматы: 48 действующих центров компетенций + 19 планируемых = 67; это организационное расширение, а не доказанный цифровой эффект.', 'The teaching case assumes 1,000 remote contacts per year, replacing in-person or creating new contacts. Kazakhstan reports telemedicine access in 500 schools. Almaty: 48 operating specialty centres plus 19 planned = 67; organizational expansion, not proof of digital impact.') +
+        insight('Оплата за контакт стимулирует объём консультаций; при фиксированном бюджете рост объёма повышает нагрузку. Проверяйте замещение очной помощи и финансирование инфраструктуры.', 'Payment per contact incentivizes consultation volume; under a fixed budget, higher volume increases pressure. Verify in-person substitution and infrastructure funding.', 'warn') +
+        source([1, 11, 19, 21])
+      ) +
+      workbench('tele', result.tele()) +
+      questions([['Можно ли считать все высвобождённые часы экономией зарплаты?', 'Can all released hours be counted as salary savings?', 'Нет. Денежная реализация требует конкретного решения: отменённые сверхурочные, внешние услуги либо оплачиваемая дополнительная работа с учётом переменных затрат.', 'No. Cash conversion needs a specific action: cancelled overtime, external services or additional reimbursed activity net of variable cost.']]);
+  },
+
+  // 7. TCO
+  function tcoPane() {
+    const a = [
+      ['Покупка', 'Procure', 'Проектирование', 'Design', SKY],
+      ['Интеграция', 'Integrate', 'Миграция и обучение', 'Migration & training', Y],
+      ['Эксплуатация', 'Operate', 'Поддержка и безопасность', 'Support & security', C],
+      ['Обновление / выход', 'Renew / exit', 'Перенос и завершение', 'Transfer & retirement', R]
+    ];
+    const d = [
+      ['Закупка, разработка, оборудование и справочники.', 'Acquisition, development, equipment and master data.'],
+      ['Интеграция, обучение, параллельный запуск и переходные потери.', 'Integration, training, parallel running and transition losses.'],
+      ['Облако, лицензии, сеть, обновления, кибербезопасность и мониторинг ИИ.', 'Cloud, licenses, network, updates, cybersecurity and AI monitoring.'],
+      ['Расторжение, экспорт данных, утилизация и замена.', 'Termination, data export, disposal and replacement.']
+    ];
+    return intro('TCO (Total Cost of Ownership) — полная стоимость владения за жизненный цикл. Сравниваем эквивалентные функциональные требования и одинаковый горизонт, не только цену лицензии.', 'TCO (Total Cost of Ownership) is lifecycle cost. Compare equivalent functional requirements and a common time horizon, not just license price.') +
+      card(T('Жизненный цикл затрат', 'Cost lifecycle'), flow('tco', a) + flowDetail('tco', d) + source([4])) +
+      workbench('invest', tcoResult(), investCosts, `<div class="linked-badge">${T('Параметры переходят в NPV. Сброс здесь сохраняет доп. выгоду и профиль внедрения.', 'Inputs carry over to NPV. Reset here preserves the benefit and adoption profile.')}</div>`) +
+      insight('Условная клиника: 5 лет, старая МИС прекращается при запуске новой; переходные затраты включены в год 0, остаточная стоимость нулевая. Ставка реальная и учебная. Не смешивать платежи с амортизацией этого же актива.', 'Illustrative clinic: five years; legacy retired at launch; transition costs included in year 0, zero residual value. Real illustrative discount rate. Do not double count payments and depreciation.', 'warn') +
+      robotPane();
+  },
+
+  // 8. NPV
+  function npvPane() {
+    return intro('NPV (Net Present Value) — чистая приведённая стоимость дополнительных денежных потоков относительно сохранения старой МИС. TCO измеряет затраты, NPV — чистый финансовый эффект с учётом времени. ROI (Return on Investment) — относительная отдача на вложения; требует явного знаменателя и горизонта.', 'NPV (Net Present Value) discounts incremental cash flows relative to keeping the legacy system. TCO measures costs; NPV measures net financial value over time. ROI (Return on Investment) is a relative return requiring a defined denominator and time horizon.') +
+      workbench('invest', npvResult(), configs.invest, pathInput()) +
+      card(T('Интерпретация инвестиционного решения', 'Investment decision interpretation'),
+        table(
+          [T('Показатель', 'Measure'), T('Управленческое значение', 'Management interpretation')],
+          [
+            ['NPV > 0', ['При допущениях проект создаёт дополнительную денежную ценность', 'Under assumptions the project creates incremental cash value']],
+            ['NPV < 0', ['Нужен пересмотр цены, масштаба, внедрения или обоснование немонетарной ценности', 'Revisit price, scale, adoption or justify non-cash value']],
+            [['Порог выгоды', 'Benefit threshold'], ['Минимальная денежная выгода для NPV ≥ 0; проверить её достижимость', 'Minimum cash benefit for NPV ≥ 0; verify feasibility']],
+            [['Качество и доступ', 'Quality and access'], ['Самостоятельные критерии, даже при положительной NPV', 'Independent requirements even if NPV is positive']]
+          ]
+        ) + source([1,4])
+      ) +
+      questions([['Почему NPV может быть положительной при более высоком TCO?', 'Why can NPV be positive with higher TCO?', 'Потому что новая система создаёт дополнительные денежные выгоды, которые превышают разницу приведённых затрат.', 'The new system creates incremental cash benefits that exceed the difference in present-value costs.']]);
+  },
+
+  // 9. Sustainability
+  function sustainable() {
+    return intro('Устойчивость цифрового проекта — способность финансировать, безопасно эксплуатировать и обновлять систему, сохранять доступность и учитывать экологический след.', 'Digital project sustainability means financing, safe operation and renewal, equitable access and environmental impact.') +
+      card(T('Четыре измерения устойчивости', 'Four dimensions of sustainability'),
+        table(
+          [T('Измерение', 'Dimension'), T('Индикаторы', 'Indicators'), T('Действия', 'Actions')],
+          [
+            [['Финансовое', 'Financial'], ['TCO, бюджет обновления', 'TCO, renewal budget'], ['Владелец будущего бюджета, условия выхода', 'Future budget owner, exit terms']],
+            [['Операционное', 'Operational'], ['Доступность, восстановление, инциденты', 'Availability, recovery, incidents'], ['Резервирование, тест восстановления', 'Redundancy, recovery testing']],
+            [['Социальное', 'Social'], ['Доступ офлайн, завершение по группам', 'Offline access, completion by group'], ['Помогающий канал, доступный интерфейс', 'Assisted channel, accessible interface']],
+            [['Экологическое', 'Environmental'], ['кВт·ч, логистика, отходы', 'kWh, logistics, waste'], ['Весь жизненный цикл', 'Full lifecycle']]
+          ]
+        ) + source([18])
+      ) +
+      card(T('Экологический эффект телемедицины · краткий пример', 'Environmental impact of telemedicine · short example'),
+        para('Меньше поездок пациентов — меньше транспортных выбросов, но цифровая инфраструктура требует электроэнергии. В базовом учебном сценарии 800 предотвращённых поездок (20 км на поездку туда и обратно) сокращают выбросы на 2 560 кг CO₂e, а дополнительные 4 000 кВт·ч увеличивают их на 1 800 кг CO₂e. Баланс: снижение на 760 кг CO₂e. Коэффициенты условные; это не полный жизненный цикл и не денежная экономия.', 'Avoided patient trips reduce transport emissions, but digital infrastructure requires electricity. In the base teaching scenario, 800 avoided round trips (20 km total per trip) reduce emissions by 2,560 kg CO₂e and 4,000 additional kWh add 1,800 kg CO₂e. Net reduction: 760 kg CO₂e. Factors are illustrative; this is neither a full lifecycle assessment nor cash savings.') +
+        `<details class="quiz" style="margin-top:12px"><summary>${T('Показать график и параметры расчёта (по желанию)', 'Show chart and model inputs (optional)')}</summary><div style="margin-top:12px">${workbench('carbon', result.carbon())}</div></details>`
+      ) +
+      card(T('Доступ и финансовая защита (WHO / WB UHC 2025)', 'Access and financial protection (WHO / WB UHC 2025)'),
+        mark('study') +
+        kpi([
+          [['Индекс охвата услугами (композитный), 2023','Service coverage index (composite), 2023'],'71/100',SKY,['Не доля населения','Not a population percentage']],
+          [['Неполный доступ к основным услугам, 2023','Incomplete essential-service coverage, 2023'],T('4,6 млрд','4.6bn'),SKY],
+          [['Финансовые трудности, 2022','Financial hardship, 2022'],T('2,1 млрд','2.1bn'),R,['26% населения','26% of population']],
+          [['Типичная доля лекарств в прямых расходах','Typical medicines share of OOP spending'],'56%',C,['Медиана 83 стран; около 60% у беднейшей пятой части', 'Median across 83 countries; about 60% in poorest fifth']]
+        ])+
+        '<div class="uhc-breakdown">'+donutChart(T('Финансовые трудности в мире, 2022','Global financial hardship, 2022'),T('Доля населения · %','Population share · %'),[
+          {label:[T('Обедняющие расходы','Impoverishing spending'),T('Обедняющие расходы','Impoverishing spending')],val:20,color:R,txt:'20%'},
+          {label:[T('Крупные, не обедняющие','Large, non-impoverishing'),T('Крупные, не обедняющие','Large, non-impoverishing')],val:6,color:Y,txt:'6%'},
+          {label:[T('Без таких расходов','Without such spending'),T('Без таких расходов','Without such spending')],val:74,color:M,txt:'74%'}
+        ],100,'26%',T('трудности','hardship'),T('Округлённые доли; 20% ≈ 1,6 млрд, 6% ≈ 450 млн.','Rounded shares; 20% ≈ 1.6bn, 6% ≈ 450m.'))+'</div>'+
+        para('В марте 2025 г. Статистическая комиссия ООН утвердила пересмотр индикаторов ЦУР 3.8.1 и 3.8.2: 71/100 — композитная оценка из 14 индикаторов (не 71% населения), а финансовые трудности определяются как прямые расходы (OOP) свыше 40% дискреционного бюджета домохозяйства сверх базовых потребностей (по социальной черте бедности). Для домохозяйств ниже социальной черты бедности любой положительный прямой расход на здоровье считается обедняющим; крупные необедняющие расходы — более 40% дискреционного бюджета без перехода за черту бедности. 56% — типичная доля лекарств в прямых расходах по странам, не агрегированная доля мировых расходов. UHC — всеобщий охват услугами здравоохранения; показатели не являются эффектом цифровизации.', 'In March 2025, the UN Statistical Commission approved revised SDG 3.8.1 and 3.8.2 metrics: 71/100 is a composite score of 14 tracer indicators (not 71% of the population), and financial hardship tracks OOP health spending exceeding 40% of discretionary household budget above the societal poverty line. For households below the societal poverty line, any positive out-of-pocket health spending is impoverishing; large non-impoverishing spending exceeds 40% of discretionary budget without pushing households below the poverty line. The 56% is a typical share across countries, not a pooled global expenditure share. UHC means universal health coverage; these indicators are not effects of digitalization.') +
+        source([3]),
+        T('пересмотр март 2025', 'revised Mar 2025')
+      ) +
+      card(T('Риски и условия контракта', 'Risks and contract terms'),
+        table(
+          [T('Риск', 'Risk'), T('Экономическое следствие', 'Economic consequence'), T('Управление', 'Mitigation')],
+          [
+            [['Зависимость от поставщика', 'Vendor lock-in'], ['Рост тарифа, дорогой перенос', 'Higher prices, costly migration'], ['Переносимый формат и план выхода', 'Portable formats and exit plan']],
+            [['Сбой и киберинцидент', 'Downtime and cyber incident'], ['Отмена услуг, восстановление', 'Cancelled care, recovery'], ['Резервный режим, тест восстановления', 'Fallback mode, recovery tests']],
+            [['Ошибки и дрейф ИИ', 'AI error and drift'], ['Повторы, вред, потеря доверия', 'Repeated tests, harm, lost trust'], ['Локальная валидация и мониторинг версий', 'Local validation and version monitoring']],
+            [['Цифровое исключение', 'Digital exclusion'], ['Неудовлетворённый спрос', 'Unmet demand'], ['Альтернативные каналы', 'Alternative channels']],
+            [['Низкое использование', 'Low adoption'], ['Нереализованный NPV', 'Unrealized NPV'], ['Обучение, этапное финансирование', 'Training, staged financing']]
+          ]
+        ) +
+        para('SLA — согласованные уровни сервиса; RTO — целевое время восстановления; RPO — допустимый период потери данных. Выбирать по клинической критичности. EHDS (Европейское пространство медицинских данных) вступило в силу 26.03.2025, ключевые этапы с 2029; международный ориентир, не автоматически применимое право РК.', 'SLA — service level agreement; RTO — recovery time objective; RPO — recovery point objective. Set by clinical criticality. EHDS (European Health Data Space) entered into force 26 March 2025, key phases from 2029; an international reference, not automatically applicable Kazakhstan law.') +
+        source([18, 22, 23])
+      );
+  },
+
+  // 10. Benefits realization
+  function realization() {
+    const a = [
+      ['Внедрено', 'Deployed', 'Работоспособно', 'Operational', SKY],
+      ['Используется', 'Used', 'Реальное принятие', 'Actual adoption', C],
+      ['Процесс', 'Process', 'Изменение работы', 'Workflow change', Y],
+      ['Результат', 'Outcome', 'Качество и доступ', 'Quality & access', V],
+      ['Выгода', 'Benefit', 'Подтверждена', 'Verified', G]
+    ];
+    const d = [
+      ['Подписать критерии готовности и безопасный запуск.', 'Sign off readiness and safe launch.'],
+      ['Проверить долю фактически используемых возможностей, а не зарегистрированных аккаунтов.', 'Measure actual use, not registered accounts.'],
+      ['Замерить время, повторные действия и ошибки на новом процессе.', 'Measure time, repeated tasks and errors in the new process.'],
+      ['Проверить клинические и пациентские результаты сопоставимым способом.', 'Verify clinical and patient outcomes with a comparable method.'],
+      ['Финансовый владелец подтверждает денежный эффект, клинический — качество, ИТ — устойчивость.', 'Finance verifies cash impact, clinical lead quality and IT resilience.']
+    ];
+    return intro('Покупка и внедрение — только начало. Реализация эффекта означает измеримое изменение, закреплённое за владельцем и подтверждённое после запуска.', 'Procurement and go-live are only the beginning. Benefit realization means measurable change with an owner and evidence after deployment.') +
+      card(T('Цепочка реализации эффекта', 'Benefit realization chain'), flow('benefit', a) + flowDetail('benefit', d)) +
+      card(T('Паспорт эффекта: пример для клиники', 'Benefit register: clinic example'),
+        table(
+          [T('Эффект', 'Benefit'), T('База → цель (условно)', 'Baseline → target (illustrative)'), T('Владелец и проверка', 'Owner and evidence')],
+          [
+            [['Расходы на МИС', 'MIS cost'], ['12 → 8,5 млн ₸/год', '12 → 8.5m KZT/year'], ['Финансы: реестр контрактов и платежи', 'Finance: contract register and payments']],
+            [['Принятие системы', 'Adoption'], ['0 → 65% приёмов', '0 → 65% of visits'], ['ИТ и клиника: журналы использования', 'IT and clinic: usage logs']],
+            [['Экономия времени', 'Time saved'], ['0 → 2 мин/приём после проверки', '0 → 2 min/visit after review'], ['Клиника: хронометраж', 'Clinical lead: time study']],
+            [['Денежная экономия', 'Cash savings'], ['0 → 3,861 млн ₸/год', '0 → KZT 3.861m/year'], ['Финансы: отменённые сверхурочные / проверка оплат', 'Finance: cancelled overtime / payment audit']],
+            [['Доступность', 'Access'], ['Доля записанных, завершивших визит: рост без ухудшения офлайн', 'Booked-visit completion: higher without harming offline access'], ['Руководитель ПМСП: события записи, завершение по группам', 'PHC lead: booking events, completion by group']],
+            [['Безопасность', 'Safety'], ['Не хуже исходного уровня', 'No worse than baseline'], ['Клиника и качество: инциденты, тест восстановления', 'Clinical and quality teams: incidents, recovery test']]
+          ]
+        ) +
+        para('План: диагностика → пилот → оценка → масштабирование с контрольными точками. Ежемесячно сопоставлять план, фактический результат процесса и подтверждённый денежный поток. При недостижении — перепроектировать, изменить договор или остановить расширение.', 'Plan: diagnosis → pilot → evaluation → scaling with checkpoints. Monthly compare planned benefits, actual process outcomes and verified cash flows. If targets are unmet, redesign, renegotiate or halt expansion.') +
+        source([2, 4, 6, 22])
+      ) +
+      card(T('Практикум MBA: инвестиционное решение', 'MBA exercise: investment decision'),
+        para('Вы — руководство клиники. Рассчитайте базовый TCO и NPV; измените одно обоснованное допущение, способное перевести NPV через ноль. Объясните, какую часть времени врача можно считать денежной выгодой. Предложите два измеримых условия масштабирования: клиническое и финансовое. Решение: финансировать, пилотировать, пересмотреть или отказаться.', 'You are the clinic leadership. Calculate base TCO and NPV; change one justified assumption that could move NPV across zero. Explain which part of released physician time can be counted as cash benefit. Propose two measurable scaling conditions: clinical and financial. Decide whether to fund, pilot, revise or reject.') +
+        table([T('Критерий', 'Criterion'), T('Баллы', 'Points')], [
+          [['Корректное сравнение альтернатив', 'Correct comparison of alternatives'], 30],
+          [['Корректные денежные потоки', 'Correct cash flows'], 30],
+          [['Измеримые условия внедрения', 'Measurable implementation conditions'], 25],
+          [['Аргументация и риск', 'Rationale and risk'], 15]
+        ], [1]) +
+        questions([['Как доказать, что проект реализовал эффект?', 'How can we prove benefits were realized?', 'Паспорт эффекта: база, цель, срок, ответственный, источник данных, способ атрибуции, финансовое подтверждение и контроль безопасности.', 'A benefit register: baseline, target, timeframe, owner, data source, attribution method, financial verification and safety monitoring.']]) +
+        `<label for="mbaNote" style="display:block;font-weight:700;font-size:12px;margin-top:12px;color:var(--text)">${T('Управленческая записка (80–120 слов)', 'Management memo (80–120 words)')}</label>
+         <textarea id="mbaNote" class="memo-box" placeholder="${T('Решение, основания, риски, контроль…', 'Decision, rationale, risks, monitoring…')}">${esc(notes)}</textarea>
+         <div id="printMemo" class="print-memo"></div>
+         <div class="note-flex"><span id="wordCount" class="mono-font" style="font-size:12px;color:var(--subtle)"></span><button type="button" class="btn-action primary" id="copyNote">${T('Сохранить записку (.txt)', 'Save memo (.txt)')}</button></div>`
+      ) +
+      card(T('Краткий глоссарий', 'Compact glossary'),
+        table(
+          [T('Термин', 'Term'), T('Смысл', 'Meaning')],
+          [
+            ['TCO', T('Total Cost of Ownership — полная стоимость владения', 'Total Cost of Ownership — lifecycle costs')],
+            ['NPV', T('Net Present Value — чистая приведённая стоимость', 'Net Present Value — discounted incremental cash flows')],
+            ['EHR / MIS', T('Electronic Health Record / медицинская информационная система', 'Electronic Health Record / medical information system')],
+            ['Se / Sp / PPV', T('Чувствительность / специфичность / доля истинных среди положительных', 'Sensitivity / specificity / positive predictive value')],
+            ['API / FHIR / DICOM', T('Интерфейс обмена / стандарт обмена данными / медицинскими изображениями', 'Interface / health data standard / medical imaging standard')],
+            ['SLA / RTO / RPO', T('Уровни сервиса / время восстановления / допустимый период потери данных', 'Service levels / recovery time / recovery point')],
+            ['UHC', T('Universal Health Coverage — всеобщий охват услугами здравоохранения', 'Universal Health Coverage')],
+            ['CO₂e', T('Эквивалент углекислого газа', 'Carbon dioxide equivalent')],
+            ['CAC / FAI', T('Кальциевый индекс коронарных артерий / индекс ослабления сигнала околососудистой жировой ткани', 'Coronary artery calcium / fat attenuation index')],
+            ['MACE', T('Major adverse cardiovascular events — серьёзные сердечно-сосудистые события', 'Major adverse cardiovascular events')]
+          ]
+        )
+      ) +
+      card(T('Источники и дальнейшее чтение', 'Sources and further reading'),
+        `<ol class="sources-list">${SOURCES.map(([i, title, url, more]) =>
+          `<li id="ref${i}">${esc(title)}${url ? ` <a target="_blank" rel="noopener noreferrer" href="${esc(url)}">${T('Источник ↗', 'Source ↗')}</a>` : ''}${i === 15 ? ` <a target="_blank" rel="noopener noreferrer" href="https://pubmed.ncbi.nlm.nih.gov/41620232/">2026 ↗</a>` : ''}${more ? `<div class="src-more">${esc(more)}</div>` : ''}</li>`
+        ).join('')}</ol>` +
+        cap('Новости и доклады отражают заявленные данные на дату публикации. Расчётные примеры условные. Дата материалов: 31.12.2026.', 'News and reports reflect claims at publication. Model examples are illustrative. Material date: 31 Dec 2026.')
+      );
+  }
+];
+
+// ===== STATE, RENDERING & EVENTS =====
+function loadSettings() {
+  try {
+    const l = localStorage.getItem('lecture8-lang');
+    if (l === 'ru' || l === 'en') lang = l;
+    const t = localStorage.getItem('lecture8-theme');
+    if (t === 'light' || t === 'dark') theme = t;
+    notes = localStorage.getItem('lecture8-note') || '';
+  } catch (e) {}
+}
+function storeSetting(k, v) {
+  try { localStorage.setItem('lecture8-' + k, v); } catch (e) {}
+}
+function updateHeader() {
+  document.documentElement.lang = lang;
+  document.body.classList.toggle('light', theme === 'light');
+  $('badgeCourse').textContent = T('MBA Лекция · Тема 8', 'MBA Lecture · Topic 8');
+  $('badgeModule').textContent = T('Экономика здравоохранения', 'Health Economics');
+  $('badgeTags').textContent = T('TCO · NPV · ИИ · Устойчивость', 'TCO · NPV · AI · Sustainability');
+  $('headerTitle').textContent = T('Цифровая трансформация и устойчивое развитие', 'Digital transformation and sustainability');
+  $('headerSub').textContent = T('Экономические аспекты healthcare-организаций · TCO, NPV и реализация эффекта', 'Healthcare organizations · TCO, NPV and benefit realization');
+  $('btnRu').classList.toggle('active', lang === 'ru');
+  $('btnEn').classList.toggle('active', lang === 'en');
+  $('btnRu').setAttribute('aria-pressed', lang === 'ru');
+  $('btnEn').setAttribute('aria-pressed', lang === 'en');
+  $('themeBtn').textContent = theme === 'dark' ? T('☀ Светлая', '☀ Light') : T('☾ Тёмная', '☾ Dark');
+  $('themeBtn').setAttribute('aria-label', T('Переключить тему', 'Toggle theme'));
+  $('navGrid').setAttribute('aria-label', T('Разделы лекции', 'Lecture sections'));
+  document.querySelector('.segmented-group')?.setAttribute('aria-label',T('Язык','Language'));
+  document.title = T('Лекция 8. Цифровая трансформация и устойчивое развитие | AlmaU GSB', 'Lecture 8. Digital transformation and sustainability | AlmaU GSB');
+}
+function nav() {
+  $('navGrid').innerHTML = tabs.map((s, i) =>
+    `<button type="button" class="tab-btn ${active === i ? 'active' : ''}" data-go="${i}" style="--tab-color:${s[2]}" ${active === i ? 'aria-current="page"' : ''}>
+      <span class="tab-num">${String(i + 1).padStart(2, '0')}</span>
+      <span class="tab-label">${T(s[0], s[1])}</span>
+    </button>`
+  ).join('');
+}
+function render(scroll = false) {
+  if(renderedTab!==null) expandedQuestions[renderedTab]=Array.from(document.querySelectorAll('#mainContent details.quiz')).map(d=>d.open);
+  updateHeader();
+  nav();
+  const s = tabs[active];
+  $('mainContent').innerHTML =
+    `<div class="tab-pane" style="--section-color:${s[2]}">
+      <div class="pane-header">
+        <h2>${T(s[3], s[4])}</h2>
+        <span class="pane-tag">${T('Раздел', 'Section')} ${String(active + 1).padStart(2, '0')} / 10</span>
+      </div>
+      ${panels[active]()}
+      <div class="footer-nav">
+        <button type="button" class="btn-action" data-go="${active - 1}" ${active === 0 ? 'disabled' : ''}>${T('← Назад', '← Previous')}</button>
+        <span class="page-count">${T('Раздел', 'Section')} ${active + 1} / 10</span>
+        <button type="button" class="btn-action primary" data-go="${active + 1}" ${active === 9 ? 'disabled' : ''}>${T('Далее →', 'Next →')}</button>
+      </div>
+    </div>`;
+  Array.from(document.querySelectorAll('#mainContent details.quiz')).forEach((d,i)=>{d.open=!!expandedQuestions[active]?.[i];});
+  renderedTab=active;
+  if(active===9)wordCount();
+  syncPresets();
+  if (scroll) window.scrollTo({ top: 0, behavior: 'instant' });
+  document.documentElement.style.setProperty('--header-h', $('topHeader').offsetHeight + 'px');
+}
+function update(id) {
+  const el = $('result-' + id);
+  if(el)el.innerHTML=result[id]();
+  if(id==='invest')syncPresets();
+}
+function syncPresets(){
+  if(active!==7)return;
+  document.querySelectorAll('[data-preset]').forEach(btn=>{
+    const p=state.invest,v=btn.dataset.preset,q={...defaults.invest,...(v==='cautious'?{initial:25,opex:10,benefit:4}:v==='favorable'?{initial:19,opex:8,benefit:10,path:'fast'}:{})};
+    const same=Object.keys(q).every(k=>p[k]===q[k]);
+    btn.classList.toggle('primary',same);btn.setAttribute('aria-pressed',String(same));
+  });
+}
+function setInputs(id) {
+  (configs[id] || []).forEach(s => {
+    const inp = $(id + '-' + s.key);
+    if (inp) {
+      inp.value = state[id][s.key];
+      inp.style.setProperty('--pct', ((state[id][s.key] - s.min) / (s.max - s.min)) * 100 + '%');
+      const out = $('out-' + id + '-' + s.key);
+      if (out) out.textContent = F(state[id][s.key]) + tr(s.unit);
+    }
+  });
+  if (id === 'invest' && $('adoptPath')) $('adoptPath').value = state.invest.path;
+  update(id);
+}
+function wordCount() {
+  const wc=$('wordCount');
+  if(!wc)return;
+  const printMemo=$('printMemo');if(printMemo) printMemo.textContent=notes;
+  const n = notes.trim() ? notes.trim().split(/\s+/).length : 0;
+  wc.textContent = T('Слов: ', 'Words: ') + n + ' / 80–120';
+  wc.style.color = n >= 80 && n <= 120 ? G : 'var(--subtle)';
+}
+
+document.addEventListener('click', e => {
+  const btn = e.target.closest('button,[data-ref]');
+  if (!btn) return;
+  if (btn.dataset.go !== undefined) {
+    const n = Number(btn.dataset.go);
+    if (n >= 0 && n < tabs.length) { active = n; render(true); }
+    return;
+  }
+  if (btn.dataset.reset) {
+    const id = btn.dataset.reset;
+    if(id==='invest'&&active===6){
+      for(const item of investCosts)state.invest[item.key]=defaults.invest[item.key];
+    }else state[id] = { ...defaults[id] };
+    setInputs(id);
+    return;
+  }
+  if (btn.dataset.preset) {
+    const val = btn.dataset.preset;
+    state.invest = {
+      ...defaults.invest,
+      ...(val === 'cautious' ? { initial: 25, opex: 10, benefit: 4 } : val === 'favorable' ? { initial: 19, opex: 8, benefit: 10, path: 'fast' } : {})
+    };
+    setInputs('invest');
+    return;
+  }
+  if (btn.dataset.flow) {
+    flowChoice[btn.dataset.flow] = Number(btn.dataset.i);
+    const y = window.scrollY;
+    render();
+    window.scrollTo(0, y);
+    document.querySelector(`[data-flow="${btn.dataset.flow}"][data-i="${btn.dataset.i}"]`)?.focus({ preventScroll: true });
+    return;
+  }
+  if (btn.dataset.ref) {
+    e.preventDefault();
+    const ref = btn.dataset.ref;
+    active = 9;
+    render();
+    requestAnimationFrame(() => $('ref' + ref)?.scrollIntoView({ block: 'center' }));
+    return;
+  }
+  if (btn.id === 'btnRu' || btn.id === 'btnEn') {
+    lang = btn.id === 'btnRu' ? 'ru' : 'en';
+    storeSetting('lang', lang);
+    render();
+    return;
+  }
+  if (btn.id === 'themeBtn') {
+    theme = theme === 'dark' ? 'light' : 'dark';
+    storeSetting('theme', theme);
+    updateHeader();
+    return;
+  }
+  if (btn.id === 'copyNote') {
+    const blob = new Blob([notes], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Lecture8_MBA_memo.txt';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+});
+
+document.addEventListener('input', e => {
+  const el = e.target;
+  if (el.matches('input[data-model]')) {
+    const { model: id, key } = el.dataset;
+    const s = configs[id].find(x => x.key === key);
+    state[id][key] = Number(el.value);
+    el.style.setProperty('--pct', ((el.value - s.min) / (s.max - s.min)) * 100 + '%');
+    const out = $('out-' + id + '-' + key);
+    if (out) out.textContent = F(state[id][key]) + tr(s.unit);
+    update(id);
+  } else if (el.id === 'mbaNote') {
+    notes = el.value;
+    storeSetting('note', notes);
+    wordCount();
+  }
+});
+
+document.addEventListener('change', e => {
+  if (e.target.id === 'adoptPath') {
+    state.invest.path = e.target.value;
+    update('invest');
+  }
+});
+
+window.addEventListener('resize', () => document.documentElement.style.setProperty('--header-h', $('topHeader').offsetHeight + 'px'));
+
+loadSettings();
+render();
+</script>
+</body>
+</html>
