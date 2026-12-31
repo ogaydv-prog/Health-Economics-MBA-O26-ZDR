@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тема 7. Аналитика в здравоохранении: качество данных, Case Mix и оценка эффективности | Graduate School of Business AlmaU 2026</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #333333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 18px 40px 14px;
+            position: relative;
+        }
+
+        /* ==================== ШАПКА: ЛОГОТИП СЛЕВА, ТЕМА В ЦЕНТРЕ, НАЗАД СПРАВА ==================== */
+        .header-container {
+            width: 100%;
+            max-width: 1320px;
+            display: grid;
+            grid-template-columns: 160px 1fr 160px;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .gsb-header-logo {
+            height: 64px;
+            width: auto;
+            max-width: 160px;
+            object-fit: contain;
+            display: block;
+            justify-self: start;
+        }
+
+        .header-title-block {
+            justify-self: center;
+            width: fit-content;
+            max-width: 100%;
+            text-align: center;
+            padding-bottom: 12px;
+            border-bottom: 1.5px solid #c3d1e6;
+        }
+
+        h1 {
+            font-size: clamp(18px, 1.55vw, 22px);
+            font-weight: 700;
+            color: #00338D;
+            line-height: 1.3;
+            letter-spacing: 0.3px;
+            display: inline-block;
+            transform: scaleY(1.06);
+            transform-origin: center bottom;
+            margin-bottom: 6px;
+        }
+
+        .topic-subtitle {
+            font-size: clamp(13px, 1.05vw, 15px);
+            font-weight: 400;
+            color: #00338D;
+            line-height: 1.35;
+            letter-spacing: 0.2px;
+        }
+
+        .back-btn {
+            justify-self: end;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 12px;
+            border-radius: 8px;
+            border: 1.5px solid #00338D;
+            background: #f5f8ff;
+            color: #00338D;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+            white-space: nowrap;
+            transition: all 0.22s ease;
+            box-shadow: 0 2px 6px rgba(0, 51, 141, 0.08);
+        }
+
+        .back-btn:hover {
+            background: #00338D;
+            color: #ffffff;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 51, 141, 0.22);
+        }
+
+        /* ==================== 5 КАРТОЧЕК В ОДИН РЯД (ДЕСКТОП) ==================== */
+        .cards-stage {
+            flex: 1;
+            width: 100%;
+            max-width: 1460px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px 0;
+        }
+
+        .cards-row {
+            display: flex;
+            flex-wrap: nowrap;
+            justify-content: center;
+            align-items: stretch;
+            gap: clamp(14px, 1.4vw, 22px);
+            width: 100%;
+        }
+
+        /* Тонкая серая рамка строго в обвод картинки без внутреннего отступа */
+        .module-card {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 1 auto;
+            width: auto;
+            height: clamp(216px, 21vw, 295px);
+            aspect-ratio: 2 / 3;
+            text-decoration: none;
+            background: #ffffff;
+            border: 1.5px solid #94a3b8;
+            border-radius: 14px;
+            padding: 0;
+            overflow: hidden;
+            line-height: 0;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.09);
+            cursor: pointer;
+            transition:
+                transform 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+                border-color 0.25s ease,
+                border-width 0.2s ease,
+                box-shadow 0.28s ease;
+        }
+
+        .module-card img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 0;
+            transition: transform 0.28s ease, filter 0.28s ease;
+        }
+
+        .module-card:hover {
+            transform: translateY(-6px) scale(1.035);
+            border-color: #00338D;
+            box-shadow:
+                0 12px 24px rgba(0, 51, 141, 0.18),
+                0 0 0 2px #00338D,
+                0 0 0 5px rgba(0, 51, 141, 0.12);
+            z-index: 5;
+        }
+
+        .module-card:hover img {
+            filter: brightness(1.02) contrast(1.02);
+        }
+
+        /* ==================== ПОДВАЛ ==================== */
+        footer {
+            font-size: 11.5px;
+            color: #b8c0cc;
+            padding-top: 8px;
+            padding-bottom: 4px;
+            text-align: center;
+            line-height: 1.35;
+            width: 100%;
+            letter-spacing: 0.3px;
+        }
+
+        /* ==================== ПОЛНОЭКРАННЫЙ ПРОСМОТРЩИК ==================== */
+        .course-viewer {
+            position: fixed;
+            inset: 0;
+            background: #ffffff;
+            z-index: 9999;
+            display: none;
+        }
+
+        .course-viewer.open {
+            display: block;
+        }
+
+        .viewer-back-btn {
+            position: fixed;
+            top: 12px;
+            right: 16px;
+            padding: 7px 13px;
+            border-radius: 8px;
+            border: 1.5px solid #00338D;
+            background: rgba(255, 255, 255, 0.94);
+            color: #00338D;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            z-index: 10000;
+            box-shadow: 0 4px 12px rgba(0, 51, 141, 0.16);
+            transition: all 0.2s ease;
+        }
+
+        .viewer-back-btn:hover {
+            background: #00338D;
+            color: #ffffff;
+        }
+
+        .viewer-frame {
+            width: 100%;
+            height: 100vh;
+            border: none;
+            display: block;
+            background: #ffffff;
+        }
+
+        /* ==================== СМАРТФОН И ПЛАНШЕТ ==================== */
+        @media (max-width: 960px) {
+            body {
+                padding: 14px 14px 12px;
+            }
+
+            /* Логотип в верхнем левом углу, кнопка Назад в верхнем правом */
+            .header-container {
+                display: grid;
+                grid-template-columns: 1fr auto;
+                grid-template-areas:
+                    "logo back"
+                    "title title";
+                align-items: center;
+                gap: 12px 10px;
+            }
+
+            .gsb-header-logo {
+                grid-area: logo;
+                justify-self: start;
+                height: 48px;
+                max-width: 150px;
+                margin: 0;
+            }
+
+            .back-btn {
+                grid-area: back;
+                justify-self: end;
+                padding: 6px 14px;
+                font-size: 12.5px;
+                border-radius: 8px;
+            }
+
+            .header-title-block {
+                grid-area: title;
+                width: 100%;
+                padding-bottom: 10px;
+            }
+
+            h1 {
+                transform: none;
+                font-size: clamp(16.5px, 4.4vw, 21px);
+                margin-bottom: 5px;
+            }
+
+            .topic-subtitle {
+                font-size: clamp(12.5px, 3.3vw, 14.5px);
+                padding: 0 4px;
+            }
+
+            .cards-stage {
+                padding: 16px 0;
+                align-items: flex-start;
+            }
+
+            /* На смартфонах: ровно 2 одинаковые карточки в ряд, 5-я строго по центру */
+            .cards-row {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+                width: 100%;
+                max-width: 440px;
+                margin: 0 auto;
+                justify-items: stretch;
+                align-items: stretch;
+            }
+
+            .module-card {
+                width: 100%;
+                height: auto;
+                aspect-ratio: 2 / 3;
+                padding: 0;
+                border-radius: 12px;
+                overflow: hidden;
+            }
+
+            .module-card:last-child:nth-child(odd) {
+                grid-column: 1 / -1;
+                width: calc((100% - 12px) / 2);
+                justify-self: center;
+            }
+
+            .module-card img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: center;
+                border-radius: 0;
+            }
+
+            .module-card:hover {
+                transform: none;
+                box-shadow: 0 4px 12px rgba(15, 23, 42, 0.09);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header-container">
+        <img src="gsb.png" alt="Graduate School of Business AlmaU" class="gsb-header-logo">
+
+        <div class="header-title-block">
+            <h1>Тема 7. Аналитика в здравоохранении: качество данных, Case Mix и оценка эффективности</h1>
+            <p class="topic-subtitle">Знаменатель, стандартизация и причинный вывод</p>
+        </div>
+
+        <a href="index.html" class="back-btn" title="Вернуться на главную страницу">← Назад</a>
+    </header>
+
+    <main class="cards-stage">
+        <div class="cards-row">
+            <a href="lecture7-healthcare-analytics-compact.html" class="module-card" title="Лекция 7. Аналитика в здравоохранении" onclick="openModule(event, this)">
+                <img src="pic-lecture7.png" alt="Лекция 7">
+            </a>
+
+            <a href="sim-denominator-data-quality-pro-1.html" class="module-card" title="Симулятор: Знаменатель и качество данных" onclick="openModule(event, this)">
+                <img src="pic-sim-denominator.png" alt="Симулятор: Знаменатель и качество данных">
+            </a>
+
+            <a href="sim-case-mix-final.html.html" class="module-card" title="Симулятор: Case Mix и стандартизация" onclick="openModule(event, this)">
+                <img src="pic-sim-case-mix.png" alt="Симулятор: Case Mix и стандартизация">
+            </a>
+
+            <a href="sim-healthcare-impact-causal-evaluation-hybrid-final (1).html" class="module-card" title="Симулятор: Оценка эффективности и причинности" onclick="openModule(event, this)">
+                <img src="pic-sim-evaluation.png" alt="Симулятор: Оценка эффективности и причинности">
+            </a>
+
+            <a href="Lecture_7_Healthcare_Analytics_RU.pdf" class="module-card" title="Материалы для чтения (PDF)" onclick="openModule(event, this)">
+                <img src="pic-reading7.png" alt="Материалы для чтения">
+            </a>
+        </div>
+    </main>
+
+    <footer>
+        <p>Graduate School of Business | MBA-O26-ZDR | AlmaU 2026</p>
+    </footer>
+
+    <div id="courseViewer" class="course-viewer" aria-hidden="true">
+        <button type="button" class="viewer-back-btn" onclick="closeModule()" title="Вернуться к Теме 7">← К Теме 7</button>
+        <iframe id="viewerFrame" class="viewer-frame" src="about:blank" title="Учебный модуль"></iframe>
+    </div>
+
+    <script>
+        function openModule(e, link) {
+            e.preventDefault();
+            const url = link.getAttribute('href');
+            if (!url || url === '#') return;
+
+            const viewer = document.getElementById('courseViewer');
+            document.getElementById('viewerFrame').src = url;
+            viewer.classList.add('open');
+            viewer.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModule() {
+            const viewer = document.getElementById('courseViewer');
+            viewer.classList.remove('open');
+            viewer.setAttribute('aria-hidden', 'true');
+            document.getElementById('viewerFrame').src = 'about:blank';
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModule();
+            }
+        });
+    </script>
+
+</body>
+</html>
