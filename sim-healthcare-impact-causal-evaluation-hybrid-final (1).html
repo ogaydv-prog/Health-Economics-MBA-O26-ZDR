@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Оценка эффективности и причинности — AlmaU GSB</title>
+<style>
+:root{color-scheme:dark;--bg:#13161b;--panel:#1d2229;--surface:#272e37;--inset:#151a21;--edge:#525e6c;--grid:#37434f;--text:#f4f7fa;--muted:#c1cbd6;--dim:#a0adba;--teal:#00f2c3;--gold:#ffe22f;--blue:#56acff;--red:#ff4050;--green:#75f52e;--aqua:#56e7ff;--shadow:0 9px 25px #080d146b;--sans:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;color:var(--text);font-family:var(--sans);background:radial-gradient(ellipse at 5% -12%,#263541 0%,transparent 45%),radial-gradient(ellipse at 100% 0%,#30313b 0%,transparent 34%),var(--bg);font-variant-numeric:tabular-nums}
+body.light{color-scheme:light;--bg:#eef1f5;--panel:#fff;--surface:#e8edf3;--inset:#dee5ed;--edge:#bec8d3;--grid:#d5dce5;--text:#1c2836;--muted:#405064;--dim:#526477;--teal:#00795a;--gold:#875a00;--blue:#075ab8;--red:#d0002b;--green:#267700;--aqua:#137999;--shadow:0 6px 20px #113b2415;background:var(--bg)}
+[hidden]{display:none!important}button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:3px}button:disabled{opacity:.45;cursor:not-allowed}
+header{background:linear-gradient(110deg,#242b34,#283642 54%,#30343d);border-bottom:1px solid #84909e;color:#f5fff6;position:sticky;top:0;z-index:9;box-shadow:0 4px 20px #0005}.header-inner{max-width:1620px;margin:auto;display:flex;align-items:center;gap:16px;padding:15px 25px}.logo{width:126px;height:66px;object-fit:contain;flex:none}.logo-fallback{font-weight:750;width:126px;text-align:center;flex:none}.divider{height:48px;width:1px;background:#ffffff45}.head-text{min-width:0;flex:1}.head-text h1{font-size:clamp(.95rem,1.3vw,1.25rem);margin:0 0 4px;line-height:1.3}.head-text p{font-size:.79rem;color:#d6e1ec;margin:0;line-height:1.3}.head-controls{display:flex;align-items:center;gap:8px;flex:none}.seg{display:flex;border:1px solid #c4d6e86b;border-radius:9px;overflow:hidden}.seg button,.theme{border:0;background:#ffffff0a;color:#e6eef6;padding:8px 10px;font-weight:680;font-size:.83rem}.seg button.active{background:#e1effc;color:#1c293b}.theme{border:1px solid #c4d6e86b;border-radius:9px;white-space:nowrap}
+.shell{max-width:1620px;padding:25px 26px 34px;margin:auto}.intro{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:18px}.intro h2{font-size:clamp(1.6rem,2.65vw,2.45rem);letter-spacing:-.035em;margin:0 0 7px;line-height:1.13}.intro p{color:var(--muted);margin:0;font-size:.94rem}.intro .chapter{border:1px solid var(--edge);background:var(--surface);border-radius:8px;padding:9px 14px;white-space:nowrap;font-weight:700;color:var(--teal);font-size:.83rem}
+.nav{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px;margin-bottom:14px}.tab{grid-column:span 3;min-height:60px;display:flex;align-items:center;gap:11px;text-align:left;border:1px solid color-mix(in srgb,var(--nc) 30%,var(--edge));background:linear-gradient(145deg,color-mix(in srgb,var(--nc) 8%,var(--surface)),var(--panel));color:var(--muted);border-radius:11px;padding:11px 13px;min-width:0;font-weight:680;line-height:1.22}.tab:nth-child(n+5){grid-column:span 4}.tab svg{width:25px;height:25px;flex:none;color:var(--nc)}.tab.active{border-color:var(--nc);background:color-mix(in srgb,var(--nc) 12%,var(--panel));color:var(--text);box-shadow:inset 0 -3px var(--nc),0 4px 16px color-mix(in srgb,var(--nc) 10%,transparent)}.tab:hover{border-color:var(--nc)}.tab span{hyphens:auto;overflow-wrap:normal}
+.toolbar{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:12px;background:var(--panel);border:1px solid var(--edge);border-radius:11px;padding:10px 13px;margin-bottom:18px}.toolbar-cluster{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.toolbar label{font-size:.78rem;color:var(--muted);font-weight:700}.btn,select{border:1px solid var(--edge);border-radius:8px;padding:8px 11px;background:var(--surface);font-size:.81rem;line-height:1.25}.btn{font-weight:650}.btn:hover{border-color:var(--teal)}.btn.primary{background:var(--teal);border-color:var(--teal);color:var(--bg)}body.light .btn.primary{color:white}.status{font-size:.77rem;color:var(--muted);max-width:100%;overflow-wrap:break-word}
+.section-title{font-size:1.35rem;margin:0 0 3px;letter-spacing:-.02em}.section-desc{color:var(--muted);font-size:.88rem;margin:0 0 13px;line-height:1.5}.global-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-bottom:15px}.kpi{position:relative;border-radius:12px;border:1px solid var(--edge);border-top:3px solid var(--kc);background:var(--panel);box-shadow:var(--shadow);padding:14px;min-width:0;min-height:112px}.kpi small{display:block;color:var(--muted);font-weight:650;font-size:.77rem;line-height:1.3}.kpi b{display:block;font-size:clamp(1.3rem,2.3vw,2rem);color:var(--kc);line-height:1.2;margin:6px 0 4px;overflow-wrap:break-word}.kpi .detail{color:var(--dim);font-size:.73rem;line-height:1.35;display:block}
+.workbench{display:grid;grid-template-columns:minmax(240px,27%) minmax(0,1fr);gap:15px;align-items:start}.panel{background:var(--panel);border:1px solid var(--edge);border-radius:14px;padding:17px;box-shadow:var(--shadow);min-width:0}.panel h3{font-size:1rem;margin:0 0 7px;line-height:1.4}.panel p{font-size:.84rem;color:var(--muted);line-height:1.5;margin:5px 0 11px}.plots{display:grid;gap:14px;min-width:0}.controls{position:sticky;top:calc(var(--header,96px) + 13px);max-height:calc(100dvh - var(--header,96px) - 26px);overflow-y:auto;scrollbar-width:thin}.control-list{display:grid;gap:11px}.control{background:var(--surface);border:1px solid var(--edge);border-radius:9px;padding:11px;min-width:0}.control-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.control-head label{font-size:.84rem;line-height:1.3;font-weight:660}.control-head output{color:var(--cc);font-size:1rem;white-space:nowrap;font-weight:750}.range-bounds{display:flex;justify-content:space-between;color:var(--dim);font-size:.72rem;margin-top:6px}input[type=range]{width:100%;margin:0;appearance:none;height:10px;border-radius:3px;background:linear-gradient(to right,var(--cc) 0,var(--cc) var(--pct),var(--inset) var(--pct),var(--inset) 100%);border:1px solid var(--edge);cursor:pointer;display:block}input[type=range]::-webkit-slider-thumb{appearance:none;width:18px;height:23px;border:2px solid var(--cc);background:linear-gradient(90deg,var(--surface) 0 39%,var(--cc) 39% 61%,var(--surface) 61%);border-radius:4px;box-shadow:0 2px 5px #0004}input[type=range]::-moz-range-thumb{width:15px;height:20px;border:2px solid var(--cc);background:linear-gradient(90deg,var(--surface) 0 39%,var(--cc) 39% 61%,var(--surface) 61%);border-radius:4px}.seedrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 0 0;flex-wrap:wrap;font-size:.78rem;color:var(--muted)}
+.chart-wrap,.table-wrap{max-width:100%;overflow:auto;scrollbar-width:thin}.chart{display:block;width:100%;height:auto;min-width:540px;font-family:var(--sans)}.chart .axis{stroke:var(--grid);stroke-width:1}.chart .zero{stroke:var(--dim);stroke-width:1.4}.chart .tick{fill:var(--muted);font-size:12px}.chart .axis-title{fill:var(--muted);font-size:13px}.chart .value{fill:var(--text);font-size:13px;font-weight:700;paint-order:stroke;stroke:var(--panel);stroke-width:3;stroke-linejoin:round}.chart .caption{fill:var(--muted);font-size:12px;font-weight:600}.legend{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;font-size:.76rem;color:var(--muted);margin:7px 0}.legend span{display:flex;align-items:center;gap:6px}.legend i{background:var(--lc);width:10px;height:10px;border-radius:2px;flex:none}
+.note{border-left:3px solid var(--teal);padding:10px 12px;background:color-mix(in srgb,var(--teal) 8%,var(--surface));border-radius:7px;font-size:.82rem;line-height:1.55;color:var(--muted);margin-top:11px}.note.warn{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 8%,var(--surface))}.note.danger{border-color:var(--red);background:color-mix(in srgb,var(--red) 8%,var(--surface))}.formula{padding:11px 13px;background:var(--inset);border:1px solid var(--edge);border-radius:8px;color:var(--teal);font-size:.91rem;line-height:1.6;margin:10px 0;overflow-wrap:break-word}.twocol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}.fact{padding:12px;background:var(--surface);border:1px solid var(--edge);border-left:3px solid var(--fc,var(--teal));border-radius:9px;font-size:.8rem;color:var(--muted);line-height:1.45}.fact b{display:block;font-size:1.3rem;color:var(--fc,var(--teal));margin-bottom:3px}
+table{width:100%;border-collapse:collapse;font-size:.82rem;min-width:360px}th,td{border-bottom:1px solid var(--edge);padding:9px 10px;text-align:left;vertical-align:top;line-height:1.45}th{background:var(--surface);color:var(--muted);font-weight:700}tr:last-child td{border-bottom:0}td:first-child{font-weight:630;color:var(--text)}td{color:var(--muted)}.glossary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.glossary div{padding:10px;border:1px solid var(--edge);background:var(--surface);border-radius:8px;font-size:.8rem;color:var(--muted);line-height:1.4}.glossary b{display:block;color:var(--teal);margin-bottom:3px}
+.field{display:grid;gap:6px;font-size:.8rem;font-weight:650;color:var(--muted);margin-top:9px}.field input,.field textarea{padding:10px;border:1px solid var(--edge);border-radius:8px;background:var(--inset);min-width:0;width:100%;color:var(--text);font-weight:400}.field textarea{resize:vertical;min-height:100px}.check-list{display:grid;gap:9px;margin:12px 0}.check-list label{display:flex;gap:8px;align-items:flex-start;line-height:1.45;font-size:.83rem;color:var(--muted)}.check-list input{accent-color:var(--teal);width:16px;height:16px;flex:none;margin-top:2px}.case-list{padding-left:21px;color:var(--muted);font-size:.84rem;line-height:1.6}.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--edge);padding-top:15px;margin-top:25px;font-size:.75rem;color:var(--dim)}
+@media(max-width:1160px){.tab{font-size:.83rem}.global-kpi{gap:9px}.kpi{padding:12px}.twocol{grid-template-columns:1fr}}
+@media(max-width:960px){.workbench{grid-template-columns:1fr}.controls{position:static;max-height:none}.control-list{grid-template-columns:repeat(2,minmax(0,1fr))}.nav{grid-template-columns:repeat(6,minmax(0,1fr))}.tab,.tab:nth-child(n+5){grid-column:span 2}.tab:last-child{grid-column:1/-1}.shell{padding:18px}.header-inner{padding:11px 18px;gap:10px}.logo,.logo-fallback{width:100px;height:52px}.intro .chapter{display:none}}
+@media(max-width:640px){.global-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.header-inner{flex-wrap:wrap}.divider{display:none}.head-controls{margin-left:auto}.shell{padding:12px}.nav{grid-template-columns:repeat(2,minmax(0,1fr))}.tab,.tab:nth-child(n+5){grid-column:span 1;min-height:63px;padding:9px;gap:7px}.tab:last-child{grid-column:1/-1}.tab svg{width:21px;height:21px}.control-list,.glossary,.result-grid{grid-template-columns:1fr}.panel{padding:13px}.chart{min-width:520px}.intro h2{font-size:1.5rem}.head-text h1{font-size:.91rem}.head-text p{font-size:.72rem}header{position:relative}.toolbar-cluster{width:100%}.toolbar select{max-width:100%}.kpi b{font-size:1.3rem}.kpi small{font-size:.72rem}}
+.chart .halo{paint-order:stroke;stroke:var(--panel);stroke-width:4;stroke-linejoin:round}.print-copy{display:none}.control:has(input:disabled){opacity:.5}.control input:disabled{cursor:not-allowed}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}@media print{header,.nav,.toolbar,.controls{display:none!important}body{background:white!important;color:#000;--panel:#fff;--surface:#eee;--text:#111;--muted:#333;--dim:#444;--grid:#ccc;--edge:#ccc}.workbench{display:block}.shell{padding:0}.panel,.kpi{box-shadow:none;break-inside:avoid}.chart{min-width:0}.seedrow button,.field textarea{display:none!important}.print-copy{display:block;white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid #ccc;padding:8px;color:#111;min-height:1.5em}.panel:has(.print-copy){break-inside:auto}.chart-wrap,.table-wrap{overflow:visible}.chart{max-width:100%}body{--teal:#007c70;--gold:#885800;--blue:#075ab8;--red:#a92724;--green:#397a11;--aqua:#137999}}
+
+.gauge-split{display:grid;grid-template-columns:minmax(170px,1fr) minmax(0,2.5fr);gap:14px;align-items:center}.gauge-box{min-width:0;padding:9px 8px 12px;border:1px solid var(--edge);border-radius:10px;background:var(--inset);text-align:center}.gauge-svg{display:block;width:100%;max-width:280px;height:auto;margin:auto;font-family:var(--sans)}.gauge-label{font-size:.84rem;font-weight:700;color:var(--text);line-height:1.4}.gauge-sub{font-size:.74rem;color:var(--muted);line-height:1.4;margin-top:4px}.gauge-data{min-width:0}.inline-action,.p-scale{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0;align-items:center}.p-scale .btn{min-height:34px}.p-scale .btn[aria-pressed="true"]{box-shadow:inset 0 -2px color-mix(in srgb,var(--teal) 70%,var(--edge))}@media(max-width:1250px) and (min-width:961px){.gauge-split{grid-template-columns:1fr}.gauge-box{max-width:290px;justify-self:center;width:100%}}@media(max-width:700px){.gauge-split{grid-template-columns:1fr}.gauge-box{max-width:290px;justify-self:center;width:100%}}@media print{.p-scale,.inline-action{display:none!important}.gauge-split{grid-template-columns: minmax(120px,1fr) minmax(0,2.5fr)}.gauge-box{background:white}}
+
+/* Header typography and colors only */
+.head-text #headTitle{color:#ff5a68}
+.head-text #headSub{color:#56acff}
+.intro h2#title{font-size:clamp(1.4rem,2.3vw,2.1rem);color:var(--blue)}
+.intro p#intro{color:var(--red)}
+@media(max-width:640px){.intro h2#title{font-size:1.35rem}}
+</style>
+</head>
+<body>
+<header id="header"><div class="header-inner"><img class="logo" src="gsb.logo.png" alt="AlmaU Graduate School of Business" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="logo-fallback" hidden>AlmaU GSB</span><span class="divider"></span><div class="head-text"><h1 id="headTitle"></h1><p id="headSub"></p></div><div class="head-controls"><div class="seg" id="language"><button id="ru" type="button">RU</button><button id="en" type="button">EN</button></div><button id="theme" class="theme" type="button"></button></div></div></header>
+<main class="shell"><div class="intro"><div><h2 id="title"></h2><p id="intro"></p></div><div class="chapter" id="chapter"></div></div>
+<nav class="nav" id="nav"></nav>
+<div class="toolbar"><div class="toolbar-cluster"><label for="preset" id="presetLabel"></label><select id="preset"></select><button class="btn" id="reset" type="button"></button><button class="btn" id="export" type="button"></button></div><div class="status" id="status" role="status"></div></div>
+<h2 class="section-title" id="sectionTitle"></h2><p class="section-desc" id="sectionDesc"></p>
+<section id="kpis" class="global-kpi"></section>
+<section class="workbench" id="workbench"><aside class="panel controls" id="controls"></aside><div class="plots" id="plots"></div></section>
+<footer class="foot"><span>AlmaU GSB · MBA · Health Economics</span><span id="footer"></span></footer>
+</main><noscript>Включите JavaScript / Enable JavaScript.</noscript>
+<script>
+"use strict";
+// All scenarios are synthetic. Model functions are pure, independent from UI.
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),sum=xs=>xs.reduce((a,b)=>a+b,0);
+function rng(seed){let x=seed>>>0;return ()=>{x=(x+0x6D2B79F5)>>>0;let t=x;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296}}
+function binomial(n,p,random){let k=0;for(let i=0;i<n;i++)if(random()<p)k++;return k}
+// Approximate standard normal CDF (A&S polynomial), absolute error under 8e-8.
+function Phi(x){if(x===0)return .5;const t=1/(1+.2316419*Math.abs(x)),q=.3989422804014327*Math.exp(-x*x/2)*t*(.319381530+t*(-.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));return clamp(x>0?1-q:q,0,1)}
+function zQuantile(p){let a=-10,b=10;for(let i=0;i<48;i++){let mid=(a+b)/2;if(Phi(mid)<p)a=mid;else b=mid}return (a+b)/2}
+function wilson(k,n,z=1.959963984540054){let p=k/n,d=1+z*z/n,c=(p+z*z/(2*n))/d,h=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n))/d;return [clamp(c-h,0,1),clamp(c+h,0,1)]}
+function trial(p,seed=7123){
+ const n=p.n,k0=binomial(n,p.p0/100,rng(seed^0x71398c5d)),k1=binomial(n,p.p1/100,rng(seed^0x11f28c07)),a=k0/n,b=k1/n,d=b-a;
+ const [L0,U0]=wilson(k0,n),[L1,U1]=wilson(k1,n);
+ const lo=clamp(d-Math.hypot(b-L1,U0-a),-1,1),hi=clamp(d+Math.hypot(U1-b,a-L0),-1,1);
+ const pooled=(k0+k1)/(2*n),se=Math.sqrt(2*pooled*(1-pooled)/n),pv=se>0?clamp(2*Phi(-Math.abs(d/se)),0,1):null;
+ return {n,k0,k1,r0:100*a,r1:100*b,d:100*d,lo:100*lo,hi:100*hi,truth:p.p1-p.p0,rr:a>0?b/a:null,pv,extra:1000*d,nnt:k1!==k0?Math.ceil(n/Math.abs(k1-k0)):null};
+}
+function powerAt(n,p0,p1,alpha,z=zQuantile(1-alpha/2)){
+ if(n<=0)return null;
+ const a=p0/100,b=p1/100,mu=b-a,mid=(a+b)/2,s0=Math.sqrt(2*mid*(1-mid)/n),s1=Math.sqrt((a*(1-a)+b*(1-b))/n),cut=z*s0;
+ if(!s1)return Math.abs(mu)>cut?1:0;
+ return clamp(Phi((-cut-mu)/s1)+Phi((mu-cut)/s1),0,1);
+}
+function requiredN(p0,p1,alpha,target,z=zQuantile(1-alpha/2)){
+ if(p0===p1)return null;
+ let hi=2;while(hi<1e7&&powerAt(hi,p0,p1,alpha,z)<target)hi=Math.min(1e7,hi*2);
+ if(powerAt(hi,p0,p1,alpha,z)<target)return null;
+ let lo=1;while(lo<hi){let mid=Math.floor((lo+hi)/2);if(powerAt(mid,p0,p1,alpha,z)>=target)hi=mid;else lo=mid+1}return lo;
+}
+function design(p){
+ const alpha=p.alpha/100,target=p.target/100,z=zQuantile(1-alpha/2),n=Math.floor(p.enroll*(100-p.loss)/100),req=requiredN(p.p0,p.p1,alpha,target,z);
+ return {alpha,target,z,n,req,enrollReq:req===null?null:Math.ceil(req*100/(100-p.loss)),power:powerAt(n,p.p0,p.p1,alpha,z)};
+}
+function cluster(p){
+ const rho=p.icc/100,n=p.clinics*p.m,de=1+(p.m-1)*rho,eff=n/de,req=requiredN(p.p0,p.p1,.05,.8);
+ return {rho,n,de,eff,req,clustersReq:req===null?null:Math.ceil(req*de/p.m),naive:powerAt(n,p.p0,p.p1,.05),adj:powerAt(eff,p.p0,p.p1,.05)};
+}
+// Principal strata: no defiers, exclusion restriction, equal random assignment.
+function compliance(p){
+ const c=p.compliers/100,a=(1-c)*p.always/100,n=1-c-a,rA=p.rAlways/100,rN=p.rNever/100,rC0=p.rC0/100,rC1=p.rC1/100;
+ const uptake0=a,uptake1=a+c,y0=a*rA+c*rC0+n*rN,y1=a*rA+c*rC1+n*rN;
+ const treatedMass=a+c/2,untreatedMass=n+c/2,treated=treatedMass>1e-10?(a*rA+c/2*rC1)/treatedMass:null,untreated=untreatedMass>1e-10?(n*rN+c/2*rC0)/untreatedMass:null;
+ return {a,c,n,uptake0:100*uptake0,uptake1:100*uptake1,y0:100*y0,y1:100*y1,first:100*c,itt:100*(y1-y0),cace:c>0?100*(y1-y0)/c:null,asT:treated===null||untreated===null?null:100*(treated-untreated),treated:treated===null?null:100*treated,untreated:untreated===null?null:100*untreated,truth:p.rC1-p.rC0};
+}
+// Equal-size independent binomial bins: intercept is a weighted sum of bin rates.
+function fit(xs,perBin){
+ const mx=sum(xs.map(d=>d.x))/xs.length,my=sum(xs.map(d=>d.y))/xs.length,sxx=sum(xs.map(d=>(d.x-mx)**2));
+ if(xs.length<2||sxx===0)return null;
+ const b=sum(xs.map(d=>(d.x-mx)*(d.y-my)))/sxx,weights=xs.map(d=>1/xs.length-mx*(d.x-mx)/sxx);
+ // Jeffreys-smoothed plug-in binomial variances prevent spurious zero SE at all-success/all-failure bins.
+ const variance=perBin?sum(xs.map((d,i)=>{const rate=(d.k+.5)/(perBin+1);return weights[i]**2*10000*rate*(1-rate)/perBin})):null;
+ return {a:my-b*mx,b,variance};
+}
+function rdFit(points,h,perBin){
+ const a=points.filter(q=>q.x<0&&q.x>=-h),b=points.filter(q=>q.x>=0&&q.x<=h);
+ const l=fit(a,perBin),r=fit(b,perBin),estimate=l&&r?r.a-l.a:null;
+ const se=l&&r&&perBin?Math.sqrt(l.variance+r.variance):null;
+ const lo=se===null?null:estimate-1.959963984540054*se,hi=se===null?null:estimate+1.959963984540054*se;
+ // Population local-linear projection; divergence from true jump is deterministic specification bias.
+ const lt=fit(a.map(q=>({...q,y:q.truth}))),rt=fit(b.map(q=>({...q,y:q.truth})));
+ return {l,r,estimate,se,lo,hi,nl:a.length,nr:b.length,projection:lt&&rt?rt.a-lt.a:null};
+}
+function rdd(p,seed=7123){
+ const random=rng(seed^0xfedcc1),points=Array.from({length:21},(_,i)=>{const x=-50+5*i,u=x/10,y0=50+p.slope*u+p.curve*u**3/50,y=y0+(x>=0?p.jump:0),k=binomial(p.perBin,y/100,random);return {x,truth:y,k,y:100*k/p.perBin}});
+ const lhs=points.filter(q=>q.x<0),rhs=points.filter(q=>q.x>=0),naive=sum(rhs.map(q=>q.y))/rhs.length-sum(lhs.map(q=>q.y))/lhs.length;
+ const loc=rdFit(points,p.band,p.perBin);
+ return {...loc,points,naive,truth:p.jump,bias:loc.projection-p.jump,sensitivity:Array.from({length:9},(_,i)=>{let h=10+5*i;const q=rdFit(points,h,p.perBin);return [h,q.estimate,q.lo,q.hi,q.projection,q.se,q.nl,q.nr]})};
+}
+function multiplicity(p,seed=7123){
+ const a=p.alpha/100,k=p.k,cut=a/k,random=rng(seed^0xabcdee),ps=Array.from({length:k},(_,i)=>({id:i+1,p:random()}));
+ return {a,k,cut,unadj:1-(1-a)**k,bonf:1-(1-cut)**k,min:Math.min(...ps.map(r=>r.p)),n0:ps.filter(r=>r.p<a).length,n1:ps.filter(r=>r.p<cut).length,ps};
+}
+// Presentation layer and interaction.
+let lang='ru',active='trial',theme=false,preset='base',pScaleMode='zoom';
+let seeds={trial:7123,rdd:7123,multi:7123};
+const $=id=>document.getElementById(id),T=(ru,en)=>lang==='ru'?ru:en,C=k=>'var(--'+k+')';
+const E=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const F=(v,d=1)=>v===null||!Number.isFinite(v)?'—':new Intl.NumberFormat(lang==='ru'?'ru-RU':'en-US',{maximumFractionDigits:d}).format(Math.abs(v)<1e-10?0:v);
+const P=(v,d=1)=>v===null||!Number.isFinite(v)?'—':F(v,d)+'%',signed=(v,d=2)=>v===null||!Number.isFinite(v)?'—':(v>1e-10?'+':v< -1e-10?'−':'')+F(Math.abs(v),d),PP=(v,d=2)=>v===null||!Number.isFinite(v)?'—':(v>1e-10?'+':v< -1e-10?'−':'')+new Intl.NumberFormat(lang==='ru'?'ru-RU':'en-US',{minimumFractionDigits:d,maximumFractionDigits:d}).format(Math.abs(v)<1e-10?0:Math.abs(v))+' '+T('п.п.','pp');
+const ciText=(lo,hi)=>lo===null||hi===null?'—':signed(lo,2)+' … '+signed(hi,2)+' '+T('п.п.','pp');
+const pText=v=>v===null?'—':v<.0001?'< '+F(.0001,4):F(v,4);
+const nntText=m=>m.nnt===null?T('NNT / NNH: не определено','NNT / NNH: undefined'):(m.d>0?'NNTB: ':'NNTH: ')+F(m.nnt,0);
+const nntNote=m=>note(nntText(m)+'. '+T('NNTB (Number Needed to Treat for Benefit) / NNTH (Number Needed to Treat for Harm) — число назначений для одного дополнительного успешного или неуспешного исхода; округлено вверх. Это точечная оценка. ','NNTB (Number Needed to Treat for Benefit) / NNTH (Number Needed to Treat for Harm) — number of assignments for one additional successful or unsuccessful outcome; rounded up. This is a point estimate. ')+(m.lo<=0&&m.hi>=0?T('ДИ включает ноль: знак эффекта не установлен; интерпретировать NNT/NNH как установленную пользу или вред нельзя.','The CI includes zero: direction is uncertain; do not interpret NNT/NNH as established benefit or harm.') : T('Относится к выбранному исходу и сроку.','Applies to the specified outcome and time frame.')),m.lo<=0&&m.hi>=0?'warn':'');
+const pct=v=>v===null?'—':P(100*v),deltaColor=v=>v===null?'gold':v>1e-10?'teal':v< -1e-10?'red':'aqua';
+const S=(min,max,step,def,ru,en,color,unit='')=>({min,max,step,def,ru,en,color,unit});
+const rates=()=>({p0:S(5,95,1,60,'Без программы','Without programme','blue','%'),p1:S(5,95,1,70,'С программой','With programme','teal','%')});
+const SPEC={
+ trial:{n:S(12,5000,1,400,'На одну группу','Participants per arm','gold','n'),...rates()},
+ power:{enroll:S(20,5000,20,400,'Набор на одну группу','Enrolment per arm','teal','n'),...rates(),alpha:S(1,10,1,5,'Уровень значимости α','Significance level α','red','%'),target:S(70,95,5,80,'Целевая мощность','Target power','gold','%'),loss:S(0,40,5,10,'Плановые потери наблюдений','Planned loss to follow-up','aqua','%')},
+ cluster:{clinics:S(2,60,1,12,'Клиник на одну группу','Clinics per arm','teal','n'),m:S(10,300,10,100,'Пациентов в клинике','Patients per clinic','gold','n'),icc:S(0,20,.5,5,'Внутрикластерная корреляция','Intracluster correlation','red','%'),...rates()},
+ compliance:{compliers:S(0,100,1,60,'Следуют назначению','Compliers','teal','%'),always:S(0,100,1,50,'Всегда пользуются, среди остальных','Always-takers among others','gold','%'),rAlways:S(5,95,1,85,'Исход у всегда пользующихся','Success among always-takers','gold','%'),rNever:S(5,95,1,35,'Исход у никогда не пользующихся','Success among never-takers','red','%'),rC0:S(5,95,1,50,'Следующие назначению: без сервиса','Compliers: without service','blue','%'),rC1:S(5,95,1,70,'Следующие назначению: с сервисом','Compliers: with service','teal','%')},
+ rdd:{perBin:S(20,500,20,100,'Пациентов на значение балла','Patients per score value','blue','n'),slope:S(-4,4,.5,2,'Прежний наклон, п.п. / 10 баллов','Baseline slope, pp / 10 points','blue',''),curve:S(-5,5,.5,3,'Кубическая кривизна (γ)','Cubic curvature (γ)','aqua',''),jump:S(-15,15,1,10,'Истинный скачок у порога','True jump at the cutoff','teal','pp'),band:S(10,50,5,25,'Окно вокруг порога','Bandwidth around cutoff','gold','score')},
+ multi:{k:S(1,30,1,10,'Гипотез в одной семье','Hypotheses in one family','blue','n'),alpha:S(1,10,1,5,'Уровень значимости α','Significance level α','gold','%')},
+ mba:{delta:S(0,25,1,5,'Минимально значимый прирост','Minimum worthwhile increase','gold','pp')}
+};
+const defaults=()=>Object.fromEntries(Object.entries(SPEC).map(([g,sp])=>[g,Object.fromEntries(Object.entries(sp).map(([k,s])=>[k,s.def]))]));
+let state=defaults();
+function normalize(g,k,v){const s=SPEC[g][k];return Number.isFinite(v)?clamp(Math.round((v-s.min)/s.step)*s.step+s.min,s.min,s.max):s.def}
+const PRESETS={
+ base:{},
+ small:{trial:{n:60,p1:65},power:{enroll:100,p1:65,loss:20},cluster:{clinics:5,m:50,p1:65,icc:8},rdd:{perBin:40,jump:5}},
+ strong:{trial:{n:800,p1:80},power:{enroll:800,p1:80,loss:5},cluster:{clinics:25,m:80,p1:80,icc:2},compliance:{compliers:85},rdd:{jump:15,perBin:240}},
+ null:{trial:{p1:60},power:{p1:60},cluster:{p1:60},compliance:{compliers:0,rC1:50},rdd:{jump:0},multi:{k:30}},
+ barriers:{cluster:{clinics:8,m:200,icc:15},compliance:{compliers:15,always:50},rdd:{curve:5,band:50},multi:{k:20}}
+};
+const PRESET_LABELS=[['base','Базовый пилот','Baseline pilot'],['small','Малая выборка','Small sample'],['strong','Сильный эффект','Strong effect'],['null','Нулевой эффект','Null effects'],['barriers','Барьеры внедрения','Implementation barriers'],['custom','Пользовательские параметры','Custom parameters']];
+const tabs=[
+ ['trial','Рандомизация · RCT','Randomization · RCT','teal','<path d="M3 5h18M7 5v5l5 4v7M17 5v5l-5 4"/><circle cx="7" cy="4" r="2"/><circle cx="17" cy="4" r="2"/>','RCT (Randomized Controlled Trial) — рандомизированное контролируемое исследование. Оценка эффекта назначения при случайном распределении. ITT (Intention-to-Treat) — анализ по исходному назначению; RR (Risk Ratio) — отношение долей исхода.','RCT (Randomized Controlled Trial) estimates the assignment effect using independent randomization. ITT (Intention-to-Treat) — analysis by original assignment; RR (Risk Ratio) — ratio of outcome probabilities.'],
+ ['power','Размер выборки · мощность','Sample size · power','gold','<path d="M3 20h18M3 20V4M5 17c8-1 7-10 16-12"/><path d="M3 8h18" stroke-dasharray="3 4"/>','До запуска: достаточен ли набор, чтобы обнаружить заранее заданный эффект? α — уровень значимости; 1 − β — статистическая мощность (вероятность обнаружить заданный истинный эффект).','Before rollout: is enrolment adequate to detect a prespecified effect? α — significance level; 1 − β — statistical power (probability of detecting the prespecified true effect).'],
+ ['cluster','Кластерный эксперимент','Cluster randomized trial','aqua','<rect x="2" y="3" width="9" height="18" rx="2"/><rect x="13" y="3" width="9" height="18" rx="2"/><path d="M5 7h3m8 0h3M5 11h3m8 0h3M5 15h3m8 0h3"/>','Почему 1 200 пациентов в нескольких клиниках — не всегда 1 200 независимых наблюдений. ICC (Intracluster Correlation Coefficient) — коэффициент внутрикластерной корреляции; DE (Design Effect) — дизайн-эффект.','Why 1,200 patients in a few clinics are not necessarily 1,200 independent observations. ICC (Intracluster Correlation Coefficient) measures within-cluster correlation; DE (Design Effect) describes the change in variance due to design.'],
+ ['compliance','Назначение и участие · IV','Assignment & uptake · IV','blue','<circle cx="5" cy="12" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="19" cy="19" r="3"/><path d="M8 11l8-5m-8 7l8 5"/>','IV (Instrumental Variables) — метод инструментальных переменных. Здесь случайное назначение служит инструментом для оценки эффекта участия при выполнении необходимых допущений.','IV (Instrumental Variables) — a method using randomized assignment as an instrument to estimate the effect of participation under the required assumptions.'],
+ ['rdd','Порог доступа · RDD','Eligibility cutoff · RDD','red','<path d="M3 20h18M3 20V3M5 17l6-5m2-4l7-5M12 3v17" stroke-dasharray="0"/>','RDD (Regression Discontinuity Design) — дизайн регрессионного разрыва: локальная оценка причинного эффекта около порога доступности услуги. OLS (Ordinary Least Squares) — метод наименьших квадратов; SE (Standard Error) — стандартная ошибка.','RDD (Regression Discontinuity Design) estimates a local causal effect around the eligibility cutoff. OLS (Ordinary Least Squares) — regression fitting method; SE (Standard Error) — standard error.'],
+ ['multi','Множественные проверки','Multiple testing','gold','<path d="M4 20V5m5 15V9m5 11V3m5 17V12M2 8h20" stroke-dasharray="0"/>','FWER (Family-Wise Error Rate) — вероятность хотя бы одного ложноположительного вывода в семье гипотез. Что произойдёт, если выбирать лучший результат из множества показателей?','FWER (Family-Wise Error Rate) — probability of at least one false positive in a family of hypotheses. What happens if we select the best result among many indicators?'],
+ ['mba','Практикум MBA · решение','MBA lab · decision','green','<path d="M5 3h14v18H5zM8 8h8m-8 4h8m-8 4h4"/>','От экспериментального результата к обоснованному решению руководителя.','From experimental evidence to a justified management decision.']
+];
+const modelFns={trial:p=>trial(p,seeds.trial),power:design,cluster,compliance,rdd:p=>rdd(p,seeds.rdd),multi:p=>multiplicity(p,seeds.multi)};
+function detectPreset(){for(const [key,patch] of Object.entries(PRESETS)){let d=defaults();for(const [g,p] of Object.entries(patch))Object.assign(d[g],p);if(JSON.stringify(state)===JSON.stringify(d))return key}return 'custom'}
+function setPreset(v){if(v==='custom')return;state=defaults();for(const [k,p] of Object.entries(PRESETS[v]||{}))Object.assign(state[k],p);seeds={trial:7123,rdd:7123,multi:7123};preset=detectPreset();buildControls();render();$('preset').value=preset;status(T('Сценарий применён ко всем моделям; данные условные.','Scenario applied to all models; data are synthetic.'))}
+const note=(s,type='')=>`<div class="note ${type}">${E(s)}</div>`,formula=s=>`<div class="formula">${E(s)}</div>`;
+const panel=(h,body,desc='')=>`<article class="panel"><h3>${E(h)}</h3>${desc?'<p>'+E(desc)+'</p>':''}${body}</article>`;
+const table=(head,rows)=>`<div class="table-wrap"><table><thead><tr>${head.map(s=>'<th>'+E(s)+'</th>').join('')}</tr></thead><tbody>${rows.map(r=>'<tr>'+r.map(s=>'<td>'+E(s)+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`;
+const legends=items=>'<div class="legend">'+items.map(([s,c])=>`<span><i style="--lc:${C(c)}"></i>${E(s)}</span>`).join('')+'</div>';
+function kpis(items){$('kpis').innerHTML=items.map(([label,value,c,detail=''])=>`<div class="kpi" style="--kc:${C(c)}"><small>${E(label)}</small><b>${E(value)}</b><span class="detail">${E(detail)}</span></div>`).join('')}
+const text=(x,y,s,cl='tick',align='middle',color='')=>`<text x="${x}" y="${y}" class="${cl}" text-anchor="${align}"${color?' style="fill:'+C(color)+'"':''}>${E(s)}</text>`;
+const line=(x1,y1,x2,y2,attrs='class="axis"')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${attrs}/>`;
+const stroke=(c,w=2,dash='')=>`stroke="${C(c)}" stroke-width="${w}"${dash?' stroke-dasharray="'+dash+'"':''}`;
+const svg=(body,h=306,aria='')=>`<div class="chart-wrap"><svg class="chart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 ${h}" role="img" aria-label="${E(aria)}">${body}</svg></div>`;
+const rect=(x,y,w,h,c,title='',op=1)=>w>0&&h>0?`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${C(c)}" opacity="${op}"><title>${E(title)}</title></rect>`:'';
+const dot=(a,x,y,c,title='',r=5,open=false)=>`<circle cx="${a.X(x)}" cy="${a.Y(y)}" r="${r}" fill="${open?C('panel'):C(c)}" stroke="${open?C(c):C('panel')}" stroke-width="${open?2.5:1.4}"><title>${E(title)}</title></circle>`;
+function axes({xmin=0,xmax=100,ymin=0,ymax=100,xt=[],yt=[],xf=v=>F(v,0),yf=v=>P(v,0),xlabel='',ylabel='',l=82,r=713,t=36,b=247}){
+ const X=v=>l+(r-l)*(v-xmin)/(xmax-xmin),Y=v=>b-(b-t)*(v-ymin)/(ymax-ymin);
+ let out=text(l,17,ylabel,'axis-title','start');
+ for(const v of yt)out+=line(l,Y(v),r,Y(v),Math.abs(v)<1e-9?'class="zero"':'class="axis"')+text(l-17,Y(v)+4,yf(v),'tick','end');
+ for(const v of xt)out+=line(X(v),t,X(v),b)+text(X(v),b+25,xf(v));
+ if(xlabel)out+=text((l+r)/2,b+45,xlabel,'axis-title');
+ return {X,Y,l,r,t,b,out};
+}
+const path=(a,pts,c,w=3,dash='')=>pts.length?`<path d="${pts.map(([x,y],i)=>(i?'L':'M')+a.X(x)+' '+a.Y(y)).join(' ')}" fill="none" ${stroke(c,w,dash)} stroke-linejoin="round" stroke-linecap="round"/>`:'';
+const nice=v=>{if(!(v>0))return 1;let z=10**Math.floor(Math.log10(v));return [1,2,2.5,3,4,5,6,8,10].map(q=>q*z).find(x=>x>=v-1e-9)||10*z};
+const ticks=(a,b,n=5)=>Array.from({length:n+1},(_,i)=>a+(b-a)*i/n);
+function spearGauge({ value, min = 0, max = 100, target = null, refValue = null, refColor = 'blue', color = 'teal', label = '', valueText = '', subText = '' }) {
+  const cx = 140, cy = 132, rad = 92;
+  const ang = v => Math.PI * (1 - clamp((v - min) / (max - min), 0, 1));
+  const pt = (v, r = rad) => [cx + r * Math.cos(ang(v)), cy - r * Math.sin(ang(v))];
+  const arc = (v1, v2, r = rad) => {
+    const [x1, y1] = pt(v1, r), [x2, y2] = pt(v2, r);
+    return `M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 0 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`;
+  };
+  let body = `<path d="${arc(min, max)}" fill="none" stroke="${C('grid')}" stroke-width="14" stroke-linecap="butt"/>`;
+  if (target !== null && target > min && target < max) {
+    body += `<path d="${arc(min, target)}" fill="none" stroke="${C('red')}" stroke-width="14" opacity=".22"/>`;
+    body += `<path d="${arc(target, max)}" fill="none" stroke="${C('teal')}" stroke-width="14" opacity=".22"/>`;
+  }
+  if (value !== null && Number.isFinite(value)) {
+    const vc = clamp(value, min, max);
+    if (vc > min) body += `<path d="${arc(min, vc)}" fill="none" stroke="${C(color)}" stroke-width="10" stroke-linecap="butt" opacity=".92"/>`;
+  }
+  // Tick marks every 20%
+  for (let i = 0; i <= 5; i++) {
+    const v = min + (max - min) * i / 5;
+    const [x1, y1] = pt(v, rad - 12), [x2, y2] = pt(v, rad + 11);
+    body += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${C('dim')}" stroke-width="1.3"/>`;
+    const [lx, ly] = pt(v, rad + 23);
+    body += `<text x="${lx.toFixed(1)}" y="${(ly + 3).toFixed(1)}" fill="${C('dim')}" font-size="10" text-anchor="middle">${E(F(v, 0))}</text>`;
+  }
+  if (target !== null && Number.isFinite(target)) {
+    const [x1, y1] = pt(target, rad - 15), [x2, y2] = pt(target, rad + 14);
+    body += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${C('gold')}" stroke-width="3" stroke-linecap="round"><title>${E(T('Цель: ', 'Target: ') + F(target, 0) + '%')}</title></line>`;
+  }
+  if (refValue !== null && Number.isFinite(refValue)) {
+    const [x1, y1] = pt(refValue, rad - 16), [x2, y2] = pt(refValue, rad + 12);
+    body += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${C(refColor)}" stroke-width="2.6" stroke-dasharray="3 2"><title>${E(T('Наивно: ', 'Naive: ') + P(refValue))}</title></line>`;
+  }
+  // Spear-shaped clock hand
+  if (value !== null && Number.isFinite(value)) {
+    // Built pointing left (angle 180°), rotated clockwise by 180*frac
+    const rot = 180 * clamp((value - min) / (max - min), 0, 1);
+    body += `<g transform="translate(${cx},${cy}) rotate(${rot.toFixed(2)})">
+      <polygon points="18,0 2,-5 -58,-2 -76,0 -58,2 2,5" fill="${C(color)}" stroke="${C('panel')}" stroke-width="1.2"/>
+      <circle cx="0" cy="0" r="8" fill="${C('panel')}" stroke="${C(color)}" stroke-width="2.5"/>
+      <circle cx="0" cy="0" r="2.6" fill="${C(color)}"/>
+    </g>`;
+  }
+  return `<div class="gauge-box">
+    <svg class="gauge-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 169" role="img" aria-label="${E(label + ': ' + valueText)}">${body}
+      <text x="${cx}" y="161" fill="${C(color)}" font-size="18" font-weight="800" text-anchor="middle">${E(valueText)}</text>
+    </svg>
+    <div class="gauge-label">${E(label)}</div>
+    ${subText ? `<div class="gauge-sub">${E(subText)}</div>` : ''}
+  </div>`;
+}
+
+function gaugeSplit(gauge,body){return '<div class="gauge-split">'+gauge+'<div class="gauge-data">'+body+'</div></div>'}
+function effectBars(rows,aria){
+ const vals=rows.map(r=>r[1]).filter(Number.isFinite),low=Math.min(0,...vals),high=Math.max(0,...vals);
+ const bound=Math.max(10,4*nice(Math.max(1,Math.abs(low),high)*1.16/4)),lo=low<0?-bound:0,hi=high>0||low===0?bound:0,X=v=>180+530*(v-lo)/(hi-lo),x0=X(0),h=65+rows.length*59;
+ let out=text(180,17,T('Разница исходов, п.п.','Outcome difference, pp'),'axis-title','start');
+ for(const v of ticks(lo,hi,4))out+=line(X(v),30,X(v),h-30,v===0?'class="zero"':'class="axis"')+text(X(v),h-10,F(v,1));
+ rows.forEach(([label,v,c],i)=>{let y=49+i*59;
+ out+=text(165,y+16,label,'tick','end');
+ if(v===null)out+=text(clamp(x0,205,685),y+16,'—','value');else{const xx=X(v);out+=rect(Math.min(xx,x0),y,Math.abs(xx-x0),26,c,PP(v),.87);if(Math.abs(v)<1e-9)out+=line(x0,y,x0,y+26,stroke(c,3));out+=text(clamp(xx,219,671),y-7,PP(v),'value','middle',c)}
+ });return svg(out,h,aria);
+}
+function stackedRows(rows,n,aria){
+ let out='',x=156,w=550;
+ rows.forEach(([name,k,c],i)=>{const y=35+92*i,frac=k/n;
+ out+=text(x-13,y+23,name,'axis-title','end')+rect(x,y,w*frac,42,c,F(k,0),.9)+rect(x+w*frac,y,w*(1-frac),42,'dim',F(n-k,0),.28);
+ out+=text(x,y+59,T('Успех: ','Success: ')+F(k,0)+' / '+F(n,0)+' · '+P(100*frac),'caption','start',c)+text(x+w,y+59,T('Неуспех: ','Non-success: ')+F(n-k,0),'caption','end');
+ });
+ return svg(out,rows.length*92+22,aria);
+}
+function intervalPlot(m,delta=null){
+ const bound=Math.min(100,Math.max(10,5*nice(Math.max(Math.abs(m.lo),Math.abs(m.hi),Math.abs(m.truth),delta===null?0:Math.abs(delta))*1.12/5))),l=90,r=712,X=v=>l+(r-l)*(v+bound)/(2*bound),y=90;
+ let out=text(l,17,T('Разница долей (п.п.)','Risk difference (pp)'),'axis-title','start');
+ if(delta!==null)out+=rect(X(delta),40,r-X(delta),104,'teal',T('Зона минимально полезного эффекта','Minimum worthwhile effect zone'),.09);
+ for(const v of ticks(-bound,bound,4))out+=line(X(v),40,X(v),144,v===0?'class="zero"':'class="axis"')+text(X(v),164,F(v,1));
+ if(delta!==null)out+=line(X(delta),34,X(delta),144,stroke('gold',1.5,'5 5')+' opacity=".75"')+text(clamp(X(delta),l+46,r-46),29,T('Порог ','Threshold ')+PP(delta,0),'caption','middle','gold');
+ out+=line(X(m.lo),y,X(m.hi),y,stroke('panel',8))+line(X(m.lo),y,X(m.hi),y,stroke('teal',4))+line(X(m.lo),y-9,X(m.lo),y+9,stroke('teal',2))+line(X(m.hi),y-9,X(m.hi),y+9,stroke('teal',2));
+ out+=`<circle cx="${X(m.d)}" cy="${y}" r="7" fill="${C('teal')}" stroke="${C('panel')}" stroke-width="2"><title>${E(PP(m.d))}</title></circle>`;
+ out+=text(clamp(X(m.d),l+48,r-48),y-18,PP(m.d),'value','middle','teal')+text(clamp((X(m.lo)+X(m.hi))/2,l+110,r-110),y+26,ciText(m.lo,m.hi),'caption halo');
+ out+=line(X(m.truth),127,X(m.truth),144,stroke('blue',2,'4 3'))+text(clamp(X(m.truth),l+55,r-55),188,T('Модель: ','Model: ')+PP(m.truth),'caption','middle','blue');
+ return svg(out,206,T('Интервал оценки эффекта','Effect estimate interval'));
+}
+function renderTrial(p,m){
+ const weak=Math.min((m.k0+m.k1)/2,p.n-(m.k0+m.k1)/2)<5;
+ kpis([[T('Результат без программы','Control outcome'),P(m.r0),'blue',F(m.k0,0)+' / '+F(m.n,0)],[T('Результат с программой','Treatment outcome'),P(m.r1),'teal',F(m.k1,0)+' / '+F(m.n,0)],[T('ITT · разница долей','ITT · risk difference'),PP(m.d),deltaColor(m.d),T('Истинный эффект модели: ','True model effect: ')+PP(m.truth)],[T('Доп. успешных на 1 000','Additional successes per 1,000'),signed(m.extra,0),deltaColor(m.extra),nntText(m)]]);
+ return panel(T('Исходы случайного распределения','Randomized assignment outcomes'),stackedRows([[T('Контроль','Control'),m.k0,'blue'],[T('Программа','Programme'),m.k1,'teal']],p.n,T('Успешные и неуспешные исходы','Successful and unsuccessful outcomes'))+legends([[T('Успех в контроле','Control success'),'blue'],[T('Успех в программе','Programme success'),'teal'],[T('Неуспех','Non-success'),'dim']])+note(T('Две равные группы с независимыми бинарными исходами. Ползунки задают истинные вероятности в учебной модели; число успехов генерируется случайно. Повтор эксперимента сохраняет параметры, но меняет реализации.','Two equal arms with independent binary outcomes. Sliders define true probabilities; counts are simulated. Repeat trial changes realization, not parameters.')),T('Условный пилот: подтверждённая запись к специалисту в течение 14 дней.','Hypothetical pilot: confirmed specialist appointment within 14 days.'))+
+ panel(T('Эффект назначения и неопределённость','Assignment effect and uncertainty'),intervalPlot(m)+nntNote(m)+legends([[T('Оценка и 95% ДИ разницы (Newcombe)','Estimate and 95% CI of difference (Newcombe)'),'teal'],[T('Истинный эффект · только симуляция','True effect · simulation only'),'blue']])+formula(T('ITT = доля в назначенной программе − доля в контроле = ','ITT = assigned programme rate − control rate = ')+PP(m.d))+table([T('Показатель','Measure'),T('Значение','Value')],[[T('Разница долей (95% ДИ)','Risk difference (95% CI)'),ciText(m.lo,m.hi)],['RR',F(m.rr,3)],[T('p-value, двусторонний z-тест (прибл.)','Two-sided z-test p-value (approx.)'),pText(m.pv)],[T('Нулевая разница в ДИ?','Zero difference in interval?'),m.lo<=0&&m.hi>=0?T('Да','Yes'):T('Нет','No')]])+(weak?note(T('Малые ожидаемые частоты: нормальная аппроксимация p-value ненадёжна. Не используйте её отдельно для решения.','Small expected cell counts: the normal p-value approximation is unreliable. Do not use it alone.'),'warn'):'')+note(T('ДИ разницы строится методом Newcombe на основе score-интервалов. Незначимость не означает отсутствие эффекта; эффект назначения применим при корректной рандомизации, отсутствии систематических потерь и перетоков.','The difference CI uses Newcombe score intervals. Non-significance is not proof of no effect. Assignment effects require valid randomization and no systematic loss or interference.'),'warn'));
+}
+function powerPlot(p,m){
+ const req=m.enrollReq,largest=Math.max(p.enroll,req??0),smallest=Math.min(p.enroll,req??p.enroll),log=largest>8000||largest/smallest>=8;
+ const xmax=log?Math.max(100,10**Math.ceil(Math.log10(largest*1.15))):5*nice(Math.max(200,largest*1.13)/5);
+ const xmin=log?Math.max(1,10**Math.floor(Math.log10(smallest/1.5))):0,tx=x=>log?Math.log10(x):x;
+ let xs=log?Array.from({length:Math.round(Math.log10(xmax)-Math.log10(xmin))+1},(_,i)=>xmin*10**i):ticks(0,xmax);
+ const a=axes({xmin:tx(xmin),xmax:tx(xmax),xt:xs.map(tx),xf:v=>F(log?10**v:v,0),yt:[0,20,40,60,80,100],ylabel:T('Вероятность обнаружения эффекта, %','Probability of detecting effect, %'),xlabel:T('Набрано на группу, до потерь','Enrolled per arm, before losses')+(log?T(' · лог. шкала',' · log scale'):''),t:66,b:260});
+ const first=Math.max(xmin,Math.ceil(1/(1-p.loss/100))),points=Array.from({length:161},(_,i)=>{const v=tx(first)+(tx(xmax)-tx(first))*i/160,x=log?10**v:v,n=Math.max(1,Math.floor(x*(100-p.loss)/100));return [v,100*powerAt(n,p.p0,p.p1,m.alpha,m.z)]});
+ let out=a.out+text(a.l,34,T('Набор: ','Enrolment: ')+F(p.enroll,0)+' · '+pct(m.power),'value','start','blue')+text(a.r,52,T('Требуется: ','Required: ')+F(req,0),'value','end','gold')+line(a.l,a.Y(p.target),a.r,a.Y(p.target),stroke('gold',2,'6 4'))+path(a,points,'teal',3);
+ out+=line(a.X(tx(p.enroll)),a.t,a.X(tx(p.enroll)),a.b,stroke('blue',1.5,'4 4'))+dot(a,tx(p.enroll),100*m.power,'teal',P(100*m.power),7);
+ if(req!==null){out+=line(a.X(tx(req)),a.Y(p.target),a.X(tx(req)),a.b,stroke('gold',2,'4 3'))+dot(a,tx(req),100*powerAt(Math.floor(req*(100-p.loss)/100),p.p0,p.p1,m.alpha,m.z),'gold',T('Требуется: ','Required: ')+F(req,0),6,true)}
+ return svg(out,320,T('Мощность и объём набора','Power and enrolment'));
+}
+function renderPower(p,m){
+ kpis([[T('Анализируемых на группу','Analyzable per arm'),F(m.n,0),'blue',T('После ожидаемых потерь','After expected loss')],[T('Мощность при текущем наборе','Power at current enrolment'),pct(m.power),m.power>=m.target?'teal':'red',T('Цель: ','Target: ')+P(p.target,0)],[T('Требуется анализируемых','Required analyzable'),F(m.req,0),'gold',T('На одну группу','Per arm')],[T('Набрать с учётом потерь','Recruit with planned loss'),F(m.enrollReq,0),'teal',T('Всего: ','Total: ')+F(m.enrollReq===null?null:2*m.enrollReq,0)]]);
+ const few=m.req!==null&&m.req*Math.min(p.p0/100,p.p1/100,1-p.p0/100,1-p.p1/100)<5;
+ return panel(T('Кривая мощности и необходимый размер выборки','Power curve and required sample size'),powerPlot(p,m)+note(T('Набор до потерь задаётся отдельно от RCT: во вкладке 1 указано число наблюдаемых пациентов, здесь — планируемое число до выбытия. При желании перенесите текущий план в RCT кнопкой ниже. При сильном расхождении масштаб X становится логарифмическим.','Enrolment before loss is specified separately from RCT: tab 1 uses observed participants, whereas this tab plans recruitment before attrition. Transfer the current plan using the button below if desired. Large differences switch X to a logarithmic scale.'))+legends([[T('Мощность','Power'),'teal'],[T('Целевой порог / необходимый набор','Target / required enrolment'),'gold'],[T('Текущий набор','Current enrolment'),'blue']])+note(m.req===null?T('При одинаковых истинных долях эффект равен нулю: нельзя достичь заданной мощности обнаружения ненулевого эффекта увеличением N. Вероятность отклонения H₀ близка α.','With equal true rates the effect is zero: increasing N cannot deliver target power for a non-zero effect. Rejection probability is approximately α.') : T('Мощность — вероятность обнаружить заранее заданную истинную разницу в повторных исследованиях, а не вероятность, что программа работает. Необходимый N вычислен численно для двусторонней нормальной аппроксимации.','Power is the probability of detecting a prespecified true difference over repeated studies, not the probability that a programme works. Required N uses a numerical two-sided normal approximation.'),m.req===null?'warn':'')+(few?note(T('Расчётный минимум даёт малые ожидаемые частоты: для реального исследования нужен точный или имитационный расчёт размера выборки.','The calculated minimum yields small expected counts: use exact or simulation-based sample size planning for a real study.'),'warn'):''))+
+ panel(T('Спецификация исследования','Study specification'),gaugeSplit(spearGauge({value:100*m.power,target:100*m.target,color:m.power>=m.target?'teal':'red',label:T('Расчётная мощность','Calculated power'),valueText:pct(m.power),subText:T('Цель: ','Target: ')+P(p.target,0)}),table([T('Параметр','Parameter'),T('Значение','Value')],[[T('Эффект, заложенный в дизайн','Design effect size'),PP(p.p1-p.p0)],[T('Сравнение','Comparison'),P(p.p0)+' → '+P(p.p1)],['α',P(p.alpha)],['1 − β',P(p.target)],[T('Минимум для анализа, всего','Minimum analyzable, total'),F(m.req===null?null:2*m.req,0)],[T('Набор с потерями, всего','Enrolment including loss, total'),F(m.enrollReq===null?null:2*m.enrollReq,0)]]))+ '<div class="inline-action"><button type="button" class="btn primary" data-action="syncPowerToTrial">'+E(T('Перенести в RCT: ','Transfer to RCT: ')+F(m.n,0)+T(' чел. на группу',' per arm'))+'</button></div>'+note(T('Переносятся текущие вероятности и планируемое число анализируемых пациентов после потерь (не расчётный минимум). Это создаёт синтетическую выборку RCT с заданными параметрами, а не реальные данные.','Transfers current probabilities and planned analyzable participants after losses (not the required minimum). This creates a synthetic RCT sample with those parameters, not real data.'))+formula(T('N набора на группу = округление вверх [N анализа / (1 − доля потерь)]','Enrolment per arm = ceiling [analyzable N / (1 − loss fraction)]'))+note(T('Рассматривается равное распределение, независимые бинарные исходы, один заранее заданный тест и одинаковая доля потерь. Это расчёт для планирования, а не замена статистического протокола. Набор большего числа людей не устраняет систематическое выбытие.','Assumes equal allocation, independent binary outcomes, one prespecified test and equal loss. Planning approximation, not a replacement for a statistical protocol. More recruitment does not remove systematic attrition.'),'warn'));
+}
+function clusterPlot(p,m){
+ const a=axes({xmin:10,xmax:300,xt:[10,50,100,150,200,250,300],yt:[0,20,40,60,80,100],ylabel:T('Приблизительная мощность, %','Approximate power, %'),xlabel:T('Пациентов на клинику','Patients per clinic'),t:42,b:249});
+ let out=a.out+line(a.l,a.Y(80),a.r,a.Y(80),stroke('gold',1.8,'5 4'));
+ let points=[],naive=[];const z=zQuantile(.975);
+ for(let n=10;n<=300;n+=5){const total=p.clinics*n,de=1+(n-1)*m.rho;points.push([n,100*powerAt(total/de,p.p0,p.p1,.05,z)]);naive.push([n,100*powerAt(total,p.p0,p.p1,.05,z)])}
+ out+=path(a,naive,'blue',2.5,'6 4')+path(a,points,'teal',3)+line(a.X(p.m),a.t,a.X(p.m),a.b,stroke('dim',1.4,'4 4'))+dot(a,p.m,100*m.naive,'blue',pct(m.naive),6,true)+dot(a,p.m,100*m.adj,'teal',pct(m.adj),6);
+ out+=text(a.l,31,T('Без ICC: ','Ignoring ICC: ')+pct(m.naive),'value','start','blue')+text(a.r,31,T('С ICC: ','With ICC: ')+pct(m.adj),'value','end','teal');
+ return svg(out,308,T('Кластерный дизайн и мощность','Cluster design and power'))+legends([[T('Без учёта ICC (наивно)','Ignoring ICC (naive)'),'blue'],[T('Поправка на ICC','Adjusted for ICC'),'teal'],[T('Цель 80%','80% target'),'gold']]);
+}
+function clusterCeiling(p,m){return m.rho>0?p.clinics/m.rho:null}
+function renderCluster(p,m){
+ const alt={...p,clinics:p.clinics*2,m:p.m/2},x=cluster(alt);
+ kpis([[T('Пациентов на группу','Patients per arm'),F(m.n,0),'blue',F(p.clinics,0)+' × '+F(p.m,0)],[T('Design effect','Design effect'),F(m.de,2),'gold','1 + (m − 1)ρ'],[T('Эквивалент независимых','Independent-equivalent N'),F(m.eff,1),'teal',T('Предел при росте m: ','Limit as m increases: ')+(m.rho>0?F(clusterCeiling(p,m),1):'∞')],[T('Мощность с ICC','Power with ICC'),pct(m.adj),m.adj>=.8?'green':'red',T('Наивно: ','Naive: ')+pct(m.naive)]]);
+ return panel(T('Почему увеличение размера клиники даёт убывающую отдачу','Why larger clusters yield diminishing returns'),clusterPlot(p,m)+(p.clinics<=4?note(T('Только '+p.clinics+' клиники на группу: нормальная аппроксимация может существенно завышать мощность. Не делайте вывод о достаточности дизайна без расчёта с поправкой на малое число кластеров.','Only '+p.clinics+' clinics per arm: normal approximation may materially overstate power. Use small-cluster methods before concluding the design is adequate.'),'danger'):p.clinics<=8?note(T('Клиник на группу мало: '+p.clinics+'. Оценка мощности может быть оптимистичной; требуется дизайн с поправкой на число кластеров.','Few clinics per arm: '+p.clinics+'. Power may be optimistic; use a design accounting for the number of clusters.'),'warn'):'')+note(T('При фиксированном числе клиник дополнительные пациенты в тех же клиниках всё менее информативны, если ICC > 0. Пунктирная линия ошибочно считает всех наблюдаемых людей независимыми.','With a fixed number of clinics, extra patients within the same clinics add diminishing independent information when ICC > 0. The dashed curve incorrectly treats all individuals as independent.')))+
+ panel(T('Сценарий: одинаковое число пациентов, разное число клиник','Scenario: same patient count, different number of clinics'),gaugeSplit(spearGauge({value:100*m.adj,target:80,refValue:100*m.naive,color:m.adj>=.8?'green':'red',label:T('Мощность с ICC','Power with ICC'),valueText:pct(m.adj),subText:T('Цель: 80% · без ICC: ','Target: 80% · ignoring ICC: ')+pct(m.naive)}),table([T('Параметр / на группу','Measure / per arm'),T('Текущий дизайн','Current design'),T('Вдвое больше клиник','Twice as many clinics')],[[T('Клиник','Clinics'),F(p.clinics,0),F(alt.clinics,0)],[T('Людей на клинику','Patients per clinic'),F(p.m,0),F(alt.m,0)],[T('Всего людей','Total people'),F(m.n,0),F(x.n,0)],['DE',F(m.de,2),F(x.de,2)],[T('Эквивалент N','Effective N'),F(m.eff,1),F(x.eff,1)],[T('Мощность (прибл.)','Approx. power'),pct(m.adj),pct(x.adj)],[T('Предельный эффективный N','Limiting effective N'),m.rho>0?F(clusterCeiling(p,m),1):'∞',m.rho>0?F(clusterCeiling(alt,x),1):'∞']]))+note(m.rho>0?T('При фиксированном числе клиник предел эффективного N при росте числа пациентов в каждой клинике равен числу клиник / ICC (в долях). Здесь: ','With a fixed clinic count, as patients per clinic increase, effective N approaches clinic count / ICC (as a fraction). Here: ')+F(clusterCeiling(p,m),1)+'.':T('При ICC = 0 конечного предела эффективного N в этой модели нет: дизайн-эффект равен 1. Это допущение модели, а не доказательство независимости реальных пациентов.','At ICC = 0 there is no finite effective-N ceiling in this model: design effect is 1. This is a model assumption, not proof that actual patients are independent.'))+formula('DE = 1 + (m − 1) × ρ = '+F(m.de,2)+'; '+T('эффективный N','effective N')+' = '+F(m.n,0)+' / '+F(m.de,2)+' = '+F(m.eff,1))+note(T('Оценка необходимого числа клиник на группу (цель 80%, α=5%): ','Approximate clinics required per arm (80% power, α=5%): ')+F(m.clustersReq,0)+'. '+T('При нулевом эффекте требование не определено.','With no effect the requirement is undefined.'))+note(T('Учебная аппроксимация для равных размеров кластеров: анализ мощности через эквивалент N. При малом числе клиник она может быть оптимистичной; реальный дизайн требует кластерной модели, проверки степеней свободы, баланса и анализа на соответствующем уровне.','Teaching approximation for equal cluster sizes using effective N. With few clinics it may be optimistic; actual design requires a cluster-specific model, degrees-of-freedom correction, balance and appropriate analysis.'),'warn'));
+}
+function uptakePlot(m){
+ const x=178,w=526;
+ let out=text(x,17,T('Скрытые группы потенциального участия, %','Latent principal strata, %'),'axis-title','start');
+ const groups=[[m.a,'gold',T('Всегда','Always')],[m.c,'teal',T('По назначению','Compliers')],[m.n,'red',T('Никогда','Never')]];
+ [[T('Не предложено','No offer'),m.uptake0,m.y0,45,false],[T('Предложено','Offer'),m.uptake1,m.y1,142,true]].forEach(([name,up,y,yy,offered])=>{
+ out+=text(x-12,yy+20,name,'tick','end');let px=x;
+ groups.forEach(([frac,c,label],i)=>{const used=i===0||(offered&&i===1),ww=w*frac;if(ww>0){out+=rect(px,yy,ww,36,c,label+' · '+P(100*frac)+' · '+(used?T('Участвуют','Participate'):T('Не участвуют','Do not participate')),used?.95:.20);
+ if(!used)out+=line(px+1,yy+35,px+ww-1,yy+35,stroke(c,2,'3 3'));
+ if(ww>=66)out+=text(px+ww/2,yy+23,P(frac*100,0),'value halo','middle',used?'text':c);px+=ww}});
+ out+=text(x,yy+55,T('Участие: ','Uptake: ')+P(up),'caption','start','gold')+text(x+w,yy+55,T('Успех: ','Success: ')+P(y),'caption','end','teal');
+ });
+ return svg(out,225,T('Участие по назначению и скрытому типу','Uptake by assignment and latent type'));
+}
+function renderCompliance(p,m){
+ kpis([[T('Разница участия','First stage'),PP(m.first),'gold',P(m.uptake0)+' → '+P(m.uptake1)],[T('ITT · эффект предложения','ITT · offer effect'),PP(m.itt),deltaColor(m.itt),T('Сохраняет исходное назначение','By original assignment')],[T('As-treated · по участию','As-treated comparison'),PP(m.asT),'red',T('Не причинная оценка без условий','Not causal without assumptions')],[T('CACE / LATE','CACE / LATE'),PP(m.cace),deltaColor(m.cace),T('Для следующих назначению','Among compliers')]]);
+ return panel(T('Предложение программы ≠ фактическое участие','Programme offer ≠ actual participation'),uptakePlot(m)+legends([[T('Всегда пользуются','Always-takers'),'gold'],[T('Следуют назначению','Compliers'),'teal'],[T('Никогда не пользуются','Never-takers'),'red']])+note(T('Насыщенный цвет — участвуют; бледный сегмент с пунктирной нижней границей — не участвуют. Доли скрытых групп одинаковы при случайном назначении.','Saturated color means participating; faded segment with dashed lower edge means not participating. Random assignment preserves the expected stratum shares.'))+table([T('Тип по потенциальному участию','Principal stratum'),T('Доля','Share'),T('Если не предложено','If not offered'),T('Если предложено','If offered')],[[T('Всегда пользуются','Always-takers'),P(100*m.a),T('Да','Yes'),T('Да','Yes')],[T('Следуют назначению','Compliers'),P(100*m.c),T('Нет','No'),T('Да','Yes')],[T('Никогда не пользуются','Never-takers'),P(100*m.n),T('Нет','No'),T('Нет','No')]])+note(T('Условная модель ожидаемых долей, без шума выборки; группы назначаются в соотношении 50/50. Тип пациента в реальности не наблюдается полностью.','Synthetic expected rates, without sampling noise; equal assignment probabilities. Principal stratum is not fully observed in reality.')))+
+ panel(T('Три разные оценки','Three different estimands'),effectBars([['ITT',m.itt,'teal'],['As-treated',m.asT,'red'],['CACE / LATE',m.cace,'gold']],T('Оценки ITT, as-treated и CACE','ITT, as-treated and CACE'))+note(T('ITT (Intention-to-Treat) — анализ по назначению; As-treated — сравнение по фактическому участию; CACE (Complier Average Causal Effect) / LATE (Local Average Treatment Effect) — причинный эффект среди тех, чьё участие меняется из-за назначения, при выполнении допущений IV.','ITT (Intention-to-Treat) — analysis by assignment; As-treated — comparison by actual participation; CACE (Complier Average Causal Effect) / LATE (Local Average Treatment Effect) — causal effect among those whose participation changes with assignment, under IV assumptions.'))+formula('CACE = ITT / (Δ'+T('участие','uptake')+' / 100) = '+PP(m.cace))+note(m.cace===null?T('Первая стадия равна нулю: IV-оценка не определена.','First stage is zero: IV estimate is undefined.'):m.first<20?T('Первая стадия мала: в реальной конечной выборке IV-оценка может быть нестабильной.','First stage is small: in real finite samples IV estimates may be unstable.'):T('CACE — локальный эффект для следующих назначению, не средний эффект для всех пациентов.','CACE is the local effect among compliers, not the average effect for all patients.'),'warn')+note(T('Для интерпретации IV нужны случайность предложения, влияние на участие, отсутствие прямого влияния предложения на исход помимо участия, монотонность (нет defiers), отсутствие интерференции. В модель именно эти условия заложены; в данных их надо обосновать.','IV interpretation requires random assignment, relevance, exclusion restriction, monotonicity (no defiers), and no interference. These assumptions are built into the model but must be justified in real data.'),'warn'));
+}
+function rddDiagnostics(p,m){
+ const left=m.points.filter(q=>q.x<0&&q.x>=-p.band),right=m.points.filter(q=>q.x>=0&&q.x<=p.band);
+ function interceptVar(xs,fit){
+  const n=xs.length;if(n<=2)return null;
+  const mx=sum(xs.map(q=>q.x))/n,sxx=sum(xs.map(q=>(q.x-mx)**2));
+  if(sxx<=0)return null;
+  const rss=sum(xs.map(q=>(q.y-fit.a-fit.b*q.x)**2));
+  return rss/(n-2)*(1/n+mx*mx/sxx);
+ }
+ const vl=interceptVar(left,m.l),vr=interceptVar(right,m.r);
+ return {dfL:left.length-2,dfR:right.length-2,seOLS:vl===null||vr===null?null:Math.sqrt(vl+vr)};
+}
+function rddPlot(p,m){
+ const ends=[m.l.a-m.l.b*p.band,m.l.a,m.r.a,m.r.a+m.r.b*p.band],all=[...ends,...m.points.map(q=>q.y)],lo=Math.min(0,Math.floor(Math.min(...all)/20)*20),hi=Math.max(100,Math.ceil(Math.max(...all)/20)*20),yt=[];for(let v=lo;v<=hi;v+=20)yt.push(v);
+ const a=axes({xmin:-50,xmax:50,ymin:lo,ymax:hi,xt:[-50,-30,-10,0,10,30,50],yt,xf:v=>F(v+50,0),ylabel:T('Доля успешных исходов, %','Successful outcome rate, %'),xlabel:T('Баллы индекса нуждаемости','Eligibility index score'),t:61,b:273});
+ let out=a.out+text(a.l,32,T('Слева: ','Left: ')+P(ends[1],2),'value','start','blue')+text(a.r,32,T('Справа: ','Right: ')+P(ends[2],2),'value','end','teal')+rect(a.X(-p.band),a.t,a.X(p.band)-a.X(-p.band),a.b-a.t,'gold','',.055)+line(a.X(0),a.t,a.X(0),a.b,stroke('gold',2,'5 4'))+text(a.X(0),32,T('Порог: 50','Cutoff: 50'),'caption','middle','gold')+text(a.X(0),49,T('Скачок: ','Jump: ')+PP(m.estimate),'value','middle','gold');
+ out+=path(a,m.points.filter(q=>q.x<0).map(q=>[q.x,q.truth]),'blue',1.6,'5 4')+path(a,m.points.filter(q=>q.x>=0).map(q=>[q.x,q.truth]),'teal',1.6,'5 4');
+ for(const q of m.points){const selected=Math.abs(q.x)<=p.band,c=selected?(q.x<0?'blue':'teal'):'dim';out+=dot(a,q.x,q.y,c,T('Балл ','Score ')+(q.x+50)+' · '+F(q.k,0)+' / '+F(p.perBin,0)+' · '+P(q.y),selected?5:3.5)}
+ out+=path(a,[[-p.band,ends[0]],[0,ends[1]]],'blue',3)+path(a,[[0,ends[2]],[p.band,ends[3]]],'teal',3);
+ out+=dot(a,0,ends[1],'blue',T('Оценка слева: ','Left fit: ')+P(ends[1]),6,true)+dot(a,0,ends[2],'teal',T('Оценка справа: ','Right fit: ')+P(ends[2]),6,true);
+ out+=line(a.X(0)+11,a.Y(ends[1]),a.X(0)+11,a.Y(ends[2]),stroke('gold',2));
+ return svg(out,332,T('Локальная регрессия по обе стороны порога','Local regressions on either side of cutoff'))+legends([[T('Ниже порога','Below cutoff'),'blue'],[T('Выше / на пороге','At or above cutoff'),'teal'],[T('За пределами окна','Outside bandwidth'),'dim'],[T('Порог и окно','Cutoff and bandwidth'),'gold']]);
+}
+function rddSensitivity(p,m){
+ const vals=m.sensitivity.flatMap(q=>[q[1],q[2],q[3],q[4]]),mn=Math.min(0,m.truth,...vals),mx=Math.max(0,m.truth,...vals),pad=Math.max(1,(mx-mn)*.06),step=nice(Math.max(5,(mx-mn+2*pad)/5)),lo=Math.floor((mn-pad)/step)*step,hi=Math.ceil((mx+pad)/step)*step,ys=Array.from({length:Math.round((hi-lo)/step)+1},(_,i)=>lo+i*step),a=axes({xmin:10,xmax:50,ymin:lo,ymax:hi,xt:[10,20,30,40,50],yt:ys,yf:v=>F(v,1),ylabel:T('Оценка скачка, п.п.','Estimated jump, pp'),xlabel:T('Полуширина окна, баллы','Bandwidth, score points'),t:48,b:254});
+ let out=a.out+text(a.l,32,T('Оценка: ','Estimate: ')+PP(m.estimate),'value','start','teal')+text(a.r,32,'95% '+T('ДИ: ','CI: ')+ciText(m.lo,m.hi),'caption halo','end','teal');
+ out+='<polygon points="'+[...m.sensitivity.map(q=>[q[0],q[3]]),...m.sensitivity.slice().reverse().map(q=>[q[0],q[2]])].map(([x,y])=>a.X(x)+','+a.Y(y)).join(' ')+'" fill="'+C('teal')+'" opacity=".12"/>';
+ out+=line(a.l,a.Y(m.truth),a.r,a.Y(m.truth),stroke('blue',2,'6 4'))+path(a,m.sensitivity.map(q=>[q[0],q[4]]),'aqua',2,'3 4');
+ for(const [x,v,lo,hi] of m.sensitivity){const xx=a.X(x),c=x===p.band?'gold':'teal';out+=line(xx,a.Y(lo),xx,a.Y(hi),stroke(c,1.5))+line(xx-4,a.Y(lo),xx+4,a.Y(lo),stroke(c,1.5))+line(xx-4,a.Y(hi),xx+4,a.Y(hi),stroke(c,1.5))}
+ out+=path(a,m.sensitivity,'teal',2.5);
+ for(const [x,v] of m.sensitivity)out+=dot(a,x,v,x===p.band?'gold':'teal',F(x,0)+' · '+PP(v),x===p.band?7:4);
+ return svg(out,310,T('Чувствительность RDD к выбору окна','RDD sensitivity to bandwidth'))+legends([[T('Оценка и прибл. 95% ДИ','Estimate and approx. 95% CI'),'teal'],[T('Истинный эффект','True model effect'),'blue'],[T('Оценка без случайного шума','Noise-free projection'),'aqua'],[T('Выбранное окно','Selected bandwidth'),'gold']]);
+}
+function renderRdd(p,m){
+ const diag=rddDiagnostics(p,m);
+ kpis([[T('Истинный скачок модели','True model jump'),PP(m.truth),'blue',T('Только в синтетической модели','Synthetic model only')],[T('Локальный эффект RDD','Local RDD estimate'),PP(m.estimate),deltaColor(m.estimate),'95% '+T('ДИ: ','CI: ')+ciText(m.lo,m.hi)],[T('Наивная разница всех','Naive overall difference'),PP(m.naive),'red',T('Смешивает эффект и тренд','Mixes effect and trend')],[T('Размер локального окна','Local bandwidth'),F(p.band,0)+' '+T('балл.','pts'),'gold',F(m.nl*p.perBin,0)+' / '+F(m.nr*p.perBin,0)+' '+T('пац. слева / справа','patients left / right')]]);
+ return panel(T('Локальные линии вокруг правила доступа','Local fits around eligibility rule'),rddPlot(p,m)+([m.l.a,m.r.a,m.l.a-m.l.b*p.band,m.r.a+m.r.b*p.band].some(v=>v<0||v>100)?note(T('Линейная аппроксимация вышла за пределы 0–100%. Это не допустимая вероятность, а сигнал нестабильности локальной линейной модели.','A linear fit extends beyond 0–100%. This is not a valid probability, but a sign of instability in the local linear model.'),'danger'):'')+(Math.min(m.nl,m.nr)<=3?note(T('Мало уникальных значений индекса: '+m.nl+' слева и '+m.nr+' справа. Линия чувствительна к отдельным точкам; при двух точках остаточных степеней свободы OLS нет. Интервал ниже рассчитан по биномиальной вариации, а не по остаткам.','Few distinct score values: '+m.nl+' left and '+m.nr+' right. Fits are sensitive to individual points; OLS residual degrees of freedom are zero with two points. The interval below uses binomial sampling variability, not residuals.'),'danger'):'')+formula(T('RDD = прогноз справа при 50 − прогноз слева при 50 = ','RDD = right fit at 50 − left fit at 50 = ')+PP(m.estimate))+note(T('Условный сервис предоставляется при балле нуждаемости ≥ 50. Истинный исход до эффекта: 50 + наклон × u + γ × u³ / 50, где u=(балл−50)/10. Точки — случайные доли по 21 значению индекса, взвешивание одинаковое (равное N по баллам). Локальные линейные регрессии строятся раздельно. Пунктир — истина, доступная только в симуляции.','A hypothetical service is available at eligibility score ≥50. Baseline truth: 50 + slope × u + γ × u³ / 50, with u=(score−50)/10. Dots are simulated rates at 21 score values, equally weighted (equal N per score). Local linear fits are separate. Dashed lines show truth, visible only in simulation.')))+
+ panel(T('Проверка чувствительности к ширине окна','Bandwidth sensitivity'),rddSensitivity(p,m)+table([T('Показатель','Measure'),T('Значение','Value')],[[T('Биномиальная SE (п.п.)','Binomial SE (pp)'),F(m.se,2)],[T('Остаточная SE OLS (п.п.)','Residual OLS SE (pp)'),F(diag.seOLS,2)],[T('Остаточные степени свободы слева / справа','Residual degrees of freedom left / right'),diag.dfL+' / '+diag.dfR],[T('Приблизительный 95% ДИ','Approximate 95% CI'),ciText(m.lo,m.hi)],[T('Оценка без шума','Noise-free projection'),PP(m.projection)],[T('Смещение от кривизны','Curvature specification bias'),PP(m.bias)]])+note(T('SE по остаткам OLS — дополнительная диагностика, не основа показанного ДИ. Она предполагает постоянную дисперсию остатков на каждой стороне и реагирует также на кривизну. При двух точках с любой стороны эта SE не определена. Полоса на графике соединяет границы отдельных приближённых интервалов и не является одновременной доверительной полосой.','Residual OLS SE is an additional diagnostic, not the basis of the displayed CI. It assumes constant residual variance on each side and also responds to curvature. With two points on either side this SE is undefined. The shaded ribbon joins individual approximate interval limits; it is not a simultaneous confidence band.'))+note(T('Интервал = оценка ± 1,96 × SE. SE рассчитана для независимых биномиальных долей с равным N на балл, как взвешенная дисперсия свободных членов двух локальных регрессий; доли сглажены для оценки дисперсии. Интервал отражает только случайную вариацию, не исправляет смещение от окна. Не является полноценным робастным RDD ДИ для дискретного индекса. Сужение окна может уменьшить смещение, но увеличивает шум. Проверяйте манипуляции баллом, другие изменения при пороге и непрерывность потенциальных исходов. Эффект локален.','Interval = estimate ± 1.96 × SE. SE uses independent binomial rates, equal N per score, and weighted intercept variances on both sides; rates are smoothed for variance estimation. It reflects sampling variation only, not bandwidth bias. Not a full robust RD CI for a discrete score. Narrower windows may reduce bias but increase noise. Check score manipulation, simultaneous changes and continuity of potential outcomes. The effect is local.'),'warn'));
+}
+function fwerPlot(p,m){
+ const a=axes({xmin:1,xmax:30,xt:[1,5,10,15,20,25,30],yt:[0,20,40,60,80,100],ylabel:T('Риск ≥ 1 ложного сигнала, %','Risk of ≥1 false positive, %'),xlabel:T('Количество независимых гипотез','Number of independent hypotheses'),t:42,b:244});
+ const u=[],b=[];for(let k=1;k<=30;k++){u.push([k,100*(1-(1-m.a)**k)]);b.push([k,100*(1-(1-m.a/k)**k)])}
+ let out=a.out+path(a,u,'red',3)+path(a,b,'teal',3)+line(a.X(p.k),a.t,a.X(p.k),a.b,stroke('gold',1.5,'5 4'))+dot(a,p.k,100*m.unadj,'red',pct(m.unadj),6)+dot(a,p.k,100*m.bonf,'teal',pct(m.bonf),6);
+ out+=line(a.l,a.Y(p.alpha),a.r,a.Y(p.alpha),stroke('gold',1.2,'4 4'));
+ return svg(out,302,T('Риск ложноположительных результатов','Familywise false positive risk'))+legends([[T('Без поправки','Unadjusted'),'red'],[T('Bonferroni (при независимости)','Bonferroni (under independence)'),'teal'],['α','gold']]);
+}
+function pScaleControls(){
+ return '<div class="p-scale" role="group" aria-label="'+E(T('Масштаб нижнего графика','Lower chart scale'))+'">'+[['zoom',T('Увеличенная область','Magnified thresholds')],['log',T('Логарифмическая шкала','Logarithmic scale')]].map(([v,label])=>'<button type="button" class="btn '+(pScaleMode===v?'primary':'')+'" data-pscale="'+v+'" aria-pressed="'+(pScaleMode===v)+'">'+E(label)+'</button>').join('')+'</div>'
+}
+function logPPlot(m,sorted,col){
+ const positive=sorted.map(q=>q.p).filter(v=>v>0),low=Math.max(-12,Math.floor(Math.log10(Math.min(m.cut,...positive)/1.2))),tx=v=>v>0?Math.max(low,Math.log10(v)):low;
+ const xs=Array.from({length:-low+1},(_,i)=>low+i),z=axes({xmin:low,xmax:0,ymin:0,ymax:1,xt:xs,yt:[],xf:v=>v===0?'1':v>=-4?F(10**v,-v):'1e'+v,xlabel:T('p-value · логарифмическая шкала','p-value · logarithmic scale'),t:236,b:335});
+ let out=z.out+rect(z.l,z.t,z.X(tx(m.cut))-z.l,z.b-z.t,'teal','',.12)+rect(z.X(tx(m.cut)),z.t,z.X(tx(m.a))-z.X(tx(m.cut)),z.b-z.t,'red','',.10);
+ out+=line(z.X(tx(m.a)),z.t,z.X(tx(m.a)),z.b,stroke('red',2,'5 4'))+line(z.X(tx(m.cut)),z.t,z.X(tx(m.cut)),z.b,stroke('teal',2.8,'3 3'));
+ out+=text(z.l,219,T('Бонферрони: α/k = ','Bonferroni: α/k = ')+F(m.cut,6),'value','start','teal')+text(z.r,219,T('Обычный порог: α = ','Ordinary threshold: α = ')+F(m.a,6),'value','end','red');
+ sorted.forEach((q,i)=>{out+=dot(z,tx(q.p),.14+(i%5)*.17,col(q),T('Гипотеза ','Hypothesis ')+q.id+' · p='+String(q.p),5)});
+ if(m.k===1)out+=text((z.l+z.r)/2,232,T('Пороги совпадают','Thresholds coincide'),'caption');
+ return out
+}
+function pPlot(m){
+ const a=axes({xmin:0,xmax:1,ymin:0,ymax:1,xt:[0,.2,.4,.6,.8,1],yt:[],xf:v=>F(v,2),xlabel:T('p-value · полный диапазон','p-value · full range'),t:40,b:150});
+ const sorted=[...m.ps].sort((x,y)=>x.p-y.p),col=q=>q.p<m.cut?'teal':q.p<m.a?'red':'dim';
+ let out=a.out+rect(a.l,a.t,a.X(m.a)-a.l,a.b-a.t,'red','',.10)+line(a.X(m.a),a.t,a.X(m.a),a.b,stroke('red',2,'5 4'))+line(a.X(m.cut),a.t,a.X(m.cut),a.b,stroke('teal',2,'3 3'));
+ sorted.forEach((q,i)=>{out+=dot(a,q.p,.14+(i%5)*.17,col(q),T('Гипотеза ','Hypothesis ')+q.id+' · p='+pText(q.p),5)});
+ if(pScaleMode==='log')out+=logPPlot(m,sorted,col);else{
+ const zoom=m.a*1.25,z=axes({xmin:0,xmax:zoom,ymin:0,ymax:1,xt:ticks(0,zoom,4),yt:[],xf:v=>F(v,5),xlabel:T('Увеличенная область порогов','Magnified threshold region'),t:236,b:335});
+ // axes() includes a title at y=17; no title is passed for the inset.
+ out+=z.out+rect(z.l,z.t,z.X(m.cut)-z.l,z.b-z.t,'teal','',.12)+rect(z.X(m.cut),z.t,z.X(m.a)-z.X(m.cut),z.b-z.t,'red','',.10);
+ out+=line(z.X(m.a),z.t,z.X(m.a),z.b,stroke('red',2,'5 4'))+line(z.X(m.cut),z.t,z.X(m.cut),z.b,stroke('teal',2.8,'3 3'));
+ out+=text(z.l,219,T('Бонферрони: α/k = ','Bonferroni: α/k = ')+F(m.cut,6),'value','start','teal')+text(z.r,219,T('Обычный порог: α = ','Ordinary threshold: α = ')+F(m.a,6),'value','end','red');
+ sorted.filter(q=>q.p<=zoom).forEach((q,i)=>{out+=dot(z,q.p,.14+(i%5)*.17,col(q),'p='+pText(q.p),5)});
+ if(m.k===1)out+=text((z.l+z.r)/2,232,T('Пороги совпадают','Thresholds coincide'),'caption');
+ }
+ return svg(out,390,T('Имитированные p-values и пороги','Simulated p-values and thresholds'))+legends([[T('Проходит Bonferroni','Passes Bonferroni'),'teal'],[T('Проходит только обычный порог','Passes ordinary threshold only'),'red'],[T('Не проходит','Does not pass'),'dim']]);
+}
+function renderMulti(p,m){
+ kpis([[T('Вероятность ≥ 1 ошибки','Probability of ≥1 error'),pct(m.unadj),'red',T('Без поправки, независимые H₀','Unadjusted, independent nulls')],[T('После Bonferroni','After Bonferroni'),pct(m.bonf),'teal',T('Порог на тест: ','Per-test threshold: ')+F(m.cut,5)],[T('Сигналов без поправки','Unadjusted signals'),F(m.n0,0),'gold',T('В текущем случайном повторе','Current simulated draw')],[T('Сигналов с поправкой','Adjusted signals'),F(m.n1,0),'teal',T('Все H₀ истинны в модели','All null hypotheses true in model')]]);
+ return panel(T('Множественность и вероятность ложного успеха','Multiplicity and false success probability'),fwerPlot(p,m)+formula(T('FWER (вероятность хотя бы одной ложноположительной ошибки)','FWER (Family-Wise Error Rate)')+' = 1 − (1 − α)ᵏ = '+pct(m.unadj))+note(T('Формула точна в модели независимых тестов при общей нулевой гипотезе. Bonferroni использует α/k и контролирует семейную ошибку не выше α и без предположения независимости; точная вероятность зелёной кривой здесь рассчитана при независимости.','The formula is exact for independent tests under the global null. Bonferroni uses α/k and controls familywise error at ≤α even without independence; the exact green-curve probability here assumes independence.')))+
+ panel(T('Повторение эксперимента: случайные p-values','Repeated experiment: simulated p-values'),pScaleControls()+pPlot(m)+(pScaleMode==='log'?note(T('На логарифмической шкале равные расстояния означают равные отношения p-value. Ноль не имеет логарифма: если генератор выдаёт 0, точка отображается у левой границы с исходным значением во всплывающей подсказке.','On a log scale equal distances mean equal p-value ratios. Zero has no logarithm: if the generator produces 0, the point is placed at the left boundary with its original value in the tooltip.')):'')+note(T('Как читать нижний график. Красная пунктирная линия — обычный порог α = ','How to read the lower chart. The red dashed line is the ordinary threshold α = ')+F(m.a,6)+T('; ярко-бирюзовая — скорректированный порог Бонферрони α/k = ','; the bright teal line is the Bonferroni-adjusted threshold α/k = ')+F(m.cut,6)+'. '+T('Число проверяемых гипотез: '+F(m.k,0)+'. При p-value ниже соответствующего порога результат считается статистически значимым. '+(m.k===1?'При одной гипотезе пороги совпадают.':'Поправка делает критерий строже, чтобы вероятность хотя бы одного ложноположительного вывода в семье тестов (FWER) не превышала α.'),'Number of hypotheses: '+F(m.k,0)+'. A p-value below the corresponding threshold is deemed statistically significant. '+(m.k===1?'With one hypothesis the thresholds coincide.':'The correction makes the criterion stricter so the probability of at least one false positive in the family (FWER) does not exceed α.')))+note(T('Почему Бонферрони? Поправка названа в честь итальянского математика Карло Эмилио Бонферрони (1892–1960), чьё неравенство позволяет ограничить суммарный риск ошибок. p-value — вероятность получить столь же или более экстремальный результат при истинной H₀; это не вероятность истинности H₀.','Why Bonferroni? The correction is named after Italian mathematician Carlo Emilio Bonferroni (1892–1960), whose inequality bounds the total error risk. A p-value is the probability of a result at least as extreme under H₀, not the probability that H₀ is true.')+' '+T('Пример: при 10 тестах и α = 0,05 порог на тест равен 0,005, то есть 0,5%.','Example: with 10 tests and α = 0.05, the per-test threshold is 0.005, or 0.5%.'))+table([T('Гипотеза','Hypothesis'),'p-value',T('Без поправки','Unadjusted'),T('Bonferroni','Bonferroni')],[...m.ps].sort((a,b)=>a.p-b.p).slice(0,Math.min(8,p.k)).map(q=>['H'+q.id,pText(q.p),q.p<m.a?T('Сигнал','Signal'):'—',q.p<m.cut?T('Сигнал','Signal'):'—']))+note(T('Показаны восемь наименьших p-value (или все, если тестов меньше восьми). Модель генерирует независимые равномерные p-value, когда эффект отсутствует. Повторите эксперимент; не выбирайте KPI задним числом только из-за значимости.','Shows the eight smallest p-values (or all if fewer than eight). The model generates independent uniform p-values when no effects exist. Repeat the experiment; do not select a KPI post hoc just because it is significant.'),'warn'));
+}
+const memoKey='AlmaU_GSB_lecture7_impact_v1';
+const blankMemo=()=>({question:'',risk:'',memo:'',checks:[false,false,false,false,false]});
+let memo=blankMemo();try{const d=JSON.parse(localStorage.getItem(memoKey)||'null');if(d&&typeof d==='object'){for(const k of ['question','risk','memo'])if(typeof d[k]==='string')memo[k]=d[k].slice(0,5000);if(Array.isArray(d.checks))memo.checks=Array.from({length:5},(_,i)=>d.checks[i]===true)}}catch{}
+function saveMemo(){try{localStorage.setItem(memoKey,JSON.stringify(memo));return true}catch{return false}}
+const checklist=[
+ ['Первичный показатель и минимальный эффект заданы до анализа.','Primary outcome and minimum worthwhile effect prespecified.'],
+ ['Назначение случайное; анализ проводится по назначению.','Random assignment; analysis follows original assignment.'],
+ ['Проверены потери, полнота исходов и различия сбора данных.','Losses, outcome completeness and measurement differences checked.'],
+ ['Нет существенного перетока между группами либо учтён кластерный дизайн.','No important interference, or cluster design accounts for it.'],
+ ['Оценены безопасность, реализуемость, ресурсы и неоднородность эффектов.','Safety, feasibility, resources and heterogeneity considered.']
+];
+function decision(m,delta){if(m.lo>delta)return 'above';if(m.hi<delta)return 'below';return 'uncertain'}
+const decisionLabels={above:['ДИ выше порога','CI above threshold'],below:['ДИ ниже порога','CI below threshold'],uncertain:['Порог внутри ДИ','Threshold lies within CI']};
+function renderMBA(p){
+ const m=trial(state.trial,seeds.trial),pw=design(state.power),cl=cluster(state.cluster),co=compliance(state.compliance),rd=rdd(state.rdd,seeds.rdd),mu=multiplicity(state.multi,seeds.multi),q=decision(m,p.delta),ok=memo.checks.filter(Boolean).length;
+ kpis([[T('Эффект RCT','RCT effect'),PP(m.d),deltaColor(m.d),ciText(m.lo,m.hi)],[T('Минимальный прирост','Minimum worthwhile gain'),PP(p.delta,0),'gold',T('Управленческий порог','Management threshold')],[T('Сравнение ДИ с порогом','CI versus threshold'),T(...decisionLabels[q]),q==='above'?'teal':q==='below'?'red':'gold',T('Условный сигнал, не решение','Conditional signal, not a decision')],[T('Условия проверки','Checks marked'),ok+' / 5','blue',T('Самооценка, не верификация','Self-review, not verification')]]);
+ return panel(T('Решение о пилоте: значимость ≠ полезность','Pilot decision: significance ≠ usefulness'),intervalPlot(m,p.delta)+legends([[T('Минимально полезный эффект: не ниже порога','Minimum worthwhile effect: at or above threshold'),'teal'],[T('Управленческий порог','Management threshold'),'gold']])+nntNote(m)+note(q==='above'?T('В этой реализации весь 95% ДИ выше заданного порога. Можно обсуждать следующую фазу пилота, но сначала проверяют предпосылки и другие последствия.','In this draw the entire 95% CI exceeds the threshold. Discuss a next pilot phase only after checking assumptions and other consequences.'):q==='below'?T('Весь 95% ДИ ниже заданного порога: по этому критерию достаточная польза не подтверждается. Это не доказательство полного отсутствия эффекта.','The entire 95% CI is below the threshold: sufficient benefit is not supported by this criterion. This is not proof of zero effect.'):T('ДИ пересекает порог: результат не позволяет уверенно подтвердить минимально полезный прирост. Нужны дополнительные данные или пересмотр дизайна.','The CI crosses the threshold: the minimum worthwhile gain cannot be confidently established. More data or a redesigned study may be needed.'),q==='above'?'':q==='below'?'danger':'warn'),T('Порог задаётся заранее. Для иллюстрации используется текущая выборка из вкладки RCT, а остальные вкладки — независимые сценарии дизайна.','Set the threshold in advance. This uses the current RCT draw; the other tabs are independent design scenarios.'))+
+ panel(T('Доска результатов моделей','Model results board'),table([T('Модель','Model'),T('Текущий результат','Current result'),T('Что защищать','What to justify')],[[T('RCT · ITT','RCT · ITT'),PP(m.d),T('Выборка и оценка разницы','Sample and difference estimate')],[T('Планирование','Planning'),pct(pw.power)+' · N='+F(pw.enrollReq,0),T('Эффект, набор, потери','Effect size, enrolment, losses')],[T('Кластеры','Clusters'),'DE '+F(cl.de,2)+' · '+pct(cl.adj),T('Число клиник, ICC','Clinic count, ICC')],['IV / CACE',PP(co.cace),T('Первая стадия и допущения','First stage and assumptions')],['RDD',PP(rd.estimate),T('Локальность и ширина окна','Locality and bandwidth')],['FWER',pct(mu.unadj)+' → '+pct(mu.bonf),T('Семья гипотез','Hypothesis family')]])+note(T('Каждая модель имеет собственные параметры и единицы. Не складывайте эффекты и не считайте эти оценки независимыми доказательствами одной программы.','Each model has its own inputs and units. Do not add effects or treat these estimates as independent evidence for one programme.')))+
+ panel(T('Групповой кейс MBA · план доказательств','MBA group case · evidence plan'),'<ol class="case-list"><li>'+E(T('Определите первичный исход: доля назначенных пациентов с подтверждённой записью в 14 дней. Обоснуйте порог полезности.','Specify the primary outcome: share of assigned patients with confirmed booking within 14 days. Justify the worthwhile effect.'))+'</li><li>'+E(T('Измените размер RCT, повторите эксперимент несколько раз. Сопоставьте 95% ДИ и порог. На вкладке мощности спланируйте набор до исследования.','Change RCT sample size, repeat several times, and compare the 95% CI with the threshold. Use the power tab for pre-study enrolment.'))+'</li><li>'+E(T('Выберите дизайн на уровне пациентов или клиник. Объясните, почему ICC, соблюдение назначения и множественность меняют вывод. Если доступ определяется порогом, проверьте альтернативу RDD.','Choose patient- or clinic-level design. Explain how ICC, adherence and multiplicity affect inference. If eligibility uses a cutoff, examine RDD.'))+'</li><li>'+E(T('Подготовьте краткую записку руководителю (70–120 слов): эффект, неопределённость, ограничения, решение и необходимые данные.','Write a short management memo (70–120 words): effect, uncertainty, limitations, decision and needed data.'))+'</li></ol>'+
+ '<div class="check-list">'+checklist.map((x,i)=>`<label><input type="checkbox" data-check="${i}" ${memo.checks[i]?'checked':''}><span>${E(T(...x))}</span></label>`).join('')+'</div>'+
+ ['question','risk','memo'].map((k,i)=>`<label class="field"><span>${E([T('Вопрос и критерий решения','Question and decision criterion'),T('Две угрозы валидности / меры контроля','Two validity threats / safeguards'),T('Записка руководителю','Management memo')][i])}</span><textarea data-memo="${k}" maxlength="5000" rows="${i===2?6:3}">${E(memo[k])}</textarea><div class="print-copy" id="print-${k}">${E(memo[k])}</div></label>`).join('')+
+ '<div class="seedrow"><span id="memoStatus">'+E(T('Ответы остаются в этом браузере при доступном локальном хранилище.','Responses stay in this browser when local storage is available.'))+'</span><button class="btn" data-action="clearMemo">'+E(T('Очистить ответы','Clear answers'))+'</button></div>')+
+ panel(T('Глоссарий и методологическая основа','Glossary and methodological basis'),'<div class="glossary">'+[
+ ['RCT',T('Рандомизированный контролируемый эксперимент.','Randomized controlled trial.')],['ITT',T('Эффект назначения независимо от участия.','Intention-to-treat assignment effect.')],['IV',T('Instrumental Variables — метод инструментальных переменных.','Instrumental Variables — an identification method based on an instrument.')],['CACE / LATE',T('Причинный эффект среди тех, кто меняет участие из-за назначения.','Local average treatment effect among compliers.')],['ICC',T('Внутрикластерная корреляция исходов.','Intracluster correlation.')],['DE',T('Коэффициент потери точности из-за кластеризации.','Design effect from clustering.')],['RDD',T('Регрессионный разрыв: локальный эффект правила доступа.','Regression discontinuity design: local eligibility-rule effect.')],['FWER',T('Вероятность хотя бы одного ложноположительного вывода в семье тестов.','Probability of at least one false positive in a family of tests.')],['Bonferroni',T('Поправка на множественные проверки: общий уровень значимости α делится на число гипотез k.','Multiple-testing adjustment: divide the family-level significance level α by number of hypotheses k.')],['p-value',T('Вероятность столь же или более экстремальной статистики при истинной нулевой гипотезе.','Probability of a test statistic at least as extreme under the null hypothesis.')],['1 − β',T('Мощность: вероятность отклонения H₀ при заданной альтернативе.','Power: probability of rejecting H₀ at a specified alternative.')],['NNTB / NNTH',T('Число назначений для одного дополнительного успешного / неуспешного исхода.','Number of assignments for one additional successful / unsuccessful outcome.')],['RR',T('Отношение долей исхода.','Risk ratio.')],['95% ДИ / CI',T('Интервал оценки параметра с номинальным 95% покрытием при повторении дизайна.','Interval with nominal 95% coverage under repeated sampling.')]
+ ].map(([k,v])=>'<div><b>'+E(k)+'</b>'+E(v)+'</div>').join('')+'</div>'+
+ '<p>'+E(T('Лекция 7, разделы 16–19. Учебное расширение дизайнов оценки, не повторение стандартизации, DiD, ITS, DAG и RE-AIM из симулятора 2.','Lecture 7, sections 16–19. Extension of evaluation designs, not a repeat of standardization, DiD, ITS, DAG and RE-AIM from simulator 2.'))+'</p><ul class="case-list"><li><a href="https://www.worldbank.org/en/programs/sief-trust-fund/publication/impact-evaluation-in-practice" target="_blank" rel="noopener">Gertler et al. Impact Evaluation in Practice (2nd ed., 2016), ch. 4–6, 15.</a></li><li><a href="https://www.bmj.com/content/358/bmj.j3064" target="_blank" rel="noopener">Hemming et al. How to design efficient cluster randomised trials. BMJ (2017);358:j3064.</a></li><li><a href="https://www.bmj.com/content/345/bmj.e5661" target="_blank" rel="noopener">CONSORT extension to cluster randomised trials. BMJ (2012);345:e5661.</a></li><li><a href="https://wwwnc.cdc.gov/eid/article/21/2/et-2102_article" target="_blank" rel="noopener">CDC. Etymologia: Bonferroni Correction. Emerging Infectious Diseases (2015).</a></li><li><a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/multiple-endpoints-clinical-trials" target="_blank" rel="noopener">FDA. Multiple Endpoints in Clinical Trials (2022).</a></li><li><a href="https://doi.org/10.3982/ECTA11757" target="_blank" rel="noopener">Calonico, Cattaneo &amp; Titiunik. Robust Nonparametric Confidence Intervals for Regression-Discontinuity Designs. Econometrica (2014).</a></li><li>Newcombe RG. Interval estimation for the difference between independent proportions: comparison of eleven methods. Stat Med (1998);17:873–890.</li></ul>'+note(T('Исходы, вероятности и выборки во всех вкладках синтетические. Ни один показатель не является данным реального пациента, клиники или фактической оценкой реформы Казахстана.','Outcomes, rates and samples are synthetic. No indicator represents a real patient, clinic or empirical impact estimate of a Kazakhstan reform.'),'warn'));
+}
+const renderers={trial:renderTrial,power:renderPower,cluster:renderCluster,compliance:renderCompliance,rdd:renderRdd,multi:renderMulti,mba:renderMBA};
+function status(s){$('status').textContent=s}
+function unit(s){return s.unit==='n'?'':s.unit==='pp'?' '+T('п.п.','pp'):s.unit==='score'?' '+T('балл.','pts'):s.unit}
+function syncControls(){
+ for(const [k,s] of Object.entries(SPEC[active])){
+ const el=$('range-'+k),v=state[active][k];if(!el)continue;el.value=v;el.disabled=active==='compliance'&&k==='always'&&state.compliance.compliers===100;el.style.setProperty('--pct',100*(v-s.min)/(s.max-s.min)+'%');$('value-'+k).textContent=F(v,1)+unit(s);
+ }
+ if(['trial','rdd','multi'].includes(active)&&$('seedValue'))$('seedValue').textContent=T('Повтор № ','Draw #')+seeds[active];
+}
+function buildControls(){
+ const p=state[active],g=SPEC[active];
+ $('controls').innerHTML='<h3>'+E(T('Параметры модели','Model parameters'))+'</h3><div class="control-list">'+Object.entries(g).map(([k,s])=>`<div class="control" style="--cc:${C(s.color)}"><div class="control-head"><label for="range-${k}">${E(T(s.ru,s.en))}</label><output id="value-${k}" for="range-${k}">${E(F(p[k],1)+unit(s))}</output></div><input id="range-${k}" type="range" min="${s.min}" max="${s.max}" step="${s.step}" value="${p[k]}" data-param="${k}" style="--pct:${100*(p[k]-s.min)/(s.max-s.min)}%"><div class="range-bounds"><span>${E(F(s.min,1)+unit(s))}</span><span>${E(F(s.max,1)+unit(s))}</span></div></div>`).join('')+'</div>'+
+ (['trial','rdd','multi'].includes(active)?'<div class="seedrow"><span id="seedValue"></span><button class="btn primary" data-action="resample">'+E(T('Повторить эксперимент','Repeat experiment'))+'</button></div>'+note(T('Используется воспроизводимая псевдослучайная генерация. Смена параметров не меняет номер повтора.','Reproducible pseudorandom draws. Parameter edits do not change the draw number.')):'')+
+ (active==='mba'?note(T('Сравнение использует текущую выборку из RCT. Измените её во вкладке 1.','Comparison uses the current RCT draw. Change it in tab 1.')):'');
+ syncControls();
+}
+function render(){
+ const tab=tabs.find(t=>t[0]===active);
+ $('sectionTitle').textContent=T(tab[1],tab[2]);$('sectionDesc').textContent=T(tab[5],tab[6]);
+ const p=state[active],m=active==='mba'?null:modelFns[active](p);
+ $('plots').innerHTML=renderers[active](p,m);
+ syncControls();
+}
+function buildNav(){
+ $('nav').innerHTML=tabs.map(([id,ru,en,col,icon])=>`<button type="button" class="tab ${active===id?'active':''}" data-tab="${id}" style="--nc:${C(col)}" ${active===id?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icon}</svg><span>${E(T(ru,en))}</span></button>`).join('');
+}
+function buildUI(){
+ document.documentElement.lang=lang;document.title=T('Оценка эффективности и причинности — AlmaU GSB','Effectiveness & causal evaluation — AlmaU GSB');
+ $('headTitle').textContent=T('Экономика здравоохранения · Тема 7 · Симулятор 3','Health Economics · Topic 7 · Simulator 3');
+ $('headSub').textContent=T('Подходы на основе данных и аналитика здравоохранения','Data-driven approaches and healthcare analytics');
+ $('title').textContent=T('Оценка эффективности и причинности','Effectiveness and causal evaluation');
+ $('intro').textContent=T('Экспериментальный дизайн и обоснование управленческих решений в здравоохранении.','Experimental design and evidence-based management decisions in healthcare.');
+ $('chapter').textContent=T('Тема 7 · Практикум 3','Topic 7 · Lab 3');
+ $('footer').textContent=T('Учебные синтетические модели · Без отправки данных','Synthetic teaching models · No data transmission');
+ $('presetLabel').textContent=T('Сценарий','Scenario');$('preset').innerHTML=PRESET_LABELS.map(([id,ru,en])=>`<option value="${id}" ${id==='custom'?'disabled':''}>${E(T(ru,en))}</option>`).join('');$('preset').value=preset;
+ $('reset').textContent=T('Сбросить вкладку','Reset tab');$('export').textContent=T('Экспорт CSV','Export CSV');
+ for(const [id,ru,en] of [['language','Язык','Language'],['theme','Цветовая тема','Theme'],['nav','Разделы','Sections'],['kpis','Ключевые показатели','Key indicators']])$(id).setAttribute('aria-label',T(ru,en));
+ for(const k of ['ru','en']){$(k).classList.toggle('active',k===lang);$(k).setAttribute('aria-pressed',String(k===lang))}
+ $('theme').textContent=theme?T('☾ Тёмная','☾ Dark'):T('☀ Светлая','☀ Light');$('theme').setAttribute('aria-pressed',String(theme));
+ buildNav();buildControls();render();status(T('Учебные сценарии · Не реальные данные','Teaching scenarios · Not real data'));
+}
+function go(id){if(!tabs.some(t=>t[0]===id))return;active=id;buildNav();buildControls();render()}
+function excelCell(v){
+ if(v===null||v===undefined)return '""';let s=String(v);
+ if(typeof v!=='number'&&/^[\s\u0000-\u001f]*[=+\-@]/.test(s))s="'"+s;
+ return '"'+s.replace(/"/g,'""')+'"';
+}
+// Explicit localized names and units; rate probabilities exported as percentages, p-values as fractions.
+const METRICS={
+ trial:{n:['Пациентов на группу','Participants per arm','n'],k0:['Успехов без программы','Control successes','n'],k1:['Успехов с программой','Programme successes','n'],r0:['Доля успехов без программы','Control success rate','%'],r1:['Доля успехов с программой','Programme success rate','%'],d:['ITT: разница долей','ITT: risk difference','pp'],lo:['Нижняя граница 95% ДИ','95% CI lower','pp'],hi:['Верхняя граница 95% ДИ','95% CI upper','pp'],truth:['Истинная разница','True difference','pp'],rr:['Отношение долей (RR)','Risk ratio (RR)','ratio'],pv:['p-value (z-тест)','p-value (z test)','fraction'],extra:['Дополнительных успехов на 1000','Additional successes per 1000','n'],nnt:['Число назначений для 1 доп. исхода (NNTB/NNTH)','Assignments per additional outcome (NNTB/NNTH)','n']},
+ power:{alpha:['Уровень значимости','Significance level','prob'],target:['Целевая мощность','Target power','prob'],z:['Критическое z','Critical z','ratio'],n:['Анализируемых на группу','Analyzable per arm','n'],req:['Требуется для анализа','Required analyzable','n'],enrollReq:['Требуемый набор на группу','Required enrolment per arm','n'],power:['Мощность','Power','prob']},
+ cluster:{rho:['ICC','ICC','prob'],n:['Пациентов на группу','Patients per arm','n'],de:['Дизайн-эффект','Design effect','ratio'],eff:['Эффективный размер выборки','Effective sample size','n'],req:['Независимых наблюдений нужно','Independent observations required','n'],clustersReq:['Клиник на группу нужно (прибл.)','Clinics per arm required (approx.)','n'],naive:['Мощность без ICC','Power ignoring ICC','prob'],adj:['Мощность с ICC','ICC-adjusted power','prob']},
+ compliance:{a:['Всегда участвуют','Always-takers','prob'],c:['Следуют назначению','Compliers','prob'],n:['Никогда не участвуют','Never-takers','prob'],uptake0:['Участие без предложения','Uptake without offer','%'],uptake1:['Участие с предложением','Uptake with offer','%'],y0:['Успех без предложения','Success without offer','%'],y1:['Успех с предложением','Success with offer','%'],first:['Первая стадия','First stage','pp'],itt:['ITT','ITT','pp'],cace:['CACE/LATE','CACE/LATE','pp'],asT:['As-treated','As-treated','pp'],treated:['Успех среди участвующих','Success among participants','%'],untreated:['Успех среди неучаствующих','Success among nonparticipants','%'],truth:['Истинный эффект у следующих назначению','True effect among compliers','pp']},
+ rdd:{estimate:['Оценка скачка','Estimated jump','pp'],se:['Стандартная ошибка','Standard error','pp'],lo:['Нижняя граница прибл. 95% ДИ','Approx. 95% CI lower','pp'],hi:['Верхняя граница прибл. 95% ДИ','Approx. 95% CI upper','pp'],nl:['Число значений балла слева','Distinct score values left','n'],nr:['Число значений балла справа','Distinct score values right','n'],projection:['Оценка без шума','Noise-free projection','pp'],naive:['Наивная разница','Naive difference','pp'],truth:['Истинный скачок','True jump','pp'],bias:['Смещение от кривизны','Curvature bias','pp']},
+ multi:{a:['Уровень значимости','Significance level','prob'],k:['Количество гипотез','Number of hypotheses','n'],cut:['Порог Бонферрони','Bonferroni threshold','fraction'],unadj:['FWER без поправки','Unadjusted FWER','prob'],bonf:['FWER с поправкой','Adjusted FWER','prob'],min:['Минимальный p-value','Minimum p-value','fraction'],n0:['Число сигналов без поправки','Unadjusted signal count','n'],n1:['Число сигналов с поправкой','Adjusted signal count','n']}
+};
+function exportUnit(u){return u==='prob'||u==='%'?'%':u==='pp'?T('п.п.','pp'):u==='score'?T('баллы','score points'):u==='n'?T('число','count'):u==='fraction'?T('доля 0–1','fraction 0–1'):u==='ratio'?T('безразмерно','dimensionless'):T('балльный коэффициент','score coefficient')}
+function exportCSV(){
+ const rows=[[T('Модель','Model'),T('Параметр / показатель','Parameter / measure'),T('Значение','Value'),T('Единица','Unit')]],name=g=>{const tab=tabs.find(t=>t[0]===g);return T(tab[1],tab[2])};
+ for(const [g,p] of Object.entries(state)){for(const [k,v] of Object.entries(p))rows.push([name(g),T(SPEC[g][k].ru,SPEC[g][k].en),v,exportUnit(SPEC[g][k].unit)]);if(g in seeds)rows.push([name(g),T('Номер повтора','Draw number'),seeds[g],exportUnit('n')])}
+ const t=trial(state.trial,seeds.trial),pw=design(state.power),cl=cluster(state.cluster),co=compliance(state.compliance),rd=rdd(state.rdd,seeds.rdd),mu=multiplicity(state.multi,seeds.multi);
+ for(const [g,data] of Object.entries({trial:t,power:pw,cluster:cl,compliance:co,rdd:rd,multi:mu})){
+ for(const [k,[ru,en,u]] of Object.entries(METRICS[g])){const v=data[k];rows.push([name(g),T(ru,en),v===null?null:u==='prob'?v*100:v,exportUnit(u)])}
+ }
+ const diag=rddDiagnostics(state.rdd,rd);
+ rows.push([name('cluster'),T('Предельный эффективный N','Limiting effective N'),clusterCeiling(state.cluster,cl)??'∞',exportUnit('n')],[name('rdd'),T('Остаточная SE OLS','Residual OLS SE'),diag.seOLS,exportUnit('pp')],[name('rdd'),T('Остаточные степени свободы слева','Residual degrees of freedom left'),diag.dfL,exportUnit('n')],[name('rdd'),T('Остаточные степени свободы справа','Residual degrees of freedom right'),diag.dfR,exportUnit('n')]);
+ rows.push(['RCT',T('Тип NNT','NNT type'),t.nnt===null?T('Не определено','Undefined'):t.d>0?'NNTB':'NNTH','']);
+ for(const q of rd.points){rows.push(['RDD',T('Балл ','Score ')+(q.x+50)+' · '+T('успехов','successes'),q.k,exportUnit('n')],['RDD',T('Балл ','Score ')+(q.x+50)+' · '+T('пациентов','patients'),state.rdd.perBin,exportUnit('n')],['RDD',T('Балл ','Score ')+(q.x+50)+' · '+T('частота','rate'),q.y,'%'])}
+ for(const [h,v,lo,hi,proj,se] of rd.sensitivity){for(const [label,val] of [[T('Оценка','Estimate'),v],[T('Нижняя граница ДИ','CI lower'),lo],[T('Верхняя граница ДИ','CI upper'),hi],[T('Без шума','Noise-free'),proj],[T('SE','SE'),se]])rows.push(['RDD',T('Окно ','Bandwidth ')+h+' · '+label,val,exportUnit('pp')])}
+ for(const q of mu.ps)rows.push([name('multi'),'H'+q.id+' · p-value',q.p,exportUnit('fraction')]);
+ rows.push(['MBA',T('Сигнал по порогу','Threshold signal'),T(...decisionLabels[decision(t,state.mba.delta)]),''],['MBA',T('Вопрос','Question'),memo.question,''],['MBA',T('Угрозы валидности','Threats to validity'),memo.risk,''],['MBA',T('Записка','Memo'),memo.memo,'']);memo.checks.forEach((v,i)=>rows.push(['MBA',T(...checklist[i]),v?T('Отмечено','Marked'):T('Нет','Not marked'),'']));
+ const delim=lang==='ru'?';':',',cell=v=>typeof v==='number'&&lang==='ru'?'"'+String(v).replace('.',',')+'"':excelCell(v),csv='\ufeff'+rows.map(row=>row.map(cell).join(delim)).join('\r\n');
+ const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));const a=document.createElement('a');a.href=url;a.download='Healthcare_Impact_Evaluation_'+lang+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);status(T('CSV сформирован локально','CSV generated locally'));
+}
+$('nav').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)go(b.dataset.tab)});
+$('preset').addEventListener('change',e=>{if(e.target.value==='custom'){e.target.value=preset;return}setPreset(e.target.value)});
+$('controls').addEventListener('input',e=>{const el=e.target.closest('[data-param]');if(!el||el.disabled||!Object.hasOwn(SPEC[active],el.dataset.param))return;state[active][el.dataset.param]=normalize(active,el.dataset.param,+el.value);preset=detectPreset();$('preset').value=preset;render();status(preset==='custom'?T('Пользовательские параметры','Custom parameters'):T('Параметры соответствуют сценарию','Parameters match the scenario'))});
+$('controls').addEventListener('click',e=>{if(e.target.closest('[data-action="resample"]')&&Object.hasOwn(seeds,active)){seeds[active]=(seeds[active]+1)>>>0;render();status(T('Получена новая реализация при тех же параметрах','New draw with the same parameters'))}});
+$('plots').addEventListener('input',e=>{const el=e.target;if(active!=='mba')return;if(el.dataset.memo&&Object.hasOwn(memo,el.dataset.memo)){memo[el.dataset.memo]=el.value.slice(0,5000);if($('print-'+el.dataset.memo))$('print-'+el.dataset.memo).textContent=memo[el.dataset.memo]}else if(el.dataset.check!==undefined){let i=+el.dataset.check;if(i<0||i>=5)return;memo.checks[i]=el.checked;const cards=$('kpis').querySelectorAll('.kpi b');if(cards[3])cards[3].textContent=memo.checks.filter(Boolean).length+' / 5'}else return;const ok=saveMemo();if($('memoStatus'))$('memoStatus').textContent=ok?T('Ответы сохранены в этом браузере','Responses saved in this browser'):T('Локальное сохранение недоступно; используйте CSV','Local storage unavailable; export CSV')});
+$('plots').addEventListener('click',e=>{
+ if(active==='power'&&e.target.closest('[data-action="syncPowerToTrial"]')){
+  const p=state.power,m=design(p);state.trial={...state.trial,n:m.n,p0:p.p0,p1:p.p1};preset=detectPreset();$('preset').value=preset;go('trial');status(T('Из планирования перенесено: ','Transferred from planning: ')+F(m.n,0)+T(' чел. на группу; вероятности исходов перенесены.',' per arm; outcome probabilities transferred.'));return
+ }
+ if(active==='multi'){const b=e.target.closest('[data-pscale]');if(b&&['zoom','log'].includes(b.dataset.pscale)){pScaleMode=b.dataset.pscale;render();$('plots').querySelector('[data-pscale="'+pScaleMode+'"]')?.focus();return}}
+ if(active==='mba'&&e.target.closest('[data-action="clearMemo"]')){memo=blankMemo();saveMemo();render()}
+});
+$('reset').addEventListener('click',()=>{state[active]=defaults()[active];if(Object.hasOwn(seeds,active))seeds[active]=7123;preset=detectPreset();$('preset').value=preset;buildControls();render();status(T('Активная модель сброшена; записка сохранена','Active model reset; memo retained'))});
+$('export').addEventListener('click',exportCSV);
+$('ru').addEventListener('click',()=>{lang='ru';buildUI()});$('en').addEventListener('click',()=>{lang='en';buildUI()});
+$('theme').addEventListener('click',()=>{theme=!theme;document.body.classList.toggle('light',theme);$('theme').textContent=theme?T('☾ Тёмная','☾ Dark'):T('☀ Светлая','☀ Light');$('theme').setAttribute('aria-pressed',String(theme));});
+function headerSize(){document.documentElement.style.setProperty('--header',$('header').offsetHeight+'px')}
+if(typeof ResizeObserver!=='undefined')new ResizeObserver(headerSize).observe($('header'));
+headerSize();buildUI();
+
+</script>
+</body>
+</html>

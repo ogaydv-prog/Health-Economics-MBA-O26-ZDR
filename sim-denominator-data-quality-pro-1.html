@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Знаменатель и качество данных в здравоохранении — AlmaU GSB</title>
+<style>
+:root{color-scheme:dark;--bg:#08121f;--panel:#102133;--surface:#142a3f;--inset:#0a1725;--edge:#29415a;--grid:#29445a;--text:#eef7ff;--muted:#a4bed0;--dim:#86a1b4;--blue:#61baff;--aqua:#35dfd0;--green:#6fe5a0;--amber:#ffc56a;--red:#ff6c88;--violet:#bda7ff;--pink:#f59ad7;--header:90px;--shadow:0 10px 36px #030a1552;--sans:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% -10%,#123d51 0%,transparent 45%),radial-gradient(ellipse at 100% 10%,#262749 0%,transparent 40%),var(--bg);color:var(--text);font:15px/1.5 var(--sans);min-height:100vh}body.light{color-scheme:light;--bg:#edf4f8;--panel:#fff;--surface:#f0f6fa;--inset:#e8f1f6;--edge:#c3d4e0;--grid:#d4e1ea;--text:#152d42;--muted:#405b70;--dim:#536f85;--blue:#1273ba;--aqua:#007f83;--green:#178450;--amber:#a86600;--red:#b32350;--violet:#7147bb;--pink:#aa477d;--shadow:0 6px 24px #1d496315;background:var(--bg)}
+button,input,select{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible,a:focus-visible,[tabindex]:focus-visible,select:focus-visible{outline:2px solid var(--aqua);outline-offset:3px}button:disabled{opacity:.45;cursor:not-allowed}a{color:var(--blue);overflow-wrap:anywhere}
+header{position:sticky;top:0;z-index:15;background:linear-gradient(110deg,#102e3e,#13293e 55%,#252b49);color:#f1faff;border-bottom:1px solid #416078;box-shadow:0 6px 20px #0005} .header-inner{max-width:1640px;margin:auto;display:flex;align-items:center;gap:20px;padding:11px 24px;min-height:84px}.logo{width:142px;height:60px;object-fit:contain;flex:none}.logo-fallback{font-weight:800;font-size:1.05rem;line-height:1.15;width:142px}.logo[hidden],.logo-fallback[hidden]{display:none}.brand-divider{height:46px;width:1px;background:#5d7488;flex:none}.head-text{flex:1;min-width:0}.head-text h1{font-size:clamp(1rem,1.6vw,1.44rem);margin:0;line-height:1.25;font-weight:760;letter-spacing:-.025em}.head-text p{font-size:.78rem;color:#b6cfdf;margin:4px 0 0}.head-controls{display:flex;align-items:center;gap:7px}.seg{display:flex;border:1px solid #617c90;border-radius:9px;padding:3px;gap:3px}.seg button,.theme{border:0;background:transparent;color:#d0e5f1;padding:6px 10px;border-radius:6px;font-weight:650;font-size:.82rem}.seg button.active{background:#61decf;color:#092c34}.theme{border:1px solid #617c90}
+.shell{max-width:1640px;margin:auto;padding:22px 25px 36px}.intro{margin:0 0 17px}.intro h2{font-size:clamp(1.46rem,2.5vw,2.25rem);line-height:1.15;letter-spacing:-.04em;margin:0 0 8px}.intro p{color:var(--muted);font-size:.9rem;margin:0}.nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 16px}.tab{border:1px solid color-mix(in srgb,var(--nc) 31%,var(--edge));background:linear-gradient(145deg,color-mix(in srgb,var(--nc) 9%,var(--surface)),var(--panel));min-height:58px;display:flex;align-items:center;gap:10px;color:var(--muted);font-weight:680;font-size:.88rem;line-height:1.22;text-align:left;padding:12px;border-radius:11px;min-width:0;transition:box-shadow .15s,border-color .15s}.tab span{min-width:0;overflow-wrap:normal;hyphens:auto;word-break:normal}.tab svg{color:var(--nc);width:21px;height:21px;flex:none}.tab.active{color:var(--text);border-color:var(--nc);background:color-mix(in srgb,var(--nc) 17%,var(--panel));box-shadow:inset 0 -2px var(--nc),0 0 14px color-mix(in srgb,var(--nc) 18%,transparent)}.tab:hover{border-color:var(--nc)}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--edge);border-radius:12px;padding:10px 14px;margin-bottom:16px}.toolbar-cluster{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.toolbar label,.status{font-size:.8rem;color:var(--muted)}select,.btn{background:var(--surface);border:1px solid var(--edge);color:var(--text);border-radius:8px;padding:8px 12px;font-size:.82rem;font-weight:650;max-width:100%}.btn:hover:not(:disabled){border-color:var(--aqua)}.btn.primary{color:var(--aqua);background:color-mix(in srgb,var(--aqua) 12%,var(--panel));border-color:var(--aqua)}
+.section-title{margin:0 0 2px;font-size:1.22rem;letter-spacing:-.02em}.section-desc{margin:0 0 14px;color:var(--muted);font-size:.86rem}.global-kpi{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 15px}.kpi{border:1px solid var(--edge);border-top:3px solid var(--kc);border-radius:12px;background:linear-gradient(145deg,color-mix(in srgb,var(--kc) 8%,var(--panel)),var(--panel));padding:12px 14px;min-width:0;box-shadow:var(--shadow)}.kpi small{display:block;color:var(--muted);font-size:.76rem;font-weight:650}.kpi b{display:block;color:var(--kc);font-weight:750;font-size:clamp(1.2rem,2.2vw,1.85rem);line-height:1.15;letter-spacing:-.035em;margin:7px 0;font-variant-numeric:tabular-nums;overflow-wrap:normal;hyphens:auto}.kpi .kdesc{display:block;color:var(--dim);font-size:.72rem;line-height:1.3}
+.workbench{display:grid;grid-template-columns:minmax(245px,27%) minmax(0,1fr);gap:15px;align-items:start}.panel{background:var(--panel);border:1px solid var(--edge);border-radius:14px;padding:17px;box-shadow:var(--shadow);min-width:0}.panel h3{font-size:1.04rem;margin:0 0 5px;line-height:1.3;font-weight:740;letter-spacing:-.015em}.panel p{font-size:.86rem;color:var(--muted);margin:7px 0}.plots{display:grid;gap:14px;min-width:0}.controls{position:sticky;top:calc(var(--header) + 12px);max-height:calc(100dvh - var(--header) - 24px);overflow:auto;scrollbar-width:thin}.controls h3{margin-bottom:12px}.control{margin:9px 0;padding:10px 11px;background:var(--surface);border:1px solid color-mix(in srgb,var(--cc) 24%,var(--edge));border-radius:9px}.control:focus-within{border-color:var(--cc);box-shadow:0 0 10px color-mix(in srgb,var(--cc) 16%,transparent)}.control-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.control label{font-size:.8rem;line-height:1.25;font-weight:650;min-width:0}.control output{font-size:.86rem;color:var(--cc);font-weight:750;white-space:nowrap;font-variant-numeric:tabular-nums}.control input[type=range]{appearance:none;width:100%;height:10px;border-radius:5px;display:block;background:linear-gradient(to right,var(--cc) 0 var(--pct,0%),var(--edge) var(--pct,0%) 100%) center/100% 3px no-repeat,var(--inset);border:1px solid var(--edge);margin:15px 0 12px;cursor:pointer}.control input[type=range]::-webkit-slider-thumb{appearance:none;background:linear-gradient(90deg,var(--surface) 0 41%,var(--cc) 41% 59%,var(--surface) 59% 100%);height:25px;width:19px;border:1px solid var(--cc);border-radius:5px;box-shadow:0 0 8px color-mix(in srgb,var(--cc) 45%,transparent)}.control input[type=range]::-moz-range-thumb{background:linear-gradient(90deg,var(--surface) 0 41%,var(--cc) 41% 59%,var(--surface) 59% 100%);height:24px;width:18px;border:1px solid var(--cc);border-radius:5px}.range-bounds{display:flex;justify-content:space-between;color:var(--dim);font-size:.7rem}.control input:disabled{opacity:.4;cursor:not-allowed}.panel-scroll{overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin}.twocol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.twocol>.panel{height:100%}.chart{display:block;width:100%;height:auto;min-width:460px;max-height:430px}.chart .axis{stroke:var(--grid);stroke-width:1}.chart .tick{fill:var(--muted);font:12px var(--sans)}.chart .value{fill:var(--text);font:600 12px var(--sans);font-variant-numeric:tabular-nums;paint-order:stroke;stroke:var(--panel);stroke-width:3;stroke-linejoin:round}.chart .axis-title{fill:var(--muted);font:12px var(--sans)}.chart .zero{stroke:var(--dim);stroke-width:1.4}.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.77rem;margin:9px 0 0}.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:10px;height:10px;border-radius:3px;display:inline-block;background:var(--lc);flex:none}.formula{background:var(--inset);border:1px solid var(--edge);border-radius:9px;padding:10px 13px;color:var(--text);font-size:.9rem;font-weight:630;font-variant-numeric:tabular-nums;margin:10px 0;overflow-wrap:anywhere}.formula b{color:var(--aqua)}.note{border-left:3px solid var(--nc,var(--aqua));background:color-mix(in srgb,var(--nc,var(--aqua)) 7%,var(--surface));padding:10px 13px;border-radius:0 9px 9px 0;color:var(--muted);font-size:.84rem;margin:10px 0 0}.note strong{color:var(--text)}.note.warn{--nc:var(--amber)}.note.danger{--nc:var(--red)}
+table{border-collapse:collapse;width:100%;font-size:.85rem;font-variant-numeric:tabular-nums}th,td{padding:9px 10px;border-bottom:1px solid var(--edge);text-align:left;vertical-align:top}th{background:var(--surface);color:var(--muted);font-size:.78rem}td:not(:first-child),th:not(:first-child){text-align:right}td:last-child{overflow-wrap:anywhere}tr:last-child td{border:0}.metric-table td:nth-child(2){font-weight:700}.metric-table td:last-child{text-align:left;color:var(--muted)}.metric-table th:last-child{text-align:left}
+.stackbar{display:flex;height:37px;overflow:hidden;border-radius:8px;background:var(--edge);margin:9px 0}.stackbar span{min-width:0;position:relative;transition:width .15s;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:.76rem;font-weight:750;color:#071928;white-space:nowrap}.light .stackbar span{color:#fff;text-shadow:0 1px 2px #0008}.stackrow{margin:15px 0 4px}.stackheading{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:.82rem}.stackheading b{color:var(--text)}.flowgrid{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr);grid-template-rows:repeat(2,1fr);gap:8px 0;align-items:stretch;margin:14px 0}.flow-node{background:linear-gradient(140deg,color-mix(in srgb,var(--fc) 10%,var(--surface)),var(--panel));border:1px solid color-mix(in srgb,var(--fc) 40%,var(--edge));border-radius:11px;padding:13px;text-align:left;min-width:0;position:relative}.flow-node.active{border-color:var(--fc);box-shadow:0 0 16px color-mix(in srgb,var(--fc) 28%,transparent),inset 0 -2px var(--fc)}.flow-node small{display:block;color:var(--muted);font-size:.79rem}.flow-node b{display:block;color:var(--fc);font-size:1.5rem;margin:4px 0}.flow-node span{color:var(--dim);font-size:.74rem}.detail{min-height:45px}.glossary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px}.glossary-item{background:var(--surface);border:1px solid var(--edge);padding:10px 13px;border-radius:9px}.glossary-item b{color:var(--aqua);display:block;font-size:.89rem}.glossary-item span{color:var(--muted);font-size:.81rem}.foot{display:flex;justify-content:space-between;gap:12px;color:var(--dim);border-top:1px solid var(--edge);padding:16px 0 0;margin-top:24px;font-size:.75rem}.case-list{margin:7px 0;padding-left:22px;color:var(--muted);font-size:.9rem}.case-list li{padding:4px 0}.scenario-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tag{color:var(--aqua);font-weight:650}.hchart{display:grid;grid-template-columns:minmax(0,24%) minmax(0,1fr) minmax(62px,auto);gap:12px 9px;align-items:center;margin:15px 0;color:var(--muted);font-size:.81rem}.hbar{display:contents}.hbar>span{min-width:0;overflow-wrap:break-word;hyphens:auto}.htrack{height:19px;background:var(--inset);border:1px solid var(--edge);border-radius:5px;overflow:hidden}.htrack i{display:block;height:100%;background:var(--hc);border-radius:4px;transition:width .15s}.hbar b{text-align:right;color:var(--hc);font-variant-numeric:tabular-nums}.hscale{grid-column:2;display:flex;justify-content:space-between;color:var(--dim);font-size:.68rem;margin:-6px 0 0;min-width:0;gap:3px;white-space:nowrap}.hidden,[hidden]{display:none!important}
+@media(max-width:1360px){.twocol{grid-template-columns:1fr}}
+@media(max-width:1030px){.nav{grid-template-columns:repeat(3,minmax(0,1fr))}.global-kpi{grid-template-columns:repeat(3,minmax(0,1fr))}.shell{padding:18px}.header-inner{padding:10px 18px;gap:12px}.logo{width:112px;height:52px}}
+@media(max-width:800px){.workbench{grid-template-columns:1fr}.controls{position:static;max-height:none}.control-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.control{margin:0}.header-inner{flex-wrap:wrap}.brand-divider{display:none}.head-controls{margin-left:auto}.global-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.foot{flex-direction:column}}
+@media(max-width:520px){header{position:relative}.header-inner{padding:9px 12px}.logo,.logo-fallback{width:85px;height:45px}.logo-fallback{font-size:.8rem}.head-controls{width:100%;justify-content:flex-end}.shell{padding:12px}.nav{grid-template-columns:repeat(2,minmax(0,1fr))}.tab{padding:10px 8px;font-size:.8rem;gap:6px}.tab svg{height:17px;width:17px}.panel{padding:12px}.control-list,.glossary{grid-template-columns:1fr}.nav .tab:last-child{grid-column:1/-1}.hchart{grid-template-columns:minmax(0,30%) minmax(0,1fr) minmax(60px,auto)}.kpi{padding:10px}.chart{min-width:460px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+@media print{header,.nav,.toolbar,.controls,.scenario-actions{display:none!important}.workbench{display:block}.shell{padding:0}.panel,.kpi{box-shadow:none;break-inside:avoid}body{color-scheme:light;background:white;color:#111;--panel:#fff;--surface:#f3f6f8;--inset:#f3f6f8;--text:#111;--muted:#333;--dim:#555;--edge:#bbb;--grid:#ddd}.chart{min-width:0}}
+
+.flow-node[data-node="n"]{grid-column:1;grid-row:1/3;align-content:center}
+.flow-node[data-node="r"]{grid-column:3;grid-row:1}
+.flow-node[data-node="notRegistered"]{grid-column:3;grid-row:2}
+.flow-node[data-node="t"]{grid-column:5;grid-row:1}
+.flow-node[data-node="late"]{grid-column:5;grid-row:2}
+.flow-connector{width:100%;height:100%;min-height:0;overflow:visible;pointer-events:none}
+.flow-connector.c1{grid-column:2;grid-row:1/3}
+.flow-connector.c2{grid-column:4;grid-row:1/3}
+.mobile-connector{display:none}
+.flow-node small{hyphens:auto;overflow-wrap:normal}
+.control-note{font-size:.7rem;color:var(--amber);margin-top:5px}
+.status{max-width:100%;overflow-wrap:break-word}
+.subchart-title{font-size:.82rem;color:var(--muted);margin:13px 0 6px;font-weight:650}
+.preset-feedback{margin-top:10px}
+@media(max-width:650px){
+.flowgrid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 30px auto 30px auto;gap:4px 8px}
+.flow-node[data-node="n"]{grid-column:1/3;grid-row:1}
+.flow-node[data-node="r"]{grid-column:1;grid-row:3}
+.flow-node[data-node="notRegistered"]{grid-column:2;grid-row:3}
+.flow-node[data-node="t"]{grid-column:1;grid-row:5}
+.flow-node[data-node="late"]{grid-column:2;grid-row:5}
+.desktop-connector{display:none}
+.mobile-connector{display:block}
+.flow-connector.mobile-connector.c1{grid-column:1/3;grid-row:2}
+.flow-connector.mobile-connector.c2{grid-column:1/3;grid-row:4}
+}
+@media(max-width:380px){.kpi b{font-size:1.08rem}.tab{font-size:.76rem}.hchart{column-gap:5px}}
+</style>
+</head>
+<body>
+<header><div class="header-inner"><img class="logo" src="gsb.logo.png" alt="AlmaU Graduate School of Business" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="logo-fallback" hidden>AlmaU GSB</span><div class="brand-divider"></div><div class="head-text"><h1 id="headTitle"></h1><p id="headSub"></p></div><div class="head-controls"><div class="seg" id="languageSwitch" aria-label="Язык"><button id="ru" type="button">RU</button><button id="en" type="button">EN</button></div><button class="theme" id="theme" type="button" aria-label="Theme"></button></div></div></header>
+<main class="shell">
+<div class="intro"><h2 id="title"></h2><p id="intro"></p></div>
+<nav class="nav" id="nav" aria-label="Sections"></nav>
+<div class="toolbar"><div class="toolbar-cluster"><label id="presetLabel" for="preset"></label><select id="preset"></select><button class="btn" id="reset" type="button"></button></div><div id="status" class="status" role="status"></div></div>
+<h2 class="section-title" id="sectionTitle"></h2><p class="section-desc" id="sectionDesc"></p>
+<section class="global-kpi" id="kpis" aria-label="Key indicators"></section>
+<section class="workbench" id="workbench"><aside class="panel controls" id="controls"></aside><div class="plots" id="plots"></div></section>
+<section class="plots" id="casePane" hidden></section>
+<footer class="foot"><span>AlmaU GSB · MBA · Health Economics</span><span id="footer"></span></footer>
+</main><noscript>Для работы симулятора включите JavaScript. / JavaScript is required.</noscript>
+<script>
+"use strict";
+const copy=x=>JSON.parse(JSON.stringify(x));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const div=(a,b)=>b>0?a/b:null;
+const rate=(a,b)=>b>0?100*a/b:null;
+const diff=(a,b)=>a===null||b===null?null:a-b;
+const rel=(a,b)=>b===null||a===null||b<=0?null:100*(a-b)/b;
+const round=Math.round;
+const model={
+ cohort(p){const n=p.n,r=round(n*p.reg/100),t=round(r*p.timely/100);return {n,r,t,notRegistered:n-r,late:r-t,regRate:rate(r,n),conditional:rate(t,r),coverage:rate(t,n)}},
+ growth(p){const r0=rate(p.s0,p.n0),r1=rate(p.s1,p.n1),target= Math.ceil(p.n1*p.target/100-1e-9);return {r0,r1,delta:diff(r1,r0),relative:rel(r1,r0),volume:rel(p.s1,p.s0),pop:rel(p.n1,p.n0),unmet0:p.n0-p.s0,unmet1:p.n1-p.s1,target,extra:Math.max(0,target-p.s1)}},
+ audit(p){const raw=p.u+p.dup,complete=p.u-p.missing,valid=complete-p.invalid;return {raw,complete,valid,ready:valid-p.late,readyRate:rate(valid-p.late,p.n),timelyRate:rate(valid-p.late,valid),unreported:p.n-p.u,rawRatio:rate(raw,p.n),capture:rate(p.u,p.n),completeRate:rate(complete,p.u),dupRate:rate(p.dup,raw),validUnique:rate(valid,p.u),validPop:rate(valid,p.n),invalidRate:rate(p.invalid,complete)}},
+ missing(p){const m=p.n-p.o,obs=rate(p.s,p.o),lo=rate(p.s,p.n),hi=rate(p.s+m,p.n),estimate=rate(p.s+m*p.q/100,p.n);return {m,obs,lo,hi,estimate,width:hi-lo,bias:diff(obs,estimate),needed:m>0?100*(p.target*p.n/100-p.s)/m:null}},
+ linkage(p){const both=p.overlap,aOnly=p.a-both,bOnly=p.b-both,unique=p.a+p.b-both,estOverlap=both-p.missed+p.falseMatch,estUnique=p.a+p.b-estOverlap;return {both,aOnly,bOnly,unique,neither:p.n-unique,estOverlap,estUnique,naive:rate(p.a+p.b,p.n),actual:rate(unique,p.n),apparent:rate(estUnique,p.n),delta:estUnique-unique}},
+ selection(p){const a=round(p.n*p.share/100),b=p.n-a,oa=a*p.capA/100,ob=b*p.capB/100,sa=a*p.outA/100,sb=b*p.outB/100,osa=oa*p.outA/100,osb=ob*p.outB/100;const pop=rate(sa+sb,p.n),observed=rate(osa+osb,oa+ob);const reweighted=(a>0&&oa===0)||(b>0&&ob===0)?null:rate((a>0?osa/oa*a:0)+(b>0?osb/ob*b:0),p.n);return {a,b,oa,ob,sa,sb,osa,osb,pop,observed,reweighted,bias:diff(observed,pop),sampleShare:rate(oa,oa+ob),popShare:rate(a,p.n),capture:rate(oa+ob,p.n)}},
+ benchmark(p){const a=model.cohort({n:p.nA,reg:p.regA,timely:p.timA}),b=model.cohort({n:p.nB,reg:p.regB,timely:p.timB});const c=diff(a.conditional,b.conditional),d=diff(a.coverage,b.coverage);return {a,b,c,d,reversal:c!==null&&d!==null&&Math.abs(c)>1e-9&&Math.abs(d)>1e-9&&c*d<0}},
+ exposure(p){const ptA=p.nA*p.monthA/12,ptB=p.nB*p.monthB/12;return {ptA,ptB,rateA:rate(p.evA,ptA),rateB:rate(p.evB,ptB),perA:rate(p.evA,p.nA),perB:rate(p.evB,p.nB),ratio: p.evA>0?(p.evB/ptB)/(p.evA/ptA):null}}
+};
+const S=(min,max,step,def,color,ru,en,unit="")=>({min,max,step,def,color,ru,en,unit});
+const SPEC={
+ cohort:{n:S(100,3000,50,1000,"blue","Целевая популяция","Eligible population"),reg:S(0,100,1,70,"violet","Доля зарегистрированных","Registration rate","%"),timely:S(0,100,1,80,"green","Своевременно среди зарегистрированных","Timely care among registered","%")},
+ growth:{n0:S(100,3000,50,1000,"blue","Популяция, период 1","Population, period 1"),s0:S(0,3000,1,800,"green","Получили помощь, период 1","Received care, period 1"),n1:S(100,4000,50,1500,"blue","Популяция, период 2","Population, period 2"),s1:S(0,4000,1,900,"green","Получили помощь, период 2","Received care, period 2"),target:S(0,100,1,80,"amber","Целевой охват периода 2","Target coverage, period 2","%")},
+ audit:{n:S(100,3000,50,1000,"blue","Ожидаемая когорта (человек)","Expected cohort (people)"),u:S(0,3000,1,880,"aqua","Уникальные люди в данных","Distinct people captured"),dup:S(0,1500,1,40,"violet","Лишние копии записей","Extra duplicate rows"),missing:S(0,3000,1,50,"amber","Неполные уникальные записи","Incomplete unique records"),invalid:S(0,3000,1,0,"red","Некорректные среди полных","Invalid among complete"),late:S(0,3000,1,0,"pink","Валидные, но поступившие после срока","Valid records arriving after deadline")},
+ missing:{n:S(100,3000,50,1000,"blue","Человек в целевой когорте","People in target cohort"),o:S(0,3000,1,700,"aqua","Исход известен","Known outcome"),s:S(0,3000,1,560,"green","Положительный исход среди известных","Positive outcomes among known"),q:S(0,100,1,40,"violet","Предполагаемый успех среди пропусков","Assumed success among missing","%"),target:S(0,100,1,75,"amber","Целевой уровень исходов","Target outcome rate","%")},
+ linkage:{n:S(100,3000,50,1000,"blue","Население реестра","Registry population"),a:S(0,3000,1,680,"aqua","Уникальные в источнике A","Distinct in source A"),b:S(0,3000,1,520,"violet","Уникальные в источнике B","Distinct in source B"),overlap:S(0,3000,1,350,"green","Истинное пересечение A и B","True overlap of A and B"),missed:S(0,3000,1,35,"amber","Пропущенные истинные связи","Missed true links"),falseMatch:S(0,3000,1,15,"red","Ошибочные связи разных людей","False links between different people")},
+ selection:{n:S(100,3000,50,1000,"blue","Целевая популяция","Target population"),share:S(0,100,1,70,"violet","Доля группы A в популяции","Group A share in population","%"),capA:S(0,100,1,90,"aqua","A · попали в данные","A · captured","%"),capB:S(0,100,1,30,"pink","B · попали в данные","B · captured","%"),outA:S(0,100,1,80,"green","A · своевременная помощь (истинная)","A · true timely care","%"),outB:S(0,100,1,50,"amber","B · своевременная помощь (истинная)","B · true timely care","%")},
+ benchmark:{nA:S(100,3000,50,1000,"blue","Клиника A · нуждаются","Clinic A · eligible"),regA:S(0,100,1,70,"blue","Клиника A · зарегистрированы","Clinic A · registration","%"),timA:S(0,100,1,80,"blue","Клиника A · вовремя среди зарегистрированных","Clinic A · timely among registered","%"),nB:S(100,3000,50,1000,"violet","Клиника B · нуждаются","Clinic B · eligible"),regB:S(0,100,1,90,"violet","Клиника B · зарегистрированы","Clinic B · registration","%"),timB:S(0,100,1,70,"violet","Клиника B · вовремя среди зарегистрированных","Clinic B · timely among registered","%")},
+ exposure:{nA:S(100,3000,50,1000,"blue","Когорта A · человек","Cohort A · people"),monthA:S(1,24,1,12,"blue","A · время наблюдения на человека, мес.","A · time at risk per person, months"),evA:S(0,1500,1,80,"blue","A · события","A · events"),nB:S(100,3000,50,1000,"violet","Когорта B · человек","Cohort B · people"),monthB:S(1,24,1,6,"violet","B · время наблюдения на человека, мес.","B · time at risk per person, months"),evB:S(0,1500,1,60,"violet","B · события","B · events")}
+};
+const tabs=[
+ ["cohort","Когорта и охват","Cohort & coverage","aqua","<circle cx='12' cy='6' r='3'/><path d='M5 20v-3a7 7 0 0114 0v3 M3 20h18'/>","Как меняется результат при смене знаменателя?","How does the result change with the denominator?"],
+ ["growth","Динамика охвата","Coverage trends","blue","<path d='M3 20h18M4 17l5-5 4 3 7-10M16 5h4v4'/>","Сравнивайте числитель, целевую популяцию и неудовлетворённую потребность.","Compare the numerator, eligible population and unmet need."],
+ ["audit","Аудит данных","Data quality audit","green","<rect x='5' y='4' width='14' height='17' rx='2'/><path d='M9 4V2h6v2M8 10l2 2 5-5M8 16h8'/>","От сырых строк к пригодным уникальным наблюдениям.","From raw rows to usable unique observations."],
+ ["missing","Пропуски исходов","Missing outcomes","amber","<circle cx='12' cy='12' r='9'/><path d='M9 9a3 3 0 116 0c0 2-3 2-3 5M12 17h.01'/>","Неопределённость при неполном наблюдении: границы и сценарии.","Uncertainty under incomplete observation: bounds and scenarios."],
+ ["linkage","Связь реестров","Record linkage","violet","<path d='M8 16l8-8M14 5l2-2a4 4 0 016 6l-5 5M10 19l-2 2a4 4 0 01-6-6l5-5'/>","Уникальные пациенты, пересечения и ошибки связывания.","Unique patients, overlaps and matching errors."],
+ ["selection","Смещение выборки","Selection bias","pink","<path d='M3 4h18l-7 8v7l-4 2v-9z'/>","Как цифровой канал может завышать или занижать KPI всей популяции.","How a digital channel can overstate or understate population KPIs."],
+ ["benchmark","Сравнение клиник","Clinic benchmarking","red","<path d='M3 20h18M5 20V9h5v11M14 20V4h5v16'/>","Один показатель, разные знаменатели — меняется ли лидер?","One indicator, different denominators — does the leader change?"],
+ ["exposure","Время под риском","Person-time","blue","<circle cx='12' cy='12' r='9'/><path d='M12 6v6l3 2'/>","От числа событий к интенсивности на 100 человеко-лет.","From event counts to rates per 100 person-years."],
+ ["case","Кейс MBA и глоссарий","MBA case & glossary","aqua","<rect x='4' y='4' width='16' height='17' rx='2'/><path d='M8 8h8M8 12h8M8 16h5'/>","Сопоставьте сценарии A/B и сформулируйте управленческое решение.","Compare A/B scenarios and formulate a management decision."]
+];
+function defaults(){return Object.fromEntries(Object.entries(SPEC).map(([k,s])=>[k,Object.fromEntries(Object.entries(s).map(([id,x])=>[id,x.def]))]))}
+function bounds(g,k,p){let s=SPEC[g][k],min=s.min,max=s.max;
+ if(g==="growth"&&k==="s0")max=p.n0;if(g==="growth"&&k==="s1")max=p.n1;
+ if(g==="audit"){if(k==="u")max=p.n;if(k==="dup"&&p.u===0)max=0;if(k==="missing")max=p.u;if(k==="invalid")max=p.u-p.missing;if(k==="late")max=p.u-p.missing-p.invalid}
+ if(g==="missing"){if(k==="o")max=p.n;if(k==="s")max=p.o}
+ if(g==="linkage"){if(k==="a"||k==="b")max=p.n;if(k==="overlap"){min=Math.max(0,p.a+p.b-p.n);max=Math.min(p.a,p.b)}if(k==="missed")max=p.overlap;if(k==="falseMatch")max=Math.min(p.a-p.overlap,p.b-p.overlap)}
+ return {min,max};
+}
+function normalize(g,p){for(const [k,s] of Object.entries(SPEC[g])){const {min,max}=bounds(g,k,p);p[k]=clamp(Number.isFinite(+p[k])?round(+p[k]):s.def,min,max)}return p}
+function presetState(key){let x=defaults();const changes={
+ growth:{cohort:{n:1500,reg:75,timely:80},growth:{n0:1000,s0:800,n1:2000,s1:1050},benchmark:{nB:1500,regB:80,timB:75}},
+ poor:{audit:{u:610,dup:220,missing:160,invalid:60,late:80},missing:{o:400,s:320,q:30},linkage:{missed:140,falseMatch:85},cohort:{reg:50,timely:85}},
+ digital:{selection:{share:60,capA:95,capB:15,outA:85,outB:40},cohort:{reg:55,timely:90},benchmark:{regA:55,timA:95,regB:95,timB:65}},
+ improve:{cohort:{reg:90,timely:85},growth:{s1:1300},audit:{u:970,dup:10,missing:15,invalid:5,late:5},missing:{o:950,s:760,q:65},linkage:{missed:5,falseMatch:2},selection:{capA:95,capB:85},benchmark:{regA:90,timA:90}}
+ }[key]||{};for(const g of Object.keys(x))normalize(g,Object.assign(x[g],changes[g]||{}));return x}
+let lang="ru", light=false, active="cohort", state=defaults(), requested=defaults(), snapshots={A:null,B:null}, snapshotRequested={A:null,B:null}, lastLoad=null, focusNode="n", preset="base";
+function applyRequested(g){state[g]=normalize(g,copy(requested[g]));return state[g]}
+const $=id=>document.getElementById(id), T=(ru,en)=>lang==="ru"?ru:en;
+const C=k=>"var(--"+k+")", esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const F=(v,p=0)=>v===null||!Number.isFinite(v)?"—":new Intl.NumberFormat(lang==="ru"?"ru-RU":"en-US",{maximumFractionDigits:p,minimumFractionDigits:0}).format(v);
+const P=v=>v===null||!Number.isFinite(v)?"—":F(v,2)+"%";
+const sign=(v,p=1)=>v===null||!Number.isFinite(v)?"—":(v>0?"+":v<0?"−":"")+F(Math.abs(v),p);
+const PP=v=>v===null?"—":sign(v,2)+" "+T("п.п.","pp");
+const SP=v=>v===null?"—":sign(v)+"%";
+const num=v=>F(v,1);
+const cols=(arr)=>arr.map(([l,v,c,d=""])=>`<div class="kpi" style="--kc:${C(c)}"><small>${esc(l)}</small><b>${esc(v)}</b><span class="kdesc">${esc(d)}</span></div>`).join("");
+const panel=(h,body,desc="")=>`<article class="panel"><h3>${esc(h)}</h3>${desc?"<p>"+esc(desc)+"</p>":""}${body}</article>`;
+const two=(...a)=>'<div class="twocol">'+a.join("")+"</div>";
+const note=(s,type="")=>`<div class="note ${type}">${esc(s)}</div>`;
+const formula=s=>`<div class="formula">${esc(s)}</div>`;
+const legend=items=>`<div class="legend">${items.map(([name,col])=>`<span><i style="--lc:${C(col)}"></i>${esc(name)}</span>`).join("")}</div>`;
+const table=(headers,rows,cls="")=>`<div class="panel-scroll"><table class="${cls}"><thead><tr>${headers.map(x=>"<th>"+esc(x)+"</th>").join("")}</tr></thead><tbody>${rows.map(row=>"<tr>"+row.map(x=>"<td>"+esc(x)+"</td>").join("")+"</tr>").join("")}</tbody></table></div>`;
+const text=(x,y,s,cls="tick",a="middle")=>`<text class="${cls}" x="${x}" y="${y}" text-anchor="${a}">${esc(s)}</text>`;
+const line=(x1,y1,x2,y2,attrs='class="axis"')=>`<line x1="${x1}" x2="${x2}" y1="${y1}" y2="${y2}" ${attrs}/>`;
+const svg=(body,w=720,h=300,label="")=>`<div class="panel-scroll"><svg class="chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}" xmlns="http://www.w3.org/2000/svg">${body}</svg></div>`;
+function niceMax(v){if(v<=0)return 1;let z=10**Math.floor(Math.log10(v));return [1,1.2,1.5,2,2.5,3,4,5,6,8,10].map(x=>x*z).find(x=>x>=v-1e-10)||10*z}
+function unitN(v){return F(v,1)}
+function bars(labels,series,{max=null,ylabel="",fmt=unitN,percent=false}={}){
+ const W=720,H=300,l=68,r=690,t=38,b=250,values=series.flatMap(s=>s.vals).filter(v=>v!==null&&Number.isFinite(v));
+ const peak=Math.max(0,...values);const top=max===null?niceMax(peak*1.13):Math.max(max,peak);const hi=top||1;
+ const Y=v=>b-(v/hi)*(b-t);let out=text(l,17,ylabel,"axis-title","start");
+ for(let i=0;i<=5;i++){let v=hi*i/5;out+=line(l,Y(v),r,Y(v),i===0?'class="zero"':'class="axis"')+text(l-9,Y(v)+4,percent?F(v,2)+"%":F(v,hi<1?3:1),"tick","end")}
+ const group=(r-l)/labels.length,n=series.length,gap=5,bw=Math.min(60,(group*.72-gap*(n-1))/n);
+ labels.forEach((label,i)=>{
+ const cx=l+(i+.5)*group;out+=text(cx,b+23,label);
+ series.forEach((s,j)=>{const v=s.vals[i],x=cx+(j-(n-1)/2)*(bw+gap);if(v===null||!Number.isFinite(v)){out+=text(x,b-9,"—","value");return}
+ const h=b-Y(v);if(v>0)out+=`<rect x="${x-bw/2}" y="${Y(v)}" width="${bw}" height="${h}" rx="3" fill="${C(s.color)}" opacity=".88"><title>${esc(label+": "+s.name+" · "+fmt(v))}</title></rect>`;
+ out+=text(x,Math.max(22,Y(v)-7),fmt(v),"value");
+ });
+ });return svg(out,W,H,ylabel)+legend(series.map(s=>[s.name,s.color]));
+}
+function horiz(rows,units="",max=null,formatter=units==="%"?v=>F(v,2):num){
+ const actual=rows.map(x=>x[1]).filter(v=>v!==null&&Number.isFinite(v));
+ const hi=Math.max(1,max===null?niceMax(Math.max(0,...actual)*1.02):max,...actual);
+ return '<div class="hchart">'+rows.map(([name,val,c])=>`<div class="hbar" style="--hc:${C(c)}"><span>${esc(name)}</span><div class="htrack"><i style="width:${val===null?0:100*val/hi}%"></i></div><b>${esc(val===null?"—":formatter(val)+units)}</b></div>`).join("")+`<div class="hscale"><span>0</span><span>${esc(formatter(hi)+units)}</span></div></div>`
+}
+function auditRefChart(p,m){
+ const rows=[[T("Сырые записи","Raw rows"),m.raw,"violet"],[T("Уникальные люди","Distinct people"),p.u,"aqua"],[T("Полные записи","Complete records"),m.complete,"amber"],[T("Валидные полные","Valid and complete"),m.valid,"green"],[T("Валидные к сроку","Valid by deadline"),m.ready,"pink"]];
+ const W=720,H=268,l=188,r=658,t=42,b=230;
+ const hi=Math.max(1,niceMax(Math.max(p.n,...rows.map(x=>x[1]))*1.06));
+ const X=v=>l+(v/hi)*(r-l),rowH=(b-t)/rows.length,bh=22;
+ let out="";
+ for(let i=0;i<=5;i++){let v=hi*i/5,x=X(v);out+=line(x,t-4,x,b,i===0?'class="zero"':'class="axis"')+text(x,b+18,F(v,0),"tick","middle")}
+ rows.forEach(([name,v,c],i)=>{
+  const ry=t+i*rowH+(rowH-bh)/2,midY=ry+bh/2+4;
+  out+=text(l-12,midY,name,"tick","end");
+  out+=`<rect x="${l}" y="${ry}" width="${r-l}" height="${bh}" rx="4" fill="var(--inset)" opacity=".75"/>`;
+  if(v>0)out+=`<rect x="${l}" y="${ry}" width="${Math.max(1.5,X(v)-l)}" height="${bh}" rx="4" fill="${C(c)}" opacity=".88"><title>${esc(name+": "+F(v))}</title></rect>`;
+  out+=text(X(v)+8,midY,F(v),"value","start");
+ });
+ const xn=X(p.n);
+ out+=line(xn,t-10,xn,b+4,`stroke="${C("blue")}" stroke-width="2.2" stroke-dasharray="6 5"`);
+ out+=`<text class="value" x="${clamp(xn,l+85,704-85)}" y="${t-17}" text-anchor="middle" style="fill:${C("blue")}">${esc(T("Ожидаемая когорта: ","Expected cohort: ")+F(p.n))}</text>`;
+ return svg(out,W,H,T("Отчётные строки и ожидаемая когорта","Reported rows and expected cohort"))+`<div class="legend"><span><i style="width:16px;height:0;border-radius:0;background:none;border-top:2.5px dashed var(--blue)"></i>${esc(T("Ожидаемая когорта","Expected cohort"))} · ${F(p.n)}</span></div>`;
+}
+function vennLinkage(p,m){
+ const W=720,H=288,fx=18,fy=26,fw=684,fh=234,cy=142,Rmax=84;
+ const solveDist=(r1,r2,target)=>{
+  if(r1<=0||r2<=0||target<=0)return r1+r2;
+  const maxA=Math.PI*Math.min(r1,r2)**2;
+  if(target>=maxA-1e-9)return Math.abs(r1-r2);
+  const lens=d=>{
+   if(d>=r1+r2)return 0;
+   if(d<=Math.abs(r1-r2))return maxA;
+   const a1=Math.acos(clamp((d*d+r1*r1-r2*r2)/(2*d*r1),-1,1)),a2=Math.acos(clamp((d*d+r2*r2-r1*r1)/(2*d*r2),-1,1));
+   const k=(-d+r1+r2)*(d+r1-r2)*(d-r1+r2)*(d+r1+r2);
+   return r1*r1*a1+r2*r2*a2-0.5*Math.sqrt(Math.max(0,k));
+  };
+  let lo=Math.abs(r1-r2),hi=r1+r2;
+  for(let i=0;i<44;i++){const mid=0.5*(lo+hi);if(lens(mid)>target)lo=mid;else hi=mid}
+  return 0.5*(lo+hi);
+ };
+ const rA=p.n>0&&p.a>0?Rmax*Math.sqrt(p.a/p.n):0,rB=p.n>0&&p.b>0?Rmax*Math.sqrt(p.b/p.n):0;
+ let cxA=fx+fw/2,cxB=fx+fw/2,ixW=0,ixMid=fx+fw/2;
+ if(rA>0&&rB>0){
+  const d=m.both===0?rA+rB+24:m.both===Math.min(p.a,p.b)?Math.abs(rA-rB):solveDist(rA,rB,Math.PI*Rmax*Rmax*m.both/p.n);
+  const left=Math.min(-rA,d-rB),right=Math.max(rA,d+rB);
+  cxA=fx+fw/2-(left+right)/2;cxB=cxA+d;
+  const ixL=Math.max(cxA-rA,cxB-rB),ixR=Math.min(cxA+rA,cxB+rB);
+  ixW=Math.max(0,ixR-ixL);ixMid=0.5*(ixL+ixR);
+ }
+ const exactMatch=rA>0&&rB>0&&Math.abs(cxA-cxB)<0.01&&Math.abs(rA-rB)<0.01;
+ const neitherColor=m.neither===0?"green":"red";
+ let out=`<text class="axis-title" x="${fx}" y="15" text-anchor="start" style="font-size:11px">${esc(T("Население реестра","Registry population")+" · "+F(p.n)+" ("+T("круги — истинные данные","circles = true data")+")")}</text>`;
+ out+=`<text class="axis-title" x="${fx+fw}" y="15" text-anchor="end" style="font-size:11px">${esc(T("Оценка пересечения: ","Est. overlap: ")+F(m.estOverlap)+" ("+T("пропущено ","missed ")+F(p.missed)+", "+T("ложных ","false ")+F(p.falseMatch)+")")}</text>`;
+ out+=`<rect x="${fx}" y="${fy}" width="${fw}" height="${fh}" rx="12" fill="var(--inset)" stroke="var(--edge)" stroke-width="1.5" stroke-dasharray="6 4"/>`;
+ if(rA>0)out+=`<circle cx="${cxA.toFixed(2)}" cy="${cy}" r="${rA.toFixed(2)}" fill="${C("aqua")}" fill-opacity=".22"><title>${esc(T("Источник A: ","Source A: ")+F(p.a)+" ("+T("только A: ","A only: ")+F(m.aOnly)+")")}</title></circle>`;
+ if(rB>0)out+=`<circle cx="${cxB.toFixed(2)}" cy="${cy}" r="${rB.toFixed(2)}" fill="${C("violet")}" fill-opacity=".22"><title>${esc(T("Источник B: ","Source B: ")+F(p.b)+" ("+T("только B: ","B only: ")+F(m.bOnly)+")")}</title></circle>`;
+ if(rA>0&&rB>0&&m.both>0)out+=`<defs><clipPath id="vennClipA"><circle cx="${cxA.toFixed(2)}" cy="${cy}" r="${rA.toFixed(2)}"/></clipPath></defs><circle cx="${cxB.toFixed(2)}" cy="${cy}" r="${rB.toFixed(2)}" fill="${C("green")}" fill-opacity=".5" clip-path="url(#vennClipA)"><title>${esc(T("A и B: ","Both: ")+F(m.both))}</title></circle>`;
+ if(rA>0)out+=`<circle cx="${cxA.toFixed(2)}" cy="${cy}" r="${rA.toFixed(2)}" fill="none" stroke="${C("aqua")}" stroke-width="2.2"/>`;
+ if(rB>0)out+=`<circle cx="${cxB.toFixed(2)}" cy="${cy}" r="${rB.toFixed(2)}" fill="none" stroke="${C("violet")}" stroke-width="2.2"${exactMatch?' stroke-dasharray="7 5"':""}/>`;
+ if(rA===0&&rB===0)out+=text(fx+fw/2,cy+4,T("Нет записей в A и B","No records in A or B"),"tick","middle");
+ if(rA>0&&rB>0){
+  if(m.both===0)out+=text(fx+fw/2,43,T("Пересечение: 0","Overlap: 0"),"tick","middle");
+  else if(ixW>=46){
+   if(ixW>=62&&Math.min(rA,rB)>=34)out+=`<text class="value" x="${ixMid.toFixed(2)}" y="${cy-9}" text-anchor="middle" style="fill:${C("green")};font-size:11px">A ∩ B</text><text class="value" x="${ixMid.toFixed(2)}" y="${cy+10}" text-anchor="middle">${esc(F(m.both))}</text>`;
+   else out+=`<text class="value" x="${ixMid.toFixed(2)}" y="${cy+4}" text-anchor="middle">${esc(F(m.both))}</text>`;
+  }else{
+   out+=line(ixMid,47,ixMid,cy-6,`stroke="${C("green")}" stroke-width="1.5" stroke-dasharray="3 3"`);
+   out+=`<text class="value" x="${ixMid.toFixed(2)}" y="43" text-anchor="middle" style="fill:${C("green")}">${esc(T("A и B: ","Both: ")+F(m.both))}</text>`;
+  }
+ }
+ out+=`<text x="${fx+18}" y="${cy-18}" text-anchor="start" style="fill:${C("aqua")};font:700 13px var(--sans)">${esc(T("Источник A","Source A"))}</text>`;
+ out+=`<text x="${fx+18}" y="${cy+4}" text-anchor="start" style="fill:var(--text);font:750 19px var(--sans);font-variant-numeric:tabular-nums">${esc(F(p.a))}</text>`;
+ out+=`<text class="tick" x="${fx+18}" y="${cy+24}" text-anchor="start">${esc(T("Только A: ","A only: ")+F(m.aOnly))}</text>`;
+ out+=`<text x="${fx+fw-18}" y="${cy-18}" text-anchor="end" style="fill:${C("violet")};font:700 13px var(--sans)">${esc(T("Источник B","Source B"))}</text>`;
+ out+=`<text x="${fx+fw-18}" y="${cy+4}" text-anchor="end" style="fill:var(--text);font:750 19px var(--sans);font-variant-numeric:tabular-nums">${esc(F(p.b))}</text>`;
+ out+=`<text class="tick" x="${fx+fw-18}" y="${cy+24}" text-anchor="end">${esc(T("Только B: ","B only: ")+F(m.bOnly))}</text>`;
+ if(rA>0&&cxA-rA>fx+148)out+=line(fx+136,cy,cxA-rA-6,cy,`stroke="${C("aqua")}" stroke-width="1.3" stroke-dasharray="3 3" opacity=".75"`)+`<circle cx="${(cxA-rA-6).toFixed(2)}" cy="${cy}" r="2.5" fill="${C("aqua")}"/>`;
+ if(rB>0&&cxB+rB<fx+fw-148)out+=line(fx+fw-136,cy,cxB+rB+6,cy,`stroke="${C("violet")}" stroke-width="1.3" stroke-dasharray="3 3" opacity=".75"`)+`<circle cx="${(cxB+rB+6).toFixed(2)}" cy="${cy}" r="2.5" fill="${C("violet")}"/>`;
+ out+=`<text class="tick" x="${fx+16}" y="${fy+fh-11}" text-anchor="start">${esc(T("Истинное объединение: ","True union: ")+F(m.unique)+" ("+P(m.actual)+")")}</text>`;
+ out+=`<text x="${fx+fw-16}" y="${fy+fh-11}" text-anchor="end" style="fill:${C(neitherColor)};font:650 12px var(--sans);font-variant-numeric:tabular-nums">${esc(T("Нет ни в A, ни в B: ","In neither A nor B: ")+F(m.neither)+" ("+P(rate(m.neither,p.n))+")")}</text>`;
+ return svg(out,W,H,T("Диаграмма Венна двух реестров","Two-source Venn diagram"))+legend([[T("Только A","A only"),"aqua"],[T("A и B","Both"),"green"],[T("Только B","B only"),"violet"],[T("Нет ни в A, ни в B","In neither A nor B"),neitherColor]]);
+}
+function stack(rows, denominator, label=""){
+ const total=denominator;
+ return `<div class="stackrow"><div class="stackheading"><span>${esc(label)}</span><b>${F(total,1)}</b></div><div class="stackbar">${total>0?rows.filter(x=>x[1]>0).map(([name,v,c])=>`<span style="width:${100*v/total}%;background:${C(c)}" title="${esc(name+": "+F(v,1))}">${v/total>.11?esc(F(v,1)):""}</span>`).join(""):""}</div></div>`+legend(rows.map(([name,v,c])=>[name+" · "+F(v,1),c]))
+}
+function curveMissing(p,m){
+ const l=68,r=690,t=42,b=245,X=v=>l+(r-l)*v/100,Y=v=>b-(b-t)*v/100;
+ let out=text(l,17,T("Положительный исход, %","Positive outcome, %"),"axis-title","start");
+ for(let i=0;i<=100;i+=20){out+=line(l,Y(i),r,Y(i))+text(l-9,Y(i)+4,String(i)+"%","tick","end")+line(X(i),t,X(i),b)+text(X(i),b+20,String(i)+"%")}
+ out+=`<path d="M${X(0)} ${Y(m.lo)} L${X(100)} ${Y(m.hi)} L${X(100)} ${b} L${X(0)} ${b} Z" fill="${C("violet")}" opacity=".1"/>`;
+ out+=line(X(0),Y(m.lo),X(100),Y(m.hi),`stroke="${C("violet")}" stroke-width="3"`)+line(l,Y(p.target),r,Y(p.target),`stroke="${C("amber")}" stroke-width="2" stroke-dasharray="6 5"`)+line(X(p.q),b,X(p.q),Y(m.estimate),`stroke="${C("violet")}" stroke-dasharray="4 5"`);
+ out+=`<circle cx="${X(p.q)}" cy="${Y(m.estimate)}" r="6.5" fill="${C("violet")}" stroke="var(--text)" stroke-width="2"/>`+text(clamp(X(p.q),l+36,r-36),Math.max(26,Y(m.estimate)-12),P(m.estimate),"value")+text((l+r)/2,289,T("Доля успеха среди неизвестных исходов, %","Success rate among unobserved outcomes, %"),"axis-title");
+ return svg(out,720,300,T("Анализ чувствительности к пропускам","Missing-outcome sensitivity"))+legend([[T("Сценарная оценка","Scenario estimate"),"violet"],[T("Целевой уровень","Target"),"amber"]]);
+}
+function intervalMissing(m){
+ const l=128,r=686,X=v=>l+(r-l)*v/100,y=76;let out="";
+ for(let i=0;i<=100;i+=20)out+=line(X(i),56,X(i),156)+text(X(i),176,i+"%");
+ out+=text(l-12,y+4,T("Границы","Bounds"),"tick","end");
+ out+=text(l-12,132,T("Наблюдаемое","Observed"),"tick","end");
+ out+=line(X(m.lo),y,X(m.hi),y,`stroke="${C("amber")}" stroke-width="13" stroke-linecap="round"`);
+ out+=`<circle cx="${X(m.lo)}" cy="${y}" r="5" fill="${C("amber")}"/><circle cx="${X(m.hi)}" cy="${y}" r="5" fill="${C("amber")}"/><circle cx="${X(m.estimate)}" cy="${y}" r="7" fill="${C("violet")}" stroke="var(--panel)" stroke-width="2"/>`;
+ out+=text(clamp((X(m.lo)+X(m.hi))/2,l+50,r-50),y-22,P(m.lo)+" — "+P(m.hi),"value");
+ if(m.obs!==null)out+=`<circle cx="${X(m.obs)}" cy="128" r="6" fill="${C("green")}"/>`+text(clamp(X(m.obs),l+25,r-25),148,P(m.obs),"value");
+ else out+=`<text class="tick" x="${(l+r)/2}" y="132" text-anchor="middle" style="paint-order:stroke;stroke:var(--panel);stroke-width:4;stroke-linejoin:round">${esc("— ("+T("нет известных исходов","no known outcomes")+")")}</text>`;
+ out+=text(clamp(X(m.estimate),l+30,r-30),y+22,P(m.estimate),"value");
+ out+=text((l+r)/2,200,T("Доля положительного исхода, %","Positive outcome rate, %"),"axis-title");
+ return svg(out,720,210,T("Границы истинного охвата и наблюдаемый результат","Full-population bounds and observed result"))+legend([[T("Допустимый интервал","Identification bounds"),"amber"],[T("Сценарная оценка","Scenario estimate"),"violet"],[T("Среди известных исходов","Known outcomes only"),"green"]]);
+}
+function showKpis(items){$("kpis").innerHTML=cols(items)}
+function renderCohort(p,m){
+ showKpis([[T("Нуждаются","Eligible"),F(m.n),"blue",T("Целевая когорта","Target cohort")],[T("Зарегистрированы","Registered"),F(m.r),"violet",P(m.regRate)],[T("Получили вовремя","Timely care"),F(m.t),"green",T("Уникальные люди","Unique people")],[T("Среди записанных","Among registered"),P(m.conditional),"aqua",F(m.t)+" / "+F(m.r)],[T("Охват потребности","Population coverage"),P(m.coverage),"amber",F(m.t)+" / "+F(m.n)]]);
+ const nodes=[["n",T("Нуждаются в помощи","Eligible for care"),m.n,"blue",T("Весь знаменатель","Full denominator")],["r",T("Зарегистрированы","Registered"),m.r,"violet",P(m.regRate)],["t",T("Помощь вовремя","Timely care"),m.t,"green",P(m.coverage)],["notRegistered",T("Без регистрации","Not registered"),m.notRegistered,"red",P(rate(m.notRegistered,m.n))],["late",T("Не получено вовремя","Not timely"),m.late,"amber",P(rate(m.late,m.n))]];
+ const connector=(mobile,second)=>{
+ const cls="flow-connector "+(mobile?"mobile":"desktop")+"-connector "+(second?"c2":"c1");
+ const paths=mobile?(second?["M25 0 V28 M22 22 L25 28 28 22","M25 0 V10 H75 V28 M72 22 L75 28 78 22"]:["M50 0 V10 H25 V28 M22 22 L25 28 28 22","M50 0 V10 H75 V28 M72 22 L75 28 78 22"]):(second?["M0 50 H31 M25 44 L31 50 25 56","M0 50 H16 V150 H31 M25 144 L31 150 25 156"]:["M0 100 H16 V50 H31 M25 44 L31 50 25 56","M0 100 H16 V150 H31 M25 144 L31 150 25 156"]);
+ const colors=second?["green","amber"]:["violet","red"], ends=second?["t","late"]:["r","notRegistered"];
+ return `<svg class="${cls}" viewBox="${mobile?"0 0 100 30":"0 0 34 200"}" preserveAspectRatio="none" aria-hidden="true">${paths.map((d,i)=>`<path d="${d}" fill="none" stroke="${C(colors[i])}" stroke-width="${focusNode===ends[i]||focusNode===(second?"r":"n")?2.5:1.5}" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" opacity="${focusNode===ends[i]||focusNode===(second?"r":"n")?1:.65}"/>`).join("")}</svg>`;
+ };
+ let flow='<div class="flowgrid">'+[nodes[0],nodes[1],nodes[3],nodes[2],nodes[4]].map(([id,name,v,c,ds])=>`<button type="button" data-node="${id}" class="flow-node ${focusNode===id?"active":""}" style="--fc:${C(c)}" aria-pressed="${focusNode===id}"><small>${esc(name)}</small><b>${F(v)}</b><span>${esc(ds)}</span></button>`).join("")+connector(false,false)+connector(false,true)+connector(true,false)+connector(true,true)+"</div>";
+ const detail={n:T("Кого считаем? Все уникальные люди, отвечающие критериям потребности в заданном периоде.","Who counts? All distinct eligible people within the defined period."),r:T("Доступ к регистрации. Не равен доступу к своевременной помощи.","Access to registration is not access to timely care."),t:T("Один и тот же числитель: люди, получившие помощь в срок.","The same numerator: people receiving care on time."),notRegistered:T("Скрытая потребность: эти люди не входят в знаменатель зарегистрированных.","Hidden need: these people are excluded from the registered denominator."),late:T("Зарегистрированные, не получившие своевременную помощь: число не равно числу окончательно отказавшихся.","Registered people without timely care; this is not necessarily permanent dropout.")}[focusNode];
+ return panel(T("Маршрут измерения охвата","Coverage measurement pathway"),flow+note(detail)+stack([[T("Вовремя","Timely"),m.t,"green"],[T("Не вовремя","Not timely"),m.late,"amber"],[T("Без регистрации","Not registered"),m.notRegistered,"red"]],m.n,T("Разбиение целевой популяции","Partition of the target population")))+two(panel(T("Три разных показателя, %","Three different indicators, %"),horiz([[T("Доступ к записи","Registration access"),m.regRate,"violet"],[T("Своевременно среди записанных","Timely among registered"),m.conditional,"aqua"],[T("Охват потребности","Population coverage"),m.coverage,"green"]],"%",100)),panel(T("Паспорт KPI","KPI specification"),table([T("Характеристика","Characteristic"),T("Значение","Value"),T("Интерпретация","Interpretation")],[[T("Единица","Unit"),T("Человек","Person"),T("Уникальные лица","Distinct persons")],[T("Числитель","Numerator"),F(m.t),T("Помощь в срок","Care within window")],[T("Знаменатель 1","Denominator 1"),F(m.r),T("Уже записанные","Already registered")],[T("Знаменатель 2","Denominator 2"),F(m.n),T("Все нуждающиеся","All eligible")]],"metric-table")+formula(F(m.t)+" / "+F(m.r)+" = "+P(m.conditional)+"  ·  "+F(m.t)+" / "+F(m.n)+" = "+P(m.coverage))+note(T("Ползунки задают сценарные доли; число людей округляется до целого после каждого этапа. Поэтому фактические доли могут отличаться от заданных, особенно в малых когортах. При нулевом знаменателе доля не определена (—).","Sliders set scenario rates; counts are rounded to whole people at each stage. Actual rates may therefore differ from inputs, especially in small cohorts. A zero denominator yields an undefined rate (—)."))))
+}
+function renderGrowth(p,m){
+ showKpis([[T("Охват · период 1","Coverage · period 1"),P(m.r0),"blue",F(p.s0)+" / "+F(p.n0)],[T("Охват · период 2","Coverage · period 2"),P(m.r1),"aqua",F(p.s1)+" / "+F(p.n1)],[T("Изменение охвата","Coverage change"),PP(m.delta),m.delta<0?"red":"green",T("Абсолютное изменение","Absolute change")],[T("Изменение объёма","Volume change"),SP(m.volume),"violet",T("Относительно периода 1","Relative to period 1")],[T("Доп. помощь до цели","Extra care to target"),F(m.extra),"amber",T("Цель: ","Target: ")+P(p.target)]]);
+ const periods=[T("Период 1","Period 1"),T("Период 2","Period 2")];
+ return two(panel(T("Числитель и знаменатель","Numerator and denominator"),bars(periods,[{name:T("Нуждаются","Eligible"),color:"blue",vals:[p.n0,p.n1]},{name:T("Получили помощь","Received care"),color:"green",vals:[p.s0,p.s1]}],{ylabel:T("Человек","People")})),panel(T("Охват, %","Coverage, %"),bars(periods,[{name:T("Охват","Coverage"),color:"aqua",vals:[m.r0,m.r1]}],{max:100,percent:true,fmt:P})))+panel(T("Неудовлетворённая потребность","Unmet need"),stack([[T("Получили","Served"),p.s0,"green"],[T("Не получили","Unmet"),m.unmet0,"red"]],p.n0,periods[0])+stack([[T("Получили","Served"),p.s1,"green"],[T("Не получили","Unmet"),m.unmet1,"red"]],p.n1,periods[1])+formula(T("Требуемый числитель = ","Required numerator = ")+F(m.target)+" · "+T("Дополнительно: ","Additional: ")+F(m.extra))+table([T("Индикатор","Indicator"),T("Изменение","Change")],[[T("Размер популяции","Population size"),SP(m.pop)],[T("Охват (относительное изменение)","Coverage (relative change)"),SP(m.relative)],[T("Не получили помощь","Unmet need"),sign(m.unmet1-m.unmet0,0)]])+note(m.volume!==null&&m.volume>0&&m.delta<0?T("Рост объёма сопровождается снижением охвата: числитель растёт медленнее знаменателя.","Volume rises while coverage falls: the numerator grows more slowly than the denominator."):T("Сопоставьте критерии включения и периоды наблюдения. Рост объёма сам по себе не доказывает улучшение доступа.","Check inclusion criteria and periods. Volume growth alone does not establish better access."),"warn"))
+}
+function renderAudit(p,m){
+ showKpis([[T("Сырые строки","Raw rows"),F(m.raw),"violet",T("Включая лишние копии","Including extra copies")],[T("Охват учёта","Capture rate"),P(m.capture),"aqua",F(p.u)+" / "+F(p.n)],[T("Доля копий","Duplicate rate"),P(m.dupRate),"amber",F(p.dup)+" / "+F(m.raw)],[T("Валидны среди учтённых","Valid among captured"),P(m.validUnique),"green",F(m.valid)+" / "+F(p.u)],[T("Валидны в когорте","Valid in cohort"),P(m.validPop),"blue",F(m.valid)+" / "+F(p.n)]]);
+ return panel(T("Отчётные строки → пригодные данные","Reported rows → usable data"),auditRefChart(p,m),T("Одна ожидаемая запись на человека. Сырые строки могут превышать размер когорты.","One expected record per person. Raw row counts may exceed the cohort size."))+two(panel(T("Аудит уникальных людей","Audit of distinct people"),stack([[T("Валидны к сроку","Valid by deadline"),m.ready,"green"],[T("Валидны, опоздали","Valid but late"),p.late,"pink"],[T("Неполны","Incomplete"),p.missing,"amber"],[T("Полны, но некорректны","Complete but invalid"),p.invalid,"red"],[T("Нет записи","Not captured"),m.unreported,"blue"]],p.n,T("Вся ожидаемая когорта","Entire expected cohort"))+horiz([[T("Уникальные / ожидание","Distinct / expected"),m.capture,"aqua"],[T("Валидные / ожидание","Valid / expected"),m.validPop,"green"],[T("Валидные к сроку / ожидание","Valid by deadline / expected"),m.readyRate,"pink"]],"%",100)+note(T("Сырые строки / ожидаемая когорта: ","Raw rows / expected cohort: ")+P(m.rawRatio)+T(" — отношение строк к людям, не доля людей. Может превышать 100%."," — rows relative to people, not a proportion of people. May exceed 100%."))),panel(T("Проверка качества данных","Data quality checks"),table([T("Метрика","Metric"),T("Значение","Value"),T("Что измеряет","Measures")],[[T("Полнота учтённых","Completeness"),P(m.completeRate),T("Полные / уникальные","Complete / distinct")],[T("Некорректность","Invalidity"),P(m.invalidRate),T("Некорректные / полные","Invalid / complete")],[T("Копии","Duplicates"),P(m.dupRate),T("Лишние / сырые строки","Extra / raw rows")],[T("Пригодность когорты","Usable cohort"),P(m.validPop),T("Валидные / ожидаемые","Valid / expected")],[T("Своевременность учёта","Reporting timeliness"),P(m.timelyRate),T("Валидные к сроку / валидные","Valid by deadline / valid")],[T("Готовность к отчёту","Report readiness"),P(m.readyRate),T("Валидные к сроку / ожидаемые","Valid by deadline / expected")]],"metric-table")+formula(F(m.raw)+" − "+F(p.dup)+" − "+F(p.missing)+" − "+F(p.invalid)+" = "+F(m.valid))+note(T("Проверки последовательны: копии удалены до оценки полноты, некорректные записи выделены среди полных. Опоздавшие — отдельное подмножество валидных. Дефекты не суммируются дважды.","Checks are sequential: duplicates are removed before completeness checks, and invalid records are among complete records. Late records are a separate subset of valid records. No double-counting."))))+note(T("Высокая техническая полнота не гарантирует клиническую достоверность. Пропуск записи не означает отсутствие лечения; необходима сверка с первичным источником.","High technical completeness does not ensure clinical accuracy. Missing records do not imply no treatment; reconcile with the primary source."),"warn")
+}
+function renderMissing(p,m){
+ showKpis([[T("Исход известен","Outcome known"),P(rate(p.o,p.n)),"aqua",F(p.o)+" / "+F(p.n)],[T("Исход неизвестен","Unknown outcome"),F(m.m),"amber",P(rate(m.m,p.n))],[T("Среди известных","Among known"),P(m.obs),"green",F(p.s)+" / "+F(p.o)],[T("Сценарная оценка","Scenario estimate"),P(m.estimate),"violet",T("Зависит от допущения","Assumption-dependent")],[T("Ширина границ","Bounds width"),F(m.width,1)+" "+T("п.п.","pp"),"red",P(m.lo)+" — "+P(m.hi)]]);
+ const need=m.m===0?T("Пропусков нет — результат известен для всей когорты.","No missing outcomes: the full cohort outcome is known."):m.needed<=0?T("Цель достигнута даже при нулевом успехе среди пропусков.","Target is met even if no missing outcomes are positive."):m.needed>100?T("Цель недостижима даже при 100% успеха среди пропусков.","Target is unattainable even if all missing outcomes are positive."):T("Для достижения цели требуется не менее ","To reach the target, at least ")+P(m.needed)+T(" успеха среди неизвестных (в сценарной модели)."," success rate among unobserved outcomes (in the scenario model).");
+ return panel(T("Состав исходов","Outcome composition"),stack([[T("Известный успех","Known success"),p.s,"green"],[T("Известный неуспех","Known non-success"),p.o-p.s,"red"],[T("Неизвестно","Unknown"),m.m,"amber"]],p.n,T("Вся когорта","Full cohort"))+intervalMissing(m),T("Границы — логически возможные значения, а не доверительный интервал.","Bounds are logically possible values, not a confidence interval."))+panel(T("Анализ чувствительности к неизвестным исходам","Sensitivity to missing outcomes"),curveMissing(p,m)+formula("("+F(p.s)+" + "+F(m.m)+" × "+F(p.q)+"%) / "+F(p.n)+" = "+P(m.estimate))+note(need,"warn")+note(T("Наблюдаемая доля не идентифицирует долю во всей популяции без предположений. Оценка при выбранном q — сценарий, а не восстановленный факт.","The observed rate does not identify the population rate without assumptions. The chosen q is a scenario, not an observed fact.")))
+}
+function renderLinkage(p,m){
+ showKpis([[T("Истинное пересечение","True overlap"),F(m.both),"green",T("Уникальные в обоих","Distinct in both")],[T("Наивная сумма","Naive sum"),F(p.a+p.b),"violet",P(m.naive)],[T("Истинные уникальные","True distinct"),F(m.unique),"aqua",P(m.actual)],[T("Оценка после связывания","Estimated after linkage"),F(m.estUnique),"blue",P(m.apparent)],[T("Ошибка числа людей","Count error"),sign(m.delta,0),m.delta===0?"green":"red",T("Завышение / занижение","Overcount / undercount")]]);
+ return panel(T("Сверка двух реестров","Reconciliation of two sources"),vennLinkage(p,m)+stack([[T("Только A","A only"),m.aOnly,"aqua"],[T("A и B","Both"),m.both,"green"],[T("Только B","B only"),m.bOnly,"violet"],[T("Нет ни в A, ни в B","In neither A nor B"),m.neither,m.neither===0?"green":"red"]],p.n,T("Все люди реестра","Registry population"))+formula(F(p.a)+" + "+F(p.b)+" − "+F(m.both)+" = "+F(m.unique))+note(T("Известное пересечение здесь — эталон учебной модели, который в реальном аудите оценивают по проверенной выборке.","True overlap here is a teaching-model ground truth, which in practice is estimated using validated records.")))+two(panel(T("Охват до и после связывания","Coverage before and after linkage"),horiz([[T("Наивная сумма","Naive sum"),m.naive,"violet"],[T("Истинное объединение","True union"),m.actual,"aqua"],[T("Оценка связывания","Estimated union"),m.apparent,"blue"]],"%",Math.max(100,m.naive,m.apparent))+note(m.apparent>100?T("Расчётная доля больше 100% — сигнал ошибки связывания или реестра, не допустимый истинный охват.","Estimated share exceeds 100%: a linkage or registry quality signal, not a valid true coverage rate."):T("Ошибочные совпадения уменьшают оценку уникальных, пропущенные — увеличивают.","False links reduce the estimated unique count; missed links increase it."),"warn")),panel(T("Контроль качества связывания","Linkage quality checks"),table([T("Метрика","Metric"),T("Значение","Value")],[[T("Истинные совпадения","True matches"),F(m.both)],[T("Связано правильно","Correctly linked"),F(m.both-p.missed)],[T("Пропущено","Missed"),F(p.missed)],[T("Ложные связи","False links"),F(p.falseMatch)],[T("Оценка пересечения","Estimated overlap"),F(m.estOverlap)],[T("Precision (точность связей)","Precision"),P(rate(m.both-p.missed,m.estOverlap))],[T("Recall (полнота связей)","Recall"),P(rate(m.both-p.missed,m.both))]])+note(T("Допущение: связи один к одному; ложные связи образованы между действительно непересекающимися записями. Временно совпавшие ID не являются доказательством личности.","Assumption: one-to-one linkage; false links are formed between truly non-overlapping records. Matching IDs alone do not establish identity."))))
+}
+function renderSelection(p,m){
+ showKpis([[T("Охват учёта","Capture rate"),P(m.capture),"aqua",T("Ожидаемая выборка","Expected sample")],[T("Истинный охват","True coverage"),P(m.pop),"green",T("Вся популяция (модель)","Full population (model)")],[T("Наблюдаемый охват","Observed coverage"),P(m.observed),"pink",T("Только учтённые","Captured only")],[T("Смещение KPI","KPI bias"),PP(m.bias),m.bias===null?"blue":Math.abs(m.bias)>.01?"red":"green",T("Наблюдаемый − истинный","Observed − true")],[T("Перевзвешенный","Reweighted"),P(m.reweighted),"amber",T("По структуре популяции","Population composition") ]]);
+ const rows=[[T("A · доступ к цифровому каналу","A · digital access"),num(m.a),num(m.oa),P(p.outA)],[T("B · ограниченный доступ","B · limited access"),num(m.b),num(m.ob),P(p.outB)]];
+ return two(panel(T("Структура популяции и выборки","Population and sample composition"),stack([[T("Группа A","Group A"),m.a,"aqua"],[T("Группа B","Group B"),m.b,"pink"]],p.n,T("Популяция","Population"))+stack([[T("Группа A","Group A"),m.oa,"aqua"],[T("Группа B","Group B"),m.ob,"pink"]],m.oa+m.ob,T("Ожидаемая наблюдаемая выборка","Expected observed sample"))+note(T("В выборке доля A: ","Group A share in sample: ")+P(m.sampleShare)+T("; в популяции: ","; in population: ")+P(m.popShare))),panel(T("Истинный, наблюдаемый и перевзвешенный KPI","True, observed and reweighted KPI"),horiz([[T("Истинный","True"),m.pop,"green"],[T("Наблюдаемый","Observed"),m.observed,"pink"],[T("Перевзвешенный","Reweighted"),m.reweighted,"amber"]],"%",100)+note(T("Без представительства каждой непустой группы перевзвешенный KPI не определяется.","Without observations in each nonempty group, the reweighted KPI is undefined."),"warn")))+panel(T("Расчёт по группам","Group-level calculation"),table([T("Группа","Group"),T("Популяция","Population"),T("Учтены (ожид.)","Captured (exp.)"),T("Охват","Coverage")],rows)+formula(T("Наблюдаемый KPI = ","Observed KPI = ")+num(m.osa+m.osb)+" / "+num(m.oa+m.ob)+" = "+P(m.observed))+note(T("Учебная модель: попадание в данные независимо от исхода внутри каждой группы. Поэтому с истинными долями групп и ненулевым наблюдением перевзвешивание устраняет смещение по этим группам. Это не коррекция клинического риска и не причинный эффект. Прямая стандартизация и case mix относятся к симулятору 2. Дробные числа — математические ожидания.","Teaching model: capture is independent of outcomes within each group. Reweighting by true group shares with positive capture removes this group-related bias. This is not clinical risk adjustment or a causal effect. Direct standardization and case mix belong to Simulator 2. Fractional counts are expectations.")))
+}
+function renderBenchmark(p,m){
+ const a=m.a,b=m.b;
+ const lead=v=>v===null?"—":v>1e-9?"A":v< -1e-9?"B":T("Равенство","Tie");
+ showKpis([[T("A · охват потребности","A · population coverage"),P(a.coverage),"blue",F(a.t)+" / "+F(a.n)],[T("B · охват потребности","B · population coverage"),P(b.coverage),"violet",F(b.t)+" / "+F(b.n)],[T("Лидер среди записанных","Leader among registered"),lead(m.c),"aqua",PP(m.c)+" · A−B"],[T("Лидер по потребности","Population leader"),lead(m.d),"green",PP(m.d)+" · A−B"],[T("Смена лидера","Rank reversal"),m.c===null?T("Нет данных","Undefined"):m.reversal?T("Да","Yes"):T("Нет","No"),m.reversal?"red":"amber",T("При смене знаменателя","When denominator changes")]]);
+ return panel(T("Рейтинг организаций зависит от знаменателя","Organisation ranking depends on denominator"),bars([T("Среди записанных","Among registered"),T("Среди нуждающихся","Among eligible")],[{name:T("Клиника A","Clinic A"),color:"blue",vals:[a.conditional,a.coverage]},{name:T("Клиника B","Clinic B"),color:"violet",vals:[b.conditional,b.coverage]}],{max:100,percent:true,fmt:P})+note(m.reversal?T("Лидер меняется. Показатель среди записанных исключает людей, не сумевших зарегистрироваться. Это смена измеряемой совокупности, не парадокс Симпсона.","The leader changes. The registered-denominator indicator excludes people unable to register. This changes the measured population; it is not Simpson's paradox."):T("Даже без смены лидера разные знаменатели отвечают на разные вопросы. Сравнение качества требует единого определения.","Even without rank reversal, different denominators answer different questions. Comparing quality requires a common definition."),"warn"))+panel(T("Состав обеих когорт","Composition of both cohorts"),stack([[T("Вовремя","Timely"),a.t,"green"],[T("Не вовремя","Not timely"),a.late,"amber"],[T("Без записи","Not registered"),a.notRegistered,"red"]],a.n,T("Клиника A","Clinic A"))+stack([[T("Вовремя","Timely"),b.t,"green"],[T("Не вовремя","Not timely"),b.late,"amber"],[T("Без записи","Not registered"),b.notRegistered,"red"]],b.n,T("Клиника B","Clinic B"))+table([T("Показатель","Indicator"),"A","B"],[[T("Регистрация","Registration"),P(a.regRate),P(b.regRate)],[T("Число своевременных","Timely count"),F(a.t),F(b.t)],[T("Среди зарегистрированных","Among registered"),P(a.conditional),P(b.conditional)],[T("Среди нуждающихся","Among eligible"),P(a.coverage),P(b.coverage)]])+note(T("Проценты на ползунках — сценарные доли. В таблице и на графике показаны фактические доли после округления численности до целых людей.","Slider percentages are scenario rates. The table and chart show realized rates after rounding counts to whole people.")))
+}
+function renderExposure(p,m){
+ const maxVal=Math.max(0,...[m.perA,m.perB,m.rateA,m.rateB].filter(v=>v!==null&&Number.isFinite(v)));
+ const fmtRate=v=>F(v,maxVal>0&&niceMax(maxVal*1.13)<1?3:2),fmtRatio=v=>F(v,v!==null&&v>0&&v<0.01?6:2);
+ showKpis([[T("A · человеко-лет","A · person-years"),num(m.ptA),"blue",F(p.nA)+" × "+F(p.monthA)+"/12"],[T("B · человеко-лет","B · person-years"),num(m.ptB),"violet",F(p.nB)+" × "+F(p.monthB)+"/12"],[T("A · на 100 чел.-лет","A · per 100 PY"),fmtRate(m.rateA),"blue",T("Интенсивность событий","Event rate")],[T("B · на 100 чел.-лет","B · per 100 PY"),fmtRate(m.rateB),"violet",T("Интенсивность событий","Event rate")],[T("Отношение B/A","Rate ratio B/A"),fmtRatio(m.ratio),"amber",T("Сравнение интенсивностей","Rate comparison")]]);
+ return two(panel(T("Число событий и время наблюдения","Events and observation time"),table([T("Показатель","Indicator"),"A","B"],[[T("Человек","People"),F(p.nA),F(p.nB)],[T("Месяцев наблюдения","Months observed"),F(p.monthA),F(p.monthB)],[T("Число событий","Event count"),F(p.evA),F(p.evB)],[T("Человеко-лет","Person-years"),num(m.ptA),num(m.ptB)]])),panel(T("На 100 человек vs на 100 человеко-лет","Per 100 people vs per 100 person-years"),bars([T("На 100 человек","Per 100 people"),T("На 100 чел.-лет","Per 100 PY")],[{name:"A",color:"blue",vals:[m.perA,m.rateA]},{name:"B",color:"violet",vals:[m.perB,m.rateB]}],{ylabel:T("Событий на 100 ед.","Events per 100 units"),fmt:fmtRate})))+panel(T("Интенсивность событий","Event rate"),formula("A: "+F(p.evA)+" / "+num(m.ptA)+" × 100 = "+fmtRate(m.rateA))+formula("B: "+F(p.evB)+" / "+num(m.ptB)+" × 100 = "+fmtRate(m.rateB))+note(T("Человеко-время — сумма времени под риском; для учебного примера все лица внутри когорты имеют одинаковое время. События могут повторяться, поэтому показатели не являются долями пациентов и потенциально превышают 100.","Person-time is total time at risk; in this teaching example every person in a cohort contributes equal time. Events may repeat, so these are not patient percentages and can exceed 100."),"warn")+note(T("Сравнение интенсивностей не доказывает разницу качества или причинность; клинический риск рассматривается во втором симуляторе.","Comparing event rates does not prove quality differences or causality; clinical risk is covered in the second simulator.")))
+}
+const renderers={cohort:renderCohort,growth:renderGrowth,audit:renderAudit,missing:renderMissing,linkage:renderLinkage,selection:renderSelection,benchmark:renderBenchmark,exposure:renderExposure};
+const presets=[["base","Базовый сценарий","Baseline"],["growth","Расширение популяции","Population growth"],["poor","Низкое качество данных","Poor data quality"],["digital","Цифровой разрыв","Digital divide"],["improve","Улучшение учёта и доступа","Better capture and access"],["custom","Пользовательские параметры","Custom parameters"]];
+function metrics(s){const c=model.cohort(s.cohort),g=model.growth(s.growth),a=model.audit(s.audit),m=model.missing(s.missing),l=model.linkage(s.linkage),d=model.selection(s.selection),b=model.benchmark(s.benchmark),e=model.exposure(s.exposure);
+ return [
+ ["cohort",T("Охват потребности","Population coverage"),c.coverage,"pct"],
+ ["cohort",T("Своевременность среди записанных","Timely among registered"),c.conditional,"pct"],
+ ["growth",T("Изменение охвата","Coverage change"),g.delta,"pp"],
+ ["growth",T("Дополнительные пациенты до цели","Additional patients to target"),g.extra,"people"],
+ ["audit",T("Пригодная когорта","Usable cohort"),a.validPop,"pct"],
+ ["audit",T("Доля дубликатов","Duplicate rate"),a.dupRate,"pct"],
+ ["missing",T("Среди известных исходов","Among known outcomes"),m.obs,"pct"],
+ ["missing",T("Сценарный исход с пропусками","Scenario outcome with missingness"),m.estimate,"pct"],
+ ["missing",T("Ширина границ","Bounds width"),m.width,"pp"],
+ ["linkage",T("Охват после связывания (оценка)","Coverage after linkage (estimated)"),l.apparent,"pct"],
+ ["linkage",T("Ошибка числа уникальных","Distinct count error"),l.delta,"people"],
+ ["selection",T("Смещение цифровой выборки","Digital sample bias"),d.bias,"pp"],
+ ["benchmark",T("Охват клиники A − B","Clinic A − B coverage"),b.d,"pp"],
+ ["exposure",T("Отношение интенсивностей B/A","Rate ratio B/A"),e.ratio,"ratio"],
+ ["audit",T("Готовность к отчёту","Report readiness"),a.readyRate,"pct"]
+ ]}
+function fmtMetric(v,u){return u==="pct"?P(v):u==="pp"?PP(v):F(v,u==="ratio"&&v!==null&&v>0&&v<0.01?6:2)}
+function renderCase(){
+ const now=metrics(state),ma=snapshots.A?metrics(snapshots.A):null,mb=snapshots.B?metrics(snapshots.B):null;
+ const sv=(m,i)=>m?fmtMetric(m[i][2],m[i][3]):"—";
+ const obs=now.map(([g,l,v,u],i)=>[l,fmtMetric(v,u),sv(ma,i),sv(mb,i),ma&&mb?(u==="pct"||u==="pp"?PP(diff(mb[i][2],ma[i][2])):sign(diff(mb[i][2],ma[i][2]),2)):"—"]);
+ const label=g=>{let t=tabs.find(t=>t[0]===g);return T(t[1],t[2])};
+ const loadNotice=lastLoad?note(loadMessage()):"";
+ const compare=ma&&mb?panel(T("Сравнение сохранённых сценариев","Saved scenario comparison"),bars([T("Охват","Coverage"),T("Пригодность","Usability"),T("Исход (сц.)","Outcome (scenario)")],[{name:T("Сценарий A","Scenario A"),color:"blue",vals:[ma[0][2],ma[4][2],ma[7][2]]},{name:T("Сценарий B","Scenario B"),color:"violet",vals:[mb[0][2],mb[4][2],mb[7][2]]}],{max:100,percent:true,fmt:P})+note(T("Три выбранных показателя относятся к разным учебным модулям; не складывайте их и не трактуйте как единый эффект вмешательства.","These three indicators belong to separate teaching modules; do not add them or interpret them as a single intervention effect."))):"";
+ const tasks=panel(T("Практикум для MBA · 30–40 минут","MBA exercise · 30–40 minutes"),
+ '<p>'+esc(T("Вы — аналитик сети медицинских организаций. Руководство заявляет об улучшении доступности, поскольку растёт число услуг и доля успешных цифровых записей. Проверьте обоснованность отчёта.","You are an analyst of a healthcare network. Management claims access has improved because service volumes and successful online bookings rose. Assess the claim."))+"</p><ol class='case-list'>"+
+ [T("В базовом сценарии сохраните A. Назовите два KPI, использующих один числитель, но разные знаменатели; объясните их смысл.","Save the baseline as A. Identify two KPIs using the same numerator but different denominators; explain their meaning."),T("Выберите «Расширение популяции». Рассчитайте дополнительное число пациентов до целевого охвата; объясните расхождение динамики объёма и охвата.","Select Population growth. Calculate the additional patients to reach the target and explain the difference between volume and coverage trends."),T("Выберите «Низкое качество данных». Проверьте дубликаты, полноту и границы исхода. Назовите, какие проверки и источники нужны для исправления данных.","Select Poor data quality. Review duplicates, completeness and outcome bounds. Identify necessary data checks and sources."),T("Выберите «Цифровой разрыв». Объясните величину и знак смещения. Предложите, как получить сведения о тех, кто не использует цифровой канал.","Select Digital divide. Explain the magnitude and sign of bias. Suggest how to obtain information about people who do not use the digital channel."),T("Выберите собственные параметры, обоснуйте каждое изменение, сохраните B. Представьте вывод в 80–120 слов: какие KPI оставить, какие данные проверить, какие решения пока нельзя обосновать.","Choose and justify your own parameters, then save B. Present a conclusion in 80–120 words: which KPIs to retain, which data to validate, and which decisions remain unsupported.")].map(x=>"<li>"+esc(x)+"</li>").join("")+'</ol>'+note(T("В обосновании отделяйте фактическое наблюдение, учебные допущения и интерпретацию. Модели не предназначены для клинических решений.","Separate observed facts, teaching assumptions and interpretation. Models are not intended for clinical decisions.")));
+ const answers=panel(T("Контрольный пример","Worked checks"),'<details><summary>'+esc(T("Показать ответы для базовых параметров","Show baseline answers"))+'</summary>'+
+ table([T("Проверка","Check"),T("Ответ","Answer")],[[T("Своевременная помощь","Timely care"),"560 / 700 = 80%; 560 / 1 000 = 56%"],[T("Динамика охвата","Coverage trend"),T("80% → 60%; −20 п.п.; ещё 300 человек до 80%","80% → 60%; −20 pp; 300 more people to reach 80%")],[T("Качество","Quality"),"920 − 40 − 50 = 830; 83%"],[T("Неизвестные исходы","Missing outcomes"),T("80% наблюдаемо; 56–86% границы; 68% при q=40%","80% observed; 56–86% bounds; 68% when q=40%")],[T("Связь реестров","Record linkage"),"680 + 520 − 350 = 850; 870"],[T("Смещение выборки","Selection bias"),T("71% истинно; 76,25% наблюдаемо; +5,25 п.п.","71% true; 76.25% observed; +5.25 pp")],[T("Рейтинг","Ranking"),"A 80% > B 70%; A 56% < B 63%"],[T("Время под риском","Person-time"),T("A 8; B 12 на 100 человеко-лет","A 8; B 12 per 100 person-years")]])+'</details>');
+ const glossary=[
+ [T("Ключевой показатель (KPI)","KPI"),T("Ключевой показатель эффективности. Нужен паспорт: определение, единица наблюдения, числитель, знаменатель, окно измерения.","Key performance indicator. Requires a specification: definition, unit, numerator, denominator and measurement window.")],
+ [T("Знаменатель (Denominator)","Denominator"),T("Совокупность, относительно которой рассчитывают показатель. Должна соответствовать числителю по критериям и времени.","Population relative to which a measure is calculated. Criteria and time window must align with the numerator.")],
+ [T("Охват (Coverage)","Coverage"),T("Доля целевой популяции, получившая предусмотренную помощь.","Proportion of the eligible population receiving the specified care.")],
+ [T("Качество данных (Data quality)","Data quality"),T("Полнота, уникальность, валидность, своевременность и согласованность данных; техническая проверка не заменяет клиническую сверку.","Completeness, uniqueness, validity, timeliness and consistency; technical checks do not replace clinical verification.")],
+ [T("Связывание записей (Record linkage)","Record linkage"),T("Связывание записей из разных источников, относящихся к одному человеку.","Matching records from different sources referring to the same person.")],
+ [T("Точность / полнота связей (Precision / Recall)","Precision / Recall"),T("Точность: доля истинных среди установленных связей. Полнота: доля найденных среди всех истинных связей.","Precision: share of established links that are true. Recall: share of true links that are found.")],
+ [T("Смещение выборки (Selection bias)","Selection bias"),T("Систематическое смещение результата из-за различий между наблюдаемой выборкой и целевой популяцией.","Systematic bias arising from differences between the observed sample and target population.")],
+ [T("Границы идентификации (Identification bounds)","Identification bounds"),T("Диапазон допустимых значений при неполном наблюдении без допущений о неизвестных исходах.","Range of feasible values under incomplete observation without assumptions about unknown outcomes.")],
+ [T("Человеко-время (Person-time)","Person-time"),T("Суммарное время наблюдения под риском; используется как знаменатель интенсивности событий.","Total observation time at risk; denominator for event rates.")],
+ [T("Сравнение с ориентиром (Benchmarking)","Benchmarking"),T("Сравнение с ориентиром при сопоставимых определениях и условиях.","Comparison against a benchmark using comparable definitions and conditions.")]
+ ];
+ const guide=panel(T("Глоссарий","Glossary"),'<div class="glossary">'+glossary.map(([a,b])=>'<div class="glossary-item"><b>'+esc(a)+'</b><span>'+esc(b)+'</span></div>').join("")+'</div>');
+ const sources=panel(T("Источники и границы применения","Sources and scope"),'<details><summary>'+esc(T("Библиография и ссылки","Bibliography and links"))+'</summary><ul class="case-list">'+[
+ [T("Лекция 7 AlmaU GSB. Разделы 1–4 и практикум: измерение, качество данных, знаменатель, сопоставимость.","AlmaU GSB Lecture 7. Sections 1–4 and exercise: measurement, data quality, denominators, comparability."),null],
+ ["WHO. Data Quality Assurance (DQA) — routine health information.","https://www.who.int/data/data-collection-tools/health-service-data/data-quality-assurance-dqa"],
+ [T("Street, A.; Gutacker, N. Health Economics. Cambridge University Press, 2023. PDF, стр. 17: yardstick benchmarking.","Street, A.; Gutacker, N. Health Economics. Cambridge University Press, 2023. PDF p. 17: yardstick benchmarking."),"https://doi.org/10.1017/9781009325974"],
+ [T("Musgrove, P. (ed.). Health Economics in Development. World Bank, 2004. PDF, стр. 129–133: распределение ресурсов и потребность.","Musgrove, P. (ed.). Health Economics in Development. World Bank, 2004. PDF pp. 129–133: resource distribution and need."),null],
+ ["WHO & World Bank. Tracking Universal Health Coverage: 2025 Global Monitoring Report. Annex 1, Table A1.2 (PDF p. 89).","https://www.who.int/publications/i/item/9789240117808/"],
+ [T("Alwan et al. (eds.). Country-Led Priority Setting for Health. DCP4, vol. 1. World Bank, 2025. Гл. 19, табл. 19.1 (PDF, стр. 381): контекст применения данных.","Alwan et al. (eds.). Country-Led Priority Setting for Health. DCP4, vol. 1. World Bank, 2025. Ch. 19, Table 19.1 (PDF p. 381): data-use context."),null],
+ [T("AHRQ. Quality Indicators: Empirical Methods, v2025 — дополнительный источник для симулятора 2 (case mix).","AHRQ. Quality Indicators: Empirical Methods, v2025 — supplementary source for Simulator 2 (case mix)."),"https://qualityindicators.ahrq.gov/Downloads/Resources/Publications/2025/Empirical_Methods_2025.pdf"],
+ [T("Gertler et al. Impact Evaluation in Practice, 2nd ed., 2016 — дополнительный источник для симулятора 3 (причинность).","Gertler et al. Impact Evaluation in Practice, 2nd ed., 2016 — supplementary source for Simulator 3 (causality)."),"https://doi.org/10.1596/978-1-4648-0779-4"],
+ [T("МЗ РК, 25.12.2026 — онлайн-запись, контекст кейса доступности.","Kazakhstan Ministry of Health, 25 Dec 2026 — online appointment scheduling, access case context."),"https://www.gov.kz/org/dsm/press/news/details/1356269?lang=ru"],
+ [T("Акимат Алматы, 24.12.2026 — доступность специализированной помощи.","Almaty city administration, 24 Dec 2026 — specialized care access."),"https://beta.egov.kz/org/almaty/press/news/details/1355963?lang=ru"],
+ [T("МЗ РК, 29.12.2026 — электронный рецепт, контекст цифровизации (тема 8).","Kazakhstan Ministry of Health, 29 Dec 2026 — e-prescription and digitalization context (Topic 8)."),"https://www.gov.kz/org/dsm/press/news/details/1358064?lang=ru"]
+ ].map(([a,b])=>"<li>"+(b?'<a href="'+esc(b)+'" target="_blank" rel="noopener noreferrer">'+esc(a)+'</a>':esc(a))+"</li>").join("")+'</ul></details>'+note(T("Все числа симулятора — синтетические учебные сценарии, согласованные с примерами лекции, а не официальные данные клиник Казахстана. Модули используют независимые когорты; параметры не следует механически переносить между ними.","All simulator numbers are synthetic teaching scenarios aligned with lecture examples, not official Kazakhstan clinic data. Modules use independent cohorts; parameters should not be transferred mechanically.")));
+ $("casePane").innerHTML=tasks+panel(T("Доска сценариев A/B","A/B scenario board"),'<div class="scenario-actions"><button class="btn primary" data-do="saveA">'+esc(T("Сохранить текущий как A","Save current as A"))+'</button><button class="btn primary" data-do="saveB">'+esc(T("Сохранить текущий как B","Save current as B"))+'</button><button class="btn" data-do="loadA" '+(snapshots.A?'':'disabled')+'>'+esc(T("Загрузить A","Load A"))+'</button><button class="btn" data-do="loadB" '+(snapshots.B?'':'disabled')+'>'+esc(T("Загрузить B","Load B"))+'</button><button class="btn" data-do="csv">'+esc(T("Экспорт CSV","Export CSV"))+'</button><button class="btn" data-do="clear">'+esc(T("Очистить A/B","Clear A/B"))+'</button></div>'+loadNotice+table([T("Показатель","Indicator"),T("Текущий","Current"),"A","B","B − A"],obs)+note(T("Сценарии сохраняют параметры всех вкладок в рамках текущего сеанса. CSV содержит текущие параметры, результаты, а также сохранённые A/B. Проценты и п.п. различаются.","Scenarios capture parameters across tabs in the current session. CSV includes current inputs and results plus saved A/B. Percent and percentage points are distinct.")))+compare+answers+guide+sources;
+}
+function buildControls(){
+ if(active==="case")return;
+ const p=state[active],spec=SPEC[active];
+ $("controls").innerHTML='<h3>'+esc(T("Параметры модели","Model parameters"))+'</h3><div class="control-list">'+Object.entries(spec).map(([k,s])=>{
+ const {min,max}=bounds(active,k,p);
+ return `<div class="control" style="--cc:${C(s.color)}"><div class="control-head"><label for="slider-${k}">${esc(T(s.ru,s.en))}</label><output for="slider-${k}" id="value-${k}"></output></div><input id="slider-${k}" data-parameter="${k}" type="range" min="${min}" max="${max}" step="${s.step}" value="${p[k]}"><div class="range-bounds"><span id="min-${k}"></span><span id="max-${k}"></span></div><div class="control-note" id="retained-${k}" hidden></div></div>`
+ }).join("")+'</div>'+note(T("Цвет параметра связан с соответствующим показателем. Ограничения зависимых ползунков обновляются автоматически; временно ограниченные значения восстанавливаются при расширении допустимого диапазона.","Control colors refer to the corresponding measures. Dependent slider constraints update automatically; temporarily constrained values are restored when the admissible range expands."));
+ syncControls();
+}
+function syncControls(){
+ if(active==="case")return;
+ const p=state[active];
+ for(const [k,s] of Object.entries(SPEC[active])){
+ const {min,max}=bounds(active,k,p),el=$("slider-"+k);
+ el.min=min;el.max=max;el.value=p[k];el.disabled=max===min;
+ el.style.setProperty("--pct",(max===min?0:100*(p[k]-min)/(max-min))+"%");
+ $("value-"+k).textContent=F(p[k])+s.unit;$("min-"+k).textContent=F(min)+s.unit;$("max-"+k).textContent=F(max)+s.unit;
+ const saved=requested[active][k],retained=$("retained-"+k);retained.hidden=saved===p[k];retained.textContent=T("Сохранённое значение: ","Retained setting: ")+F(saved)+s.unit;
+ }
+}
+function renderPlots(){
+ const tab=tabs.find(x=>x[0]===active);
+ $("sectionTitle").textContent=T(tab[1],tab[2]);$("sectionDesc").textContent=T(tab[5],tab[6]);
+ $("workbench").hidden=active==="case";$("kpis").hidden=active==="case";$("casePane").hidden=active!=="case";
+ if(active==="case"){renderCase();return}
+ const p=applyRequested(active);$("plots").innerHTML=renderers[active](p,model[active](p));syncControls();
+}
+function buildNav(){
+ $("nav").innerHTML=tabs.map(([g,ru,en,color,icon])=>`<button class="tab ${g===active?"active":""}" aria-current="${g===active?"true":"false"}" data-tab="${g}" style="--nc:${C(color)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icon}</svg><span>${esc(T(ru,en))}</span></button>`).join("");
+ $("nav").querySelectorAll('[aria-current="false"]').forEach(x=>x.removeAttribute("aria-current"));
+}
+function buildUI(){
+ document.documentElement.lang=lang;
+ [["languageSwitch","Язык","Language"],["theme","Цветовая тема","Theme"],["nav","Разделы","Sections"],["kpis","Ключевые показатели","Key indicators"]].forEach(([id,ru,en])=>$(id).setAttribute("aria-label",T(ru,en)));
+ document.title=T("Знаменатель и качество данных в здравоохранении — AlmaU GSB","Denominator and Healthcare Data Quality — AlmaU GSB");
+ $("headTitle").textContent=T("Экономика здравоохранения · Тема 7 · Симулятор 1","Health Economics · Topic 7 · Simulator 1");
+ $("headSub").textContent=T("Подходы на основе данных и аналитика здравоохранения","Data-driven approaches and healthcare analytics");
+ $("title").textContent=T("Знаменатель и качество данных в здравоохранении","Denominator & healthcare data quality");
+ $("intro").textContent=T("Интерактивная лаборатория измерения охвата, качества учёта и сопоставимости показателей.","Interactive lab for measuring coverage, data quality and indicator comparability.");
+ $("presetLabel").textContent=T("Сценарий","Scenario");$("reset").textContent=T("Сбросить вкладку","Reset tab");
+ $("reset").disabled=active==="case";$("footer").textContent=T("Авторские учебные расчёты · Тема 7 · Симулятор 1","Illustrative teaching calculations · Topic 7 · Simulator 1");
+ $("ru").classList.toggle("active",lang==="ru");$("en").classList.toggle("active",lang==="en");$("ru").setAttribute("aria-pressed",lang==="ru");$("en").setAttribute("aria-pressed",lang==="en");
+ $("theme").textContent=light?T("☾ Тёмная","☾ Dark"):T("☀ Светлая","☀ Light");$("theme").setAttribute("aria-pressed",light);
+ $("preset").innerHTML=presets.map(([id,ru,en])=>`<option value="${id}">${esc(T(ru,en))}</option>`).join("");$("preset").value=preset;
+ $("status").textContent=lastLoad?loadMessage():preset==="custom"?T("Пользовательские параметры","Custom parameters"):presetMessage();
+ buildNav();buildControls();renderPlots();
+}
+function moduleNames(groups){return groups.map(g=>{const t=tabs.find(x=>x[0]===g);return T(t[1],t[2])}).join(", ")}
+function changedGroups(a,b){return Object.keys(SPEC).filter(g=>Object.keys(SPEC[g]).some(k=>a[g][k]!==b[g][k]))}
+function presetMessage(){const changed=changedGroups(defaults(),state);return changed.length?T("Отличаются от базы: ","Differ from baseline: ")+moduleNames(changed)+(changed.length<Object.keys(SPEC).length?T(". Остальные — базовые параметры.",". Other modules use baseline values."):""):T("Во всех моделях базовые параметры","Baseline values in all models")}
+function loadMessage(){return lastLoad?T("Загружен сценарий ","Loaded scenario ")+lastLoad.id+": "+(lastLoad.changes.length?T("изменены модули: ","changed modules: ")+moduleNames(lastLoad.changes):T("параметры совпадают с текущими.","parameters match the current settings.")):""}
+function loadSnapshot(id){if(!snapshots[id])return;const before=state,prior=requested;state=copy(snapshots[id]);requested=copy(snapshotRequested[id]||snapshots[id]);lastLoad={id,changes:[...new Set([...changedGroups(before,state),...changedGroups(prior,requested)])]};preset="custom";$("preset").value=preset;}
+function inputUnit(g,k,sp){if(sp.unit)return sp.unit;if(g==="audit"&&["dup","missing","invalid","late"].includes(k))return T("записей","records");if(g==="linkage"&&["missed","falseMatch"].includes(k))return T("связей","links");if(g==="exposure"&&k.startsWith("month"))return T("мес.","months");if(g==="exposure"&&k.startsWith("ev"))return T("событий","events");return T("чел.","people")}
+function setPreset(v){
+ if(v==="custom"){ $("preset").value=preset;return}
+ requested=presetState(v);state=copy(requested);lastLoad=null;preset=v;buildControls();renderPlots();$("status").textContent=presetMessage();$("preset").value=v;
+}
+function exportCsv(){
+ const sep=lang==="ru"?";":",", rows=[[T("Сценарий","Scenario"),T("Модуль","Module"),T("Тип","Type"),T("Параметр / показатель","Parameter / indicator"),T("Значение","Value"),T("Единица","Unit")]];
+ for(const [name,s,wanted] of [[T("Текущий","Current"),state,requested],["A",snapshots.A,snapshotRequested.A],["B",snapshots.B,snapshotRequested.B]]){
+ if(!s)continue;
+ for(const [g,p] of Object.entries(s)){
+ const tab=tabs.find(t=>t[0]===g);
+ for(const [k,v] of Object.entries(p)){let sp=SPEC[g][k];rows.push([name,T(tab[1],tab[2]),T("Вход","Input"),T(sp.ru,sp.en),v,inputUnit(g,k,sp)]);if(wanted&&wanted[g][k]!==v)rows.push([name,T(tab[1],tab[2]),T("Запрошено до ограничения","Requested before constraint"),T(sp.ru,sp.en),wanted[g][k],inputUnit(g,k,sp)]);}
+ }
+ for(const [g,label,val,unit] of metrics(s)){
+ const tab=tabs.find(t=>t[0]===g);rows.push([name,T(tab[1],tab[2]),T("Результат","Result"),label,val===null?"":Math.round(val*1e6)/1e6,unit==="pct"?"%":unit==="pp"?T("п.п.","pp"):unit==="people"?T("чел.","people"):unit==="ratio"?T("отношение","ratio"):""]);
+ }
+ }
+ const quote=v=>'"'+String(typeof v==="number"&&lang==="ru"?String(v).replace(".",","):v).replace(/"/g,'""')+'"';
+ const blob=new Blob(["\ufeff"+rows.map(r=>r.map(quote).join(sep)).join("\r\n")],{type:"text/csv;charset=utf-8"});
+ const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="Healthcare_Data_Quality_Scenarios_"+lang+".csv";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ $("status").textContent=T("CSV подготовлен для загрузки","CSV prepared for download");
+}
+$("nav").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;active=b.dataset.tab;buildNav();buildControls();renderPlots();$("reset").disabled=active==="case";$("status").textContent=T("Параметры вкладок сохранены в сеансе","Tab parameters retained in session");});
+$("controls").addEventListener("input",e=>{const el=e.target.closest("[data-parameter]");if(!el||active==="case")return;const k=el.dataset.parameter;requested[active][k]=+el.value;applyRequested(active);lastLoad=null;preset="custom";$("preset").value=preset;renderPlots();$("status").textContent=T("Пользовательские параметры","Custom parameters");});
+$("plots").addEventListener("click",e=>{const b=e.target.closest("[data-node]");if(!b||active!=="cohort")return;focusNode=b.dataset.node;renderPlots();const next=$("plots").querySelector('[data-node="'+focusNode+'"]');if(next)next.focus({preventScroll:true});});
+$("preset").addEventListener("change",e=>setPreset(e.target.value));
+$("reset").addEventListener("click",()=>{if(active==="case")return;requested[active]=defaults()[active];applyRequested(active);lastLoad=null;preset="custom";$("preset").value=preset;buildControls();renderPlots();$("status").textContent=T("Параметры вкладки сброшены","Tab parameters reset");});
+$("ru").addEventListener("click",()=>{lang="ru";buildUI()});$("en").addEventListener("click",()=>{lang="en";buildUI()});
+$("theme").addEventListener("click",()=>{light=!light;document.body.classList.toggle("light",light);$("theme").textContent=light?T("☾ Тёмная","☾ Dark"):T("☀ Светлая","☀ Light");$("theme").setAttribute("aria-pressed",light);});
+$("casePane").addEventListener("click",e=>{const b=e.target.closest("[data-do]");if(!b)return;switch(b.dataset.do){case"saveA":snapshots.A=copy(state);snapshotRequested.A=copy(requested);lastLoad=null;break;case"saveB":snapshots.B=copy(state);snapshotRequested.B=copy(requested);lastLoad=null;break;case"loadA":loadSnapshot("A");break;case"loadB":loadSnapshot("B");break;case"clear":snapshots={A:null,B:null};snapshotRequested={A:null,B:null};lastLoad=null;break;case"csv":exportCsv();return}renderCase();$("status").textContent=lastLoad?loadMessage():T("Доска сценариев обновлена","Scenario board updated");});
+const header=document.querySelector("header");function headerSize(){document.documentElement.style.setProperty("--header",header.offsetHeight+"px")}if(typeof ResizeObserver!=="undefined")new ResizeObserver(headerSize).observe(header);headerSize();
+buildUI();
+
+</script>
+</body>
+</html>

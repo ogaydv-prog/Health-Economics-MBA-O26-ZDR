@@ -1,0 +1,995 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Case mix и стандартизация в здравоохранении — AlmaU GSB</title>
+<style>
+:root{color-scheme:dark;--bg:#101316;--panel:#1a2027;--surface:#222b35;--inset:#10161c;--edge:#354453;--grid:#36424e;--text:#f4f8fd;--muted:#b6c4d2;--dim:#9bafc0;--blue:#2597ff;--aqua:#30dce8;--green:#55e390;--amber:#ffd05a;--red:#ff4148;--violet:#ff9d43;--pink:#ff5363;--header:90px;--shadow:0 10px 36px #05080c75;--sans:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 4% -15%,#163654 0%,transparent 40%),radial-gradient(ellipse at 100% 8%,#341e23 0%,transparent 32%),var(--bg);color:var(--text);font:15px/1.5 var(--sans);min-height:100vh}body.light{color-scheme:light;--bg:#eef2f5;--panel:#fff;--surface:#eaf0f5;--inset:#e3ebf1;--edge:#c2d0dc;--grid:#cfdae4;--text:#142735;--muted:#42586b;--dim:#587187;--blue:#006cd5;--aqua:#087d96;--green:#168246;--amber:#986300;--red:#c82035;--violet:#b85a00;--pink:#d72c42;--shadow:0 6px 24px #22384a18;background:var(--bg)}
+button,input,select{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible,a:focus-visible,[tabindex]:focus-visible,select:focus-visible{outline:2px solid var(--aqua);outline-offset:3px}button:disabled{opacity:.45;cursor:not-allowed}a{color:var(--blue);overflow-wrap:anywhere}
+header{position:sticky;top:0;z-index:15;background:linear-gradient(110deg,#142331,#183c63 58%,#25232a);color:#f1faff;border-bottom:1px solid #397bb3;box-shadow:0 6px 20px #0005} .header-inner{max-width:1640px;margin:auto;display:flex;align-items:center;gap:20px;padding:11px 24px;min-height:84px}.logo{width:142px;height:60px;object-fit:contain;flex:none}.logo-fallback{font-weight:800;font-size:1.05rem;line-height:1.15;width:142px}.logo[hidden],.logo-fallback[hidden]{display:none}.brand-divider{height:46px;width:1px;background:#5d7488;flex:none}.head-text{flex:1;min-width:0}.head-text h1{font-size:clamp(1rem,1.6vw,1.44rem);margin:0;line-height:1.25;font-weight:760;letter-spacing:-.025em}.head-text p{font-size:.78rem;color:#b6cfdf;margin:4px 0 0}.head-controls{display:flex;align-items:center;gap:7px}.seg{display:flex;border:1px solid #557895;border-radius:9px;padding:3px;gap:3px}.seg button,.theme{border:0;background:transparent;color:#d0e5f1;padding:6px 10px;border-radius:6px;font-weight:650;font-size:.82rem}.seg button.active{background:#2597ff;color:#081c30}.theme{border:1px solid #557895}
+.shell{max-width:1640px;margin:auto;padding:22px 25px 36px}.intro{margin:0 0 17px}.intro h2{font-size:clamp(1.46rem,2.5vw,2.25rem);line-height:1.15;letter-spacing:-.04em;margin:0 0 8px}.intro p{color:var(--muted);font-size:.9rem;margin:0}.nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 16px}.tab{border:1px solid color-mix(in srgb,var(--nc) 31%,var(--edge));background:linear-gradient(145deg,color-mix(in srgb,var(--nc) 9%,var(--surface)),var(--panel));min-height:58px;display:flex;align-items:center;gap:10px;color:var(--muted);font-weight:680;font-size:.88rem;line-height:1.22;text-align:left;padding:12px;border-radius:11px;min-width:0;transition:box-shadow .15s,border-color .15s}.tab span{min-width:0;overflow-wrap:normal;hyphens:auto;word-break:normal}.tab svg{color:var(--nc);width:21px;height:21px;flex:none}.tab.active{color:var(--text);border-color:var(--nc);background:color-mix(in srgb,var(--nc) 17%,var(--panel));box-shadow:inset 0 -2px var(--nc),0 0 14px color-mix(in srgb,var(--nc) 18%,transparent)}.tab:hover{border-color:var(--nc)}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--edge);border-radius:12px;padding:10px 14px;margin-bottom:16px}.toolbar-cluster{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.toolbar label,.status{font-size:.8rem;color:var(--muted)}select,.btn{background:var(--surface);border:1px solid var(--edge);color:var(--text);border-radius:8px;padding:8px 12px;font-size:.82rem;font-weight:650;max-width:100%}.btn:hover:not(:disabled){border-color:var(--aqua)}.btn.primary{color:var(--aqua);background:color-mix(in srgb,var(--aqua) 12%,var(--panel));border-color:var(--aqua)}
+.section-title{margin:0 0 2px;font-size:1.22rem;letter-spacing:-.02em}.section-desc{margin:0 0 14px;color:var(--muted);font-size:.86rem}.global-kpi{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 15px}.kpi{border:1px solid var(--edge);border-top:3px solid var(--kc);border-radius:12px;background:linear-gradient(145deg,color-mix(in srgb,var(--kc) 8%,var(--panel)),var(--panel));padding:12px 14px;min-width:0;box-shadow:var(--shadow)}.kpi small{display:block;color:var(--muted);font-size:.76rem;font-weight:650}.kpi b{display:block;color:var(--kc);font-weight:750;font-size:clamp(1.2rem,2.2vw,1.85rem);line-height:1.15;letter-spacing:-.035em;margin:7px 0;font-variant-numeric:tabular-nums;overflow-wrap:normal;hyphens:auto}.kpi .kdesc{display:block;color:var(--dim);font-size:.72rem;line-height:1.3}
+.workbench{display:grid;grid-template-columns:minmax(245px,27%) minmax(0,1fr);gap:15px;align-items:start}.panel{background:var(--panel);border:1px solid var(--edge);border-radius:14px;padding:17px;box-shadow:var(--shadow);min-width:0}.panel h3{font-size:1.04rem;margin:0 0 5px;line-height:1.3;font-weight:740;letter-spacing:-.015em}.panel p{font-size:.86rem;color:var(--muted);margin:7px 0}.plots{display:grid;gap:14px;min-width:0}.controls{position:sticky;top:calc(var(--header) + 12px);max-height:calc(100dvh - var(--header) - 24px);overflow:auto;scrollbar-width:thin}.controls h3{margin-bottom:12px}.control{margin:9px 0;padding:10px 11px;background:var(--surface);border:1px solid color-mix(in srgb,var(--cc) 24%,var(--edge));border-radius:9px}.control:focus-within{border-color:var(--cc);box-shadow:0 0 10px color-mix(in srgb,var(--cc) 16%,transparent)}.control-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.control label{font-size:.8rem;line-height:1.25;font-weight:650;min-width:0}.control output{font-size:.86rem;color:var(--cc);font-weight:750;white-space:nowrap;font-variant-numeric:tabular-nums}.control input[type=range]{appearance:none;width:100%;height:10px;border-radius:5px;display:block;background:linear-gradient(to right,var(--cc) 0 var(--pct,0%),var(--edge) var(--pct,0%) 100%) center/100% 3px no-repeat,var(--inset);border:1px solid var(--edge);margin:15px 0 12px;cursor:pointer}.control input[type=range]::-webkit-slider-thumb{appearance:none;background:linear-gradient(90deg,var(--surface) 0 41%,var(--cc) 41% 59%,var(--surface) 59% 100%);height:25px;width:19px;border:1px solid var(--cc);border-radius:5px;box-shadow:0 0 8px color-mix(in srgb,var(--cc) 45%,transparent)}.control input[type=range]::-moz-range-thumb{background:linear-gradient(90deg,var(--surface) 0 41%,var(--cc) 41% 59%,var(--surface) 59% 100%);height:24px;width:18px;border:1px solid var(--cc);border-radius:5px}.range-bounds{display:flex;justify-content:space-between;color:var(--dim);font-size:.7rem}.control input:disabled{opacity:.4;cursor:not-allowed}.panel-scroll{overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin}.twocol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.twocol>.panel{height:100%}.chart{display:block;width:100%;height:auto;min-width:460px;max-height:430px}.chart .axis{stroke:var(--grid);stroke-width:1}.chart .tick{fill:var(--muted);font:12px var(--sans)}.chart .value{fill:var(--text);font:600 12px var(--sans);font-variant-numeric:tabular-nums;paint-order:stroke;stroke:var(--panel);stroke-width:3;stroke-linejoin:round}.chart .axis-title{fill:var(--muted);font:12px var(--sans)}.chart .zero{stroke:var(--dim);stroke-width:1.4}.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.77rem;margin:9px 0 0}.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:10px;height:10px;border-radius:3px;display:inline-block;background:var(--lc);flex:none}.formula{background:var(--inset);border:1px solid var(--edge);border-radius:9px;padding:10px 13px;color:var(--text);font-size:.9rem;font-weight:630;font-variant-numeric:tabular-nums;margin:10px 0;overflow-wrap:anywhere}.formula b{color:var(--aqua)}.note{border-left:3px solid var(--nc,var(--aqua));background:color-mix(in srgb,var(--nc,var(--aqua)) 7%,var(--surface));padding:10px 13px;border-radius:0 9px 9px 0;color:var(--muted);font-size:.84rem;margin:10px 0 0}.note strong{color:var(--text)}.note.warn{--nc:var(--amber)}.note.danger{--nc:var(--red)}
+table{border-collapse:collapse;width:100%;font-size:.85rem;font-variant-numeric:tabular-nums}th,td{padding:9px 10px;border-bottom:1px solid var(--edge);text-align:left;vertical-align:top}th{background:var(--surface);color:var(--muted);font-size:.78rem}td:not(:first-child),th:not(:first-child){text-align:right}td:last-child{overflow-wrap:anywhere}tr:last-child td{border:0}.metric-table td:nth-child(2){font-weight:700}.metric-table td:last-child{text-align:left;color:var(--muted)}.metric-table th:last-child{text-align:left}
+.glossary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px}.glossary-item{background:var(--surface);border:1px solid var(--edge);padding:10px 13px;border-radius:9px}.glossary-item b{color:var(--aqua);display:block;font-size:.89rem}.glossary-item span{color:var(--muted);font-size:.81rem}.foot{display:flex;justify-content:space-between;gap:12px;color:var(--dim);border-top:1px solid var(--edge);padding:16px 0 0;margin-top:24px;font-size:.75rem}.case-list{margin:7px 0;padding-left:22px;color:var(--muted);font-size:.9rem}.case-list li{padding:4px 0}.scenario-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tag{color:var(--aqua);font-weight:650}.hidden,[hidden]{display:none!important}
+@media(max-width:1360px){.twocol{grid-template-columns:1fr}}
+@media(max-width:1030px){.nav{grid-template-columns:repeat(3,minmax(0,1fr))}.global-kpi{grid-template-columns:repeat(3,minmax(0,1fr))}.shell{padding:18px}.header-inner{padding:10px 18px;gap:12px}.logo{width:112px;height:52px}}
+@media(max-width:960px){.workbench{grid-template-columns:1fr}.controls{position:static;max-height:none}.control-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.control{margin:0}.header-inner{flex-wrap:wrap}.brand-divider{display:none}.head-controls{margin-left:auto}.global-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.foot{flex-direction:column}}
+@media(max-width:520px){header{position:relative}.header-inner{padding:9px 12px}.logo,.logo-fallback{width:85px;height:45px}.logo-fallback{font-size:.8rem}.head-controls{width:100%;justify-content:flex-end}.shell{padding:12px}.nav{grid-template-columns:repeat(2,minmax(0,1fr))}.tab{padding:10px 8px;font-size:.8rem;gap:6px}.tab svg{height:17px;width:17px}.panel{padding:12px}.control-list,.glossary{grid-template-columns:1fr}.nav .tab:last-child{grid-column:1/-1}.kpi{padding:10px}.chart{min-width:460px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+@media print{header,.nav,.toolbar,.controls,.scenario-actions{display:none!important}.workbench{display:block}.shell{padding:0}.panel,.kpi{box-shadow:none;break-inside:avoid}body{color-scheme:light;background:white;color:#111;--panel:#fff;--surface:#f3f6f8;--inset:#f3f6f8;--text:#111;--muted:#333;--dim:#555;--edge:#bbb;--grid:#ddd}.chart{min-width:0}}
+
+
+
+
+
+
+
+
+
+
+
+.control-note{font-size:.7rem;color:var(--amber);margin-top:5px}
+.status{max-width:100%;overflow-wrap:break-word}
+
+
+
+@media(max-width:380px){.kpi b{font-size:1.08rem}.tab{font-size:.76rem}}
+ 
+.chart{min-width:580px;max-height:none}.chart .series-label{font:700 12px var(--sans);paint-order:stroke;stroke:var(--panel);stroke-width:4;stroke-linejoin:round}
+.chart .data-line{fill:none;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.chart .caption{font:600 11px var(--sans);fill:var(--muted)}
+.chart .data-point{stroke:var(--panel);stroke-width:1.5}
+.kpi b{overflow-wrap:break-word}.global-kpi{grid-template-columns:repeat(4,minmax(0,1fr))}
+.panel h4{font-size:.85rem;margin:13px 0 6px;color:var(--muted)}
+.controls .control-list{margin-top:8px}
+.control-note{font-size:.69rem}
+.context-choice{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0 12px}
+.context-choice .btn{padding:8px 5px;line-height:1.25;font-size:.78rem;overflow-wrap:break-word}
+.context-choice .btn.active,.seg-choice .btn.active{border-color:var(--amber);color:var(--amber);background:color-mix(in srgb,var(--amber) 11%,var(--panel))}
+.stat-table td:not(:first-child){font-variant-numeric:tabular-nums}
+.stat-table th,.stat-table td{white-space:normal;overflow-wrap:normal}
+.stat-table th{min-width:75px}
+.stat-table td:first-child{min-width:115px}
+.good{color:var(--green)}.bad{color:var(--red)}.caution{color:var(--amber)}
+.graph-note{margin:0 0 12px;color:var(--muted);font-size:.8rem}
+.passport-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.passport-card{border:1px solid var(--edge);border-top:3px solid var(--dc);border-radius:12px;background:var(--surface);padding:13px;min-width:0}
+.passport-card h4{margin:0;font-size:.97rem;color:var(--dc)}.passport-card p{font-size:.78rem;margin:5px 0;color:var(--muted)}
+.passport-card:last-child{grid-column:1/-1}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:11px}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}.field>span{font-size:.72rem;color:var(--muted);font-weight:650}.field.full{grid-column:1/-1}
+.field input,.field textarea,.field select{width:100%;min-width:0;max-width:100%;padding:8px 9px;font:inherit;font-size:.81rem;color:var(--text);border:1px solid var(--edge);border-radius:7px;background:var(--inset);outline:none}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--amber);outline:1px solid var(--amber)}
+.field textarea{resize:vertical;min-height:48px}
+.reading{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:8px 10px;border:1px solid var(--edge);background:var(--panel);border-radius:8px;margin-top:9px;font-size:.79rem}
+.reading b{font-size:1.04rem;color:var(--dc)}.reading [data-result]{min-width:0}
+.plan-track{height:44px;background:var(--inset);border:1px solid var(--edge);border-radius:8px;display:flex;overflow:hidden;margin:12px 0}
+.plan-track>span{display:flex;align-items:center;justify-content:center;font-weight:700;color:#231a26;white-space:nowrap;min-width:0;overflow:hidden}
+.light .plan-track>span{color:white}
+.plan-track .plan{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--amber) 40%,var(--panel)) 0 6px,color-mix(in srgb,var(--amber) 13%,var(--panel)) 6px 12px);color:var(--text)}
+.case-context{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fact{border:1px solid var(--edge);border-radius:9px;padding:12px;background:var(--surface)}
+.fact b{color:var(--amber);display:block;font-size:1.35rem}
+.case-actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.report-box{background:var(--inset);border:1px solid var(--edge);border-radius:10px;padding:14px;margin-top:12px}
+.report-box textarea{width:100%;resize:vertical;min-height:90px;border:1px solid var(--edge);border-radius:7px;font:inherit;background:var(--panel);color:var(--text);padding:10px}
+.plan-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+details>summary{cursor:pointer;color:var(--amber);font-weight:650;font-size:.9rem;margin:7px 0}
+.foot a{color:var(--muted)}
+@media(max-width:1030px){.global-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.passport-grid,.case-context,.plan-meta{grid-template-columns:1fr}.passport-card:last-child{grid-column:auto}.chart{min-width:580px}.context-choice{grid-template-columns:1fr}}
+@media(max-width:520px){.field input,.field textarea,.field select{font-size:.78rem}.fields{gap:7px}.chart{min-width:580px}}
+@media print{.passport-grid{grid-template-columns:1fr}.passport-card{break-inside:avoid}}
+
+/* Larger plots: full plot-column width, even on a desktop projector. */
+.twocol.widecharts{grid-template-columns:minmax(0,1fr)}
+.chart .tick,.chart .axis-title{font-size:13px}
+.chart .value,.chart .series-label{font-size:13px}
+.chart .caption{font-size:12px}
+.numeric-fields{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.numeric-fields .field>span{overflow-wrap:normal;hyphens:auto}
+.bullet-grid{display:grid;grid-template-columns:minmax(105px,22%) minmax(0,1fr) minmax(105px,auto);gap:12px 12px;align-items:center;margin:20px 0 8px}
+.bullet-name{font-size:.84rem;color:var(--muted);font-weight:680;min-width:0;hyphens:auto;overflow-wrap:break-word}
+.bullet-track{height:16px;position:relative;background:var(--inset);border:1px solid var(--edge);border-radius:5px;min-width:0}
+.bullet-fill{height:100%;background:var(--bc);border-radius:4px;transition:width .15s}
+.bullet-target{position:absolute;height:26px;width:3px;top:50%;transform:translate(-50%,-50%);background:var(--text);box-shadow:0 0 0 1px var(--panel);border-radius:1px}
+.bullet-values{display:flex;flex-direction:column;line-height:1.25;font-size:.85rem;text-align:right;min-width:0}
+.bullet-values span{font-size:.71rem;color:var(--muted)}
+.bullet-axis{grid-column:2;display:flex;justify-content:space-between;color:var(--dim);font-size:.68rem;margin:-6px 0 0}
+.plan-track>span{color:#071523}
+.light .plan-track>span{color:#fff}
+.plan-track .plan{color:var(--text)}
+@media(max-width:520px){
+.bullet-grid{grid-template-columns:minmax(82px,34%) minmax(0,1fr) minmax(70px,auto);gap:10px 6px}
+.bullet-name{font-size:.73rem}.bullet-values{font-size:.78rem}.bullet-values span{font-size:.67rem}
+.numeric-fields{gap:5px}.numeric-fields .field>span{font-size:.67rem}
+}
+@media print{.chart{min-width:0}.bullet-target{background:#333}}
+</style>
+</head>
+<body>
+<header><div class="header-inner"><img class="logo" src="gsb.logo.png" alt="AlmaU Graduate School of Business" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="logo-fallback" hidden>AlmaU GSB</span><div class="brand-divider"></div><div class="head-text"><h1 id="headTitle"></h1><p id="headSub"></p></div><div class="head-controls"><div class="seg" id="languageSwitch" aria-label="Язык"><button id="ru" type="button">RU</button><button id="en" type="button">EN</button></div><button class="theme" id="theme" type="button" aria-label="Theme"></button></div></div></header>
+<main class="shell">
+<div class="intro"><h2 id="title"></h2><p id="intro"></p></div>
+<nav class="nav" id="nav" aria-label="Sections"></nav>
+<div class="toolbar"><div class="toolbar-cluster"><label id="presetLabel" for="preset"></label><select id="preset"></select><button class="btn" id="reset" type="button"></button><button class="btn" id="export" type="button"></button></div><div id="status" class="status" role="status"></div></div>
+<h2 class="section-title" id="sectionTitle"></h2><p class="section-desc" id="sectionDesc"></p>
+<section class="global-kpi" id="kpis" aria-label="Key indicators"></section>
+<section class="workbench" id="workbench"><aside class="panel controls" id="controls"></aside><div class="plots" id="plots"></div></section>
+<section class="plots" id="casePane" hidden></section>
+<footer class="foot"><span>AlmaU GSB · MBA · Health Economics</span><span id="footer"></span></footer>
+</main><noscript>Для работы симулятора включите JavaScript. / JavaScript is required.</noscript>
+<script>
+"use strict";
+const copy=x=>JSON.parse(JSON.stringify(x));
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const rate=(k,n)=>n>0?100*k/n:null;
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const diff=(a,b)=>a==null||b==null?null:a-b;
+const tr=(ru,en)=>lang==="ru"?ru:en;
+const S=(min,max,step,def,col,ru,en,unit="")=>({min,max,step,def,col,ru,en,unit});
+const mixSpec=(higherGood)=>({
+ highA:S(0,100,1,higherGood?90:20,"blue",higherGood?"Высокий риск · A":"Старшая группа · A",higherGood?"High risk · A":"Older group · A","%"),
+ highB:S(0,100,1,higherGood?10:80,"pink",higherGood?"Высокий риск · B":"Старшая группа · B",higherGood?"High risk · B":"Older group · B","%"),
+ lowA:S(0,100,1,higherGood?90:2,"blue",higherGood?"Успех A · низкий риск":"События A · младшие",higherGood?"Success A · low risk":"Events A · younger","%"),
+ riskA:S(0,100,1,higherGood?60:8,"blue",higherGood?"Успех A · высокий риск":"События A · старшие",higherGood?"Success A · high risk":"Events A · older","%"),
+ lowB:S(0,100,1,higherGood?85:3,"pink",higherGood?"Успех B · низкий риск":"События B · младшие",higherGood?"Success B · low risk":"Events B · younger","%"),
+ riskB:S(0,100,1,higherGood?50:6,"pink",higherGood?"Успех B · высокий риск":"События B · старшие",higherGood?"Success B · high risk":"Events B · older","%"),
+ std:S(0,100,1,50,"amber",higherGood?"Высокий риск в стандарте":"Старшая группа в стандарте",higherGood?"High risk in standard":"Older group in standard","%")
+});
+const SPEC={
+ population:mixSpec(false),
+ simpson:mixSpec(true),
+ standard:{
+ highA:S(0,100,1,90,"blue","Высокий риск · A","High risk · A","%"),
+ highB:S(0,100,1,10,"pink","Высокий риск · B","High risk · B","%"),
+ lowA:S(0,100,1,1,"blue","События A · низкий риск","Events A · low risk","%"),
+ riskA:S(0,100,1,8,"blue","События A · высокий риск","Events A · high risk","%"),
+ lowB:S(0,100,1,2,"pink","События B · низкий риск","Events B · low risk","%"),
+ riskB:S(0,100,1,10,"pink","События B · высокий риск","Events B · high risk","%"),
+ std:S(0,100,1,50,"amber","Высокий риск в стандарте","High risk in standard","%"),
+ refLow:S(0,40,1,2,"aqua","Референция · низкий риск","Reference · low risk","%"),
+ refHigh:S(0,40,1,10,"violet","Референция · высокий риск","Reference · high risk","%")
+ },
+ uncertainty:{
+ nA:S(10,1500,10,20,"blue","Объём выборки A","Sample size A","people"),
+ kA:S(0,1500,1,2,"blue","Число событий A","Events A","events"),
+ nB:S(10,1500,10,1000,"pink","Объём выборки B","Sample size B","people"),
+ kB:S(0,1500,1,100,"pink","Число событий B","Events B","events"),
+ bench:S(1,50,1,10,"amber","Общий ориентир","Common benchmark","%")
+ },
+ confounder:{
+ severity:S(0,45,1,40,"violet","Исходный риск C: прирост Y","Baseline risk C: increase in Y","pp"),
+ allocation:S(0,49,1,30,"amber","Смещение выбора X по C","Treatment selection by C","pp"),
+ tau:S(-20,20,1,-10,"aqua","Истинный эффект X на Y","True effect of X on Y","pp")
+ },
+ mediator:{
+ dm:S(0,60,1,40,"violet","Эффект X на использование M","Effect of X on use M","pp"),
+ my:S(0,45,1,40,"amber","Эффект M на исход Y","Effect of M on outcome Y","pp"),
+ dy:S(-10,20,1,5,"aqua","Прямой эффект X на Y","Direct effect of X on Y","pp")
+ },
+ collider:{
+ s00:S(1,100,1,10,"amber","Отбор S: X=0, Y=0","Selection S: X=0, Y=0","%"),
+ sSingle:S(1,100,1,60,"violet","Отбор S: только X или Y","Selection S: X or Y only","%"),
+ s11:S(1,100,1,90,"pink","Отбор S: X=1, Y=1","Selection S: X=1, Y=1","%")
+ },
+ did:{
+ a0:S(20,80,1,50,"blue","Пилот до проекта","Pilot before","%"),
+ a1:S(0,100,1,70,"blue","Пилот после","Pilot after","%"),
+ b0:S(20,80,1,55,"pink","Сравнение до проекта","Comparison before","%"),
+ b1:S(0,100,1,60,"pink","Сравнение после","Comparison after","%"),
+ apre:S(-10,10,1,5,"blue","Тренд пилота до, за период","Pilot pre-trend per period","pp"),
+ bpre:S(-10,10,1,5,"pink","Тренд сравнения до, за период","Comparison pre-trend per period","pp")
+ },
+ its:{
+ start:S(40,55,1,42,"blue","Уровень, месяц 1","Level, month 1","%"),
+ pre:S(-2,2,1,1,"blue","Наклон до проекта, в месяц","Pre-intervention slope per month","pp"),
+ level:S(-10,15,1,7,"amber","Скачок в месяц 7","Level change at month 7","pp"),
+ post:S(-3,3,1,2,"aqua","Наклон после проекта, в месяц","Post-intervention slope per month","pp")
+ }
+};
+function defaults(){return Object.fromEntries(Object.entries(SPEC).map(([g,s])=>[g,Object.fromEntries(Object.entries(s).map(([k,q])=>[k,q.def]))]))}
+function bounds(g,k,p){const s=SPEC[g][k];let max=s.max;if(g==="uncertainty"&&k==="kA")max=p.nA;if(g==="uncertainty"&&k==="kB")max=p.nB;return [s.min,max]}
+function normalize(g,asked){let p={};for(const[k,s] of Object.entries(SPEC[g])){let [lo,hi]=bounds(g,k,p),v=Number(asked[k]);p[k]=clamp(Number.isFinite(v)?s.min+s.step*Math.round((v-s.min)/s.step):s.def,lo,hi)}return p}
+function standardRate(r,w){if(r.some((x,i)=>w[i]>0&&x===null))return null;return sum(r.map((v,i)=>(v??0)*w[i]/100))}
+function mix(p){
+ function group(h,lo,hi){
+ const n=[1000-10*h,10*h],k=[Math.round(n[0]*lo/100),Math.round(n[1]*hi/100)],r=k.map((v,i)=>rate(v,n[i])),w=[100-p.std,p.std];
+ return {n,k,r,O:sum(k),crude:rate(sum(k),sum(n)),direct:standardRate(r,w),h};
+ }
+ const a=group(p.highA,p.lowA,p.riskA),b=group(p.highB,p.lowB,p.riskB),crudeDiff=diff(a.crude,b.crude),stdDiff=diff(a.direct,b.direct),strata=a.r.map((v,i)=>diff(v,b.r[i]));
+ const reversal=crudeDiff!==null&&stdDiff!==null&&crudeDiff*stdDiff< -1e-9;
+ const simpson=strata.every(x=>x!==null&&x>1e-9)&&crudeDiff< -1e-9||strata.every(x=>x!==null&&x< -1e-9)&&crudeDiff>1e-9;
+ return {a,b,crudeDiff,stdDiff,reversal,simpson,strata,std:[100-p.std,p.std]};
+}
+function standard(p){
+ const m=mix(p),ref=[p.refLow,p.refHigh],refRate=sum(ref.map((x,i)=>x*m.std[i]/100));
+ for(const a of [m.a,m.b]){a.exp=a.n.map((n,i)=>n*ref[i]/100);a.E=sum(a.exp);a.oe=a.E>0?a.O/a.E:null;a.indirect=a.oe===null?null:a.oe*refRate;}
+ return {...m,ref,refRate};
+}
+function wilson(k,n,z=1.959963984540054){if(!(n>0&&k>=0&&k<=n))return [null,null];const p=k/n,d=1+z*z/n,c=(p+z*z/(2*n))/d,h=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n))/d;return [100*clamp(c-h,0,1),100*clamp(c+h,0,1)]}
+// Stable binomial quantiles: probability masses relative to the mode, not p^n.
+function binomialBounds(n,p){
+ if(p===0)return [0,0];if(p===1)return [n,n];
+ const a=new Float64Array(n+1),mode=Math.floor((n+1)*p);a[mode]=1;
+ for(let k=mode;k>0;k--)a[k-1]=a[k]*k/(n-k+1)*(1-p)/p;
+ for(let k=mode;k<n;k++)a[k+1]=a[k]*(n-k)/(k+1)*p/(1-p);
+ let total=0;for(const v of a)total+=v;
+ let acc=0,lo=-1,hi=n;for(let k=0;k<=n;k++){acc+=a[k]/total;if(lo<0&&acc>=.025-1e-14)lo=k;if(acc>=.975-1e-14){hi=k;break}}
+ return [Math.max(0,lo),hi];
+}
+function uncertainty(p){
+ function one(n,k){const q=binomialBounds(n,p.bench/100);return {n,k,r:rate(k,n),ci:wilson(k,n),bounds:q,low:rate(q[0],n),high:rate(q[1],n),out:k<q[0]?"low":k>q[1]?"high":"inside"}}
+ return {a:one(p.nA,p.kA),b:one(p.nB,p.kB),bench:p.bench};
+}
+function confounder(p){
+ const r0=[25,25+p.severity],r1=r0.map(x=>x+p.tau),prop=[50-p.allocation,50+p.allocation];
+ const crude0=(r0[0]*(100-prop[0])+r0[1]*(100-prop[1]))/100,crude1=(r1[0]*prop[0]+r1[1]*prop[1])/100;
+ // X is equally frequent marginally; distribution of C differs within X.
+ const std0=(r0[0]+r0[1])/2,std1=(r1[0]+r1[1])/2;
+ return {r0,r1,prop,crude0,crude1,std0,std1,crude:crude1-crude0,adjusted:std1-std0,bias:(crude1-crude0)-(std1-std0)};
+}
+function mediator(p){
+ const m0=30,m1=30+p.dm,y0=20+m0*p.my/100,y1=20+p.dy+m1*p.my/100;
+ return {m0,m1,y0,y1,direct:p.dy,indirect:p.dm*p.my/100,total:y1-y0};
+}
+function collider(p){
+ const a=p.sSingle/(p.sSingle+p.s00)*100,b=p.s11/(p.s11+p.sSingle)*100,sel=(p.s00+2*p.sSingle+p.s11)/4;
+ return {full0:50,full1:50,selected0:a,selected1:b,selectedShare:sel,association:b-a};
+}
+function did(p){
+ const a=[p.a0-2*p.apre,p.a0-p.apre,p.a0,p.a1],b=[p.b0-2*p.bpre,p.b0-p.bpre,p.b0,p.b1],ca=p.a1-p.a0,cb=p.b1-p.b0,cf=p.a0+cb,est=ca-cb,gap=p.apre-p.bpre;
+ return {a,b,ca,cb,cf,est,gap,adjusted:est-gap,validCF:cf>=0&&cf<=100};
+}
+function its(p){
+ const cf=Array.from({length:12},(_,i)=>p.start+p.pre*i),pre=cf.slice(0,6),post=Array.from({length:6},(_,i)=>cf[6]+p.level+i*p.post);
+ return {cf,pre,post,at7:cf[6],post7:post[0],end:post[5],effectEnd:post[5]-cf[11],slopeChange:p.post-p.pre};
+}
+const models={population:mix,simpson:mix,standard,uncertainty,confounder,mediator,collider,did,its};
+const presets={
+ base:{},balanced:{population:{highA:50,highB:50},simpson:{highA:30,highB:30},standard:{highA:50,highB:50}},
+ rare:{uncertainty:{nA:20,kA:0,nB:1000,kB:10,bench:1}},
+ high:{standard:{highA:100,highB:50,riskA:95,refHigh:40}},
+ trend:{did:{apre:10,bpre:2},its:{level:-5,post:0}},
+};
+// UI and charts; no external scripts.
+let lang="ru",light=false,active="population",dagMode="confounder",preset="base",asked=defaults(),state=defaults();
+const $=id=>document.getElementById(id),T=tr,C=k=>"var(--"+k+")";
+const E=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const F=(v,d=1)=>typeof v!=="number"||!Number.isFinite(v)?"—":new Intl.NumberFormat(lang==="ru"?"ru-RU":"en-US",{maximumFractionDigits:d}).format(Math.abs(v)<1e-12?0:v);
+const P=(v,d=2)=>v==null?"—":F(v,d)+"%";
+const signed=(v,d=2)=>v==null?"—":(v>1e-12?"+":v< -1e-12?"−":"")+F(Math.abs(v),d);
+const PP=v=>v==null?"—":signed(v)+" "+T("п.п.","pp");
+const ratio=v=>F(v,v!==null&&v>0&&v<.001?6:3);
+const CI=a=>a[0]==null?"—":F(a[0],1)+"–"+F(a[1],1)+"%";
+const note=(s,type="")=>`<div class="note ${type}">${E(s)}</div>`;
+const formula=s=>`<div class="formula">${E(s)}</div>`;
+const panel=(h,body,desc="")=>`<article class="panel"><h3>${E(h)}</h3>${desc?'<p>'+E(desc)+'</p>':""}${body}</article>`;
+const two=(...x)=>'<div class="twocol'+(x.some(v=>v.includes('class="chart"'))?' widecharts':'')+'">'+x.join("")+'</div>';
+const table=(hs,rows,cl="stat-table")=>`<div class="panel-scroll"><table class="${cl}"><thead><tr>${hs.map(x=>"<th>"+E(x)+"</th>").join("")}</tr></thead><tbody>${rows.map(r=>"<tr>"+r.map(x=>"<td>"+E(x)+"</td>").join("")+"</tr>").join("")}</tbody></table></div>`;
+const legend=items=>'<div class="legend">'+items.map(([name,col])=>`<span><i style="--lc:${C(col)}"></i>${E(name)}</span>`).join("")+'</div>';
+function showKpis(items){$("kpis").innerHTML=items.map(([l,v,c,d=""])=>`<div class="kpi" style="--kc:${C(c)}"><small>${E(l)}</small><b>${E(v)}</b><span class="kdesc">${E(d)}</span></div>`).join("")}
+const metric=(s,good="green",bad="red")=>s==null?"amber":s>=0?good:bad;
+const text=(x,y,s,cl="tick",anchor="middle",fill="")=>`<text x="${x}" y="${y}" class="${cl}" text-anchor="${anchor}"${fill?' fill="'+fill+'"':""}>${E(s)}</text>`;
+const ln=(x1,y1,x2,y2,atts='class="axis"')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${atts}/>`;
+const svg=(body,w=760,h=310,label="")=>`<div class="panel-scroll"><svg class="chart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${E(label)}">${body}</svg></div>`;
+const niceMax=v=>{if(!(v>0))return 1;const z=10**Math.floor(Math.log10(v));return [1,1.2,1.5,2,2.5,3,4,5,6,8,10].map(x=>x*z).find(x=>x>=v-1e-10)||10*z};
+function axes({xmin=0,xmax=1,ymin=0,ymax=100,xt=[],yt=null,xf=v=>F(v,0),yf=v=>F(v,1),xlabel="",ylabel="",l=70,r=712,t=38,b=251}={}){
+ const X=v=>l+(r-l)*(v-xmin)/(xmax-xmin),Y=v=>b-(b-t)*(v-ymin)/(ymax-ymin);
+ let out=text(l,17,ylabel,"axis-title","start");
+ let ticks=yt||Array.from({length:6},(_,i)=>ymin+(ymax-ymin)*i/5);
+ if(ymin<0&&ymax>0&&!ticks.some(v=>Math.abs(v)<1e-9))ticks=[...ticks,0].sort((a,b)=>a-b);
+ for(const v of ticks)out+=ln(l,Y(v),r,Y(v),Math.abs(v)<1e-9?'class="zero"':'class="axis"')+text(l-9,Y(v)+4,yf(v),"tick","end");
+ for(const v of xt)out+=ln(X(v),t,X(v),b)+text(X(v),b+22,xf(v));
+ if(xlabel)out+=text((l+r)/2,b+45,xlabel,"axis-title");
+ return {X,Y,out,l,r,t,b};
+}
+function path(a,points,color,dash="",width=2.5){
+ const d=points.map(([x,y],i)=>(i?"L":"M")+a.X(x)+" "+a.Y(y)).join(" ");
+ return `<path d="${d}" fill="none" stroke="${C(color)}" stroke-width="${width}" stroke-linejoin="round" stroke-linecap="round"${dash?' stroke-dasharray="'+dash+'"':""}/>`;
+}
+function dot(a,x,y,color,title="",r=5,open=false){
+ return `<circle cx="${a.X(x)}" cy="${a.Y(y)}" r="${r}" fill="${open?'var(--panel)':C(color)}" stroke="${open?C(color):'var(--panel)'}" stroke-width="${open?2:1.5}"><title>${E(title)}</title></circle>`;
+}
+function mixRows(m,names){
+ const rr=[];
+ for(let i=0;i<2;i++)rr.push([names[i],F(m.a.n[i],0),F(m.a.k[i],0),P(m.a.r[i]),F(m.b.n[i],0),F(m.b.k[i],0),P(m.b.r[i]),P(m.std[i])]);
+ rr.push([T("Всего / грубая","Total / crude"),"1 000",F(m.a.O,0),P(m.a.crude),"1 000",F(m.b.O,0),P(m.b.crude),"100%"]);
+ return table([T("Группа","Stratum"),"A · N","A · "+T("исходы","events"),"A · %","B · N","B · "+T("исходы","events"),"B · %",T("Вес стандарта","Standard weight")],rr);
+}
+function percentMax(values){const peak=Math.max(0,...values.filter(Number.isFinite));return peak<=100?Math.min(100,Math.max(10,Math.ceil((peak+1)/10)*10)):5*niceMax(peak*1.12/5)}
+function directFormula(a,m){
+ let term=a.r.map((r,i)=>m.std[i]===0?"0":F(m.std[i]/100,2)+" × "+(r===null?"—":P(r)));
+ return term.join(" + ")+" = "+P(a.direct);
+}
+// Comparison charts: geometry encodes the meaning of each statistical comparison.
+function separatedLabels(items,lo,hi,gap=18){
+ const a=items.map(x=>({...x,y:clamp(x.y,lo,hi)})).sort((x,y)=>x.y-y.y);
+ for(let i=1;i<a.length;i++)a[i].y=Math.max(a[i].y,a[i-1].y+gap);
+ if(a.length&&a.at(-1).y>hi){a.at(-1).y=hi;for(let i=a.length-2;i>=0;i--)a[i].y=Math.min(a[i].y,a[i+1].y-gap)}
+ return a;
+}
+function slopeChart(m,scale){
+ const a=axes({xmin:0,xmax:100,ymax:scale,yt:Array.from({length:6},(_,i)=>scale*i/5),yf:v=>P(v,1),ylabel:T("Доля неблагоприятных исходов, %","Adverse outcome rate, %"),l:60,r:700,t:37,b:256});
+ const x1=26,x2=73,series=[{id:"A",c:"blue",p:m.a},{id:"B",c:"pink",p:m.b}];
+ let out=a.out+ln(a.X(x1),a.t,a.X(x1),a.b,'class="axis"')+ln(a.X(x2),a.t,a.X(x2),a.b,'class="axis"')+text(a.X(x1),a.b+23,T("Грубая","Crude"),"axis-title")+text(a.X(x2),a.b+23,T("Общий стандарт","Common standard"),"axis-title");
+ for(const q of series){
+ if(q.p.direct!==null)out+=path(a,[[x1,q.p.crude],[x2,q.p.direct]],q.c,"",3);
+ out+=dot(a,x1,q.p.crude,q.c,q.id+" · "+P(q.p.crude),6);
+ if(q.p.direct!==null)out+=dot(a,x2,q.p.direct,q.c,q.id+" · "+P(q.p.direct),6);
+ }
+ for(const [key,x,right] of [["crude",x1,false],["direct",x2,true]]){
+ const labs=separatedLabels(series.filter(q=>q.p[key]!==null).map(q=>({id:q.id,c:q.c,v:q.p[key],y:a.Y(q.p[key])})),a.t+9,a.b-3,19);
+ for(const q of labs){const y=a.Y(q.v),to=a.X(x)+(right?14:-14);
+ out+=ln(a.X(x)+(right?7:-7),y,to,q.y-4,`stroke="${C(q.c)}" opacity=".75" stroke-width="1"`)+text(to+(right?3:-3),q.y,q.id+" · "+P(q.v),"series-label",right?"start":"end",C(q.c))}
+ }
+ let missing=series.filter(q=>q.p.direct===null).map(q=>q.id);if(missing.length)out+=text(a.X(x2),a.t-10,missing.join(", ")+" · "+T("стандарт не определён","standard undefined"),"caption");
+ return svg(out,760,296,T("Смена рейтинга: грубая частота и общий стандарт","Ranking shift: crude and standardized rates"))+legend([["A","blue"],["B","pink"]]);
+}
+function mekkoChart(m,names,scale){
+ const l=62,r=720,t=44,b=232,w=286,starts=[l,434],colors=["aqua","violet"];
+ const Y=v=>b-(b-t)*v/scale;
+ let out=text(l,17,T("Частота внутри возрастной группы, %","Within-age-group rate, %"),"axis-title","start");
+ for(let i=0;i<=5;i++){const v=scale*i/5;out+=text(l-9,Y(v)+4,P(v,1),"tick","end");for(const x of starts)out+=ln(x,Y(v),x+w,Y(v),'class="axis"')}
+ for(const [j,q] of [m.a,m.b].entries()){
+ const start=starts[j],id=j===0?"A":"B",col=j===0?"blue":"pink";let x=start,labels="";
+ out+=text(start+w/2,33,id+" · 1 000 "+T("чел. · грубая ","people · crude ")+P(q.crude),"series-label","middle",C(col));
+ for(let i=0;i<2;i++){
+ const width=w*q.n[i]/1000;if(width<=0)continue;
+ const rate=q.r[i]??0,top=Y(rate),h=b-top,c=colors[i];
+ out+=`<rect x="${x}" y="${t}" width="${width}" height="${b-t}" fill="${C(c)}" opacity=".075" stroke="var(--grid)" stroke-width="1"><title>${E(names[i]+": "+F(q.n[i],0)+" · "+F(q.k[i],0)+" "+T("событий","events"))}</title></rect>`;
+ if(h>0)out+=`<rect x="${x}" y="${top}" width="${width}" height="${h}" fill="${C(c)}" opacity=".82"><title>${E(names[i]+": "+P(q.r[i])+" · "+F(q.k[i],0)+" "+T("событий","events"))}</title></rect>`;
+ if(width>=56){
+ labels+=text(x+width/2,b+18,P(100*q.n[i]/1000,0),"tick");
+ if(width>=46&&top>=t+17)labels+=text(x+width/2,top-6,P(q.r[i]),"value");
+ else if(width>=46&&h>=19)labels+=text(x+width/2,Math.min(b-4,top+13),P(q.r[i]),"value");
+ }
+ x+=width;
+ }
+ out+=ln(start,t,start,b,'class="axis"')+ln(start+w,t,start+w,b,'class="axis"')+ln(start,b,start+w,b,'class="zero"')+text(start+w/2,b+38,T("Доля в когорте","Share of cohort"),"axis-title");
+ const yc=Y(q.crude);
+ out+=`<g data-crude-line="${id}" data-rate="${q.crude}"><title>${E(id+" · "+T("Грубая частота: ","Crude rate: ")+P(q.crude))}</title>${ln(start,yc,start+w,yc,'stroke="var(--panel)" stroke-width="4" stroke-dasharray="7 4"')}${ln(start,yc,start+w,yc,`stroke="${C(col)}" stroke-width="2.3" stroke-dasharray="7 4"`)}</g>`+labels;
+ }
+ return svg(out,760,283,T("Mekko: ширина показывает структуру, высота — частоту, пунктир — грубую частоту","Mekko: width shows composition, height shows rate, dashes show crude rate"))+legend([[names[0],"aqua"],[names[1],"violet"],[T("Грубая частота A (пунктир)","Crude rate A (dashed)"),"blue"],[T("Грубая частота B (пунктир)","Crude rate B (dashed)"),"pink"]]);
+}
+function mixCross(m){
+ if(!m.strata.every(Number.isFinite))return null;
+ const d=m.strata[1]-m.strata[0];if(Math.abs(d)<1e-10)return null;
+ const w=-100*m.strata[0]/d;return w>=-1e-9&&w<=100+1e-9?clamp(w,0,100):null;
+}
+function standardSensitivity(m,p){
+ const a=axes({xmin:0,xmax:100,ymax:100,xt:[],yt:[],xf:v=>P(v,0),yf:v=>P(v,0),ylabel:T("Успешные исходы, %","Successful outcomes, %"),xlabel:T("Вес высокого риска в стандарте, %","High-risk weight in standard, %"),l:82,r:713,t:53,b:250});
+ let out=a.out;
+ // Extra label clearance for actual-composition rings at 0%/100% boundaries.
+ for(const v of [0,20,40,60,80,100]){
+ out+=ln(a.l,a.Y(v),a.r,a.Y(v),v===0?'class="zero"':'class="axis"')+
+ text(a.l-22,a.Y(v)+4,P(v,0),"tick","end")+
+ ln(a.X(v),a.t,a.X(v),a.b)+text(a.X(v),a.b+29,P(v,0));
+ }
+ const cross=mixCross(m);
+ if(cross!==null){
+ out+=ln(a.X(cross),a.t,a.X(cross),a.b,`stroke="${C("aqua")}" stroke-dasharray="3 4" stroke-width="1.5"`);
+ }
+ out+=ln(a.X(p.std),a.t,a.X(p.std),a.b,`stroke="${C("amber")}" stroke-dasharray="7 4" stroke-width="2"`)+text(clamp(a.X(p.std),a.l+49,a.r-49),a.t-18,T("Вес: ","Weight: ")+P(p.std,0),"caption");
+ for(const [q,c,id] of [[m.a,"blue","A"],[m.b,"pink","B"]]){
+ if(q.r.every(Number.isFinite)){out+=path(a,[[0,q.r[0]],[100,q.r[1]]],c,"",3)}
+ for(const i of [0,1])if(q.r[i]!==null)out+=dot(a,i*100,q.r[i],c,id+": "+P(q.r[i]),4);
+ if(q.direct!==null)out+=dot(a,p.std,q.direct,c,id+" · "+P(q.direct),6);
+ }
+ // Actual cohort mix: use realized rates and an outline, not another filled standard marker.
+ const sameActual=Math.abs(m.a.h-m.b.h)<1e-9&&Math.abs(m.a.crude-m.b.crude)<1e-9;
+ for(const [q,c,id] of [[m.a,"blue","A"],[m.b,"pink","B"]]){
+ const rr=sameActual&&id==="B"?14:11;
+ out+=`<circle data-actual="${id}" data-weight="${q.h}" data-rate="${q.crude}" cx="${a.X(q.h)}" cy="${a.Y(q.crude)}" r="${rr}" fill="none" stroke="${C(c)}" stroke-width="2.5"><title>${E(id+" · "+T("фактический вес высокого риска: ","actual high-risk weight: ")+P(q.h,0)+" · "+T("грубая частота: ","crude rate: ")+P(q.crude))}</title></circle>`;
+ }
+ if(cross!==null){const y=standardRate(m.a.r,[100-cross,cross]);out+=`<circle cx="${a.X(cross)}" cy="${a.Y(y)}" r="9" fill="none" stroke="${C("aqua")}" stroke-width="2.5"><title>${E(T("Равенство при ","Equal at ")+P(cross))}</title></circle>`}
+ return svg(out,760,308,T("Чувствительность к общему стандарту","Sensitivity to common standard weights"))+legend([["A","blue"],["B","pink"],[T("Выбранный вес","Chosen weight"),"amber"],...(cross!==null?[[T("Точка равенства","Equal rates"),"aqua"]]:[])])+
+ '<div class="graph-note">'+E(T("Кольца отмечают фактические веса высокого риска и грубые частоты, а не общий стандарт: ","Open rings show actual high-risk shares and crude rates, not the common standard: ")+"A "+P(m.a.h,0)+" → "+P(m.a.crude)+" · B "+P(m.b.h,0)+" → "+P(m.b.crude))+'</div>';
+}
+function dumbbell(m,names){
+ const rr=[[names[0],m.a.r[0],m.b.r[0]],[names[1],m.a.r[1],m.b.r[1]],[T("Грубая","Crude"),m.a.crude,m.b.crude],[T("Стандарт","Standard"),m.a.direct,m.b.direct]];
+ const a=axes({xmin:0,xmax:100,ymin:0,ymax:4.6,xt:[0,20,40,60,80,100],yt:[],xf:v=>P(v,0),xlabel:T("Доля успешных исходов","Successful outcome rate"),l:168,r:713,t:22,b:298});
+ let out=a.out;
+ for(const [i,[name,A,B]] of rr.entries()){
+ const y=4-i,Y=a.Y(y);
+ out+=text(a.l-12,Y+4,name,"tick","end")+ln(a.l,Y,a.r,Y,'class="axis"');
+ if(A!==null&&B!==null)out+=ln(a.X(A),Y,a.X(B),Y,'stroke="var(--dim)" stroke-width="4" stroke-linecap="round" opacity=".65"');
+ if(A!==null)out+=dot(a,A,y,"blue","A: "+P(A),A===B?8:6,A===B)+text(clamp(a.X(A),a.l+25,a.r-25),Y-14,P(A),"series-label","middle",C("blue"));
+ else out+=text(a.l+4,Y-14,"A: —","caption","start");
+ if(B!==null)out+=dot(a,B,y,"pink","B: "+P(B),A===B?4:6)+text(clamp(a.X(B),a.l+25,a.r-25),Y+23,P(B),"series-label","middle",C("pink"));
+ else out+=text(a.l+4,Y+23,"B: —","caption","start");
+ }
+ return svg(out,760,350,T("Сравнение A и B по группам риска","Comparison of A and B by risk strata"))+legend([["A","blue"],["B","pink"]]);
+}
+
+function sankeyPair(m,names){
+ const scale=.16,gap=14,top=57,h=1000*scale,nw=15;
+ const outcomeNames=[T("Успех","Success"),T("Неуспех","Non-success")];
+ let out="";
+ function stackPos(counts){
+ const both=counts.every(n=>n>0);
+ return both?[top,top+counts[0]*scale+gap]:[top+gap/2,top+gap/2];
+ }
+ function ribbon(x1,y1,x2,y2,n,color,id,stage,label){
+ if(n===0)return "";
+ const d=n*scale,end1=y1+d,end2=y2+d,c=(x1+x2)/2;
+ return `<path data-cohort="${id}" data-stage="${stage}" data-count="${n}" data-thickness="${d}" d="M${x1} ${y1} C${c} ${y1} ${c} ${y2} ${x2} ${y2} L${x2} ${end2} C${c} ${end2} ${c} ${end1} ${x1} ${end1} Z" fill="${C(color)}" opacity=".48"><title>${E(id+" · "+label+": "+F(n,0))}</title></path>`;
+ }
+ function node(x,y,n,c,label){
+ if(!n)return "";
+ return `<rect x="${x}" y="${y}" width="${nw}" height="${n*scale}" rx="${Math.min(3,n*scale/2)}" fill="${C(c)}"><title>${E(label+": "+F(n,0))}</title></rect>`;
+ }
+ for(const [j,q] of [m.a,m.b].entries()){
+ const id=j===0?"A":"B",c=j===0?"blue":"pink",x0=38+380*j,x1=x0+144,x2=x0+288;
+ const totalOutcome=[q.O,1000-q.O],risks=q.n,riskY=stackPos(risks),outY=stackPos(totalOutcome),y0=top+gap/2,colors=["aqua","violet"],oc=["green","red"];
+ const flow=[[q.k[0],q.n[0]-q.k[0]],[q.k[1],q.n[1]-q.k[1]]];
+ out+=text((x0+x2+nw)/2,20,T("Клиника ","Clinic ")+id+" · "+T("успешные исходы ","success ")+P(q.crude),"series-label","middle",C(c));
+ let cy=y0;
+ for(let i=0;i<2;i++){out+=ribbon(x0+nw,cy,x1,riskY[i],risks[i],colors[i],id,"risk",names[i]);cy+=risks[i]*scale}
+ const targetOffset=[0,0];
+ for(let i=0;i<2;i++){
+ let sy=riskY[i];
+ for(let k=0;k<2;k++){
+ const n=flow[i][k];
+ out+=ribbon(x1+nw,sy,x2,outY[k]+targetOffset[k],n,oc[k],id,"outcome",names[i]+" → "+outcomeNames[k]);
+ sy+=n*scale;targetOffset[k]+=n*scale;
+ }
+ }
+ out+=node(x0,y0,1000,c,T("Пациенты","Patients"))+text(x0+nw/2,top-12,F(1000,0),"series-label","middle",C(c));
+ for(let i=0;i<2;i++){
+ out+=node(x1,riskY[i],risks[i],colors[i],names[i])+node(x2,outY[i],totalOutcome[i],oc[i],outcomeNames[i]);
+ const yy=i===0?top-12:top+h+gap+18;
+ out+=text(x1+nw/2,yy,F(risks[i],0),"series-label","middle",C(colors[i]))+text(x2+nw/2,yy,F(totalOutcome[i],0),"series-label","middle",C(oc[i]));
+ }
+ for(const [x,caption] of [[x0,T("Пациенты","Patients")],[x1,T("Риск","Risk")],[x2,T("Исход","Outcome")]])out+=text(x+nw/2,top+h+gap+45,caption,"axis-title");
+ }
+ out+=ln(380,29,380,top+h+gap+22,'stroke="var(--edge)" stroke-width="1" stroke-dasharray="4 4"');
+ return svg(out,760,294,T("Sankey: фактические потоки по группам риска и исходам","Sankey: realized patient flows by risk and outcome"))+legend([[names[0],"aqua"],[names[1],"violet"],[outcomeNames[0],"green"],[outcomeNames[1],"red"]]);
+}
+
+const oeColor=v=>v===null?"amber":Math.abs(v-1)<1e-9?"aqua":v<1?"green":"red";
+function oeBullets(m){
+ const l=106,r=629,w=r-l,X=v=>l+w*v/2;
+ let out=text(l,19,T("Отклонение от ожидаемого · O/E","Deviation from expected · O/E"),"axis-title","start");
+ for(const [i,q] of [m.a,m.b].entries()){
+ const y=63+i*73,id=i===0?"A":"B",c=i===0?"blue":"pink";
+ out+=text(l-18,y+5,id,"series-label","end",C(c));
+ out+=`<rect x="${l}" y="${y-11}" width="${w/2}" height="22" rx="3" fill="${C("green")}" opacity=".23"/><rect x="${X(1)}" y="${y-11}" width="${w/2}" height="22" rx="3" fill="${C("red")}" opacity=".23"/>`;
+ out+=ln(X(1),y-19,X(1),y+19,`stroke="${C("aqua")}" stroke-width="2.7"`);
+ if(q.oe===null){out+=text(l+12,y+5,T("E = 0 · не определено","E = 0 · undefined"),"caption","start")}
+ else if(q.oe>2){out+=`<path d="M${r-8} ${y-8} L${r+3} ${y} L${r-8} ${y+8} Z" fill="${C(c)}" stroke="var(--panel)" stroke-width="1.5"/>`+text(r+10,y-4,ratio(q.oe),"series-label","start",C(oeColor(q.oe)))+text(r+10,y+11,T("вне шкалы","off scale"),"caption","start")}
+ else {const x=X(q.oe);out+=`<circle cx="${x}" cy="${y}" r="7" fill="${C(c)}" stroke="var(--text)" stroke-width="1.7"><title>${E(id+" · O/E = "+ratio(q.oe))}</title></circle>`+text(clamp(x,l+24,r-24),y-25,ratio(q.oe),"series-label","middle",C(oeColor(q.oe)))}
+ }
+ for(const v of [0,.5,1,1.5,2])out+=ln(X(v),161,X(v),168)+text(X(v),184,F(v,1));
+ return svg(out,760,207,T("Отношение O/E на маркерной шкале от 0 до 2","O/E bullet scale from 0 to 2"))+legend([[T("Меньше ожидаемого","Below expected"),"green"],[T("Ожидаемое: 1,0","Expected: 1.0"),"aqua"],[T("Больше ожидаемого","Above expected"),"red"]]);
+}
+function waterfall(m){
+ const data=[m.a,m.b].map(q=>{
+ const dl=q.k[0]-q.exp[0],dh=q.k[1]-q.exp[1],mid=q.E+dl;
+ return [{from:0,to:q.E,v:q.E,kind:"total"},{from:q.E,to:mid,v:dl,kind:"delta"},{from:mid,to:q.O,v:dh,kind:"delta"},{from:0,to:q.O,v:q.O,kind:"total"}]
+ });
+ const peak=Math.max(1,...data.flatMap(d=>d.flatMap(x=>[x.from,x.to])));
+ const ymax=5*niceMax(peak*1.2/5);
+ const a=axes({ymax,ylabel:T("События (чел.)","Events (people)"),l:65,r:718,t:57,b:258});
+ let out=a.out,centers=[[113,190,267,344],[438,515,592,669]],bw=43,labels=["E","Δ "+T("низк.","low"),"Δ "+T("выс.","high"),"O"];
+ for(const [i,d] of data.entries()){
+ const c=i===0?"blue":"pink",cent=centers[i],q=i===0?m.a:m.b;
+ out+=text((cent[0]+cent[3])/2,34,i===0?"A":"B","series-label","middle",C(c));
+ for(const [j,z] of d.entries()){
+ const x=cent[j],color=z.kind==="delta"?(Math.abs(z.v)<1e-10?"aqua":z.v>0?"red":"green"):j===0?"violet":c,
+ y=a.Y(Math.max(z.from,z.to)),h=Math.abs(a.Y(z.from)-a.Y(z.to));
+ if(h>.1)out+=`<rect x="${x-bw/2}" y="${y}" width="${bw}" height="${h}" rx="2" fill="${C(color)}" opacity=".9"><title>${E(labels[j]+": "+(z.kind==="delta"?signed(z.v):F(z.v,2)))}</title></rect>`;
+ else out+=ln(x-bw/2,y,x+bw/2,y,`stroke="${C(color)}" stroke-width="2"`);
+ out+=text(x,Math.max(a.t+1,y-8),z.kind==="delta"?signed(z.v):F(z.v,2),"value");
+ out+=text(x,a.b+21,labels[j],"tick");
+ if(j<3)out+=ln(x+bw/2,a.Y(z.to),cent[j+1]-bw/2,a.Y(z.to),'stroke="var(--dim)" stroke-width="1" stroke-dasharray="4 3"');
+ }
+ }
+ return svg(out,760,295,T("Waterfall: ожидаемое число, отклонения по группам, наблюдаемое","Waterfall: expected count, stratum deviations, observed count"))+legend([[T("Ожидаемое E","Expected E"),"violet"],[T("Превышение (+)","Excess (+)"),"red"],[T("Снижение (−)","Reduction (−)"),"green"],[T("Наблюдаемое A","Observed A"),"blue"],[T("Наблюдаемое B","Observed B"),"pink"]]);
+}
+function reaimBullets(metrics,spec){
+ const names=[T("Охват","Reach"),T("Результативность","Effectiveness"),T("Принятие","Adoption"),T("Реализация","Implementation"),T("Сохранение","Maintenance")];
+ return '<div class="bullet-grid">'+metrics.map((m,i)=>{
+ const validTarget=m.target!==null&&m.targetValid, c=m.meets===null?"dim":m.meets?"green":"red";
+ return `<div class="bullet-name">${E(names[i])}</div><div class="bullet-track" style="--bc:${C(c)}" role="img" aria-label="${E(names[i]+": "+P(m.v)+" · "+T("порог ","target ")+(validTarget?P(m.target):"—"))}">${m.v!==null?`<div class="bullet-fill" style="width:${m.v}%"></div>`:""}${validTarget?`<i class="bullet-target" style="left:${m.target}%" title="${E(T("Порог: ","Target: ")+P(m.target))}"></i>`:""}</div><div class="bullet-values"><b style="color:${C(c)}">${P(m.v)}</b><span>${E(T("Порог ","Target ")+(validTarget?P(m.target):"—"))}</span></div>`;
+ }).join("")+'<div class="bullet-axis"><span>0%</span><span>50%</span><span>100%</span></div></div>'+legend([[T("Порог достигнут","Target met"),"green"],[T("Ниже порога","Below target"),"red"],[T("Нет порога / данных","No target / data"),"dim"]])+ '<div class="graph-note">'+E(T("Вертикальная риска — заданный порог. Без данных или валидного порога не оценивается достижение цели.","Vertical marker denotes the target. Achievement is not assessed without data and a valid target."))+'</div>';
+}
+
+function compareMix(p,m,success=false){
+ const names=success?[T("Низкий риск","Low risk"),T("Высокий риск","High risk")]:[T("Младшая","Younger"),T("Старшая","Older")];
+ showKpis([[T("A · грубая частота","A · crude rate"),P(m.a.crude),"blue",F(m.a.O,0)+" / 1 000"],[T("B · грубая частота","B · crude rate"),P(m.b.crude),"pink",F(m.b.O,0)+" / 1 000"],[T("A · стандарт","A · standardized"),P(m.a.direct),"blue",T("Разница A−B: ","A−B difference: ")+PP(m.stdDiff)],[T("B · стандарт","B · standardized"),P(m.b.direct),"pink",T("Общий вес: ","Common weight: ")+P(p.std,0)]]);
+ const scale=success?100:percentMax([m.a.crude,m.b.crude,m.a.direct,m.b.direct,...m.a.r,...m.b.r]);
+ const msg=m.stdDiff===null?T("Стандарт включает группу без наблюдений. Прямой показатель не определён: нулевой знаменатель нельзя заменять нулевым риском.","The standard includes an unobserved stratum. Direct rate is undefined: a zero denominator is not zero risk."):success&&m.simpson?T("Парадокс Симпсона: один лидер в каждой группе и другой в совокупности. Общая структура восстанавливает сопоставимость по заданному риску.","Simpson’s paradox: the leader within each stratum differs from the aggregate leader. Common weights provide comparability on the specified risk."):m.reversal?T("Рейтинг изменился после стандартизации. Состав групп влиял на грубое сравнение.","The ranking changed after standardization. Group composition influenced the crude comparison."):T("Смена весов может менять сравнение. Прямая стандартизация не устраняет различия внутри групп и не доказывает причинность.","Changing weights may change the comparison. Direct standardization does not remove within-stratum differences or establish causality.");
+ const cross=mixCross(m);
+ const crossing=cross!==null?note(T("При весе второй группы ","At a second-stratum weight of ")+P(cross,2)+T(" стандартизированные частоты равны (аналитическое решение при текущих групповых долях)."," standardized rates are equal (analytical solution under the current stratum rates).")):m.strata.every(v=>v!==null&&Math.abs(v)<1e-10)?note(T("Групповые частоты совпадают: равенство при любых общих весах.","Stratum-specific rates coincide: equal outcomes under all common weights.")):"";
+ const order=success?T("Выше — лучше; успешные исходы.","Higher is better; successful outcomes."):T("Ниже — лучше; неблагоприятные события.","Lower is better; adverse events.");
+ const visuals=success?
+ panel(T("Чувствительность к весу стандарта","Sensitivity to the standard weight"),standardSensitivity(m,p)+note(msg,m.reversal||m.simpson?"warn":"")+crossing,order)+
+ panel(T("Сравнение внутри страт и совокупности","Within-stratum and aggregate comparison"),dumbbell(m,names)+note(T("Case mix — структура клинического риска при поступлении. CMI — индекс ресурсоёмкости, а не вероятность осложнения. При нулевой численности группы её частота не определена.","Case mix is the clinical risk composition at entry. CMI measures resource intensity, not adverse-outcome probability. A stratum with no observations has no defined rate.")))+
+ panel(T("Sankey · потоки пациентов по риску и исходам","Sankey · patient flows by risk and outcome"),sankeyPair(m,names)+note(T("Ширина потока пропорциональна числу пациентов; общая шкала для обеих клиник. Потоки с нулём пациентов не рисуются, число остаётся в подписи.","Ribbon width is proportional to patient count; clinics share the same scale. Zero-patient flows are not drawn; the count remains in the label."))) :
+ panel(T("Смена рейтинга после стандартизации","Ranking change after standardization"),slopeChart(m,scale)+note(msg,m.reversal?"warn":"")+crossing,order)+
+ panel(T("Mekko · возрастная структура и частота","Mekko · age composition and event rates"),mekkoChart(m,names,scale)+note(T("Ширина прямоугольника — доля возрастной группы, высота — частота исходов. При одинаковом N=1 000 и общих шкалах закрашенная площадь пропорциональна числу событий. Стандарт 50/50 — учебный, не официальный возрастной стандарт.","Width is the age-group share; height is its outcome rate. With equal N=1,000 and common axes, filled area is proportional to event count. The 50/50 standard is instructional, not an official age standard.")));
+ return visuals+panel(success?T("Таблица 10 · расчёт","Table 10 · calculation"):T("Таблица 7 · расчёт","Table 7 · calculation"),mixRows(m,names)+formula("A: "+directFormula(m.a,m)+"  ·  B: "+directFormula(m.b,m))+note(T("В каждой когорте 1 000 человек. Ползунки задают сценарные частоты; события округляются до целых, а все фактические доли пересчитываются из целых чисел.","Each cohort contains 1,000 people. Sliders set scenario rates; events are rounded to whole counts and realized rates are recalculated from the integers.")));
+}
+
+
+function rateDotPlot(m){
+ const rows=[[T("Грубая","Crude"),m.a.crude,m.b.crude],[T("Прямая","Direct"),m.a.direct,m.b.direct],[T("Косвенная","Indirect"),m.a.indirect,m.b.indirect]];
+ const ymax=percentMax(rows.flatMap(r=>r.slice(1)));
+ const a=axes({xmin:0,xmax:ymax,ymin:0,ymax:3.5,xt:Array.from({length:6},(_,i)=>ymax*i/5),yt:[],xf:v=>P(v,1),xlabel:T("Частота / косвенный индекс, %","Rate / indirect index, %"),l:146,r:713,t:30,b:254});
+ let out=a.out;
+ for(const [i,[name,A,B]] of rows.entries()){
+ const y=2.9-i*1.13,Y=a.Y(y),same=A!==null&&B!==null&&Math.abs(A-B)<1e-9;
+ out+=text(a.l-12,Y+4,name,"axis-title","end")+ln(a.l,Y,a.r,Y,'class="axis"');
+ if(A!==null&&B!==null)out+=ln(a.X(A),Y,a.X(B),Y,'stroke="var(--dim)" stroke-width="4" stroke-linecap="round" opacity=".65"');
+ for(const [id,v,c,dy] of [["A",A,"blue",-15],["B",B,"pink",23]]){
+ if(v===null){out+=text(a.l+7,Y+dy,id+": —","series-label","start",C(c));continue}
+ out+=dot(a,v,y,c,id+" · "+P(v),same?(id==="A"?9:4.5):6,same&&id==="A")+text(clamp(a.X(v),a.l+48,a.r-48),Y+dy,id+" · "+P(v),"series-label","middle",C(c));
+ }
+ }
+ return svg(out,760,308,T("Сравнение грубой, прямой и косвенной оценок","Comparison of crude, direct and indirect estimates"))+legend([[T("Клиника A","Clinic A"),"blue"],[T("Клиника B","Clinic B"),"pink"]]);
+}
+
+function renderStandard(p,m){
+ const status=v=>v===null?T("E = 0, не определено","E = 0, undefined"):v<1-1e-9?T("Меньше, чем ожидается","Fewer than expected"):v>1+1e-9?T("Больше, чем ожидается","More than expected"):T("Совпадает с ожиданием","Matches expected");
+ showKpis([[T("A · O/E","A · O/E"),ratio(m.a.oe),oeColor(m.a.oe),status(m.a.oe)],[T("B · O/E","B · O/E"),ratio(m.b.oe),oeColor(m.b.oe),status(m.b.oe)],[T("A · прямая","A · direct"),P(m.a.direct),"blue",T("Грубая: ","Crude: ")+P(m.a.crude)],[T("B · прямая","B · direct"),P(m.b.direct),"pink",T("Грубая: ","Crude: ")+P(m.b.crude)]]);
+ const names=[T("Низкий риск","Low risk"),T("Высокий риск","High risk")];
+ const rows=[...names.map((name,i)=>[name,F(m.a.n[i],0),F(m.a.k[i],0),F(m.a.exp[i],2),F(m.b.n[i],0),F(m.b.k[i],0),F(m.b.exp[i],2),P(m.ref[i]),P(m.std[i])]),[T("Всего","Total"),"1 000",F(m.a.O,0),F(m.a.E,2),"1 000",F(m.b.O,0),F(m.b.E,2),"—","100%"]];
+ const caution=m.a.E===0||m.b.E===0?T("E = 0 хотя бы в одной когорте: O/E и косвенная частота для неё не определены.","E = 0 in at least one cohort: O/E and its indirect rate are undefined."):Math.min(m.a.E,m.b.E)<5?T("Низкое ожидаемое число событий (менее 5) делает O/E нестабильным; не присваивайте рейтинг без анализа неопределённости.","A small expected event count (below 5) makes O/E unstable; do not assign a ranking without uncertainty analysis."):T("O/E > 1 для осложнений — сигнал превышения ожидаемого числа, а не доказательство плохого качества или причинного эффекта.","O/E > 1 for adverse events signals an excess over expected counts, not proof of poor quality or a causal effect.");
+ const missing=[["A",m.a],["B",m.b]].filter(([id,q])=>q.direct===null).map(([id])=>id);
+ const directWarning=missing.length?note(T("Прямой показатель не определён: ","Direct rate undefined: ")+missing.join(", ")+T(" — общий стандарт даёт положительный вес страте без наблюдений. Это не нулевой риск."," — the common standard assigns positive weight to a stratum with no observations. This is not zero risk."),"warn"):"";
+ const methods=table([T("Метод","Method"),"A","B"],[[T("Грубая частота","Crude rate"),P(m.a.crude),P(m.b.crude)],[T("Прямая стандартизация","Direct standardization"),P(m.a.direct),P(m.b.direct)],[T("Косвенная стандартизация","Indirect standardization"),P(m.a.indirect),P(m.b.indirect)],[T("Наблюдалось O","Observed O"),F(m.a.O,0),F(m.b.O,0)],[T("Ожидалось E","Expected E"),F(m.a.E,2),F(m.b.E,2)],["O/E",ratio(m.a.oe),ratio(m.b.oe)]]);
+ return panel(T("O/E · положение относительно ориентира 1,0","O/E · position relative to 1.0"),oeBullets(m)+note(caution,"warn")+directWarning+note(T("Шкала 0–2 фиксирует ориентир 1,0: отношения выше 2 обозначены стрелкой с фактическим числом, а не заменены на 2.","The 0–2 scale fixes the reference at 1.0: ratios above 2 are shown as overflow arrows with the actual value, not replaced by 2.")))+
+ panel(T("Waterfall · от ожидаемых к наблюдаемым событиям","Waterfall · expected to observed events"),waterfall(m)+note(T("E + (O низкого риска − E низкого риска) + (O высокого риска − E высокого риска) = O. У обеих когорт общая динамическая шкала; верхний предел не ограничен 400.","E + (low-risk O − low-risk E) + (high-risk O − high-risk E) = O. Both cohorts share a dynamic scale; it is not capped at 400.")))+
+ panel(T("Прямой и косвенный методы","Direct and indirect methods"),rateDotPlot(m)+methods+note(T("Прямая стандартизация использует общий состав, косвенная — собственный состав каждой клиники и общие референтные риски. Косвенная частота = O/E × референтная общая частота; O/E разных больниц не всегда строго сопоставимы. При необычной референции косвенный индекс может выйти за 100% и не является индивидуальной вероятностью.","Direct standardization uses common composition; indirect uses each clinic’s composition and common reference risks. The indirect rate = O/E × reference overall rate; O/E ratios between hospitals are not always strictly comparable. With unusual reference weights, an indirect index can exceed 100% and is not an individual probability.")))+panel(T("Декомпозиция ожидаемых событий","Expected event decomposition"),table([T("Группа","Stratum"),"A · N","A · O","A · E","B · N","B · O","B · E",T("Реф.","Ref."),T("Вес","Weight")],rows)+formula("A: "+F(m.a.O,0)+" / "+F(m.a.E,2)+" = "+ratio(m.a.oe)+"  ·  B: "+F(m.b.O,0)+" / "+F(m.b.E,2)+" = "+ratio(m.b.oe))+formula(T("Референтная частота при общем стандарте: ","Reference rate under common weights: ")+P(m.refRate))+note(T("Ожидаемые события не округляются: E — сумма прогнозных вероятностей. Фактические события — целые числа; доли на ползунках являются сценариями. Исходные признаки риска должны измеряться до лечения.","Expected events are not rounded: E sums predicted probabilities. Observed events are integers; slider rates are scenarios. Baseline risk factors must be measured before treatment.")));
+}
+let funnelCache={bench:null,points:[]};
+function funnelPoints(bench){
+ if(funnelCache.bench!==bench){let pts=[];for(let n=10;n<=1500;n+=10){let [lo,hi]=binomialBounds(n,bench/100);pts.push([n,100*lo/n,100*hi/n])}funnelCache={bench,points:pts}}
+ return funnelCache.points;
+}
+function wilsonChart(m){
+ let hi=Math.min(100,Math.max(20,Math.ceil((Math.max(m.a.ci[1],m.b.ci[1])+3)/10)*10));
+ const a=axes({xmin:0,xmax:hi,ymin:0,ymax:2.6,xt:Array.from({length:hi/10+1},(_,i)=>i*10),yt:[],xf:v=>P(v,0),xlabel:T("Доля событий и 95% ДИ","Event rate and 95% CI"),l:95,t:28,b:200});
+ let out=a.out;
+ for(const [v,y,color,name] of [[m.a,1.9,"blue","A"],[m.b,.8,"pink","B"]]){
+ let Y=a.Y(y),L=a.X(v.ci[0]),H=a.X(v.ci[1]),X=a.X(v.r);
+ out+=text(a.l-18,Y+4,name,"series-label","end",C(color))+ln(L,Y,H,Y,`stroke="${C(color)}" stroke-width="4" stroke-linecap="round"`)+ln(L,Y-9,L,Y+9,`stroke="${C(color)}" stroke-width="2"`)+ln(H,Y-9,H,Y+9,`stroke="${C(color)}" stroke-width="2"`)+dot(a,v.r,y,color,name+" "+P(v.r),6)+text(clamp(X,a.l+24,a.r-24),Y-17,P(v.r),"value");
+ out+=text(clamp((L+H)/2,a.l+55,a.r-55),Y+23,CI(v.ci),"caption");
+ }
+ return svg(out,760,253,T("Интервалы Уилсона","Wilson intervals"));
+}
+function funnelChart(m){
+ const pts=funnelPoints(m.bench),peak=Math.max(m.a.r,m.b.r,...pts.map(x=>x[2]),m.bench);
+ const hi=Math.min(100,Math.max(20,Math.ceil((peak+4)/10)*10)),a=axes({xmin:0,xmax:1500,ymax:hi,xt:[0,300,600,900,1200,1500],yt:Array.from({length:hi/10+1},(_,i)=>i*10),yf:v=>P(v,0),xlabel:T("Количество наблюдений, N","Number of observations, N"),ylabel:T("Наблюдаемая частота событий, %","Observed event rate, %"),l:70,r:715,t:40,b:265});
+ let out=a.out;
+ const upper=pts.map(([n,l,h])=>[n,h]),lower=pts.map(([n,l,h])=>[n,l]);
+ let d=[...upper,...lower.slice().reverse()].map(([n,y],i)=>(i?"L":"M")+a.X(n)+" "+a.Y(y)).join(" ")+" Z";
+ out+=`<path d="${d}" fill="${C("aqua")}" opacity=".10"/>`+path(a,upper,"aqua","",2)+path(a,lower,"aqua","",2)+path(a,[[10,m.bench],[1500,m.bench]],"amber","6 5",2);
+ const points=[[m.a,"A","blue"],[m.b,"B","pink"]].map(([v,id,c])=>({v,id,c,x:a.X(v.n),y:a.Y(v.r)}));
+ const same=m.a.n===m.b.n&&Math.abs(m.a.r-m.b.r)<1e-9;
+ for(const [i,q] of points.entries())out+=dot(a,q.v.n,q.v.r,q.c,q.id+": "+F(q.v.n,0)+" · "+P(q.v.r),same?(i===0?9:4):6,same&&i===0);
+ // Keep exact point coordinates, place separate labels and leader lines with collision tests.
+ const placed=[];
+ for(const [i,q] of points.entries()){
+ const candidates=i===0?[[-18,-17],[18,-17],[-18,20],[18,20],[0,-26],[0,28],[-30,0],[30,0]]:[[18,19],[18,-17],[-18,19],[-18,-17],[0,28],[0,-26],[30,0],[-30,0]];
+ let ideal=null,best=-Infinity;
+ for(const [dx,dy] of candidates){
+ let x=clamp(q.x+dx,a.l+9,a.r-9),y=clamp(q.y+dy,a.t+12,a.b-8);
+ let clearance=Math.min(...points.map(p=>Math.hypot(x-p.x,y-4-p.y)-13),...placed.map(p=>Math.hypot(x-p.x,y-p.y)-19));
+ if(clearance>best){best=clearance;ideal={x,y}}
+ if(clearance>=1)break;
+ }
+ placed.push(ideal);
+ out+=ln(q.x,q.y,ideal.x,ideal.y-4,`stroke="${C(q.c)}" stroke-width=".9" opacity=".8"`)+text(ideal.x,ideal.y,q.id,"series-label","middle",C(q.c));
+ }
+ return svg(out,760,325,T("Funnel Plot, 95% биномиальные границы","Funnel plot, 95% binomial limits"))+legend([[T("95% биномиальные пределы","95% binomial limits"),"aqua"],[T("Ориентир","Benchmark"),"amber"],["A","blue"],["B","pink"]]);
+}
+function renderUncertainty(p,m){
+ const sig=q=>q.out==="high"?T("Выше верхней границы","Above upper limit"):q.out==="low"?T("Ниже нижней границы","Below lower limit"):T("В пределах","Within limits");
+ showKpis([[T("A · доля","A · rate"),P(m.a.r),"blue",F(m.a.k,0)+" / "+F(m.a.n,0)],[T("A · 95% ДИ","A · 95% CI"),CI(m.a.ci),"blue",T("Ширина: ","Width: ")+F(m.a.ci[1]-m.a.ci[0],1)+" "+T("п.п.","pp")],[T("B · доля","B · rate"),P(m.b.r),"pink",F(m.b.k,0)+" / "+F(m.b.n,0)],[T("B · 95% ДИ","B · 95% CI"),CI(m.b.ci),"pink",T("Ширина: ","Width: ")+F(m.b.ci[1]-m.b.ci[0],1)+" "+T("п.п.","pp")]]);
+ return panel(T("Интервальная оценка частот","Interval estimates of rates"),wilsonChart(m)+note(T("ДИ Уилсона относится к неизвестной частоте конкретной клиники. При n=20 и n=1000 одинаковые 10% имеют очень разную точность. Перекрытие ДИ само по себе не является тестом равенства двух долей.","Wilson intervals concern each clinic’s unknown rate. At n=20 and n=1,000, identical 10% estimates have very different precision. CI overlap alone is not a test of equality.")))+panel(T("Funnel Plot · контроль относительно общего ориентира","Funnel plot · comparison to common benchmark"),funnelChart(m)+table([T("Клиника","Clinic"),"N","O",T("Доля","Rate"),T("Допустимые O","Acceptance counts"),T("Сигнал","Signal")],[[ "A",F(m.a.n,0),F(m.a.k,0),P(m.a.r),F(m.a.bounds[0],0)+"–"+F(m.a.bounds[1],0),sig(m.a)],["B",F(m.b.n,0),F(m.b.k,0),P(m.b.r),F(m.b.bounds[0],0)+"–"+F(m.b.bounds[1],0),sig(m.b)]])+note(T("Границы — точные дискретные квантили Bin(N, p₀), 2,5% и 97,5%. Линии соединяют значения для N с шагом 10. Нулевая нижняя граница при редких событиях корректна. Сигнал за пределами — повод для аудита; модель предполагает независимые бинарные исходы и общий сопоставимый риск.","Limits are exact discrete Bin(N, p₀) quantiles at 2.5% and 97.5%. Lines connect values in increments of 10 observations. A zero lower bound is valid for rare events. An outlying signal warrants audit; the model assumes independent binary outcomes and comparable common risk."),"warn"));
+}
+const dagNames={confounder:["Конфаундер","Confounder"],mediator:["Медиатор","Mediator"],collider:["Коллайдер","Collider"]};
+function dagDiagram(mode){
+ const defs={
+ confounder:{nodes:[["C",380,54,"violet",T("Исходный риск","Baseline risk")],["X",164,170,"blue",T("Вмешательство","Intervention")],["Y",596,170,"aqua",T("Исход","Outcome")]],edges:[["C","X","violet"],["C","Y","violet"],["X","Y","aqua"]]},
+ mediator:{nodes:[["X",126,155,"blue",T("Вмешательство","Intervention")],["M",380,55,"violet",T("Использование","Service use")],["Y",634,155,"aqua",T("Исход","Outcome")]],edges:[["X","M","violet"],["M","Y","amber"],["X","Y","aqua"]]},
+ collider:{nodes:[["X",162,60,"blue",T("Вмешательство","Intervention")],["Y",598,60,"aqua",T("Исход","Outcome")],["S",380,186,"pink",T("Отбор в данные","Selection")]],edges:[["X","S","pink"],["Y","S","pink"]]}
+ }[mode];
+ const dict=Object.fromEntries(defs.nodes.map(n=>[n[0],n]));
+ let out="<defs>"+["violet","aqua","amber","pink"].map(c=>`<marker id="arr-${c}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="${C(c)}"/></marker>`).join("")+"</defs>";
+ for(const [u,v,c] of defs.edges){
+ let [,x1,y1]=dict[u],[,x2,y2]=dict[v],dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len;
+ // Nodes are pill-shaped; take intersection with bounding box plus small padding.
+ let s=Math.min(89/(Math.abs(ux)||1e-9),31/(Math.abs(uy)||1e-9)),end=len-s-5;
+ out+=ln(x1+ux*s,y1+uy*s,x1+ux*end,y1+uy*end,`stroke="${C(c)}" stroke-width="2.6" marker-end="url(#arr-${c})"`);
+ }
+ for(const [id,x,y,c,l] of defs.nodes){
+ out+=`<rect x="${x-87}" y="${y-28}" width="174" height="56" rx="12" fill="var(--surface)" stroke="${C(c)}" stroke-width="2"/>`+text(x,y-3,id,"series-label","middle",C(c))+text(x,y+15,l,"caption");
+ }
+ if(mode==="confounder")out+=text(380,211,T("Контролируем C: блокируем путь X ← C → Y","Adjust for C: block X ← C → Y"),"caption");
+ if(mode==="mediator")out+=text(380,211,T("Не удаляем путь через M при оценке полного эффекта","Do not block the path through M when estimating total effect"),"caption");
+ if(mode==="collider"){out+=`<rect x="282" y="147" width="196" height="78" rx="15" fill="none" stroke="${C("pink")}" stroke-width="1.5" stroke-dasharray="5 5"/>`;out+=text(380,248,T("Условие S=1 открывает путь X → S ← Y","Conditioning on S=1 opens X → S ← Y"),"caption")}
+ return svg(out,760,mode==="collider"?270:230,T("Причинная диаграмма","Causal diagram"));
+}
+function effectsChart(rows){
+ const vals=rows.map(x=>x[1]),abs=Math.max(1,...vals.map(Math.abs)),lim=niceMax(abs*1.2),a=axes({xmin:-lim,xmax:lim,ymin:0,ymax:rows.length+.65,xt:[],yt:[],l:220,r:708,t:35,b:rows.length*53+40});
+ let out=text(a.l,17,T("Разница, п.п.","Difference, pp"),"axis-title","start")+ln(a.X(0),a.t,a.X(0),a.b,'class="zero"');
+ for(let j=-2;j<=2;j++){const v=j*lim/2;out+=ln(a.X(v),a.t,a.X(v),a.b,'class="axis"')+text(a.X(v),a.b+20,signed(v,1));}
+ for(const [i,[name,v,c]] of rows.entries()){
+ const y=a.Y(rows.length-i),x=a.X(v),zero=a.X(0);
+ out+=text(a.l-12,y+4,name,"tick","end");
+ if(Math.abs(v)>1e-10)out+=`<rect x="${Math.min(x,zero)}" y="${y-12}" width="${Math.abs(x-zero)}" height="24" rx="4" fill="${C(c)}" opacity=".9"/>`;
+ else out+=`<circle cx="${zero}" cy="${y}" r="3" fill="${C(c)}"/>`;
+ const anchor=v<0?"end":"start",lx=v<0?Math.max(a.l+30,x-7):Math.min(a.r-30,x+7);
+ out+=text(lx,y+4,signed(v),"value",anchor);
+ }
+ return svg(out,760,a.b+42,T("Сравнение эффектов и ассоциаций","Comparing effects and associations"));
+}
+function renderDag(p,m){
+ const mode=dagMode,chooser='<div class="context-choice">'+Object.entries(dagNames).map(([k,n])=>`<button type="button" class="btn ${k===mode?"active":""}" data-dag="${k}" aria-pressed="${k===mode}">${E(T(...n))}</button>`).join("")+'</div>';
+ let content,explain,rows,dat;
+ if(mode==="confounder"){
+ showKpis([[T("Наивная ассоциация","Crude association"),PP(m.crude),"amber",T("X=1 минус X=0","X=1 minus X=0")],[T("При общем риске","Adjusted association"),PP(m.adjusted),"aqua",T("Стандарт C=50/50","Standard C=50/50")],[T("Смещение","Bias"),PP(m.bias),"red",T("Грубая − скорректированная","Crude − adjusted")],[T("Доля C=1 среди X=1","C=1 among X=1"),P(m.prop[1]),"violet",T("Контраст выбора лечения","Treatment selection contrast")]]);
+ explain=T("C влияет и на назначение X, и на неблагоприятный исход Y. В модели X имеет заданный эффект в обеих группах. Различия состава создают смещение; стандартизация по C восстанавливает этот эффект при допущении отсутствия иных конфаундеров.","C affects both treatment X and adverse outcome Y. X has a stipulated effect in both strata. Different composition introduces bias; standardizing on C recovers this effect assuming no additional confounders.");
+ rows=[[T("Грубая","Crude"),m.crude,"amber"],[T("Скорректированная","Adjusted"),m.adjusted,"aqua"],[T("Смещение","Bias"),m.bias,"red"]];
+ dat=table([T("Группа","Stratum"),T("Y при X=0","Y | X=0"),T("Y при X=1","Y | X=1"),T("Назначение X=1","P(X=1)")],[["C=0",P(m.r0[0]),P(m.r1[0]),P(m.prop[0])],["C=1",P(m.r0[1]),P(m.r1[1]),P(m.prop[1])],[T("Общий стандарт","Common standard"),P(m.std0),P(m.std1),"50%"],[T("Наблюдаемая доля","Observed rate"),P(m.crude0),P(m.crude1),"—"]]);
+ }else if(mode==="mediator"){
+ showKpis([[T("Полный эффект X","Total effect of X"),PP(m.total),"aqua",T("Прямой + косвенный","Direct + indirect")],[T("Прямой эффект","Direct effect"),PP(m.direct),"blue",T("При фиксированном M","At fixed M")],[T("Через M","Via M"),PP(m.indirect),"violet",T("Изменение M × эффект M","Change in M × effect of M")],[T("M при X=1","M under X=1"),P(m.m1),"amber",T("M при X=0: ","M under X=0: ")+P(m.m0)]]);
+ explain=T("X меняет использование сервиса M, а M влияет на желательный исход Y. Если цель — полный эффект X, контроль медиатора удаляет часть механизма. Здесь задана простая аддитивная модель без взаимодействия и скрытого смешения; в наблюдаемых данных эта декомпозиция требует дополнительных предпосылок.","X changes service use M, which influences desired outcome Y. Adjusting for M removes part of the mechanism when the target is the total effect. This is a stipulated additive model without interactions or unmeasured confounding; real-data mediation needs additional assumptions.");
+ rows=[[T("Полный","Total"),m.total,"aqua"],[T("Прямой","Direct"),m.direct,"blue"],[T("Косвенный","Indirect"),m.indirect,"violet"]];
+ dat=table([T("Назначение","Assignment"),T("Используют M","Use M"),T("Успех Y","Success Y")],[["X=0",P(m.m0),P(m.y0)],["X=1",P(m.m1),P(m.y1)]])+formula(PP(m.direct)+" + "+PP(m.indirect)+" = "+PP(m.total));
+ }else{
+ showKpis([[T("В полной популяции","In full population"),PP(0),"aqua",T("X и Y независимы","X and Y independent")],[T("Среди отобранных","Among selected"),PP(m.association),"red",T("Ассоциация, не эффект","Association, not effect")],[T("Доля отобранных","Selected share"),P(m.selectedShare),"violet",T("S=1","S=1")],[T("Y при X=1 и S=1","Y | X=1, S=1"),P(m.selected1),"pink",T("Y при X=0: ","Y | X=0: ")+P(m.selected0)]]);
+ explain=T("X и Y независимы в исходной популяции (по 50%), но оба определяют попадание в данные S. Отбор S=1 может создать положительную или отрицательную ассоциацию. Контроль общего следствия не является корректировкой исходного риска.","X and Y are independent in the full population (50% each), but both determine selection into data S. Conditioning on S=1 may induce a positive or negative association. Controlling a common effect is not baseline risk adjustment.");
+ rows=[[T("Без отбора","Unselected"),0,"aqua"],[T("При условии S=1","Condition on S=1"),m.association,"red"]];
+ dat=table([T("Показатель","Indicator"),"X=0","X=1"],[[T("Y во всей популяции","Y in population"),P(50),P(50)],[T("Y среди S=1","Y among S=1"),P(m.selected0),P(m.selected1)]])+formula(T("Ассоциация после отбора: ","Association after selection: ")+P(m.selected1)+" − "+P(m.selected0)+" = "+PP(m.association));
+ }
+ return panel(T("Причинная структура (DAG)","Causal structure (DAG)"),chooser+dagDiagram(mode)+note(explain,"warn"))+two(panel(T("Что получится при сравнении?","What does the comparison yield?"),effectsChart(rows)),panel(T("Числовая модель","Numerical model"),dat))+note(T("Стрелки выражают предположения о причинной структуре, а не доказываются корреляцией. Реальные DAG требуют предметных знаний и временного порядка событий.","Arrows encode assumptions about causal structure; they are not established by correlation. Real DAGs require domain knowledge and temporal order."));
+}
+function timeAxis(lo,hi,months,unitY){
+ let ymin=Math.min(0,Math.floor((lo-2)/20)*20),ymax=Math.max(100,Math.ceil((hi+2)/20)*20);
+ // Keep the full logical 0–100 range if all values fit; show incompatible extrapolations outside it.
+ if(lo>=0)ymin=0;if(hi<=100)ymax=100;
+ const yt=[];for(let v=ymin;v<=ymax;v+=20)yt.push(v);
+ return axes({xmin:months[0],xmax:months.at(-1),ymin,ymax,xt:months,yt,yf:v=>P(v,0),ylabel:unitY,l:72,r:630,t:45,b:253});
+}
+function renderDid(p,m){
+ showKpis([[T("Изменение пилота","Pilot change"),PP(m.ca),"blue",P(p.a0)+" → "+P(p.a1)],[T("Изменение сравнения","Comparison change"),PP(m.cb),"pink",P(p.b0)+" → "+P(p.b1)],[T("DiD","DiD"),PP(m.est),metric(m.validCF?m.est:null),T("Условная оценка эффекта","Conditional effect estimate")],[T("Контрфактический пилот","Counterfactual pilot"),P(m.cf),m.validCF?"amber":"red",m.validCF?T("Без внедрения (модель)","Without intervention (model)"):T("Вне диапазона доли","Outside rate range")]]);
+ const a=timeAxis(Math.min(...m.a,...m.b,m.cf),Math.max(...m.a,...m.b,m.cf),[-2,-1,0,1],T("Успешная запись, %","Successful booking, %"));
+ // Replace tick labels with explicit period labels.
+ let out=a.out.replace(/(<text[^>]*class="tick"[^>]*>)-2(<\/text>)/g,'$1−2$2').replace(/(<text[^>]*class="tick"[^>]*>)-1(<\/text>)/g,'$1−1$2');
+ const intervention=.5;
+ out+=ln(a.X(intervention),a.t,a.X(intervention),a.b,`stroke="${C("amber")}" stroke-width="1.5" stroke-dasharray="5 4"`)+text(a.X(intervention),31,T("Внедрение","Rollout"),"caption");
+ const tt=[-2,-1,0,1];
+ out+=path(a,tt.map((x,i)=>[x,m.a[i]]),"blue")+path(a,tt.map((x,i)=>[x,m.b[i]]),"pink")+path(a,[[0,p.a0],[1,m.cf]],"amber","6 5");
+ for(const [i,t] of tt.entries()){out+=dot(a,t,m.a[i],"blue","A: "+P(m.a[i]))+dot(a,t,m.b[i],"pink","B: "+P(m.b[i]));}
+ out+=dot(a,1,m.cf,"amber",T("Контрфактический исход","Counterfactual outcome")+": "+P(m.cf),6,true);
+ {const x=a.X(1)+12,y1=a.Y(m.cf),y2=a.Y(p.a1),style='stroke="'+C("aqua")+'" stroke-width="2"';
+ if(Math.abs(m.est)>1e-9)out+=ln(x,y1,x,y2,style)+ln(x-4,y1,x+4,y1,style)+ln(x-4,y2,x+4,y2,style);else out+=ln(x-4,y1,x+4,y1,style);
+ out+=text(x+9,clamp((y1+y2)/2+4,a.t+10,a.b-3),PP(m.est),"series-label","start",C("aqua"));
+ }
+ const sensitivity=m.gap===0?T("В учебных предшествующих периодах одинаковые наклоны. Это согласуется с параллельными трендами, но не доказывает их после вмешательства.","Teaching pre-period slopes are equal. This is consistent with parallel trends but does not prove them after rollout."):T("Предшествующие наклоны различаются: обычный DiD может включать продолжение прежнего различия трендов. Оценка чувствительности вычитает один период этого различия (допущение линейного продолжения).","Pre-period slopes differ: ordinary DiD may include continuation of differential trends. Sensitivity estimate subtracts one period of the gap (assumes linear continuation).");
+ return panel(T("Два ряда и контрфактический сценарий","Two series and counterfactual"),svg(out,760,290,T("Разность разностей","Difference-in-differences"))+legend([[T("Пилот","Pilot"),"blue"],[T("Сравнение","Comparison"),"pink"],[T("Контрфактический пилот","Counterfactual pilot"),"amber"],[T("Разрыв DiD","DiD gap"),"aqua"]])+formula("("+F(p.a1)+" − "+F(p.a0)+") − ("+F(p.b1)+" − "+F(p.b0)+") = "+PP(m.est))+note(!m.validCF?T("Аддитивный контрфактический результат вне [0; 100%]. Это несовместимо с долей; не интерпретируйте оценку причинно.","Additive counterfactual is outside [0, 100%]. This is incompatible with a rate; do not interpret the estimate causally."):T("Причинная трактовка требует параллельных трендов без вмешательства, постоянного определения KPI, отсутствия неодинаковых реформ и spillovers.","Causal interpretation requires parallel untreated trends, stable KPI definitions, no differential co-interventions or spillovers."),!m.validCF?"danger":"warn"))+two(panel(T("Проверка до проекта","Pre-period check"),table([T("Период","Period"),T("Пилот","Pilot"),T("Сравнение","Comparison"),"A−B"],tt.slice(0,3).map((t,i)=>[t<0?"−"+Math.abs(t):String(t),P(m.a[i]),P(m.b[i]),PP(m.a[i]-m.b[i])]))),panel(T("Чувствительность к различию трендов","Sensitivity to differential pre-trends"),table([T("Показатель","Indicator"),T("Значение","Value")],[[T("Различие предшествующих наклонов","Pre-trend slope gap"),PP(m.gap)],[T("DiD без поправки","Unadjusted DiD"),PP(m.est)],[T("Если различие трендов сохраняется 1 период","If gap persists for one period"),PP(m.adjusted)]])+note(sensitivity,"warn")));
+}
+function renderIts(p,m){
+ showKpis([[T("Месяц 7 · без проекта","Month 7 · no project"),P(m.at7),"blue",T("Продолжение прежнего тренда","Extrapolated pre-trend")],[T("Месяц 7 · с проектом","Month 7 · with project"),P(m.post7),"aqua",T("Скачок: ","Level shift: ")+PP(p.level)],[T("Изменение наклона","Slope change"),PP(m.slopeChange),"violet",T("В месяц: ","Per month: ")+signed(p.post)+" − "+F(p.pre)],[T("Разрыв в месяц 12","Gap at month 12"),PP(m.effectEnd),metric(m.effectEnd),T("Факт модели: ","Modeled: ")+P(m.end)]]);
+ const a=axes({xmin:1,xmax:12,ymin:0,ymax:100,xt:[1,2,3,4,5,6,7,8,9,10,11,12],yt:[0,20,40,60,80,100],ylabel:T("Доля успешных записей, %","Successful booking rate, %"),xlabel:T("Месяц","Month"),yf:v=>P(v,0),l:70,r:713,t:44,b:250});
+ let out=a.out;
+ out+=`<rect x="${a.X(7)}" y="${a.t}" width="${a.r-a.X(7)}" height="${a.b-a.t}" fill="${C("aqua")}" opacity=".045"/>`;
+ out+=ln(a.X(7),a.t,a.X(7),a.b,`stroke="${C("amber")}" stroke-width="1.5" stroke-dasharray="5 4"`)+text(a.X(7),30,T("Внедрение · t=7","Rollout · t=7"),"caption");
+ out+=path(a,m.pre.map((v,i)=>[i+1,v]),"blue","",3);
+ out+=path(a,m.cf.slice(5).map((v,i)=>[i+6,v]),"blue","6 5",2);
+ out+=path(a,m.post.map((v,i)=>[i+7,v]),"aqua","",3);
+ // Exact vertical change at the moment of intervention (not a diagonal from month 6).
+ if(Math.abs(p.level)>0)out+=ln(a.X(7),a.Y(m.at7),a.X(7),a.Y(m.post7),`stroke="${C("amber")}" stroke-width="4"`);
+ for(const [i,v] of m.pre.entries())out+=dot(a,i+1,v,"blue",T("До","Pre")+": "+P(v));
+ out+=dot(a,7,m.at7,"blue",T("Без проекта","Without rollout")+": "+P(m.at7),6,true);
+ for(const [i,v] of m.post.entries())out+=dot(a,i+7,v,"aqua",T("После","Post")+": "+P(v));
+ // Position labels apart even when level=0.
+ out+=text(a.X(7)-12,clamp(a.Y(m.at7)+(p.level<0?-16:20),a.t+12,a.b-5),P(m.at7),"series-label","end",C("blue"));
+ out+=text(a.X(7)+12,clamp(a.Y(m.post7)+(p.level<0?20:-16),a.t+12,a.b-5),P(m.post7),"series-label","start",C("aqua"));
+ const stepRows=[["7",P(m.at7),P(m.post7),PP(p.level)],["9",P(m.cf[8]),P(m.post[2]),PP(m.post[2]-m.cf[8])],["12",P(m.cf[11]),P(m.end),PP(m.effectEnd)]];
+ return panel(T("Прерванный временной ряд","Interrupted time series"),svg(out,760,308,T("ITS: контрфактический тренд и ступенчатый разрыв","ITS: counterfactual trend and step discontinuity"))+legend([[T("До внедрения","Pre-rollout"),"blue"],[T("Без проекта (пунктир)","No intervention (dashed)"),"blue"],[T("После внедрения","Post-rollout"),"aqua"],[T("Изменение уровня","Level shift"),"amber"]])+formula(T("Разрыв в месяц 12 = ","Gap at month 12 = ")+signed(p.level)+" + 5 × ("+signed(p.post)+" − "+signed(p.pre)+") = "+PP(m.effectEnd))+note(T("В момент t=7 показан вертикальный скачок между прогнозом прежнего тренда и новым уровнем. Скачок и изменение наклона — разные параметры модели.","At t=7 the vertical jump connects the extrapolated pre-trend to the new level. Level and slope changes are distinct parameters.")))+two(panel(T("Эффект в разные моменты","Effect at different times"),table([T("Месяц","Month"),T("Без проекта","No intervention"),T("С проектом","With intervention"),T("Разрыв","Gap")],stepRows)),panel(T("Границы причинной интерпретации","Limits to causal interpretation"),note(T("Нужно оценить сезонность, автокорреляцию, изменения состава и метрики, параллельные реформы. Ползунки задают коэффициенты синтетического ряда; это не статистическая регрессия реальных данных. Двенадцать точек служат иллюстрацией, не рекомендуемым минимумом.","Assess seasonality, autocorrelation, changes in composition and metric, and concurrent reforms. Controls specify coefficients of a synthetic time series; this is not regression on real data. Twelve points are illustrative, not a recommended minimum."),"warn")+table([T("Коэффициент","Coefficient"),T("Значение","Value")],[[T("Прежний наклон","Pre slope"),PP(p.pre)],[T("Скачок уровня","Level shift"),PP(p.level)],[T("Новый наклон","Post slope"),PP(p.post)]])));
+}
+// RE-AIM: the official headlines and synthetic metrics are deliberately separate.
+const CASES={
+ booking:{
+ names:["Онлайн-запись · МЗ РК","Online booking · Ministry of Health"],
+ link:"https://www.gov.kz/org/dsm/press/news/details/1356269?lang=ru",
+ date:"25.12.2026",
+ spec:[
+ [["Охват (Reach)","Reach"],["Доля нуждающихся, получивших доступный слот в срок","Eligible people offered a timely slot"],["Уникальные нуждающиеся, получившие слот в срок","Distinct eligible people offered a timely slot"],["Все уникальные нуждающиеся в приёме за период, включая офлайн","All distinct eligible people needing an appointment, including offline"],["Месяц","Month"],["МИС + регистр нуждающихся + офлайн-каналы","HIS + eligible registry + offline channels"],["Руководитель ПМСП","Primary care lead"],["Проверить районы и каналы с низким охватом","Audit low-reach districts and channels"],[560,1000,70],"blue"],
+ [["Результативность (Effectiveness)","Effectiveness"],["Доля нуждающихся, реально получивших приём в срок","Eligible people actually seen on time"],["Уникальные люди, завершившие приём в срок","Distinct people seen within the time window"],["Все нуждающиеся в приёме в том же периоде","All eligible people in the same period"],["Месяц + до/после","Month + pre/post"],["МИС, фактические посещения, жалобы","HIS, realized visits, complaints"],["Руководитель качества","Quality lead"],["Проверить сроки, неявки и неравенство; оценить эффект дизайном DiD","Audit waits, no-shows and inequality; assess effect using DiD"],[480,1000,65],"aqua"],
+ [["Принятие (Adoption)","Adoption"],["Доля поликлиник, реально открывших самозапись","Clinics that have actually enabled self-booking"],["Поликлиники с работающей самостоятельной записью","Clinics with functioning self-booking"],["Все поликлиники, соответствующие критериям внедрения","All eligible clinics"],["Месяц","Month"],["Регистр организаций, проверка сервиса","Facility registry, service check"],["Региональный координатор","Regional coordinator"],["Аудит технических и организационных причин","Audit technical and organizational barriers"],[18,25,90],"violet"],
+ [["Реализация (Implementation)","Implementation"],["Доля проверенных расписаний с фактически доступными слотами","Audited schedules with available slots"],["Расписания, прошедшие проверку актуальности и доступа","Schedules passing freshness and access checks"],["Все расписания в аудиторской выборке","All schedules in the audit sample"],["Неделя","Week"],["Журналы МИС, контрольные записи","HIS logs, test bookings"],["Владелец МИС","HIS owner"],["Устранить закрытые и неактуальные слоты","Resolve closed and stale slots"],[72,100,95],"amber"],
+ [["Сохранение (Maintenance)","Maintenance"],["Доля внедривших клиник, сохраняющих сервис через 6 мес.","Adopting clinics retaining service at 6 months"],["Клиники, сохранившие доступ после 6 месяцев","Clinics retaining access after 6 months"],["Исходная когорта внедривших клиник с контрольным сроком 6 мес.","Initial adopter cohort due for 6-month review"],["6 и 12 месяцев; фиксированная когорта","6 and 12 months; fixed cohort"],["Повторный аудит и МИС","Repeat audit and HIS"],["Руководитель программы","Program manager"],["Проверить причины прекращения и ресурсы поддержки","Audit discontinuation and maintenance resources"],[15,18,90],"pink"]
+ ]
+ },
+ almaty:{
+ names:["Центры компетенций Алматы","Almaty specialist centres"],
+ link:"https://beta.egov.kz/org/almaty/press/news/details/1355963?lang=ru",
+ date:"24.12.2026",
+ spec:[
+ [["Охват (Reach)","Reach"],["Доля целевых пациентов, получивших специализированную помощь","Eligible patients receiving specialist care"],["Уникальные получатели помощи по нужному профилю","Distinct recipients of indicated specialist care"],["Все пациенты с установленной потребностью в профиле, район/период","All patients with indicated need, district/period"],["Квартал","Quarter"],["Регистр потребности и эпизодов, по районам","Need and episode registries by district"],["Управление общественного здравоохранения","Public health administration"],["Проверить географические барьеры и маршрутизацию","Audit geographic barriers and referral pathways"],[600,1000,80],"blue"],
+ [["Результативность (Effectiveness)","Effectiveness"],["Доля завершивших маршрут в установленный срок","Eligible patients completing specialist pathway on time"],["Уникальные завершённые маршруты в срок","Distinct completed pathways within the time window"],["Все направленные нуждающиеся (фиксированная когорта)","All eligible referred patients (fixed cohort)"],["Квартал, до/после с группой сравнения","Quarter, pre/post with comparison"],["МИС, исходы, тяжесть до лечения, побочные последствия","HIS, outcomes, baseline severity, adverse effects"],["Клинический аудитор","Clinical auditor"],["Стандартизировать по исходному риску, оценить DiD/ITS","Standardize on baseline risk; evaluate with DiD/ITS"],[450,600,85],"aqua"],
+ [["Принятие (Adoption)","Adoption"],["Доля новых центров плана, начавших работу","Planned new centres that have started operation"],["Новые центры, подтвердившие фактический запуск","New centres with verified operational launch"],["19 новых центров по плану 2027 (отдельно от 48 действующих)","19 new centres in 2027 plan (separate from 48 operating)"],["2027, с датами запуска","2027, with launch dates"],["Реестр центров, верификация запуска","Centre registry and verified launch records"],["Координатор сети","Network coordinator"],["Устранить барьеры ввода; оценить готовность персонала","Resolve launch barriers and assess workforce readiness"],["",19,100],"violet"],
+ [["Реализация (Implementation)","Implementation"],["Доля проверенных центров, выполняющих стандарты маршрута","Audited centres meeting pathway standards"],["Центры, выполнившие все заданные критерии","Centres meeting all stated criteria"],["Все центры в аудиторской выборке","All centres in audit sample"],["Квартал","Quarter"],["Аудит, кадры, слоты, оснащение","Audit, personnel, slots, equipment"],["Руководитель сети","Network lead"],["Устранить узкие места, проверить издержки и адаптацию","Resolve bottlenecks; assess costs and adaptations"],[32,40,90],"amber"],
+ [["Сохранение (Maintenance)","Maintenance"],["Доля новых центров с устойчивой работой через год","New centres operating sustainably after one year"],["Центры, работающие через 12 мес. с соблюдением стандарта","Centres operating at 12 months and meeting standard"],["Фиксированная когорта новых центров, достигших срока контроля","Fixed new-centre cohort due for review"],["6 и 12 месяцев после запуска","6 and 12 months after rollout"],["Аудит работы, бюджет и кадры","Operational audit, budget and staffing"],["Владелец программы","Program owner"],["Обеспечить ресурсы и устранить причины прекращения","Ensure resources and address discontinuation"],["","",90],"pink"]
+ ]
+ }
+};
+const fields=["indicator","numerator","denominator","period","source","owner","action"];
+const labels={indicator:["Индикатор","Indicator"],numerator:["Определение числителя","Numerator definition"],denominator:["Определение знаменателя","Denominator definition"],period:["Окно измерения","Measurement window"],source:["Источник / проверка данных","Source / data validation"],owner:["Ответственный","Owner"],action:["Действие при отклонении","Action on deviation"],n:["Числитель (N)","Numerator (N)"],d:["Знаменатель (D)","Denominator (D)"],target:["Порог, %","Threshold, %"]};
+function newPassport(){return {rows:Array.from({length:5},()=>Object.fromEntries([...fields,"n","d","target"].map(k=>[k,""]))),design:"",risk:"",memo:"",demo:false}}
+let caseKey="booking",passports={booking:newPassport(),almaty:newPassport()},planOpen=0;
+const toCount=v=>String(v).trim()===""?null:/^\d+$/.test(String(v).trim())&&Number.isSafeInteger(Number(v))&&Number(v)<=1000000000?Number(v):NaN;
+function evaluation(row){
+ const n=toCount(row.n),d=toCount(row.d),x=String(row.target).trim(),target=x===""?null:Number(x.replace(",","."));
+ const targetValid=target===null||(Number.isFinite(target)&&target>=0&&target<=100);
+ const valid=(n!==null&&!Number.isFinite(n))||(d!==null&&(!Number.isFinite(d)||d<=0))?false:n===null||d===null?null:n<=d;
+ const v=valid?100*n/d:null;
+ return {v,target,targetValid,valid,complete:fields.every(k=>row[k].trim())&&target!==null&&targetValid,meets:v!==null&&target!==null&&targetValid?v>=target:null};
+}
+function passportFill(demo=false){
+ const obj=passports[caseKey],s=CASES[caseKey].spec;
+ for(const [i,row] of obj.rows.entries()){
+ for(const [j,k] of fields.entries())row[k]=T(...s[i][j+1]);
+ if(demo){const [n,d,target]=s[i][8];row.n=String(n);row.d=String(d);row.target=String(target)}
+ else {row.n="";row.d="";row.target="";}
+ }
+ obj.demo=demo;
+ obj.design=caseKey==="booking"?T("DiD: поликлиники с внедрением и сопоставимые без внедрения; проверить предшествующие тренды, стабильность KPI, отсутствие перетока.","DiD: adopting and comparable non-adopting clinics; check pre-trends, stable KPI, and spillovers."):T("Поэтапный запуск: сопоставимые районы и даты; DiD при параллельных трендах или ITS с контрольным рядом. Отдельно измерить исходный риск.","Staggered rollout: comparable districts and launch dates; DiD if parallel trends or controlled ITS. Measure baseline risk separately.");
+ obj.risk=caseKey==="booking"?T("Возраст, потребность в профиле, цифровой доступ. Проверить незарегистрированных, смену определения записи и сроки, исходный риск до вмешательства.","Age, service need, digital access. Check unregistered people, definition changes, waits and pre-intervention risk."):T("Возраст, тяжесть, коморбидность до помощи; район, направление. Не корректировать по осложнениям после лечения.","Age, severity, comorbidity before care; district, referral. Do not adjust for post-treatment complications.");
+ obj.memo="";
+}
+function caseFact(){
+ if(caseKey==="booking")return panel(T("Что действительно известно","What is actually known"),`<div class="case-context"><div class="fact"><b>${T("С сентября 2026","Since September 2026")}</b>${E(T("Сообщается о расширении самостоятельной записи и доступности расписаний.","Reported expansion of self-booking and schedule availability."))}</div><div class="fact"><b>${T("Нет численного эффекта","No quantified effect")}</b>${E(T("В публикации нет численной доли всех нуждающихся, получивших помощь в срок.","The release gives no numeric timely-care rate among all eligible people."))}</div></div>`+note(T("Наличие графика в системе не равнозначно реальному доступу к врачу. Требуются данные о фактических слотах, завершённых посещениях, сроках и незарегистрированных пациентах.","A visible schedule is not equivalent to real access. Actual slots, completed visits, waiting times and unregistered patients must be measured."),"warn")+`<p><a href="${CASES.booking.link}" target="_blank" rel="noopener noreferrer">${T("Источник: МЗ РК, 25.12.2026","Source: Ministry of Health, 25 Dec 2026")}</a></p>`);
+ return panel(T("Масштаб сети: факт и план","Network scale: fact and plan"),`<div class="case-context"><div class="fact"><b>48</b>${T("действуют в декабре 2026","operating in December 2026")}</div><div class="fact"><b>+19</b>${T("планируемые открытия в 2027","planned openings in 2027")}</div></div><div class="control" style="--cc:var(--amber)"><div class="control-head"><label for="planOpen">${T("Сценарий исполнения плана · число новых центров","Plan fulfillment scenario · new centres")}</label><output id="planValue">${planOpen}</output></div><input type="range" id="planOpen" min="0" max="19" step="1" value="${planOpen}" data-plan style="--pct:${100*planOpen/19}%"><div class="range-bounds"><span>0</span><span>19</span></div></div><div id="planChart"></div>`+note(T("67 центров и рост 39,6% — только арифметический итог при полном выполнении плана. Ни увеличение числа центров, ни доля выполнения плана не доказывают улучшение доступности или исходов. Ползунок не записывает фактический числитель в паспорт.","67 centres and 39.6% growth are the arithmetic outcome of full plan realization only. Neither centre counts nor plan fulfillment establish better access or outcomes. This slider does not enter an observed numerator in the passport."),"warn")+`<p><a href="${CASES.almaty.link}" target="_blank" rel="noopener noreferrer">${T("Источник: акимат Алматы, 24.12.2026","Source: Almaty administration, 24 Dec 2026")}</a></p>`);
+}
+function planChart(){
+ if(caseKey!=="almaty"||active!=="reaim")return;
+ $("planValue").textContent=F(planOpen,0);$("planOpen").style.setProperty("--pct",100*planOpen/19+"%");
+ $("planChart").innerHTML=`<div class="plan-track" aria-label="${E(T("48 действующих, сценарные новые, остаток плана","48 operating, hypothetical openings, remainder of plan"))}"><span style="width:${100*48/67}%;background:var(--blue)">48</span>${planOpen>0?`<span style="width:${100*planOpen/67}%;background:var(--green)" title="${E(T("Сценарные открытия: ","Scenario openings: ")+planOpen)}">${planOpen>=7?"+"+planOpen:""}</span>`:""}${19-planOpen>0?`<span class="plan" style="width:${100*(19-planOpen)/67}%" title="${E(T("Остаток плана: ","Plan remainder: ")+(19-planOpen))}">${19-planOpen>=7?19-planOpen:""}</span>`:""}</div>`+legend([[T("Факт: 48","Fact: 48"),"blue"],[T("Сценарные открытия: ","Scenario openings: ")+planOpen,"green"],[T("Остаток плана: ","Plan remainder: ")+(19-planOpen),"amber"]])+table([T("Показатель","Indicator"),T("Значение","Value")],[[T("Центров при выбранном сценарии","Centres under selected scenario"),F(48+planOpen,0)],[T("Прирост к 48","Growth vs 48"),P(100*planOpen/48,1)],[T("Исполнение плана новых открытий","Fulfillment of new-opening plan"),P(100*planOpen/19,1)],[T("План при полном исполнении","Plan if fully realized"),"67 · +"+P(100*19/48,1)]]);
+}
+function formField(k,i,row){
+ const def=fields.includes(k)?T(...CASES[caseKey].spec[i][fields.indexOf(k)+1]):"",value=row[k];
+ const long=["indicator","numerator","denominator","source","action"].includes(k);
+ const numeric=["n","d","target"].includes(k);
+ return `<label class="field ${long?"full":""}"><span>${E(T(...labels[k]))}</span>${long?`<textarea rows="2" data-row="${i}" data-field="${k}" placeholder="${E(def)}">${E(value)}</textarea>`:`<input type="text" ${numeric?'inputmode="'+(k==="target"?"decimal":"numeric")+'"':""} data-row="${i}" data-field="${k}" value="${E(value)}" placeholder="${E(numeric?"—":def)}" maxlength="${numeric?12:300}">`}</label>`;
+}
+function passportResult(){
+ const obj=passports[caseKey],metrics=obj.rows.map(evaluation);
+ $("passportComplete").textContent=F(metrics.filter(x=>x.complete).length,0)+" / 5";
+ $("passportMeasured").textContent=F(metrics.filter(x=>x.v!==null).length,0)+" / 5";
+ $("passportMode").textContent=obj.demo?T("УЧЕБНЫЙ СЦЕНАРИЙ · числа условные","TEACHING SCENARIO · hypothetical counts"):T("ПОЛЯ ПОЛЬЗОВАТЕЛЯ · требуется верификация","USER INPUT · verification required");
+ for(const [i,m] of metrics.entries()){
+ $("result-"+i).textContent=P(m.v);
+ const status=$("signal-"+i);
+ status.textContent=m.valid===false?T("Проверьте 0 ≤ N ≤ D, D > 0; целые числа","Check 0 ≤ N ≤ D, D > 0; integer counts"):!m.targetValid?T("Порог должен быть от 0 до 100%","Threshold must be 0–100%"):m.meets===null?T("Нет данных / порога","No data / threshold"):m.meets?T("Порог достигнут","Threshold met"):T("Ниже порога","Below threshold");
+ status.className=m.valid===false||!m.targetValid||m.meets===false?"bad":m.meets===true?"good":"caution";
+ }
+ const base=CASES[caseKey].spec;
+ $("passportChart").innerHTML=reaimBullets(metrics,base);
+}
+function renderReaim(){
+ const obj=passports[caseKey],c=CASES[caseKey];
+ const chooser='<div class="scenario-actions seg-choice">'+Object.entries(CASES).map(([k,v])=>`<button type="button" class="btn ${caseKey===k?"active":""}" data-case="${k}" aria-pressed="${caseKey===k}">${E(T(...v.names))}</button>`).join("")+'</div>';
+ const form=`<div class="case-actions"><button type="button" class="btn primary" data-pass="template">${T("Заполнить шаблон (без чисел)","Fill template (no counts)")}</button><button type="button" class="btn" data-pass="demo">${T("Загрузить учебный пример","Load teaching example")}</button><button type="button" class="btn" data-pass="clear">${T("Очистить паспорт","Clear passport")}</button><button type="button" class="btn" data-pass="export">${T("Экспорт паспорта CSV","Export passport CSV")}</button></div><p>${T("Кнопки заполнения заменяют поля выбранного кейса. Шаблон предлагает определения, учебный пример — синтетические данные; значения можно изменить.","Fill buttons replace fields in the selected case. Template suggests definitions; demonstration adds hypothetical counts. All values can be edited.")}</p><div class="case-context"><div class="fact"><b id="passportComplete">—</b>${T("заполнено паспортов индикаторов (с порогом)","completed indicator specifications (with threshold)")}</div><div class="fact"><b id="passportMeasured">—</b>${T("измеримых долей","measurable rates")}</div></div><div class="note warn" id="passportMode"></div><div id="passportChart"></div>`;
+ const cards='<div class="passport-grid">'+c.spec.map((s,i)=>`<section class="passport-card" style="--dc:${C(s[9])}"><h4>${E(T(...s[0]))}</h4><p>${E(T(...s[1]))}</p><div class="fields">${fields.map(k=>formField(k,i,obj.rows[i])).join("")}<div class="numeric-fields">${["n","d","target"].map(k=>formField(k,i,obj.rows[i])).join("")}</div></div><div class="reading"><b id="result-${i}">—</b><span id="signal-${i}">—</span></div></section>`).join("")+'</div>';
+ const planExtra=`<div class="report-box"><label class="field full"><span>${T("Контрфактический дизайн: единица сравнения, сроки, предпосылки","Counterfactual design: comparison unit, timing, assumptions")}</span><textarea data-meta="design" rows="3" placeholder="${T("DiD, ITS или иной обоснованный дизайн…","DiD, ITS or another justified design…")}">${E(obj.design)}</textarea></label><label class="field full"><span>${T("Исходный риск, качество данных, неравенство и побочные эффекты","Baseline risk, data quality, equity and adverse effects")}</span><textarea data-meta="risk" rows="3">${E(obj.risk)}</textarea></label><label class="field full"><span>${T("Управленческая записка: что известно, что не доказано, какие данные нужны","Management memo: known facts, unproven claims and necessary data")}</span><textarea data-meta="memo" rows="4" placeholder="${T("80–120 слов","80–120 words")}">${E(obj.memo)}</textarea></label></div>`;
+ $("casePane").innerHTML=panel(T("Выберите кейс","Choose a case"),chooser)+caseFact()+panel(T("Конструктор паспорта RE-AIM","RE-AIM evaluation specification builder"),form+note(T("Все пять карточек — показатели мониторинга с направлением «выше — лучше». Они не суммируются в единый балл. Effectiveness требует отдельно оценить причинный эффект и побочные последствия.","All five cards are higher-is-better monitoring rates. They must not be summed into an overall score. Effectiveness additionally requires evaluation of causal impact and adverse effects."))+cards+planExtra);
+ passportResult();planChart();
+}
+const glossary=[
+ [["Популяционная стандартизация (Standardization)","Population standardization"],["Общий стандарт возрастной или иной структуры; частота при одинаковых весах групп.","A common age or other composition standard; rate under common stratum weights."]],
+ [["Case mix","Case mix"],["Распределение исходной тяжести, диагнозов, возраста, коморбидности и других характеристик пациентов.","Composition of baseline severity, diagnoses, age, comorbidity and other patient characteristics."]],
+ [["CMI (Case-mix index)","CMI (Case-mix index)"],["Индекс относительной ресурсоёмкости групп случаев; не вероятность неблагоприятного исхода.","Index of relative resource intensity across case groups; not adverse-outcome risk."]],
+ [["Прямая / косвенная стандартизация","Direct / indirect standardization"],["Прямая: единые веса групп. Косвенная: единые референтные риски при собственной структуре каждой организации.","Direct: common group weights. Indirect: common reference risks under each provider’s own composition."]],
+ [["O/E (Observed / Expected)","O/E (Observed / Expected)"],["Отношение наблюдаемого числа событий к ожидаемому; при E=0 не определено.","Ratio of observed to expected events; undefined if E=0."]],
+ [["ДИ Уилсона (Wilson CI)","Wilson confidence interval"],["Интервальная оценка биномиальной доли, учитывающая объём наблюдений, в том числе при нулевых событиях.","Interval estimate for a binomial proportion taking sample size into account, including zero events."]],
+ [["Funnel Plot","Funnel plot"],["Контрольная диаграмма: частота по Y, мера точности (здесь N) по X; пределы под общим ориентиром.","Control diagram: rate on Y, precision measure (here N) on X, and limits under a common benchmark."]],
+ [["DAG","DAG"],["Направленный ациклический граф гипотез о причинной структуре.","Directed acyclic graph of hypothesized causal structure."]],
+ [["Конфаундер / медиатор / коллайдер","Confounder / mediator / collider"],["Общая причина; промежуточное звено механизма; общее следствие. Их контроль приводит к разным результатам.","Common cause; intermediate mechanism; common effect. Conditioning on them has different consequences."]],
+ [["DiD (Difference-in-Differences)","DiD (Difference-in-Differences)"],["Разность изменений пилота и сравнения; причинная трактовка зависит от предпосылок.","Difference between changes in intervention and comparison groups; causal interpretation depends on assumptions."]],
+ [["ITS (Interrupted Time Series)","ITS (Interrupted Time Series)"],["Прерванный временной ряд: изменение уровня и наклона после вмешательства.","Interrupted time series: changes in level and slope after an intervention."]],
+ [["RE-AIM","RE-AIM"],["Reach, Effectiveness, Adoption, Implementation, Maintenance: охват, результативность, принятие, реализация и сохранение.","Reach, Effectiveness, Adoption, Implementation and Maintenance."]]
+];
+function renderGuide(){
+ const sources=[
+ ["AlmaU GSB. "+T("Лекция 7, разделы 7, 10–19; таблицы 7, 10–12, 16–17.","Lecture 7, sections 7, 10–19; Tables 7, 10–12, 16–17."),""],
+ ["Street, A.; Gutacker, N. Health Economics. Cambridge University Press, 2023. "+T("PDF, стр. 15–25.","PDF pp. 15–25."),"https://doi.org/10.1017/9781009325974"],
+ ["Musgrove, P. (ed.). Health Economics in Development. World Bank, 2004. "+T("PDF, стр. 129–133, 330–342.","PDF pp. 129–133, 330–342."),""],
+ ["Alwan et al. (eds.). Country-Led Priority Setting for Health. DCP4, vol. 1. World Bank, 2025. Ch. 19, Table 19.1 (PDF p. 381).",""],
+ ["WHO & World Bank. Tracking Universal Health Coverage: 2025 Global Monitoring Report. Annex 1.","https://www.who.int/publications/i/item/9789240117808/"],
+ ["AHRQ. Quality Indicator Empirical Methods, v2025. "+T("Сопоставимость и поправка на риск.","Comparability and risk adjustment."),"https://qualityindicators.ahrq.gov/Downloads/Resources/Publications/2025/Empirical_Methods_2025.pdf"],
+ ["NIST TN 2119. Estimating Instrument Performance: with Confidence Intervals and Confidence Bounds. 2020. "+T("Интервал Уилсона.","Wilson interval."),"https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.2119.pdf"],
+ ["Spiegelhalter, D. J. Funnel plots for comparing institutional performance. Stat Med. 2005;24:1185–1202.","https://doi.org/10.1002/sim.1970"],
+ ["Gertler et al. Impact Evaluation in Practice. 2nd ed. World Bank, 2016.","https://doi.org/10.1596/978-1-4648-0779-4"],
+ ["Bernal, J. L.; Cummins, S.; Gasparrini, A. Interrupted time series regression for the evaluation of public health interventions. Int J Epidemiol. 2017.","https://doi.org/10.1093/ije/dyw098"],
+ ["RE-AIM. "+T("Определения пяти измерений.","Definitions of the five dimensions."),"https://re-aim.org/learn/what-is-re-aim/"],
+ [T("МЗ РК. Обновление сервисов онлайн-записи, 25.12.2026.","Kazakhstan Ministry of Health. Online booking service update, 25 Dec 2026."),CASES.booking.link],
+ [T("Акимат Алматы. Центры компетенций, 24.12.2026.","Almaty administration. Specialist centres, 24 Dec 2026."),CASES.almaty.link]
+ ];
+ const tasks=[T("Восстановите Таблицу 7. Объясните смену лидера при общем возрастном стандарте. Измените вес старшей группы и найдите условие равного результата.","Reproduce Table 7. Explain the ranking reversal under a common age standard. Change the older-group weight and find a tie."),T("В симуляции case mix сравните рейтинг при 90/10 и 10/90, затем задайте в обеих больницах 30% высокого риска. Объясните, почему CMI не заменяет поправку на риск.","Compare rankings with 90/10 and 10/90 case mixes, then set 30% high risk in both hospitals. Explain why CMI is not risk adjustment."),T("Воспроизведите O/E 73/92 и 28/28. Найдите сценарий, когда E=0; поясните, почему O/E различных клиник не всегда сопоставимы.","Reproduce O/E 73/92 and 28/28. Find a case with E=0; explain why hospital ratios are not always comparable."),T("Сравните 2/20 и 100/1000. Измените события, чтобы одна клиника вышла за границы Funnel Plot. Обоснуйте, какие проверки провести до управленческого вывода.","Compare 2/20 and 100/1,000. Change events so one clinic lies outside funnel limits. Justify checks before a management conclusion."),T("На DAG объясните три вида связей и последствия корректировки. В DiD нарушьте параллельные тренды; в ITS измените уровень и наклон. Различайте условную оценку и доказанный эффект.","Use DAGs to explain three structures and consequences of adjustment. Violate parallel trends in DiD; change level and slope in ITS. Distinguish conditional estimates from established effects."),T("Для одного кейса Казахстана заполните паспорт RE-AIM: определите знаменатели, источники, пороги, владельцев и действия. Предложите дизайн оценки с угрозами валидности и 80–120-словную записку руководителю.","For one Kazakhstan case, complete the RE-AIM passport: specify denominators, sources, thresholds, owners and actions. Propose an evaluation design with validity threats and an 80–120-word management memo.")];
+ const list='<ol class="case-list">'+tasks.map(x=>'<li>'+E(x)+'</li>').join("")+'</ol>';
+ const d=defaults(),pop=mix(d.population),sim=mix(d.simpson),std=standard(d.standard),unc=uncertainty(d.uncertainty),dd=did(d.did),it=its(d.its);
+ const comparisons=m=>"A "+P(m.a.crude)+" → "+P(m.a.direct)+"; B "+P(m.b.crude)+" → "+P(m.b.direct);
+ const checks=table([T("Контрольный пример","Worked check"),T("Ответ","Answer")],[[T("Популяционный стандарт","Population standard"),comparisons(pop)],["Simpson",comparisons(sim)],["O/E","A "+F(std.a.O,0)+"/"+F(std.a.E,0)+" ≈ "+ratio(std.a.oe)+"; B "+F(std.b.O,0)+"/"+F(std.b.E,0)+" = "+ratio(std.b.oe)],[T("Прямая / косвенная A","Direct / indirect A"),P(std.a.direct)+" / "+P(std.a.indirect,4)],["Wilson","2/20: "+CI(unc.a.ci)+"; "+F(100,0)+"/"+F(1000,0)+": "+CI(unc.b.ci)],["DiD","(70−50)−(60−55) = "+PP(dd.est)],["ITS",P(it.at7)+" → "+P(it.post7)+"; "+PP(d.its.level)+"; "+PP(it.effectEnd)+" "+T("в месяц 12","in month 12")],[T("Алматы, при полном исполнении","Almaty, if fully realized"),"48+19=67; +"+P(100*19/48,1)]]);
+
+ $("casePane").innerHTML=panel(T("Практикум MBA · 45–60 минут","MBA exercise · 45–60 minutes"),list+note(T("Все расчётные параметры — учебные. Публичные сведения в кейсах отделены от синтетических чисел. Ни один график сам по себе не доказывает качество или причинный эффект.","All model parameters are instructional. Public case facts are separated from synthetic counts. No chart alone proves quality or a causal effect."),"warn"))+panel(T("Контрольные расчёты","Worked checks"),'<details><summary>'+T("Показать базовые ответы","Show baseline answers")+'</summary>'+checks+'</details>')+panel(T("Глоссарий","Glossary"),'<div class="glossary">'+glossary.map(([a,b])=>'<div class="glossary-item"><b>'+E(T(...a))+'</b><span>'+E(T(...b))+'</span></div>').join("")+'</div>')+panel(T("Источники","Sources"),'<details><summary>'+T("Библиография и ссылки","Bibliography and links")+'</summary><ul class="case-list">'+sources.map(([l,u])=>'<li>'+(u?`<a href="${E(u)}" target="_blank" rel="noopener noreferrer">${E(l)}</a>`:E(l))+'</li>').join("")+'</ul></details>');
+}
+const tabs=[
+ ["population","Популяционная стандартизация","Population standardization","amber",'<circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><path d="M2 20v-3a5 5 0 0110 0v3M12 20v-3a5 5 0 0110 0v3"/>',"Таблица 7: сравнение территорий при общем возрастном стандарте.","Table 7: comparing populations at common age weights."],
+ ["simpson","Case mix · Симпсон","Case mix · Simpson","violet",'<path d="M3 20V4M3 20h18M5 17l6-6 4 4 6-10M5 6l6 6 4-3 6 8"/>',"Структура исходного риска меняет рейтинг клиник.","Baseline risk composition can reverse clinic rankings."],
+ ["standard","Прямая / косвенная · O/E","Direct / indirect · O/E","aqua",'<path d="M12 3v18M4 8h16M5 8l-3 7h6L5 8zM19 8l-3 7h6l-3-7zM8 21h8"/>',"Общий стандарт, референтные риски и ожидаемое число событий.","Common weights, reference risks and expected events."],
+ ["uncertainty","ДИ Уилсона · Funnel Plot","Wilson CI · Funnel plot","blue",'<path d="M3 3v18h18M4 4q6 9 17 11M4 20q6-6 17-7M4 12h17"/><circle cx="10" cy="11" r="1.8"/><circle cx="17" cy="14" r="1.8"/>',"Точность оценок и контрольные границы при разном числе наблюдений.","Estimation precision and control limits at different sample sizes."],
+ ["dag","Причинная структура · DAG","Causal structure · DAG","pink",'<circle cx="12" cy="5" r="3"/><circle cx="4" cy="19" r="3"/><circle cx="20" cy="19" r="3"/><path d="M10 8l-4 8M14 8l4 8M7 19h10"/>',"Конфаундер, медиатор и коллайдер: как контроль переменных меняет результат.","Confounding, mediation and collider selection."],
+ ["did","Разность разностей · DiD","Difference-in-differences · DiD","green",'<path d="M3 3v18h18M4 15l7-4 9-7M4 18l7-4 9-1M13 3v18" stroke-dasharray="0"/>',"Контрфактический сценарий и проверка предшествующих трендов.","Counterfactual scenario and pre-trend checks."],
+ ["its","Прерванный ряд · ITS","Interrupted time series · ITS","red",'<path d="M3 3v18h18M4 18l8-4V9l9-5M12 3v18" stroke-dasharray="0"/>',"Отдельное изменение уровня и наклона после внедрения.","Separate changes in level and slope after rollout."],
+ ["reaim","RE-AIM · Казахстан","RE-AIM · Kazakhstan","amber",'<rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 8h8M8 12h8M8 16h8M2 7h2M2 12h2M2 17h2"/>',"Два официальных кейса и редактируемый паспорт оценки результатов.","Two official cases and an editable evaluation specification."],
+ ["guide","Практикум MBA · глоссарий","MBA exercise · glossary","violet",'<path d="M3 5h8a3 3 0 013 3v13a4 4 0 00-4-4H3zM21 5h-5a2 2 0 00-2 2v14a4 4 0 014-4h3z"/>',"Задания, контрольные примеры и источники.","Tasks, worked examples and sources."]
+];
+const presetLabels=[["base","Базовые примеры лекции","Lecture baselines"],["balanced","Одинаковая структура групп","Equal group composition"],["rare","Редкие события","Rare events"],["high","Высокое число осложнений","High event counts"],["trend","Нарушение трендов / ITS","Differential trends / ITS"],["custom","Пользовательские параметры","Custom parameters"]];
+function modelKey(){return active==="dag"?dagMode:active}
+function current(g){state[g]=normalize(g,asked[g]);return state[g]}
+function showStatus(s){$("status").textContent=s}
+function unit(s){return s.unit==="people"?T(" чел."," people"):s.unit==="events"?T(" соб."," events"):s.unit==="pp"?" "+T("п.п.","pp"):s.unit}
+function controls(){
+ let g=modelKey();if(!SPEC[g])return;
+ let p=current(g);
+ const title=active==="dag"?T(...dagNames[dagMode]):T("Параметры модели","Model parameters");
+ const fixed=["population","simpson","standard"].includes(g)?'<p>'+T("По 1 000 пациентов в каждой когорте. Стандарт — общий.","1,000 patients in each cohort. Common standard.")+'</p>':"";
+ $("controls").innerHTML='<h3>'+E(title)+'</h3>'+fixed+'<div class="control-list">'+Object.entries(SPEC[g]).map(([k,s])=>{
+ const [lo,hi]=bounds(g,k,p);
+ return `<div class="control" style="--cc:${C(s.col)}"><div class="control-head"><label for="slider-${k}">${E(T(s.ru,s.en))}</label><output id="val-${k}" for="slider-${k}"></output></div><input type="range" id="slider-${k}" data-param="${k}" min="${lo}" max="${hi}" step="${s.step}" value="${p[k]}"><div class="range-bounds"><span id="lo-${k}"></span><span id="hi-${k}"></span></div><div class="control-note" id="ret-${k}" hidden></div></div>`;
+ }).join("")+'</div>'+note(g==="uncertainty"?T("Число событий ограничено размером выборки. При расширении N временно ограниченное значение восстанавливается.","Events are bounded by sample size. Increasing N restores temporarily constrained values."):T("Цвет ползунка соответствует цвету показателя или группы на графике.","Slider color corresponds to its indicator or group on the chart."));
+ syncControls();
+}
+function syncControls(){
+ const g=modelKey();if(!SPEC[g])return;const p=state[g];
+ for(const [k,s] of Object.entries(SPEC[g])){
+ let [lo,hi]=bounds(g,k,p),el=$("slider-"+k);el.min=lo;el.max=hi;el.value=p[k];el.disabled=lo===hi;el.style.setProperty("--pct",hi===lo?"0%":100*(p[k]-lo)/(hi-lo)+"%");
+ $("val-"+k).textContent=F(p[k],0)+unit(s);$("lo-"+k).textContent=F(lo,0);$("hi-"+k).textContent=F(hi,0);
+ const ret=$("ret-"+k);ret.hidden=asked[g][k]===p[k];ret.textContent=T("Сохранённое значение: ","Retained setting: ")+F(asked[g][k],0)+unit(s);
+ }
+}
+function render(){
+ const isSpecial=active==="reaim"||active==="guide";
+ $("workbench").hidden=isSpecial;$("casePane").hidden=!isSpecial;$("kpis").hidden=isSpecial;$("reset").disabled=active==="guide";
+ const tab=tabs.find(x=>x[0]===active);
+ $("sectionTitle").textContent=T(tab[1],tab[2]);$("sectionDesc").textContent=T(tab[5],tab[6]);
+ if(active==="reaim"){renderReaim();return}
+ if(active==="guide"){renderGuide();return}
+ let g=modelKey(),p=current(g),m=models[g](p),html;
+ if(active==="population"||active==="simpson")html=compareMix(p,m,active==="simpson");
+ else if(active==="standard")html=renderStandard(p,m);
+ else if(active==="uncertainty")html=renderUncertainty(p,m);
+ else if(active==="dag")html=renderDag(p,m);
+ else if(active==="did")html=renderDid(p,m);
+ else if(active==="its")html=renderIts(p,m);
+ $("plots").innerHTML=html;syncControls();
+}
+function buildNav(){
+ $("nav").innerHTML=tabs.map(([id,ru,en,col,icon])=>`<button type="button" class="tab ${id===active?"active":""}" ${id===active?'aria-current="page"':""} data-tab="${id}" style="--nc:${C(col)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icon}</svg><span>${E(T(ru,en))}</span></button>`).join("");
+}
+function buildUI(){
+ document.documentElement.lang=lang;
+ document.title=T("Case mix и стандартизация в здравоохранении — AlmaU GSB","Case mix and healthcare standardization — AlmaU GSB");
+ $("headTitle").textContent=T("Экономика здравоохранения · Тема 7 · Симулятор 2","Health Economics · Topic 7 · Simulator 2");
+ $("headSub").textContent=T("Подходы на основе данных и аналитика здравоохранения","Data-driven approaches and healthcare analytics");
+ $("title").textContent=T("Case mix и стандартизация в здравоохранении","Case mix and standardization in healthcare");
+ $("intro").textContent=T("Сопоставимость медицинских результатов, неопределённость и оценка воздействия.","Comparable healthcare outcomes, uncertainty and impact evaluation.");
+ $("presetLabel").textContent=T("Сценарий","Scenario");$("reset").textContent=T("Сбросить вкладку","Reset tab");$("export").textContent=T("CSV расчётов","Calculation CSV");
+ $("footer").textContent=T("Авторские учебные модели · Тема 7 · Симулятор 2","Illustrative teaching models · Topic 7 · Simulator 2");
+ for(const [id,ru,en] of [["languageSwitch","Язык","Language"],["theme","Цветовая тема","Theme"],["nav","Разделы","Sections"],["kpis","Ключевые показатели","Key indicators"]])$(id).setAttribute("aria-label",T(ru,en));
+ for(const id of ["ru","en"]){$(id).classList.toggle("active",lang===id);$(id).setAttribute("aria-pressed",String(lang===id))}
+ $("theme").textContent=light?T("☾ Тёмная","☾ Dark"):T("☀ Светлая","☀ Light");$("theme").setAttribute("aria-pressed",String(light));
+ $("preset").innerHTML=presetLabels.map(([k,ru,en])=>`<option value="${k}">${E(T(ru,en))}</option>`).join("");$("preset").value=preset;
+ buildNav();controls();render();
+ showStatus(T("Учебные данные · факты Казахстана — отдельно","Teaching data · Kazakhstan facts separately identified"));
+}
+function detectPreset(){
+ for(const [id,change] of Object.entries(presets)){
+ const target=defaults();for(const [g,p] of Object.entries(change))Object.assign(target[g],p);
+ if(Object.keys(SPEC).every(g=>Object.keys(SPEC[g]).every(k=>asked[g][k]===target[g][k])))return id;
+ }
+ return "custom";
+}
+function updatePreset(){
+ preset=detectPreset();$("preset").value=preset;
+}
+function setPreset(v){
+ if(v==="custom"||!Object.hasOwn(presets,v)){$("preset").value=preset;return}
+ asked=defaults();
+ for(const [g,change] of Object.entries(presets[v]))Object.assign(asked[g],change);
+ for(const g of Object.keys(SPEC))current(g);
+ preset=v;$("preset").value=v;controls();render();
+ const changed={balanced:T("возрастная структура, case mix и O/E","population, case mix and O/E"),rare:T("интервалы и Funnel Plot","intervals and funnel plot"),high:T("прямая / косвенная стандартизация","direct / indirect standardization"),trend:T("DiD и ITS","DiD and ITS")};
+ showStatus(v==="base"?T("Восстановлены базовые числа лекции. Паспорт RE-AIM сохранён.","Lecture baselines restored. RE-AIM passport retained."):T("Отличается от базы: ","Differs from baseline: ")+changed[v]+T(". Остальные модели — базовые. Паспорт сохранён.",". Other models use baseline settings. Passport retained."));
+}
+function go(id){
+ if(!tabs.some(x=>x[0]===id))return;active=id;buildNav();controls();render();showStatus(T("Параметры вкладок сохранены в сеансе","Tab settings retained for this session"));
+}
+function csvDownload(rows,filename){
+ const sep=lang==="ru"?";":",";
+ const quote=v=>{
+ if(v===null||v===undefined)return '""';
+ let x=typeof v==="number"?(lang==="ru"?String(v).replace(".",","):String(v)):String(v);
+ // Protect spreadsheet cells containing user-entered formulas while retaining numeric negatives.
+ if(typeof v!=="number"&&/^[\s\uFEFF]*[=+\-@\t\r]/.test(x))x="'"+x;
+ return '"'+x.replace(/"/g,'""')+'"';
+ };
+ const url=URL.createObjectURL(new Blob(["\ufeff"+rows.map(r=>r.map(quote).join(sep)).join("\r\n")],{type:"text/csv;charset=utf-8"}));
+ const a=document.createElement("a");a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ showStatus(T("CSV подготовлен для загрузки","CSV prepared for download"));
+}
+function exportNumbers(){
+ const rows=[[T("Модуль","Module"),T("Тип","Type"),T("Показатель","Indicator"),T("Значение","Value"),T("Единица","Unit")]];
+ const names=g=>dagNames[g]?T(...dagNames[g]):T(...tabs.find(x=>x[0]===g).slice(1,3));
+ const add=(g,type,label,value,u)=>rows.push([names(g),type,label,value===null?null:Math.round(value*1e9)/1e9,u]);
+ for(const [g,spec] of Object.entries(SPEC)){
+ const p=current(g),m=models[g](p);
+ for(const [k,s] of Object.entries(spec)){const u=unit(s).trim();add(g,T("Вход","Input"),T(s.ru,s.en),p[k],u);if(asked[g][k]!==p[k])add(g,T("До ограничения","Retained"),T(s.ru,s.en),asked[g][k],u)}
+ const R=(label,v,u)=>add(g,T("Результат","Result"),label,v,u);
+ if(["population","simpson","standard"].includes(g)){
+ for(const [key,v] of [["A",m.a],["B",m.b]]){
+ R(key+" · "+T("грубая","crude"),v.crude,"%");R(key+" · "+T("прямая","direct"),v.direct,"%");
+ R(key+" · O",v.O,T("событий","events"));
+ if(g==="standard"){R(key+" · E",v.E,T("событий","events"));R(key+" · O/E",v.oe,T("отношение","ratio"));R(key+" · "+T("косвенная","indirect"),v.indirect,"%")}
+ }
+ }else if(g==="uncertainty"){
+ for(const [q,v] of [["A",m.a],["B",m.b]]){R(q+" · "+T("частота","rate"),v.r,"%");R(q+" · "+T("ДИ нижняя","CI lower"),v.ci[0],"%");R(q+" · "+T("ДИ верхняя","CI upper"),v.ci[1],"%");R(q+" · "+T("Funnel нижний O","Funnel lower count"),v.bounds[0],T("событий","events"));R(q+" · "+T("Funnel верхний O","Funnel upper count"),v.bounds[1],T("событий","events"))}
+ }else if(g==="confounder"){R(T("Грубая ассоциация","Crude association"),m.crude,T("п.п.","pp"));R(T("Скорректированная","Adjusted"),m.adjusted,T("п.п.","pp"));R(T("Смещение","Bias"),m.bias,T("п.п.","pp"))}
+ else if(g==="mediator"){R(T("Полный","Total"),m.total,T("п.п.","pp"));R(T("Прямой","Direct"),m.direct,T("п.п.","pp"));R(T("Косвенный","Indirect"),m.indirect,T("п.п.","pp"))}
+ else if(g==="collider")R(T("Ассоциация после отбора","Selected association"),m.association,T("п.п.","pp"));
+ else if(g==="did"){R("DiD",m.est,T("п.п.","pp"));R(T("Контрфактический результат","Counterfactual"),m.cf,"%");R(T("Сценарная поправка за тренд","Trend sensitivity"),m.adjusted,T("п.п.","pp"))}
+ else if(g==="its"){R(T("Месяц 7 без проекта","Month 7 no project"),m.at7,"%");R(T("Месяц 7 с проектом","Month 7 with project"),m.post7,"%");R(T("Разрыв в месяц 12","Gap month 12"),m.effectEnd,T("п.п.","pp"));R(T("Изменение наклона","Slope change"),m.slopeChange,T("п.п./мес.","pp/month"))}
+ }
+ csvDownload(rows,"Healthcare_Case_Mix_"+lang+".csv");
+}
+function exportPassport(){
+ const obj=passports[caseKey],csv=[[T("Кейс","Case"),T(...CASES[caseKey].names)],[T("Источник","Source"),CASES[caseKey].link],[T("Статус данных","Data status"),obj.demo?T("Учебные числа","Hypothetical counts"):T("Ввод пользователя, требует проверки","User input, requires verification")],[]];
+ if(caseKey==="almaty")csv.push([T("Действовали в декабре 2026 (факт)","Operating Dec 2026 (fact)"),48],[T("Запланировано на 2027 (план)","Planned 2027 (plan)"),19],[T("Новые центры (учебный сценарий)","New centres (hypothetical scenario)"),planOpen],[]);
+ csv.push([T("Измерение RE-AIM","RE-AIM dimension"),...[...fields,"n","d","target"].map(k=>T(...labels[k])),T("Доля, %","Rate, %"),T("Порог достигнут","Threshold met")]);
+ for(const [i,r] of obj.rows.entries()){const m=evaluation(r);csv.push([T(...CASES[caseKey].spec[i][0]),...fields.map(k=>r[k]),toCount(r.n)===null||!Number.isFinite(toCount(r.n))?r.n:toCount(r.n),toCount(r.d)===null||!Number.isFinite(toCount(r.d))?r.d:toCount(r.d),m.targetValid?m.target:r.target,m.v===null?null:Math.round(m.v*1e6)/1e6,m.meets===null?"":m.meets?T("Да","Yes"):T("Нет","No")])}
+ csv.push([], [T("Дизайн","Design"),obj.design],[T("Исходный риск и риски валидности","Baseline risk and validity threats"),obj.risk],[T("Записка","Memo"),obj.memo]);
+ csvDownload(csv,"RE_AIM_"+caseKey+"_"+lang+".csv");
+}
+$("nav").addEventListener("click",e=>{const el=e.target.closest("[data-tab]");if(el)go(el.dataset.tab)});
+$("controls").addEventListener("input",e=>{const el=e.target.closest("[data-param]"),g=modelKey();if(!el||!SPEC[g])return;asked[g][el.dataset.param]=+el.value;current(g);updatePreset();render();showStatus(preset==="custom"?T("Пользовательские параметры","Custom parameters"):T("Параметры совпадают со сценарием: ","Parameters match scenario: ")+T(...presetLabels.find(x=>x[0]===preset).slice(1)));});
+$("plots").addEventListener("click",e=>{const el=e.target.closest("[data-dag]");if(!el||active!=="dag"||!dagNames[el.dataset.dag])return;dagMode=el.dataset.dag;controls();render();const next=$("plots").querySelector('[data-dag="'+dagMode+'"]');if(next)next.focus({preventScroll:true})});
+$("casePane").addEventListener("click",e=>{
+ let el=e.target.closest("[data-case]");if(el&&CASES[el.dataset.case]){caseKey=el.dataset.case;renderReaim();return}
+ el=e.target.closest("[data-pass]");if(!el)return;
+ const k=el.dataset.pass;if(k==="export"){exportPassport();return}
+ if(k==="template"||k==="demo"){passportFill(k==="demo");renderReaim()}
+ else if(k==="clear"){passports[caseKey]=newPassport();renderReaim()}
+});
+$("casePane").addEventListener("input",e=>{
+ const el=e.target;if(el.hasAttribute("data-plan")){planOpen=clamp(+el.value,0,19);planChart();return}
+ if(el.dataset.meta&&["design","risk","memo"].includes(el.dataset.meta)){passports[caseKey][el.dataset.meta]=el.value;return}
+ if(el.dataset.row!==undefined&&el.dataset.field){const i=+el.dataset.row,k=el.dataset.field;if(i>=0&&i<5&&Object.hasOwn(labels,k)){passports[caseKey].rows[i][k]=el.value;passportResult()}}
+});
+$("preset").addEventListener("change",e=>setPreset(e.target.value));
+$("reset").addEventListener("click",()=>{
+ if(active==="guide")return;
+ if(active==="reaim"){passports[caseKey]=newPassport();if(caseKey==="almaty")planOpen=0;render();showStatus(T("Паспорт выбранного кейса очищен","Selected case passport cleared"));return}
+ const g=modelKey();asked[g]=defaults()[g];current(g);updatePreset();controls();render();showStatus(preset==="base"?T("Все модели соответствуют базовому сценарию","All models match baseline"):T("Активная модель сброшена","Active model reset"));
+});
+$("export").addEventListener("click",exportNumbers);
+$("ru").addEventListener("click",()=>{lang="ru";buildUI()});
+$("en").addEventListener("click",()=>{lang="en";buildUI()});
+$("theme").addEventListener("click",()=>{light=!light;document.body.classList.toggle("light",light);$("theme").textContent=light?T("☾ Тёмная","☾ Dark"):T("☀ Светлая","☀ Light");$("theme").setAttribute("aria-pressed",String(light));});
+const header=document.querySelector("header");
+function headerSize(){document.documentElement.style.setProperty("--header",header.offsetHeight+"px")}
+if(typeof ResizeObserver!=="undefined")new ResizeObserver(headerSize).observe(header);
+headerSize();
+buildUI();
+
+</script>
+</body>
+</html>
